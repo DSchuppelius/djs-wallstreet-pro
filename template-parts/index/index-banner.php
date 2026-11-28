@@ -76,6 +76,8 @@ if (is_front_page()) {
         esc_html__("Author Archive: %s", "djs-wallstreet-pro"),
         '<a href="' . esc_url(get_author_posts_url(get_the_author_meta("ID"))) . '" rel="me">' . esc_html(get_the_author()) . "</a>"
     );
+} elseif (djs_is_tool_overview()) {
+    $title = esc_html(djs_tool_overview_heading());
 } elseif (is_loaded_template("archive.php")) {
     $format = get_query_var("post_format");
     if (isset($format_titles[$format])) {

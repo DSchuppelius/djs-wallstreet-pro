@@ -15,6 +15,10 @@ if(defined("DJS_POSTTYPE_PLUGIN")) {
         case SERVICE_POST_TYPE:
             get_template_parts(["template-single/single", "service"], true, true);
             break;
+        // Aeltere Plugin-Versionen kennen den Inhaltstyp "Tool" noch nicht
+        case defined("TOOL_POST_TYPE") ? TOOL_POST_TYPE : "\0":
+            get_template_parts(["template-single/single", "tool"], true, true);
+            break;
         default:
             get_template_parts(["template-single/single"], true, true);
             break;

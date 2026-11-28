@@ -2478,3 +2478,55 @@ msgstr "Seite für den Inhaltsabschnitt"
 #: functions/customizer/childs/customizer-home.php
 msgid "The content of this page is shown in the home page section named content. Enable and position the section in the theme layout manager."
 msgstr "Der Inhalt dieser Seite erscheint im Startseiten-Abschnitt namens content. Abschnitt im Theme-Layout-Manager aktivieren und einordnen."
+
+#: functions/theme/tools.php
+msgid "Databox"
+msgstr "Databox"
+
+#: functions/theme/tools.php
+msgid "Toolbox"
+msgstr "Toolbox"
+
+#: functions/menu/tool_menu.php
+msgid "All in %s"
+msgstr "Alles aus %s"
+
+#: functions/menu/tool_menu.php
+msgid "Show all tables"
+msgstr "Alle Tabellen anzeigen"
+
+#: functions/menu/tool_menu.php
+msgid "Show all tools"
+msgstr "Alle Tools anzeigen"
+
+#: template-parts/tool/archive.php
+msgid "Kind"
+msgstr "Art"
+
+#: template-parts/tool/archive.php
+msgid "Filter this list"
+msgstr "Diese Liste filtern"
+
+#: template-parts/tool/archive.php
+msgid "Find a table …"
+msgstr "Tabelle suchen …"
+
+#: template-parts/tool/archive.php
+msgid "Find a tool …"
+msgstr "Tool suchen …"
+
+#: template-parts/tool/archive.php
+msgid "Areas"
+msgstr "Bereiche"
+
+#: template-parts/tool/archive.php
+msgid "All"
+msgstr "Alle"
+
+#: template-parts/tool/archive.php
+msgid "Nothing matches your search."
+msgstr "Zu deiner Suche passt nichts."
+
+#: template-single/single-tool.php
+msgid "More from %s"
+msgstr "Mehr aus %s"

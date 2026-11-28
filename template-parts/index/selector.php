@@ -46,6 +46,10 @@ if ($data) {
                 //****** get index content (page content)  ********
                 get_template_part("template-parts/index/index", "content");
                 break;
+            case "tools":
+                //****** get index tools (Toolbox)  ********
+                get_template_part("template-parts/index/index", "tools");
+                break;
             case "partner":
                 //****** get index  client  ********
                 get_template_part("template-parts/index/index", "partner");

@@ -609,6 +609,41 @@
     }
 
     /* ------------------------------------------------------------------
+     * 10b. Toolbox-/Databox-Uebersicht: Suchfeld filtert die Karten im Browser.
+     *      Beim Tippen wechselt die Ansicht auf den Reiter "Alle", damit die Suche
+     *      alle Bereiche erfasst. Gruppen ohne Treffer verschwinden.
+     * ---------------------------------------------------------------- */
+    function initToolFilter() {
+        doc.querySelectorAll("[data-tool-filter]").forEach((field) => {
+            const root = field.closest("[data-tool-overview]");
+            if (!root) return;
+            const cards = Array.from(root.querySelectorAll("[data-tool-card]"));
+            const groups = Array.from(root.querySelectorAll("[data-tool-group]"));
+            const empty = root.querySelector("[data-tool-empty]");
+            const allTab = root.querySelector("[data-tool-all]");
+
+            const apply = () => {
+                const words = field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+                if (words.length && allTab && allTab.getAttribute("aria-selected") !== "true") allTab.click();
+                cards.forEach((card) => {
+                    const text = card.dataset.search || "";
+                    card.hidden = !words.every((word) => text.includes(word));
+                });
+                groups.forEach((group) => {
+                    group.hidden = !group.querySelector("[data-tool-card]:not([hidden])");
+                });
+                if (empty) {
+                    const pane = root.querySelector(".tool-pane:not([hidden])");
+                    empty.hidden = !words.length || Boolean(pane && pane.querySelector("[data-tool-card]:not([hidden])"));
+                }
+            };
+
+            field.addEventListener("input", apply);
+            if (field.value) apply();
+        });
+    }
+
+    /* ------------------------------------------------------------------
      * 11. Kleinigkeiten
      * ---------------------------------------------------------------- */
     /** Schliessen-Button in Hinweisen ([alert]-Shortcode) */
@@ -834,6 +869,7 @@
         initPageFader();
         initParallax();
         initTabs();
+        initToolFilter();
         initDismiss();
         openTargetDetails();
         markEmptyEmbeds();

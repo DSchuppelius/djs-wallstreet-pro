@@ -111,6 +111,10 @@ function djs_show_post_date(string $context = ''): bool {
     if (!djs_show_post_meta($context)) {
         return false;
     }
+    // Tools verhalten sich wie die "dateless"-Seiten, als die sie frueher angelegt waren
+    if (djs_is_tool_single()) {
+        return false;
+    }
     return !is_page_template(['template/page-full-width-dateless.php', 'template/about-us.php']);
 }
 
@@ -124,7 +128,7 @@ function djs_meta_context(): string {
     if (is_archive() || is_search()) {
         return 'archive';
     }
-    if (is_page() && !djs_is_blog_template()) {
+    if ((is_page() && !djs_is_blog_template()) || djs_is_tool_single()) {
         return 'page';
     }
     return 'blog';
