@@ -93,6 +93,10 @@ function djs_show_post_meta(string $context = ''): bool {
     if ($context === 'page' && is_page_template('template/page-full-width-no-meta.php')) {
         return false;
     }
+    // Tools: Autor und Datum nur, wenn es in den Toolbox-Einstellungen eingeschaltet ist
+    if ($context === 'page' && djs_is_tool_single()) {
+        return (bool) djs_pt()?->get('tool_show_meta');
+    }
 
     $setting = [
         'blog'    => 'blog_meta_section_settings',

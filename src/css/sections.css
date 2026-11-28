@@ -1491,27 +1491,29 @@
         white-space: nowrap;
     }
 
+    /* Kaesten fliessen in Spalten untereinander (statt in festen Zeilen): ein langer Bereich
+       reisst so keine leere Flaeche neben kurzen. */
     .tool-box__groups {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        align-items: start;
-        gap: 1rem;
-        margin: 0 0 1.5rem;
+        columns: 3;
+        column-gap: 1rem;
+        margin: 0 0 0.5rem;
     }
 
     @media (width <= 1000px) {
         .tool-box__groups {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            columns: 2;
         }
     }
 
     @media (width <= 600px) {
         .tool-box__groups {
-            grid-template-columns: 1fr;
+            columns: 1;
         }
     }
 
     .tool-box__group {
+        break-inside: avoid;
+        margin: 0 0 1rem;
         padding: 1.1rem;
         border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
         border-left: 4px solid var(--color-primary);
@@ -1588,10 +1590,28 @@
         text-align: center;
     }
 
+    /* "Mehr aus <Bereich>" unter einem Tool: eigene Flaeche mit Ueberschrift, Karten und Link */
+    .tool-related {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .tool-related__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+    }
+
     .tool-related__title {
-        margin: 0 0 0.625rem;
-        padding-inline: 0.5rem;
-        font-size: 1.25rem;
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 500;
+    }
+
+    .tool-related__all {
+        font-size: 0.9rem;
     }
 
     /* Im Glasrahmen derselbe 10px-Abstand wie zwischen allen Flaechen dort */
@@ -1599,32 +1619,84 @@
         gap: 0.625rem;
     }
 
-    .tool-card {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.875rem;
-        padding: 1rem 1.125rem;
+    /* Mehr aus ...: Die Kacheln teilen sich die ganze Breite - bei zweien je die Haelfte, bei einer
+       die volle Zeile. Die Bildflaeche behaelt dabei ihre Hoehe, statt mit der Breite zu wachsen. */
+    .tool-related .tool-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
     }
 
-    /* Kreis als eigenes Element: .material-icons bringt display und line-height selbst mit */
-    .tool-card__icon {
+    .tool-related .tool-card__media {
+        aspect-ratio: auto;
+        height: 9rem;
+    }
+
+    /* In einer Flaeche (Mehr aus ...) liegen die Karten dunkler abgesetzt statt als Flaeche in der Flaeche */
+    .tool-related .tool-card {
+        background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+        box-shadow: none;
+    }
+
+    /*
+     * Karte eines Tools: oben das Beitragsbild - ohne Bild eine Flaeche in Themefarbe mit dem
+     * Icon -, darunter Bereich, Titel und Kurztext. Die ganze Karte ist das Klickziel.
+     */
+    .tool-card.surface-card {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .tool-card[hidden] {
+        display: none;
+    }
+
+    .tool-card__media {
         display: grid;
-        flex: none;
         place-items: center;
-        width: 2.75rem;
-        height: 2.75rem;
-        border-radius: 999px;
-        background: color-mix(in oklab, var(--color-primary) 16%, transparent);
-        color: var(--primary-text);
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background:
+            radial-gradient(120% 120% at 15% 0%, color-mix(in oklab, var(--color-primary) 55%, transparent), transparent 70%),
+            color-mix(in oklab, var(--color-primary) 22%, var(--color-base-300, #1d232a));
+        color: #fff;
+    }
+
+    .tool-card__media .material-icons {
+        font-size: 3rem;
+        opacity: 0.95;
+        text-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+    }
+
+    .tool-card__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
 
     .tool-card__body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 0.25rem;
         min-width: 0;
+        padding: 0.875rem 1rem 1rem;
+    }
+
+    .tool-card__area {
+        margin: 0;
+        color: var(--primary-text);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
     }
 
     .tool-card__title {
         margin: 0;
-        font-size: 1rem;
+        font-size: 1.0625rem;
+        font-weight: 500;
         line-height: 1.3;
         overflow-wrap: anywhere;
         hyphens: auto;
@@ -1658,27 +1730,21 @@
 
     .tool-card__text {
         display: -webkit-box;
-        margin: 0.25rem 0 0;
+        margin: 0;
         overflow: hidden;
         font-size: 0.875rem;
         line-height: 1.45;
         opacity: 0.85;
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: 3;
-        line-clamp: 3;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
     }
 
     .tool-card__site {
-        display: flex;
-        align-items: center;
-        gap: 0.25rem;
-        margin: 0.5rem 0 0;
+        margin: auto 0 0;
+        padding-top: 0.375rem;
         font-size: 0.75rem;
-        opacity: 0.75;
-    }
-
-    .tool-card__site .material-icons {
-        font-size: 0.875rem;
+        opacity: 0.6;
     }
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -1688,6 +1754,14 @@
 
         .tool-card:hover {
             transform: translateY(-2px);
+        }
+
+        .tool-card__media > * {
+            transition: transform 300ms ease-out;
+        }
+
+        .tool-card:hover .tool-card__media > * {
+            transform: scale(1.06);
         }
     }
 }

@@ -65,12 +65,6 @@ foreach ($boxes as $box) {
         $total += count($part["tools"]);
     }
 }
-// Wie auf der frueheren Seite steht bei Links auf eine andere Domain deren Name dahinter.
-$own_host = strtolower((string) wp_parse_url(home_url("/"), PHP_URL_HOST));
-$host_of  = static function (string $url) use ($own_host): string {
-    $host = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
-    return $host !== "" && $host !== $own_host ? (string) preg_replace("/^www\\./", "", $host) : "";
-};
 $one  = $is_data ? __("table", "djs-wallstreet-pro") : __("tool", "djs-wallstreet-pro");
 $many = $is_data ? __("tables", "djs-wallstreet-pro") : __("tools", "djs-wallstreet-pro");
 
@@ -110,7 +104,8 @@ if (!$boxes) {
                                         <li class="tool-box__sub" data-tool-sub="<?php echo esc_attr($part["slug"]); ?>"><?php echo esc_html($part["name"]); ?></li>
                                     <?php }
                                     foreach ($part["tools"] as $tool) {
-                                        $host   = $host_of((string) $tool["url"]);
+                                        // Wie auf der frueheren Seite steht bei Links auf eine andere Domain deren Name dahinter
+                                        $host   = djs_tool_link_host((string) $tool["url"]);
                                         $search = mb_strtolower(implode(" ", array_filter([$tool["title"], $tool["text"], $box["name"], $part["name"], $host]))); ?>
                                         <li data-tool-item data-sub="<?php echo esc_attr($part["slug"]); ?>" data-search="<?php echo esc_attr($search); ?>">
                                             <a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a>
