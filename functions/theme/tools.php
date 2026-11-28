@@ -58,6 +58,14 @@ function djs_tool_requested_tab(): string {
     return $top instanceof WP_Term ? rawurldecode($top->slug) : '';
 }
 
+/** Domain eines Links, wenn er auf eine andere Seite fuehrt (steht dann hinter dem Link). */
+function djs_tool_link_host(string $url): string {
+    static $own = null;
+    $own ??= strtolower((string) wp_parse_url(home_url('/'), PHP_URL_HOST));
+    $host  = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
+    return $host !== '' && $host !== $own ? (string) preg_replace('/^www\./', '', $host) : '';
+}
+
 /* Brotkruemel: Start > Toolbox > Bereich > Tool */
 add_filter('djs_breadcrumb_trail', static function (array $trail): array {
     if (!djs_tools_available() || !$trail) {

@@ -1,5 +1,19 @@
 ### Versionhistory
 
+#### Version 3.2.0:
+
+    1. Toolbox / Databox
+       1. Overview: the boxes flow in columns below each other, a long area no longer leaves
+          an empty space next to short ones
+       2. Cards (home page section, "More from ..."): featured image on top, without an image a
+          panel in theme color with the icon; area, title and short text below
+       3. Single tool: "More from <area>" as a panel of its own with a link to the area; its
+          cards share the full width when there are fewer than four
+       4. Single tool: author and date below the content only if enabled in the toolbox settings
+          (DJS-Wallstreet-Pro Post-Types 1.3.0)
+    2. Block editor: title and blocks are centered at the content width again instead of running
+       across the full width (the default column is dropped for themes with a theme.json)
+
 #### Version 3.1.1:
 
     1. Toolbox / Databox overview rebuilt in the layout of the former hand-made overview page:
