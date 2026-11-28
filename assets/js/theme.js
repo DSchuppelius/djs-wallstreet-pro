@@ -609,32 +609,39 @@
     }
 
     /* ------------------------------------------------------------------
-     * 10b. Toolbox-/Databox-Uebersicht: Suchfeld filtert die Karten im Browser.
-     *      Beim Tippen wechselt die Ansicht auf den Reiter "Alle", damit die Suche
-     *      alle Bereiche erfasst. Gruppen ohne Treffer verschwinden.
+     * 10b. Toolbox-/Databox-Uebersicht: Suchfeld filtert die Listen im Browser.
+     *      Jedes Wort der Eingabe muss in Titel, Beschreibung, Bereich oder Domain
+     *      vorkommen. Kaesten und Zwischenueberschriften ohne Treffer verschwinden,
+     *      der Zaehler nennt "x von y".
      * ---------------------------------------------------------------- */
     function initToolFilter() {
         doc.querySelectorAll("[data-tool-filter]").forEach((field) => {
             const root = field.closest("[data-tool-overview]");
             if (!root) return;
-            const cards = Array.from(root.querySelectorAll("[data-tool-card]"));
+            const items = Array.from(root.querySelectorAll("[data-tool-item]"));
             const groups = Array.from(root.querySelectorAll("[data-tool-group]"));
             const empty = root.querySelector("[data-tool-empty]");
-            const allTab = root.querySelector("[data-tool-all]");
+            const count = root.querySelector("[data-tool-count]");
 
             const apply = () => {
                 const words = field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-                if (words.length && allTab && allTab.getAttribute("aria-selected") !== "true") allTab.click();
-                cards.forEach((card) => {
-                    const text = card.dataset.search || "";
-                    card.hidden = !words.every((word) => text.includes(word));
+                let hits = 0;
+                items.forEach((item) => {
+                    const text = item.dataset.search || "";
+                    item.hidden = !words.every((word) => text.includes(word));
+                    if (!item.hidden) hits += 1;
                 });
                 groups.forEach((group) => {
-                    group.hidden = !group.querySelector("[data-tool-card]:not([hidden])");
+                    group.querySelectorAll("[data-tool-sub]").forEach((sub) => {
+                        sub.hidden = !group.querySelector('[data-tool-item][data-sub="' + sub.dataset.toolSub + '"]:not([hidden])');
+                    });
+                    group.hidden = !group.querySelector("[data-tool-item]:not([hidden])");
                 });
-                if (empty) {
-                    const pane = root.querySelector(".tool-pane:not([hidden])");
-                    empty.hidden = !words.length || Boolean(pane && pane.querySelector("[data-tool-card]:not([hidden])"));
+                if (empty) empty.hidden = hits > 0;
+                if (count) {
+                    const total = Number(count.dataset.total) || items.length;
+                    const label = total === 1 ? count.dataset.one : count.dataset.many;
+                    count.textContent = (words.length ? hits + " " + count.dataset.of + " " : "") + total + " " + label;
                 }
             };
 

@@ -2513,7 +2513,7 @@ msgstr "Tabelle suchen …"
 
 #: template-parts/tool/archive.php
 msgid "Find a tool …"
-msgstr "Tool suchen …"
+msgstr "Werkzeug suchen …"
 
 #: template-parts/tool/archive.php
 msgid "Areas"
@@ -2530,3 +2530,39 @@ msgstr "Zu deiner Suche passt nichts."
 #: template-single/single-tool.php
 msgid "More from %s"
 msgstr "Mehr aus %s"
+
+#: template-parts/tool/archive.php
+msgid "table"
+msgstr "Tabelle"
+
+#: template-parts/tool/archive.php
+msgid "tool"
+msgstr "Werkzeug"
+
+#: template-parts/tool/archive.php
+msgid "tables"
+msgstr "Tabellen"
+
+#: template-parts/tool/archive.php
+msgid "tools"
+msgstr "Werkzeuge"
+
+#: template-parts/tool/archive.php
+msgid "Find a table"
+msgstr "Tabelle suchen"
+
+#: template-parts/tool/archive.php
+msgid "Find a tool"
+msgstr "Werkzeug suchen"
+
+#: template-parts/tool/archive.php
+msgid "of"
+msgstr "von"
+
+#: template-parts/tool/archive.php
+msgid "Calculators and generators are in the %s."
+msgstr "Rechner und Generatoren stehen in der %s."
+
+#: template-parts/tool/archive.php
+msgid "Reference tables are in the %s."
+msgstr "Nachschlagetabellen stehen in der %s."
