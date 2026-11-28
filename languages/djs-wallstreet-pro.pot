@@ -1653,3 +1653,55 @@ msgstr ""
 #: functions/customizer/childs/customizer-home.php
 msgid "The content of this page is shown in the home page section named content. Enable and position the section in the theme layout manager."
 msgstr ""
+
+#: functions/theme/tools.php
+msgid "Databox"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Toolbox"
+msgstr ""
+
+#: functions/menu/tool_menu.php
+msgid "All in %s"
+msgstr ""
+
+#: functions/menu/tool_menu.php
+msgid "Show all tables"
+msgstr ""
+
+#: functions/menu/tool_menu.php
+msgid "Show all tools"
+msgstr ""
+
+#: template-parts/tool/archive.php
+msgid "Kind"
+msgstr ""
+
+#: template-parts/tool/archive.php
+msgid "Filter this list"
+msgstr ""
+
+#: template-parts/tool/archive.php
+msgid "Find a table …"
+msgstr ""
+
+#: template-parts/tool/archive.php
+msgid "Find a tool …"
+msgstr ""
+
+#: template-parts/tool/archive.php
+msgid "Areas"
+msgstr ""
+
+#: template-parts/tool/archive.php
+msgid "All"
+msgstr ""
+
+#: template-parts/tool/archive.php
+msgid "Nothing matches your search."
+msgstr ""
+
+#: template-single/single-tool.php
+msgid "More from %s"
+msgstr ""

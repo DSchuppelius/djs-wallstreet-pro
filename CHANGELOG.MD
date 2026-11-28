@@ -1,5 +1,17 @@
 ### Versionhistory
 
+#### Version 3.1.0:
+
+    1. Toolbox / Databox (needs DJS-Wallstreet-Pro Post-Types 1.2.0 with the new content type "Tool")
+       1. Overview page with one tab per area, a switch between calculators and tables and a
+          search field that filters in the browser (works without JavaScript, too)
+       2. Single view for tools, laid out like the page template "Page Full Width (without date)",
+          with further tools from the same area below
+       3. New home page section "tools" (enable it in the layout manager)
+       4. Menu: an item with the CSS class djs-toolbox-menu or djs-databox-menu gets its dropdown
+          from the catalog - per area the tools marked "Show in menu", then "Show all"
+       5. Breadcrumbs and banner title for the overview, the areas and single tools
+
 #### Version 3.0.0:
 
     1. New frontend stack: Tailwind CSS 4 + daisyUI 5 (build: npm run build)
