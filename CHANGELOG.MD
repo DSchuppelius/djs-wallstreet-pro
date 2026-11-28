@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.1.1:
+
+    1. Toolbox / Databox overview rebuilt in the layout of the former hand-made overview page:
+       introduction, search bar with counter, one box per area with its description and a list
+       of links, sub-areas as small headings, the domain behind links to other sites
+       1. The search also looks into the short description and checks every word on its own
+       2. With ?tab=<area> or on an area page only that area is shown, its sub-areas as boxes
+       3. Needs DJS-Wallstreet-Pro Post-Types 1.2.1 for the area descriptions and the introduction
+
 #### Version 3.1.0:
 
     1. Toolbox / Databox (needs DJS-Wallstreet-Pro Post-Types 1.2.0 with the new content type "Tool")
