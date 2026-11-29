@@ -622,6 +622,13 @@
             const groups = Array.from(root.querySelectorAll("[data-tool-group]"));
             const empty = root.querySelector("[data-tool-empty]");
             const count = root.querySelector("[data-tool-count]");
+            // Darstellung "Reiter": ohne Suche steht nur der Bereich des aktiven Reiters da,
+            // waehrend einer Suche alle Bereiche mit Treffern.
+            const tablist = root.querySelector("[data-tool-tabs]");
+            const openPane = () => {
+                const tab = tablist.querySelector('[role="tab"][aria-selected="true"]');
+                return tab ? tab.getAttribute("aria-controls") : "";
+            };
 
             const apply = () => {
                 const words = field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -637,6 +644,15 @@
                     });
                     group.hidden = !group.querySelector("[data-tool-item]:not([hidden])");
                 });
+                if (tablist) {
+                    tablist.classList.toggle("is-searching", words.length > 0);
+                    if (!words.length) {
+                        const open = openPane();
+                        groups.forEach((group) => {
+                            group.hidden = group.id !== open;
+                        });
+                    }
+                }
                 if (empty) empty.hidden = hits > 0;
                 if (count) {
                     const total = Number(count.dataset.total) || items.length;
@@ -646,6 +662,14 @@
             };
 
             field.addEventListener("input", apply);
+            // Ein Klick auf einen Reiter beendet die Suche (initTabs hat den Reiter dann schon umgeschaltet)
+            if (tablist) {
+                tablist.addEventListener("click", (event) => {
+                    if (!field.value || !event.target.closest('[role="tab"]')) return;
+                    field.value = "";
+                    apply();
+                });
+            }
             if (field.value) apply();
         });
     }

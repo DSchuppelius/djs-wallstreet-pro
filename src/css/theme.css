@@ -62,15 +62,18 @@
  * avatar, loading, status, chat, table, footer, carousel oder input bleiben bewusst draussen: ihre
  * Klassennamen kommen in WordPress-Core- und Plugin-Markup vor und wuerden dort
  * ungewollt greifen (z. B. <img class="avatar"> in Kommentaren, <table class="input"> in
- * Rechner-Beitraegen).
+ * Rechner-Beitraegen). Ebenso checkbox, radio, select und textarea: kein Theme-Template nutzt
+ * sie als Klasse, die Woerter stehen aber im PHP-Code (Customizer) und Tailwind hielt sie fuer
+ * Klassen - rund 17 kB Regeln, die z. B. Jetpack-Formularen die Feld-Optik auf die
+ * Beschriftung legten (<label class="grunion-field-label select">).
  */
 @plugin "daisyui" {
     themes: false;
     logs: false;
     include: properties, rootcolor, rootscrollgutter, rootscrolllock, scrollbar, svg,
-        alert, badge, breadcrumbs, button, card, checkbox, collapse, divider,
+        alert, badge, breadcrumbs, button, card, collapse, divider,
         dropdown, fieldset, indicator, join, kbd, label, menu,
-        modal, navbar, radio, select, swap, tab, textarea, toggle, tooltip, radius;
+        modal, navbar, swap, tab, toggle, tooltip, radius;
 }
 
 /* Helles Schema - Standard, wenn kein data-theme gesetzt ist (Modus "Automatisch"). */

@@ -1,0 +1,205 @@
+<?php
+/*
+ * Created on   : Sun Nov 29 2026
+ * Author       : Daniel Jörg Schuppelius
+ * Author Uri   : https://schuppelius.org
+ * Filename     : overview.php
+ * License      : GNU General Public License v3 or later
+ * License Uri  : http://www.gnu.org/licenses/gpl.html
+ *
+ * Uebersicht der Toolbox bzw. Databox - fuer das Archiv (template-parts/tool/archive.php) und
+ * die Seitentemplates "Tools: ..." (template-parts/tool/page.php). Die Daten kommen aus dem
+ * Katalog des Post-Types-Plugins.
+ *
+ * $args:
+ *   kind   Rechner oder Tabellen (DJS_TOOL_KIND_TOOL / DJS_TOOL_KIND_DATA)
+ *   style  list  = je Bereich ein Kasten mit Linkliste (Aufbau der frueheren, von Hand gepflegten Seite)
+ *          tiles = je Bereich eine Flaeche mit Kacheln (Bild oder Icon, Kurztext)
+ *          tabs  = wie tiles, aber je Bereich ein Reiter - es steht immer nur ein Bereich da
+ *   focus  Slug eines Bereichs: list/tiles zeigen dann nur ihn (Unterbereiche als eigene Kaesten),
+ *          tabs oeffnet seinen Reiter
+ *   base   Adresse dieser Uebersicht ohne ?tab= (fuer "Alle zeigen" und die Reiter)
+ *   intro  Einleitung ueber dem Suchfeld (HTML, bereits bereinigt)
+ *   other  Hinweis auf die jeweils andere Uebersicht (Databox bzw. Toolbox) zeigen
+ *   only   es gibt hier nur den Bereich aus "focus" (Seite fuer einen Bereich): kein "Alle zeigen"
+ *
+ * Das Suchfeld filtert im Browser (theme.js, initToolFilter).
+ */
+
+$kind    = ($args["kind"] ?? "") === DJS_TOOL_KIND_DATA ? DJS_TOOL_KIND_DATA : DJS_TOOL_KIND_TOOL;
+$style   = djs_tool_style("overview", (string) ($args["style"] ?? ""));
+$base    = (string) ($args["base"] ?? djs_tool_archive_url($kind));
+$is_data = $kind === DJS_TOOL_KIND_DATA;
+$other   = $is_data ? DJS_TOOL_KIND_TOOL : DJS_TOOL_KIND_DATA;
+$catalog = djs_tools_catalog();
+$areas   = djs_tools_by_area(djs_tools_of_kind($catalog, $kind));
+$focus   = (string) ($args["focus"] ?? "");
+$focus   = isset($areas[$focus]) ? $focus : "";
+$only    = !empty($args["only"]) && $focus !== "";
+$tabs    = $style === "tabs" && count($areas) > 1 && !$only;
+// Reiter zeigen immer alle Bereiche; "focus" waehlt dort nur den offenen Reiter.
+$active  = $tabs ? ($focus !== "" ? $focus : (string) array_key_first($areas)) : "";
+$narrow  = !$tabs && $focus !== "";
+$intro   = $narrow && !$only ? "" : trim((string) ($args["intro"] ?? ""));
+$other   = !empty($args["other"]) && djs_tools_of_kind($catalog, $other) ? $other : "";
+
+// Tools eines Bereichs nach Unterbereich: zuerst die ohne, dann je Unterbereich eine Gruppe.
+$split = static function (array $area): array {
+    $parts = ["" => ["slug" => "", "name" => "", "tools" => []]];
+    foreach ($area["subs"] as $slug => $name) {
+        $parts[$slug] = ["slug" => (string) $slug, "name" => $name, "tools" => []];
+    }
+    foreach ($area["tools"] as $tool) {
+        $slug = (string) ($tool["sub"]["slug"] ?? "");
+        $parts[isset($parts[$slug]) ? $slug : ""]["tools"][] = $tool;
+    }
+    return array_filter($parts, static fn(array $part): bool => (bool) $part["tools"]);
+};
+
+// Kaesten: in der Gesamtansicht einer je Bereich, in der Ansicht eines Bereichs einer je Unterbereich.
+$boxes = [];
+if ($narrow) {
+    $area = $areas[$focus];
+    foreach ($split($area) as $part) {
+        $boxes[] = [
+            "id"    => "bereich-" . $area["slug"] . ($part["slug"] !== "" ? "-" . $part["slug"] : ""),
+            "slug"  => $area["slug"],
+            "name"  => $part["name"] !== "" ? $part["name"] : $area["name"],
+            "desc"  => $part["name"] !== "" ? "" : (string) ($area["desc"] ?? ""),
+            "parts" => [["slug" => "", "name" => "", "tools" => $part["tools"]]],
+        ];
+    }
+} else {
+    foreach ($areas as $area) {
+        $boxes[] = ["id" => "bereich-" . $area["slug"], "slug" => (string) $area["slug"], "name" => $area["name"], "desc" => (string) ($area["desc"] ?? ""), "parts" => $split($area)];
+    }
+}
+if (!$boxes) {
+    get_template_part("template-parts/content/content", "none");
+    return;
+}
+
+$counts = [];
+foreach ($boxes as $i => $box) {
+    $counts[$i] = array_sum(array_map(static fn(array $part): int => count($part["tools"]), $box["parts"]));
+}
+$total = array_sum($counts);
+$one   = $is_data ? __("table", "djs-wallstreet-pro") : __("tool", "djs-wallstreet-pro");
+$many  = $is_data ? __("tables", "djs-wallstreet-pro") : __("tools", "djs-wallstreet-pro");
+
+/* Kopf: Einleitung, "Alle zeigen" und Suchleiste - in allen Darstellungen gleich */
+$head = static function () use ($intro, $narrow, $only, $base, $is_data, $total, $one, $many): void {
+    if ($intro !== "") { ?>
+        <p class="tool-box__intro"><?php echo wp_kses_post($intro); ?></p>
+    <?php }
+    if ($narrow && !$only) { ?>
+        <p class="tool-box__back"><a class="btn btn-primary btn-sm" href="<?php echo esc_url($base); ?>"><?php echo esc_html($is_data ? __("Show all tables", "djs-wallstreet-pro") : __("Show all tools", "djs-wallstreet-pro")); ?></a></p>
+    <?php } ?>
+
+    <div class="tool-box__search">
+        <label for="tool-box-q"><?php echo esc_html($is_data ? __("Find a table", "djs-wallstreet-pro") : __("Find a tool", "djs-wallstreet-pro")); ?></label>
+        <input type="text" id="tool-box-q" data-tool-filter autocomplete="off" spellcheck="false" placeholder="<?php echo esc_attr($is_data ? __("Find a table …", "djs-wallstreet-pro") : __("Find a tool …", "djs-wallstreet-pro")); ?>">
+        <span class="tool-box__n" role="status" aria-live="polite" data-tool-count data-total="<?php echo (int) $total; ?>"
+            data-one="<?php echo esc_attr($one); ?>" data-many="<?php echo esc_attr($many); ?>" data-of="<?php esc_attr_e("of", "djs-wallstreet-pro"); ?>"><?php echo (int) $total . " " . esc_html($total === 1 ? $one : $many); ?></span>
+    </div>
+<?php };
+
+/* Fuss: "nichts gefunden" und der Hinweis auf die andere Uebersicht */
+$foot = static function (string $class = "") use ($other, $is_data): void { ?>
+    <p class="tool-box__empty<?php echo esc_attr($class); ?>" data-tool-empty hidden><?php esc_html_e("Nothing matches your search.", "djs-wallstreet-pro"); ?></p>
+
+    <?php if ($other !== "") { ?>
+        <p class="tool-box__other<?php echo esc_attr($class); ?>"><?php
+            $link = '<a href="' . esc_url(djs_tool_archive_url($other)) . '">' . esc_html(djs_tool_overview_title($other)) . "</a>";
+            /* translators: %s: link to the other overview (Databox or Toolbox) */
+            printf(esc_html($is_data ? __("Calculators and generators are in the %s.", "djs-wallstreet-pro") : __("Reference tables are in the %s.", "djs-wallstreet-pro")), $link); ?></p>
+    <?php }
+};
+
+/* ---- Liste ------------------------------------------------------------ */
+if ($style === "list") { ?>
+    <article class="entry entry--page surface-card tool-box" data-tool-overview>
+        <div class="entry__body">
+            <div class="entry-content">
+                <?php $head(); ?>
+
+                <div class="tool-box__groups">
+                    <?php foreach ($boxes as $i => $box) { ?>
+                        <section class="tool-box__group" id="<?php echo esc_attr($box["id"]); ?>" data-tool-group>
+                            <h2 class="tool-box__title"><?php echo esc_html($box["name"]); ?><span class="tool-box__count"><?php echo (int) $counts[$i]; ?></span></h2>
+                            <?php if ($box["desc"] !== "") { ?>
+                                <p class="tool-box__desc"><?php echo esc_html($box["desc"]); ?></p>
+                            <?php } ?>
+                            <ul class="tool-box__list">
+                                <?php foreach ($box["parts"] as $part) {
+                                    if ($part["name"] !== "") { ?>
+                                        <li class="tool-box__sub" data-tool-sub="<?php echo esc_attr($part["slug"]); ?>"><?php echo esc_html($part["name"]); ?></li>
+                                    <?php }
+                                    foreach ($part["tools"] as $tool) {
+                                        // Wie auf der frueheren Seite steht bei Links auf eine andere Domain deren Name dahinter
+                                        $host   = djs_tool_link_host((string) $tool["url"]);
+                                        $search = mb_strtolower(implode(" ", array_filter([$tool["title"], $tool["text"], $box["name"], $part["name"], $host]))); ?>
+                                        <li data-tool-item data-sub="<?php echo esc_attr($part["slug"]); ?>" data-search="<?php echo esc_attr($search); ?>">
+                                            <a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a>
+                                            <?php if ($host !== "") { ?>
+                                                <span class="tool-box__host"><?php echo esc_html($host); ?></span>
+                                            <?php } ?>
+                                        </li>
+                                    <?php }
+                                } ?>
+                            </ul>
+                        </section>
+                    <?php } ?>
+                </div>
+
+                <?php $foot(); ?>
+            </div>
+        </div>
+    </article>
+    <?php return;
+}
+
+/* ---- Kacheln / Reiter -------------------------------------------------- */ ?>
+<div class="tool-shelf tool-shelf--<?php echo $tabs ? "tabs" : "tiles"; ?>" data-tool-overview>
+    <article class="entry entry--page surface-card tool-box tool-shelf__head">
+        <div class="entry__body">
+            <div class="entry-content">
+                <?php $head(); ?>
+            </div>
+        </div>
+    </article>
+
+    <?php if ($tabs) { /* Ohne JS normale Links (?tab=slug), mit JS ohne Neuladen (theme.js, initTabs) */ ?>
+        <nav class="portfolio-tabs tool-tabs" aria-label="<?php esc_attr_e("Areas", "djs-wallstreet-pro"); ?>">
+            <div class="portfolio-tabs__list" role="tablist" data-tabs data-tool-tabs>
+                <?php foreach ($boxes as $i => $box) {
+                    $on = $box["slug"] === $active; ?>
+                    <a role="tab" class="btn btn-primary portfolio-tab<?php echo $on ? " tab-active" : ""; ?>" id="tab-<?php echo esc_attr($box["id"]); ?>"
+                        aria-selected="<?php echo $on ? "true" : "false"; ?>" aria-controls="<?php echo esc_attr($box["id"]); ?>"
+                        href="<?php echo esc_url(add_query_arg("tab", $box["slug"], $base)); ?>"><?php echo esc_html($box["name"]); ?></a>
+                <?php } ?>
+            </div>
+        </nav>
+    <?php } ?>
+
+    <?php foreach ($boxes as $i => $box) {
+        $pane = $tabs ? ' role="tabpanel" aria-labelledby="tab-' . esc_attr($box["id"]) . '"' . ($box["slug"] === $active ? "" : " hidden") : ""; ?>
+        <section class="tool-area surface-card" id="<?php echo esc_attr($box["id"]); ?>" data-tool-group<?php echo $pane; ?>>
+            <h2 class="tool-area__title"><?php echo esc_html($box["name"]); ?><span class="tool-box__count"><?php echo (int) $counts[$i]; ?></span></h2>
+            <?php if ($box["desc"] !== "") { ?>
+                <p class="tool-area__desc"><?php echo esc_html($box["desc"]); ?></p>
+            <?php } ?>
+            <div class="card-grid card-grid--4 tool-grid">
+                <?php $n = 0;
+                foreach ($box["parts"] as $part) {
+                    foreach ($part["tools"] as $tool) {
+                        // Der Bereich steht darueber: auf der Kachel der Unterbereich
+                        get_template_part("template-parts/tool/card", null, ["tool" => $tool, "index" => $n++, "area" => false]);
+                    }
+                } ?>
+            </div>
+        </section>
+    <?php } ?>
+
+    <?php $foot(" tool-shelf__note surface-card"); ?>
+</div>

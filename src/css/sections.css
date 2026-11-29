@@ -1599,6 +1599,214 @@
         margin-top: 0.25rem;
     }
 
+    /*
+     * Uebersicht als Kacheln oder Reiter (template-parts/tool/overview.php): Suchleiste in einer
+     * eigenen Flaeche, darunter je Bereich eine Flaeche mit Ueberschrift und Kacheln. Bei den
+     * Reitern steht immer nur ein Bereich da - ausser waehrend einer Suche (theme.js).
+     */
+    .tool-shelf {
+        display: grid;
+        gap: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .has-frame .page-shell .tool-shelf {
+        gap: 0.625rem;
+    }
+
+    /* Die Suchleiste schliesst die Flaeche ab (in der Liste folgen ihr die Kaesten) */
+    .tool-shelf__head .entry-content > .tool-box__search:last-child {
+        margin-bottom: 0;
+    }
+
+    .tool-shelf__head .entry-content > .tool-box__search:first-child {
+        margin-top: 0;
+    }
+
+    .tool-shelf .tool-tabs {
+        margin: 0.5rem 0;
+    }
+
+    .tool-area {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .tool-area[hidden] {
+        display: none;
+    }
+
+    .tool-area__title {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 500;
+    }
+
+    .tool-area__desc {
+        margin: -0.5rem 0 0;
+        font-size: 0.9rem;
+        opacity: 0.85;
+    }
+
+    .tool-shelf__note {
+        margin: 0;
+        text-align: center;
+    }
+
+    .tool-shelf__note[hidden] {
+        display: none;
+    }
+
+    /*
+     * Einzelnes Tool - Layouts (template-parts/tool/single.php)
+     */
+    /* schmal: mittige Spalte fuer kleine Rechner und Texte */
+    .tool-detail--narrow > .layout__main {
+        justify-self: center;
+        width: 100%;
+        max-width: 56rem;
+    }
+
+    /* ohne Innenabstand: eingebettete Anwendung oder breite Tabelle fuellt die Flaeche bis zum Rand */
+    .tool-detail--bare .entry--page > .entry__body {
+        padding: 0;
+    }
+
+    .tool-detail--bare .entry--page {
+        overflow: hidden;
+    }
+
+    .tool-detail--bare .entry--page .entry-content > :is(iframe, table, figure):first-child {
+        margin-top: 0;
+    }
+
+    .tool-detail--bare .entry--page .entry-content > :is(iframe, table, figure):last-child {
+        margin-bottom: 0;
+    }
+
+    .tool-detail--bare .entry--page .entry-content > iframe {
+        display: block;
+        width: 100%;
+    }
+
+    /* Autor/Datum und Seitennavigation behalten ihren Abstand zum Rand */
+    .tool-detail--bare .entry--page > .entry__body > :not(.entry-content) {
+        margin-inline: var(--post-pad, 1.25rem);
+    }
+
+    .tool-detail--bare .entry--page > .entry__body > :not(.entry-content):last-child {
+        margin-bottom: var(--post-pad, 1.25rem);
+    }
+
+    /*
+     * Startseite, Darstellung "areas": je Bereich eine Karte mit Icon, Anzahl, Beschreibung und
+     * den ersten Tools (template-parts/tool/area-card.php)
+     */
+    .tool-area-card.surface-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1.25rem;
+    }
+
+    .tool-area-card__head {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .tool-area-card__icon {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: var(--radius-small, 0.6rem);
+        background:
+            radial-gradient(120% 120% at 15% 0%, color-mix(in oklab, var(--color-primary) 55%, transparent), transparent 70%),
+            color-mix(in oklab, var(--color-primary) 22%, var(--color-base-300, #1d232a));
+        color: #fff;
+    }
+
+    .tool-area-card__icon .material-icons {
+        font-size: 1.5rem;
+    }
+
+    .tool-area-card__title {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        font-size: 1.1875rem;
+        font-weight: 500;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .tool-area-card__title a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .tool-area-card__title a:is(:hover, :focus-visible) {
+        color: var(--primary-text);
+    }
+
+    .tool-area-card__desc {
+        margin: 0;
+        font-size: 0.875rem;
+        line-height: 1.45;
+        opacity: 0.85;
+    }
+
+    .tool-area-card__list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .tool-area-card__list li {
+        margin: 0;
+        padding: 0.35rem 0;
+        border-top: 1px solid color-mix(in oklab, var(--color-base-content) 8%, transparent);
+    }
+
+    .tool-area-card__more {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        margin-top: auto;
+        padding-top: 0.25rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .tool-area-card__more .material-icons {
+        font-size: 1.125rem;
+    }
+
+    /*
+     * Startseite, Darstellung "carousel": die Kacheln nebeneinander zum Blaettern. Die Karten
+     * einer Reihe sind gleich hoch; oben und unten bleibt Platz fuer Anheben und Fokusrahmen.
+     */
+    .carousel--tools {
+        --per-view-max: 4;
+    }
+
+    .carousel--tools .carousel__viewport {
+        padding-block: 0.25rem;
+    }
+
+    .carousel--tools .carousel__slide {
+        display: flex;
+    }
+
+    .carousel--tools .carousel__slide > .tool-card {
+        flex: 1;
+        min-width: 0;
+    }
+
     .tool-related__title {
         margin: 0;
         font-size: 1.3rem;
@@ -1622,7 +1830,7 @@
     }
 
     /* In einer Flaeche (Mehr aus ...) liegen die Karten dunkler abgesetzt statt als Flaeche in der Flaeche */
-    .tool-related .tool-card {
+    :is(.tool-related, .tool-area) .tool-card {
         background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
         border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
         box-shadow: none;

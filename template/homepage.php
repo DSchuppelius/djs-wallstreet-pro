@@ -10,7 +10,10 @@
 get_header();
 
 get_template_part("template-parts/index/index", "slider");
+// Hauptinhalt als Landmark (Screenreader, "Zum Inhalt springen")
+echo '<main id="main">';
 get_template_part("template-parts/index/selector");
+echo '</main>';
 
 get_footer();
 ?>

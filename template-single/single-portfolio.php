@@ -29,7 +29,7 @@ $btn_link  = (string) get_post_meta(get_the_ID(), "meta_button_link", true);
 $btn_tab   = (bool) get_post_meta(get_the_ID(), "meta_button_target", true);
 $full      = has_post_thumbnail() ? wp_get_attachment_image_url(get_post_thumbnail_id(), "full") : ""; ?>
 
-<div class="page-shell site-wrap single portfolio portfolio-detail">
+<main id="main" class="page-shell site-wrap single portfolio portfolio-detail">
     <?php /* Aufbau wie bisher: links Blaettern, Button, Beschreibung und Eckdaten; rechts das Bild */ ?>
     <article id="post-<?php the_ID(); ?>" <?php post_class("portfolio-detail__grid"); ?>>
         <aside class="portfolio-detail__info">
@@ -78,7 +78,7 @@ $full      = has_post_thumbnail() ? wp_get_attachment_image_url(get_post_thumbna
     </article>
 
     <?php comments_template("", true); ?>
-</div>
+</main>
 
 <?php if ($pt->get("related_portfolio_project_hide_show") && $terms) {
     $related = new WP_Query([

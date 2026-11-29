@@ -132,3 +132,55 @@ function show_rellax_div() {
 
     return false;
 }
+
+/**
+ * Kleinere Fassungen des Startseiten-Sliderbilds (gleicher Zuschnitt wie "bigbanner-thumb").
+ *
+ * Fuer hart zugeschnittene Groessen baut WordPress nur dann ein srcset, wenn es weitere Dateien
+ * im selben Seitenverhaeltnis gibt - das Sliderbild ging deshalb immer in voller Breite (2144px,
+ * rund 600 kB) auch an Telefone. Als registrierte Bildgroesse wuerden die Fassungen fuer JEDEN
+ * Upload erzeugt; hier entstehen sie nur fuer Bilder, die wirklich im Slider stehen, einmalig beim
+ * ersten Aufruf. Sie stehen danach in den Metadaten des Anhangs: WordPress nimmt sie von selbst
+ * ins srcset auf und loescht sie zusammen mit dem Bild.
+ */
+function djs_hero_ensure_sizes(int $attachment_id): void {
+    $meta = wp_get_attachment_metadata($attachment_id);
+    $full = $meta["sizes"]["bigbanner-thumb"] ?? null;
+    if (!is_array($meta) || !$full || empty($full["width"]) || empty($full["height"])) {
+        return;
+    }
+
+    $wanted = [];
+    // Nur eine Zwischenstufe: eine noch kleinere (1072) bekaemen Telefone mit 2-facher Pixeldichte - sichtbar unscharf
+    foreach ([1608] as $width) {
+        if ($width < (int) $full["width"] && empty($meta["sizes"]["djs-hero-{$width}"])) {
+            $wanted["djs-hero-{$width}"] = [
+                "width"  => $width,
+                "height" => (int) round($width * $full["height"] / $full["width"]),
+                "crop"   => true,
+            ];
+        }
+    }
+    // Ein fehlgeschlagener Versuch (Datei fehlt, kein Schreibrecht) wird erst nach einem Tag wiederholt
+    $lock = "djs_hero_sizes_" . $attachment_id;
+    if (!$wanted || get_transient($lock)) {
+        return;
+    }
+    set_transient($lock, 1, DAY_IN_SECONDS);
+
+    $file = get_attached_file($attachment_id);
+    if (!$file || !is_readable($file)) {
+        return;
+    }
+    $editor = wp_get_image_editor($file);
+    if (is_wp_error($editor)) {
+        return;
+    }
+    $made = $editor->multi_resize($wanted);
+    if (!$made) {
+        return;
+    }
+    $meta["sizes"] = array_merge($meta["sizes"], $made);
+    wp_update_attachment_metadata($attachment_id, $meta);
+    delete_transient($lock);
+}

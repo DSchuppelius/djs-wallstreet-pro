@@ -18,6 +18,13 @@ $form   = ["first_name" => "", "last_name" => "", "email" => "", "website" => ""
 $errors = [];
 $sent   = false;
 
+/* Spamschutz ohne Captcha und ohne Cookies:
+ *  - Lockfeld "contact_note": fuer Menschen unsichtbar, Bots fuellen es aus -> Erfolg vortaeuschen, nichts senden
+ *  - signierter Zeitstempel: wer das Formular in unter 3 Sekunden abschickt, ist kein Mensch
+ *  - hoechstens 5 Nachrichten je 10 Minuten und IP-Adresse (nur als Hash im Transient) */
+$stamp_sign = static fn(string $time): string => wp_hash($time . "|djs-contact");
+$rate_key   = "djs_contact_" . md5(wp_hash((string) ($_SERVER["REMOTE_ADDR"] ?? "")));
+
 if (isset($_POST["contact_submit"])) {
     if (!isset($_POST["wallstreet_name_nonce_field"]) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST["wallstreet_name_nonce_field"])), "wallstreet_name_nonce_check")) {
         $errors["nonce"] = __("Sorry, your nonce did not verify", "djs-wallstreet-pro");
@@ -42,7 +49,17 @@ if (isset($_POST["contact_submit"])) {
             $errors["massage"] = __("Please enter a message.", "djs-wallstreet-pro");
         }
 
-        if (!$errors) {
+        $stamp   = explode("|", sanitize_text_field(wp_unslash($_POST["contact_ts"] ?? "")), 2);
+        $is_bot  = trim((string) wp_unslash($_POST["contact_note"] ?? "")) !== "";
+        $no_time = count($stamp) !== 2 || !hash_equals($stamp_sign($stamp[0]), $stamp[1]) || time() - (int) $stamp[0] < 3;
+        if ($is_bot) {
+            $sent = true;
+        } elseif (!$errors && ($no_time || (int) get_transient($rate_key) >= 5)) {
+            $errors["send"] = __("The message could not be sent. Please try again later.", "djs-wallstreet-pro");
+        }
+
+        if (!$errors && !$sent) {
+            set_transient($rate_key, (int) get_transient($rate_key) + 1, 10 * MINUTE_IN_SECONDS);
             $to      = get_option("admin_email");
             $subject = sprintf("%s %s - %s", $form["first_name"], $form["last_name"], get_option("blogname"));
             $body    = $form["massage"] . "\r\n\r\nMessage sent from: " . $form["first_name"] . " " . $form["last_name"] . " <" . $form["email"] . ">";
@@ -92,7 +109,7 @@ $map_src = html_entity_decode((string) $current_setup->get("contact_google_map_u
 
 get_template_parts(["template-parts/index/index", "banner"], true); ?>
 
-<div class="page-shell site-wrap contact">
+<main id="main" class="page-shell site-wrap contact">
     <?php if ($map_on) { ?>
         <section class="contact-map surface-card">
             <?php if ($current_setup->get("contact_google_map_title") != "") { ?>
@@ -142,6 +159,11 @@ get_template_parts(["template-parts/index/index", "banner"], true); ?>
             <?php } ?>
             <form class="contact-form" method="post" action="#myformdata" novalidate>
                 <?php wp_nonce_field("wallstreet_name_nonce_check", "wallstreet_name_nonce_field"); ?>
+                <input type="hidden" name="contact_ts" value="<?php echo esc_attr(time() . "|" . $stamp_sign((string) time())); ?>">
+                <?php /* Lockfeld fuer Bots - nicht ausfuellen */ ?>
+                <div class="contact-form__trap" aria-hidden="true">
+                    <input type="text" name="contact_note" value="" tabindex="-1" autocomplete="off">
+                </div>
                 <div class="contact-form__grid">
                     <label class="form-field">
                         <span class="form-field__label"><?php esc_html_e("First name", "djs-wallstreet-pro"); ?> *</span>
@@ -174,6 +196,6 @@ get_template_parts(["template-parts/index/index", "banner"], true); ?>
             </form>
         <?php } ?>
     </section>
-</div>
+</main>
 
 <?php get_footer();
