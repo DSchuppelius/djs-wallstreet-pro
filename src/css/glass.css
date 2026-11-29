@@ -798,8 +798,15 @@
         background-color: var(--glass-panel-alt);
     }
 
-    .has-frame .page-shell :is(.comments-area, .comment-respond) {
+    /* Das Formular liegt als dunklere Flaeche unter der Liste. Der Bereich selbst bleibt
+       durchsichtig und trennt Liste und Formular mit demselben 10px-Abstand wie alle Flaechen im
+       Rahmen - eine eigene Hintergrundfarbe stand dort als breiter dunkler Balken dazwischen. */
+    .has-frame .page-shell .comment-respond {
         background-color: var(--glass-panel-deep);
+    }
+
+    .has-frame .page-shell .comments-area {
+        gap: 0.625rem;
     }
 
     .has-frame .page-shell .layout__main > .columnfiller {
