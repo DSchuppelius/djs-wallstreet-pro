@@ -44,8 +44,10 @@ while (have_posts()) {
                 /* translators: %s: name of a tool area, e.g. "Netzwerk" */
                 echo esc_html(sprintf(__("More from %s", "djs-wallstreet-pro"), $path[0]["name"])); ?></h2>
             <div class="card-grid card-grid--4 tool-grid">
-                <?php foreach ($related as $i => $tool) {
-                    get_template_part("template-parts/tool/card", null, ["tool" => $tool, "index" => $i, "area" => false]);
+                <?php // Die Kacheln teilen sich die Zeile: bei weniger als vier sind sie breiter als im Raster
+                $sizes = count($related) < 4 ? "(min-width: 62rem) " . (int) ceil(72 / count($related)) . "rem, 100vw" : "";
+                foreach ($related as $i => $tool) {
+                    get_template_part("template-parts/tool/card", null, ["tool" => $tool, "index" => $i, "area" => false] + ($sizes !== "" ? ["sizes" => $sizes] : []));
                 } ?>
             </div>
             <?php /* Wie unter den anderen Kachel-Abschnitten: der Theme-Button zur Gesamtansicht */

@@ -1813,3 +1813,11 @@ msgstr ""
 #: functions/theme/tools.php
 msgid "Tool: without padding"
 msgstr ""
+
+#: template-parts/global/header/search-suggest.php
+msgid "Tools and tables"
+msgstr ""
+
+#: template-parts/global/header/search-suggest.php
+msgid "Enter searches posts and pages."
+msgstr ""

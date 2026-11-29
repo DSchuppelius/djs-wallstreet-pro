@@ -12,6 +12,7 @@
  * aus, wenn er ohnehin darueber steht).
  * Oben das Beitragsbild; ohne Bild eine Flaeche in Themefarbe mit dem Icon. Die ganze Karte ist
  * ueber den Titel-Link klickbar. Fuehrt der Link auf eine andere Domain, steht sie darunter.
+ * sizes: Breite der Karte fuer die Bildauswahl (srcset), wenn sie vom ueblichen Raster abweicht.
  */
 
 $tool = $args["tool"] ?? [];
@@ -22,6 +23,12 @@ $index   = (int) ($args["index"] ?? 0);
 $heading = ($args["heading"] ?? "h3") === "h4" ? "h4" : "h3";
 $area    = ($args["area"] ?? true) ? (string) ($tool["area"]["name"] ?? "") : (string) ($tool["sub"]["name"] ?? "");
 $image   = (string) ($tool["image"] ?? "");
+// Masse und kleinere Varianten liefert der Katalog mit (auch fuer Bilder anderer Seiten des
+// Netzwerks): ohne Masse springt die Seite beim Laden, ohne srcset laedt ein Telefon zu viel.
+$img_w   = (int) ($tool["image_w"] ?? 0);
+$img_h   = (int) ($tool["image_h"] ?? 0);
+$srcset  = (string) ($tool["image_srcset"] ?? "");
+$sizes   = (string) ($args["sizes"] ?? "(min-width: 62rem) 18rem, (min-width: 36rem) 50vw, 100vw");
 $icon    = $tool["icon"] !== "" ? $tool["icon"] : ($tool["kind"] === DJS_TOOL_KIND_DATA ? "table_chart" : "calculate");
 $host    = djs_tool_link_host((string) $tool["url"]);
 $search  = mb_strtolower(implode(" ", array_filter([$tool["title"], $tool["text"], $tool["area"]["name"] ?? "", $tool["sub"]["name"] ?? "", $host]))); ?>
@@ -29,7 +36,9 @@ $search  = mb_strtolower(implode(" ", array_filter([$tool["title"], $tool["text"
 <article class="tool-card surface-card reveal<?php echo $image !== "" ? " tool-card--image" : ""; ?>" style="--i: <?php echo $index % 8; ?>" data-tool-card data-tool-item data-search="<?php echo esc_attr($search); ?>">
     <div class="tool-card__media" aria-hidden="true">
         <?php if ($image !== "") { ?>
-            <img class="tool-card__img" src="<?php echo esc_url($image); ?>" alt="" loading="lazy" decoding="async">
+            <img class="tool-card__img" src="<?php echo esc_url($image); ?>" alt="" loading="lazy" decoding="async"<?php
+                echo $img_w && $img_h ? ' width="' . $img_w . '" height="' . $img_h . '"' : "";
+                echo $srcset !== "" ? ' srcset="' . esc_attr($srcset) . '" sizes="' . esc_attr($sizes) . '"' : ""; ?>>
         <?php } else { ?>
             <span class="material-icons"><?php echo esc_html($icon); ?></span>
         <?php } ?>

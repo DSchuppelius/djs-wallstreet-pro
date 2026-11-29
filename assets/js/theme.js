@@ -6,7 +6,7 @@
  *  1. Hauptnavigation (mobil: Panel + Akkordeon, Desktop: Hover/Fokus/Klick)
  *  2. Fester Header (Customizer "Fixed header")
  *  3. Pop-overs im Header (Suche, Darstellung)
- *  4. Vollbild-Suche (<dialog>)
+ *  4. Vollbild-Suche (<dialog>), Tastenkuerzel und Vorschlaege aus der Toolbox
  *  5. Schriftgroesse und Farbschema
  *  6. Fester Footer (Customizer "Fixed footer")
  *  7. Nach-oben-Button
@@ -291,6 +291,193 @@
             button.addEventListener("click", () => {
                 dialog.showModal();
                 dialog.querySelector("input[type=search]")?.focus();
+            });
+        });
+    }
+
+    /* ------------------------------------------------------------------
+     * 4a. Tastenkuerzel fuer die Suche im Header: "/" und Strg+K (Mac: Cmd+K).
+     *     "/" gilt nicht, waehrend jemand in ein Feld schreibt (Rechner, Kommentar).
+     * ---------------------------------------------------------------- */
+    function initSearchShortcut() {
+        const dialog = doc.getElementById("site-search");
+        const popover = doc.querySelector(".site-popover__panel--search")?.closest("details");
+        if (!dialog && !popover) return;
+
+        doc.addEventListener("keydown", (event) => {
+            if (event.defaultPrevented || event.altKey || event.isComposing) return;
+            const combo = (event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === "k";
+            const slash = event.key === "/" && !event.ctrlKey && !event.metaKey;
+            if (!combo && !slash) return;
+            const target = event.target;
+            if (slash && target instanceof Element && (target.closest("input, textarea, select, [contenteditable]") || target.isContentEditable)) return;
+            // Ein anderes Fenster (Einwilligung, Lightbox) ist offen: nicht dazwischenfunken
+            const modal = doc.querySelector("dialog[open]");
+            if (modal && modal !== dialog) return;
+
+            event.preventDefault();
+            if (dialog && typeof dialog.showModal === "function") {
+                if (!dialog.open) dialog.showModal();
+                dialog.querySelector("input[type=search]")?.focus();
+            } else if (popover) {
+                // Das toggle-Ereignis (initPopovers) setzt den Fokus ins Feld
+                if (popover.open) popover.querySelector("input[type=search]")?.focus();
+                else popover.open = true;
+            }
+        });
+    }
+
+    /* ------------------------------------------------------------------
+     * 4b. Vorschlaege unter dem Suchfeld: passende Rechner und Tabellen aus der Toolbox.
+     *     Der Katalog wird einmal geholt, sobald jemand die Suche benutzt. Jedes Wort der
+     *     Eingabe muss in Titel, Kurztext, Bereich oder Domain vorkommen; Treffer im Titel
+     *     stehen oben. Pfeiltasten waehlen, Enter oeffnet die Auswahl - ohne Auswahl sucht
+     *     Enter wie bisher in Beitraegen und Seiten.
+     * ---------------------------------------------------------------- */
+    function initSearchSuggest() {
+        const MAX = 6;
+        let catalog = null;
+
+        const load = (url) => {
+            catalog ??= fetch(url, { credentials: "same-origin" })
+                .then((response) => (response.ok ? response.json() : []))
+                .then((items) =>
+                    (Array.isArray(items) ? items : []).map((item) => ({
+                        ...item,
+                        title: String(item.t || "").toLowerCase(),
+                        text: [item.t, item.d, item.a, item.s, item.h].join(" ").toLowerCase(),
+                    })),
+                )
+                .catch(() => []);
+            return catalog;
+        };
+
+        // Rang: Titel beginnt mit der Eingabe, ein Titelwort beginnt damit, Titel enthaelt sie, Rest
+        const rank = (item, words) => {
+            let score = 0;
+            for (const word of words) {
+                if (!item.text.includes(word)) return -1;
+                const at = item.title.indexOf(word);
+                if (at === 0) score += 8;
+                else if (at > 0 && /[\s\-/(]/.test(item.title[at - 1])) score += 4;
+                else if (at > 0) score += 2;
+            }
+            return score;
+        };
+
+        doc.querySelectorAll("[data-search-suggest]").forEach((box) => {
+            const scope = box.closest("form, .site-popover__panel");
+            const field = scope?.querySelector("input[type=search]");
+            const list = box.querySelector("[role=listbox]");
+            if (!field || !list) return;
+            const url = box.dataset.searchSuggest;
+            let active = -1;
+            let serial = 0;
+
+            field.setAttribute("role", "combobox");
+            field.setAttribute("aria-autocomplete", "list");
+            field.setAttribute("aria-controls", list.id);
+            field.setAttribute("aria-expanded", "false");
+            field.setAttribute("autocomplete", "off");
+
+            const options = () => Array.from(list.children);
+            const mark = (index) => {
+                const all = options();
+                active = all.length ? (index + all.length + 1) % (all.length + 1) : -1;
+                // Position "hinter dem letzten" = keine Auswahl: Enter sucht dann normal
+                if (active === all.length) active = -1;
+                all.forEach((option, i) => option.setAttribute("aria-selected", i === active ? "true" : "false"));
+                if (active >= 0) {
+                    field.setAttribute("aria-activedescendant", all[active].id);
+                    all[active].scrollIntoView({ block: "nearest" });
+                } else {
+                    field.removeAttribute("aria-activedescendant");
+                }
+            };
+            const close = () => {
+                box.hidden = true;
+                list.replaceChildren();
+                active = -1;
+                field.setAttribute("aria-expanded", "false");
+                field.removeAttribute("aria-activedescendant");
+            };
+
+            const render = (items) => {
+                list.replaceChildren(
+                    ...items.map((item, i) => {
+                        const option = doc.createElement("li");
+                        option.id = list.id + "-" + i;
+                        option.setAttribute("role", "option");
+                        option.setAttribute("aria-selected", "false");
+                        const link = doc.createElement("a");
+                        link.className = "search-suggest__item";
+                        link.href = item.u;
+                        link.tabIndex = -1;
+                        const icon = doc.createElement("span");
+                        icon.className = "search-suggest__icon";
+                        icon.setAttribute("aria-hidden", "true");
+                        const glyph = doc.createElement("span");
+                        glyph.className = "material-icons";
+                        glyph.textContent = item.i;
+                        icon.append(glyph);
+                        const name = doc.createElement("span");
+                        name.className = "search-suggest__name";
+                        name.textContent = item.t;
+                        const meta = doc.createElement("span");
+                        meta.className = "search-suggest__meta";
+                        meta.textContent = [item.a, item.s, item.h].filter(Boolean).join(" · ");
+                        link.append(icon, name, meta);
+                        option.append(link);
+                        return option;
+                    }),
+                );
+                active = -1;
+                box.hidden = !items.length;
+                field.setAttribute("aria-expanded", items.length ? "true" : "false");
+                field.removeAttribute("aria-activedescendant");
+            };
+
+            const update = () => {
+                const words = field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+                const run = ++serial;
+                if (!words.length || words.join("").length < 2) {
+                    close();
+                    return;
+                }
+                load(url).then((items) => {
+                    // Eine aeltere Antwort darf eine neuere Eingabe nicht ueberschreiben
+                    if (run !== serial) return;
+                    const hits = [];
+                    items.forEach((item, order) => {
+                        const score = rank(item, words);
+                        if (score >= 0) hits.push({ item, score, order });
+                    });
+                    hits.sort((a, b) => b.score - a.score || a.order - b.order);
+                    render(hits.slice(0, MAX).map((hit) => hit.item));
+                });
+            };
+
+            field.addEventListener("focus", () => load(url), { once: true });
+            field.addEventListener("input", update);
+            field.addEventListener("keydown", (event) => {
+                if (box.hidden) return;
+                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                    event.preventDefault();
+                    mark(active + (event.key === "ArrowDown" ? 1 : active < 0 ? 0 : -1));
+                } else if (event.key === "Enter" && active >= 0) {
+                    event.preventDefault();
+                    options()[active].querySelector("a")?.click();
+                }
+            });
+            // Zeiger und Tastatur teilen sich die Auswahl
+            list.addEventListener("pointermove", (event) => {
+                const index = options().indexOf(event.target.closest("[role=option]"));
+                if (index >= 0 && index !== active) mark(index);
+            });
+            // Das Fenster wird wiederverwendet: beim Schliessen aufraeumen
+            box.closest("dialog")?.addEventListener("close", close);
+            box.closest("details")?.addEventListener("toggle", (event) => {
+                if (!event.target.open) close();
             });
         });
     }
@@ -893,6 +1080,8 @@
         initStickyHeader();
         initPopovers();
         initSearchDialog();
+        initSearchShortcut();
+        initSearchSuggest();
         initDisplaySettings();
         initFixedFooter();
         initCookieControl();

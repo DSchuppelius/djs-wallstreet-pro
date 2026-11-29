@@ -887,6 +887,141 @@
         font-weight: 900;
     }
 
+    /*
+     * Vorschlaege unter dem Suchfeld (Vollbild-Suche und Pop-over): passende Rechner und Tabellen
+     * aus der Toolbox. Je Zeile das Icon auf einem Feld in Themefarbe - wie das Glyphenfeld der
+     * Buttons -, daneben der Name und klein darunter Bereich und Domain. Die Auswahl (Zeiger oder
+     * Pfeiltasten) bekommt einen Rahmen in Themefarbe.
+     */
+    .search-suggest {
+        width: 100%;
+        text-align: left;
+    }
+
+    .search-suggest[hidden] {
+        display: none;
+    }
+
+    .search-suggest__title,
+    .search-suggest__hint {
+        margin: 0;
+        font-size: 0.75rem;
+        color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+    }
+
+    .search-suggest__title {
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .search-suggest__hint {
+        margin-top: 0.625rem;
+    }
+
+    .search-suggest__list {
+        display: grid;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .search-suggest__list > li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .search-suggest__item {
+        display: grid;
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        grid-template-areas:
+            "icon name"
+            "icon meta";
+        align-items: center;
+        column-gap: 0.75rem;
+        padding: 0.3125rem 0.625rem 0.3125rem 0.3125rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+        color: var(--color-base-content);
+        text-decoration: none;
+        transition:
+            background-color 0.15s ease,
+            border-color 0.15s ease;
+    }
+
+    .search-suggest__icon {
+        display: grid;
+        grid-area: icon;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 4px;
+        background: var(--color-primary);
+        box-shadow: inset 0 1.125rem 0 0 rgb(255 255 255 / 0.12);
+        color: #fff;
+    }
+
+    .search-suggest__icon .material-icons {
+        font-size: 1.25rem;
+    }
+
+    /* Der Name darf zweizeilig werden (Telefon), Bereich und Domain bleiben einzeilig */
+    .search-suggest__name {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    .search-suggest__meta {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .search-suggest__name {
+        grid-area: name;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.25;
+    }
+
+    .search-suggest__meta {
+        grid-area: meta;
+        font-size: 0.8125rem;
+        line-height: 1.25;
+        color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+    }
+
+    .search-suggest__meta:empty {
+        display: none;
+    }
+
+    .search-suggest__item:hover,
+    [aria-selected="true"] > .search-suggest__item {
+        border-color: color-mix(in oklab, var(--color-primary) 60%, transparent);
+        background: color-mix(in oklab, var(--color-primary) 20%, transparent);
+        color: var(--color-base-content);
+    }
+
+    /* Vollbild-Suche: buendig mit dem Text im Eingabeband, dichter am Feld als der Button */
+    .site-search__form .search-suggest {
+        margin-top: -2.25rem;
+        padding: 0 1.875rem;
+    }
+
+    .site-search__form .search-suggest:not([hidden]) + .btn {
+        margin-top: -1.75rem;
+    }
+
+    .site-popover__panel .search-suggest {
+        margin-top: 0.875rem;
+    }
+
     /* ---------------------------------------------------------------- */
     /*  Seitenbanner mit Titel und Brotkruemelpfad                      */
     /* ---------------------------------------------------------------- */

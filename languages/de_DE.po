@@ -2638,3 +2638,11 @@ msgstr "Tool: schmal"
 #: functions/theme/tools.php
 msgid "Tool: without padding"
 msgstr "Tool: ohne Innenabstand"
+
+#: template-parts/global/header/search-suggest.php
+msgid "Tools and tables"
+msgstr "Rechner und Tabellen"
+
+#: template-parts/global/header/search-suggest.php
+msgid "Enter searches posts and pages."
+msgstr "Enter sucht in Beiträgen und Seiten."
