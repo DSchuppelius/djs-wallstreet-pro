@@ -87,7 +87,11 @@
             if (!sub || !mqNav.matches) return;
             li.classList.remove("flip");
             const rect = sub.getBoundingClientRect();
-            if (rect.right > window.innerWidth - 8) li.classList.add("flip");
+            // Ab der dritten Ebene der Richtung der Ebene darueber folgen: Klappte die nach links,
+            // laege das naechste Untermenue rechts davon sonst ueber dem ersten Aufklappmenue.
+            const parent = li.parentElement.closest("li");
+            const follow = !!parent && parent.classList.contains("flip") && !!parent.parentElement.closest(".sub-menu") && rect.width + 8 < li.getBoundingClientRect().left;
+            if (rect.right > window.innerWidth - 8 || follow) li.classList.add("flip");
         };
 
         const setSubmenu = (li, open) => {

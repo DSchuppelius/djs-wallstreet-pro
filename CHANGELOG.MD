@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.8.0:
+
+    1. Menu of the toolbox and databox: sub-areas are a level of their own (area > sub-area >
+       tools). Tools without a sub-area stay directly below the area. Needs the plugin
+       djs-wallstreet-pro-post-types from 1.8.0; with an older plugin the menu stays as before
+    2. Navigation: from the third level on a submenu follows the direction of the level above.
+       If that opened to the left, the next one opened to the right of it and covered the
+       first dropdown
+
 #### Version 3.7.3:
 
     1. Dropdown fields in the content: own arrow in the text color instead of the look of the
