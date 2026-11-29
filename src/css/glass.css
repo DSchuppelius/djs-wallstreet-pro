@@ -118,6 +118,23 @@
             0 14px 30px -16px rgb(0 0 0 / 0.75);
     }
 
+    /*
+     * Customizer "Fixed header: own height instead of the logo height": Der verkleinerte Header
+     * hat eine feste Hoehe. Das Logo gibt sie nicht mehr vor - es bleibt senkrecht mittig, darf
+     * oben und unten ueberstehen und laesst sich mit "Fixed Logo Position" verschieben.
+     * (.site-header doppelt: muss die Regeln der Reiter-Leiste weiter unten ueberstimmen.)
+     */
+    .site-header.site-header.site-header--own-height.is-scrolled .site-header__inner {
+        height: var(--fixed-header-height, 3.75rem);
+        min-height: 0;
+        max-height: none;
+        padding-block: 0;
+    }
+
+    .site-header.site-header--own-height.is-scrolled .site-header__brand {
+        align-self: center;
+    }
+
     /* Banner und Slider liegen unter dem Header (Hoehe misst header.php/theme.js) */
     .page-banner,
     .hero-slider,

@@ -70,6 +70,7 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
 			'--logo-top'                        => intval(get_theme_mod('wallstreet_logo_position', 0)) . 'px',
 			'--fixed-logo-width'                => absint(get_theme_mod('wallstreet_fixed_logo_length', 94)) . 'px',
 			'--fixed-logo-top'                  => intval(get_theme_mod('wallstreet_fixed_logo_position', 0)) . 'px',
+			'--fixed-header-height'             => max(30, absint(get_theme_mod('wallstreet_fixed_header_height', 60))) . 'px',
 		];
 
 		/* Slider‑Radien, falls Post‑Type‑Plugin fehlt */

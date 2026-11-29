@@ -8,6 +8,7 @@
         wallstreet_logo_position: "--logo-top",
         wallstreet_fixed_logo_length: "--fixed-logo-width",
         wallstreet_fixed_logo_position: "--fixed-logo-top",
+        wallstreet_fixed_header_height: "--fixed-header-height",
     };
 
     Object.keys(map).forEach((id) => {
