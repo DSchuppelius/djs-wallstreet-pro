@@ -56,6 +56,11 @@ function theme_font_scripts() {
     $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 
     // Font Awesome render-blockierend: Icons brauchen @font-face sofort, sonst Tofu-Kaestchen.
+    // Die DJS-Plugins (AngularJS, Extensions) melden unter demselben Namen ihre eigene, aeltere
+    // Kopie an (6.1.1). Wer zuerst kommt, gewinnt - je nach Seite und Reihenfolge der Plugins war
+    // das mal die Kopie des Themes (7.2.0), mal die aeltere, der neuere Icons fehlen (z. B.
+    // fa-x-twitter). Deshalb hier immer die Kopie des Themes; sie passt auch zu den v4-Shims unten.
+    wp_deregister_style("font-awesome");
     wp_enqueue_style("font-awesome", djs_asset_uri("css/fonts/font-awesome/css/all.min.css"));
     // v4-Shims: alte Namen (fa-paper-plane-o ...) aus Freitext-Icon-Feldern.
     wp_enqueue_style("font-awesome-v4-shims", djs_asset_uri("css/fonts/font-awesome/css/v4-shims.min.css"), ["font-awesome"]);

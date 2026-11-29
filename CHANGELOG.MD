@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.6.1:
+
+    1. Font Awesome: the theme always loads its own copy (7.2.0). The DJS plugins register an
+       older copy (6.1.1) under the same name; depending on the order of the plugins that one
+       was loaded instead, and newer icons were missing (e.g. fa-x-twitter, and old names that
+       need the v4 shims of the theme such as fa-paper-plane-o)
+
 #### Version 3.6.0:
 
     1. Tables of the databox (tools of the kind "table"): plain tables - with a header row,
