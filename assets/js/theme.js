@@ -980,6 +980,152 @@
         });
     }
 
+    /* ------------------------------------------------------------------
+     * 10d. Tabellen der Databox: ein Suchfeld fuer alle Tabellen der Seite, Sortieren per Klick
+     *      auf eine Spalte (auf - ab - urspruengliche Reihenfolge) und Speichern als CSV.
+     *      Nur fuer schlichte Tabellen: mit Kopfzeile, ohne verbundene Zellen und nicht von
+     *      einem Skript gefuellt (AngularJS, eigene Filter). Klasse "no-tools" nimmt eine aus.
+     *      Bringt der Inhalt ein eigenes Eingabefeld mit (eigene Suche), bleibt das Suchfeld weg;
+     *      Sortieren und CSV gibt es trotzdem.
+     * ---------------------------------------------------------------- */
+    function initTableTools() {
+        const bar = doc.querySelector("[data-table-tools]");
+        const content = bar?.closest(".entry-content");
+        if (!bar || !content) return;
+        const text = bar.dataset;
+        const collator = new Intl.Collator(root.lang || undefined, { numeric: true, sensitivity: "base" });
+        const NUMBER = /^[+-]?\d{1,3}(?:[.\s]?\d{3})*(?:,\d+)?$|^[+-]?\d+(?:\.\d+)?$/;
+        const number = (value) => {
+            if (!NUMBER.test(value)) return NaN;
+            return value.includes(",") ? parseFloat(value.replace(/[.\s]/g, "").replace(",", ".")) : parseFloat(value);
+        };
+
+        const tables = Array.from(content.querySelectorAll("table"))
+            .filter((table) => {
+                const head = table.tHead?.rows;
+                const body = table.tBodies[0];
+                return (
+                    head?.length === 1 &&
+                    body &&
+                    body.rows.length >= 3 &&
+                    !table.classList.contains("no-tools") &&
+                    !table.querySelector("[colspan], [rowspan], table, input, select, textarea") &&
+                    !table.closest("[ng-app], [ng-controller], [data-ng-app], .ng-scope, .no-tools")
+                );
+            })
+            .map((table) => {
+                const rows = Array.from(table.tBodies[0].rows);
+                return { table, body: table.tBodies[0], rows, wrap: table.closest("figure.wp-block-table") || table, texts: rows.map((row) => row.textContent.toLowerCase()) };
+            });
+        if (!tables.length) return;
+        const total = tables.reduce((sum, entry) => sum + entry.rows.length, 0);
+
+        /* ---- Suchen ---- */
+        const field = bar.querySelector("[data-table-filter]");
+        const count = bar.querySelector("[data-table-count]");
+        const empty = content.querySelector("[data-table-empty]");
+        const headings = Array.from(content.querySelectorAll("h2, h3, h4, h5, h6"));
+        const apply = () => {
+            const words = field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+            let hits = 0;
+            tables.forEach((entry) => {
+                let shown = 0;
+                entry.rows.forEach((row, i) => {
+                    row.hidden = !words.every((word) => entry.texts[i].includes(word));
+                    if (!row.hidden) shown += 1;
+                });
+                entry.wrap.hidden = shown === 0;
+                entry.bar.hidden = shown === 0;
+                hits += shown;
+            });
+            // Eine Zwischenueberschrift verschwindet, wenn alle Tabellen ihres Abschnitts leer sind
+            headings.forEach((heading) => {
+                let found = 0;
+                let visible = 0;
+                for (let node = heading.nextElementSibling; node && !/^H[1-6]$/.test(node.tagName); node = node.nextElementSibling) {
+                    tables.forEach((entry) => {
+                        if (node === entry.wrap || node.contains(entry.wrap)) {
+                            found += 1;
+                            if (!entry.wrap.hidden) visible += 1;
+                        }
+                    });
+                }
+                heading.hidden = found > 0 && visible === 0;
+            });
+            if (empty) empty.hidden = hits > 0;
+            count.textContent = (words.length ? hits + " " + text.of + " " : "") + total + " " + (total === 1 ? text.one : text.many);
+        };
+
+        /* ---- Sortieren und CSV je Tabelle ---- */
+        tables.forEach((entry, index) => {
+            const heads = Array.from(entry.table.tHead.rows[0].cells);
+            let sorted = -1;
+            let direction = 0;
+            heads.forEach((cell, column) => {
+                const button = doc.createElement("button");
+                button.type = "button";
+                button.className = "table-sort";
+                button.title = text.sort + ": " + cell.textContent.trim();
+                button.append(...cell.childNodes);
+                cell.append(button);
+                button.addEventListener("click", () => {
+                    direction = sorted === column ? (direction === 1 ? -1 : direction === -1 ? 0 : 1) : 1;
+                    sorted = column;
+                    heads.forEach((other, i) => {
+                        if (i === column && direction) other.setAttribute("aria-sort", direction === 1 ? "ascending" : "descending");
+                        else other.removeAttribute("aria-sort");
+                    });
+                    const value = (row) => (row.cells[column]?.textContent || "").trim();
+                    const order = entry.rows.map((row, i) => ({ row, i, value: value(row) }));
+                    if (direction) {
+                        const numeric = order.every((item) => item.value === "" || !Number.isNaN(number(item.value)));
+                        order.sort((a, b) => {
+                            // Leere Zellen stehen immer am Ende
+                            if ((a.value === "") !== (b.value === "")) return a.value === "" ? 1 : -1;
+                            const result = numeric ? number(a.value) - number(b.value) : collator.compare(a.value, b.value);
+                            return (result || a.i - b.i) * (result ? direction : 1);
+                        });
+                    }
+                    entry.body.append(...order.map((item) => item.row));
+                });
+            });
+
+            // Leiste ueber der Tabelle: rechts der Knopf zum Speichern
+            entry.bar = doc.createElement("div");
+            entry.bar.className = "table-tools__bar";
+            const save = doc.createElement("button");
+            save.type = "button";
+            save.className = "table-tools__csv";
+            save.title = text.csv;
+            save.setAttribute("aria-label", text.csv);
+            const glyph = doc.createElement("span");
+            glyph.className = "material-icons";
+            glyph.setAttribute("aria-hidden", "true");
+            glyph.textContent = "download";
+            save.append(glyph, "CSV");
+            save.addEventListener("click", () => {
+                // Wie gezeigt: aktuelle Reihenfolge, nur die Zeilen der Suche. Semikolon und BOM fuer Excel.
+                // innerText statt textContent: ein Zeilenumbruch (<br>) im Kopf wird zum Leerzeichen
+                const quote = (cell) => '"' + cell.innerText.replace(/\s+/g, " ").trim().replace(/"/g, '""') + '"';
+                const shown = (row) => !row.hidden && row.style.display !== "none";
+                const lines = [entry.table.tHead.rows[0], ...Array.from(entry.body.rows).filter(shown)].map((row) => Array.from(row.cells).map(quote).join(";"));
+                const link = doc.createElement("a");
+                link.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+                link.download = (text.file || "tabelle") + (tables.length > 1 ? "-" + (index + 1) : "") + ".csv";
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+            });
+            entry.bar.append(save);
+            entry.wrap.before(entry.bar);
+        });
+
+        // Eigene Suche im Inhalt: dann kein zweites Suchfeld
+        if (content.querySelector("input:not([data-table-filter]), select, textarea")) return;
+        bar.hidden = false;
+        field.addEventListener("input", apply);
+        apply();
+    }
+
     function initDismiss() {
         doc.addEventListener("click", (event) => {
             const button = event.target.closest('[data-dismiss="alert"]');
@@ -1206,6 +1352,7 @@
         initTabs();
         initToolFilter();
         initToolFavorites();
+        initTableTools();
         initDismiss();
         openTargetDetails();
         markEmptyEmbeds();

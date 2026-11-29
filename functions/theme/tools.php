@@ -355,3 +355,34 @@ function djs_tool_neighbors(int $post_id): array {
 function djs_tool_fav_labels(): string {
     return ' data-fav-add="' . esc_attr__('Remember', 'djs-wallstreet-pro') . '" data-fav-remove="' . esc_attr__('Forget', 'djs-wallstreet-pro') . '"';
 }
+
+/* -------------------------------------------------------------------------
+ *  Tabellen der Databox: Suchen, Sortieren, CSV
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Ueber dem Inhalt eines Tools der Art "Tabelle" steht ein Suchfeld fuer alle Tabellen der Seite.
+ * Es erscheint erst, wenn theme.js (initTableTools) dort Tabellen findet, die sich dafuer eignen
+ * (mit Kopfzeile, ohne verbundene Zellen, nicht von einem Skript gefuellt); dieselben Tabellen
+ * lassen sich per Klick auf eine Spalte sortieren und als CSV speichern.
+ * Abschalten: Filter djs_tool_table_tools; eine einzelne Tabelle mit der CSS-Klasse "no-tools".
+ */
+add_filter('the_content', static function ($content) {
+    if (!is_string($content) || !djs_is_tool_single() || !in_the_loop() || !is_main_query()) {
+        return $content;
+    }
+    $post_id = (int) get_the_ID();
+    if ($post_id !== (int) get_queried_object_id() || djs_tool_kind($post_id) !== DJS_TOOL_KIND_DATA || !apply_filters('djs_tool_table_tools', true, $post_id)) {
+        return $content;
+    }
+    $bar = '<div class="tool-box__search table-tools" data-table-tools hidden'
+        . ' data-one="' . esc_attr__('row', 'djs-wallstreet-pro') . '" data-many="' . esc_attr__('rows', 'djs-wallstreet-pro') . '" data-of="' . esc_attr__('of', 'djs-wallstreet-pro') . '"'
+        . ' data-sort="' . esc_attr__('Sort by', 'djs-wallstreet-pro') . '" data-csv="' . esc_attr__('Save table as CSV', 'djs-wallstreet-pro') . '"'
+        . ' data-file="' . esc_attr(sanitize_title(get_the_title($post_id))) . '">'
+        . '<label for="table-tools-q">' . esc_html__('Search the tables', 'djs-wallstreet-pro') . '</label>'
+        . '<input type="text" id="table-tools-q" data-table-filter autocomplete="off" spellcheck="false" placeholder="' . esc_attr__('Search the tables …', 'djs-wallstreet-pro') . '">'
+        . '<span class="tool-box__n" role="status" aria-live="polite" data-table-count></span>'
+        . '</div>'
+        . '<p class="tool-box__empty" data-table-empty hidden>' . esc_html__('Nothing matches your search.', 'djs-wallstreet-pro') . '</p>';
+    return $bar . $content;
+}, 20);

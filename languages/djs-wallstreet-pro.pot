@@ -1849,3 +1849,27 @@ msgstr ""
 #: template-parts/tool/single.php
 msgid "Next table"
 msgstr ""
+
+#: functions/theme/tools.php
+msgid "row"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "rows"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Sort by"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Save table as CSV"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Search the tables"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Search the tables …"
+msgstr ""
