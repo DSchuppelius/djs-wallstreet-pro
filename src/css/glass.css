@@ -1426,6 +1426,14 @@
         background-color: transparent;
     }
 
+    /* Aufgeklappte Auswahlliste: Das Feld ist durchscheinend, die Liste braucht aber eine
+       deckende Flaeche - sonst nimmt der Browser seine eigene (je nach System hell) und die
+       helle Schrift des Themes ist darauf nicht lesbar */
+    .entry-content select :where(option, optgroup) {
+        background-color: var(--color-base-100);
+        color: var(--color-base-content);
+    }
+
     /* Theme-Klasse blog-form-control (Rechner der Toolbox): Kante wie bisher, siehe compat.css */
     .entry-content :is(.blog-form-control, .blog-form-control-textarea) {
         border-color: var(--legacy-field-edge);
