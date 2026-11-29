@@ -8,7 +8,7 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
 
-class plugin_theme_typography_customizer extends Theme_Customizer {
+class plugin_theme_typography_customizer extends DJS_Theme_Customizer {
     private $font_size;
     private $font_family;
     private $font_style;
@@ -132,85 +132,50 @@ class plugin_theme_typography_customizer extends Theme_Customizer {
         }
     }
 
-    private function customize_register_normal($wp_customize) {
-        $wp_customize->add_setting($this->theme_options_name . "[local_font_style]", [
-            "default" => "roboto",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[local_font_style]", [
-            "label" => esc_html__("Font style", "djs-wallstreet-pro"),
-            "section" => "wallstreet_localfont_section",
-            "setting" => $this->theme_options_name . "[local_font_style]",
+    /**
+     * Schriftgroesse, -schnitt und -stil eines Bereichs: Optionen <prefix>_fontsize / _fontfamily / _fontstyle.
+     */
+    private function font_options($wp_customize, string $prefix, string $section, int $size, string $family = "SiteFontRegular"): void {
+        $this->option($wp_customize, $prefix . "_fontsize", $size, [
+            "label" => esc_html__("Font size", "djs-wallstreet-pro"),
+            "section" => $section,
             "type" => "select",
-            "choices" => [
-                "anonymous-pro" => "Anonymous Pro",
-                "dancing-script" => "Dancing Script",
-                "el-messiri" => "El Messiri",
-                "montserrat" => "Montserrat",
-                "roboto" => "Roboto",
-                "rubik" => "Rubik",
-                "overlock" => "Overlock",
-                "opensans" => "Open Sans",
-                "sulphurpoint" => "Sulphur Point",
-            ],
+            "choices" => $this->font_size,
+            "description" => esc_html__("Pixels", "djs-wallstreet-pro"),
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[remove_googlefonts]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
+        $this->option($wp_customize, $prefix . "_fontfamily", $family, [
+            "label" => esc_html__("Font family", "djs-wallstreet-pro"),
+            "section" => $section,
+            "type" => "select",
+            "choices" => $this->font_family,
         ]);
 
-        $wp_customize->add_control($this->theme_options_name . "[remove_googlefonts]", [
-            "label" => esc_html__("Remove GoogleFonts (Works only, if custom typography is disabled)", "djs-wallstreet-pro"),
-            "section" => "wallstreet_localfont_section",
-            "setting" => $this->theme_options_name . "[remove_googlefonts]",
-            "type" => "checkbox",
+        $this->option($wp_customize, $prefix . "_fontstyle", "", [
+            "label" => esc_html__("Font style", "djs-wallstreet-pro"),
+            "section" => $section,
+            "type" => "select",
+            "choices" => $this->font_style,
         ]);
+    }
 
-        $wp_customize->add_setting($this->theme_options_name . "[enable_custom_typography]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[enable_custom_typography]", [
+    private function customize_register_normal($wp_customize) {
+        $this->option($wp_customize, "enable_custom_typography", false, [
             "label" => esc_html__("Enable custom typography", "djs-wallstreet-pro"),
             "section" => "wallstreet_typography_section",
-            "setting" => $this->theme_options_name . "[enable_custom_typography]",
             "type" => "checkbox",
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[google_font]", [
-            "default" => "El Messiri",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[google_font]", [
+        $this->option($wp_customize, "google_font", "El Messiri", [
             "label" => esc_html__("Name of GoogleFont", "djs-wallstreet-pro"),
             "section" => "wallstreet_typography_section",
             "type" => "text",
             "priority" => 100,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[local_font_style]", [
-            "default" => "roboto",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[local_font_style]", [
+        $this->option($wp_customize, "local_font_style", "roboto", [
             "label" => esc_html__("Font style", "djs-wallstreet-pro"),
             "section" => "wallstreet_localfont_section",
-            "setting" => $this->theme_options_name . "[local_font_style]",
             "type" => "select",
             "choices" => [
                 "anonymous-pro" => "Anonymous Pro",
@@ -225,435 +190,24 @@ class plugin_theme_typography_customizer extends Theme_Customizer {
             ],
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[remove_googlefonts]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[remove_googlefonts]", [
+        $this->option($wp_customize, "remove_googlefonts", false, [
             "label" => esc_html__("Remove GoogleFonts (Works only, if custom typography is disabled)", "djs-wallstreet-pro"),
             "section" => "wallstreet_localfont_section",
-            "setting" => $this->theme_options_name . "[remove_googlefonts]",
             "type" => "checkbox",
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[general_typography_fontsize]", [
-            "default" => 13,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[general_typography_fontsize]", [
-            "label" => esc_html__("Font size", "djs-wallstreet-pro"),
-            "section" => "wallstreet_general_typography",
-            "setting" => $this->theme_options_name . "[general_typography_fontsize]",
-            "type" => "select",
-            "choices" => $this->font_size,
-            "description" => esc_html__("Pixels", "djs-wallstreet-pro"),
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[general_typography_fontfamily]", [
-            "default" => "Helvetica Neue,Helvetica,Arial,sans-serif",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[general_typography_fontfamily]", [
-            "label" => esc_html__("Font family", "djs-wallstreet-pro"),
-            "section" => "wallstreet_general_typography",
-            "setting" => $this->theme_options_name . "[general_typography_fontfamily]",
-            "type" => "select",
-            "choices" => $this->font_family,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[general_typography_fontstyle]", [
-            "default" => "",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[general_typography_fontstyle]", [
-            "label" => esc_html__("Font style", "djs-wallstreet-pro"),
-            "section" => "wallstreet_general_typography",
-            "setting" => $this->theme_options_name . "[general_typography_fontstyle]",
-            "type" => "select",
-            "choices" => $this->font_style,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[menu_title_fontsize]", [
-            "default" => 18,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[menu_title_fontsize]", [
-            "label" => esc_html__("Font size", "djs-wallstreet-pro"),
-            "section" => "wallstreet_menus_typography",
-            "setting" => $this->theme_options_name . "[menu_title_fontsize]",
-            "type" => "select",
-            "choices" => $this->font_size,
-            "description" => esc_html__("Pixels", "djs-wallstreet-pro"),
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[menu_title_fontfamily]", [
-            "default" => "SiteFontRegular",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[menu_title_fontfamily]", [
-            "label" => esc_html__("Font family", "djs-wallstreet-pro"),
-            "section" => "wallstreet_menus_typography",
-            "setting" => $this->theme_options_name . "[menu_title_fontfamily]",
-            "type" => "select",
-            "choices" => $this->font_family,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[menu_title_fontstyle]", [
-            "default" => "",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[menu_title_fontstyle]", [
-            "label" => esc_html__("Font style", "djs-wallstreet-pro"),
-            "section" => "wallstreet_menus_typography",
-            "setting" => $this->theme_options_name . "[menu_title_fontstyle]",
-            "type" => "select",
-            "choices" => $this->font_style,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[post_title_fontsize]", [
-            "default" => 26,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[post_title_fontsize]", [
-            "label" => esc_html__("Font size", "djs-wallstreet-pro"),
-            "section" => "wallstreet_post_page_title_typography",
-            "setting" => $this->theme_options_name . "[post_title_fontsize]",
-            "type" => "select",
-            "choices" => $this->font_size,
-            "description" => esc_html__("Pixels", "djs-wallstreet-pro"),
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[post_title_fontfamily]", [
-            "default" => "SiteFontRegular",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[post_title_fontfamily]", [
-            "label" => esc_html__("Font family", "djs-wallstreet-pro"),
-            "section" => "wallstreet_post_page_title_typography",
-            "setting" => $this->theme_options_name . "[post_title_fontfamily]",
-            "type" => "select",
-            "choices" => $this->font_family,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[post_title_fontstyle]", [
-            "default" => "",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[post_title_fontstyle]", [
-            "label" => esc_html__("Font style", "djs-wallstreet-pro"),
-            "section" => "wallstreet_post_page_title_typography",
-            "setting" => $this->theme_options_name . "[post_title_fontstyle]",
-            "type" => "select",
-            "choices" => $this->font_style,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[widget_title_fontsize]", [
-            "default" => 24,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[widget_title_fontsize]", [
-            "label" => esc_html__("Font size", "djs-wallstreet-pro"),
-            "section" => "wallstreet_widget_title_typography",
-            "setting" => $this->theme_options_name . "[widget_title_fontsize]",
-            "type" => "select",
-            "choices" => $this->font_size,
-            "description" => esc_html__("Pixels", "djs-wallstreet-pro"),
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[widget_title_fontfamily]", [
-            "default" => "SiteFontRegular",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[widget_title_fontfamily]", [
-            "label" => esc_html__("Font family", "djs-wallstreet-pro"),
-            "section" => "wallstreet_widget_title_typography",
-            "setting" => $this->theme_options_name . "[widget_title_fontfamily]",
-            "type" => "select",
-            "choices" => $this->font_family,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[widget_title_fontstyle]", [
-            "default" => "",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[widget_title_fontstyle]", [
-            "label" => esc_html__("Font style", "djs-wallstreet-pro"),
-            "section" => "wallstreet_widget_title_typography",
-            "setting" => $this->theme_options_name . "[widget_title_fontstyle]",
-            "type" => "select",
-            "choices" => $this->font_style,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[calloutarea_title_fontsize]", [
-            "default" => 34,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[calloutarea_title_fontsize]", [
-            "label" => esc_html__("Font size", "djs-wallstreet-pro"),
-            "section" => "wallstreet_site_intro_typography",
-            "setting" => $this->theme_options_name . "[calloutarea_title_fontsize]",
-            "type" => "select",
-            "choices" => $this->font_size,
-            "description" => esc_html__("Pixels", "djs-wallstreet-pro"),
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[calloutarea_title_fontfamily]", [
-            "default" => "SiteFontRegular",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[calloutarea_title_fontfamily]", [
-            "label" => esc_html__("Font family", "djs-wallstreet-pro"),
-            "section" => "wallstreet_site_intro_typography",
-            "setting" => $this->theme_options_name . "[calloutarea_title_fontfamily]",
-            "type" => "select",
-            "choices" => $this->font_family,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[calloutarea_title_fontstyle]", [
-            "default" => "",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[calloutarea_title_fontstyle]", [
-            "label" => esc_html__("Font style", "djs-wallstreet-pro"),
-            "section" => "wallstreet_site_intro_typography",
-            "setting" => $this->theme_options_name . "[calloutarea_title_fontstyle]",
-            "type" => "select",
-            "choices" => $this->font_style,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[calloutarea_description_fontsize]", [
-            "default" => 15,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[calloutarea_description_fontsize]", [
-            "label" => esc_html__("Font size", "djs-wallstreet-pro"),
-            "section" => "wallstreet_callout_desc_typography",
-            "setting" => $this->theme_options_name . "[calloutarea_description_fontsize]",
-            "type" => "select",
-            "choices" => $this->font_size,
-            "description" => esc_html__("Pixels", "djs-wallstreet-pro"),
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[calloutarea_description_fontfamily]", [
-            "default" => "SiteFontRegular",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[calloutarea_description_fontfamily]", [
-            "label" => esc_html__("Font family", "djs-wallstreet-pro"),
-            "section" => "wallstreet_callout_desc_typography",
-            "setting" => $this->theme_options_name . "[calloutarea_description_fontfamily]",
-            "type" => "select",
-            "choices" => $this->font_family,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[calloutarea_description_fontstyle]", [
-            "default" => "",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[calloutarea_description_fontstyle]", [
-            "label" => esc_html__("Font style", "djs-wallstreet-pro"),
-            "section" => "wallstreet_callout_desc_typography",
-            "setting" => $this->theme_options_name . "[calloutarea_description_fontstyle]",
-            "type" => "select",
-            "choices" => $this->font_style,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[calloutarea_purches_fontsize]", [
-            "default" => 16,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[calloutarea_purches_fontsize]", [
-            "label" => esc_html__("Font size", "djs-wallstreet-pro"),
-            "section" => "wallstreet_callout_button_typography",
-            "setting" => $this->theme_options_name . "[calloutarea_purches_fontsize]",
-            "type" => "select",
-            "choices" => $this->font_size,
-            "description" => esc_html__("Pixels", "djs-wallstreet-pro"),
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[calloutarea_purches_fontfamily]", [
-            "default" => "SiteFontRegular",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[calloutarea_purches_fontfamily]", [
-            "label" => esc_html__("Font family", "djs-wallstreet-pro"),
-            "section" => "wallstreet_callout_button_typography",
-            "setting" => $this->theme_options_name . "[calloutarea_purches_fontfamily]",
-            "type" => "select",
-            "choices" => $this->font_family,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[calloutarea_purches_fontstyle]", [
-            "default" => "",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[calloutarea_purches_fontstyle]", [
-            "label" => esc_html__("Font style", "djs-wallstreet-pro"),
-            "section" => "wallstreet_callout_button_typography",
-            "setting" => $this->theme_options_name . "[calloutarea_purches_fontstyle]",
-            "type" => "select",
-            "choices" => $this->font_style,
-        ]);
+        $this->font_options($wp_customize, "general_typography", "wallstreet_general_typography", 13, "Helvetica Neue,Helvetica,Arial,sans-serif");
+        $this->font_options($wp_customize, "menu_title", "wallstreet_menus_typography", 18);
+        $this->font_options($wp_customize, "post_title", "wallstreet_post_page_title_typography", 26);
+        $this->font_options($wp_customize, "widget_title", "wallstreet_widget_title_typography", 24);
+        $this->font_options($wp_customize, "calloutarea_title", "wallstreet_site_intro_typography", 34);
+        $this->font_options($wp_customize, "calloutarea_description", "wallstreet_callout_desc_typography", 15);
+        $this->font_options($wp_customize, "calloutarea_purches", "wallstreet_callout_button_typography", 16);
     }
 
     private function customize_register_special($wp_customize) {
-        $wp_customize->add_setting($this->theme_options_name . "[service_title_fontsize]", [
-            "default" => 26,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[service_title_fontsize]", [
-            "label" => esc_html__("Font size", "djs-wallstreet-pro"),
-            "section" => "service_typography",
-            "setting" => $this->theme_options_name . "[service_title_fontsize]",
-            "type" => "select",
-            "choices" => $this->font_size,
-            "description" => esc_html__("Pixels", "djs-wallstreet-pro"),
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[service_title_fontfamily]", [
-            "default" => "SiteFontRegular",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[service_title_fontfamily]", [
-            "label" => esc_html__("Font family", "djs-wallstreet-pro"),
-            "section" => "service_typography",
-            "setting" => $this->theme_options_name . "[service_title_fontfamily]",
-            "type" => "select",
-            "choices" => $this->font_family,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[service_title_fontstyle]", [
-            "default" => "",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[service_title_fontstyle]", [
-            "label" => esc_html__("Font style", "djs-wallstreet-pro"),
-            "section" => "service_typography",
-            "setting" => $this->theme_options_name . "[service_title_fontstyle]",
-            "type" => "select",
-            "choices" => $this->font_style,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[portfolio_title_fontsize]", [
-            "default" => 20,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[portfolio_title_fontsize]", [
-            "label" => esc_html__("Font size", "djs-wallstreet-pro"),
-            "section" => "portfolio_typography",
-            "setting" => $this->theme_options_name . "[portfolio_title_fontsize]",
-            "type" => "select",
-            "choices" => $this->font_size,
-            "description" => esc_html__("Pixels", "djs-wallstreet-pro"),
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[portfolio_title_fontfamily]", [
-            "default" => "SiteFontRegular",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[portfolio_title_fontfamily]", [
-            "label" => esc_html__("Font family", "djs-wallstreet-pro"),
-            "section" => "portfolio_typography",
-            "setting" => $this->theme_options_name . "[portfolio_title_fontfamily]",
-            "type" => "select",
-            "choices" => $this->font_family,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[portfolio_title_fontstyle]", [
-            "default" => "",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[portfolio_title_fontstyle]", [
-            "label" => esc_html__("Font style", "djs-wallstreet-pro"),
-            "section" => "portfolio_typography",
-            "setting" => $this->theme_options_name . "[portfolio_title_fontstyle]",
-            "type" => "select",
-            "choices" => $this->font_style,
-        ]);
+        $this->font_options($wp_customize, "service_title", "service_typography", 26);
+        $this->font_options($wp_customize, "portfolio_title", "portfolio_typography", 20);
     }
 }
 

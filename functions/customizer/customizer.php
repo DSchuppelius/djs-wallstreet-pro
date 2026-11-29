@@ -36,3 +36,31 @@ if (!class_exists('Theme_Customizer')) {
         abstract public function customize_register_settings_and_controls($wp_customize);
     }
 }
+
+/*
+ * Basis der Customizer-Klassen des Themes. Eine eigene Klasse, weil die DJS-Plugins
+ * Theme_Customizer selbst mitbringen und vor dem Theme laden - was oben steht, gilt dann nicht,
+ * Erweiterungen dort kaemen im Theme nie an.
+ */
+if (!class_exists('DJS_Theme_Customizer')) {
+    abstract class DJS_Theme_Customizer extends Theme_Customizer {
+        /**
+         * Eine Theme-Option anmelden: Einstellung in wallstreet_pro_options[$key] plus ihr Bedienelement.
+         *
+         * @param mixed $default Standardwert
+         * @param array $control Argumente fuer add_control() (label, section, type ...)
+         * @param array $setting Abweichungen von den Vorgaben der Einstellung (sanitize_callback, capability ...)
+         */
+        protected function option($wp_customize, string $key, $default, array $control, array $setting = []): void {
+            $id = $this->theme_options_name . "[" . $key . "]";
+
+            $wp_customize->add_setting($id, $setting + [
+                "default" => $default,
+                "capability" => "edit_theme_options",
+                "sanitize_callback" => "sanitize_text_field",
+                "type" => "option",
+            ]);
+            $wp_customize->add_control($id, $control);
+        }
+    }
+}
