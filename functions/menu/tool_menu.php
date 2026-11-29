@@ -64,6 +64,11 @@ function djs_tool_menu_children(int $holder_id, string $kind, int &$next_id): ar
     foreach ($areas as $area) {
         $area_url = djs_tool_archive_url($kind, $flat ? '' : $area['slug']);
         $groups   = $tree ? (array) ($area['groups'] ?? []) : [];
+        // Ein Bereich ohne angehaktes Tool waere ein Menuepunkt ohne Unterpunkte - er entfaellt.
+        // Erreichbar bleibt er ueber "Alle Tools anzeigen" und die Reiter der Uebersicht.
+        if (!$flat && !$area['tools'] && !$groups) {
+            continue;
+        }
         $parent   = $holder_id;
         if (!$flat) {
             $parent     = $next_id++;

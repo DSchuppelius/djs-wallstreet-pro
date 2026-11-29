@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.8.1:
+
+    1. Menu of the toolbox and databox: an area without a ticked tool is no longer shown as a
+       menu item without sub-items. It stays reachable via "Show all tools" and the tabs of
+       the overview
+
 #### Version 3.8.0:
 
     1. Menu of the toolbox and databox: sub-areas are a level of their own (area > sub-area >
