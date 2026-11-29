@@ -2698,3 +2698,15 @@ msgstr "In den Tabellen suchen"
 #: functions/theme/tools.php
 msgid "Search the tables …"
 msgstr "In den Tabellen suchen …"
+
+#: functions/customizer/single-blog-options.php
+msgid "Fixed Header Height"
+msgstr "Höhe (fester Header)"
+
+#: functions/customizer/single-blog-options.php
+msgid "Fixed header: own height instead of the logo height"
+msgstr "Fester Header: eigene Höhe statt Logohöhe"
+
+#: functions/customizer/single-blog-options.php
+msgid "The reduced header gets the height set below. The logo no longer determines it, may protrude and can be moved with \"Fixed Logo Position\"."
+msgstr "Der feste Header (nach dem Scrollen) bekommt die unten eingestellte Höhe. Das Logo bestimmt sie nicht mehr, darf überstehen und lässt sich mit „Logo-Position (fester Header)“ verschieben."

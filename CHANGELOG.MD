@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.7.0:
+
+    1. Customizer (Site Identity): new switch "Fixed header: own height instead of the logo
+       height" and the slider "Fixed Header Height" (30-200px, default 60). Without the switch
+       the logo determines the height of the reduced header as before. With it the header has
+       the height set there on all screen sizes; the logo stays vertically centered, may
+       protrude and can be moved with "Fixed Logo Position"
+
 #### Version 3.6.1:
 
     1. Font Awesome: the theme always loads its own copy (7.2.0). The DJS plugins register an

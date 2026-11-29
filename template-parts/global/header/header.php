@@ -31,6 +31,10 @@ if (!empty($preset["slant"])) {
 if ($sticky) {
     $classes[] = "is-sticky";
 }
+// Customizer "Fixed header: own height ...": der verkleinerte Header richtet sich nicht nach dem Logo
+if (get_theme_mod("wallstreet_fixed_header_own_height", false)) {
+    $classes[] = "site-header--own-height";
+}
 
 $nav_label = esc_attr__("Main Navigation", "djs-wallstreet-pro"); ?>
 
