@@ -96,7 +96,7 @@ if (!have_comments() && !comments_open()) {
                     <?php comments_number(esc_html__("No comments so far", "djs-wallstreet-pro"), esc_html__("1 comment so far", "djs-wallstreet-pro"), esc_html__("% comments so far", "djs-wallstreet-pro")); ?>
                 </h2>
                 <?php if (comments_open()) { ?>
-                    <a class="comments-head__write" href="#respond"><span class="material-icons" aria-hidden="true">edit</span><?php esc_html_e("Write a comment", "djs-wallstreet-pro"); ?></a>
+                    <a class="btn btn-primary btn-sm comments-head__write" href="#respond"><?php esc_html_e("Write a comment", "djs-wallstreet-pro"); ?><span class="material-icons" aria-hidden="true">edit</span></a>
                 <?php } ?>
             </div>
             <ol class="comment-list">

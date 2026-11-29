@@ -2582,3 +2582,11 @@ msgstr "Die Kommentare sind geschlossen."
 #: comments.php
 msgid "Send comment"
 msgstr "Kommentar senden"
+
+#: functions/content/content.php
+msgid "Similar tools"
+msgstr "Ähnliche Tools"
+
+#: functions/content/content.php
+msgid "Similar posts"
+msgstr "Ähnliche Beiträge"

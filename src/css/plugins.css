@@ -1201,6 +1201,157 @@ form.cookies .btn {
     object-fit: cover;
 }
 
+/*
+ * "Aehnliche Beitraege" (Jetpack) als Kacheln im Stil des Themes: abgesetzt durch eine Linie, mit
+ * Ueberschrift (functions/content/content.php ergaenzt sie, wenn Jetpack keine ausgibt), drei
+ * Kacheln nebeneinander - oben das Vorschaubild, ohne Bild eine Kante in Themefarbe. Jetpack
+ * ordnet die Eintraege mit float und festen Breiten an und nimmt ihnen Deckkraft; das wird hier
+ * zurueckgesetzt. "#jp-relatedposts.jp-relatedposts" ist eine Klasse mehr als bei Jetpack.
+ */
+#jp-relatedposts.jp-relatedposts {
+    clear: both;
+    margin: 2rem 0 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+}
+
+#jp-relatedposts.jp-relatedposts h3.jp-relatedposts-headline {
+    display: block;
+    float: none;
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+#jp-relatedposts.jp-relatedposts h3.jp-relatedposts-headline em {
+    font-style: normal;
+    font-weight: inherit;
+}
+
+#jp-relatedposts.jp-relatedposts h3.jp-relatedposts-headline em::before {
+    content: none;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.625rem;
+    margin: 0;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0 0 0.875rem;
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+    border-radius: var(--radius-small, 0.5rem);
+    background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+    opacity: 1;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post-nothumbs {
+    border-top: 3px solid var(--color-primary);
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post > a.jp-relatedposts-post-a:not(.jp-relatedposts-post-aoverlay) {
+    display: block;
+    overflow: hidden;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post img.jp-relatedposts-post-img {
+    display: block;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    aspect-ratio: 16 / 9;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post h4.jp-relatedposts-post-title {
+    margin: 0.75rem 1rem 0.25rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post .jp-relatedposts-post-title a {
+    font-size: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post p.jp-relatedposts-post-excerpt {
+    display: -webkit-box;
+    max-height: none !important;
+    margin: 0 1rem;
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    opacity: 0.85;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post :is(.jp-relatedposts-post-date, .jp-relatedposts-post-context) {
+    margin: 0.375rem 1rem 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    opacity: 0.6;
+}
+
+/* Mit Vorschaubild zeigt Jetpack keinen Kurztext (bei Videos stuende dort nur die Adresse) */
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post-thumbs p.jp-relatedposts-post-excerpt {
+    display: none;
+}
+
+/* Bei Tools lautet die Kontextzeile immer nur "Aehnlicher Beitrag" - das sagt schon die Ueberschrift */
+.single-wallstreet_tool #jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post .jp-relatedposts-post-context {
+    display: none;
+}
+
+/* Die Reihenfolge im Markup ist Datum, dann Kontext: beide rutschen ans untere Ende der Kachel */
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post .jp-relatedposts-post-date {
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post .jp-relatedposts-post-context {
+    margin-top: 0;
+}
+
+/* Ohne Bild liegt der Link ueber der ganzen Kachel */
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post-nothumbs a.jp-relatedposts-post-aoverlay {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post {
+        transition: transform 200ms ease-out;
+    }
+
+    #jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post:hover {
+        transform: translateY(-2px);
+    }
+}
+
+@media (width < 40rem) {
+    #jp-relatedposts.jp-relatedposts .jp-relatedposts-items {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ---------------------------------------------------------------- */
 /*  AngularJS-Rechner (Formulare im Beitrag)                         */
 /* ---------------------------------------------------------------- */

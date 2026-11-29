@@ -1757,3 +1757,11 @@ msgstr ""
 #: comments.php
 msgid "Send comment"
 msgstr ""
+
+#: functions/content/content.php
+msgid "Similar tools"
+msgstr ""
+
+#: functions/content/content.php
+msgid "Similar posts"
+msgstr ""

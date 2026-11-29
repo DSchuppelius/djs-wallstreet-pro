@@ -30,19 +30,17 @@ while (have_posts()) {
     $related = djs_tools_related($tool_id, 4);
     if ($related && $path) { ?>
         <section class="tool-related surface-card" aria-labelledby="tool-related-title">
-            <div class="tool-related__head">
-                <h2 class="tool-related__title" id="tool-related-title"><?php
-                    /* translators: %s: name of a tool area, e.g. "Netzwerk" */
-                    echo esc_html(sprintf(__("More from %s", "djs-wallstreet-pro"), $path[0]["name"])); ?></h2>
-                <a class="tool-related__all" href="<?php echo esc_url(djs_tool_archive_url($kind, $path[0]["slug"])); ?>"><?php
-                    /* translators: %s: name of a tool area, e.g. "Netzwerk" */
-                    echo esc_html(sprintf(__("All in %s", "djs-wallstreet-pro"), $path[0]["name"])); ?></a>
-            </div>
+            <h2 class="tool-related__title" id="tool-related-title"><?php
+                /* translators: %s: name of a tool area, e.g. "Netzwerk" */
+                echo esc_html(sprintf(__("More from %s", "djs-wallstreet-pro"), $path[0]["name"])); ?></h2>
             <div class="card-grid card-grid--4 tool-grid">
                 <?php foreach ($related as $i => $tool) {
                     get_template_part("template-parts/tool/card", null, ["tool" => $tool, "index" => $i, "area" => false]);
                 } ?>
             </div>
+            <?php /* Wie unter den anderen Kachel-Abschnitten: der Theme-Button zur Gesamtansicht */
+            /* translators: %s: name of a tool area, e.g. "Netzwerk" */
+            the_show_all(djs_tool_archive_url($kind, $path[0]["slug"]), sprintf(__("All in %s", "djs-wallstreet-pro"), $path[0]["name"]), false, "project"); ?>
         </section>
     <?php }
 

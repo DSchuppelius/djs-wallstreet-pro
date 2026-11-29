@@ -105,3 +105,15 @@ add_filter("wp_content_img_tag", static function ($html, $context) {
     }
     return preg_replace('/^<img\b/i', '<img loading="lazy"', $html, 1);
 }, 10, 2);
+
+// Jetpack "Aehnliche Beitraege": Ist in Jetpack keine Ueberschrift eingeschaltet, steht der Block
+// ohne jeden Hinweis im Inhalt. Dann bekommt er hier eine - bei Tools "Aehnliche Tools".
+add_filter("jetpack_relatedposts_filter_headline", static function ($headline) {
+    if (trim((string) $headline) !== "") {
+        return $headline;
+    }
+    $text = function_exists("djs_is_tool_single") && djs_is_tool_single()
+        ? __("Similar tools", "djs-wallstreet-pro")
+        : __("Similar posts", "djs-wallstreet-pro");
+    return '<h3 class="jp-relatedposts-headline"><em>' . esc_html($text) . "</em></h3>";
+});
