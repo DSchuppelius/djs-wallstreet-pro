@@ -22,6 +22,40 @@ function djs_asset_uri(string $relative_path): string {
 }
 
 /**
+ * Stylesheet des Themes mit Versionsstempel anmelden. Ohne eigene Version haengt WordPress
+ * seine an, und die entfernt functions/basic/generator.php wieder - die Datei haette dann gar
+ * keinen Stempel und Browser behielten nach einem Update die alte Kopie.
+ */
+function djs_enqueue_style(string $handle, string $relative_path, array $deps = []): void {
+    wp_enqueue_style($handle, djs_asset_uri($relative_path), $deps, djs_asset_version($relative_path));
+}
+
+/**
+ * Pfad eines Theme-Skripts (relativ zu assets/): die verkleinerte Fassung aus assets/dist
+ * (npm run build), mit SCRIPT_DEBUG oder ohne Build die lesbare Quelle aus assets/js.
+ */
+function djs_script_file(string $name): string {
+    $min = 'dist/' . $name . '.min.js';
+    if ((defined('SCRIPT_DEBUG') && SCRIPT_DEBUG) || !file_exists(THEME_ASSETS_PATH . '/' . $min)) {
+        return 'js/' . $name . '.js';
+    }
+    return $min;
+}
+
+/**
+ * Rellax wird nur gebraucht, wenn im Customizer eine "Rellax Speed" ungleich 0 gesetzt ist.
+ */
+function djs_rellax_needed(): bool {
+    $setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
+    foreach (['social_contact_header', 'header', 'slider', 'breadcrumbs', 'banner'] as $layer) {
+        if ((int) $setup->get('data_rellax_speed_' . $layer) !== 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
  * Font-Face-Datei der im Customizer gewaehlten lokalen Seitenschrift (relativ zu assets/).
  */
 function djs_site_font_file(): string {
@@ -34,8 +68,8 @@ function djs_site_font_file(): string {
  *  Backend
  * ---------------------------------------------------------------------- */
 function theme_admin_enqueue_iconfonts() {
-    wp_enqueue_style("font-awesome", djs_asset_uri("css/fonts/font-awesome/css/all.min.css"));
-    wp_enqueue_style("icon_font-faces", djs_asset_uri("css/fonts/icon_font-faces.css"));
+    djs_enqueue_style("font-awesome", "css/fonts/font-awesome/css/all.min.css");
+    djs_enqueue_style("icon_font-faces", "css/fonts/icon_font-faces.css");
 }
 add_action("admin_enqueue_scripts", "theme_admin_enqueue_iconfonts");
 
@@ -43,9 +77,9 @@ function theme_custom_enqueue_css() {
     global $pagenow;
 
     if (in_array($pagenow, ["post.php", "post-new.php", "page-new.php", "page.php"], true)) {
-        wp_enqueue_style("meta-box-css", djs_asset_uri("css/admin/meta-box.css"));
+        djs_enqueue_style("meta-box-css", "css/admin/meta-box.css");
     }
-    wp_enqueue_style("color-schema", djs_asset_uri("customizer/color-schema.css"));
+    djs_enqueue_style("color-schema", "customizer/color-schema.css");
 }
 add_action("admin_print_styles", "theme_custom_enqueue_css", 10);
 
@@ -61,18 +95,18 @@ function theme_font_scripts() {
     // das mal die Kopie des Themes (7.2.0), mal die aeltere, der neuere Icons fehlen (z. B.
     // fa-x-twitter). Deshalb hier immer die Kopie des Themes; sie passt auch zu den v4-Shims unten.
     wp_deregister_style("font-awesome");
-    wp_enqueue_style("font-awesome", djs_asset_uri("css/fonts/font-awesome/css/all.min.css"));
+    djs_enqueue_style("font-awesome", "css/fonts/font-awesome/css/all.min.css");
     // v4-Shims: alte Namen (fa-paper-plane-o ...) aus Freitext-Icon-Feldern.
-    wp_enqueue_style("font-awesome-v4-shims", djs_asset_uri("css/fonts/font-awesome/css/v4-shims.min.css"), ["font-awesome"]);
-    wp_enqueue_style("icon_font-faces", djs_asset_uri("css/fonts/icon_font-faces.css"));
-    wp_enqueue_style("wallstreet-fonts", djs_asset_uri("css/fonts/local-families.css"));
+    djs_enqueue_style("font-awesome-v4-shims", "css/fonts/font-awesome/css/v4-shims.min.css", ["font-awesome"]);
+    djs_enqueue_style("icon_font-faces", "css/fonts/icon_font-faces.css");
+    djs_enqueue_style("wallstreet-fonts", "css/fonts/local-families.css");
 
     if ($current_setup->get("enable_custom_typography") == true) {
         wp_enqueue_style("spicy-fonts", wallstreet_fonts_url($current_setup->get("google_font")), [], null);
         return;
     }
 
-    wp_enqueue_style("site_font-faces", djs_asset_uri(djs_site_font_file()));
+    djs_enqueue_style("site_font-faces", djs_site_font_file());
 }
 add_action("wp_enqueue_scripts", "theme_font_scripts");
 
@@ -80,7 +114,7 @@ add_action("wp_enqueue_scripts", "theme_font_scripts");
  *  Theme-Stylesheet (Tailwind/daisyUI-Build) und Theme-Skript
  * ---------------------------------------------------------------------- */
 function theme_scripts() {
-    wp_enqueue_style("djs-wallstreet-pro", djs_asset_uri("dist/theme.css"), ["wallstreet-fonts"], djs_asset_version("dist/theme.css"));
+    djs_enqueue_style("djs-wallstreet-pro", "dist/theme.css", ["wallstreet-fonts"]);
 
     $inline = function_exists("djs_wallstreet_root_css") ? djs_wallstreet_root_css() : "";
     $inline .= djs_position_vars();
@@ -91,8 +125,14 @@ function theme_scripts() {
         wp_enqueue_style("djs-wallstreet-pro-child", get_stylesheet_uri(), ["djs-wallstreet-pro"], wp_get_theme()->get("Version"));
     }
 
-    wp_enqueue_script("rellax", djs_asset_uri("js/parallax/rellax.min.js"), [], "1.12.1", ["strategy" => "defer", "in_footer" => true]);
-    wp_enqueue_script("djs-wallstreet-pro", djs_asset_uri("js/theme.js"), ["rellax"], djs_asset_version("js/theme.js"), ["strategy" => "defer", "in_footer" => true]);
+    // Rellax nur, wenn eine Ebene wirklich wandert - theme.js prueft selbst, ob es geladen ist.
+    $deps = [];
+    if (djs_rellax_needed()) {
+        wp_enqueue_script("rellax", djs_asset_uri("js/parallax/rellax.min.js"), [], "1.12.1", ["strategy" => "defer", "in_footer" => true]);
+        $deps[] = "rellax";
+    }
+    $theme_js = djs_script_file("theme");
+    wp_enqueue_script("djs-wallstreet-pro", djs_asset_uri($theme_js), $deps, djs_asset_version($theme_js), ["strategy" => "defer", "in_footer" => true]);
     wp_add_inline_script("djs-wallstreet-pro", "window.djsL10n=" . wp_json_encode([
         /* translators: 1: slide number, 2: number of slides */
         "slide" => __('Slide %1$s of %2$s', "djs-wallstreet-pro"),
@@ -114,8 +154,8 @@ add_action("wp_enqueue_scripts", "theme_scripts");
  * ---------------------------------------------------------------------- */
 function theme_woocommerce_scripts() {
     if (class_exists("WooCommerce")) {
-        wp_enqueue_style("woocommerce", djs_asset_uri("css/woocommerce/woocommerce.css"));
-        wp_enqueue_style("woocommerce-font", djs_asset_uri("css/woocommerce/font.css"));
+        djs_enqueue_style("woocommerce", "css/woocommerce/woocommerce.css");
+        djs_enqueue_style("woocommerce-font", "css/woocommerce/font.css");
     }
 }
 add_action("wp_enqueue_scripts", "theme_woocommerce_scripts");
@@ -145,7 +185,7 @@ add_action("wp_enqueue_scripts", "theme_comment_reply_script");
  * ---------------------------------------------------------------------- */
 if (!function_exists("wallstreet_customizer_preview_scripts")) {
     function wallstreet_customizer_preview_scripts() {
-        wp_enqueue_script("ws-customizer-preview", djs_asset_uri("customizer/slider/js/customizer-preview.js"), ["customize-preview"], null, ["strategy" => "defer", "in_footer" => false]);
+        wp_enqueue_script("ws-customizer-preview", djs_asset_uri("customizer/slider/js/customizer-preview.js"), ["customize-preview"], djs_asset_version("customizer/slider/js/customizer-preview.js"), ["strategy" => "defer", "in_footer" => false]);
     }
 }
 add_action("customize_preview_init", "wallstreet_customizer_preview_scripts");
