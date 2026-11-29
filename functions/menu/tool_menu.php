@@ -52,7 +52,9 @@ function djs_tool_menu_item(int $id, int $parent, string $title, string $url, ar
  */
 function djs_tool_menu_children(int $holder_id, string $kind, int &$next_id): array {
     $is_data  = $kind === DJS_TOOL_KIND_DATA;
-    $areas    = djs_tools_menu($kind);
+    // Mit Unterbereichen als eigener Ebene, sobald das Plugin sie liefert.
+    $tree     = function_exists('djs_tools_menu_tree');
+    $areas    = $tree ? djs_tools_menu_tree($kind) : djs_tools_menu($kind);
     $children = [];
     if (!$areas) {
         return $children;
@@ -61,15 +63,26 @@ function djs_tool_menu_children(int $holder_id, string $kind, int &$next_id): ar
     $flat = count($areas) === 1;
     foreach ($areas as $area) {
         $area_url = djs_tool_archive_url($kind, $flat ? '' : $area['slug']);
+        $groups   = $tree ? (array) ($area['groups'] ?? []) : [];
         $parent   = $holder_id;
         if (!$flat) {
             $parent     = $next_id++;
             $children[] = djs_tool_menu_item($parent, $holder_id, $area['name'], $area_url, ['djs-tool-menu__area']);
         }
+        // Tools ohne Unterbereich stehen direkt im Bereich, vor den Gruppen.
         foreach ($area['tools'] as $tool) {
             $children[] = djs_tool_menu_item($next_id++, $parent, $tool['title'], $tool['url']);
         }
-        if (!$flat && $area['tools'] && $area['total'] > count($area['tools'])) {
+        $shown = count($area['tools']);
+        foreach ($groups as $group) {
+            $group_id   = $next_id++;
+            $children[] = djs_tool_menu_item($group_id, $parent, $group['name'], $area_url, ['djs-tool-menu__area', 'djs-tool-menu__sub']);
+            foreach ($group['tools'] as $tool) {
+                $children[] = djs_tool_menu_item($next_id++, $group_id, $tool['title'], $tool['url']);
+            }
+            $shown += count($group['tools']);
+        }
+        if (!$flat && $shown && $area['total'] > $shown) {
             /* translators: %s: name of a tool area, e.g. "Netzwerk" */
             $children[] = djs_tool_menu_item($next_id++, $parent, sprintf(__('All in %s', 'djs-wallstreet-pro'), $area['name']), $area_url, ['djs-tool-menu__all']);
         }
