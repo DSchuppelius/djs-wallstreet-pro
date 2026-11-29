@@ -8,6 +8,7 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Seiteninhalt (page.php und die Seitentemplates). Titel steht im Seitenbanner.
+ * $args: footer (callable) gibt eine Abschlusszeile am Ende der Kachel aus.
  */
 
 $has_thumb = has_post_thumbnail() && !post_password_required(); ?>
@@ -39,5 +40,10 @@ $has_thumb = has_post_thumbnail() && !post_password_required(); ?>
         ]); ?>
 
         <?php get_template_part("template-parts/content/content", "meta-footer"); ?>
+
+        <?php // Abschluss innerhalb der Kachel, z. B. "Merken" unter einem Tool (template-parts/tool/single.php)
+        if (isset($args["footer"]) && is_callable($args["footer"])) {
+            $args["footer"]();
+        } ?>
     </div>
 </article>
