@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.9.1
+- **Version:** 3.9.2
 - **Requires at least:** 6.3
 - **Tested up to:** 7.0
 - **Requires PHP:** 8.0
@@ -18,11 +18,11 @@
 ## Development
 
 The styles are built with [Tailwind CSS 4](https://tailwindcss.com) and [daisyUI 5](https://daisyui.com).
-The compiled stylesheet `assets/dist/theme.css` is part of the repository, so the server needs no Node.js.
+The compiled stylesheet `assets/dist/theme.css` and the minified scripts `assets/dist/*.min.js` are part of the repository, so the server needs no Node.js. With `SCRIPT_DEBUG` WordPress loads the readable scripts from `assets/js` instead.
 
 ```bash
 npm install      # once
-npm run build    # src/css/* -> assets/dist/theme.css (minified)
+npm run build    # src/css/* -> assets/dist/theme.css, assets/js/*.js -> assets/dist/*.min.js
 npm run watch    # rebuild on every change
 ```
 

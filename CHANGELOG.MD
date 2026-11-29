@@ -1,5 +1,16 @@
 ### Versionhistory
 
+#### Version 3.9.2:
+
+    1. Stylesheets of the theme (Font Awesome, v4 shims, icon and site fonts, WooCommerce, admin)
+       were loaded without a version stamp: after an update browsers kept the old copy. All of
+       them now carry the change date of the file, like theme.css already did
+    2. The scripts of the theme are delivered minified (assets/dist/*.min.js, theme.js 67 kB ->
+       26 kB). With SCRIPT_DEBUG the readable sources from assets/js are loaded. "npm run build"
+       now builds styles and scripts
+    3. Rellax is only loaded if a "Rellax Speed" other than 0 is set in the Customizer
+    4. Customizer: values of the colour scheme control are escaped
+
 #### Version 3.9.1:
 
     1. "Similar posts" (Jetpack) without preview images: Jetpack then delivers another markup

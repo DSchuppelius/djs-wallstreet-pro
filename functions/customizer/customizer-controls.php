@@ -27,11 +27,11 @@ if (class_exists("WP_Customize_Control")) {
 <div class="custom_mode">
     <?php } ?>
     <label class="color_schema">
-        <input type="radio" value="<?php echo $key; ?>" name="<?php echo esc_attr($name); ?>"
+        <input type="radio" value="<?php echo esc_attr($key); ?>" name="<?php echo esc_attr($name); ?>"
             data-customize-setting-link="<?php echo esc_attr($this->id); ?>"
             <?php if ($this->value() == $key) { echo 'checked="checked"'; } ?> />
         <img <?php if ($this->value() == $key) { echo 'class="active"'; } ?>
-            src="<?php echo THEME_ASSETS_PATH_URI; ?>/images/bg-pattern/<?php echo $value; ?>"
+            src="<?php echo THEME_ASSETS_PATH_URI; ?>/images/bg-pattern/<?php echo esc_attr($value); ?>"
             alt="<?php echo esc_attr($value); ?>" />
     </label>
     <?php } ?>

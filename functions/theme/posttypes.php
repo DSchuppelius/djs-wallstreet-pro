@@ -139,7 +139,7 @@ function djs_cols_from_colmd($value, int $default = 3): int {
  * Bindet ein Frontend-Modul (assets/js/<name>.js) bei Bedarf ein - Aufruf aus Templates.
  */
 function djs_use_script(string $name): void {
-    $path = 'js/' . $name . '.js';
+    $path = djs_script_file($name);
     wp_enqueue_script('djs-' . $name, djs_asset_uri($path), ['djs-wallstreet-pro'], djs_asset_version($path), ['strategy' => 'defer', 'in_footer' => true]);
 }
 
