@@ -1741,3 +1741,19 @@ msgstr ""
 #: template-parts/tool/archive.php
 msgid "Reference tables are in the %s."
 msgstr ""
+
+#: comments.php
+msgid "Author"
+msgstr ""
+
+#: comments.php
+msgid "Write a comment"
+msgstr ""
+
+#: comments.php
+msgid "Comments are closed."
+msgstr ""
+
+#: comments.php
+msgid "Send comment"
+msgstr ""

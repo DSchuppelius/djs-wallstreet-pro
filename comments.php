@@ -23,11 +23,19 @@ if (!function_exists("wallstreet_comment")) {
      */
     function wallstreet_comment($comment, $args, $depth) {
         $author_url = get_comment_author_url($comment);
-        $tag        = $args["style"] === "div" ? "div" : "li"; ?>
+        $tag        = $args["style"] === "div" ? "div" : "li";
+        $name       = trim((string) get_comment_author($comment));
+        // Ohne eigenes Profilbild steht der Anfangsbuchstabe in einem Kreis, dessen Farbton aus dem
+        // Namen folgt: Das Bild wird mit dem Standard "blank" (durchsichtig) angefragt und liegt darueber.
+        $initial    = $name !== "" ? mb_strtoupper(mb_substr($name, 0, 1)) : "?";
+        $hue        = abs(crc32(mb_strtolower($name))) % 360;
+        $post       = get_post($comment->comment_post_ID);
+        $is_author  = $post && (int) $comment->user_id > 0 && (int) $comment->user_id === (int) $post->post_author;
+        $setup      = DJS_Wallstreet_Pro_Theme_Setup::instance(); ?>
         <<?php echo $tag; ?> id="comment-<?php comment_ID(); ?>" <?php comment_class(["comment-item", empty($args["has_children"]) ? "" : "parent"]); ?>>
             <article class="comment-card">
-                <div class="comment-card__avatar">
-                    <?php echo get_avatar($comment, 56, "", "", ["class" => "comment-img"]); ?>
+                <div class="comment-card__avatar" style="--avatar-hue: <?php echo (int) $hue; ?>" data-initial="<?php echo esc_attr($initial); ?>" aria-hidden="true">
+                    <?php echo get_avatar($comment, 56, "blank", "", ["class" => "comment-img"]); ?>
                 </div>
                 <div class="comment-card__body">
                     <header class="comment-card__header">
@@ -37,11 +45,13 @@ if (!function_exists("wallstreet_comment")) {
                             <?php } else {
                                 comment_author();
                             } ?>
+                            <?php if ($is_author) { ?>
+                                <span class="comment-card__badge"><?php esc_html_e("Author", "djs-wallstreet-pro"); ?></span>
+                            <?php } ?>
                         </span>
-                        <a class="comment-card__date" href="<?php echo esc_url(get_comment_link($comment)); ?>">
-                            <time datetime="<?php comment_time("c"); ?>">
-                                <?php echo esc_html(get_comment_date(DJS_Wallstreet_Pro_Theme_Setup::instance()->get("fulldatetimeformat"), $comment)); ?>
-                            </time>
+                        <?php /* Nur das Datum; die Uhrzeit steht im Tooltip */ ?>
+                        <a class="comment-card__date" href="<?php echo esc_url(get_comment_link($comment)); ?>" title="<?php echo esc_attr(get_comment_date($setup->get("fulldatetimeformat"), $comment)); ?>">
+                            <time datetime="<?php comment_time("c"); ?>"><?php echo esc_html(get_comment_date("", $comment)); ?></time>
                         </a>
                     </header>
 
@@ -51,16 +61,18 @@ if (!function_exists("wallstreet_comment")) {
 
                     <div class="comment-content entry-content"><?php comment_text(); ?></div>
 
-                    <footer class="comment-card__actions">
-                        <?php if (comments_open()) {
-                            comment_reply_link(array_merge($args, [
-                                "reply_text" => '<span class="material-icons" aria-hidden="true">reply</span>' . esc_html__("Reply", "djs-wallstreet-pro"),
-                                "depth"      => $depth,
-                                "max_depth"  => $args["max_depth"],
-                            ]));
-                        }
-                        edit_comment_link(esc_html__("Edit", "djs-wallstreet-pro"), '<span class="edit-link">', "</span>"); ?>
-                    </footer>
+                    <?php // Ohne Antworten-/Bearbeiten-Link keine leere Fusszeile
+                    $actions = comments_open() ? (string) get_comment_reply_link(array_merge($args, [
+                        "reply_text" => '<span class="material-icons" aria-hidden="true">reply</span>' . esc_html__("Reply", "djs-wallstreet-pro"),
+                        "depth"      => $depth,
+                        "max_depth"  => $args["max_depth"],
+                    ]), $comment) : "";
+                    if (current_user_can("edit_comment", $comment->comment_ID)) {
+                        $actions .= '<span class="edit-link"><a class="comment-edit-link" href="' . esc_url((string) get_edit_comment_link($comment)) . '">' . esc_html__("Edit", "djs-wallstreet-pro") . "</a></span>";
+                    }
+                    if ($actions !== "") { ?>
+                        <footer class="comment-card__actions"><?php echo $actions; ?></footer>
+                    <?php } ?>
                 </div>
             </article>
         <?php
@@ -71,17 +83,22 @@ if (!function_exists("wallstreet_comment")) {
 // Nichts zu zeigen (keine Kommentare, Kommentare geschlossen): keine leere Huelle ausgeben - sie
 // erzeugte in der Spalte einen doppelten Abstand vor dem naechsten Block (Fuellflaeche)
 $closed_note = !comments_open() && get_comments_number() && post_type_supports(get_post_type(), "comments");
-if (!have_comments() && !comments_open() && !$closed_note) {
+if (!have_comments() && !comments_open()) {
     return;
 } ?>
 
 <section id="comments" class="comments-area">
     <?php if (have_comments()) { ?>
         <div class="comment-section surface-card">
-            <h2 class="comments-title comment-title">
-                <span class="material-icons" aria-hidden="true">forum</span>
-                <?php comments_number(esc_html__("No comments so far", "djs-wallstreet-pro"), esc_html__("1 comment so far", "djs-wallstreet-pro"), esc_html__("% comments so far", "djs-wallstreet-pro")); ?>
-            </h2>
+            <div class="comments-head">
+                <h2 class="comments-title comment-title">
+                    <span class="material-icons" aria-hidden="true">forum</span>
+                    <?php comments_number(esc_html__("No comments so far", "djs-wallstreet-pro"), esc_html__("1 comment so far", "djs-wallstreet-pro"), esc_html__("% comments so far", "djs-wallstreet-pro")); ?>
+                </h2>
+                <?php if (comments_open()) { ?>
+                    <a class="comments-head__write" href="#respond"><span class="material-icons" aria-hidden="true">edit</span><?php esc_html_e("Write a comment", "djs-wallstreet-pro"); ?></a>
+                <?php } ?>
+            </div>
             <ol class="comment-list">
                 <?php wp_list_comments(["callback" => "wallstreet_comment", "style" => "ol", "avatar_size" => 56]); ?>
             </ol>
@@ -91,11 +108,10 @@ if (!have_comments() && !comments_open() && !$closed_note) {
                 "next_text" => esc_html__("Newer Comments →", "djs-wallstreet-pro"),
                 "class"     => "comment-pagination",
             ]); ?>
+            <?php if ($closed_note) { /* dezenter Hinweis am Ende der Liste statt einer eigenen Flaeche */ ?>
+                <p class="comments-closed"><span class="material-icons" aria-hidden="true">lock</span><?php esc_html_e("Comments are closed.", "djs-wallstreet-pro"); ?></p>
+            <?php } ?>
         </div>
-    <?php } ?>
-
-    <?php if ($closed_note) { ?>
-        <p class="comments-closed surface-card"><?php esc_html_e("Comments Are Closed!!!", "djs-wallstreet-pro"); ?></p>
     <?php } ?>
 
     <?php if (comments_open()) {
@@ -122,7 +138,7 @@ if (!have_comments() && !comments_open() && !$closed_note) {
             "comment_notes_after"  => $after === "" ? "" : '<p class="comment-notes">' . wp_kses_post($after) . "</p>",
             "class_submit"         => "btn btn-primary submit",
             "id_submit"            => "blogdetail_btn",
-            "label_submit"         => esc_html__("Send Message", "djs-wallstreet-pro"),
+            "label_submit"         => esc_html__("Send comment", "djs-wallstreet-pro"),
             "submit_button"        => '<button name="%1$s" type="submit" id="%2$s" class="%3$s">%4$s</button>',
         ]);
     } ?>
