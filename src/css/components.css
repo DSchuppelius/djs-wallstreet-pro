@@ -838,6 +838,56 @@
         color: var(--primary-text);
     }
 
+    /* Kopf der Liste: Anzahl links, rechts der Sprung zum Formular */
+    .comments-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .comments-head .comments-title {
+        margin: 0;
+    }
+
+    .comments-head__write {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.875rem;
+        border: 1px solid color-mix(in oklab, var(--color-primary) 45%, transparent);
+        border-radius: 999px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .comments-head__write:is(:hover, :focus-visible) {
+        background: color-mix(in oklab, var(--color-primary) 16%, transparent);
+    }
+
+    .comments-head__write .material-icons {
+        font-size: 1.125rem;
+    }
+
+    /* Geschlossen: dezente Zeile unter der Liste */
+    .comments-closed {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 1.25rem 0 0;
+        padding-top: 1rem;
+        border-top: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+        font-size: 0.875rem;
+        color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+    }
+
+    .comments-closed .material-icons {
+        font-size: 1.125rem;
+    }
+
     .comment-reply-title small {
         margin-inline-start: auto;
         font-size: 0.8125rem;
@@ -856,6 +906,40 @@
         border-inline-start: 2px solid color-mix(in oklab, var(--color-primary) 30%, transparent);
     }
 
+    /* Ab der dritten Antwort-Ebene nicht weiter einruecken - sonst bleibt in langen Wechseln fuer
+       den Text kaum Breite. Die Antworten stehen dann buendig untereinander. */
+    .comment-list .children .children .children {
+        margin-inline-start: 0;
+        padding-inline-start: 0;
+        border-inline-start: 0;
+    }
+
+    @media (width < 40rem) {
+        .comment-list .children {
+            margin-inline-start: 0;
+            padding-inline-start: 0.625rem;
+        }
+
+        /* Schmal schon ab der zweiten Ebene buendig */
+        .comment-list .children .children {
+            padding-inline-start: 0;
+            border-inline-start: 0;
+        }
+
+        .comment-card {
+            gap: 0.625rem;
+        }
+
+        .comment-card__avatar {
+            width: 2.25rem;
+            height: 2.25rem;
+        }
+
+        .comment-card__avatar::before {
+            font-size: 1rem;
+        }
+    }
+
     .comment-item + .comment-item,
     .comment-list .children > .comment-item {
         margin-top: 1rem;
@@ -866,10 +950,41 @@
         gap: 1rem;
     }
 
-    .comment-img {
-        width: 3.5rem;
-        height: 3.5rem;
+    /* Kreis mit dem Anfangsbuchstaben; ein vorhandenes Profilbild liegt deckend darueber */
+    .comment-card__avatar {
+        position: relative;
+        flex: none;
+        width: 3rem;
+        height: 3rem;
+        overflow: hidden;
         border-radius: 999px;
+        background: oklch(52% 0.11 var(--avatar-hue, 250));
+        box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-base-content) 12%, transparent);
+    }
+
+    .comment-card__avatar::before {
+        content: attr(data-initial);
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1;
+    }
+
+    .comment-img {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 999px;
+        object-fit: cover;
+    }
+
+    .bypostauthor > .comment-card .comment-card__avatar {
+        box-shadow: 0 0 0 2px var(--color-primary);
     }
 
     .comment-card__body {
@@ -894,7 +1009,22 @@
     }
 
     .comment-card__author {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
         font-weight: 650;
+    }
+
+    .comment-card__badge {
+        padding: 0.0625rem 0.5rem;
+        border-radius: 999px;
+        background: var(--color-primary);
+        color: var(--color-primary-content);
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
     }
 
     .comment-card__date {
@@ -949,6 +1079,56 @@
         .comment-form > :is(.comment-notes, .comment-form-comment, .comment-form-url, .comment-form-cookies-consent, .form-submit, .logged-in-as, p:not(.form-field)) {
             grid-column: 1 / -1;
         }
+    }
+
+    /* Breit: Name, E-Mail und Webseite in einer Zeile */
+    @media (width >= 62rem) {
+        .comment-form {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .comment-form > p.comment-form-url {
+            grid-column: auto;
+        }
+    }
+
+    /* Haekchen-Zeilen (Datenschutz, Benachrichtigungen - teils aus Plugins mit eigenen Inline-Stilen):
+       einheitlich grosse Kaestchen in Themefarbe, Text daneben auf einer Linie */
+    .comment-form > :is(.gdpr-terms-container, .comment-subscription-form, .comment-form-cookies-consent),
+    .comment-form .gdpr-terms-container > span {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.625rem;
+        margin: 0;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+    }
+
+    .comment-form .gdpr-terms-container > span {
+        flex-wrap: wrap;
+        gap: 0 0.3em;
+    }
+
+    .comment-form .gdpr-terms-container > span > input {
+        margin-inline-end: 0.325rem;
+    }
+
+    .comment-form input[type="checkbox"] {
+        flex: none;
+        width: 1.125rem !important;
+        height: 1.125rem;
+        margin: 0.0625rem 0 0;
+        appearance: auto !important;
+        accent-color: var(--color-primary);
+    }
+
+    .comment-form > .comment-subscription-form + .comment-subscription-form {
+        margin-top: -0.375rem;
+    }
+
+    .comment-form > .form-submit {
+        display: flex;
+        justify-content: flex-end;
     }
 
     .comment-notes {

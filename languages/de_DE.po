@@ -151,7 +151,7 @@ msgstr "E-Mail"
 
 #: comments.php:109
 msgid "Leave your message"
-msgstr "Schreibe eine Nachricht"
+msgstr "Dein Kommentar"
 
 #: comments.php:110
 msgid "Logged in as"
@@ -175,12 +175,12 @@ msgstr "Bitte beachten:"
 
 #: comments.php:117
 msgid "Leave a Reply"
-msgstr "Schreiben Sie einen Kommentar"
+msgstr "Schreib einen Kommentar"
 
 #: comments.php:118
 #, php-format
 msgid "Leave a Reply to %s"
-msgstr "Schreiben Sie einen Kommentar zu %s"
+msgstr "Antwort an %s"
 
 #: functions.php:29
 msgid "To use the theme \"DJS-Wallstreet-Pro\" download the plugin DJS-Wallstreet-Pro Core"
@@ -2566,3 +2566,19 @@ msgstr "Rechner und Generatoren stehen in der %s."
 #: template-parts/tool/archive.php
 msgid "Reference tables are in the %s."
 msgstr "Nachschlagetabellen stehen in der %s."
+
+#: comments.php
+msgid "Author"
+msgstr "Autor"
+
+#: comments.php
+msgid "Write a comment"
+msgstr "Kommentar schreiben"
+
+#: comments.php
+msgid "Comments are closed."
+msgstr "Die Kommentare sind geschlossen."
+
+#: comments.php
+msgid "Send comment"
+msgstr "Kommentar senden"

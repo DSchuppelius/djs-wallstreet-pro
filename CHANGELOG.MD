@@ -1,5 +1,18 @@
 ### Versionhistory
 
+#### Version 3.2.1:
+
+    1. Comments (posts, pages and tools)
+       1. Without a profile picture the first letter of the name is shown in a colored circle
+       2. Replies of the author of the post carry an "Author" badge
+       3. Date without the time (the time is in the tooltip)
+       4. Long threads: from the third reply level on no further indentation, on narrow screens
+          from the second
+       5. "Comments are closed" as a quiet line below the list instead of a panel of its own
+       6. Head of the list with a link to the form when comments are open
+       7. Form: name, email and website in one row on wide screens, check boxes of the same size
+          on one line with their text, send button on the right
+
 #### Version 3.2.0:
 
     1. Toolbox / Databox
