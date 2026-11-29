@@ -8,7 +8,7 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
 
-class theme_home_customizer extends Theme_Customizer {
+class theme_home_customizer extends DJS_Theme_Customizer {
 
     public function __construct() {
         parent::__construct();
@@ -76,55 +76,24 @@ class theme_home_customizer extends Theme_Customizer {
             ])
         );
 
-        $wp_customize->add_setting($this->theme_options_name . "[webrit_custom_css]", [
-            "default" => "",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-        $wp_customize->add_control($this->theme_options_name . "[webrit_custom_css]", [
-            "label" => esc_html__("Custom CSS", "djs-wallstreet-pro"),
-            "section" => "custom_css",
-            "type" => "textarea",
-            "priority" => 100,
-        ]);
-
         // Meta-Beschreibung der Startseite (Kernbereich "Homepage-Einstellungen")
-        $wp_customize->add_setting($this->theme_options_name . "[home_meta_description]", [
-            "default" => "",
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_textarea_field",
-            "type" => "option",
-        ]);
-        $wp_customize->add_control($this->theme_options_name . "[home_meta_description]", [
+        $this->option($wp_customize, "home_meta_description", "", [
             "label" => esc_html__("Meta description of the home page", "djs-wallstreet-pro"),
             "description" => esc_html__("Shown by search engines below the title, up to 155 characters. Empty: site title and tagline.", "djs-wallstreet-pro"),
             "section" => "static_front_page",
             "type" => "textarea",
-        ]);
+        ], ["sanitize_callback" => "sanitize_textarea_field"]);
 
         // Seite, deren Inhalt der Startseiten-Abschnitt "content" ausgibt (Reihenfolge: Layout-Manager)
-        $wp_customize->add_setting($this->theme_options_name . "[home_content_page]", [
-            "default" => 0,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "absint",
-            "type" => "option",
-        ]);
-        $wp_customize->add_control($this->theme_options_name . "[home_content_page]", [
+        $this->option($wp_customize, "home_content_page", 0, [
             "label" => esc_html__("Page for the content section", "djs-wallstreet-pro"),
             "description" => esc_html__("The content of this page is shown in the home page section named content. Enable and position the section in the theme layout manager.", "djs-wallstreet-pro"),
             "section" => "static_front_page",
             "type" => "dropdown-pages",
             "allow_addition" => true,
-        ]);
+        ], ["sanitize_callback" => "absint"]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[home_blog_same_height]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-        $wp_customize->add_control($this->theme_options_name . "[home_blog_same_height]", [
+        $this->option($wp_customize, "home_blog_same_height", false, [
             "label" => esc_html__("Same height for home blogview", "djs-wallstreet-pro"),
             "section" => "custom_css",
             "type" => "checkbox",
@@ -132,52 +101,28 @@ class theme_home_customizer extends Theme_Customizer {
         ]);
 
         //Text logo
-        $wp_customize->add_setting($this->theme_options_name . "[contact_header_settings]", [
-            "default" => true,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[contact_header_settings]", [
+        $this->option($wp_customize, "contact_header_settings", true, [
             "type" => "checkbox",
             "label" => esc_html__("Enable/Disable contact header", "djs-wallstreet-pro"),
             "section" => "header_contact",
             "priority" => 500,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[contact_header_contact_settings]", [
-            "default" => "+49-123-456-78-901",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[contact_header_contact_settings]", [
+        $this->option($wp_customize, "contact_header_contact_settings", "+49-123-456-78-901", [
             "type" => "text",
             "label" => esc_html__("Header contact info", "djs-wallstreet-pro"),
             "section" => "header_contact",
             "priority" => 500,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[contact_header_email_settings]", [
-            "default" => "info@schuppelius.org",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[contact_header_email_settings]", [
+        $this->option($wp_customize, "contact_header_email_settings", "info@schuppelius.org", [
             "type" => "text",
             "label" => esc_html__("Header email info", "djs-wallstreet-pro"),
             "section" => "header_contact",
             "priority" => 500,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[header_presets_stlyle]", [
-            "default" => 1,
-            "type" => "option",
-            "sanitize_callback" => "sanitize_text_field",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[header_presets_stlyle]", [
+        $this->option($wp_customize, "header_presets_stlyle", 1, [
             "type" => "select",
             "label" => esc_html__("Select header preset style", "djs-wallstreet-pro"),
             "section" => "header_presets",
@@ -192,13 +137,7 @@ class theme_home_customizer extends Theme_Customizer {
         ]);
 
         //Search Enable Search button
-        $wp_customize->add_setting($this->theme_options_name . "[enable_search_btn]", [
-            "default" => true,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[enable_search_btn]", [
+        $this->option($wp_customize, "enable_search_btn", true, [
             "type" => "checkbox",
             "label" => esc_html__("Enable/Disable Search Icon", "djs-wallstreet-pro"),
             "section" => "header_presets",
@@ -206,13 +145,7 @@ class theme_home_customizer extends Theme_Customizer {
         ]);
 
         //SEARCH EFFECT OR STYLES
-        $wp_customize->add_setting($this->theme_options_name . "[search_effect_style_setting]", [
-            "default" => "toogle",
-            "type" => "option",
-            "sanitize_callback" => "sanitize_text_field",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[search_effect_style_setting]", [
+        $this->option($wp_customize, "search_effect_style_setting", "toogle", [
             "label" => esc_html__("Choose Position", "djs-wallstreet-pro"),
             "section" => "header_presets",
             "type" => "select",

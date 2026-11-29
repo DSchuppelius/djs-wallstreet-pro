@@ -8,7 +8,7 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
 
-class theme_global_customizer extends Theme_Customizer {
+class theme_global_customizer extends DJS_Theme_Customizer {
 
     public function __construct() {
         parent::__construct();
@@ -45,196 +45,98 @@ class theme_global_customizer extends Theme_Customizer {
 
 
     public function customize_register_settings_and_controls($wp_customize) {
-        $wp_customize->add_setting($this->theme_options_name . "[webrit_custom_css]", [
-            "default" => "",
-            "capability" => "unfiltered_html",
-            "sanitize_callback" => "wp_strip_all_tags",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[webrit_custom_css]", [
+        $this->option($wp_customize, "webrit_custom_css", "", [
             "label" => esc_html__("Additional CSS", "djs-wallstreet-pro"),
             "description" => esc_html__("Is written directly into a style tag in the footer - without the surrounding style tag.", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "textarea",
-        ]);
+        ], ["capability" => "unfiltered_html", "sanitize_callback" => "wp_strip_all_tags"]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[google_analytics]", [
-            "default" => "",
-            "capability" => "unfiltered_html",
-            "sanitize_callback" => "wp_strip_all_tags",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[google_analytics]", [
+        $this->option($wp_customize, "google_analytics", "", [
             "label" => esc_html__("Analytics code", "djs-wallstreet-pro"),
             "description" => esc_html__("JavaScript for the footer - without the surrounding script tag.", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "textarea",
-        ]);
+        ], ["capability" => "unfiltered_html", "sanitize_callback" => "wp_strip_all_tags"]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[yearformat]", [
-            "default" => esc_html__("Y", "djs-wallstreet-pro"),
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[yearformat]", [
+        $this->option($wp_customize, "yearformat", esc_html__("Y", "djs-wallstreet-pro"), [
             "label" => esc_html__("Year dateformat", "djs-wallstreet-pro"),
             "section" => "wallstreet_datetime_section",
             "type" => "text",
             "priority" => 100,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[monthyearformat]", [
-            "default" => esc_html__("F Y", "djs-wallstreet-pro"),
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[monthyearformat]", [
+        $this->option($wp_customize, "monthyearformat", esc_html__("F Y", "djs-wallstreet-pro"), [
             "label" => esc_html__("Month/Year dateformat", "djs-wallstreet-pro"),
             "section" => "wallstreet_datetime_section",
             "type" => "text",
             "priority" => 100,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[fulldateformat]", [
-            "default" => esc_html__("jS F Y", "djs-wallstreet-pro"),
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[fulldateformat]", [
+        $this->option($wp_customize, "fulldateformat", esc_html__("jS F Y", "djs-wallstreet-pro"), [
             "label" => esc_html__("Full dateformat", "djs-wallstreet-pro"),
             "section" => "wallstreet_datetime_section",
             "type" => "text",
             "priority" => 100,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[fulldatetimeformat]", [
-            "default" => esc_html__("jS F Y - h:i a", "djs-wallstreet-pro"),
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[fulldatetimeformat]", [
+        $this->option($wp_customize, "fulldatetimeformat", esc_html__("jS F Y - h:i a", "djs-wallstreet-pro"), [
             "label" => esc_html__("Full datetimeformat", "djs-wallstreet-pro"),
             "section" => "wallstreet_datetime_section",
             "type" => "text",
             "priority" => 100,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[technicalfulldatetimeformat]", [
-            "default" => esc_html__("Y-m-d\TH:i:sP", "djs-wallstreet-pro"),
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[technicalfulldatetimeformat]", [
+        $this->option($wp_customize, "technicalfulldatetimeformat", esc_html__("Y-m-d\TH:i:sP", "djs-wallstreet-pro"), [
             "label" => esc_html__("Technical full datetimeformat", "djs-wallstreet-pro"),
             "section" => "wallstreet_datetime_section",
             "type" => "text",
             "priority" => 100,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[a_underlined]", [
-            "default" => true,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_boolean_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[a_underlined]", [
+        $this->option($wp_customize, "a_underlined", true, [
             "label" => esc_html__("Enable underline in links", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "checkbox",
             "priority" => 100,
-        ]);
+        ], ["sanitize_callback" => "sanitize_boolean_field"]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[a_mark_targets]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_boolean_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[a_mark_targets]", [
+        $this->option($wp_customize, "a_mark_targets", false, [
             "label" => esc_html__("Mark blank targets in links", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "checkbox",
             "priority" => 100,
-        ]);
+        ], ["sanitize_callback" => "sanitize_boolean_field"]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[scroll_to_top_enabled]", [
-            "default" => true,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[scroll_to_top_enabled]", [
+        $this->option($wp_customize, "scroll_to_top_enabled", true, [
             "label" => esc_html__("Enable Scroll To Top Setting", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "checkbox",
             "priority" => 100,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[scrollbar_always_enabled]", [
-            "default" => true,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[scrollbar_always_enabled]", [
+        $this->option($wp_customize, "scrollbar_always_enabled", true, [
             "label" => esc_html__("Always show the scrollbar (the layout does not jump between short and long pages)", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "checkbox",
             "priority" => 100,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[contextmenu_enabled]", [
-            "default" => true,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[contextmenu_enabled]", [
+        $this->option($wp_customize, "contextmenu_enabled", true, [
             "label" => esc_html__("Enable Contextmenu", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "checkbox",
             "priority" => 10,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[fixedheader_enabled]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[fixedheader_enabled]", [
+        $this->option($wp_customize, "fixedheader_enabled", false, [
             "label" => esc_html__("Fixed header", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "checkbox",
             "priority" => 10,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[fixedfooter_enabled]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[fixedfooter_enabled]", [
+        $this->option($wp_customize, "fixedfooter_enabled", false, [
             "label" => esc_html__("Fixed footer", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "checkbox",
@@ -242,13 +144,7 @@ class theme_global_customizer extends Theme_Customizer {
         ]);
 
         //Parallax Background
-        $wp_customize->add_setting($this->theme_options_name . "[parallaxbackground_enabled]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-        $wp_customize->add_control($this->theme_options_name . "[parallaxbackground_enabled]", [
+        $this->option($wp_customize, "parallaxbackground_enabled", false, [
             "label" => esc_html__("Enable Parallax Background", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "checkbox",
@@ -256,96 +152,49 @@ class theme_global_customizer extends Theme_Customizer {
         ]);
 
         //Parallax Header
-        $wp_customize->add_setting($this->theme_options_name . "[parallaxheader_enabled]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-        $wp_customize->add_control($this->theme_options_name . "[parallaxheader_enabled]", [
+        $this->option($wp_customize, "parallaxheader_enabled", false, [
             "label" => esc_html__("Enable Parallax Header", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "checkbox",
             "priority" => 220,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[bigborder]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[bigborder]", [
+        $this->option($wp_customize, "bigborder", false, [
             "type" => "checkbox",
             "label" => esc_html__("Enable Big Border", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "priority" => 300,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[page_fader_enabled]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[page_fader_enabled]", [
+        $this->option($wp_customize, "page_fader_enabled", false, [
             "type" => "checkbox",
             "label" => esc_html__("Enable Fader on Pageload", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "priority" => 400,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[addframe]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[addframe]", [
+        $this->option($wp_customize, "addframe", false, [
             "type" => "checkbox",
             "label" => esc_html__("Enable frame on pages", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "priority" => 500,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[addflexelements]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[addflexelements]", [
+        $this->option($wp_customize, "addflexelements", false, [
             "type" => "checkbox",
             "label" => esc_html__("Add filling elements to pages", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "priority" => 500,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[flexelements]", [
-            "default" => false,
-            "capability" => "edit_theme_options",
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[flexelements]", [
+        $this->option($wp_customize, "flexelements", false, [
             "type" => "checkbox",
             "label" => esc_html__("fill existing elements on pages", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "priority" => 500,
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[breadcrumbposition]", [
-            "default" => 0,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[breadcrumbposition]", [
+        $this->option($wp_customize, "breadcrumbposition", 0, [
             "label" => esc_html__("Custom breadcrumb position", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "number",
@@ -355,16 +204,9 @@ class theme_global_customizer extends Theme_Customizer {
                 "max" => "250",
             ],
             "priority" => 600,
-            "sanitize_callback" => "sanitize_text_field",
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[contentposition]", [
-            "default" => 0,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[contentposition]", [
+        $this->option($wp_customize, "contentposition", 0, [
             "label" => esc_html__("Custom content position", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "number",
@@ -374,110 +216,31 @@ class theme_global_customizer extends Theme_Customizer {
                 "max" => "380",
             ],
             "priority" => 600,
-            "sanitize_callback" => "sanitize_text_field",
         ]);
 
-        //rellax
-        $wp_customize->add_setting($this->theme_options_name . "[data_rellax_speed_social_contact_header]", [
-            "default" => 0,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
+        // Rellax: Geschwindigkeit je Ebene (0 = aus) - [Beschriftung, Minimum, Maximum]
+        $rellax_layers = [
+            "social_contact_header" => [esc_html__("Rellax Speed (Social Contact Header)", "djs-wallstreet-pro"), "-5", "20"],
+            "header" => [esc_html__("Rellax Speed (Header)", "djs-wallstreet-pro"), "-5", "20"],
+            "slider" => [esc_html__("Rellax Speed (Homepage Slider)", "djs-wallstreet-pro"), "-5", "20"],
+            "breadcrumbs" => [esc_html__("Rellax Speed (Breadcrumbs)", "djs-wallstreet-pro"), "-5", "20"],
+            "banner" => [esc_html__("Rellax Speed (Site Banner)", "djs-wallstreet-pro"), "0", "10"],
+        ];
+        foreach ($rellax_layers as $layer => [$label, $min, $max]) {
+            $this->option($wp_customize, "data_rellax_speed_" . $layer, 0, [
+                "label" => $label,
+                "section" => "themeoptions_section_settings",
+                "type" => "number",
+                "input_attrs" => [
+                    "min" => $min,
+                    "step" => "1",
+                    "max" => $max,
+                ],
+                "priority" => 650,
+            ]);
+        }
 
-        $wp_customize->add_control($this->theme_options_name . "[data_rellax_speed_social_contact_header]", [
-            "label" => esc_html__("Rellax Speed (Social Contact Header)", "djs-wallstreet-pro"),
-            "section" => "themeoptions_section_settings",
-            "type" => "number",
-            "input_attrs" => [
-                "min" => "-5",
-                "step" => "1",
-                "max" => "20",
-            ],
-            "priority" => 650,
-            "sanitize_callback" => "sanitize_text_field",
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[data_rellax_speed_header]", [
-            "default" => 0,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[data_rellax_speed_header]", [
-            "label" => esc_html__("Rellax Speed (Header)", "djs-wallstreet-pro"),
-            "section" => "themeoptions_section_settings",
-            "type" => "number",
-            "input_attrs" => [
-                "min" => "-5",
-                "step" => "1",
-                "max" => "20",
-            ],
-            "priority" => 650,
-            "sanitize_callback" => "sanitize_text_field",
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[data_rellax_speed_slider]", [
-            "default" => 0,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[data_rellax_speed_slider]", [
-            "label" => esc_html__("Rellax Speed (Homepage Slider)", "djs-wallstreet-pro"),
-            "section" => "themeoptions_section_settings",
-            "type" => "number",
-            "input_attrs" => [
-                "min" => "-5",
-                "step" => "1",
-                "max" => "20",
-            ],
-            "priority" => 650,
-            "sanitize_callback" => "sanitize_text_field",
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[data_rellax_speed_breadcrumbs]", [
-            "default" => 0,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[data_rellax_speed_breadcrumbs]", [
-            "label" => esc_html__("Rellax Speed (Breadcrumbs)", "djs-wallstreet-pro"),
-            "section" => "themeoptions_section_settings",
-            "type" => "number",
-            "input_attrs" => [
-                "min" => "-5",
-                "step" => "1",
-                "max" => "20",
-            ],
-            "priority" => 650,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[data_rellax_speed_banner]", [
-            "default" => 0,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[data_rellax_speed_banner]", [
-            "label" => esc_html__("Rellax Speed (Site Banner)", "djs-wallstreet-pro"),
-            "section" => "themeoptions_section_settings",
-            "type" => "number",
-            "input_attrs" => [
-                "min" => "0",
-                "step" => "1",
-                "max" => "10",
-            ],
-            "priority" => 650,
-        ]);
-
-        $wp_customize->add_setting($this->theme_options_name . "[border_base]", [
-            "default" => 20,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[border_base]", [
+        $this->option($wp_customize, "border_base", 20, [
             "label" => esc_html__("Base border-radius", "djs-wallstreet-pro"),
             "section" => "themecorner_section_settings",
             "type" => "number",
@@ -487,16 +250,9 @@ class theme_global_customizer extends Theme_Customizer {
                 "max" => "100",
             ],
             "priority" => 600,
-            "sanitize_callback" => "sanitize_text_field",
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[border_bigbase]", [
-            "default" => 40,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[border_bigbase]", [
+        $this->option($wp_customize, "border_bigbase", 40, [
             "label" => esc_html__("Big border-radius", "djs-wallstreet-pro"),
             "section" => "themecorner_section_settings",
             "type" => "number",
@@ -506,16 +262,9 @@ class theme_global_customizer extends Theme_Customizer {
                 "max" => "100",
             ],
             "priority" => 600,
-            "sanitize_callback" => "sanitize_text_field",
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[border_smallbase]", [
-            "default" => 10,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[border_smallbase]", [
+        $this->option($wp_customize, "border_smallbase", 10, [
             "label" => esc_html__("Small border-radius", "djs-wallstreet-pro"),
             "section" => "themecorner_section_settings",
             "type" => "number",
@@ -525,16 +274,9 @@ class theme_global_customizer extends Theme_Customizer {
                 "max" => "100",
             ],
             "priority" => 600,
-            "sanitize_callback" => "sanitize_text_field",
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[border_verysmallbase]", [
-            "default" => 5,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[border_verysmallbase]", [
+        $this->option($wp_customize, "border_verysmallbase", 5, [
             "label" => esc_html__("Very small border-radius", "djs-wallstreet-pro"),
             "section" => "themecorner_section_settings",
             "type" => "number",
@@ -544,16 +286,9 @@ class theme_global_customizer extends Theme_Customizer {
                 "max" => "100",
             ],
             "priority" => 600,
-            "sanitize_callback" => "sanitize_text_field",
         ]);
 
-        $wp_customize->add_setting($this->theme_options_name . "[input_base]", [
-            "default" => 0.25,
-            "sanitize_callback" => "sanitize_text_field",
-            "type" => "option",
-        ]);
-
-        $wp_customize->add_control($this->theme_options_name . "[input_base]", [
+        $this->option($wp_customize, "input_base", 0.25, [
             "label" => esc_html__("Button border-radius", "djs-wallstreet-pro"),
             "section" => "themecorner_section_settings",
             "type" => "number",
@@ -563,7 +298,6 @@ class theme_global_customizer extends Theme_Customizer {
                 "max" => "10",
             ],
             "priority" => 600,
-            "sanitize_callback" => "sanitize_text_field",
         ]);
     }
 }

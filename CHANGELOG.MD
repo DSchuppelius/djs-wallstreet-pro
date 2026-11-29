@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.9.3:
+
+    1. Customizer code condensed (about 2960 -> 1700 lines): one helper registers a theme option
+       together with its control. Options registered twice were removed (font style, "Remove
+       GoogleFonts", and a "Custom CSS" field that the global one always replaced). No change
+       to option names, defaults, order or behaviour
+
 #### Version 3.9.2:
 
     1. Stylesheets of the theme (Font Awesome, v4 shims, icon and site fonts, WooCommerce, admin)
