@@ -26,7 +26,7 @@ $icon    = $tool["icon"] !== "" ? $tool["icon"] : ($tool["kind"] === DJS_TOOL_KI
 $host    = djs_tool_link_host((string) $tool["url"]);
 $search  = mb_strtolower(implode(" ", array_filter([$tool["title"], $tool["text"], $tool["area"]["name"] ?? "", $tool["sub"]["name"] ?? "", $host]))); ?>
 
-<article class="tool-card surface-card reveal<?php echo $image !== "" ? " tool-card--image" : ""; ?>" style="--i: <?php echo $index % 8; ?>" data-tool-card data-search="<?php echo esc_attr($search); ?>">
+<article class="tool-card surface-card reveal<?php echo $image !== "" ? " tool-card--image" : ""; ?>" style="--i: <?php echo $index % 8; ?>" data-tool-card data-tool-item data-search="<?php echo esc_attr($search); ?>">
     <div class="tool-card__media" aria-hidden="true">
         <?php if ($image !== "") { ?>
             <img class="tool-card__img" src="<?php echo esc_url($image); ?>" alt="" loading="lazy" decoding="async">

@@ -99,13 +99,18 @@ $effect = $pt->get("animation") === "fade" ? "fade" : "slide"; ?>
                                  gezeigten Slide. Ohne JavaScript greift das <noscript>-Bild. */
                         $img = "";
                         if (!empty($slide["image"])) {
-                            $img = wp_get_attachment_image($slide["image"], "bigbanner-thumb", false, [
+                            djs_hero_ensure_sizes((int) $slide["image"]);
+                            /* sizes: Das Bild fuellt die Slide (object-fit: cover) und ist dadurch breiter als der
+                               Bildschirm - ab ca. 835px rund 2010px (Slide 750px hoch, Bild 2144:800). Auf Telefonen
+                               reicht die 1608er Fassung (immer noch ueber 1,3-fache Pixeldichte). "auto" (setzt
+                               WordPress bei loading="lazy") wuerde mit der Elementbreite rechnen und zu klein waehlen. */
+                            $img = str_replace('sizes="auto, ', 'sizes="', wp_get_attachment_image($slide["image"], "bigbanner-thumb", false, [
                                 "class"         => "hero-slide__img",
                                 "alt"           => "",
-                                "sizes"         => "100vw",
+                                "sizes"         => "(max-width: 480px) 536px, 2010px",
                                 "loading"       => $i === 0 ? "eager" : "lazy",
                                 "fetchpriority" => $i === 0 ? "high" : "auto",
-                            ]);
+                            ]));
                         } elseif (!empty($slide["image_url"])) {
                             $img = '<img class="hero-slide__img" src="' . esc_url($slide["image_url"]) . '" alt="" ' . ($i ? 'loading="lazy"' : 'fetchpriority="high"') . ">";
                         }

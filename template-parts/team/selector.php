@@ -19,6 +19,9 @@ $templates = ["template-parts/index/index", "banner"];
 
 get_template_parts($templates, true);
 
+// Hauptinhalt als Landmark (Screenreader, "Zum Inhalt springen")
+echo '<main id="main">';
+
 if ($current_setup_posttypes->get("team_template_team_section_show_hide") == true) {
     $variant = (int) ltrim(filter_var(basename($template), FILTER_SANITIZE_NUMBER_INT), "-");
     get_template_part("template-parts/team/team", $variant, ["variant" => $variant]);
@@ -31,5 +34,6 @@ if ($current_setup_posttypes->get("team_template_feature_section_show_hide") == 
 if ($current_setup_posttypes->get("team_template_client_section_show_hide") == true) {
     get_template_part("template-parts/index/index", "client");
 }
+echo '</main>';
 
 get_footer();

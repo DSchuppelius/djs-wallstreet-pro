@@ -19,6 +19,9 @@ $templates = ["template-parts/index/index", "banner"];
 
 get_template_parts($templates, true);
 
+// Hauptinhalt als Landmark (Screenreader, "Zum Inhalt springen")
+echo '<main id="main">';
+
 if ($current_setup_posttypes->get("testimonial_template_cta_section_show_hide") == true) {
     get_template_part("template-parts/testimonial/calltoaction_title");
 }
@@ -31,5 +34,6 @@ if ($current_setup_posttypes->get("testimonial_template_testimonial_section_show
 if ($current_setup_posttypes->get("testimonial_template_client_section_show_hide") == true) {
     get_template_part("template-parts/index/index", "client");
 }
+echo '</main>';
 
 get_footer();

@@ -69,7 +69,7 @@ if ($tab === "" || !in_array($tab, $slugs, true)) {
     $tab = $slugs[0] ?? "";
 } ?>
 
-<div class="page-shell site-wrap portfolio portfoliocat">
+<main id="main" class="page-shell site-wrap portfolio portfoliocat">
     <?php djs_section_heading($pt->get("two_thre_four_col_port_tem_title"), $pt->get("two_thre_four_col_port_tem_desc")); ?>
 
     <?php if (count($terms) > 1) { ?>
@@ -110,4 +110,4 @@ if ($tab === "" || !in_array($tab, $slugs, true)) {
     <?php if (!$terms) {
         get_template_part("template-parts/content/content", "none");
     } ?>
-</div>
+</main>

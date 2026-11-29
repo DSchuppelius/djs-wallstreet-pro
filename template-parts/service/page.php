@@ -20,6 +20,7 @@ $all   = djs_service_items(-1);
 $first = array_slice($all, 0, 3);
 $rest  = array_slice($all, 3); ?>
 
+<main id="main">
 <div class="page-shell site-wrap service-page service-page--v<?php echo $variant; ?>">
     <?php while (have_posts()) {
         the_post();
@@ -41,6 +42,7 @@ if ($pt->get("other_service_section_enabled") && $rest) { ?>
         <?php djs_section_heading($pt->get("other_service_title"), $pt->get("other_service_description")); ?>
         <?php get_template_part("template-parts/service/grid", null, ["items" => $rest, "variant" => $variant, "hover" => true]); ?>
     </section>
-<?php }
+<?php } ?>
+</main>
 
-get_footer();
+<?php get_footer();

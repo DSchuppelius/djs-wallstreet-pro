@@ -1,0 +1,60 @@
+<?php
+/*
+ * Created on   : Sun Nov 29 2026
+ * Author       : Daniel Jörg Schuppelius
+ * Author Uri   : https://schuppelius.org
+ * Filename     : single.php
+ * License      : GNU General Public License v3 or later
+ * License Uri  : http://www.gnu.org/licenses/gpl.html
+ *
+ * Einzelnes Tool (zwischen get_header und get_footer). $args: layout
+ *   full     volle Breite, kein Datum - wie das Seitentemplate "Page Full Width (without date)",
+ *            das die Rechner frueher als Seiten nutzten
+ *   sidebar  mit der Sidebar der Seite
+ *   narrow   schmale, mittige Spalte fuer kleine Rechner und Texte
+ *   bare     ohne Innenabstand: der Inhalt (eingebettete Anwendung, breite Tabelle) fuellt die Flaeche
+ * Ohne Angabe gilt Toolbox > Einstellungen; je Tool waehlbar ueber die Templates "Tool: ..."
+ * (template-single/tool-*.php). Darunter weitere Tools aus demselben Bereich (der Bereich selbst
+ * steht in den Brotkruemeln). Autor und Datum unter dem Inhalt nur, wenn es in den
+ * Toolbox-Einstellungen eingeschaltet ist (siehe djs_show_post_meta).
+ */
+
+$layout = djs_tool_style("single", (string) ($args["layout"] ?? ""));
+
+get_template_part("template-parts/index/index", "banner");
+
+djs_layout_start([
+    "sidebar" => $layout === "sidebar" ? "right" : "none",
+    "class"   => ($layout === "sidebar" ? "" : "page-full-width ") . "tool-detail tool-detail--" . $layout,
+]);
+
+while (have_posts()) {
+    the_post();
+
+    $tool_id = get_the_ID();
+    $kind    = djs_tool_kind($tool_id);
+    $path    = djs_tools_area_path($tool_id);
+
+    get_template_part("template-parts/content/content", "complete");
+
+    $related = djs_tools_related($tool_id, 4);
+    if ($related && $path) { ?>
+        <section class="tool-related surface-card" aria-labelledby="tool-related-title">
+            <h2 class="tool-related__title" id="tool-related-title"><?php
+                /* translators: %s: name of a tool area, e.g. "Netzwerk" */
+                echo esc_html(sprintf(__("More from %s", "djs-wallstreet-pro"), $path[0]["name"])); ?></h2>
+            <div class="card-grid card-grid--4 tool-grid">
+                <?php foreach ($related as $i => $tool) {
+                    get_template_part("template-parts/tool/card", null, ["tool" => $tool, "index" => $i, "area" => false]);
+                } ?>
+            </div>
+            <?php /* Wie unter den anderen Kachel-Abschnitten: der Theme-Button zur Gesamtansicht */
+            /* translators: %s: name of a tool area, e.g. "Netzwerk" */
+            the_show_all(djs_tool_archive_url($kind, $path[0]["slug"]), sprintf(__("All in %s", "djs-wallstreet-pro"), $path[0]["name"]), false, "project"); ?>
+        </section>
+    <?php }
+
+    comments_template("", true);
+}
+
+djs_layout_end();

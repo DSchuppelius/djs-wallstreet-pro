@@ -2590,3 +2590,51 @@ msgstr "Ähnliche Tools"
 #: functions/content/content.php
 msgid "Similar posts"
 msgstr "Ähnliche Beiträge"
+
+#: functions/theme/tools.php
+msgid "Toolbox on this page"
+msgstr "Toolbox auf dieser Seite"
+
+#: functions/theme/tools.php
+msgid "Applies to the page templates \"Tools: list\", \"Tools: tiles\" and \"Tools: tabs\"."
+msgstr "Gilt für die Seitentemplates „Tools: Liste“, „Tools: Kacheln“ und „Tools: Reiter“."
+
+#: functions/theme/tools.php
+msgid "Show"
+msgstr "Anzeigen"
+
+#: functions/theme/tools.php
+msgid "Area"
+msgstr "Bereich"
+
+#: functions/theme/tools.php
+msgid "All areas"
+msgstr "Alle Bereiche"
+
+#: functions/theme/tools.php
+msgid "Tools: list"
+msgstr "Tools: Liste"
+
+#: functions/theme/tools.php
+msgid "Tools: tiles"
+msgstr "Tools: Kacheln"
+
+#: functions/theme/tools.php
+msgid "Tools: tabs"
+msgstr "Tools: Reiter"
+
+#: functions/theme/tools.php
+msgid "Tool: full width"
+msgstr "Tool: volle Breite"
+
+#: functions/theme/tools.php
+msgid "Tool: with sidebar"
+msgstr "Tool: mit Sidebar"
+
+#: functions/theme/tools.php
+msgid "Tool: narrow"
+msgstr "Tool: schmal"
+
+#: functions/theme/tools.php
+msgid "Tool: without padding"
+msgstr "Tool: ohne Innenabstand"

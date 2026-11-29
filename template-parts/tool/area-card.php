@@ -1,0 +1,56 @@
+<?php
+/*
+ * Created on   : Sun Nov 29 2026
+ * Author       : Daniel Jörg Schuppelius
+ * Author Uri   : https://schuppelius.org
+ * Filename     : area-card.php
+ * License      : GNU General Public License v3 or later
+ * License Uri  : http://www.gnu.org/licenses/gpl.html
+ *
+ * Karte eines Bereichs (Startseite, Darstellung "areas"): Icon, Name, Anzahl, Beschreibung,
+ * die ersten Tools als Links und der Weg zur ganzen Liste. $args: area (Eintrag aus
+ * djs_tools_by_area), index (gestaffeltes Einblenden), limit (Anzahl der Links, Standard 4).
+ */
+
+$area = $args["area"] ?? [];
+if (!$area || empty($area["tools"])) {
+    return;
+}
+$index = (int) ($args["index"] ?? 0);
+$limit = max(1, (int) ($args["limit"] ?? 4));
+$tools = $area["tools"];
+$kind  = (string) $tools[0]["kind"];
+$url   = djs_tool_archive_url($kind, (string) $area["slug"]);
+// Das Icon gibt das erste Tool des Bereichs vor, das eines hat
+$icon  = $kind === DJS_TOOL_KIND_DATA ? "table_chart" : "calculate";
+foreach ($tools as $tool) {
+    if ($tool["icon"] !== "") {
+        $icon = $tool["icon"];
+        break;
+    }
+}
+// Tools mit Haekchen "im Menue zeigen" zuerst (usort ist stabil)
+usort($tools, static fn(array $a, array $b): int => (int) !empty($b["in_menu"]) <=> (int) !empty($a["in_menu"]));
+$count = count($tools);
+$shown = array_slice($tools, 0, $limit); ?>
+
+<article class="tool-area-card surface-card reveal" style="--i: <?php echo $index % 8; ?>">
+    <header class="tool-area-card__head">
+        <span class="tool-area-card__icon" aria-hidden="true"><span class="material-icons"><?php echo esc_html($icon); ?></span></span>
+        <h3 class="tool-area-card__title"><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($area["name"]); ?></a></h3>
+        <span class="tool-box__count"><?php echo (int) $count; ?></span>
+    </header>
+    <?php if (($area["desc"] ?? "") !== "") { ?>
+        <p class="tool-area-card__desc"><?php echo esc_html($area["desc"]); ?></p>
+    <?php } ?>
+    <ul class="tool-area-card__list">
+        <?php foreach ($shown as $tool) { ?>
+            <li><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a></li>
+        <?php } ?>
+    </ul>
+    <?php if ($count > count($shown)) { ?>
+        <a class="tool-area-card__more" href="<?php echo esc_url($url); ?>"><?php
+            /* translators: %s: name of a tool area, e.g. "Netzwerk" */
+            echo esc_html(sprintf(__("All in %s", "djs-wallstreet-pro"), $area["name"])); ?><span class="material-icons" aria-hidden="true">arrow_forward</span></a>
+    <?php } ?>
+</article>

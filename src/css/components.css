@@ -1363,6 +1363,15 @@
         }
     }
 
+    /* Lockfeld gegen Spam-Bots: aus dem Bild geschoben statt display:none (das erkennen Bots eher) */
+    .contact-form__trap {
+        position: absolute;
+        left: -624.9375rem;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+
     .contact-form .btn {
         justify-self: start;
     }

@@ -1,5 +1,25 @@
 ### Versionhistory
 
+#### Version 3.3.0:
+
+    1. Tools: more templates (the defaults are set in Toolbox > Settings of the Post-Types
+       plugin 1.4.0; without it everything looks as before)
+       1. Single tool: full width, with sidebar, narrow or without padding - selectable per
+          tool in the editor ("Template": "Tool: ...")
+       2. Overview of toolbox and databox: list, tiles per area or one tab per area; with tabs
+          the search field searches all areas
+       3. Page templates "Tools: list", "Tools: tiles" and "Tools: tabs" show an overview on any
+          page; the box "Toolbox on this page" chooses toolbox or databox and optionally one area
+       4. Homepage section: tiles, carousel or one card per area with its first tools
+    2. Homepage slider: phones load a smaller version of the slide image (1608px instead of
+       2144px wide); it is created once per slide image on the first page view
+    3. Accessibility: the main landmark (<main>) was missing on the homepage, the contact page,
+       the portfolio overview and detail pages and the team, testimonial and service templates
+    4. Contact form of the theme: protection against spam bots without captcha (hidden trap
+       field, signed time stamp, at most 5 messages per 10 minutes and IP address)
+    5. Stylesheet 17 kB smaller: the daisyUI components checkbox, radio, select and textarea
+       were built although no template uses them - and styled the labels of Jetpack forms
+
 #### Version 3.2.3:
 
     1. Buttons: "Write a comment", "All in <area>" below "More from ..." and "Show all tools" in

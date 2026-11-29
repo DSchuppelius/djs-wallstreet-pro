@@ -1765,3 +1765,51 @@ msgstr ""
 #: functions/content/content.php
 msgid "Similar posts"
 msgstr ""
+
+#: functions/theme/tools.php
+msgid "Toolbox on this page"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Applies to the page templates \"Tools: list\", \"Tools: tiles\" and \"Tools: tabs\"."
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Show"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Area"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "All areas"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Tools: list"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Tools: tiles"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Tools: tabs"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Tool: full width"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Tool: with sidebar"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Tool: narrow"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Tool: without padding"
+msgstr ""
