@@ -1341,6 +1341,8 @@ form.cookies .btn {
  * Kacheln nebeneinander - oben das Vorschaubild, ohne Bild eine Kante in Themefarbe. Jetpack
  * ordnet die Eintraege mit float und festen Breiten an und nimmt ihnen Deckkraft; das wird hier
  * zurueckgesetzt. "#jp-relatedposts.jp-relatedposts" ist eine Klasse mehr als bei Jetpack.
+ * Jetpack kennt zwei Auspraegungen: "visual" (div mit h4, Kurztext, Bild) und - ohne Vorschaubilder
+ * in den Jetpack-Einstellungen - "minimal" (p mit span als Titel). Beide werden zur selben Kachel.
  */
 #jp-relatedposts.jp-relatedposts {
     clear: both;
@@ -1389,7 +1391,7 @@ form.cookies .btn {
     opacity: 1;
 }
 
-#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post-nothumbs {
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items :is(.jp-relatedposts-post-nothumbs, p.jp-relatedposts-post) {
     border-top: 3px solid var(--color-primary);
 }
 
@@ -1406,7 +1408,8 @@ form.cookies .btn {
     aspect-ratio: 16 / 9;
 }
 
-#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post h4.jp-relatedposts-post-title {
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items .jp-relatedposts-post .jp-relatedposts-post-title {
+    display: block;
     margin: 0.75rem 1rem 0.25rem;
     font-size: 1rem;
     font-weight: 500;
@@ -1468,6 +1471,13 @@ form.cookies .btn {
     inset: 0;
     width: auto;
     height: auto;
+}
+
+/* "minimal" hat keinen solchen Link - dort spannt der Titel-Link die Kachel auf */
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items p.jp-relatedposts-post .jp-relatedposts-post-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

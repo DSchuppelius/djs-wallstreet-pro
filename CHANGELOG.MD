@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.9.1:
+
+    1. "Similar posts" (Jetpack) without preview images: Jetpack then delivers another markup
+       ("minimal"), which had no tile styling - the title stuck to the edge of the tile. Both
+       variants now look the same, the whole tile is the link (issue #47)
+
 #### Version 3.9.0:
 
     1. Menu of the toolbox and databox: a tool is shown with its short "Title in menu" (plugin
