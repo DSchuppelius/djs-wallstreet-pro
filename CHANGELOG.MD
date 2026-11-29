@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.7.2:
+
+    1. Dropdown lists in the content (e.g. calculators of the toolbox): the opened list has an
+       opaque background in the colors of the theme. The field itself is translucent, so the
+       browser used its own surface for the list, on which the light text could be unreadable
+
 #### Version 3.7.1:
 
     1. Single tool: the button "Remember" is the closing row inside the tile of the tool
