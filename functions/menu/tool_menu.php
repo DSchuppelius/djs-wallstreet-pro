@@ -21,7 +21,7 @@
 
 const DJS_TOOL_MENU_ID_BASE = 900000000;
 
-function djs_tool_menu_item(int $id, int $parent, string $title, string $url, array $classes = []): object {
+function djs_tool_menu_item(int $id, int $parent, string $title, string $url, array $classes = [], string $attr_title = ''): object {
     return (object) [
         'ID'               => $id,
         'db_id'            => $id,
@@ -33,7 +33,7 @@ function djs_tool_menu_item(int $id, int $parent, string $title, string $url, ar
         'title'            => $title,
         'url'              => $url,
         'target'           => '',
-        'attr_title'       => '',
+        'attr_title'       => $attr_title,
         'description'      => '',
         'classes'          => array_merge(['menu-item', 'menu-item-type-custom', 'djs-tool-menu__item'], $classes),
         'xfn'              => '',
@@ -43,6 +43,12 @@ function djs_tool_menu_item(int $id, int $parent, string $title, string $url, ar
         'post_status'      => 'publish',
         'current'          => false,
     ];
+}
+
+// Beschriftung eines Tools im Menue: der kurze "Titel im Menue", sonst der Titel des Tools.
+function djs_tool_menu_title(array $tool): string {
+    $short = trim((string) ($tool['menu_title'] ?? ''));
+    return $short !== '' ? $short : (string) $tool['title'];
 }
 
 /**
@@ -76,14 +82,14 @@ function djs_tool_menu_children(int $holder_id, string $kind, int &$next_id): ar
         }
         // Tools ohne Unterbereich stehen direkt im Bereich, vor den Gruppen.
         foreach ($area['tools'] as $tool) {
-            $children[] = djs_tool_menu_item($next_id++, $parent, $tool['title'], $tool['url']);
+            $children[] = djs_tool_menu_item($next_id++, $parent, djs_tool_menu_title($tool), $tool['url'], [], (string) $tool['title']);
         }
         $shown = count($area['tools']);
         foreach ($groups as $group) {
             $group_id   = $next_id++;
             $children[] = djs_tool_menu_item($group_id, $parent, $group['name'], $area_url, ['djs-tool-menu__area', 'djs-tool-menu__sub']);
             foreach ($group['tools'] as $tool) {
-                $children[] = djs_tool_menu_item($next_id++, $group_id, $tool['title'], $tool['url']);
+                $children[] = djs_tool_menu_item($next_id++, $group_id, djs_tool_menu_title($tool), $tool['url'], [], (string) $tool['title']);
             }
             $shown += count($group['tools']);
         }
