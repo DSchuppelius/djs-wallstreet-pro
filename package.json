@@ -8,6 +8,7 @@
     "build": "npm run build:css && npm run build:js",
     "build:js": "node ./node_modules/terser/bin/terser assets/js/theme.js -c -m -o assets/dist/theme.min.js && node ./node_modules/terser/bin/terser assets/js/carousel.js -c -m -o assets/dist/carousel.min.js && node ./node_modules/terser/bin/terser assets/js/lightbox.js -c -m -o assets/dist/lightbox.min.js",
     "build:css": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./src/css/theme.css -o ./assets/dist/theme.css --minify",
+    "check": "node ./tools/check.mjs",
     "watch": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./src/css/theme.css -o ./assets/dist/theme.css --watch"
   },
   "devDependencies": {

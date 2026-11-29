@@ -24,6 +24,7 @@ The compiled stylesheet `assets/dist/theme.css` and the minified scripts `assets
 npm install      # once
 npm run build    # src/css/* -> assets/dist/theme.css, assets/js/*.js -> assets/dist/*.min.js
 npm run watch    # rebuild on every change
+npm run check    # script syntax, version numbers, assets/dist up to date (also runs in CI)
 ```
 
 - `src/css/theme.css` – entry point: Tailwind, daisyUI themes (wallstreet-dark / wallstreet-light), imports

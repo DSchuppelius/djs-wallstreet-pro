@@ -1,0 +1,48 @@
+# Pruefung bei jedem Push und Pull Request:
+#   - PHP-Syntax aller Dateien mit der aeltesten und der aktuellen unterstuetzten PHP-Version
+#   - Build (CSS + JS) passt zu den eingecheckten Dateien in assets/dist
+#   - Versionsnummer ist in style.css, package.json, README und CHANGELOG dieselbe
+# Diese Datei hat bewusst LF-Zeilenenden (Shell-Zeilen in "run").
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: PHP ${{ matrix.php }} Syntax
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.0", "8.4"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: php -l
+        run: |
+          fail=0
+          while IFS= read -r -d '' f; do
+            php -l "$f" > /dev/null || fail=1
+          done < <(git ls-files -z '*.php')
+          exit $fail
+
+  build:
+    name: Build und Versionen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
