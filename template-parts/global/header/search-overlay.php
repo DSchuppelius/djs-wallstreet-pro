@@ -18,6 +18,7 @@
                 <span class="screen-reader-text"><?php esc_html_e("Search for:", "djs-wallstreet-pro"); ?></span>
                 <input type="search" class="site-search__input" name="s" required placeholder="<?php esc_attr_e("Search", "djs-wallstreet-pro"); ?> …" value="<?php echo esc_attr(get_search_query()); ?>" autofocus>
             </label>
+            <?php get_template_part("template-parts/global/header/search", "suggest"); ?>
             <button type="submit" class="btn btn-primary"><?php esc_html_e("Search", "djs-wallstreet-pro"); ?></button>
         </form>
         <form method="dialog" class="site-search__close">

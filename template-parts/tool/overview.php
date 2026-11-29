@@ -79,6 +79,15 @@ if (!$boxes) {
     return;
 }
 
+// Strukturierte Daten: alle Tools dieser Uebersicht in der gezeigten Reihenfolge
+$listed = [];
+foreach ($boxes as $box) {
+    foreach ($box["parts"] as $part) {
+        array_push($listed, ...$part["tools"]);
+    }
+}
+djs_tool_overview_schema($listed, $narrow ? (string) $areas[$focus]["name"] : djs_tool_overview_title($kind), $narrow ? add_query_arg("tab", $focus, $base) : $base);
+
 $counts = [];
 foreach ($boxes as $i => $box) {
     $counts[$i] = array_sum(array_map(static fn(array $part): int => count($part["tools"]), $box["parts"]));

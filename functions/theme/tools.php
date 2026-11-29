@@ -66,6 +66,28 @@ function djs_tool_link_host(string $url): string {
     return $host !== '' && $host !== $own ? (string) preg_replace('/^www\./', '', $host) : '';
 }
 
+/**
+ * Station "Toolbox" (oder Databox, mit $area ein Bereich darin) fuer die Brotkruemel eines Tools.
+ * In einem Netzwerk ist das die gemeinsame Toolbox der Hauptseite, sobald diese die Tools aller
+ * Seiten zeigt (djs_tools_hub im Post-Types-Plugin; je Seite abschaltbar unter Toolbox >
+ * Einstellungen > Netzwerk) - sonst die Uebersicht der eigenen Seite.
+ *
+ * @return array{label:string, url:string}
+ */
+function djs_tool_box_crumb(string $kind, string $area = '', string $area_name = ''): array {
+    $hub_url = function_exists('djs_tools_hub_url') ? djs_tools_hub_url($kind, $area) : '';
+    if ($hub_url !== '') {
+        $title = djs_tools_hub_title($kind);
+        $title = $title !== '' ? $title : ($kind === DJS_TOOL_KIND_DATA ? __('Databox', 'djs-wallstreet-pro') : __('Toolbox', 'djs-wallstreet-pro'));
+    } else {
+        $title = djs_tool_overview_title($kind);
+    }
+    return [
+        'label' => esc_html($area !== '' ? $area_name : $title),
+        'url'   => $hub_url !== '' ? $hub_url : djs_tool_archive_url($kind, $area),
+    ];
+}
+
 /* Brotkruemel: Start > Toolbox > Bereich > Tool */
 add_filter('djs_breadcrumb_trail', static function (array $trail): array {
     if (!djs_tools_available() || !$trail) {
@@ -75,10 +97,10 @@ add_filter('djs_breadcrumb_trail', static function (array $trail): array {
     if (is_singular(TOOL_POST_TYPE)) {
         $post_id = get_queried_object_id();
         $kind    = djs_tool_kind($post_id);
-        $out     = [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind)), 'url' => djs_tool_archive_url($kind)]];
+        $out     = [$trail[0], djs_tool_box_crumb($kind)];
         $path    = djs_tools_area_path($post_id);
         if ($path) {
-            $out[] = ['label' => esc_html($path[0]['name']), 'url' => djs_tool_archive_url($kind, $path[0]['slug'])];
+            $out[] = djs_tool_box_crumb($kind, (string) $path[0]['slug'], (string) $path[0]['name']);
         }
         $out[] = ['label' => esc_html(get_the_title($post_id))];
         return $out;
@@ -188,3 +210,95 @@ add_action('save_post_page', static function (int $post_id): void {
         delete_post_meta($post_id, '_djs_tools_area');
     }
 });
+
+/* -------------------------------------------------------------------------
+ *  Suche im Header: Vorschlaege aus dem Katalog
+ * ---------------------------------------------------------------------- */
+
+/** Katalogtext ohne HTML-Kuerzel (&#8211; ...) - fuer JSON, das nicht als HTML gelesen wird. */
+function djs_tool_plain(string $text): string {
+    return html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+}
+
+/**
+ * Welche Tools die Suche vorschlaegt: die des ganzen Netzwerks, wenn diese Seite sie zeigt oder
+ * es eine gemeinsame Toolbox gibt - sonst die eigenen.
+ */
+function djs_tool_suggest_scope(): string {
+    $network = is_multisite() && (djs_tools_scope() === 'network' || (function_exists('djs_tools_hub') && djs_tools_hub()));
+    return (string) apply_filters('djs_tool_suggest_scope', $network ? 'network' : 'own');
+}
+
+/** Adresse der Vorschlagsliste (JSON); leer, wenn es keine Tools gibt. */
+function djs_tool_suggest_url(): string {
+    if (!djs_tools_available() || !djs_tools_catalog(djs_tool_suggest_scope())) {
+        return '';
+    }
+    return rest_url('djs/v1/tools');
+}
+
+/*
+ * Die Liste wird erst geholt, wenn jemand die Suche benutzt (theme.js, initSearchSuggest) - so
+ * traegt nicht jede Seite den ganzen Katalog mit sich. Kurze Schluessel halten die Antwort klein:
+ * t Titel, d Kurztext, u Adresse, a Bereich, s Unterbereich, h Domain (nur fremde), i Icon, k Art.
+ */
+add_action('rest_api_init', static function (): void {
+    if (!djs_tools_available()) {
+        return;
+    }
+    register_rest_route('djs/v1', '/tools', [
+        'methods'             => 'GET',
+        'permission_callback' => '__return_true',
+        'callback'            => static function (): WP_REST_Response {
+            $items = [];
+            foreach (djs_tools_catalog(djs_tool_suggest_scope()) as $tool) {
+                $is_data = $tool['kind'] === DJS_TOOL_KIND_DATA;
+                $items[] = [
+                    't' => djs_tool_plain((string) $tool['title']),
+                    'd' => djs_tool_plain((string) $tool['text']),
+                    'u' => (string) $tool['url'],
+                    'a' => djs_tool_plain((string) ($tool['area']['name'] ?? '')),
+                    's' => djs_tool_plain((string) ($tool['sub']['name'] ?? '')),
+                    'h' => djs_tool_link_host((string) $tool['url']),
+                    'i' => $tool['icon'] !== '' ? (string) $tool['icon'] : ($is_data ? 'table_chart' : 'calculate'),
+                    'k' => $is_data ? 1 : 0,
+                ];
+            }
+            $response = new WP_REST_Response($items);
+            // Der Katalog aendert sich selten; angemeldete Nutzer bekommen von WordPress ohnehin no-cache
+            $response->header('Cache-Control', 'public, max-age=600');
+            return $response;
+        },
+    ]);
+});
+
+/* -------------------------------------------------------------------------
+ *  Strukturierte Daten der Uebersicht
+ * ---------------------------------------------------------------------- */
+
+/**
+ * schema.org/ItemList fuer eine Uebersicht (Toolbox, Databox, ein Bereich). Das einzelne Tool
+ * beschreibt das Post-Types-Plugin (WebApplication bzw. Dataset).
+ *
+ * @param array<int, array<string, mixed>> $tools Eintraege aus djs_tools_catalog, in der gezeigten Reihenfolge
+ */
+function djs_tool_overview_schema(array $tools, string $name, string $url): void {
+    static $done = false;
+    if ($done || !$tools) {
+        return;
+    }
+    $done  = true;
+    $items = [];
+    foreach (array_values($tools) as $i => $tool) {
+        $items[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => djs_tool_plain((string) $tool['title']), 'url' => (string) $tool['url']];
+    }
+    $data = [
+        '@context'        => 'https://schema.org',
+        '@type'           => 'ItemList',
+        'name'            => djs_tool_plain($name),
+        'url'             => $url,
+        'numberOfItems'   => count($items),
+        'itemListElement' => $items,
+    ];
+    echo '<script type="application/ld+json">' . wp_json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>\n";
+}

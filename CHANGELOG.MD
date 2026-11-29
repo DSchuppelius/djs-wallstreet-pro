@@ -1,5 +1,22 @@
 ### Versionhistory
 
+#### Version 3.4.0:
+
+    1. Search in the header: while typing, matching calculators and tables of the toolbox
+       appear below the field (in a network those of all sites, as soon as the site shows them
+       or the main site offers a shared toolbox). Arrow keys select, Enter opens the selection;
+       without a selection Enter searches posts and pages as before. The catalog is loaded
+       once, when the search is used (/wp-json/djs/v1/tools)
+    2. Keyboard shortcuts for the search in the header: "/" and Ctrl+K (Mac: Cmd+K)
+    3. Breadcrumbs of a tool lead to the shared toolbox on the main site of a network, as soon
+       as it shows the tools of all sites (Post-Types plugin 1.5.0; can be switched off per
+       site in Toolbox > Settings > Network)
+    4. Structured data: toolbox, databox and the view of a single area describe their tools as
+       schema.org/ItemList
+    5. Tool cards: images carry their dimensions (no layout shift while loading) and smaller
+       versions (srcset) - also for images of other sites of the network (Post-Types plugin
+       1.5.0; with an older plugin the images load as before)
+
 #### Version 3.3.0:
 
     1. Tools: more templates (the defaults are set in Toolbox > Settings of the Post-Types
