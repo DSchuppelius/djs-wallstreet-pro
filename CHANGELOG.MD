@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.2.2:
+
+    1. Comments: the list and the form are separated by the same 10px gap as all panels in the
+       frame; the wide dark bar between them is gone
+
 #### Version 3.2.1:
 
     1. Comments (posts, pages and tools)
