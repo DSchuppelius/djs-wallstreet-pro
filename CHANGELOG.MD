@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.9.0:
+
+    1. Menu of the toolbox and databox: a tool is shown with its short "Title in menu" (plugin
+       djs-wallstreet-pro-post-types from 1.9.0), otherwise with its title. The full title is
+       the tooltip of the entry
+    2. Long entries of this menu stay on one line and end with an ellipsis (desktop dropdown)
+
 #### Version 3.8.1:
 
     1. Menu of the toolbox and databox: an area without a ticked tool is no longer shown as a

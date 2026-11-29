@@ -691,6 +691,16 @@
         .site-menu .sub-menu li.flip>.site-menu__row .site-menu__chevron {
             rotate: 90deg;
         }
+
+        /* Tool-Menue: lange Titel einzeilig mit Auslassungspunkten, der volle Titel steht im Tooltip */
+        .site-menu .sub-menu .djs-tool-menu__item>.site-menu__link,
+        .site-menu .sub-menu .djs-tool-menu__item>.site-menu__row>.site-menu__link {
+            display: block;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
     }
 
     /* ---------------------------------------------------------------- */
