@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.7.1:
+
+    1. Single tool: the button "Remember" is the closing row inside the tile of the tool
+       (right-aligned behind the dotted line) instead of standing loose between the tiles
+
 #### Version 3.7.0:
 
     1. Customizer (Site Identity): new switch "Fixed header: own height instead of the logo
