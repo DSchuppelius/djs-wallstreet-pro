@@ -1,5 +1,20 @@
 ### Versionhistory
 
+#### Version 3.6.0:
+
+    1. Tables of the databox (tools of the kind "table"): plain tables - with a header row,
+       without merged cells and not filled by a script - get
+       1. a search field above the content that filters the rows of all tables of the page;
+          tables and sub-headings without a match disappear, the counter says "x of y rows"
+       2. sorting by a click on a column header (ascending, descending, original order);
+          numbers are sorted as numbers, empty cells stay at the end
+       3. a button "CSV" above each table that saves it as shown (current order, only the rows
+          of the search; semicolon and BOM for Excel)
+       If the content brings its own input field (a search of its own), the search field is
+       omitted. Switch off: filter djs_tool_table_tools, a single table with the CSS class
+       "no-tools"
+    2. Striped tables: hidden rows no longer count for the stripes
+
 #### Version 3.5.0:
 
     1. Remember tools: a star at every entry of toolbox and databox and a button "Remember"

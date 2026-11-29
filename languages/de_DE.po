@@ -2674,3 +2674,27 @@ msgstr "Vorherige Tabelle"
 #: template-parts/tool/single.php
 msgid "Next table"
 msgstr "Nächste Tabelle"
+
+#: functions/theme/tools.php
+msgid "row"
+msgstr "Zeile"
+
+#: functions/theme/tools.php
+msgid "rows"
+msgstr "Zeilen"
+
+#: functions/theme/tools.php
+msgid "Sort by"
+msgstr "Sortieren nach"
+
+#: functions/theme/tools.php
+msgid "Save table as CSV"
+msgstr "Tabelle als CSV speichern"
+
+#: functions/theme/tools.php
+msgid "Search the tables"
+msgstr "In den Tabellen suchen"
+
+#: functions/theme/tools.php
+msgid "Search the tables …"
+msgstr "In den Tabellen suchen …"

@@ -217,6 +217,122 @@ body.fixed_Footer .grecaptcha-badge {
     border-bottom: 3px solid #888;
 }
 
+/* Sind Zeilen ausgeblendet (Suche in den Tabellen der Databox), zaehlen fuer die Streifen nur die sichtbaren */
+@supports selector(:nth-child(1 of a)) {
+    .entry-content table tr:nth-child(even) {
+        background-color: var(--table-row);
+    }
+
+    .entry-content table tr:nth-child(even of :not([hidden])) {
+        background-color: var(--table-row-alt);
+    }
+}
+
+/*
+ * Tabellen der Databox (theme.js, initTableTools): Der Spaltenkopf ist ein Knopf zum Sortieren
+ * mit zwei kleinen Pfeilen - der aktive Pfeil zeigt die Richtung. Ueber der Tabelle rechts der
+ * Knopf zum Speichern als CSV.
+ */
+.entry-content table .table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    text-shadow: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.entry-content table .table-sort::after {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.75rem;
+    background: currentColor;
+    clip-path: polygon(50% 0%, 100% 42%, 0% 42%, 0% 58%, 100% 58%, 50% 100%, 0% 58%, 0% 42%);
+    opacity: 0.35;
+}
+
+.entry-content table .table-sort:is(:hover, :focus-visible)::after {
+    opacity: 0.7;
+}
+
+.entry-content table .table-sort:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.entry-content table th[aria-sort] .table-sort::after {
+    opacity: 1;
+}
+
+.entry-content table th[aria-sort="ascending"] .table-sort::after {
+    clip-path: polygon(50% 0%, 100% 42%, 0% 42%);
+}
+
+.entry-content table th[aria-sort="descending"] .table-sort::after {
+    clip-path: polygon(0% 58%, 100% 58%, 50% 100%);
+}
+
+.entry-content .table-tools__bar {
+    display: flex;
+    justify-content: flex-end;
+    margin: 1rem 0 0.25rem;
+}
+
+.entry-content .table-tools__bar[hidden],
+.entry-content :is(figure, table, h2, h3, h4, h5, h6)[hidden] {
+    display: none;
+}
+
+.entry-content .table-tools__bar + :is(figure, table) {
+    margin-top: 0;
+}
+
+.entry-content .table-tools__csv {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 0;
+    margin: 0;
+    padding: 0.125rem 0.5rem 0.125rem 0.375rem;
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
+    border-radius: 5px;
+    background: none;
+    box-shadow: none;
+    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+    font: inherit;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.entry-content .table-tools__csv .material-icons {
+    font-size: 1rem;
+}
+
+.entry-content .table-tools__csv:is(:hover, :focus-visible) {
+    border-color: var(--color-primary);
+    color: var(--primary-text, var(--color-primary));
+}
+
+@media print {
+    .entry-content :is(.table-tools, .table-tools__bar),
+    .entry-content table .table-sort::after {
+        display: none;
+    }
+}
+
 /* Im Tabellenkopf (thead) zeigt die graue Linie die Grenze, nicht die helle Kante */
 .entry-content table thead th {
     border-bottom: 0;
