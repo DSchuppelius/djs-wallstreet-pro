@@ -1,5 +1,17 @@
 ### Versionhistory
 
+#### Version 3.5.0:
+
+    1. Remember tools: a star at every entry of toolbox and databox and a button "Remember"
+       below a tool. Remembered tools appear as a bar below the search field of the overview.
+       The list is kept in the browser only (localStorage, per domain) and is created by a
+       click alone - nothing is recorded automatically and nothing reaches the server
+    2. Single tool: links to the previous and the next tool of the same area, in the order of
+       the overview and in the look of the post navigation
+    3. Page changes: linked pages are prefetched as soon as the pointer rests on a link
+       (WordPress Speculation Rules with eagerness "moderate" instead of "conservative";
+       filter djs_speculation_eagerness, "" keeps the WordPress default)
+
 #### Version 3.4.0:
 
     1. Search in the header: while typing, matching calculators and tables of the toolbox

@@ -17,6 +17,8 @@
  * (template-single/tool-*.php). Darunter weitere Tools aus demselben Bereich (der Bereich selbst
  * steht in den Brotkruemeln). Autor und Datum unter dem Inhalt nur, wenn es in den
  * Toolbox-Einstellungen eingeschaltet ist (siehe djs_show_post_meta).
+ * Unter dem Inhalt: "Merken" (erscheint mit JavaScript, theme.js initToolFavorites) und der Weg
+ * zum vorherigen und naechsten Tool des Bereichs - im Aufbau der Beitragsnavigation.
  */
 
 $layout = djs_tool_style("single", (string) ($args["layout"] ?? ""));
@@ -35,7 +37,32 @@ while (have_posts()) {
     $kind    = djs_tool_kind($tool_id);
     $path    = djs_tools_area_path($tool_id);
 
-    get_template_part("template-parts/content/content", "complete");
+    get_template_part("template-parts/content/content", "complete"); ?>
+
+    <p class="tool-actions" data-tool-actions hidden>
+        <button type="button" class="btn btn-primary btn-sm tool-fav-btn" aria-pressed="false" data-tool-fav<?php echo djs_tool_fav_labels(); ?>
+            data-on="<?php esc_attr_e("Remembered", "djs-wallstreet-pro"); ?>" data-url="<?php echo esc_url(get_permalink()); ?>" data-title="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>">
+            <span class="material-icons" aria-hidden="true">star_border</span><span data-fav-label><?php esc_html_e("Remember", "djs-wallstreet-pro"); ?></span>
+        </button>
+    </p>
+
+    <?php $near = djs_tool_neighbors($tool_id);
+    if ($near["prev"] || $near["next"]) {
+        $is_data = $kind === DJS_TOOL_KIND_DATA;
+        $labels  = [
+            "prev" => $is_data ? __("Previous table", "djs-wallstreet-pro") : __("Previous tool", "djs-wallstreet-pro"),
+            "next" => $is_data ? __("Next table", "djs-wallstreet-pro") : __("Next tool", "djs-wallstreet-pro"),
+        ]; ?>
+        <nav class="navigation post-nav tool-nav" aria-label="<?php echo esc_attr($path ? sprintf(__("More from %s", "djs-wallstreet-pro"), $path[0]["name"]) : $labels["next"]); ?>">
+            <div class="nav-links">
+                <?php foreach (["prev" => "nav-previous", "next" => "nav-next"] as $dir => $class) {
+                    if ($near[$dir]) { ?>
+                        <div class="<?php echo $class; ?>"><a href="<?php echo esc_url($near[$dir]["url"]); ?>" rel="<?php echo $dir; ?>"><span class="post-nav__label"><?php echo esc_html($labels[$dir]); ?></span><span class="post-nav__title"><?php echo esc_html($near[$dir]["title"]); ?></span></a></div>
+                    <?php }
+                } ?>
+            </div>
+        </nav>
+    <?php }
 
     $related = djs_tools_related($tool_id, 4);
     if ($related && $path) { ?>

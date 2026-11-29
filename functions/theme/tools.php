@@ -302,3 +302,56 @@ function djs_tool_overview_schema(array $tools, string $name, string $url): void
     ];
     echo '<script type="application/ld+json">' . wp_json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>\n";
 }
+
+/* -------------------------------------------------------------------------
+ *  Einzelnes Tool: Nachbarn im Bereich, Merken
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Das vorherige und das naechste Tool im selben Bereich - in der Reihenfolge der Uebersicht
+ * (erst die Tools ohne Unterbereich, dann je Unterbereich). In einem Netzwerk-Katalog koennen
+ * die Nachbarn auf einer anderen Seite liegen.
+ *
+ * @return array{prev: ?array<string, mixed>, next: ?array<string, mixed>}
+ */
+function djs_tool_neighbors(int $post_id): array {
+    $none = ['prev' => null, 'next' => null];
+    if (!djs_tools_available()) {
+        return $none;
+    }
+    $blog_id = get_current_blog_id();
+    $catalog = djs_tools_catalog();
+    $self    = null;
+    foreach ($catalog as $tool) {
+        if ((int) $tool['id'] === $post_id && (int) $tool['blog_id'] === $blog_id) {
+            $self = $tool;
+            break;
+        }
+    }
+    if ($self === null || !is_array($self['area'] ?? null)) {
+        return $none;
+    }
+    $area = djs_tools_by_area(djs_tools_of_kind($catalog, (string) $self['kind']))[(string) $self['area']['slug']] ?? null;
+    if (!$area) {
+        return $none;
+    }
+    // Wie in der Uebersicht: ohne Unterbereich zuerst, dann die Unterbereiche in ihrer Reihenfolge
+    $order = array_flip(array_merge([''], array_map('strval', array_keys($area['subs']))));
+    $tools = $area['tools'];
+    usort($tools, static fn(array $a, array $b): int => ($order[(string) ($a['sub']['slug'] ?? '')] ?? 0) <=> ($order[(string) ($b['sub']['slug'] ?? '')] ?? 0));
+    foreach ($tools as $i => $tool) {
+        if ((int) $tool['id'] === $post_id && (int) $tool['blog_id'] === $blog_id) {
+            return ['prev' => $tools[$i - 1] ?? null, 'next' => $tools[$i + 1] ?? null];
+        }
+    }
+    return $none;
+}
+
+/**
+ * Beschriftungen fuer das Merken von Tools (theme.js, initToolFavorites) als data-Attribute.
+ * Gemerkt wird nur auf ausdruecklichen Klick und nur im Browser (localStorage) - nichts davon
+ * erreicht den Server.
+ */
+function djs_tool_fav_labels(): string {
+    return ' data-fav-add="' . esc_attr__('Remember', 'djs-wallstreet-pro') . '" data-fav-remove="' . esc_attr__('Forget', 'djs-wallstreet-pro') . '"';
+}

@@ -2646,3 +2646,31 @@ msgstr "Rechner und Tabellen"
 #: template-parts/global/header/search-suggest.php
 msgid "Enter searches posts and pages."
 msgstr "Enter sucht in Beiträgen und Seiten."
+
+#: functions/theme/tools.php
+msgid "Remember"
+msgstr "Merken"
+
+#: functions/theme/tools.php
+msgid "Forget"
+msgstr "Nicht mehr merken"
+
+#: template-parts/tool/single.php
+msgid "Remembered"
+msgstr "Gemerkt"
+
+#: template-parts/tool/single.php
+msgid "Previous tool"
+msgstr "Vorheriges Tool"
+
+#: template-parts/tool/single.php
+msgid "Next tool"
+msgstr "Nächstes Tool"
+
+#: template-parts/tool/single.php
+msgid "Previous table"
+msgstr "Vorherige Tabelle"
+
+#: template-parts/tool/single.php
+msgid "Next table"
+msgstr "Nächste Tabelle"

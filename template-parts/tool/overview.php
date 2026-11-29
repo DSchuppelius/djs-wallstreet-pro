@@ -23,7 +23,8 @@
  *   other  Hinweis auf die jeweils andere Uebersicht (Databox bzw. Toolbox) zeigen
  *   only   es gibt hier nur den Bereich aus "focus" (Seite fuer einen Bereich): kein "Alle zeigen"
  *
- * Das Suchfeld filtert im Browser (theme.js, initToolFilter).
+ * Das Suchfeld filtert im Browser (theme.js, initToolFilter). Ebenfalls im Browser: der Stern
+ * an jedem Eintrag und die Leiste "Gemerkt" unter dem Suchfeld (theme.js, initToolFavorites).
  */
 
 $kind    = ($args["kind"] ?? "") === DJS_TOOL_KIND_DATA ? DJS_TOOL_KIND_DATA : DJS_TOOL_KIND_TOOL;
@@ -111,6 +112,11 @@ $head = static function () use ($intro, $narrow, $only, $base, $is_data, $total,
         <span class="tool-box__n" role="status" aria-live="polite" data-tool-count data-total="<?php echo (int) $total; ?>"
             data-one="<?php echo esc_attr($one); ?>" data-many="<?php echo esc_attr($many); ?>" data-of="<?php esc_attr_e("of", "djs-wallstreet-pro"); ?>"><?php echo (int) $total . " " . esc_html($total === 1 ? $one : $many); ?></span>
     </div>
+
+    <section class="tool-favs" aria-labelledby="tool-favs-title" data-tool-favs hidden>
+        <h2 class="tool-favs__title" id="tool-favs-title"><?php esc_html_e("Remembered", "djs-wallstreet-pro"); ?></h2>
+        <ul class="tool-favs__list"></ul>
+    </section>
 <?php };
 
 /* Fuss: "nichts gefunden" und der Hinweis auf die andere Uebersicht */
@@ -127,7 +133,7 @@ $foot = static function (string $class = "") use ($other, $is_data): void { ?>
 
 /* ---- Liste ------------------------------------------------------------ */
 if ($style === "list") { ?>
-    <article class="entry entry--page surface-card tool-box" data-tool-overview>
+    <article class="entry entry--page surface-card tool-box" data-tool-overview<?php echo djs_tool_fav_labels(); ?>>
         <div class="entry__body">
             <div class="entry-content">
                 <?php $head(); ?>
@@ -169,7 +175,7 @@ if ($style === "list") { ?>
 }
 
 /* ---- Kacheln / Reiter -------------------------------------------------- */ ?>
-<div class="tool-shelf tool-shelf--<?php echo $tabs ? "tabs" : "tiles"; ?>" data-tool-overview>
+<div class="tool-shelf tool-shelf--<?php echo $tabs ? "tabs" : "tiles"; ?>" data-tool-overview<?php echo djs_tool_fav_labels(); ?>>
     <article class="entry entry--page surface-card tool-box tool-shelf__head">
         <div class="entry__body">
             <div class="entry-content">
