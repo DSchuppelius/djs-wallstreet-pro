@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.2.3:
+
+    1. Buttons: "Write a comment", "All in <area>" below "More from ..." and "Show all tools" in
+       the view of a single area use the standard theme button instead of styles of their own
+    2. Comments: the initial in the circle and the "Author" badge are centered (neutral font
+       instead of the site font, whose capitals do not sit in the middle of the line)
+    3. Jetpack "Related posts" as tiles in the style of the theme: separated by a line, with a
+       headline ("Similar tools" on tools, "Similar posts" elsewhere, if Jetpack prints none),
+       three tiles side by side with the preview image on top or an edge in theme color
+
 #### Version 3.2.2:
 
     1. Comments: the list and the form are separated by the same 10px gap as all panels in the

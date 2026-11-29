@@ -80,7 +80,7 @@ if (!$boxes) {
                     <p class="tool-box__intro"><?php echo wp_kses_post($intro); ?></p>
                 <?php } ?>
                 <?php if ($focus !== "") { ?>
-                    <p class="tool-box__back"><a href="<?php echo esc_url(djs_tool_archive_url($kind)); ?>"><?php echo esc_html($is_data ? __("Show all tables", "djs-wallstreet-pro") : __("Show all tools", "djs-wallstreet-pro")); ?></a></p>
+                    <p class="tool-box__back"><a class="btn btn-primary btn-sm" href="<?php echo esc_url(djs_tool_archive_url($kind)); ?>"><?php echo esc_html($is_data ? __("Show all tables", "djs-wallstreet-pro") : __("Show all tools", "djs-wallstreet-pro")); ?></a></p>
                 <?php } ?>
 
                 <div class="tool-box__search">

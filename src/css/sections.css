@@ -1450,7 +1450,6 @@
        (.entry-content), daher die Selektoren mit diesem Vorfahr. */
     .tool-box__back {
         margin: 0;
-        font-size: 0.9rem;
     }
 
     .entry-content .tool-box__search {
@@ -1596,22 +1595,14 @@
         gap: 1rem;
     }
 
-    .tool-related__head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 0.25rem 1rem;
+    .tool-related .show-all-btn {
+        margin-top: 0.25rem;
     }
 
     .tool-related__title {
         margin: 0;
         font-size: 1.3rem;
         font-weight: 500;
-    }
-
-    .tool-related__all {
-        font-size: 0.9rem;
     }
 
     /* Im Glasrahmen derselbe 10px-Abstand wie zwischen allen Flaechen dort */
