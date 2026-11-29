@@ -233,3 +233,19 @@ add_action('wp_head', function () {
         if (++$i >= $limit) break;
     }
 }, 5);
+
+/*
+ * Seitenwechsel: WordPress laedt verlinkte Seiten vor (Speculation Rules), von Haus aus erst
+ * beim Druecken der Maustaste ("conservative"). Mit "moderate" beginnt das Vorladen schon, wenn
+ * der Zeiger kurz auf einem Link ruht - der Wechsel wirkt dann fast sofort. Es bleibt beim
+ * reinen Vorladen (prefetch): Skripte der Zielseite laufen erst nach dem Klick.
+ * Abschalten oder aendern: Filter djs_speculation_eagerness ("" = Standard von WordPress).
+ */
+add_filter("wp_speculation_rules_configuration", function ($config) {
+    $eagerness = (string) apply_filters("djs_speculation_eagerness", "moderate");
+    if (!is_array($config) || $eagerness === "") {
+        return $config;
+    }
+    $config["eagerness"] = $eagerness;
+    return $config;
+});

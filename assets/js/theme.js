@@ -865,6 +865,121 @@
      * 11. Kleinigkeiten
      * ---------------------------------------------------------------- */
     /** Schliessen-Button in Hinweisen ([alert]-Shortcode) */
+    /* ------------------------------------------------------------------
+     * 10c. Tools merken: der Stern an jedem Eintrag der Uebersicht und der Knopf "Merken"
+     *      unter einem Tool. Die Liste (Adresse und Titel) liegt nur im Browser (localStorage)
+     *      und entsteht allein durch Klick; die Uebersicht zeigt sie als Leiste "Gemerkt".
+     *      Sie gilt je Domain - in der Uebersicht lassen sich aber auch Tools anderer Seiten
+     *      des Netzwerks merken.
+     * ---------------------------------------------------------------- */
+    function initToolFavorites() {
+        const KEY = "djs-tool-favs";
+        const MAX = 50;
+        const read = () => {
+            try {
+                const list = JSON.parse(storage.get(KEY) || "[]");
+                return Array.isArray(list) ? list.filter((fav) => fav && typeof fav.u === "string" && typeof fav.t === "string").slice(0, MAX) : [];
+            } catch (e) {
+                return [];
+            }
+        };
+        let favs = read();
+        const toggles = [];
+        const boxes = Array.from(doc.querySelectorAll("[data-tool-favs]"));
+        const has = (url) => favs.some((fav) => fav.u === url);
+
+        const makeButton = (url, title, labels) => {
+            const button = doc.createElement("button");
+            button.type = "button";
+            button.className = "tool-fav";
+            const glyph = doc.createElement("span");
+            glyph.className = "material-icons";
+            glyph.setAttribute("aria-hidden", "true");
+            button.append(glyph);
+            toggles.push({ button, url, title, labels });
+            return button;
+        };
+
+        const paint = () => {
+            toggles.forEach(({ button, url, title, labels }) => {
+                const on = has(url);
+                button.setAttribute("aria-pressed", on ? "true" : "false");
+                button.setAttribute("aria-label", (on ? labels.remove : labels.add) + ": " + title);
+                button.title = on ? labels.remove : labels.add;
+                button.querySelector(".material-icons").textContent = on ? "star" : "star_border";
+                const label = button.querySelector("[data-fav-label]");
+                if (label) label.textContent = on ? labels.on : labels.add;
+            });
+            boxes.forEach((box) => {
+                const list = box.querySelector("ul");
+                const labels = box.closest("[data-tool-overview]")?.dataset || {};
+                list.replaceChildren(
+                    ...favs.map((fav) => {
+                        const item = doc.createElement("li");
+                        const link = doc.createElement("a");
+                        link.href = fav.u;
+                        link.textContent = fav.t;
+                        const remove = doc.createElement("button");
+                        remove.type = "button";
+                        remove.className = "tool-fav";
+                        remove.setAttribute("aria-pressed", "true");
+                        remove.setAttribute("aria-label", (labels.favRemove || "") + ": " + fav.t);
+                        remove.title = labels.favRemove || "";
+                        const glyph = doc.createElement("span");
+                        glyph.className = "material-icons";
+                        glyph.setAttribute("aria-hidden", "true");
+                        glyph.textContent = "close";
+                        remove.append(glyph);
+                        remove.addEventListener("click", () => toggle(fav.u, fav.t));
+                        item.append(link, remove);
+                        return item;
+                    }),
+                );
+                box.hidden = !favs.length;
+            });
+        };
+
+        const toggle = (url, title) => {
+            // Frisch lesen: ein anderer Tab kann die Liste inzwischen geaendert haben
+            favs = read();
+            favs = has(url) ? favs.filter((fav) => fav.u !== url) : [{ u: url, t: title }, ...favs].slice(0, MAX);
+            storage.set(KEY, JSON.stringify(favs));
+            paint();
+        };
+
+        // Uebersicht: ein Stern je Eintrag (Listenzeile oder Kachel)
+        doc.querySelectorAll("[data-tool-overview]").forEach((root) => {
+            const labels = { add: root.dataset.favAdd || "", remove: root.dataset.favRemove || "" };
+            root.querySelectorAll("[data-tool-item]").forEach((item) => {
+                const link = item.querySelector("a[href]");
+                if (!link) return;
+                const url = link.href;
+                const title = link.textContent.trim();
+                const button = makeButton(url, title, labels);
+                button.addEventListener("click", () => toggle(url, title));
+                item.append(button);
+            });
+        });
+
+        // Einzelnes Tool: der Knopf steht im HTML und wird erst hier sichtbar
+        doc.querySelectorAll("[data-tool-fav]").forEach((button) => {
+            const { url, title, favAdd, favRemove, on } = button.dataset;
+            if (!url) return;
+            toggles.push({ button, url, title: title || "", labels: { add: favAdd || "", remove: favRemove || "", on: on || "" } });
+            button.addEventListener("click", () => toggle(url, title || ""));
+            const row = button.closest("[data-tool-actions]");
+            if (row) row.hidden = false;
+        });
+
+        if (!toggles.length && !boxes.length) return;
+        paint();
+        window.addEventListener("storage", (event) => {
+            if (event.key !== KEY) return;
+            favs = read();
+            paint();
+        });
+    }
+
     function initDismiss() {
         doc.addEventListener("click", (event) => {
             const button = event.target.closest('[data-dismiss="alert"]');
@@ -1090,6 +1205,7 @@
         initParallax();
         initTabs();
         initToolFilter();
+        initToolFavorites();
         initDismiss();
         openTargetDetails();
         markEmptyEmbeds();
