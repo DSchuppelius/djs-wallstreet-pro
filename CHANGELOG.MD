@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.7.3:
+
+    1. Dropdown fields in the content: own arrow in the text color instead of the look of the
+       browser. Their text now starts at the same position as in the fields next to them, long
+       entries are cut off with an ellipsis instead of running under the arrow. Lists with
+       several visible rows (multiple, size) keep the look of the browser
+
 #### Version 3.7.2:
 
     1. Dropdown lists in the content (e.g. calculators of the toolbox): the opened list has an
