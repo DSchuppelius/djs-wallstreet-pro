@@ -1339,8 +1339,67 @@
         });
     }
 
+    /** Slider Revolution auf schmalen Bildschirmen: Unter 768px setzt glass.css die Ebenen einer
+     *  Slide mittig untereinander (statt fest positioniert, einzeilig und ueber den Rand hinaus).
+     *  Die Reihenfolge im Quelltext ist dabei beliebig - massgeblich ist, wie hoch der Slider die
+     *  Ebenen setzt (style.top, Mitte der Ebene). Daraus entsteht hier die Reihenfolge (--sr-order); die Rollen
+     *  der Texte folgen der im Slider eingestellten Schriftgroesse: der groesste ist der Titel,
+     *  der zweitgroesste (bei drei und mehr Texten) der Untertitel. Der Slider baut seine Slides
+     *  erst nach und nach auf, daher der Beobachter (hoechstens ein Durchlauf je Bild). */
+    function initRevSliderFlow() {
+        const root = doc.querySelector(".hero-revslider");
+        if (!root || !("MutationObserver" in window)) {
+            return;
+        }
+        // nur unter 768px (wie glass.css); darueber gilt die Anordnung des Sliders unveraendert
+        const narrow = window.matchMedia("(width < 48rem)");
+        let queued = false;
+        const mark = () => {
+            queued = false;
+            if (!narrow.matches) {
+                return;
+            }
+            root.querySelectorAll("sr7-slide").forEach((slide) => {
+                const layers = [...slide.children].filter((el) => el.classList.contains("sr7-layer") && el.style.top !== "");
+                // Neu ordnen nur, wenn der Slider Positionen geaendert hat (er schreibt beim Ueberblenden
+                // laufend andere Stile). Massgeblich ist die Mitte der Ebene: Der Slider rechnet die
+                // Oberkante aus der Hoehe zurueck, und die ist bei umbrochenem Text groesser.
+                const key = layers.map((el) => el.style.top).join("|");
+                if (slide.dataset.srFlow === key) {
+                    return;
+                }
+                slide.dataset.srFlow = key;
+                const middle = new Map(layers.map((el) => [el, parseFloat(el.style.top) + el.offsetHeight / 2]));
+                layers.sort((a, b) => middle.get(a) - middle.get(b));
+                // nur schreiben, was sich aendert - der Beobachter unten hoert auch auf style
+                layers.forEach((el, i) => {
+                    if (el.style.getPropertyValue("--sr-order") !== String(i + 1)) {
+                        el.style.setProperty("--sr-order", String(i + 1));
+                    }
+                });
+                const texts = layers.filter((el) => el.localName === "sr7-txt");
+                const bySize = [...texts].sort((a, b) => parseFloat(b.style.fontSize) - parseFloat(a.style.fontSize));
+                texts.forEach((el) => {
+                    el.classList.toggle("sr-flow-title", el === bySize[0]);
+                    el.classList.toggle("sr-flow-sub", el === bySize[1] && texts.length > 2);
+                });
+            });
+        };
+        const queue = () => {
+            if (!queued) {
+                queued = true;
+                requestAnimationFrame(mark);
+            }
+        };
+        mark();
+        // Der Slider setzt die Positionen einer Slide teils erst, wenn sie an der Reihe ist
+        new MutationObserver(queue).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
+        narrow.addEventListener("change", queue);
+    }
+
     const init = () => {
         fitTagCanvas();
+        initRevSliderFlow();
         initNavigation();
         initStickyHeader();
         initPopovers();

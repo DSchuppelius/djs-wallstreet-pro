@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.9.6:
+
+    1. Slider Revolution below 768px: a slider whose phone level is not set up was only 200px
+       high there (the header covered the title) and its texts stood at fixed positions in one
+       line and ran out of the picture. The slider now gets the height of the theme's own slider,
+       the layers stand centred below each other between header and lower edge, texts wrap and
+       their font size follows the screen width. From 768px the layout of the slider is unchanged
+
 #### Version 3.9.5:
 
     1. Page header on narrow screens: a long breadcrumb path was cut off at the right edge (it
