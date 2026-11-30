@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.9.4:
+
+    1. Toolbox and databox: the headings of the areas stand out from the links. They are now in
+       the heading colour instead of the theme colour, bolder, with a line (list) or a bar in
+       theme colour (tiles, tabs, "More from ..."); the number of tools is a small badge.
+       Sub-area labels are neutral, titles of tiles are bolder
+
 #### Version 3.9.3:
 
     1. Customizer code condensed (about 2960 -> 1700 lines): one helper registers a theme option
