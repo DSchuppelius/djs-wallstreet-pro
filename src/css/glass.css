@@ -465,11 +465,19 @@
         padding-block: 1.25rem;
     }
 
+    /* Die Schrift waechst mit der Bildschirmbreite (24px am Telefon bis 48px ab ca. 1120px); lange
+       Woerter (Suchbegriff, zusammengesetzte Titel) werden getrennt statt aus dem Bild zu laufen */
     .page-banner__title {
+        min-width: 0;
+        max-width: 100%;
         margin: 0;
-        font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+        font-size: clamp(1.5rem, 0.9rem + 3vw, 3rem);
         font-weight: 500;
         letter-spacing: 0.01em;
+        line-height: 1.2;
+        overflow-wrap: break-word;
+        hyphens: auto;
+        text-wrap: balance;
         text-shadow:
             var(--text-outline-dark),
             0 2px 24px rgb(0 0 0 / 0.35);
@@ -488,7 +496,37 @@
 
     .page-breadcrumbs .breadcrumbs {
         padding-block: 1.25rem;
+        /* kein waagerechtes Rollen (daisyUI): ein langer Pfad bricht um, siehe unten */
+        overflow: visible;
         text-shadow: var(--crumb-shadow);
+    }
+
+    /* Ein langer Pfad bricht in mehrere Zeilen um, statt am rechten Rand abgeschnitten zu werden;
+       auch der letzte Eintrag (Titel der Seite) bricht in sich um */
+    .page-breadcrumbs .breadcrumbs > ol {
+        flex-wrap: wrap;
+        row-gap: 0.25rem;
+        white-space: normal;
+    }
+
+    .page-breadcrumbs .breadcrumbs > ol > li {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .page-breadcrumbs .breadcrumbs > ol > li > * {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    @media (width < 48rem) {
+        .page-breadcrumbs {
+            font-size: 0.8125rem;
+        }
+
+        .page-breadcrumbs .breadcrumbs {
+            padding-block: 0.75rem;
+        }
     }
 
     .page-breadcrumbs .breadcrumbs > ol > li + *::before {
@@ -570,14 +608,13 @@
         align-items: center;
     }
 
+    /* Kein Text laeuft unter die seitlichen Pfeile: hoechstens bis zu deren Innenkante breit
+       (100cqw = volle Bildbreite, die Pfeile stehen am Bildrand); umbrochene Zeilen ausgewogen,
+       lange Woerter werden getrennt statt aus dem Bild zu laufen */
     .hero-slide__caption .site-wrap > * {
-        max-width: 100%;
-    }
-
-    /* Der Titel laeuft nie unter die seitlichen Pfeile: hoechstens bis zu deren Innenkante breit
-       (100cqw = volle Bildbreite, die Pfeile stehen am Bildrand); umbrochene Titel ausgewogen */
-    .hero-slide__caption .site-wrap > .hero-slide__title {
         max-width: min(100%, calc(100cqw - 2 * (var(--hero-arrow-x) + var(--hero-arrow-size) + 0.5rem)));
+        overflow-wrap: break-word;
+        hyphens: auto;
         text-wrap: balance;
     }
 
@@ -588,7 +625,9 @@
         border-radius: 0;
         background: none;
         color: #fff;
-        font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+        /* alle drei Schriften wachsen mit der Bildschirmbreite: am Telefon deutlich kleiner als
+           bisher (20/24/15px bei 320px), ab ca. 1300px die bisherigen 60/72/24px */
+        font-size: clamp(1.25rem, 0.3rem + 4.1vw, 3.75rem);
         font-weight: 300;
         letter-spacing: normal;
         line-height: 1.25;
@@ -599,7 +638,7 @@
         padding-block: 0.14em 0.1em;
         border-block: 2px solid #fff;
         /* hoechstens 72px: auch lange Titel bleiben im 1140px-Rahmen einzeilig, alle Slides gleich hoch */
-        font-size: clamp(2.25rem, 1.2rem + 4.2vw, 4.5rem);
+        font-size: clamp(1.5rem, 0.2rem + 5.4vw, 4.5rem);
         font-weight: 500;
         line-height: 1.15;
         text-shadow: var(--text-outline-dark);
@@ -608,7 +647,7 @@
     .hero-slide__text {
         margin-top: 1.75rem;
         color: #fff;
-        font-size: clamp(1.0625rem, 0.9rem + 0.7vw, 1.5rem);
+        font-size: clamp(0.9375rem, 0.8rem + 0.8vw, 1.5rem);
         line-height: 1.5;
     }
 

@@ -1,5 +1,17 @@
 ### Versionhistory
 
+#### Version 3.9.5:
+
+    1. Page header on narrow screens: a long breadcrumb path was cut off at the right edge (it
+       could only be scrolled sideways). It now wraps into several lines and is set a little
+       smaller on phones
+    2. Page title in the header: the font size follows the screen width (24px on a phone up to
+       48px), long words (search term, compound titles) are hyphenated instead of running out
+       of the picture
+    3. Slider of the theme: subtitle, title and text scale more strongly with the screen width
+       (20/24/15px at 320px, the previous 60/72/24px from about 1300px). No text runs under the
+       arrows any more, long words are hyphenated
+
 #### Version 3.9.4:
 
     1. Toolbox and databox: the headings of the areas stand out from the links. They are now in
