@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.9.12:
+
+    1. Menu: the scrollbar of a submenu that does not fit into the window no longer sticks
+       out over the rounded corners (#56). Its track is transparent and ends before the
+       corners, the thumb is slim, rounded and in the theme color
+
 #### Version 3.9.11:
 
     1. Disabled controls are recognizable as such everywhere on the page (content, comment

@@ -675,6 +675,36 @@
             overflow: hidden auto;
             overscroll-behavior: contain;
             scrollbar-width: thin;
+            scrollbar-color: var(--color-primary) transparent;
+        }
+
+        /* Die Rollleiste wird nicht an den runden Ecken des Menues beschnitten: Ihre Spur ist
+           durchsichtig und endet vor den Rundungen, der Daumen ist schmal und rund. Eigene Form
+           nur, wo sie sich formen laesst (Chromium, Safari) - scrollbar-width/-color schalten
+           die Pseudoelemente sonst ab. */
+        @supports selector(::-webkit-scrollbar) {
+            .site-menu .sub-menu.is-scroll {
+                scrollbar-width: auto;
+                scrollbar-color: auto;
+            }
+
+            .site-menu .sub-menu.is-scroll::-webkit-scrollbar {
+                width: 0.625rem;
+                background-color: transparent;
+            }
+
+            .site-menu .sub-menu.is-scroll::-webkit-scrollbar-track {
+                margin-block: calc(min(var(--radius-box), 1rem) - 0.125rem);
+                background-color: transparent;
+            }
+
+            .site-menu .sub-menu.is-scroll::-webkit-scrollbar-thumb {
+                border: 0.1875rem solid transparent;
+                border-radius: 1rem;
+                background-color: var(--color-primary);
+                background-clip: padding-box;
+                box-shadow: none;
+            }
         }
 
         /* Die Hover-Bruecke des Untermenues (::before) schneidet das Rollen ab: Ersatz am Menuepunkt */
