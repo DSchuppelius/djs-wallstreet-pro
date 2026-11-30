@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.9.10:
+
+    1. Toolbox list: the origin of a tool (name of the other site) always stands at the right
+       edge. With a long title it slipped into the next line and stood on the left (issue #58)
+
 #### Version 3.9.9:
 
     1. Menu: a dropdown that moves up stops below the header. Before it slid over the header up

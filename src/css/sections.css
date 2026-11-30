@@ -1602,7 +1602,11 @@
         display: none;
     }
 
+    /* Herkunft (andere Seite des Netzwerks): immer am rechten Rand - auch wenn sie bei einem
+       langen Titel in die naechste Zeile rutscht */
     .tool-box__host {
+        margin-left: auto;
+        text-align: right;
         font-size: 0.75rem;
         opacity: 0.6;
         white-space: nowrap;
