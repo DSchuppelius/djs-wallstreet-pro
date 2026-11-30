@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.9.9:
+
+    1. Menu: a dropdown that moves up stops below the header. Before it slid over the header up
+       to the window edge - with the WordPress admin bar its first entries were hidden behind
+       the bar (issue #56)
+    2. Menu: while a dropdown is open the header lies above fixed elements of plugins (side
+       tabs), which covered entries of the menu
+
 #### Version 3.9.8:
 
     1. Menu: dropdowns end above the edge of the fixed footer instead of behind it (issue #56)

@@ -99,7 +99,12 @@
             if (top + height <= room) return;
             let space = room - top;
             if (li.parentElement.closest(".sub-menu")) {
-                const shift = Math.min(top - edge, top + height - room);
+                // nach oben hoechstens bis unter den Header - nicht ueber ihn und nicht unter die
+                // Adminleiste von WordPress (deren Eintraege waeren dort verdeckt)
+                const adminbar = doc.getElementById("wpadminbar");
+                const barBottom = adminbar && getComputedStyle(adminbar).position === "fixed" ? adminbar.getBoundingClientRect().bottom : 0;
+                const ceiling = Math.max(edge, barBottom + edge, header.getBoundingClientRect().bottom);
+                const shift = Math.max(0, Math.min(top - ceiling, top + height - room));
                 sub.style.marginTop = `${-shift}px`;
                 space = room - (top - shift);
             }

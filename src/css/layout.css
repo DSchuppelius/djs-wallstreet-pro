@@ -659,6 +659,12 @@
             }
         }
 
+        /* Solange ein Untermenue offen ist, liegt der Header ueber den fest stehenden Elementen der
+           Plugins (seitliche Reiter mit z-index 901) - sie verdeckten sonst Eintraege des Menues */
+        .site-header:has(.site-menu li:is(:hover, .is-open, :focus-within) > .sub-menu) {
+            z-index: 950;
+        }
+
         /*
          * Niedrige Bildschirme: Ein Untermenue, das nicht in die Fensterhoehe passt, bekommt von
          * theme.js (fitSubmenu) eine Hoechsthoehe und laesst sich rollen. Seitlich aufklappende
