@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.9.8:
+
+    1. Menu: dropdowns end above the edge of the fixed footer instead of behind it (issue #56)
+    2. Menu: dropdowns from the second level on are opaque. A level that moved up or folds back
+       lies over the first level, whose text shone through
+
 #### Version 3.9.7:
 
     1. Menu on screens of low height: a dropdown that does not fit into the window no longer
