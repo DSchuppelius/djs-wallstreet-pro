@@ -384,8 +384,10 @@ body.fixed_Footer .grecaptcha-badge {
     cursor: pointer;
 }
 
-/* Nur-Lese-Felder (berechnete Ergebnisse): als Ergebnis erkennbar statt wie ein Eingabefeld */
-.entry-content :is(input, textarea):read-only:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]) {
+/* Nur-Lese-Felder (berechnete Ergebnisse): als Ergebnis erkennbar statt wie ein Eingabefeld -
+   ueberall auf der Seite. Am Attribut readonly festgemacht, nicht an :read-only: das trifft auch
+   Regler, Farb- und Dateifelder (die nie beschreibbar sind) und jedes deaktivierte Feld. */
+:is(input, textarea)[readonly]:not(:disabled, [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="image"]) {
     border-color: color-mix(in oklab, var(--color-primary) 55%, transparent);
     background-color: color-mix(in oklab, var(--color-primary) 18%, transparent);
     color: var(--table-text, var(--color-base-content));
@@ -393,15 +395,44 @@ body.fixed_Footer .grecaptcha-badge {
     cursor: default;
 }
 
-.entry-content :is(input, textarea):read-only:focus-visible {
+:is(input, textarea)[readonly]:not(:disabled, [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="image"]):focus-visible {
     outline: 1px dashed color-mix(in oklab, var(--color-primary) 70%, transparent);
     outline-offset: 2px;
     box-shadow: none;
 }
 
-.entry-content :is(input, textarea):disabled {
-    opacity: 0.6;
+/* Deaktivierte Bedienelemente - ueberall auf der Seite (Inhalt, Kommentare, Randleiste, Formulare
+   von Plugins): blasser und mit Sperr-Zeiger. Bewusst ausserhalb der Layer, damit es gegen die
+   Optik der einzelnen Felder und Knoepfe gilt. */
+:is(input, select, textarea, button):disabled,
+.btn:is(.btn-disabled, [aria-disabled="true"]):not(.join-item) {
+    opacity: 0.5;
     cursor: not-allowed;
+}
+
+/* Knoepfe: zusaetzlich entfaerbt und ohne Reaktion auf den Zeiger (kein Aufleuchten, keine Bewegung) */
+:is(button, input[type="submit"], input[type="button"], input[type="reset"]):disabled,
+.btn:is(.btn-disabled, [aria-disabled="true"]):not(.join-item) {
+    filter: grayscale(0.7);
+    text-shadow: none;
+    pointer-events: none;
+}
+
+/* Textfelder und Auswahllisten: gestrichelter Rahmen */
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"]), select, textarea):disabled {
+    border-style: dashed;
+}
+
+/* Auswahlliste im Inhalt: ohne Pfeil (es gibt nichts aufzuklappen); der Selektor haelt gegen die
+   Regel der Auswahlfelder oben, die sonst Zeiger und Pfeil vorgibt */
+.entry-content select:disabled:not([multiple]):not([size]) {
+    background-image: none;
+    cursor: not-allowed;
+}
+
+/* ... und die Beschriftung, wo sie direkt vor dem Feld steht */
+label:has(+ :is(input, select, textarea):disabled) {
+    opacity: 0.6;
 }
 
 .entry-content .wp-block-table.is-style-stripes {

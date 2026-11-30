@@ -1,5 +1,17 @@
 ### Versionhistory
 
+#### Version 3.9.11:
+
+    1. Disabled controls are recognizable as such everywhere on the page (content, comment
+       form, sidebar, forms of plugins): paler and with the "not allowed" cursor; text fields
+       and dropdown lists with a dashed border, buttons desaturated and without reaction to
+       the pointer. So far only text fields in the content were marked - a disabled dropdown
+       list or button looked like an active one. A disabled list also loses its arrow, and the
+       label right before a disabled field is dimmed
+    2. Read-only fields (results of calculators) get their result look everywhere, not only in
+       the content. Fix: sliders, color and file fields in the content carried that look although
+       they are ordinary inputs, and so did every disabled text field
+
 #### Version 3.9.10:
 
     1. Toolbox list: the origin of a tool (name of the other site) always stands at the right
