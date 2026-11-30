@@ -82,9 +82,38 @@
         const toggle = header.querySelector("[data-nav-toggle]");
         const submenuButton = (li) => li.querySelector(":scope > .site-menu__row > .site-menu__toggle, :scope > .site-menu__parent");
 
+        // Hoehe: Ein Untermenue, das unten aus dem Fenster ragt, rueckt nach oben (ab der zweiten
+        // Ebene) bzw. wird so hoch wie der Platz unter dem Menuepunkt und laesst sich dann rollen
+        // (.is-scroll). In einem rollbaren Menue wuerden seitlich aufklappende Untermenues
+        // abgeschnitten - sie klappen dort innerhalb der Liste auf (Klick auf den Pfeil, layout.css).
+        const fitSubmenu = (li, sub) => {
+            const edge = 8;
+            const frame = sub.offsetParent;
+            if (!frame) return;
+            const top = frame.getBoundingClientRect().top + frame.clientTop + sub.offsetTop;
+            const height = sub.offsetHeight;
+            const room = window.innerHeight - edge;
+            if (top + height <= room) return;
+            let space = room - top;
+            if (li.parentElement.closest(".sub-menu")) {
+                const shift = Math.min(top - edge, top + height - room);
+                sub.style.marginTop = `${-shift}px`;
+                space = room - (top - shift);
+            }
+            if (height > space) {
+                sub.style.maxHeight = `${Math.max(space, 96)}px`;
+                sub.classList.add("is-scroll");
+            }
+        };
+
         const placeSubmenu = (li) => {
             const sub = li.querySelector(":scope > .sub-menu");
-            if (!sub || !mqNav.matches) return;
+            if (!sub) return;
+            sub.style.marginTop = "";
+            sub.style.maxHeight = "";
+            sub.classList.remove("is-scroll");
+            // in einem rollbaren Menue liegt das Untermenue in der Liste: nichts auszurichten
+            if (!mqNav.matches || li.closest(".sub-menu.is-scroll")) return;
             li.classList.remove("flip");
             const rect = sub.getBoundingClientRect();
             // Ab der dritten Ebene der Richtung der Ebene darueber folgen: Klappte die nach links,
@@ -92,6 +121,7 @@
             const parent = li.parentElement.closest("li");
             const follow = !!parent && parent.classList.contains("flip") && !!parent.parentElement.closest(".sub-menu") && rect.width + 8 < li.getBoundingClientRect().left;
             if (rect.right > window.innerWidth - 8 || follow) li.classList.add("flip");
+            fitSubmenu(li, sub);
         };
 
         const setSubmenu = (li, open) => {
@@ -107,12 +137,29 @@
             });
         };
 
+        // Aufgeklapptes Menue schmaler Bildschirme: Es reicht hoechstens bis zum unteren Fensterrand
+        // und laesst sich dann rollen. Gemessen wird, wo das Panel wirklich beginnt - ueber dem
+        // Header steht je nach Seite noch die Topbar, die Seite selbst ist solange gesperrt.
+        const fitNavPanel = () => {
+            if (mqNav.matches || !header.classList.contains("nav-open")) return;
+            const panel = [header.querySelector(".site-header__menubar"), nav].find((el) => el && getComputedStyle(el).overflowY === "auto");
+            const frame = panel?.offsetParent;
+            if (frame) {
+                // ohne die Einblend-Bewegung des Panels (transform) gerechnet
+                const top = frame.getBoundingClientRect().top + frame.clientTop + panel.offsetTop;
+                header.style.setProperty("--nav-room", `${Math.max(96, Math.floor(window.innerHeight - top))}px`);
+            }
+        };
+
         const setNavOpen = (open) => {
             header.classList.toggle("nav-open", open);
             toggle?.setAttribute("aria-expanded", String(open));
             root.classList.toggle("nav-locked", open && !mqNav.matches);
             if (!open) closeAll();
+            fitNavPanel();
         };
+
+        window.addEventListener("resize", fitNavPanel, { passive: true });
 
         toggle?.addEventListener("click", () => setNavOpen(!header.classList.contains("nav-open")));
 
@@ -133,7 +180,14 @@
                 if (mqNav.matches && mqHover.matches) placeSubmenu(li);
             });
             li.addEventListener("mouseleave", () => {
-                if (mqNav.matches && mqHover.matches && li.classList.contains("is-open")) setSubmenu(li, false);
+                // in einem rollbaren Menue bleibt ein per Klick aufgeklappter Bereich offen,
+                // bis das Menue selbst zugeht
+                if (!mqNav.matches || !mqHover.matches || li.closest(".sub-menu.is-scroll")) return;
+                if (li.classList.contains("is-open")) {
+                    setSubmenu(li, false);
+                } else {
+                    li.querySelectorAll("li.is-open").forEach((child) => setSubmenu(child, false));
+                }
             });
         });
 

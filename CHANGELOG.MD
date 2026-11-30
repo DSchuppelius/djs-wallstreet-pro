@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.9.7:
+
+    1. Menu on screens of low height: a dropdown that does not fit into the window no longer
+       runs out at the bottom. From the second level it moves up; if it is still too high it
+       gets the height of the available space and can be scrolled. In a scrollable dropdown the
+       sub-areas open inside the list (click on the arrow) instead of flying out to the side
+    2. Opened menu on narrow screens: it ended below the window edge if a top bar stands above
+       the header (the page behind it is locked, so the lower entries could not be reached). It
+       now ends at the window edge and can be scrolled
+
 #### Version 3.9.6:
 
     1. Slider Revolution below 768px: a slider whose phone level is not set up was only 200px

@@ -422,7 +422,8 @@
             top: 100%;
             left: 0;
             right: 0;
-            max-height: calc(100dvh - var(--header-height) - var(--adminbar-h));
+            /* --nav-room: Platz bis zum unteren Fensterrand, gemessen von theme.js (fitNavPanel) */
+            max-height: var(--nav-room, calc(100dvh - var(--header-height) - var(--adminbar-h)));
             overflow-y: auto;
             overscroll-behavior: contain;
             padding: 0.75rem clamp(1rem, 3vw, 2rem) 1.5rem;
@@ -442,8 +443,9 @@
 
         .site-header--stacked.nav-open .site-header__menubar {
             display: block;
-            max-height: calc(100dvh - var(--header-height));
+            max-height: var(--nav-room, calc(100dvh - var(--header-height)));
             overflow-y: auto;
+            overscroll-behavior: contain;
             padding-block: 0.5rem 1.25rem;
             background: var(--color-base-100);
             animation: nav-panel-in 0.2s var(--ease-snappy);
@@ -655,6 +657,82 @@
                 opacity: 1;
                 transform: none;
             }
+        }
+
+        /*
+         * Niedrige Bildschirme: Ein Untermenue, das nicht in die Fensterhoehe passt, bekommt von
+         * theme.js (fitSubmenu) eine Hoechsthoehe und laesst sich rollen. Seitlich aufklappende
+         * Untermenues wuerden darin abgeschnitten - sie liegen dort eingerueckt in der Liste und
+         * klappen per Klick auf den Pfeil auf (wie im Menue schmaler Bildschirme).
+         */
+        .site-menu .sub-menu.is-scroll {
+            overflow: hidden auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+        }
+
+        /* Die Hover-Bruecke des Untermenues (::before) schneidet das Rollen ab: Ersatz am Menuepunkt */
+        .site-menu li:has(> .sub-menu.is-scroll)::before {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 15rem;
+            height: 0.625rem;
+        }
+
+        .site-menu li.flip:has(> .sub-menu.is-scroll)::before {
+            left: auto;
+            right: 0;
+        }
+
+        .site-menu .sub-menu li:has(> .sub-menu.is-scroll)::before {
+            top: 0;
+            left: 100%;
+            width: 1rem;
+            height: 100%;
+        }
+
+        .site-menu .sub-menu li.flip:has(> .sub-menu.is-scroll)::before {
+            left: auto;
+            right: 100%;
+        }
+
+        .site-menu .sub-menu.is-scroll .sub-menu {
+            position: static;
+            display: none;
+            min-width: 0;
+            max-width: none;
+            margin: 0 0 0 0.75rem;
+            padding: 0;
+            border: 0;
+            border-inline-start: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+            border-radius: 0;
+            background: none;
+            box-shadow: none;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            visibility: visible;
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+
+        .site-menu .sub-menu.is-scroll .sub-menu::before {
+            content: none;
+        }
+
+        .site-menu .sub-menu.is-scroll li.is-open > .sub-menu {
+            display: block;
+        }
+
+        /* Pfeil nach unten bzw. (offen) nach oben statt zur Seite; :is() hebt die Regel ueber .flip */
+        .site-menu .sub-menu.is-scroll li:is(li, .flip) > .site-menu__row .site-menu__chevron {
+            rotate: 0deg;
+        }
+
+        .site-menu .sub-menu.is-scroll li:is(li, .flip).is-open > .site-menu__row .site-menu__chevron {
+            rotate: 180deg;
         }
 
         .site-menu .sub-menu .site-menu__link,
