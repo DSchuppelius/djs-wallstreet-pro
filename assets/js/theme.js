@@ -92,7 +92,10 @@
             if (!frame) return;
             const top = frame.getBoundingClientRect().top + frame.clientTop + sub.offsetTop;
             const height = sub.offsetHeight;
-            const room = window.innerHeight - edge;
+            // unten endet der Platz am Fensterrand bzw. an der Kante des festen Footers davor
+            const bar = doc.querySelector(".site-footer--fixed [data-footer-bar]:not(.is-open)");
+            const floor = bar && getComputedStyle(bar).position === "fixed" ? Math.min(window.innerHeight, bar.getBoundingClientRect().top) : window.innerHeight;
+            const room = floor - edge;
             if (top + height <= room) return;
             let space = room - top;
             if (li.parentElement.closest(".sub-menu")) {

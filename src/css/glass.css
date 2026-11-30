@@ -149,6 +149,15 @@
         border-color: var(--glass-shine);
     }
 
+    /* Untermenues ab der zweiten Ebene: deckend. Der Blur wirkt innerhalb des Glas-Menues nicht,
+       und ein nach oben gerueckter oder zurueckklappender Bereich liegt ueber der ersten Ebene -
+       deren Text schiene sonst durch. Nicht im rollbaren Menue (dort liegen sie in der Liste). */
+    @media (width >= 70rem) {
+        .site-menu .sub-menu:not(.is-scroll) .sub-menu {
+            background: linear-gradient(var(--glass-popover), var(--glass-popover)) var(--color-base-200);
+        }
+    }
+
     /* Aufgeklapptes Handy-Menue: deckend (ein Blur wirkt innerhalb des Glas-Headers nicht) */
     @media (width < 70rem) {
         .site-header--inline .site-nav,
