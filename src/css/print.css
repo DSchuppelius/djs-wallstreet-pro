@@ -614,9 +614,62 @@
         break-inside: avoid;
     }
 
-    /* Tool-Uebersicht: die Bereiche als schlichte Liste */
-    .tool-box__groups > * {
+    /* Tool-Uebersicht: die Bereiche nacheinander ueber die volle Breite, ihre Liste in drei
+       Spalten und eng gesetzt. Als Spalten nebeneinander (wie am Bildschirm) fuellte eine lange
+       Uebersicht fast dreissig Seiten, weil jeder Bereich nur eine schmale Spalte nutzt. */
+    .tool-box__groups {
+        columns: auto !important;
+    }
+
+    .tool-box__group {
+        width: auto !important;
+        margin: 0 0 1rem !important;
+        padding: 0 0 0 0.75rem !important;
+        break-inside: auto !important;
+    }
+
+    .tool-box__title {
+        margin: 0 0 0.4rem !important;
+        padding: 0 0 0.2rem !important;
+        font-size: 13pt !important;
+        break-after: avoid;
+    }
+
+    .tool-box__list {
+        columns: 3;
+        column-gap: 1.25rem;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .tool-box__list > li {
+        display: block !important;
+        min-height: 0 !important;
+        margin: 0 0 0.2rem !important;
+        padding: 0 !important;
+        font-size: 9pt !important;
+        line-height: 1.35 !important;
         break-inside: avoid;
+    }
+
+    .tool-box__list > li > a {
+        display: inline !important;
+        padding: 0 !important;
+        border: 0 !important;
+        text-decoration: none !important;
+    }
+
+    .tool-box__list > li > a * {
+        display: inline !important;
+        margin: 0 0 0 0.3em !important;
+        padding: 0 !important;
+        font-size: 7.5pt !important;
+    }
+
+    .tool-box__list > .tool-box__sub {
+        margin: 0.5rem 0 0.2rem !important;
+        font-size: 7.5pt !important;
+        break-after: avoid;
     }
 
     p,

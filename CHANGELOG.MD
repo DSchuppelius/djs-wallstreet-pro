@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.18.4:
+
+    1. Print view of the tool overview (toolbox, databox): the areas follow each other across
+       the full width, their lists run in three narrow columns with the name of the site next
+       to the tool. A long overview needed almost thirty pages before, now about eleven
+
 #### Version 3.18.3:
 
     1. Print view, checked against the live toolbox: sortable tables printed empty column heads
