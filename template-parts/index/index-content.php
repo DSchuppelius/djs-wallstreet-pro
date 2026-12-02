@@ -25,7 +25,8 @@ if (!$content_page || $content_page->post_type !== "page" || $content_page->post
     return;
 }
 
-// Seite als aktuellen Beitrag setzen, damit Bloecke, Shortcodes und der Passwortschutz wie auf der Seite selbst arbeiten
+// Seite als aktuellen Beitrag setzen, damit Bloecke, Shortcodes und der Passwortschutz wie auf der Seite selbst arbeiten.
+// the_content() liest den aktuellen Beitrag aus der globalen Variable von WordPress - einen anderen Weg gibt es nicht.
 global $post;
 $post = $content_page;
 setup_postdata($post); ?>

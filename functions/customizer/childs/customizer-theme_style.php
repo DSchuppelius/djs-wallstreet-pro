@@ -96,10 +96,5 @@ class theme_style_customizer extends DJS_Theme_Customizer {
     }
 }
 
-global $customizer_theme_style;
-
-if(!isset($customizer_theme_style)) {
-    $customizer_theme_style = new theme_style_customizer();
-    $customizer_theme_style->register();
-}
+djs_register_customizer("theme_style_customizer");
 ?>

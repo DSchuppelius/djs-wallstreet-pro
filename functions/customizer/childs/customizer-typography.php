@@ -211,10 +211,5 @@ class plugin_theme_typography_customizer extends DJS_Theme_Customizer {
     }
 }
 
-global $customizer_typography;
-
-if(!isset($customizer_typography)) {
-    $customizer_typography = new plugin_theme_typography_customizer();
-    $customizer_typography->register();
-}
+djs_register_customizer("plugin_theme_typography_customizer");
 ?>

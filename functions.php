@@ -66,6 +66,7 @@ spl_autoload_register(static function ($class) {
  * 4.  Helfer zum einfachen Einbinden alter Funktions‑Dateien
  * ----------------------------------------------------------------------*/
 $djs_dateien = [
+    'base/context',
     'base/get_template_parts',
     'base/get_content_title',
     'theme/theme_functions',

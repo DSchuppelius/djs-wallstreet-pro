@@ -28,33 +28,31 @@ class wallstreet_latest_widget extends WP_Widget {
         );
     }
 
+    // Jeder Beitrag wird ausdruecklich uebergeben - der aktuelle Beitrag der Seite bleibt unberuehrt.
     function widget_posts($posts) {
-        global $post;
         $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
         if (!$posts) {
             return;
         } ?>
         <ul class="mini-posts">
-            <?php foreach ($posts as $post) {
-                setup_postdata($post); ?>
+            <?php foreach ($posts as $item) { ?>
                 <li class="mini-post">
-                    <?php if (has_post_thumbnail($post->ID)) { ?>
-                        <a class="mini-post__media" href="<?php echo esc_url(get_permalink()); ?>" tabindex="-1" aria-hidden="true">
-                            <?php echo get_the_post_thumbnail($post->ID, "widget-thumb", ["class" => "mini-post__img", "loading" => "lazy", "alt" => ""]); ?>
+                    <?php if (has_post_thumbnail($item->ID)) { ?>
+                        <a class="mini-post__media" href="<?php echo esc_url(get_permalink($item)); ?>" tabindex="-1" aria-hidden="true">
+                            <?php echo get_the_post_thumbnail($item->ID, "widget-thumb", ["class" => "mini-post__img", "loading" => "lazy", "alt" => ""]); ?>
                         </a>
                     <?php } ?>
                     <div class="mini-post__body">
-                        <a class="mini-post__title" href="<?php echo esc_url(get_permalink()); ?>"><?php the_title(); ?></a>
+                        <a class="mini-post__title" href="<?php echo esc_url(get_permalink($post)); ?>"><?php echo get_the_title($post); ?></a>
                         <span class="mini-post__meta">
                             <time datetime="<?php echo esc_attr(get_the_date(DATE_W3C, $post->ID)); ?>"><?php echo esc_html(get_the_date($current_setup->get("fulldateformat"), $post->ID)); ?></time>
-                            · <?php the_author(); ?>
+                            · <?php echo esc_html(get_the_author_meta("display_name", (int) $post->post_author)); ?>
                         </span>
                     </div>
                 </li>
             <?php } ?>
         </ul>
-        <?php wp_reset_postdata();
-    }
+    <?php }
 
     /**
      * Front-end display of widget.

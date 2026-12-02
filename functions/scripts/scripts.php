@@ -74,9 +74,9 @@ function theme_admin_enqueue_iconfonts() {
 add_action("admin_enqueue_scripts", "theme_admin_enqueue_iconfonts");
 
 function theme_custom_enqueue_css() {
-    global $pagenow;
-
-    if (in_array($pagenow, ["post.php", "post-new.php", "page-new.php", "page.php"], true)) {
+    // Bearbeiten-Maske eines Beitrags, einer Seite oder eines anderen Inhaltstyps
+    $screen = function_exists("get_current_screen") ? get_current_screen() : null;
+    if ($screen && $screen->base === "post") {
         djs_enqueue_style("meta-box-css", "css/admin/meta-box.css");
     }
     djs_enqueue_style("color-schema", "customizer/color-schema.css");

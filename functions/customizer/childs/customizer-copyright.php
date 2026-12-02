@@ -65,9 +65,4 @@ class theme_copyright_customizer extends DJS_Theme_Customizer {
     }
 }
 
-global $customizer_copyright;
-
-if(!isset($customizer_copyright)) {
-    $customizer_copyright = new theme_copyright_customizer();
-    $customizer_copyright->register();
-} ?>
+djs_register_customizer("theme_copyright_customizer"); ?>

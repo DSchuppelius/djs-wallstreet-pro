@@ -105,10 +105,10 @@ if (!function_exists("tabgroup")) {
         $result .= "</div>";
 
         // [tabs] darin liest Gruppe und Zaehler, um IDs und Sichtbarkeit zu setzen.
-        $previous = $GLOBALS["djs_tabgroup"] ?? null;
-        $GLOBALS["djs_tabgroup"] = ["id" => $group, "index" => 0];
+        // Als Objekt, damit [tabs] den Zaehler der Gruppe weiterzaehlen kann.
+        DJS_Context::push("tabgroup", (object) ["id" => $group, "index" => 0]);
         $result .= '<div class="sc-tabs__panes tab-content">' . do_shortcode((string) $content) . "</div>";
-        $GLOBALS["djs_tabgroup"] = $previous;
+        DJS_Context::pop("tabgroup");
 
         return $result . "</div>";
     }
@@ -123,7 +123,7 @@ function tabs_shortcode($atts, $content = null) {
         "echo"       => false,
     ], $atts);
 
-    $group = $GLOBALS["djs_tabgroup"] ?? null;
+    $group = DJS_Context::current("tabgroup");
     $body  = '<p class="short-tabs-content">' . wp_kses_post($atts["tabs_text"]) . "</p>" . do_shortcode((string) $content);
 
     if (!$group) {
@@ -131,10 +131,10 @@ function tabs_shortcode($atts, $content = null) {
         return '<div class="sc-tabs__pane tab-pane">' . $body . "</div>";
     }
 
-    $i = $GLOBALS["djs_tabgroup"]["index"]++;
+    $i = $group->index++;
     return sprintf(
         '<div class="sc-tabs__pane tab-pane" role="tabpanel" id="%1$s-pane-%2$d" aria-labelledby="%1$s-tab-%2$d"%3$s>%4$s</div>',
-        esc_attr($group["id"]),
+        esc_attr($group->id),
         $i,
         $i === 0 ? "" : " hidden",
         $body

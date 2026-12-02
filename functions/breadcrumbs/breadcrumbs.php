@@ -16,7 +16,7 @@
  * @return array<int, array{label:string, url?:string, icon?:string}>
  */
 function djs_breadcrumb_trail(): array {
-    global $post;
+    $post = get_post();
 
     $trail = [[
         'label' => esc_html__('Home', 'djs-wallstreet-pro'),

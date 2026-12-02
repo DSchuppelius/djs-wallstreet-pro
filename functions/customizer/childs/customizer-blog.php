@@ -171,9 +171,4 @@ class theme_blog_customizer extends DJS_Theme_Customizer {
     }
 }
 
-global $customizer_blog;
-
-if(!isset($customizer_blog)) {
-    $customizer_blog = new theme_blog_customizer();
-    $customizer_blog->register();
-} ?>
+djs_register_customizer("theme_blog_customizer"); ?>

@@ -7,28 +7,27 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
-function FindWPConfig($directory) {
-    global $confroot;
-    foreach (glob($directory . "/*") as $f) {
-        if (basename($f) == "wp-config.php") {
-            $confroot = str_replace("\\", "/", dirname($f));
-            return true;
+// Das Verzeichnis von WordPress: von hier aus nach oben, bis wp-load.php gefunden ist.
+function djs_find_wp_load(string $directory): string {
+    for ($i = 0; $i < 12; $i++) {
+        if (is_file($directory . "/wp-load.php")) {
+            return $directory . "/wp-load.php";
         }
-        if (is_dir($f)) {
-            $newdir = dirname(dirname($f));
+        $parent = dirname($directory);
+        if ($parent === $directory) {
+            break;
         }
+        $directory = $parent;
     }
-    if (isset($newdir) && $newdir != $directory) {
-        if (FindWPConfig($newdir)) {
-            return false;
-        }
-    }
-    return false;
+    return "";
 }
-if (!isset($table_prefix)) {
-    global $confroot;
-    FindWPConfig(dirname(dirname(__FILE__)));
-    include_once $confroot . "/wp-load.php";
+if (!defined("ABSPATH")) {
+    $wp_load = djs_find_wp_load(__DIR__);
+    if ($wp_load === "") {
+        http_response_code(500);
+        exit;
+    }
+    include_once $wp_load;
 }
 
 // Diese Datei ist direkt ueber ihre URL aufrufbar und bootet dabei WordPress komplett.

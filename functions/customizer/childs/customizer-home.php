@@ -158,9 +158,4 @@ class theme_home_customizer extends DJS_Theme_Customizer {
     }
 }
 
-global $customizer_home;
-
-if(!isset($customizer_home)) {
-    $customizer_home = new theme_home_customizer();
-    $customizer_home->register();
-} ?>
+djs_register_customizer("theme_home_customizer"); ?>

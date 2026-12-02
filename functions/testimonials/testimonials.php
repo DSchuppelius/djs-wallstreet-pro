@@ -1,24 +1,11 @@
 <?php
 function is_testimonial_grid() {
-    global $template;
-
-    // Überprüfen, ob $template definiert und ein String ist
-    if (empty($template) || !is_string($template)) {
-        return false; // Standardwert zurückgeben
-    }
-
-    return strpos(basename($template), "testimonial-grid") !== false;
+    return str_contains(djs_loaded_template(), "testimonial-grid");
 }
 
 function is_testimonial_carousel() {
-    global $template;
-
-    // Überprüfen, ob $template definiert und ein String ist
-    if (empty($template) || !is_string($template)) {
-        return false; // Standardwert zurückgeben
-    }
-
-    return strpos(basename($template), "testimonial-carousel") !== false || strpos(basename($template), "home") !== false;
+    $template = djs_loaded_template();
+    return str_contains($template, "testimonial-carousel") || str_contains($template, "home");
 }
 
 function get_testimonial_columns() {

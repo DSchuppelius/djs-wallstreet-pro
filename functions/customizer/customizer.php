@@ -64,3 +64,17 @@ if (!class_exists('DJS_Theme_Customizer')) {
         }
     }
 }
+
+/**
+ * Meldet einen Bereich des Customizers an - jede Klasse genau einmal, auch wenn ihre Datei ein
+ * zweites Mal geladen wird. Die Objekte bleiben hier und nicht mehr in globalen Variablen
+ * ($customizer_blog ...).
+ */
+function djs_register_customizer(string $class): void {
+    static $registered = [];
+    if (isset($registered[$class]) || !class_exists($class)) {
+        return;
+    }
+    $registered[$class] = new $class();
+    $registered[$class]->register();
+}

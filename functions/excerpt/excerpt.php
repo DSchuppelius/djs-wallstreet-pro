@@ -44,11 +44,7 @@ function get_post_blog_excerpt($length, $read) {
 // get_only_post_blog_excerpt() entfernt: ebenfalls nirgends aufgerufen.
 
 function portfolio_excerpt($limit, $post_id) {
-    global $post;
-    $save_post = $post;
-    $post = get_post($post_id);
-    $output = get_the_excerpt();
-    $post = $save_post;
+    $output = get_the_excerpt($post_id);
     $excerpt = explode(" ", $output, $limit);
 
     if (count($excerpt) >= $limit) {

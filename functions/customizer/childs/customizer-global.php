@@ -302,9 +302,4 @@ class theme_global_customizer extends DJS_Theme_Customizer {
     }
 }
 
-global $customizer_global;
-
-if (!isset($customizer_global)) {
-    $customizer_global = new theme_global_customizer();
-    $customizer_global->register();
-}
+djs_register_customizer("theme_global_customizer");

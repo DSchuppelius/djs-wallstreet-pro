@@ -46,7 +46,7 @@ $query = new WP_Query($args);
     <?php djs_section_heading($current_setup->get("home_blog_heading"), $current_setup->get("home_blog_description")); ?>
 
     <?php if ($query->have_posts()) {
-        $GLOBALS["djs_meta_context"] = "home"; ?>
+        DJS_Context::push("meta_context", "home"); ?>
         <div class="<?php echo esc_attr($list_class); ?>">
             <?php $i = 0;
             while ($query->have_posts()) {
@@ -59,7 +59,7 @@ $query = new WP_Query($args);
             } ?>
         </div>
         <?php wp_reset_postdata();
-        unset($GLOBALS["djs_meta_context"]);
+        DJS_Context::pop("meta_context");
     } else { ?>
         <p class="post_message empty-note"><?php esc_html_e("No posts to show", "djs-wallstreet-pro"); ?></p>
     <?php } ?>
