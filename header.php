@@ -48,7 +48,7 @@ $sticky        = (bool) $current_setup->get("fixedheader_enabled"); ?>
         $print_url = (is_singular() ? wp_get_canonical_url() : "") ?: home_url(user_trailingslashit($GLOBALS["wp"]->request ?? "")); ?>
         <div class="print-head" aria-hidden="true">
             <span class="print-head__site"><?php bloginfo("name"); ?></span>
-            <span class="print-head__url"><?php echo esc_html(preg_replace("#^https?://#", "", $print_url)); ?></span>
+            <span class="print-head__url"><?php echo esc_html(preg_replace("#^https?://#", "", $print_url)); ?><span class="print-head__date"></span></span>
         </div>
 
         <?php // Preset 1-6: header-N.php gibt es nicht mehr, WordPress faellt auf header.php zurueck.
