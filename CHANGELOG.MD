@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.13.0:
+
+    1. Toolbox, databox and their areas for search engines: the meta description is the
+       introduction from Toolbox > Settings (for an area its description) instead of
+       "Archive: Tools", also as og:description for shared links; rel="canonical" points to
+       the overview without ?tab=; the "Blog" schema of the plugin "Schema & Structured Data
+       for WP" is no longer output there (the list of tools is described by the ItemList)
+    2. Meta description of single posts and tools: shortened at a word boundary instead of in
+       the middle of a word, and without HTML entities
+
 #### Version 3.12.0:
 
     1. Homepage section of the toolbox, layout "carousel": flips automatically if set in

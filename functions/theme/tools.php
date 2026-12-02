@@ -273,6 +273,64 @@ add_action('rest_api_init', static function (): void {
 });
 
 /* -------------------------------------------------------------------------
+ *  Uebersicht fuer Suchmaschinen: Beschreibung, Canonical, kein Blog-Schema
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Meta-Beschreibung der Toolbox, der Databox oder eines Bereichs: die Beschreibung des Bereichs,
+ * sonst die Einleitung aus Toolbox > Einstellungen. Leer ausserhalb der Uebersicht.
+ */
+function djs_tool_overview_description(): string {
+    if (!djs_is_tool_overview()) {
+        return '';
+    }
+    $text = is_tax(TOOL_TAXONOMY) ? (string) term_description() : '';
+    if (trim(wp_strip_all_tags($text)) === '') {
+        $text = (string) djs_pt()?->get(djs_tool_view_kind() === DJS_TOOL_KIND_DATA ? 'tool_data_intro' : 'tool_archive_intro');
+    }
+    return djs_trim_description(djs_tool_plain(wp_strip_all_tags($text, true)));
+}
+
+/** Adresse der Uebersicht ohne ?tab= und andere Zusaetze. */
+function djs_tool_overview_canonical(): string {
+    if (!djs_is_tool_overview()) {
+        return '';
+    }
+    if (is_tax(TOOL_TAXONOMY)) {
+        $link = get_term_link(get_queried_object());
+        return is_string($link) ? $link : '';
+    }
+    return djs_tool_archive_url(djs_tool_view_kind());
+}
+
+// WordPress setzt rel="canonical" nur auf Einzelseiten. Die Uebersicht ist auch mit ?tab=<Bereich>
+// erreichbar - ohne Canonical gaelte jede Variante als eigene Seite mit demselben Inhalt.
+add_action('wp_head', static function (): void {
+    $url = djs_tool_overview_canonical();
+    if ($url !== '') {
+        echo '<link rel="canonical" href="' . esc_url($url) . '">' . "\n";
+    }
+}, 5);
+
+/*
+ * Das Plugin "Schema & Structured Data for WP" beschreibt jedes Archiv als Blog mit Beitraegen.
+ * Fuer die Uebersicht der Tools stimmt das nicht - sie hat ihre eigene Liste (ItemList, siehe unten).
+ * Das Plugin kennt dafuer keinen Filter, nur seinen Schalter in den Einstellungen ($sd_data).
+ */
+add_action('wp', static function (): void {
+    global $sd_data;
+    if (is_array($sd_data) && djs_is_tool_overview()) {
+        $sd_data['saswp_archive_schema'] = 0;
+    }
+}, 1);
+add_filter('option_sd_data', static function ($data) {
+    if (is_array($data) && did_action('wp') && !is_admin() && djs_is_tool_overview()) {
+        $data['saswp_archive_schema'] = 0;
+    }
+    return $data;
+});
+
+/* -------------------------------------------------------------------------
  *  Strukturierte Daten der Uebersicht
  * ---------------------------------------------------------------------- */
 

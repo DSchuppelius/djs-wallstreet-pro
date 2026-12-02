@@ -122,7 +122,26 @@ function djs_header_search_mode(): string {
  *  Meta-Angaben im <head>
  * ---------------------------------------------------------------------- */
 
+/**
+ * Kuerzt eine Beschreibung auf $max Zeichen - an einer Wortgrenze, nicht mitten im Wort.
+ */
+function djs_trim_description(string $text, int $max = 155): string {
+    $text = trim((string) preg_replace('/\s+/u', ' ', $text));
+    if (mb_strlen($text) <= $max) {
+        return $text;
+    }
+    $cut   = mb_substr($text, 0, $max - 1);
+    $space = mb_strrpos($cut, ' ');
+    $cut   = $space !== false && $space > $max / 2 ? mb_substr($cut, 0, $space) : $cut;
+    return rtrim($cut, ' ,;:–-(') . '…';
+}
+
 function djs_meta_description(): string {
+    // Toolbox, Databox und ihre Bereiche: die gepflegte Einleitung statt "Archiv: Tools"
+    $overview = function_exists('djs_tool_overview_description') ? djs_tool_overview_description() : '';
+    if ($overview !== '') {
+        return $overview;
+    }
     if (is_singular()) {
         $post_id     = get_queried_object_id();
         $description = get_post_meta($post_id, 'page_description', true);
@@ -131,7 +150,8 @@ function djs_meta_description(): string {
             if (empty($description)) {
                 $description = get_the_title($post_id);
             }
-            return wp_html_excerpt($description, 155, '…');
+            // Textauszuege tragen HTML-Kuerzel (&ouml;) - als Text ausgeben, gekuerzt wird an einer Wortgrenze
+            return djs_trim_description(html_entity_decode($description, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         }
         if (!empty($description)) {
             return get_bloginfo('name') . ' - ' . wp_strip_all_tags($description);
@@ -176,9 +196,19 @@ add_filter('jetpack_enable_open_graph', function ($enabled) {
     return class_exists('iWorks_OpenGraph') ? false : $enabled;
 }, 100);
 
-// og:description und twitter:description der Startseite folgen der Meta-Beschreibung aus dem Customizer.
-function djs_og_home_description($tags) {
+/** Beschreibung fuer geteilte Links, wo das Theme eine eigene hat: Startseite, Toolbox/Databox. */
+function djs_og_own_description(): string {
     $description = djs_home_meta_description();
+    if ($description === '' && function_exists('djs_tool_overview_description')) {
+        $description = djs_tool_overview_description();
+    }
+    return $description;
+}
+
+// og:description und twitter:description der Startseite folgen der Meta-Beschreibung aus dem Customizer,
+// die der Toolbox und Databox ihrer Einleitung.
+function djs_og_home_description($tags) {
+    $description = djs_og_own_description();
     if ($description !== '' && is_array($tags)) {
         $tags['description'] = $description;
     }
@@ -188,7 +218,7 @@ add_filter('og_og_array', 'djs_og_home_description');
 add_filter('og_twitter_array', 'djs_og_home_description');
 
 add_filter('jetpack_open_graph_tags', function ($tags) {
-    $description = djs_home_meta_description();
+    $description = djs_og_own_description();
     if ($description !== '' && is_array($tags)) {
         $tags['og:description'] = $description;
     }
