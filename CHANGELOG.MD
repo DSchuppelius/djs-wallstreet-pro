@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.15.1:
+
+    1. Loading: scripts of plugins that stand in the head but only act after the page has
+       loaded no longer hold up the drawing of the page - they get "defer": the dialogs of DJS
+       Extensions (popup.js, cookie.js), the cookie notice of the GDPR Framework, the tag cloud
+       of HTML5 Cumulus and Jetpack's related posts. jQuery itself stays as it is, because
+       scripts in the content call it while the page is read. Filter djs_defer_script_handles
+
 #### Version 3.15.0:
 
     1. Archives (category, tag, date, post type) for search engines: the meta description is
