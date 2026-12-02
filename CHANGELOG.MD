@@ -1,5 +1,17 @@
 ### Versionhistory
 
+#### Version 3.18.3:
+
+    1. Print view, checked against the live toolbox: sortable tables printed empty column heads
+       (the sort buttons were hidden with all other buttons) - the heads are printed as text
+       again; result cards of the calculators may run across a page break instead of leaving
+       half a page empty, only a row, a field or a drawing stays in one piece; the input form
+       keeps its columns; the title of the opened section of a form is printed; cards that
+       only hold buttons to other calculators are left out
+    2. Print view: project overview with title and text below each image and without the grey
+       frame; contact page without map heading and empty form; the head line names the address
+       of this website instead of the canonical address (which may point to a sister domain)
+
 #### Version 3.18.2:
 
     1. Print view of the toolbox calculators: input and result cards are printed one below the

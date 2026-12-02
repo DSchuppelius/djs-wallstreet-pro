@@ -61,6 +61,9 @@
     .author-box,
     .search-form,
     .search-head form,
+    .contact-map,
+    .contact-form-section,
+    .wpcf7,
     .pagination,
     .post-nav,
     .section-heading__sep,
@@ -318,22 +321,75 @@
         border: 0 !important;
     }
 
-    /* Rechner der Toolbox (.djs-sb, Plugin djs-wallstreet-pro-post-types): Eingabe und
-       Ergebniskarten untereinander als Block - ein Raster schiebt Karten, die noch auf die
-       Seite passen wuerden, auf die naechste */
-    .djs-sb__form,
+    /* Rechner der Toolbox (.djs-sb, Plugin djs-wallstreet-pro-post-types): Die Ergebniskarten
+       stehen untereinander und duerfen ueber den Seitenwechsel laufen - nur eine Zeile, ein Feld
+       oder eine Zeichnung wird nicht geteilt. Unteilbare Karten liessen halbe Seiten leer. */
     .djs-sb__out {
         display: block !important;
     }
 
-    .djs-sb__form > *,
     .djs-sb__out > * {
         margin-bottom: 0.75rem !important;
     }
 
     .djs-sb__card,
-    .djs-sb__form {
+    .djs-sb__form,
+    .djs-sb__group,
+    .djs-acc,
+    .djs-acc__item,
+    .djs-acc__body {
+        break-inside: auto !important;
+    }
+
+    .djs-sb__row,
+    .djs-sb__field,
+    .djs-sb__note,
+    .djs-sb svg {
         break-inside: avoid;
+    }
+
+    .djs-sb__title,
+    .djs-sb__head,
+    .djs-sb legend,
+    .djs-sb :has(+ .djs-draw),
+    .djs-sb :has(+ .djs-chart) {
+        break-after: avoid;
+    }
+
+    /* Karten, die nur zu anderen Rechnern fuehren (Knoepfe "Weiter mit ...") */
+    .djs-sb__card:has(.btn, button):not(:has(.djs-sb__row, table, svg, canvas, pre, input, select, textarea, output)) {
+        display: none !important;
+    }
+
+    /* Knoepfe, die eine Beschriftung tragen, bleiben als Text: der Spaltenkopf sortierbarer
+       Tabellen und der Titel des aufgeklappten Abschnitts */
+    .entry-content :is(button.table-sort, .djs-acc__item:has(> .djs-acc__body:not([hidden])) > .djs-acc__head) {
+        display: inline !important;
+        padding: 0 !important;
+        border: 0 !important;
+        font: inherit !important;
+        font-weight: 700 !important;
+        text-align: left !important;
+    }
+
+    .entry-content .djs-acc__item:has(> .djs-acc__body:not([hidden])) > .djs-acc__head {
+        display: block !important;
+        margin: 0 0 0.4rem !important;
+    }
+
+    .entry-content .djs-acc__head > * + * {
+        margin-left: 0.5em !important;
+    }
+
+    .entry-content .djs-acc__head::before,
+    .entry-content .djs-acc__head::after {
+        display: none !important;
+    }
+
+    /* Sortierbare Tabellen: Kopfzeile nicht auf Folgeseiten wiederholen - der Browser zeichnet
+       den Text der Knoepfe in der Wiederholung nicht, es bliebe eine leere Zeile */
+    .entry-content thead:has(.table-sort) {
+        display: table-row-group;
     }
 
     /* Nichts am Seitenrand abschneiden (Tabellenrahmen rechts) */
@@ -413,6 +469,53 @@
         aspect-ratio: auto !important;
         margin: 0 0 1rem !important;
         padding: 0 !important;
+    }
+
+    /* Projektuebersicht: Titel und Kurztext unter dem Bild statt als Ueberblendung beim
+       Ueberfahren, ohne Rahmenflaeche */
+    .portfolio-card,
+    .portfolio-card__media {
+        padding: 0 !important;
+        border: 0 !important;
+        break-inside: avoid;
+    }
+
+    .portfolio-card__img {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 5cm !important;
+        object-fit: cover !important;
+    }
+
+    .portfolio-card__overlay {
+        position: static !important;
+        display: block !important;
+        padding: 0.35rem 0 0 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        text-align: left !important;
+    }
+
+    .portfolio-card__overlay > * {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .portfolio-card__title {
+        margin: 0 !important;
+        font-size: 11pt !important;
+    }
+
+    .portfolio-card__text {
+        display: block !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        -webkit-line-clamp: unset !important;
+        line-clamp: unset !important;
+        margin: 0.15rem 0 0 !important;
+        font-size: 9pt !important;
     }
 
     /* Projekt: Beschreibung und Eckdaten untereinander statt im Raster neben dem Bild */
