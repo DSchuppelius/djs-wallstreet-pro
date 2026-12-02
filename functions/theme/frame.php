@@ -335,6 +335,22 @@ add_filter('the_content', static function ($content) {
 }, 20);
 
 /* -------------------------------------------------------------------------
+ *  Nicht gefundene Adressen: Fehlerseite statt Umleitung auf die Startseite
+ * ---------------------------------------------------------------------- */
+
+/*
+ * In einem Netzwerk mit der Konstante NOBLOGREDIRECT (wp-config.php) schickt WordPress nicht nur
+ * Aufrufe unbekannter Unterseiten des Netzwerks dorthin, sondern auf der Hauptseite auch jede
+ * nicht gefundene Adresse (maybe_redirect_404). Besucher landen dann kommentarlos auf der
+ * Startseite, Suchmaschinen sehen statt "404 - gibt es nicht" eine Umleitung und behalten tote
+ * Adressen im Index ("Soft 404"). Ausserdem kam die Umleitung den eigenen Weiterleitungen fuer
+ * umgezogene Inhalte zuvor (Tools: Post-Types-Plugin).
+ * Der Filter betrifft nur diese 404-Umleitung; unbekannte Unterseiten des Netzwerks gehen
+ * weiter an NOBLOGREDIRECT.
+ */
+add_filter('blog_redirect_404', '__return_false');
+
+/* -------------------------------------------------------------------------
  *  Kategorien: nur unter ihrer eigentlichen Adresse
  * ---------------------------------------------------------------------- */
 

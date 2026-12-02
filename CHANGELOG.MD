@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.16.1:
+
+    1. Addresses that do not exist show the error page with status 404 again - also on the main
+       site of a network. With the constant NOBLOGREDIRECT in wp-config.php WordPress
+       redirected every such address of the main site to the homepage (302); search engines
+       kept dead addresses, and the redirects of the Post-Types plugin for moved tools never
+       got their turn there. Unknown sub-sites of the network still go to NOBLOGREDIRECT
+
 #### Version 3.16.0:
 
     1. No more global variables of the theme's own. State that has to travel from one template
