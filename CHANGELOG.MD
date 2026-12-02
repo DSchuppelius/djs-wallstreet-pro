@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.14.0:
+
+    1. Search of the toolbox and databox and the search suggestions in the header also find a
+       tool by its "Search terms" (new field of the Post-Types plugin from 1.14.0: synonyms,
+       abbreviations). The terms are never shown on the page
+    2. Single tool: the meta tag "keywords" lists its search terms and its area instead of
+       "Blog"
+
 #### Version 3.13.0:
 
     1. Toolbox, databox and their areas for search engines: the meta description is the

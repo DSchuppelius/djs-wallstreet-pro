@@ -31,7 +31,7 @@ $srcset  = (string) ($tool["image_srcset"] ?? "");
 $sizes   = (string) ($args["sizes"] ?? "(min-width: 62rem) 18rem, (min-width: 36rem) 50vw, 100vw");
 $icon    = $tool["icon"] !== "" ? $tool["icon"] : ($tool["kind"] === DJS_TOOL_KIND_DATA ? "table_chart" : "calculate");
 $host    = djs_tool_link_host((string) $tool["url"]);
-$search  = mb_strtolower(implode(" ", array_filter([$tool["title"], $tool["text"], $tool["area"]["name"] ?? "", $tool["sub"]["name"] ?? "", $host]))); ?>
+$search  = mb_strtolower(implode(" ", array_filter([$tool["title"], $tool["text"], $tool["area"]["name"] ?? "", $tool["sub"]["name"] ?? "", $host, $tool["keywords"] ?? ""]))); ?>
 
 <article class="tool-card surface-card reveal<?php echo $image !== "" ? " tool-card--image" : ""; ?>" style="--i: <?php echo $index % 8; ?>" data-tool-card data-tool-item data-search="<?php echo esc_attr($search); ?>">
     <div class="tool-card__media" aria-hidden="true">

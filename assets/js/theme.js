@@ -396,7 +396,7 @@
     /* ------------------------------------------------------------------
      * 4b. Vorschlaege unter dem Suchfeld: passende Rechner und Tabellen aus der Toolbox.
      *     Der Katalog wird einmal geholt, sobald jemand die Suche benutzt. Jedes Wort der
-     *     Eingabe muss in Titel, Kurztext, Bereich oder Domain vorkommen; Treffer im Titel
+     *     Eingabe muss in Titel, Kurztext, Bereich, Domain oder den Suchbegriffen vorkommen; Treffer im Titel
      *     stehen oben. Pfeiltasten waehlen, Enter oeffnet die Auswahl - ohne Auswahl sucht
      *     Enter wie bisher in Beitraegen und Seiten.
      * ---------------------------------------------------------------- */
@@ -411,7 +411,8 @@
                     (Array.isArray(items) ? items : []).map((item) => ({
                         ...item,
                         title: String(item.t || "").toLowerCase(),
-                        text: [item.t, item.d, item.a, item.s, item.h].join(" ").toLowerCase(),
+                        // w: Suchbegriffe des Tools (Synonyme, Abkuerzungen) - nur zum Finden, nie angezeigt
+                        text: [item.t, item.d, item.a, item.s, item.h, item.w].join(" ").toLowerCase(),
                     })),
                 )
                 .catch(() => []);

@@ -226,6 +226,18 @@ add_filter('jetpack_open_graph_tags', function ($tags) {
 });
 
 function djs_meta_keywords(): string {
+    // Tool: seine Suchbegriffe und sein Bereich statt "Blog"
+    if (function_exists('djs_is_tool_single') && djs_is_tool_single()) {
+        $post_id  = get_queried_object_id();
+        $keywords = array_map('trim', explode(',', wp_strip_all_tags((string) get_post_meta($post_id, '_djs_tool_keywords', true))));
+        foreach (djs_tools_area_path($post_id) as $area) {
+            $keywords[] = (string) $area['name'];
+        }
+        $keywords = array_values(array_unique(array_filter($keywords)));
+        if ($keywords) {
+            return html_entity_decode(implode(', ', $keywords), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        }
+    }
     $keywords = ['Blog'];
     if (is_singular()) {
         $tags = get_the_tags(get_queried_object_id());

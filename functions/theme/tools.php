@@ -240,7 +240,8 @@ function djs_tool_suggest_url(): string {
 /*
  * Die Liste wird erst geholt, wenn jemand die Suche benutzt (theme.js, initSearchSuggest) - so
  * traegt nicht jede Seite den ganzen Katalog mit sich. Kurze Schluessel halten die Antwort klein:
- * t Titel, d Kurztext, u Adresse, a Bereich, s Unterbereich, h Domain (nur fremde), i Icon, k Art.
+ * t Titel, d Kurztext, u Adresse, a Bereich, s Unterbereich, h Domain (nur fremde), i Icon, k Art,
+ * w Suchbegriffe (nur wenn gepflegt; Post-Types-Plugin ab 1.14.0).
  */
 add_action('rest_api_init', static function (): void {
     if (!djs_tools_available()) {
@@ -253,7 +254,8 @@ add_action('rest_api_init', static function (): void {
             $items = [];
             foreach (djs_tools_catalog(djs_tool_suggest_scope()) as $tool) {
                 $is_data = $tool['kind'] === DJS_TOOL_KIND_DATA;
-                $items[] = [
+                $words   = djs_tool_plain((string) ($tool['keywords'] ?? ''));
+                $items[] = ($words !== '' ? ['w' => $words] : []) + [
                     't' => djs_tool_plain((string) $tool['title']),
                     'd' => djs_tool_plain((string) $tool['text']),
                     'u' => (string) $tool['url'],
