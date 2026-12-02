@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.14.1:
+
+    1. Categories: the short form of a category address (/wissen/ instead of /kategorie/wissen/,
+       offered by WordPress when the category is part of the post address) redirects
+       permanently to the real address. It was a duplicate without canonical, and its paging
+       links (/wissen/page/2/) led to "not found"
+
 #### Version 3.14.0:
 
     1. Search of the toolbox and databox and the search suggestions in the header also find a
