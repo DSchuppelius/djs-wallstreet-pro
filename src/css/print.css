@@ -35,14 +35,6 @@
             background: #fff !important;
         }
 
-        /* wie bisher grau hinterlegt */
-        .post-date-badge__date {
-            background: #999 !important;
-        }
-
-        .post-date-badge__comments {
-            background: #bbb !important;
-        }
     }
 }
 
@@ -66,8 +58,9 @@
     .page-fader,
     .layout__sidebar,
     .columnfiller,
-    .post-meta,
     .author-box,
+    .search-form,
+    .search-head form,
     .pagination,
     .post-nav,
     .section-heading__sep,
@@ -130,6 +123,11 @@
         text-align: right;
     }
 
+    /* Tag des Ausdrucks (setzt theme.js, initPrint) - wichtig bei Rechenergebnissen */
+    .print-head__date:not(:empty)::before {
+        content: " · ";
+    }
+
     /* Der Seitentitel steht am Bildschirm im Banner. Gedruckt wird nur der Titel selbst - und nur,
        wenn der Inhalt keinen eigenen mitbringt (Tools, Projekte, Uebersichten; Beitraege und
        Seiten haben ihn im Kopf des Inhalts) */
@@ -171,7 +169,7 @@
         text-align: left !important;
     }
 
-    body:has(#main .entry__header) .page-banner {
+    body:has(#main .entry__title):not(:has(#main .post-list)) .page-banner {
         display: none !important;
     }
 
@@ -180,16 +178,6 @@
     .site-main,
     .site-content {
         transform: none !important;
-    }
-
-    .post-date-badge {
-        break-inside: avoid;
-    }
-
-    .post-date-badge__date,
-    .post-date-badge__comments {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
     }
 
     /* Inhalt in voller Breite, ohne Glasrahmen; die Inhaltsposition (Customizer) entfaellt */
@@ -213,11 +201,25 @@
 
     /* Als Block statt Flex/Raster: nur so bricht der Inhalt sauber ueber Seiten um, und er steht
        buendig unter Kopfzeile und Titel */
+    .site:not(.site-footer),
     .layout,
     .layout__main,
+    .post-list,
+    .post-card,
     .entry__body,
-    .post-card__body {
+    .post-card__body,
+    .post-card__header {
         display: block !important;
+    }
+
+    /* Zierstrich unter dem Titel der Beitragskarten */
+    .post-card__header::after {
+        display: none !important;
+    }
+
+    .entry__header,
+    .post-card__header {
+        margin: 0 0 0.6rem !important;
     }
 
     .entry,
@@ -229,13 +231,104 @@
         padding: 0 !important;
     }
 
-    /* Datumsplakette links, Titel und Text daneben */
-    .has-date-badge {
-        padding-left: 4.75rem !important;
+    /* Aus der Datumsplakette wird eine Zeile ueber dem Titel mit dem ganzen Datum samt Jahr
+       (steht im title des time-Elements); die Zahl der Kommentare entfaellt */
+    .post-date-badge {
+        position: static !important;
+        width: auto !important;
+        margin: 0 0 0.15rem !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        border-radius: 0 !important;
+        text-align: left !important;
+        break-after: avoid;
     }
 
-    .post-date-badge {
-        left: 0 !important;
+    .entry__header,
+    .post-card__header {
+        break-inside: avoid;
+        break-after: avoid;
+    }
+
+    .post-date-badge__date {
+        display: block !important;
+        padding: 0 !important;
+        font-size: 9pt !important;
+        line-height: 1.3 !important;
+    }
+
+    .post-date-badge__date > *,
+    .post-date-badge__comments {
+        display: none !important;
+    }
+
+    .post-date-badge__date::after {
+        content: attr(title);
+    }
+
+    /* Autor, Kategorien und Datum als schlichte Zeile unter dem Beitrag (nicht in Listen) */
+    .post-meta {
+        display: block !important;
+        margin: 1.25rem 0 0 !important;
+        padding: 0.4rem 0 0 !important;
+        border: 0 !important;
+        border-top: 1px solid #bbb !important;
+        font-size: 9pt !important;
+        line-height: 1.5 !important;
+        break-inside: avoid;
+    }
+
+    .post-meta :is(.material-icons, .material-icons-outlined, i, svg) {
+        display: none !important;
+    }
+
+    .post-meta :not(.material-icons, .material-icons-outlined, .screen-reader-text, i, svg) {
+        display: inline !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .post-meta__row > *::after,
+    .post-meta__row::after {
+        content: " · ";
+    }
+
+    .post-meta__row > :last-child::after {
+        content: none;
+    }
+
+    .post-meta a {
+        text-decoration: none !important;
+    }
+
+    .post-list .post-meta {
+        display: none !important;
+    }
+
+    /* Nichts am Seitenrand abschneiden (Tabellenrahmen rechts) */
+    html,
+    body,
+    .site,
+    .site-content,
+    .site-main,
+    .page-shell,
+    .layout__main,
+    .entry,
+    .entry-content {
+        overflow: visible !important;
+    }
+
+    /* Ziel externer Links ausschreiben - auf Papier laesst sich nichts anklicken. An der Stelle
+       des Symbols fuer "neuer Tab" (base.css, .a_mark_targets) */
+    .entry-content a[target="_blank"][href^="http"]:not(.btn, .wp-block-button__link, :has(img, svg, iframe))::after {
+        content: " (" attr(href) ")" !important;
+        display: inline !important;
+        margin: 0 !important;
+        font: inherit !important;
+        font-size: 0.85em !important;
+        vertical-align: baseline !important;
+        opacity: 1 !important;
+        overflow-wrap: anywhere;
     }
 
     /* Ueberschriften, die verlinkt sind (Beitragslisten), ohne Unterstreichung */
@@ -264,6 +357,11 @@
 
     img:not(.team-card__img, .emoji, .wp-smiley) {
         border-radius: 20px !important;
+    }
+
+    /* kleine Galeriebilder: mit 20px wuerden flache Bilder zu Pillen */
+    :is(.wp-block-gallery, .gallery) img {
+        border-radius: 6px !important;
     }
 
     /* Beitragsbild und Projektbild: hoechstens ein Drittel der Seite, nicht beschnitten */
@@ -299,11 +397,11 @@
 
     /* Beitragslisten: Beitraege nacheinander mit Trennlinie, keiner ueber den Seitenwechsel
        geteilt (frueher jeder Beitrag auf einer eigenen Seite - bei Auszuegen fast leere Blaetter) */
-    .post-list > .post {
+    .post-list > * {
         break-inside: avoid;
     }
 
-    .post-list > .post:not(:last-child) {
+    .post-list > :not(:last-child) {
         margin-bottom: 1.25rem !important;
         padding-bottom: 1.25rem !important;
         border-bottom: 1px solid #bbb !important;
@@ -326,9 +424,10 @@
         color: transparent !important;
     }
 
+    /* 1px schmaler als die Seite: sonst faellt der rechte Rahmen aus dem Druckbereich */
     .entry-content table {
-        width: 100% !important;
-        max-width: 100% !important;
+        width: calc(100% - 1px) !important;
+        max-width: calc(100% - 1px) !important;
         border-color: #999 !important;
     }
 
@@ -369,7 +468,7 @@
         overflow-wrap: anywhere;
     }
 
-    .entry-content :is(pre, figure, blockquote, .djs-chart, .djs-draw) {
+    .entry-content :is(pre, figure:not(.wp-block-gallery), blockquote, .djs-chart, .djs-draw) {
         break-inside: avoid;
     }
 

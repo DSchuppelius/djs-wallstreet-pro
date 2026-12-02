@@ -1543,6 +1543,31 @@
         initDraggable();
         initPostShade();
         initConsentButtons();
+        initPrint();
+    };
+
+    /* Druck (print.css): Die Kopfzeile nennt den Tag des Ausdrucks - bei einem Rechenergebnis
+       gehoert er dazu, und aus PHP kaeme bei Seiten aus dem Cache der Tag der Erzeugung.
+       Zugeklappte Bereiche (details) werden fuer den Ausdruck geoeffnet und danach wieder
+       geschlossen, damit ihr Inhalt auf dem Papier steht. */
+    const initPrint = () => {
+        const stamp = doc.querySelector(".print-head__date");
+        const today = () => {
+            if (stamp) {
+                stamp.textContent = new Date().toLocaleDateString(doc.documentElement.lang || undefined, { day: "2-digit", month: "2-digit", year: "numeric" });
+            }
+        };
+        let opened = [];
+        today();
+        window.addEventListener("beforeprint", () => {
+            today();
+            opened = [...doc.querySelectorAll("#main details:not([open])")];
+            opened.forEach((el) => { el.open = true; });
+        });
+        window.addEventListener("afterprint", () => {
+            opened.forEach((el) => { el.open = false; });
+            opened = [];
+        });
     };
 
     if (doc.readyState === "loading") {

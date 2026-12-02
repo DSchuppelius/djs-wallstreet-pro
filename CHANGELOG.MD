@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.18.1:
+
+    1. Print view, second pass: the date badge becomes a line above the title with the full date
+       including the year; author, categories and date follow a single post as one plain line;
+       the head line also names the day of printing; targets of external links are written out;
+       collapsed sections (details) are opened for printing; pages with their own title no
+       longer print it twice (gallery); search form and the decorative bar under card titles are
+       left out; the right border of tables is no longer cut off; lists of posts break cleanly
+
 #### Version 3.18.0:
 
     1. Print view: only the information of the page reaches the paper. The title of tools,
