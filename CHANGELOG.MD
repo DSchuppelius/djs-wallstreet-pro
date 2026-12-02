@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.18.2:
+
+    1. Print view of the toolbox calculators: input and result cards are printed one below the
+       other as blocks, a multi-line input is only as high as its content, the number of
+       comments and a meta line without author or date are left out, no second rule above the
+       line with author and date
+
 #### Version 3.18.1:
 
     1. Print view, second pass: the date badge becomes a line above the title with the full date
