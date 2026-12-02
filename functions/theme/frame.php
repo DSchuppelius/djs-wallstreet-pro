@@ -136,6 +136,99 @@ function djs_trim_description(string $text, int $max = 155): string {
     return rtrim($cut, ' ,;:–-(') . '…';
 }
 
+/**
+ * Beschreibung eines Archivs (Kategorie, Schlagwort, Datum, Inhaltstyp): die gepflegte Beschreibung,
+ * sonst Art und Name, die Zahl der Eintraege und die Titel der neuesten - so hat jedes Archiv und
+ * jede seiner Folgeseiten einen eigenen Text statt "Kategorie: Wissen".
+ */
+function djs_archive_description(): string {
+    global $wp_query;
+    if (!is_archive()) {
+        return '';
+    }
+    $paged = max(1, (int) get_query_var('paged'));
+    /* translators: %d: number of the page of an archive */
+    $page  = $paged > 1 ? ' – ' . sprintf(__('Page %d', 'djs-wallstreet-pro'), $paged) : '';
+    $plain = static fn(string $text): string => html_entity_decode(wp_strip_all_tags($text, true), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+    $description = trim($plain((string) get_the_archive_description()));
+    if ($description !== '') {
+        return djs_trim_description($description . $page);
+    }
+    $label  = trim($plain((string) get_the_archive_title())) . $page;
+    $titles = [];
+    foreach (array_slice($wp_query->posts ?? [], 0, 3) as $post) {
+        $titles[] = $plain(get_the_title($post));
+    }
+    $titles = array_filter($titles);
+    if (!$titles) {
+        return $label;
+    }
+    $found = (int) $wp_query->found_posts;
+    /* translators: 1: kind and name of the archive ("Category: Knowledge"), 2: number of entries, 3: titles of the newest entries */
+    $text = _n('%1$s – %2$s entry, most recent: %3$s', '%1$s – %2$s entries, most recent: %3$s', $found, 'djs-wallstreet-pro');
+    return djs_trim_description(sprintf($text, $label, number_format_i18n($found), implode(', ', $titles)));
+}
+
+/**
+ * Canonical-Adresse fuer alles, was keine Einzelseite ist (dort setzt WordPress sie selbst):
+ * Startseite, Blog, Kategorie, Schlagwort, Datum, Autor, Inhaltstyp - jeweils mit der Folgeseite.
+ * Leer fuer Suche, Fehlerseite und die Uebersicht der Tools (eigene Regel in tools.php).
+ */
+function djs_archive_canonical(): string {
+    if (is_singular() || is_search() || is_404() || (function_exists('djs_is_tool_overview') && djs_is_tool_overview())) {
+        return '';
+    }
+    $url = '';
+    if (is_front_page()) {
+        $url = home_url('/');
+    } elseif (is_home()) {
+        $url = (string) get_permalink((int) get_option('page_for_posts'));
+    } elseif (is_category() || is_tag() || is_tax()) {
+        $link = get_term_link(get_queried_object());
+        $url  = is_string($link) ? $link : '';
+    } elseif (is_post_type_archive()) {
+        $type = get_query_var('post_type');
+        $url  = (string) get_post_type_archive_link(is_array($type) ? reset($type) : $type);
+    } elseif (is_author()) {
+        $url = get_author_posts_url((int) get_queried_object_id());
+    } elseif (is_day()) {
+        $url = get_day_link((int) get_query_var('year'), (int) get_query_var('monthnum'), (int) get_query_var('day'));
+    } elseif (is_month()) {
+        $url = get_month_link((int) get_query_var('year'), (int) get_query_var('monthnum'));
+    } elseif (is_year()) {
+        $url = get_year_link((int) get_query_var('year'));
+    }
+    if ($url === '') {
+        return '';
+    }
+    $paged = (int) get_query_var('paged');
+    if ($paged > 1) {
+        $url = get_option('permalink_structure') !== ''
+            ? trailingslashit($url) . user_trailingslashit('page/' . $paged, 'paged')
+            : add_query_arg('paged', $paged, $url);
+    }
+    return $url;
+}
+
+add_action('wp_head', static function (): void {
+    $url = djs_archive_canonical();
+    if ($url !== '') {
+        echo '<link rel="canonical" href="' . esc_url($url) . '">' . "\n";
+    }
+}, 5);
+
+// Datumsarchive wiederholen nur, was Kategorien und Schlagwoerter schon zeigen: nicht in den Index,
+// den Links darin aber folgen (wie bei der Suche).
+add_filter('wp_robots', static function (array $robots): array {
+    if (is_date()) {
+        unset($robots['index']);
+        $robots['noindex'] = true;
+        $robots['follow']  = true;
+    }
+    return $robots;
+});
+
 function djs_meta_description(): string {
     // Toolbox, Databox und ihre Bereiche: die gepflegte Einleitung statt "Archiv: Tools"
     $overview = function_exists('djs_tool_overview_description') ? djs_tool_overview_description() : '';
@@ -148,7 +241,19 @@ function djs_meta_description(): string {
         if (empty($description) && is_single()) {
             $description = wp_strip_all_tags(get_the_excerpt($post_id), true);
             if (empty($description)) {
+                // Beitrag ohne Fliesstext (nur Bilder, Video, Liste): Titel und seine Themen statt des blossen Titels
                 $description = get_the_title($post_id);
+                $topics      = [];
+                foreach (['category', 'post_tag'] as $taxonomy) {
+                    $terms = is_object_in_taxonomy(get_post_type($post_id), $taxonomy) ? get_the_terms($post_id, $taxonomy) : false;
+                    foreach (is_array($terms) ? $terms : [] as $term) {
+                        $topics[] = $term->name;
+                    }
+                }
+                $topics = array_slice(array_values(array_unique($topics)), 0, 6);
+                if ($topics) {
+                    $description .= ' – ' . implode(', ', $topics);
+                }
             }
             // Textauszuege tragen HTML-Kuerzel (&ouml;) - als Text ausgeben, gekuerzt wird an einer Wortgrenze
             return djs_trim_description(html_entity_decode($description, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
@@ -157,12 +262,9 @@ function djs_meta_description(): string {
             return get_bloginfo('name') . ' - ' . wp_strip_all_tags($description);
         }
     } elseif (is_archive()) {
-        $description = wp_strip_all_tags(get_the_archive_description());
-        if (empty($description)) {
-            $description = wp_strip_all_tags(get_the_archive_title());
-        }
-        if (!empty($description)) {
-            return get_bloginfo('name') . ' - ' . $description;
+        $description = djs_archive_description();
+        if ($description !== '') {
+            return $description;
         }
     }
 
@@ -186,6 +288,51 @@ function djs_home_meta_description(): string {
     $description = trim(wp_strip_all_tags((string) DJS_Wallstreet_Pro_Theme_Setup::instance()->get('home_meta_description'), true));
     return $description !== '' ? wp_html_excerpt($description, 155, '…') : '';
 }
+
+/* -------------------------------------------------------------------------
+ *  Bilder ohne Alternativtext
+ * ---------------------------------------------------------------------- */
+
+/*
+ * Ein Bild ohne Alternativtext sagt Suchmaschinen und Screenreadern nichts. Wo keiner gepflegt
+ * ist, setzt das Theme einen ein: beim grossen Beitragsbild den Titel des Beitrags, bei Bildern
+ * im Inhalt den Alternativtext aus der Mediathek (er fehlt im Inhalt, wenn er erst spaeter
+ * nachgetragen wurde), sonst "Titel – Bild 3". Ein von Hand gesetzter Text bleibt immer stehen.
+ * Kacheln der Uebersichten sind ausgenommen: Dort steht der Titel direkt neben dem Bild.
+ * Abschalten: Filter djs_auto_image_alt.
+ */
+add_filter('wp_get_attachment_image_attributes', static function ($attr) {
+    if (is_array($attr) && trim((string) ($attr['alt'] ?? '')) === '' && str_contains(' ' . ($attr['class'] ?? '') . ' ', ' entry__img ')
+        && apply_filters('djs_auto_image_alt', true, 'thumbnail')) {
+        $attr['alt'] = wp_strip_all_tags(get_the_title());
+    }
+    return $attr;
+});
+
+add_filter('the_content', static function ($content) {
+    if (!is_string($content) || !is_singular() || !in_the_loop() || !is_main_query() || !str_contains($content, '<img') || !apply_filters('djs_auto_image_alt', true, 'content')) {
+        return $content;
+    }
+    $title = wp_strip_all_tags(get_the_title());
+    $count = 0;
+    return (string) preg_replace_callback('/<img\b[^>]*>/i', static function (array $match) use ($title, &$count): string {
+        $tag = $match[0];
+        $count++;
+        if (preg_match('/\salt=(["\'])\s*[^"\'\s]/i', $tag) || preg_match('/\b(wp-smiley|emoji)\b|aria-hidden=|role=["\']presentation/i', $tag) || preg_match('/\swidth=["\']?1["\'\s>]/i', $tag)) {
+            return $tag;
+        }
+        $alt = preg_match('/\bwp-image-(\d+)\b/', $tag, $id) ? trim((string) get_post_meta((int) $id[1], '_wp_attachment_image_alt', true)) : '';
+        if ($alt === '') {
+            if ($title === '') {
+                return $tag;
+            }
+            /* translators: 1: title of the post, 2: number of the image within the post */
+            $alt = sprintf(__('%1$s – image %2$d', 'djs-wallstreet-pro'), $title, $count);
+        }
+        $tag = (string) preg_replace('/\salt=(["\'])\s*\1/i', '', $tag);
+        return (string) preg_replace('/<img\b/i', '<img alt="' . esc_attr($alt) . '"', $tag, 1);
+    }, $content);
+}, 20);
 
 /* -------------------------------------------------------------------------
  *  Kategorien: nur unter ihrer eigentlichen Adresse
@@ -235,6 +382,9 @@ function djs_og_own_description(): string {
     $description = djs_home_meta_description();
     if ($description === '' && function_exists('djs_tool_overview_description')) {
         $description = djs_tool_overview_description();
+    }
+    if ($description === '') {
+        $description = djs_archive_description();
     }
     return $description;
 }
