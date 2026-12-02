@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.17.4:
+
+    1. Accessibility: the linked image of the features section carries the title of the section
+       as alternative text (a link without a name before); the bar with contact details and
+       social networks above the header is a named area of its own (aside); the month on the
+       date badge is bold and 19px, so that white on the theme color meets the contrast
+       requirement
+
 #### Version 3.17.3:
 
     1. No more jump when the site font arrives: until it is loaded the browser shows a system

@@ -2750,3 +2750,7 @@ msgstr "%1$s – Bild %2$d"
 #, php-format
 msgid "Posts by %s"
 msgstr "Beiträge von %s"
+
+#: template-parts/global/header/topbar.php
+msgid "Contact and social networks"
+msgstr "Kontakt und soziale Netzwerke"
