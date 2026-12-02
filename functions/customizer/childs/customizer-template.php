@@ -514,9 +514,4 @@ class theme_template_customizer extends DJS_Theme_Customizer {
     }
 }
 
-global $customizer_template;
-
-if(!isset($customizer_template)) {
-    $customizer_template = new theme_template_customizer();
-    $customizer_template->register();
-} ?>
+djs_register_customizer("theme_template_customizer"); ?>

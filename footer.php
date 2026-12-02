@@ -7,8 +7,6 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
-global $loaded_banner;
-
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 $fixed_footer  = (bool) $current_setup->get("fixedfooter_enabled");
 $show_social   = (bool) $current_setup->get("footer_social_media_enabled");

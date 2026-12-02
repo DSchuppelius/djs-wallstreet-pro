@@ -8,12 +8,11 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Aufruf: get_template_part("template-parts/global/social-media", null, ["context" => "footer"]);
- * Kontexte: head, footer, about. Das alte "global $ul_class" funktioniert weiterhin.
+ * Kontexte: head, footer, about.
  */
-global $ul_class;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
-$context       = $args["context"] ?? ($ul_class ?: "");
+$context       = (string) ($args["context"] ?? "");
 $context       = sanitize_html_class($context);
 
 $links = [];

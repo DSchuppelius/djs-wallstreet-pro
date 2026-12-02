@@ -7,8 +7,6 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
-global $template;
-
 if (!defined("DJS_POSTTYPE_PLUGIN")) {
     get_template_part("template-specials/not_loaded", "plugin");
     return;
@@ -23,7 +21,7 @@ get_template_parts($templates, true);
 echo '<main id="main">';
 
 if ($current_setup_posttypes->get("team_template_team_section_show_hide") == true) {
-    $variant = (int) ltrim(filter_var(basename($template), FILTER_SANITIZE_NUMBER_INT), "-");
+    $variant = (int) ltrim(filter_var(djs_loaded_template(), FILTER_SANITIZE_NUMBER_INT), "-");
     get_template_part("template-parts/team/team", $variant, ["variant" => $variant]);
 }
 

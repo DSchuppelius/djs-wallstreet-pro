@@ -12,10 +12,9 @@
  */
 
 function form_more_button($more = "") {
-    global $post;
     $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
     $more_text     = empty($more) ? $current_setup->get("blog_template_read_more") : $more;
-    $url           = get_permalink() . "#more-" . $post->ID;
+    $url           = get_permalink() . "#more-" . (int) get_the_ID();
     $label         = sprintf(
         /* translators: 1: button text, 2: post title */
         __('%1$s: %2$s', "djs-wallstreet-pro"),

@@ -124,7 +124,9 @@ $effect = $pt->get("animation") === "fade" ? "fade" : "slide"; ?>
                                 <p class="hero-slide__eyebrow slide-text-bg1<?php echo $visibility("title"); ?>"><?php echo esc_html($slide["title"]); ?></p>
                                 <?php if ($slide["subtitle"] !== "") {
                                     // Die Startseite merkt sich, dass sie schon eine Hauptueberschrift hat (template/homepage.php)
-                                    $GLOBALS["djs_home_has_h1"] = !empty($GLOBALS["djs_home_has_h1"]) || $heading === "h1"; ?>
+                                    if ($heading === "h1") {
+                                        DJS_Context::set("home_h1", true);
+                                    } ?>
                                     <<?php echo $heading; ?> class="hero-slide__title slide-text-bg2<?php echo $visibility("subtitle"); ?>"><?php echo wp_kses_post($slide["subtitle"]); ?></<?php echo $heading; ?>>
                                 <?php } ?>
                                 <?php if ($slide["text"] !== "") { ?>

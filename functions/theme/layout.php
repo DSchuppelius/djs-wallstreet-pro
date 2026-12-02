@@ -38,7 +38,7 @@ function djs_layout_start(array $args = []): void {
         $args['sidebar'] = 'none';
     }
 
-    $GLOBALS['djs_layout'] = $args;
+    DJS_Context::push('layout', $args);
 
     $classes = ['page-shell', 'site-wrap', 'layout', 'layout--sidebar-' . $args['sidebar']];
     if ($args['wide']) {
@@ -59,7 +59,7 @@ function djs_layout_start(array $args = []): void {
  * Schliesst die Hauptspalte, gibt die Sidebar aus und schliesst den Container.
  */
 function djs_layout_end(): void {
-    $args = $GLOBALS['djs_layout'] ?? ['sidebar' => 'right', 'area' => 'sidebar_primary'];
+    $args = DJS_Context::pop('layout', ['sidebar' => 'right', 'area' => 'sidebar_primary']);
     // Fuellflaeche gleicht die Hauptspalte an die Sidebar an - ohne Sidebar gibt es nichts auszugleichen
     if ($args['sidebar'] !== 'none') {
         get_template_part('template-parts/content/filler');
@@ -70,7 +70,6 @@ function djs_layout_end(): void {
         } ?>
     </div>
     <?php
-    unset($GLOBALS['djs_layout']);
 }
 
 /* -------------------------------------------------------------------------
@@ -126,8 +125,10 @@ function djs_show_post_date(string $context = ''): bool {
  * Kontext aus der aktuellen Anfrage; Blog-Seitentemplates zaehlen als "blog".
  */
 function djs_meta_context(): string {
-    if (!empty($GLOBALS['djs_meta_context'])) {
-        return $GLOBALS['djs_meta_context'];
+    // gesetzt, solange eine Beitragsliste laeuft (djs_blog_loop, Blog-Abschnitt der Startseite)
+    $context = (string) DJS_Context::current('meta_context', '');
+    if ($context !== '') {
+        return $context;
     }
     if (is_archive() || is_search()) {
         return 'archive';
@@ -203,10 +204,12 @@ function djs_post_format_icon(?int $post_id = null): string {
  * }
  */
 function djs_blog_loop(?WP_Query $query = null, array $args = []): void {
-    global $wp_query, $more;
+    // $more ist der Schalter von WordPress fuer "nur bis zum Weiterlesen-Trenner" - nur global erreichbar
+    global $more;
 
     $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
-    $query = $query ?: $wp_query;
+    $main  = djs_main_query();
+    $query = $query ?: $main;
     $args  = wp_parse_args($args, [
         'view'       => 'stack',
         'columns'    => 3,
@@ -215,11 +218,11 @@ function djs_blog_loop(?WP_Query $query = null, array $args = []): void {
     ]);
 
     $mode = $current_setup->get('blog_template_content_excerpt_get_setting') === 'content' ? 'content' : 'excerpt';
-    $GLOBALS['djs_meta_context'] = $args['context'] ?: djs_meta_context();
+    DJS_Context::push('meta_context', $args['context'] ?: djs_meta_context());
 
     if (!$query->have_posts()) {
         get_template_part('template-parts/content/content', 'none');
-        unset($GLOBALS['djs_meta_context']);
+        DJS_Context::pop('meta_context');
         return;
     }
 
@@ -256,10 +259,10 @@ function djs_blog_loop(?WP_Query $query = null, array $args = []): void {
     $paged = max(1, (int) ($args['page_param'] ? ($_GET[$args['page_param']] ?? 1) : get_query_var('paged')));
     the_pagination($paged, $query, $args['page_param']);
 
-    if ($query !== $wp_query) {
+    if ($query !== $main) {
         wp_reset_postdata();
     }
-    unset($GLOBALS['djs_meta_context']);
+    DJS_Context::pop('meta_context');
 }
 
 /**

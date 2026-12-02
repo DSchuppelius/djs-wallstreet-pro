@@ -8,14 +8,17 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Archive (Kategorie, Schlagwort, Autor, Datum, Formate).
+ *
+ * $args: type  Abfrage-Variable der Archiv-Art ("cat", "tag_id", "author") - das Archiv zeigt dann
+ *              nur Beitraege; ohne Angabe (Datum, Formate, Inhaltstypen) gilt die Hauptabfrage.
  */
 
-global $archive_type, $wp_query;
+$archive_type = in_array($args["type"] ?? "", ["cat", "tag_id", "author"], true) ? $args["type"] : "";
 
 get_template_parts(["template-parts/index/index", "banner"], true);
 
-$query = $wp_query;
-if (!empty($archive_type)) {
+$query = djs_main_query();
+if ($archive_type !== "") {
     // Kategorie/Schlagwort/Autor: nur Beitraege, keine fremden Post-Types im Archiv.
     $query = new WP_Query([
         "post_type"    => "post",
@@ -24,7 +27,7 @@ if (!empty($archive_type)) {
     ]);
 }
 
-djs_layout_start(["class" => "archive" . (empty($archive_type) ? "" : " " . sanitize_html_class($archive_type))]);
+djs_layout_start(["class" => "archive" . ($archive_type === "" ? "" : " " . sanitize_html_class($archive_type))]);
 
 if ($description = get_the_archive_description()) { ?>
     <div class="archive-intro surface-card entry-content"><?php echo wp_kses_post($description); ?></div>

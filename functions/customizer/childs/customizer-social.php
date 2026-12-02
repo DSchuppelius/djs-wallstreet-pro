@@ -97,9 +97,4 @@ class theme_social_customizer extends DJS_Theme_Customizer {
     }
 }
 
-global $customizer_social;
-
-if (!isset($customizer_social)) {
-    $customizer_social = new theme_social_customizer();
-    $customizer_social->register();
-}
+djs_register_customizer("theme_social_customizer");

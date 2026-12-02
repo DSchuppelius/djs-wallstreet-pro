@@ -142,10 +142,10 @@ function djs_trim_description(string $text, int $max = 155): string {
  * jede seiner Folgeseiten einen eigenen Text statt "Kategorie: Wissen".
  */
 function djs_archive_description(): string {
-    global $wp_query;
     if (!is_archive()) {
         return '';
     }
+    $wp_query = djs_main_query();
     $paged = max(1, (int) get_query_var('paged'));
     /* translators: %d: number of the page of an archive */
     $page  = $paged > 1 ? ' – ' . sprintf(__('Page %d', 'djs-wallstreet-pro'), $paged) : '';

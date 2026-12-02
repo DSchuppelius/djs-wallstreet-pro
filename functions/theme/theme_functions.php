@@ -116,8 +116,7 @@ function contains_page_templates($templates) {
 }
 
 function is_loaded_template($my_template) {
-    global $template;
-    return basename($template) === $my_template;
+    return djs_loaded_template() === $my_template;
 }
 
 function is_denied_specialtemplate() {
@@ -125,9 +124,7 @@ function is_denied_specialtemplate() {
 }
 
 function show_rellax_div() {
-    global $loaded_banner;
-
-    if (!is_404() && $loaded_banner && !is_denied_specialtemplate())
+    if (!is_404() && DJS_Context::get("banner") && !is_denied_specialtemplate())
         return true;
 
     return false;

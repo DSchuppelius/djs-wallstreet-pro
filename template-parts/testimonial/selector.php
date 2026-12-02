@@ -7,8 +7,6 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
-global $template;
-
 if (!defined("DJS_POSTTYPE_PLUGIN")) {
     get_template_part("template-specials/not_loaded", "plugin");
     return;
@@ -27,7 +25,7 @@ if ($current_setup_posttypes->get("testimonial_template_cta_section_show_hide") 
 }
 
 if ($current_setup_posttypes->get("testimonial_template_testimonial_section_show_hide") == true) {
-    $variant = (int) ltrim(filter_var(basename($template), FILTER_SANITIZE_NUMBER_INT), "-");
+    $variant = (int) ltrim(filter_var(djs_loaded_template(), FILTER_SANITIZE_NUMBER_INT), "-");
     get_template_part("template-parts/testimonial/testimonial", $variant, ["variant" => $variant]);
 }
 

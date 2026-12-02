@@ -13,7 +13,4 @@ if (djs_is_tool_overview()) {
     return;
 }
 
-global $archive_type;
-
-$archive_type = null;
 get_template_part("template-parts/archive/archive"); ?>

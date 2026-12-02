@@ -1,5 +1,25 @@
 ### Versionhistory
 
+#### Version 3.16.0:
+
+    1. No more global variables of the theme's own. State that has to travel from one template
+       to the next (layout between djs_layout_start and djs_layout_end, context of a post
+       list, the enclosing [tabgroup], "banner was printed", "the slider provided the h1")
+       lives in the new class DJS_Context (functions/base/context.php): named flags and stacks
+       instead of $GLOBALS and "global $x". Everything else is passed on as an argument:
+       the kind of archive to template-parts/archive/archive ($args["type"]), the areas of
+       the Customizer register through djs_register_customizer()
+    2. Removed for good: $archive_type, $loaded_banner, $ul_class, $confroot, the eight
+       $customizer_* variables and the entries djs_layout, djs_meta_context, djs_tabgroup,
+       djs_home_has_h1 in $GLOBALS. Code of a child theme that set $ul_class before loading
+       template-parts/global/social-media has to pass ["context" => ...] instead
+    3. What WordPress itself keeps global is read in one place each (djs_main_query(),
+       djs_loaded_template()) or through its API (get_post(), get_current_screen()). Left as
+       they are, because WordPress offers no other way: $more, $content_width,
+       $shortcode_tags and $post where another page is rendered as the current post
+    4. Latest-posts widget: no longer changes the current post of the page while it prints
+       its list
+
 #### Version 3.15.1:
 
     1. Loading: scripts of plugins that stand in the head but only act after the page has

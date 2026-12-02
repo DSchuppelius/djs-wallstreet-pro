@@ -12,8 +12,8 @@
  * werden (LCP), bekommt srcset und fuer "Parallax-Header" verschiebt es theme.js.
  */
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
-global $loaded_banner;
-$loaded_banner = true;
+// Der Fuss schliesst den Parallax-Container nur, wenn das Banner ihn geoeffnet hat (show_rellax_div)
+DJS_Context::set("banner", true);
 
 /* ---- Header-Bild ---------------------------------------------------- */
 // Neben der Mediathek-ID wird das Seitenverhaeltnis des angezeigten Bildes (banner-thumb bzw.
