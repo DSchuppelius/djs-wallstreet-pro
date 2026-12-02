@@ -1,5 +1,16 @@
 ### Versionhistory
 
+#### Version 3.17.0:
+
+    1. Menu of the toolbox and databox with large catalogs: if more than 40 tools would stand
+       in the menu, the page only carries areas and sub-areas, per group a placeholder ("12
+       tools", a link to the area). The tools of all groups arrive in one request as soon as
+       pointer, keyboard focus or a touch reaches the menu (REST djs/v1/tools/menu) and
+       replace the placeholders; without JavaScript the placeholders remain ordinary links.
+       With several hundred tools the menu made up two thirds of every page (802 links,
+       290 kB of HTML). Small menus stay written out. Filter djs_tool_menu_lazy_threshold
+       (-1 switches it off)
+
 #### Version 3.16.2:
 
     1. Author archive: the page title reads "Posts by <name>" instead of the bare name; if the

@@ -231,6 +231,57 @@
             }
         });
 
+        // Tools nachladen: Bei grossen Katalogen stehen im Menue nur Bereiche und je Gruppe ein
+        // Platzhalter (a[data-tool-menu="Art|Bereich|Unterbereich"], functions/menu/tool_menu.php).
+        // Sobald Zeiger oder Fokus das Menue erreichen, kommen die Tools aller Gruppen in einem
+        // Abruf und ersetzen die Platzhalter. Scheitert der Abruf, bleiben die Platzhalter, was
+        // sie ohne JavaScript sind: Links zum Bereich.
+        const lazyLinks = () => Array.from(nav.querySelectorAll("a[data-tool-menu]"));
+        const api = doc.querySelector('link[rel="https://api.w.org/"]');
+        if (lazyLinks().length && api && window.fetch) {
+            const here = location.origin + location.pathname;
+            let request = null;
+            const fill = (menu) => {
+                lazyLinks().forEach((holder) => {
+                    const [kind, area, group] = holder.dataset.toolMenu.split("|");
+                    const tools = menu?.[kind]?.[area]?.[group || ""];
+                    const li = holder.closest("li");
+                    if (!Array.isArray(tools) || !tools.length || !li) return;
+                    const hadFocus = doc.activeElement === holder;
+                    const items = tools.map(([label, url, title]) => {
+                        const item = doc.createElement("li");
+                        item.className = "menu-item menu-item-type-custom djs-tool-menu__item menu-item-object-custom";
+                        const link = doc.createElement("a");
+                        link.className = "site-menu__link";
+                        link.href = url;
+                        link.textContent = label;
+                        if (title) link.title = title;
+                        if (link.origin + link.pathname === here) {
+                            item.classList.add("current-menu-item", "active");
+                            link.setAttribute("aria-current", "page");
+                        }
+                        item.append(link);
+                        return item;
+                    });
+                    li.replaceWith(...items);
+                    if (hadFocus) items[0].querySelector("a").focus();
+                });
+                // Offene Untermenues sind jetzt laenger: neu ausrichten (innen nach aussen wie beim Oeffnen)
+                nav.querySelectorAll("li.is-open, .menu-item-has-children:hover").forEach((li) => placeSubmenu(li));
+            };
+            const load = () => {
+                request ??= fetch(api.href + "djs/v1/tools/menu", { credentials: "same-origin" })
+                    .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+                    .then(fill)
+                    .catch(() => {
+                        // beim naechsten Anlass noch einmal versuchen
+                        request = null;
+                    });
+            };
+            ["pointerenter", "focusin", "touchstart"].forEach((type) => nav.addEventListener(type, load, { passive: true }));
+            toggle?.addEventListener("click", load);
+        }
+
         mqNav.addEventListener("change", () => setNavOpen(false));
     }
 
