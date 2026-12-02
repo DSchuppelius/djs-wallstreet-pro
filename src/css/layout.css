@@ -1416,9 +1416,22 @@
     }
 
     /* Uebernahme vom Seitenwechsel: die Blende war auf der letzten Seite schon zu sehen und steht
-       deshalb sofort, ohne Wartezeit und ohne erneutes Einblenden */
+       deshalb sofort, ohne Wartezeit. War sie dort erst halb eingeblendet (--fader-from, setzt
+       das Inline-Skript in page-fader.php), blendet sie von dieser Deckkraft aus zu Ende ein. */
     .js.fader-continue .page-fader {
-        animation: page-fader-release 0.01s linear 8s forwards;
+        animation:
+            page-fader-resume 0.25s ease both,
+            page-fader-release 0.01s linear 8s forwards;
+    }
+
+    @keyframes page-fader-resume {
+        from {
+            opacity: var(--fader-from, 1);
+        }
+
+        to {
+            opacity: 1;
+        }
     }
 
     .js .page-fader.is-hidden {
