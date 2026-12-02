@@ -44,8 +44,8 @@ $sticky        = (bool) $current_setup->get("fixedheader_enabled"); ?>
         <?php get_template_part("template-parts/global/header/topbar"); ?>
 
         <?php // Kopfzeile nur fuer den Ausdruck (print.css): Website und Adresse der Seite
-        // (wp_get_canonical_url nur fuer einzelne Inhalte: sonst nimmt es den ersten Beitrag der Liste)
-        $print_url = (is_singular() ? wp_get_canonical_url() : "") ?: home_url(user_trailingslashit($GLOBALS["wp"]->request ?? "")); ?>
+        // (die Adresse dieser Website, nicht die kanonische: die kann auf eine Schwesterdomain zeigen)
+        $print_url = (is_singular() ? get_permalink() : "") ?: home_url(user_trailingslashit($GLOBALS["wp"]->request ?? "")); ?>
         <div class="print-head" aria-hidden="true">
             <span class="print-head__site"><?php bloginfo("name"); ?></span>
             <span class="print-head__url"><?php echo esc_html(preg_replace("#^https?://#", "", $print_url)); ?><span class="print-head__date"></span></span>
