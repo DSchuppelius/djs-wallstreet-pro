@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.17.1:
+
+    1. Loading: the scripts and styles of Slider Revolution (about 540 kB compressed) are only
+       loaded where a slider is shown - the homepage with the Revolution slider, content with
+       its shortcode or block, a widget with a slider. So far the plugin loaded them on every
+       page; its own setting for that cannot be switched off here, because the homepage embeds
+       the slider through add_revslider(). Filter djs_revslider_needed
+
 #### Version 3.17.0:
 
     1. Menu of the toolbox and databox with large catalogs: if more than 40 tools would stand

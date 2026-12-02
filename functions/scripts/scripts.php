@@ -208,6 +208,83 @@ function theme_defer_plugin_scripts() {
 add_action("wp_enqueue_scripts", "theme_defer_plugin_scripts", 100);
 add_action("wp_head", "theme_defer_plugin_scripts", 8);
 
+/*
+ * Slider Revolution laedt seine Skripte und Stile in der Voreinstellung auf jeder Seite (rund
+ * 540 kB komprimiert), auch dort, wo kein Slider steht. Seine eigene Einstellung "Bibliotheken
+ * global laden" laesst sich hier nicht abschalten: add_revslider(), ueber das die Startseite den
+ * Slider einbindet, verweigert dann die Ausgabe. Deshalb nimmt das Theme die Dateien auf Seiten
+ * ohne Slider wieder heraus.
+ */
+
+/**
+ * Braucht diese Seite Slider Revolution? Ja fuer die Startseite mit Revolution-Slider, fuer
+ * Inhalte mit seinem Shortcode oder Block (auch in einer Liste von Beitraegen) und wenn ein
+ * Widget einen Slider zeigt. Im Zweifel ja - ein fehlender Slider waere schlimmer als ein
+ * ueberfluessiges Skript. Filter djs_revslider_needed.
+ */
+function djs_revslider_needed(): bool {
+    $needed = false;
+    $marks  = ["[rev_slider", "[sr7", "themepunch/revslider", "rs-module", "sr7-module"];
+    $has    = static function (string $text) use ($marks): bool {
+        foreach ($marks as $mark) {
+            if (stripos($text, $mark) !== false) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    if (is_customize_preview() || is_preview() || isset($_GET["rs_preview"]) || isset($_GET["revslider"])) {
+        $needed = true;
+    } elseif (function_exists("djs_pt") && ($pt = djs_pt()) && $pt->get("home_slider_enabled") && $pt->get("slidertype") === "revolution"
+        && (is_page_template("template/homepage.php") || (is_front_page() && get_option("show_on_front") !== "page"))) {
+        // Startseite: template/homepage.php bindet den Slider ueber add_revslider() ein
+        $needed = true;
+    } elseif (is_active_widget(false, false, "rev-slider-widget", true)) {
+        $needed = true;
+    } else {
+        foreach (djs_main_query()->posts ?? [] as $post) {
+            if ($post instanceof WP_Post && $has((string) $post->post_content)) {
+                $needed = true;
+                break;
+            }
+        }
+        // Text-, HTML- und Block-Widgets, die einen Slider per Shortcode zeigen
+        foreach (["widget_text", "widget_custom_html", "widget_block"] as $option) {
+            if (!$needed && $has((string) wp_json_encode(get_option($option, [])))) {
+                $needed = true;
+            }
+        }
+    }
+    return (bool) apply_filters("djs_revslider_needed", $needed);
+}
+
+function theme_dequeue_revslider() {
+    if (is_admin() || !class_exists("RevSliderFront") || djs_revslider_needed()) {
+        return;
+    }
+    // Version 7 (sr7) und der Kompatibilitaetsmodus fuer Version 6 (revmin)
+    foreach (["sr7", "sr7migration", "revmin", "tp-tools"] as $handle) {
+        wp_dequeue_script($handle);
+    }
+    foreach (["sr7css", "sr7pagecsslp", "rs-plugin-settings"] as $handle) {
+        wp_dequeue_style($handle);
+    }
+    // Dazu gehoert ein Block Einstellungen im <head> (13 kB) samt Schriften. Slider Revolution
+    // haelt sein Objekt nur in einer globalen Variable bereit - ohne es lassen sich die Aktionen
+    // nicht abmelden.
+    global $rev_slider_front;
+    if (is_object($rev_slider_front)) {
+        remove_action("wp_head", [$rev_slider_front, "js_add_header_scripts"], 99);
+        remove_action("wp_head", [$rev_slider_front, "load_header_fonts"]);
+        remove_action("wp_footer", [$rev_slider_front, "load_google_fonts"]);
+        remove_action("wp_footer", [$rev_slider_front, "add_deprecation_warnings"]);
+        remove_filter("style_loader_tag", [$rev_slider_front, "add_html_to_style_tags"], 10);
+    }
+}
+// nach Slider Revolution (Prioritaet 10) und seinen Erweiterungen
+add_action("wp_enqueue_scripts", "theme_dequeue_revslider", 99);
+
 /* -------------------------------------------------------------------------
  *  Customizer-Vorschau
  * ---------------------------------------------------------------------- */
