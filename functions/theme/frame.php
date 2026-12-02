@@ -188,6 +188,40 @@ function djs_home_meta_description(): string {
 }
 
 /* -------------------------------------------------------------------------
+ *  Kategorien: nur unter ihrer eigentlichen Adresse
+ * ---------------------------------------------------------------------- */
+
+/*
+ * Steht die Kategorie in der Adresse der Beitraege (/%category%/%postname%/), zeigt WordPress eine
+ * Kategorie auch unter der Kurzform /wissen/ - zusaetzlich zur eigentlichen Adresse mit dem
+ * Kategorie-Praefix (/kategorie/wissen/). Die Kurzform ist eine Dublette, und ihre Blaetterlinks
+ * (/wissen/page/2/) fuehren ins Leere, weil WordPress darin einen Beitrag namens "page" sucht.
+ * Sie leitet deshalb dauerhaft auf die eigentliche Adresse um.
+ */
+add_action('template_redirect', static function (): void {
+    if (!is_category() || is_feed() || is_preview() || get_option('permalink_structure') === '') {
+        return;
+    }
+    $term = get_queried_object();
+    $link = $term instanceof WP_Term ? get_category_link($term) : '';
+    if (!is_string($link) || $link === '') {
+        return;
+    }
+    $paged = (int) get_query_var('paged');
+    if ($paged > 1) {
+        $link = trailingslashit($link) . user_trailingslashit('page/' . $paged, 'paged');
+    }
+    $path = static fn(string $url): string => trim(rawurldecode((string) wp_parse_url($url, PHP_URL_PATH)), '/');
+    $here = $path((string) wp_unslash($_SERVER['REQUEST_URI'] ?? ''));
+    // Nur die Kurzform umleiten: Adressen mit ?cat= und abweichender Schreibweise richtet WordPress selbst.
+    if ($here === '' || $here === $path($link) || str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '?')) {
+        return;
+    }
+    wp_safe_redirect($link, 301, 'DJS-Wallstreet-Pro');
+    exit;
+});
+
+/* -------------------------------------------------------------------------
  *  Open Graph (Plugins "OG" und Jetpack)
  * ---------------------------------------------------------------------- */
 
