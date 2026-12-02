@@ -2514,6 +2514,13 @@
         margin-top: 0;
     }
 
+    /* Der Abschnitt davor braucht dann selbst Luft nach unten, sonst klebt sein Abschluss (der
+       Button "Alle anzeigen", die letzte Kachelreihe) am Band. Das Portfolio hat sie als Glasband
+       schon - derselbe Wert. */
+    .section:not(.section--bleed, .portfolio-section):has(+ .section--bleed) {
+        padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
     .section-heading__title {
         font-weight: 700;
     }

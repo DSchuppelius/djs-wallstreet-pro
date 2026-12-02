@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.11.2:
+
+    1. Homepage: a section that is followed by a full-width band (features, testimonials) keeps
+       a distance to it. Bands attach to the section before without a gap - the button "Show
+       all" or the last row of tiles of that section stuck directly to the band (seen with the
+       toolbox before the features). The portfolio already had this distance; same value
+
 #### Version 3.11.1:
 
     1. Toolbox and databox, bar "Popular": every tool carries its number of views as a small
