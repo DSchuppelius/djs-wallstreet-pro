@@ -1919,3 +1919,9 @@ msgstr[1] ""
 #, php-format
 msgid "%1$s – image %2$d"
 msgstr ""
+
+#. translators: %s: name of the author
+#: functions/theme/frame.php
+#, php-format
+msgid "Posts by %s"
+msgstr ""
