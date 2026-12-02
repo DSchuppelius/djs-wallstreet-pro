@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.11.0:
+
+    1. Homepage section of the toolbox (tiles and carousel): with the new setting Toolbox >
+       Settings > Homepage section > "Order of the tools" (Post-Types plugin from 1.11.0) the
+       most viewed tools come first. Tools without views follow as before: those marked "Show
+       in menu" first, then in the order of the catalog
+
 #### Version 3.10.0:
 
     1. Toolbox and databox: new bar "Popular" below the search field with the most viewed

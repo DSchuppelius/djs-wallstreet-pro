@@ -12,6 +12,8 @@
  *   tiles     eine Auswahl aus dem Katalog als Kacheln, Tools mit Haekchen "im Menue zeigen" zuerst
  *   carousel  dieselbe Auswahl als Karussell (vier nebeneinander, ohne automatischen Wechsel)
  *   areas     je Bereich eine Karte mit seinen ersten Tools - tool_home_count zaehlt dann Bereiche
+ * tool_home_order (Kacheln und Karussell): "popular" stellt die meistaufgerufenen Tools nach vorn
+ * (Aufrufe zaehlt das Post-Types-Plugin ab 1.10.0); Tools ohne Aufrufe folgen wie bisher.
  * Ohne Tools gibt der Abschnitt nichts aus.
  */
 
@@ -31,8 +33,13 @@ if ($style === "areas") {
     $areas = array_slice(djs_tools_by_area(djs_tools_of_kind($tools, DJS_TOOL_KIND_TOOL)), 0, $count, true);
     $style = $areas ? "areas" : "tiles";
 }
-// usort ist stabil: innerhalb beider Gruppen bleibt die Reihenfolge des Katalogs erhalten.
-usort($tools, static fn(array $a, array $b): int => (int) !empty($b["in_menu"]) <=> (int) !empty($a["in_menu"]));
+// Rang je Tool: [Aufrufe, Haekchen "im Menue zeigen"] - die Aufrufe zaehlen nur mit der Einstellung
+// "Meistaufgerufene zuerst". usort ist stabil: bei gleichem Rang bleibt die Reihenfolge des Katalogs.
+$by_hits = (string) $pt->get("tool_home_order") === "popular" && function_exists("djs_tools_hits_of") && djs_tools_hits_enabled();
+foreach ($tools as $i => $tool) {
+    $tools[$i]["rank"] = [$by_hits ? djs_tools_hits_of($tool) : 0, (int) !empty($tool["in_menu"])];
+}
+usort($tools, static fn(array $a, array $b): int => $b["rank"] <=> $a["rank"]);
 $tools = array_slice($tools, 0, $count);
 // Ein Karussell lohnt erst, wenn nicht ohnehin alles nebeneinander passt
 if ($style === "carousel" && count($tools) <= 4) {
