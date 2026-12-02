@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.17.2:
+
+    1. Background image of the page: screens up to 782 px wide load it in 1024 px width instead
+       of the full size (on daniel-schuppelius.de 54 kB instead of 307 kB). Behind the tiles the
+       difference cannot be seen. Filter djs_background_image_small
+    2. The tools are only inserted into the menu while the page draws it. Plugins that read
+       the menu items in the head of the page no longer get them - the schema plugin built
+       structured data for the navigation from them, 199 entries (44 kB) on every page
+
 #### Version 3.17.1:
 
     1. Loading: the scripts and styles of Slider Revolution (about 540 kB compressed) are only

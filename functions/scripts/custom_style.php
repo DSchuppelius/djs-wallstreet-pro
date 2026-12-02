@@ -143,10 +143,40 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
 			     . "background-position:{$pos_x} {$pos_y};"
 			     . "background-attachment:{$attach};"
 			     . '}';
+
+			// Telefone und kleine Tablets: dieselbe Datei in 1024 px Breite. Das Bild liegt als
+			// Flaeche hinter den Kacheln - der Unterschied ist dort nicht zu sehen, die Datei aber
+			// nur ein Bruchteil so gross. Der Browser laedt nur das Bild der Regel, die gilt.
+			$small = djs_background_image_small($url);
+			if ($small !== '') {
+				$css .= "@media (max-width:782px){#page_fader{background-image:url('" . esc_url($small) . "');}}";
+			}
 		}
 
 		return $css;
 	}
+}
+
+/**
+ * Kleinere Fassung des Hintergrundbilds (Groesse "large", 1024 px) fuer schmale Bildschirme.
+ * Leer, wenn das Bild nicht aus der Mediathek stammt oder nicht breiter ist. Die Suche nach dem
+ * Anhang kostet eine Datenbankabfrage - das Ergebnis wird einen Tag gemerkt.
+ * Abschalten: Filter djs_background_image_small (leere Zeichenkette zurueckgeben).
+ */
+function djs_background_image_small(string $url): string {
+	$key   = 'djs_bg_small_' . md5($url);
+	$small = get_transient($key);
+	if (!is_string($small)) {
+		$small = '';
+		$id    = attachment_url_to_postid($url);
+		$full  = $id ? wp_get_attachment_image_src($id, 'full') : false;
+		$large = $id ? wp_get_attachment_image_src($id, 'large') : false;
+		if (is_array($full) && is_array($large) && !empty($large[0]) && (int) $large[1] < (int) $full[1] && $large[0] !== $full[0]) {
+			$small = set_url_scheme((string) $large[0]);
+		}
+		set_transient($key, $small, DAY_IN_SECONDS);
+	}
+	return (string) apply_filters('djs_background_image_small', $small, $url);
 }
 
 /**
