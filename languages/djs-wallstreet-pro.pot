@@ -1899,3 +1899,23 @@ msgid "%1$s view in the last %2$d days"
 msgid_plural "%1$s views in the last %2$d days"
 msgstr[0] ""
 msgstr[1] ""
+
+#. translators: %d: number of the page of an archive
+#: functions/theme/frame.php
+#, php-format
+msgid "Page %d"
+msgstr ""
+
+#. translators: 1: kind and name of the archive ("Category: Knowledge"), 2: number of entries, 3: titles of the newest entries
+#: functions/theme/frame.php
+#, php-format
+msgid "%1$s – %2$s entry, most recent: %3$s"
+msgid_plural "%1$s – %2$s entries, most recent: %3$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: title of the post, 2: number of the image within the post
+#: functions/theme/frame.php
+#, php-format
+msgid "%1$s – image %2$d"
+msgstr ""

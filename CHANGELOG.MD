@@ -1,5 +1,23 @@
 ### Versionhistory
 
+#### Version 3.15.0:
+
+    1. Archives (category, tag, date, post type) for search engines: the meta description is
+       the description of the term, otherwise kind and name, the number of entries and the
+       titles of the newest ones - instead of "Category: Knowledge" everywhere. Also as
+       og:description. rel="canonical" on the homepage, the blog and all archives, including
+       their following pages
+    2. Date archives carry "noindex, follow": they only repeat what categories and tags show
+    3. Posts without running text (only images, a video, a list): the meta description names
+       title, categories and tags instead of the bare title
+    4. Homepage: if the slider brings no main heading (Slider Revolution, no slider), an h1
+       with the name and tagline of the site stands there for search engines and screen
+       readers, visually hidden - the sections keep their headings
+    5. Images without alternative text: the large featured image of a post gets the title of
+       the post; images in the content get the alternative text from the media library,
+       otherwise "title – image 3". Texts entered by hand stay; tiles of overviews are left
+       out (the title stands next to the image). Filter djs_auto_image_alt
+
 #### Version 3.14.1:
 
     1. Categories: the short form of a category address (/wissen/ instead of /kategorie/wissen/,
