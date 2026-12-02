@@ -23,7 +23,8 @@
  *   other  Hinweis auf die jeweils andere Uebersicht (Databox bzw. Toolbox) zeigen
  *   only   es gibt hier nur den Bereich aus "focus" (Seite fuer einen Bereich): kein "Alle zeigen"
  *
- * Das Suchfeld filtert im Browser (theme.js, initToolFilter). Ebenfalls im Browser: der Stern
+ * Das Suchfeld filtert im Browser (theme.js, initToolFilter) ueber Titel, Kurztext, Bereich und
+ * die Suchbegriffe des Tools (data-search). Ebenfalls im Browser: der Stern
  * an jedem Eintrag und die Leiste "Gemerkt" unter dem Suchfeld (theme.js, initToolFavorites).
  * Darunter die Leiste "Beliebt" mit den meistaufgerufenen Tools dieser Uebersicht
  * (djs_tool_popular), jedes mit seiner Zahl der Aufrufe - sie entfaellt, solange es dafuer zu wenige Aufrufe gibt.
@@ -172,7 +173,7 @@ if ($style === "list") { ?>
                                     foreach ($part["tools"] as $tool) {
                                         // Wie auf der frueheren Seite steht bei Links auf eine andere Domain deren Name dahinter
                                         $host   = djs_tool_link_host((string) $tool["url"]);
-                                        $search = mb_strtolower(implode(" ", array_filter([$tool["title"], $tool["text"], $box["name"], $part["name"], $host]))); ?>
+                                        $search = mb_strtolower(implode(" ", array_filter([$tool["title"], $tool["text"], $box["name"], $part["name"], $host, $tool["keywords"] ?? ""]))); ?>
                                         <li data-tool-item data-sub="<?php echo esc_attr($part["slug"]); ?>" data-search="<?php echo esc_attr($search); ?>">
                                             <a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a>
                                             <?php if ($host !== "") { ?>
