@@ -10,7 +10,9 @@
  * Toolbox auf der Startseite. Toolbox > Einstellungen: tool_home_title, tool_home_description,
  * tool_home_count und die Darstellung tool_home_style:
  *   tiles     eine Auswahl aus dem Katalog als Kacheln, Tools mit Haekchen "im Menue zeigen" zuerst
- *   carousel  dieselbe Auswahl als Karussell (vier nebeneinander, ohne automatischen Wechsel)
+ *   carousel  dieselbe Auswahl als Karussell (vier nebeneinander); tool_home_autoplay ("4s", "6s",
+ *             "10s", sonst aus) laesst es von selbst blaettern - carousel.js haelt bei Hover, Fokus,
+ *             per Pause-Knopf und bei "Bewegung reduzieren" an
  *   areas     je Bereich eine Karte mit seinen ersten Tools - tool_home_count zaehlt dann Bereiche
  * tool_home_order (Kacheln und Karussell): "popular" stellt die meistaufgerufenen Tools nach vorn
  * (Aufrufe zaehlt das Post-Types-Plugin ab 1.10.0); Tools ohne Aufrufe folgen wie bisher.
@@ -45,8 +47,12 @@ $tools = array_slice($tools, 0, $count);
 if ($style === "carousel" && count($tools) <= 4) {
     $style = "tiles";
 }
+$autoplay = 0;
 if ($style === "carousel") {
     djs_use_script("carousel");
+    // Sekunden aus der Einstellung ("6s"); alles andere - auch ein aelteres Plugin ohne sie - heisst aus
+    $seconds  = (int) $pt->get("tool_home_autoplay");
+    $autoplay = in_array($seconds, [4, 6, 10], true) ? $seconds * 1000 : 0;
 } ?>
 
 <section class="section tools-section tools-section--<?php echo esc_attr($style); ?> site-wrap">
@@ -60,7 +66,7 @@ if ($style === "carousel") {
             } ?>
         </div>
     <?php } elseif ($style === "carousel") { ?>
-        <div class="carousel carousel--tools" data-carousel data-effect="slide" data-per-view="4" data-autoplay="0"
+        <div class="carousel carousel--tools" data-carousel data-effect="slide" data-per-view="4" data-autoplay="<?php echo (int) $autoplay; ?>"
             aria-roledescription="carousel" aria-label="<?php echo esc_attr((string) $pt->get("tool_home_title") ?: __("Toolbox", "djs-wallstreet-pro")); ?>">
             <div class="carousel__viewport">
                 <div class="carousel__track">
