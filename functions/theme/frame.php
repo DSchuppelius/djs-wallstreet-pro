@@ -335,6 +335,33 @@ add_filter('the_content', static function ($content) {
 }, 20);
 
 /* -------------------------------------------------------------------------
+ *  Seitentitel des Autorenarchivs
+ * ---------------------------------------------------------------------- */
+
+/*
+ * WordPress nimmt als Titel den blossen Namen des Autors und haengt den Namen der Website an.
+ * Heissen beide gleich (persoenliche Website), stand der Name doppelt da. Der Titel sagt jetzt,
+ * was die Seite zeigt ("Beitraege von ..."), und der Name der Website entfaellt, wenn er nur den
+ * Autor wiederholt.
+ */
+add_filter('document_title_parts', static function (array $parts): array {
+    if (!is_author()) {
+        return $parts;
+    }
+    $author = get_queried_object();
+    $name   = $author instanceof WP_User ? trim((string) $author->display_name) : '';
+    if ($name === '') {
+        return $parts;
+    }
+    /* translators: %s: name of the author */
+    $parts['title'] = sprintf(__('Posts by %s', 'djs-wallstreet-pro'), $name);
+    if (isset($parts['site']) && mb_strtolower(trim((string) $parts['site'])) === mb_strtolower($name)) {
+        unset($parts['site']);
+    }
+    return $parts;
+});
+
+/* -------------------------------------------------------------------------
  *  Nicht gefundene Adressen: Fehlerseite statt Umleitung auf die Startseite
  * ---------------------------------------------------------------------- */
 

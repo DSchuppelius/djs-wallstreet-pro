@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.16.2:
+
+    1. Author archive: the page title reads "Posts by <name>" instead of the bare name; if the
+       site is called like the author, its name is no longer appended ("Daniel Jörg
+       Schuppelius – Daniel Jörg Schuppelius")
+
 #### Version 3.16.1:
 
     1. Addresses that do not exist show the error page with status 404 again - also on the main

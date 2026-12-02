@@ -2744,3 +2744,9 @@ msgstr[1] "%1$s – %2$s Einträge, zuletzt: %3$s"
 #, php-format
 msgid "%1$s – image %2$d"
 msgstr "%1$s – Bild %2$d"
+
+#. translators: %s: name of the author
+#: functions/theme/frame.php
+#, php-format
+msgid "Posts by %s"
+msgstr "Beiträge von %s"
