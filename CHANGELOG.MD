@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.18.5:
+
+    1. Loading screen appeared twice when changing pages: if the next page came quickly (from
+       the cache), the screen was only half faded in at the moment of the change - it was not
+       carried over, vanished and faded in a second time on the new page. It is now carried
+       over as soon as it is visible at all and continues fading in from the same opacity
+
 #### Version 3.18.4:
 
     1. Print view of the tool overview (toolbox, databox): the areas follow each other across

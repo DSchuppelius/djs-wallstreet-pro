@@ -740,6 +740,7 @@
             if (instant || opacity < 0.05 || mqReducedMotion.matches || typeof fader.animate !== "function") {
                 fader.classList.add("is-hidden");
                 root.classList.remove("fader-continue");
+                root.style.removeProperty("--fader-from");
                 return;
             }
             // Schon sichtbar: den vollen Rahmen kurz zeigen, dann weich ausblenden
@@ -748,6 +749,7 @@
                 .finished.then(() => {
                     fader.classList.add("is-hidden");
                     root.classList.remove("fader-continue");
+                    root.style.removeProperty("--fader-from");
                     fader.getAnimations().forEach((animation) => animation.cancel());
                 })
                 .catch(() => {});
@@ -755,10 +757,16 @@
 
         // Seitenwechsel mit schon sichtbarer Blende: die naechste Seite uebernimmt sie nahtlos
         // (Inline-Skript in page-fader.php), statt sie nach 0,3 s ein zweites Mal einzublenden.
+        // Das gilt, sobald sie ueberhaupt zu sehen ist: Kommt die naechste Seite schnell (aus dem
+        // Cache), ist die Blende beim Wechsel erst halb eingeblendet - frueher zaehlte das nicht,
+        // sie verschwand und erschien auf der neuen Seite ein zweites Mal. Die Deckkraft geht mit,
+        // damit sie dort von derselben Stelle aus weiter einblendet.
         window.addEventListener("pagehide", () => {
-            if (fader.classList.contains("is-hidden") || parseFloat(getComputedStyle(fader).opacity) < 0.5) return;
+            if (fader.classList.contains("is-hidden")) return;
+            const opacity = parseFloat(getComputedStyle(fader).opacity) || 0;
+            if (opacity < 0.03) return;
             try {
-                sessionStorage.setItem("djsFader", String(Date.now()));
+                sessionStorage.setItem("djsFader", Date.now() + ":" + opacity.toFixed(2));
             } catch (e) {}
         });
 

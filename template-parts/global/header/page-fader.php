@@ -12,9 +12,11 @@
  * Der leuchtende Rahmen (SVG) zeigt den Ladefortschritt, theme.js setzt --p.
  */
 ?>
-<?php /* War die Blende beim Verlassen der letzten Seite schon sichtbar (theme.js merkt es sich),
-         steht sie hier sofort - sonst blitzte die neue Seite auf und die Blende erschiene ein zweites Mal. */ ?>
-<script>(function (c) { c.add("js", "has-page-fader"); try { var t = +sessionStorage.getItem("djsFader"); sessionStorage.removeItem("djsFader"); if (t && Date.now() - t < 10000) c.add("fader-continue"); } catch (e) {} })(document.documentElement.classList);</script>
+<?php /* War die Blende beim Verlassen der letzten Seite schon zu sehen - auch erst halb eingeblendet -
+         (theme.js merkt sich Zeit und Deckkraft als "Zeit:Deckkraft"), steht sie hier sofort und
+         blendet von dieser Deckkraft aus weiter ein. Sonst blitzte die neue Seite auf und die
+         Blende erschiene ein zweites Mal. */ ?>
+<script>(function (r) { var c = r.classList; c.add("js", "has-page-fader"); try { var v = String(sessionStorage.getItem("djsFader") || "").split(":"), t = +v[0], o = parseFloat(v[1]); sessionStorage.removeItem("djsFader"); if (t && Date.now() - t < 10000) { c.add("fader-continue"); if (o > 0 && o < 1) r.style.setProperty("--fader-from", String(o)); } } catch (e) {} })(document.documentElement);</script>
 <div id="page_fader" class="page-fader" aria-hidden="true">
     <div class="page-fader__card <?php row_frame_border(""); ?>">
         <svg class="page-fader__frame" focusable="false">
