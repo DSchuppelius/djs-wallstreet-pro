@@ -180,6 +180,34 @@ function theme_comment_reply_script() {
 }
 add_action("wp_enqueue_scripts", "theme_comment_reply_script");
 
+/*
+ * Skripte von Plugins, die im <head> stehen und das Zeichnen der Seite aufhalten, obwohl sie erst
+ * nach dem Laden etwas tun (auf DOM-ready, window.load oder einen Klick warten): Sie bekommen
+ * "defer" - der Browser laedt sie nebenher und fuehrt sie vor DOMContentLoaded aus, in ihrer
+ * Reihenfolge. jQuery selbst bleibt, wie es ist: Skripte im Inhalt (Tag-Wolke, aeltere Beitraege)
+ * rufen es direkt beim Lesen der Seite auf.
+ * WordPress verzoegert ein Skript nur, wenn auch alles, was davon abhaengt, verzoegert werden kann.
+ * Liste anpassen: Filter djs_defer_script_handles (leeres Array schaltet es ab).
+ */
+function theme_defer_plugin_scripts() {
+    $handles = (array) apply_filters("djs_defer_script_handles", [
+        "extensions-popup",                    // DJS Extensions: Dialog "Skripte von Drittanbietern" (jQuery ready)
+        "cookie",                              // DJS Extensions: Funktionen fuer die Schaltflaechen des Dialogs
+        "gdpr-framework-cookieconsent-min-js", // GDPR Framework: wird erst bei window.load gestartet
+        "h5c-tagcanvas",                       // HTML5 Cumulus: Tag-Wolke, startet auf jQuery ready
+        "jetpack_related-posts",               // Jetpack: aehnliche Beitraege, startet auf DOM-ready
+    ]);
+    foreach ($handles as $handle) {
+        if (is_string($handle) && wp_script_is($handle, "registered")) {
+            wp_script_add_data($handle, "strategy", "defer");
+        }
+    }
+}
+// spaet: nach den Plugins, die ihre Skripte auf diesem Hook anmelden; Jetpack meldet seins erst
+// beim Rendern des Kopfes an - dafuer noch einmal kurz vor der Ausgabe der Skripte
+add_action("wp_enqueue_scripts", "theme_defer_plugin_scripts", 100);
+add_action("wp_head", "theme_defer_plugin_scripts", 8);
+
 /* -------------------------------------------------------------------------
  *  Customizer-Vorschau
  * ---------------------------------------------------------------------- */
