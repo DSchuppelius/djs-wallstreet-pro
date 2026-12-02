@@ -200,8 +200,9 @@ function djs_tool_menu_children(int $holder_id, string $kind, int &$next_id): ar
 /**
  * Wird das Menue gerade fuer die Seite gezeichnet? Zwischen dem Ende von wp_head und wp_footer.
  * Davor und danach fragen Plugins die Menuepunkte fuer anderes ab - das Schema-Plugin etwa baut
- * daraus im Kopf der Seite strukturierte Daten zur Navigation. Mit den eingesetzten Tools wurden
- * das auf jeder Seite 199 Eintraege (44 kB), die keine Suchmaschine auswertet.
+ * daraus im Kopf der Seite strukturierte Daten zur Navigation - mit Tools oder mit dem von Hand
+ * gepflegten alten Untermenue der Platzhalter auf jeder Seite 199 Eintraege (44 kB), die keine
+ * Suchmaschine auswertet.
  */
 function djs_tool_menu_is_rendering(): bool {
     return (bool) apply_filters('djs_tool_menu_inject', did_action('wp_head') && !doing_action('wp_head') && !did_action('wp_footer'));
@@ -211,7 +212,8 @@ function djs_tool_menu_is_rendering(): bool {
 // samt der Tools, die es frueher mitbekam. Einmal je Website verwerfen, dann baut es die Liste
 // aus dem Menue ohne Tools neu auf.
 add_action('init', static function (): void {
-    if (get_option('djs_nav_schema_reset') === '1') {
+    // "2": zweiter Durchgang - beim ersten standen die alten Unterpunkte der Platzhalter noch mit drin
+    if (get_option('djs_nav_schema_reset') === '2') {
         return;
     }
     foreach ((array) wp_get_nav_menus() as $menu) {
@@ -219,13 +221,16 @@ add_action('init', static function (): void {
             delete_transient('saswp_nav_menu' . $menu->term_id);
         }
     }
-    update_option('djs_nav_schema_reset', '1', true);
+    update_option('djs_nav_schema_reset', '2', true);
 }, 20);
 
 function djs_tool_menu_inject($items) {
-    if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST) || !is_array($items) || !$items || !djs_tools_available() || !djs_tool_menu_is_rendering()) {
+    if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST) || !is_array($items) || !$items || !djs_tools_available()) {
         return $items;
     }
+    // Ausserhalb der Seitenausgabe kommen keine Tools hinzu - die von Hand angelegten Unterpunkte
+    // der Platzhalter bleiben aber auch dort ausgeblendet (sie sind das abgeloeste alte Menue).
+    $rendering = djs_tool_menu_is_rendering();
 
     $holders = [];
     foreach ($items as $item) {
@@ -260,7 +265,7 @@ function djs_tool_menu_inject($items) {
             continue;
         }
         $out[] = $item;
-        if (isset($holders[$id])) {
+        if ($rendering && isset($holders[$id])) {
             array_push($out, ...djs_tool_menu_children($id, $holders[$id], $next_id));
         }
     }
