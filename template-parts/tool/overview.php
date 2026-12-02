@@ -26,7 +26,7 @@
  * Das Suchfeld filtert im Browser (theme.js, initToolFilter). Ebenfalls im Browser: der Stern
  * an jedem Eintrag und die Leiste "Gemerkt" unter dem Suchfeld (theme.js, initToolFavorites).
  * Darunter die Leiste "Beliebt" mit den meistaufgerufenen Tools dieser Uebersicht
- * (djs_tool_popular) - sie entfaellt, solange es dafuer zu wenige Aufrufe gibt.
+ * (djs_tool_popular), jedes mit seiner Zahl der Aufrufe - sie entfaellt, solange es dafuer zu wenige Aufrufe gibt.
  */
 
 $kind    = ($args["kind"] ?? "") === DJS_TOOL_KIND_DATA ? DJS_TOOL_KIND_DATA : DJS_TOOL_KIND_TOOL;
@@ -121,12 +121,17 @@ $head = static function () use ($intro, $narrow, $only, $base, $is_data, $total,
         <ul class="tool-favs__list"></ul>
     </section>
 
-    <?php if ($popular) { /* Rangfolge ohne Zahlen: haeufigstes Tool zuerst */ ?>
+    <?php if ($popular) { /* haeufigstes Tool zuerst; dahinter klein die Aufrufe im Zeitfenster des Plugins */
+        $days = defined("DJS_TOOLS_HITS_DAYS") ? (int) DJS_TOOLS_HITS_DAYS : 30; ?>
         <section class="tool-favs tool-favs--popular" aria-labelledby="tool-popular-title">
             <h2 class="tool-favs__title" id="tool-popular-title"><?php /* translators: heading of the list of the most viewed tools */ echo esc_html_x("Popular", "most viewed tools", "djs-wallstreet-pro"); ?></h2>
             <ol class="tool-favs__list">
                 <?php foreach ($popular as $tool) { ?>
-                    <li><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a></li>
+                    <li><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a><?php
+                        $hits  = number_format_i18n((int) $tool["hits"]);
+                        /* translators: 1: number of views, 2: number of days */
+                        $label = sprintf(_n('%1$s view in the last %2$d days', '%1$s views in the last %2$d days', (int) $tool["hits"], "djs-wallstreet-pro"), $hits, $days);
+                        ?><span class="tool-favs__hits" title="<?php echo esc_attr($label); ?>"><span aria-hidden="true"><?php echo esc_html($hits); ?></span><span class="screen-reader-text"><?php echo esc_html($label); ?></span></span></li>
                 <?php } ?>
             </ol>
         </section>

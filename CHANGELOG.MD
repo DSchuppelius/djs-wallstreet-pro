@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.11.1:
+
+    1. Toolbox and databox, bar "Popular": every tool carries its number of views as a small
+       figure (views of the last 30 days; the full wording as tooltip and for screen readers)
+
 #### Version 3.11.0:
 
     1. Homepage section of the toolbox (tiles and carousel): with the new setting Toolbox >
