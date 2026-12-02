@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.18.0:
+
+    1. Print view: only the information of the page reaches the paper. The title of tools,
+       projects and overviews is printed (it was hidden with the banner before); "Remember",
+       more tools of the area, related projects, search field, favourites, buttons, the contact
+       bar and the featured image of a tool are left out. A narrow head line names the website
+       and the address of the page. Calculator tables stay in one piece with clearly framed
+       fields, other tables get a grid, code wraps instead of being cut off, content breaks
+       across pages without half empty sheets, post lists no longer start a page per post
+
 #### Version 3.17.4:
 
     1. Accessibility: the linked image of the features section carries the title of the section

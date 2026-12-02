@@ -1,7 +1,14 @@
 /*
- * Druckansicht wie bisher (Druckstil des alten Themes): nur der Inhalt schwarz auf weiss, ohne
- * Glasflaechen, Rahmen, Schatten und Bedienelemente; oben die Kontaktzeile als graues Band.
+ * Druckansicht: nur die Information der Seite - Titel und Inhalt schwarz auf weiss, ohne
+ * Glasflaechen, Rahmen, Schatten, Navigation und Bedienelemente. Oben eine schmale Kopfzeile
+ * (.print-head aus header.php) mit dem Namen der Website und der Adresse der Seite, damit ein
+ * Ausdruck (Rechenergebnis aus der Toolbox, Beitrag) spaeter zuzuordnen ist.
  */
+
+/* Die Kopfzeile gibt es nur auf Papier */
+.print-head {
+    display: none;
+}
 
 /* Farben und Flaechen zuruecksetzen. Bewusst in der fruehesten Ebene: wichtige (!important)
    Angaben einer frueheren Ebene schlagen alle spaeteren Ebenen und das ungelayerte Plugin-CSS. */
@@ -29,10 +36,6 @@
         }
 
         /* wie bisher grau hinterlegt */
-        .site-topbar {
-            background: #ccc !important;
-        }
-
         .post-date-badge__date {
             background: #999 !important;
         }
@@ -53,10 +56,12 @@
         height: auto;
     }
 
-    /* Nicht drucken: Navigation, Seitenkopf, Sidebar, Fuellflaechen, Meta-Angaben, Bedienelemente */
+    /* Nicht drucken: Navigation, Kontaktzeile, Sidebar, Fuellflaechen, Meta-Angaben, Bedienelemente
+       und alles, was nur zu anderen Seiten fuehrt (weitere Tools, verwandte Projekte, Blaettern) */
     .site-header,
-    .site-topbar__social,
-    .page-banner,
+    .site-topbar,
+    .page-banner__media,
+    .page-breadcrumbs,
     .page_scrollup,
     .page-fader,
     .layout__sidebar,
@@ -82,18 +87,99 @@
     #jp-relatedposts,
     #wpadminbar,
     .do-not-print,
+    .tool-actions,
+    .tool-related,
+    .tool-box__search,
+    .tool-favs,
+    .tool-detail .entry__media,
+    .tool-card__media,
+    .related-projects,
+    .portfolio-detail__pager,
+    .portfolio-detail__filler,
+    .show-all-btn,
+    .more-link,
+    .wp-block-footnotes a[href^="#"],
+    button,
+    .btn,
+    input:is([type="submit"], [type="button"], [type="reset"], [type="range"]),
     .home :is(.hero-slider, .hero-revslider, .home-blog-section, .portfolio-section, .testimonial-section, .features-section) {
         display: none !important;
     }
 
-    /* Kontaktzeile oben als graues Band (wie bisher), ohne die Social-Icons */
-    .site-topbar {
-        position: static !important;
+    /* Kopfzeile: Website links, Adresse der Seite rechts, darunter eine feine Linie */
+    .print-head {
+        display: flex;
+        gap: 1.5rem;
+        align-items: baseline;
+        justify-content: space-between;
         margin: 0 0 1.25rem;
-        border-radius: 10px;
+        padding: 0 0 0.35rem;
+        border-bottom: 1px solid #999;
+        font-size: 9pt;
+        line-height: 1.3;
+    }
+
+    .print-head__site {
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .print-head__url {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        text-align: right;
+    }
+
+    /* Der Seitentitel steht am Bildschirm im Banner. Gedruckt wird nur der Titel selbst - und nur,
+       wenn der Inhalt keinen eigenen mitbringt (Tools, Projekte, Uebersichten; Beitraege und
+       Seiten haben ihn im Kopf des Inhalts) */
+    .page-banner {
+        display: block !important;
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: auto !important;
+        margin: 0 0 1rem !important;
+        padding: 0 !important;
+        border: 0 !important;
+        overflow: visible !important;
         transform: none !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+    }
+
+    .page-banner::before,
+    .page-banner::after {
+        display: none !important;
+    }
+
+    .page-banner__content {
+        position: static !important;
+        display: block !important;
+        width: auto !important;
+        max-width: none !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+    }
+
+    .page-banner__title {
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 20pt !important;
+        line-height: 1.2 !important;
+        text-align: left !important;
+    }
+
+    body:has(#main .entry__header) .page-banner {
+        display: none !important;
+    }
+
+    /* Parallax-Verschiebungen (theme.js setzt transform inline) gelten auf Papier nicht */
+    .rellax,
+    .site-main,
+    .site-content {
+        transform: none !important;
     }
 
     .post-date-badge {
@@ -125,8 +211,37 @@
         padding: 0 !important;
     }
 
-    .layout {
+    /* Als Block statt Flex/Raster: nur so bricht der Inhalt sauber ueber Seiten um, und er steht
+       buendig unter Kopfzeile und Titel */
+    .layout,
+    .layout__main,
+    .entry__body,
+    .post-card__body {
         display: block !important;
+    }
+
+    .entry,
+    .entry__body,
+    .post-card__body,
+    .surface-card {
+        break-inside: auto !important;
+        margin-inline: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Datumsplakette links, Titel und Text daneben */
+    .has-date-badge {
+        padding-left: 4.75rem !important;
+    }
+
+    .post-date-badge {
+        left: 0 !important;
+    }
+
+    /* Ueberschriften, die verlinkt sind (Beitragslisten), ohne Unterstreichung */
+    :is(h1, h2, h3, .entry__title, .post-card__title) a {
+        border: 0 !important;
+        text-decoration: none !important;
     }
 
     /* Einblend-Effekte: alles sofort sichtbar */
@@ -151,9 +266,116 @@
         border-radius: 20px !important;
     }
 
-    /* Wie bisher: in Beitragslisten jeder Beitrag auf einer eigenen Seite */
+    /* Beitragsbild und Projektbild: hoechstens ein Drittel der Seite, nicht beschnitten */
+    .entry__img,
+    .post-card__img,
+    .portfolio-detail__img {
+        width: auto !important;
+        height: auto !important;
+        max-height: 8cm !important;
+        aspect-ratio: auto !important;
+        object-fit: contain !important;
+    }
+
+    .entry__media,
+    .post-card__media,
+    .portfolio-detail__media {
+        height: auto !important;
+        aspect-ratio: auto !important;
+        margin: 0 0 1rem !important;
+        padding: 0 !important;
+    }
+
+    /* Projekt: Beschreibung und Eckdaten untereinander statt im Raster neben dem Bild */
+    .portfolio-detail__grid {
+        display: block !important;
+    }
+
+    .portfolio-detail__info > *,
+    .portfolio-detail__picture {
+        margin: 0 0 1rem !important;
+        padding: 0 !important;
+    }
+
+    /* Beitragslisten: Beitraege nacheinander mit Trennlinie, keiner ueber den Seitenwechsel
+       geteilt (frueher jeder Beitrag auf einer eigenen Seite - bei Auszuegen fast leere Blaetter) */
+    .post-list > .post {
+        break-inside: avoid;
+    }
+
     .post-list > .post:not(:last-child) {
-        break-after: page;
+        margin-bottom: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+        border-bottom: 1px solid #bbb !important;
+    }
+
+    /* Rechner und Tabellen: Eingabefelder mit ihrem Wert und klarer Kante, Tabellen mit Linien,
+       Kopfzeile auf jeder Seite wiederholt, keine Zeile ueber den Seitenwechsel geteilt */
+    input,
+    select,
+    textarea,
+    output {
+        border: 1px solid #666 !important;
+        border-radius: 3px !important;
+        opacity: 1 !important;
+        print-color-adjust: exact;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: transparent !important;
+    }
+
+    .entry-content table {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-color: #999 !important;
+    }
+
+    /* Rechner-Tabellen (Eingabe/Ergebnis) behalten ihren Rahmen aussen, ohne Linien dazwischen -
+       so will es das Toolbox-Plugin; alle anderen Tabellen bekommen ein Gitter */
+    .entry-content table:not(.input, .output) {
+        border-collapse: collapse !important;
+    }
+
+    .entry-content table.input {
+        display: table !important;
+    }
+
+    .entry-content table :is(th, td) {
+        border: 1px solid #999 !important;
+        border-radius: 0 !important;
+    }
+
+    .entry-content thead {
+        display: table-header-group;
+    }
+
+    .entry-content tr,
+    .entry-content form table,
+    .entry-content table:is(.input, .output) {
+        break-inside: avoid;
+    }
+
+    /* Nichts abschneiden: was am Bildschirm in sich scrollt, steht auf Papier ganz da */
+    .entry-content :is(pre, code, .table-wrap, .wp-block-table, .wp-block-code) {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .entry-content pre {
+        border: 1px solid #bbb !important;
+        white-space: pre-wrap !important;
+        overflow-wrap: anywhere;
+    }
+
+    .entry-content :is(pre, figure, blockquote, .djs-chart, .djs-draw) {
+        break-inside: avoid;
+    }
+
+    /* Tool-Uebersicht: die Bereiche als schlichte Liste */
+    .tool-box__groups > * {
+        break-inside: avoid;
     }
 
     p,
@@ -165,7 +387,10 @@
 
     h1,
     h2,
-    h3 {
+    h3,
+    h4,
+    h5,
+    h6 {
         break-after: avoid;
     }
 }
