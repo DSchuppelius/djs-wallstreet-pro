@@ -17,6 +17,13 @@
  *
  * Eingehaengt wird in wp_get_nav_menu_items, also bevor WordPress "menu-item-has-children"
  * und die Markierung der aktuellen Seite berechnet - der Walker bleibt unveraendert.
+ *
+ * Grosse Kataloge: Stehen mehr als 40 Tools im Menue (Filter djs_tool_menu_lazy_threshold), traegt
+ * die Seite nur noch Bereiche und Unterbereiche. Anstelle der Tools steht je Gruppe ein Platzhalter
+ * ("12 Tools", Link zum Bereich); theme.js holt die Tools aller Gruppen in einem Abruf, sobald der
+ * Zeiger oder der Fokus das Menue erreicht (REST djs/v1/tools/menu), und setzt sie ein. Ohne
+ * JavaScript bleibt der Platzhalter ein gewoehnlicher Link. Bei mehreren hundert Tools machte das
+ * Menue sonst den groessten Teil jeder Seite aus.
  */
 
 const DJS_TOOL_MENU_ID_BASE = 900000000;
@@ -51,6 +58,70 @@ function djs_tool_menu_title(array $tool): string {
     return $short !== '' ? $short : (string) $tool['title'];
 }
 
+/** Zahl der Tools, die das Menue einer Art zeigen wuerde. */
+function djs_tool_menu_count(array $areas): int {
+    $count = 0;
+    foreach ($areas as $area) {
+        $count += count($area['tools']);
+        foreach ((array) ($area['groups'] ?? []) as $group) {
+            $count += count($group['tools']);
+        }
+    }
+    return $count;
+}
+
+/** Tools erst beim Oeffnen des Menues nachladen? Nur mit Unterbereichen als eigener Ebene (Plugin ab 1.8.0). */
+function djs_tool_menu_is_lazy(string $kind): bool {
+    static $lazy = [];
+    if (!isset($lazy[$kind])) {
+        $threshold   = (int) apply_filters('djs_tool_menu_lazy_threshold', 40, $kind);
+        $lazy[$kind] = function_exists('djs_tools_menu_tree') && $threshold >= 0 && djs_tool_menu_count(djs_tools_menu_tree($kind)) > $threshold;
+    }
+    return $lazy[$kind];
+}
+
+/**
+ * Platzhalter fuer die Tools einer Gruppe ("12 Tools") - ein Link zum Bereich, den theme.js durch
+ * die Tools ersetzt. $key: Art|Bereich|Unterbereich.
+ */
+function djs_tool_menu_placeholder(int $id, int $parent, string $kind, int $count, string $url, string $key): object {
+    $is_data = $kind === DJS_TOOL_KIND_DATA;
+    $word    = $count === 1
+        ? ($is_data ? __('table', 'djs-wallstreet-pro') : __('tool', 'djs-wallstreet-pro'))
+        : ($is_data ? __('tables', 'djs-wallstreet-pro') : __('tools', 'djs-wallstreet-pro'));
+    $item = djs_tool_menu_item($id, $parent, number_format_i18n($count) . ' ' . $word, $url, ['djs-tool-menu__lazy']);
+    $item->djs_tool_menu = $key;
+    return $item;
+}
+
+// Der Platzhalter traegt seinen Schluessel am Link (data-tool-menu).
+add_filter('nav_menu_link_attributes', static function ($atts, $item) {
+    if (is_array($atts) && !empty($item->djs_tool_menu)) {
+        $atts['data-tool-menu'] = (string) $item->djs_tool_menu;
+    }
+    return $atts;
+}, 10, 2);
+
+/**
+ * Bereich und Unterbereich des gerade gezeigten Tools ("slug", "sub") - fuer die Markierung im
+ * Menue, wenn die Tools selbst nicht in der Seite stehen. Leer ausserhalb eines Tools.
+ */
+function djs_tool_menu_current(): array {
+    static $current = null;
+    if ($current !== null) {
+        return $current;
+    }
+    $current = [];
+    if (!djs_is_tool_single()) {
+        return $current;
+    }
+    $path = djs_tools_area_path((int) get_queried_object_id());
+    if ($path) {
+        $current = ['kind' => djs_tool_kind((int) get_queried_object_id()), 'area' => (string) $path[0]['slug'], 'sub' => count($path) > 1 ? (string) end($path)['slug'] : ''];
+    }
+    return $current;
+}
+
 /**
  * Untermenue eines Platzhalters. Bei nur einem Bereich stehen die Tools direkt darunter.
  *
@@ -65,6 +136,13 @@ function djs_tool_menu_children(int $holder_id, string $kind, int &$next_id): ar
     if (!$areas) {
         return $children;
     }
+    $lazy = djs_tool_menu_is_lazy($kind);
+    $here = $lazy ? djs_tool_menu_current() : [];
+    $here = $here && $here['kind'] === $kind ? $here : [];
+    // Die Klasse, mit der WordPress den Eintrag ueber der aktuellen Seite markiert - hier von Hand,
+    // weil der Eintrag des Tools selbst nicht in der Seite steht. Wie im ausgeschriebenen Menue
+    // traegt sie nur die Gruppe direkt ueber dem Tool.
+    $trail = ['current-menu-parent'];
 
     $flat = count($areas) === 1;
     foreach ($areas as $area) {
@@ -76,20 +154,30 @@ function djs_tool_menu_children(int $holder_id, string $kind, int &$next_id): ar
             continue;
         }
         $parent   = $holder_id;
+        $in_area  = $here && $here['area'] === (string) $area['slug'];
         if (!$flat) {
             $parent     = $next_id++;
-            $children[] = djs_tool_menu_item($parent, $holder_id, $area['name'], $area_url, ['djs-tool-menu__area']);
+            $children[] = djs_tool_menu_item($parent, $holder_id, $area['name'], $area_url, array_merge(['djs-tool-menu__area'], $in_area && $here['sub'] === '' ? $trail : []));
         }
         // Tools ohne Unterbereich stehen direkt im Bereich, vor den Gruppen.
-        foreach ($area['tools'] as $tool) {
-            $children[] = djs_tool_menu_item($next_id++, $parent, djs_tool_menu_title($tool), $tool['url'], [], (string) $tool['title']);
+        if ($lazy && $area['tools']) {
+            $children[] = djs_tool_menu_placeholder($next_id++, $parent, $kind, count($area['tools']), $area_url, $kind . '|' . $area['slug'] . '|');
+        } else {
+            foreach ($area['tools'] as $tool) {
+                $children[] = djs_tool_menu_item($next_id++, $parent, djs_tool_menu_title($tool), $tool['url'], [], (string) $tool['title']);
+            }
         }
         $shown = count($area['tools']);
         foreach ($groups as $group) {
             $group_id   = $next_id++;
-            $children[] = djs_tool_menu_item($group_id, $parent, $group['name'], $area_url, ['djs-tool-menu__area', 'djs-tool-menu__sub']);
-            foreach ($group['tools'] as $tool) {
-                $children[] = djs_tool_menu_item($next_id++, $group_id, djs_tool_menu_title($tool), $tool['url'], [], (string) $tool['title']);
+            $in_group   = $in_area && $here['sub'] === (string) $group['slug'];
+            $children[] = djs_tool_menu_item($group_id, $parent, $group['name'], $area_url, array_merge(['djs-tool-menu__area', 'djs-tool-menu__sub'], $in_group ? $trail : []));
+            if ($lazy) {
+                $children[] = djs_tool_menu_placeholder($next_id++, $group_id, $kind, count($group['tools']), $area_url, $kind . '|' . $area['slug'] . '|' . $group['slug']);
+            } else {
+                foreach ($group['tools'] as $tool) {
+                    $children[] = djs_tool_menu_item($next_id++, $group_id, djs_tool_menu_title($tool), $tool['url'], [], (string) $tool['title']);
+                }
             }
             $shown += count($group['tools']);
         }
@@ -159,3 +247,39 @@ function djs_tool_menu_inject($items) {
     return $out;
 }
 add_filter('wp_get_nav_menu_items', 'djs_tool_menu_inject', 20);
+
+/*
+ * Die Tools des Menues fuer theme.js (initNavigation, Abschnitt "Tools nachladen"): je Art und
+ * Bereich die Gruppen - "" fuer Tools ohne Unterbereich - mit [Beschriftung, Adresse, voller Titel].
+ * Dieselbe Auswahl wie im ausgeschriebenen Menue (Haekchen "im Menue zeigen", Hoechstzahl je Gruppe).
+ */
+add_action('rest_api_init', static function (): void {
+    if (!djs_tools_available() || !function_exists('djs_tools_menu_tree')) {
+        return;
+    }
+    register_rest_route('djs/v1', '/tools/menu', [
+        'methods'             => 'GET',
+        'permission_callback' => '__return_true',
+        'callback'            => static function (): WP_REST_Response {
+            $entry = static fn(array $tool): array => [djs_tool_plain(djs_tool_menu_title($tool)), (string) $tool['url'], djs_tool_plain((string) $tool['title'])];
+            $menu  = [];
+            foreach ([DJS_TOOL_KIND_TOOL, DJS_TOOL_KIND_DATA] as $kind) {
+                foreach (djs_tools_menu_tree($kind) as $area) {
+                    $groups = [];
+                    if ($area['tools']) {
+                        $groups[''] = array_map($entry, $area['tools']);
+                    }
+                    foreach ((array) ($area['groups'] ?? []) as $group) {
+                        $groups[(string) $group['slug']] = array_map($entry, $group['tools']);
+                    }
+                    if ($groups) {
+                        $menu[$kind][(string) $area['slug']] = $groups;
+                    }
+                }
+            }
+            $response = new WP_REST_Response((object) $menu);
+            $response->header('Cache-Control', 'public, max-age=600');
+            return $response;
+        },
+    ]);
+});
