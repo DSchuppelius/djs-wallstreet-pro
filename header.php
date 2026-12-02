@@ -43,6 +43,14 @@ $sticky        = (bool) $current_setup->get("fixedheader_enabled"); ?>
 
         <?php get_template_part("template-parts/global/header/topbar"); ?>
 
+        <?php // Kopfzeile nur fuer den Ausdruck (print.css): Website und Adresse der Seite
+        // (wp_get_canonical_url nur fuer einzelne Inhalte: sonst nimmt es den ersten Beitrag der Liste)
+        $print_url = (is_singular() ? wp_get_canonical_url() : "") ?: home_url(user_trailingslashit($GLOBALS["wp"]->request ?? "")); ?>
+        <div class="print-head" aria-hidden="true">
+            <span class="print-head__site"><?php bloginfo("name"); ?></span>
+            <span class="print-head__url"><?php echo esc_html(preg_replace("#^https?://#", "", $print_url)); ?></span>
+        </div>
+
         <?php // Preset 1-6: header-N.php gibt es nicht mehr, WordPress faellt auf header.php zurueck.
         get_template_part("template-parts/global/header/header", $preset["id"], ["preset" => $preset, "sticky" => $sticky]); ?>
 
