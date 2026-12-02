@@ -1742,6 +1742,11 @@
         margin: 1rem 0 0;
     }
 
+    /* Leiste "Beliebt" (meistaufgerufene Tools): dieselben Felder, nur ohne Knopf dahinter */
+    .entry-content .tool-favs--popular .tool-favs__list li {
+        padding-right: 0.75rem;
+    }
+
     /* "Merken" als Abschlusszeile in der Kachel des Tools: rechts, hinter der gepunkteten Linie,
        die auch Autor und Datum absetzt. Stehen die schon da, entfaellt die zweite Linie. */
     .tool-actions {

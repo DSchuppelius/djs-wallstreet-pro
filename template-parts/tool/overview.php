@@ -25,6 +25,8 @@
  *
  * Das Suchfeld filtert im Browser (theme.js, initToolFilter). Ebenfalls im Browser: der Stern
  * an jedem Eintrag und die Leiste "Gemerkt" unter dem Suchfeld (theme.js, initToolFavorites).
+ * Darunter die Leiste "Beliebt" mit den meistaufgerufenen Tools dieser Uebersicht
+ * (djs_tool_popular) - sie entfaellt, solange es dafuer zu wenige Aufrufe gibt.
  */
 
 $kind    = ($args["kind"] ?? "") === DJS_TOOL_KIND_DATA ? DJS_TOOL_KIND_DATA : DJS_TOOL_KIND_TOOL;
@@ -96,9 +98,10 @@ foreach ($boxes as $i => $box) {
 $total = array_sum($counts);
 $one   = $is_data ? __("table", "djs-wallstreet-pro") : __("tool", "djs-wallstreet-pro");
 $many  = $is_data ? __("tables", "djs-wallstreet-pro") : __("tools", "djs-wallstreet-pro");
+$popular = djs_tool_popular($kind, $narrow ? $focus : "", $total);
 
 /* Kopf: Einleitung, "Alle zeigen" und Suchleiste - in allen Darstellungen gleich */
-$head = static function () use ($intro, $narrow, $only, $base, $is_data, $total, $one, $many): void {
+$head = static function () use ($intro, $narrow, $only, $base, $is_data, $total, $one, $many, $popular): void {
     if ($intro !== "") { ?>
         <p class="tool-box__intro"><?php echo wp_kses_post($intro); ?></p>
     <?php }
@@ -117,7 +120,18 @@ $head = static function () use ($intro, $narrow, $only, $base, $is_data, $total,
         <h2 class="tool-favs__title" id="tool-favs-title"><?php esc_html_e("Remembered", "djs-wallstreet-pro"); ?></h2>
         <ul class="tool-favs__list"></ul>
     </section>
-<?php };
+
+    <?php if ($popular) { /* Rangfolge ohne Zahlen: haeufigstes Tool zuerst */ ?>
+        <section class="tool-favs tool-favs--popular" aria-labelledby="tool-popular-title">
+            <h2 class="tool-favs__title" id="tool-popular-title"><?php /* translators: heading of the list of the most viewed tools */ echo esc_html_x("Popular", "most viewed tools", "djs-wallstreet-pro"); ?></h2>
+            <ol class="tool-favs__list">
+                <?php foreach ($popular as $tool) { ?>
+                    <li><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a></li>
+                <?php } ?>
+            </ol>
+        </section>
+    <?php }
+};
 
 /* Fuss: "nichts gefunden" und der Hinweis auf die andere Uebersicht */
 $foot = static function (string $class = "") use ($other, $is_data): void { ?>
