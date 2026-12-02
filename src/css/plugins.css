@@ -629,6 +629,23 @@ rs-module-wrap a:not([class*="btn"]) {
     visibility: visible;
 }
 
+/* Beim ersten Besuch steht der Dialog schon offen im HTML. Erscheint er, bevor die Seitenschrift
+   geladen ist, bricht sein langer Text beim Schriftwechsel neu um und seine Schaltflaechen
+   rutschen - auf dem Telefon nimmt er fast den ganzen Bildschirm ein. Er wartet deshalb auf die
+   Schrift (theme.js setzt .fonts-ready), hoechstens aber drei Sekunden - auch ohne JavaScript. */
+html:not(.fonts-ready) #script_fullscreen.open {
+    opacity: 0;
+    visibility: hidden;
+    animation: djs-dialog-late 0s linear 3s forwards;
+}
+
+@keyframes djs-dialog-late {
+    to {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
 #script_fullscreen.is-dragging {
     transition: none;
     user-select: none;

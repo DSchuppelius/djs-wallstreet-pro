@@ -1,5 +1,18 @@
 ### Versionhistory
 
+#### Version 3.17.3:
+
+    1. No more jump when the site font arrives: until it is loaded the browser shows a system
+       font with other widths and line heights - lines wrapped anew and everything below moved
+       (layout shift of up to 0.2 since the pages appear earlier). Every site font now brings
+       a fallback in its own measurements ("SiteFont Fallback": Arial or Roboto, stretched to
+       the width and line height of the site font, calculated from the font files)
+    2. Dialog "Third-party scripts": on the first visit it waits for the site font (at most
+       three seconds, also without JavaScript). Its long text wrapped anew on the font change
+       and its buttons slid - on a phone it covers almost the whole screen
+    3. Structured data of the navigation (schema plugin): the hand-made old submenu of the
+       toolbox and databox placeholders is no longer included either (199 entries, 44 kB)
+
 #### Version 3.17.2:
 
     1. Background image of the page: screens up to 782 px wide load it in 1024 px width instead

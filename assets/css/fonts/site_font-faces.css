@@ -69,3 +69,28 @@
     src: url('el-messiri/ElMessiri-Bold.woff2') format('woff2'), url('el-messiri/ElMessiri-Bold.ttf') format('truetype');
     font-display: swap;
 }
+
+/*
+ * Ersatzschrift in den Massen der Seitenschrift: Bis die Seitenschrift geladen ist, zeigt der
+ * Browser eine Systemschrift - mit anderer Laufweite und Zeilenhoehe, sodass beim Wechsel Zeilen
+ * umbrechen und alles darunter verrutscht. Diese beiden Familien nehmen Arial bzw. Roboto
+ * (Android) und strecken sie auf Laufweite und Zeilenhoehe der Seitenschrift (berechnet aus den
+ * Schriftdateien). Fehlt die Systemschrift, ist die Familie ungueltig und die naechste gilt.
+ */
+@font-face {
+    font-family: "SiteFont Fallback";
+    src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Liberation Sans"), local("Arimo");
+    size-adjust: 95.04%;
+    ascent-override: 107.22%;
+    descent-override: 57.24%;
+    line-gap-override: 0.0%;
+}
+
+@font-face {
+    font-family: "SiteFont Fallback Roboto";
+    src: local("Roboto"), local("Roboto Regular");
+    size-adjust: 96.49%;
+    ascent-override: 105.61%;
+    descent-override: 56.38%;
+    line-gap-override: 0.0%;
+}

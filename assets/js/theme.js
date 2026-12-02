@@ -1511,6 +1511,12 @@
         narrow.addEventListener("change", queue);
     }
 
+    // Schriften geladen (oder gescheitert): Was auf sie gewartet hat, darf erscheinen - siehe
+    // plugins.css, Dialog "Skripte von Drittanbietern".
+    const fontsReady = () => root.classList.add("fonts-ready");
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fontsReady, fontsReady);
+    else fontsReady();
+
     const init = () => {
         fitTagCanvas();
         initRevSliderFlow();
