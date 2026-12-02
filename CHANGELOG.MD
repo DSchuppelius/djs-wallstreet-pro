@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.10.0:
+
+    1. Toolbox and databox: new bar "Popular" below the search field with the most viewed
+       tools of the overview (of the opened area, if only one is shown), most viewed first.
+       The views are counted by the Post-Types plugin from 1.10.0 - without cookie and without
+       IP address. At most six and never more than half of the tools shown; the bar stays away
+       until at least three tools have enough views (filter djs_tool_popular_limit)
+
 #### Version 3.9.12:
 
     1. Menu: the scrollbar of a submenu that does not fit into the window no longer sticks

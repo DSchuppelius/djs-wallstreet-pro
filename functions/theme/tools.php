@@ -356,6 +356,29 @@ function djs_tool_fav_labels(): string {
     return ' data-fav-add="' . esc_attr__('Remember', 'djs-wallstreet-pro') . '" data-fav-remove="' . esc_attr__('Forget', 'djs-wallstreet-pro') . '"';
 }
 
+/**
+ * Die meistaufgerufenen Tools fuer die Leiste "Beliebt" einer Uebersicht. Die Aufrufe zaehlt das
+ * Post-Types-Plugin (ab 1.10.0, ohne Cookie und ohne IP-Adresse; abschaltbar in Toolbox >
+ * Einstellungen) - ohne es oder ohne Zaehlung bleibt die Liste leer.
+ * Hoechstens sechs und nie mehr als die Haelfte der gezeigten Tools; unter drei Eintraegen
+ * entfaellt die Leiste, denn eine Rangfolge aus ein, zwei Zufallstreffern sagt nichts.
+ *
+ * @param string $area  Slug des obersten Bereichs, wenn die Uebersicht nur ihn zeigt
+ * @param int    $total Zahl der Tools in dieser Uebersicht
+ * @return array<int, array<string, mixed>> Eintraege aus djs_tools_catalog mit dem Feld "hits"
+ */
+function djs_tool_popular(string $kind, string $area, int $total): array {
+    if (!djs_tools_available() || !function_exists('djs_tools_popular')) {
+        return [];
+    }
+    $limit = (int) apply_filters('djs_tool_popular_limit', min(6, intdiv($total, 2)), $kind, $area);
+    if ($limit < 3) {
+        return [];
+    }
+    $tools = djs_tools_popular(['kind' => $kind, 'area' => $area, 'limit' => $limit]);
+    return count($tools) >= 3 ? $tools : [];
+}
+
 /* -------------------------------------------------------------------------
  *  Tabellen der Databox: Suchen, Sortieren, CSV
  * ---------------------------------------------------------------------- */

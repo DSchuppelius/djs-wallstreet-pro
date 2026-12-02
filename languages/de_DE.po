@@ -2710,3 +2710,9 @@ msgstr "Fester Header: eigene Höhe statt Logohöhe"
 #: functions/customizer/single-blog-options.php
 msgid "The reduced header gets the height set below. The logo no longer determines it, may protrude and can be moved with \"Fixed Logo Position\"."
 msgstr "Der feste Header (nach dem Scrollen) bekommt die unten eingestellte Höhe. Das Logo bestimmt sie nicht mehr, darf überstehen und lässt sich mit „Logo-Position (fester Header)“ verschieben."
+
+#. translators: heading of the list of the most viewed tools
+#: template-parts/tool/overview.php
+msgctxt "most viewed tools"
+msgid "Popular"
+msgstr "Beliebt"
