@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.12.0:
+
+    1. Homepage section of the toolbox, layout "carousel": flips automatically if set in
+       Toolbox > Settings > Homepage section (Post-Types plugin from 1.12.0; every 4, 6 or 10
+       seconds). As with the other carousels it pauses on hover and focus, shows a pause
+       button and stays still with "reduced motion"
+
 #### Version 3.11.2:
 
     1. Homepage: a section that is followed by a full-width band (features, testimonials) keeps
