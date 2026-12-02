@@ -1925,3 +1925,7 @@ msgstr ""
 #, php-format
 msgid "Posts by %s"
 msgstr ""
+
+#: template-parts/global/header/topbar.php
+msgid "Contact and social networks"
+msgstr ""

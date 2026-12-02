@@ -36,7 +36,10 @@ foreach (["first", "second", "third"] as $n) {
             <?php if ($image) { ?>
                 <div class="features__media reveal">
                     <?php if ($link) { ?><a href="<?php echo esc_url($link); ?>" <?php blank_target($new_tab); ?><?php echo $new_tab ? ' rel="noopener"' : ""; ?>><?php } ?>
-                    <img class="features__img features-img" src="<?php echo esc_url($image); ?>" alt="" loading="lazy">
+                    <?php // Verlinkt ist das Bild der einzige Inhalt des Links - sein Alternativtext ist dann dessen Name
+                    $image_alt = $link ? trim(wp_strip_all_tags((string) $pt->get("theme_feature_title"))) : "";
+                    $image_alt = $link && $image_alt === "" ? wp_strip_all_tags(get_bloginfo("name")) : $image_alt; ?>
+                    <img class="features__img features-img" src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy">
                     <?php if ($link) { ?></a><?php } ?>
                 </div>
             <?php } ?>

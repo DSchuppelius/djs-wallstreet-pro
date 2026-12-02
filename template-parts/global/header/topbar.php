@@ -21,7 +21,8 @@ if (!$show_social && !$show_contact) {
 $phone = trim((string) $current_setup->get("contact_header_contact_settings"));
 $email = trim((string) $current_setup->get("contact_header_email_settings")); ?>
 
-<div class="site-topbar header-top-area rellax" data-rellax-speed="<?php echo intval($current_setup->get("data_rellax_speed_social_contact_header")); ?>">
+<?php /* Eigener Bereich fuer Screenreader: Die Leiste steht vor dem Seitenkopf und laege sonst in keinem benannten Bereich */ ?>
+<aside class="site-topbar header-top-area rellax" aria-label="<?php esc_attr_e("Contact and social networks", "djs-wallstreet-pro"); ?>" data-rellax-speed="<?php echo intval($current_setup->get("data_rellax_speed_social_contact_header")); ?>">
     <div class="site-wrap site-topbar__inner">
         <div class="site-topbar__social">
             <?php if ($show_social) {
@@ -48,4 +49,4 @@ $email = trim((string) $current_setup->get("contact_header_email_settings")); ?>
             </ul>
         <?php } ?>
     </div>
-</div>
+</aside>
