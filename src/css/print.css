@@ -301,8 +301,39 @@
         text-decoration: none !important;
     }
 
+    .post-meta * {
+        border: 0 !important;
+    }
+
+    /* Zahl der Kommentare nicht; eine Meta-Zeile, die sonst nichts enthaelt, entfaellt ganz */
+    .post-meta__comments,
+    .post-meta:not(:has(time, .post-meta__author, .post-meta__terms)),
     .post-list .post-meta {
         display: none !important;
+    }
+
+    .post-meta--top {
+        margin: 0 0 0.75rem !important;
+        padding: 0 !important;
+        border: 0 !important;
+    }
+
+    /* Rechner der Toolbox (.djs-sb, Plugin djs-wallstreet-pro-post-types): Eingabe und
+       Ergebniskarten untereinander als Block - ein Raster schiebt Karten, die noch auf die
+       Seite passen wuerden, auf die naechste */
+    .djs-sb__form,
+    .djs-sb__out {
+        display: block !important;
+    }
+
+    .djs-sb__form > *,
+    .djs-sb__out > * {
+        margin-bottom: 0.75rem !important;
+    }
+
+    .djs-sb__card,
+    .djs-sb__form {
+        break-inside: avoid;
     }
 
     /* Nichts am Seitenrand abschneiden (Tabellenrahmen rechts) */
@@ -417,6 +448,14 @@
         border-radius: 3px !important;
         opacity: 1 !important;
         print-color-adjust: exact;
+    }
+
+    /* Mehrzeilige Eingabe nur so hoch wie ihr Inhalt, ohne Anfasser */
+    textarea {
+        field-sizing: content;
+        height: auto !important;
+        min-height: 0 !important;
+        resize: none !important;
     }
 
     input::placeholder,
