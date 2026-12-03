@@ -204,7 +204,6 @@
 
     /* Als Block statt Flex/Raster: nur so bricht der Inhalt sauber ueber Seiten um, und er steht
        buendig unter Kopfzeile und Titel */
-    .site:not(.site-footer),
     .layout,
     .layout__main,
     .post-list,
@@ -213,6 +212,14 @@
     .post-card__body,
     .post-card__header {
         display: block !important;
+    }
+
+    /* Der Seitenrahmen ebenfalls als Block - aber ohne !important: Rechner mit eigenem Druckblatt
+       (z. B. "Rechenblatt erstellen", Knopf "Blatt drucken") blenden fuer den Ausdruck alles ausser
+       ihrem Blatt aus (body > *:not(.djs-druck) { display: none !important }). Ein !important
+       hier hielt die Seite sichtbar: gedruckt wurde die ganze Seite und dahinter erst das Blatt. */
+    .site {
+        display: block;
     }
 
     /* Zierstrich unter dem Titel der Beitragskarten */
