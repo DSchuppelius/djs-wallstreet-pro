@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.18.6:
+
+    1. Calculators with their own print sheet (e.g. the worksheet of maths exercises, button
+       "Blatt drucken"): the print view kept the whole page visible, so the page was printed
+       first and the sheet behind it - exercises and solutions of the page ended up on one
+       sheet. Only the sheet is printed again, solutions on a page of their own (error since
+       3.18.1)
+
 #### Version 3.18.5:
 
     1. Loading screen appeared twice when changing pages: if the next page came quickly (from
