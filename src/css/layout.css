@@ -154,6 +154,15 @@
         --adminbar-h: var(--wp-admin--admin-bar--height, 0px);
     }
 
+    /* Bis 600px klebt die Toolbar nicht mehr am Fensterrand (WordPress: position absolute), sie
+       scrollt mit der Seite weg. Der Header darf dann keinen Platz fuer sie freihalten - sonst
+       haengt er nach dem Scrollen 46px unter dem oberen Rand und der Inhalt laeuft darueber durch. */
+    @media (width <= 600px) {
+        body.admin-bar {
+            --adminbar-h: 0px;
+        }
+    }
+
     .site-header {
         position: relative;
         z-index: 40;

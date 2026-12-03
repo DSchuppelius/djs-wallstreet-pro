@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.18.7:
+
+    1. Logged in on small screens (up to 600px): the header stuck 46px below the upper edge
+       after scrolling and the content ran through above it. WordPress no longer pins its
+       toolbar there (it scrolls away with the page), but the header still kept the room for
+       it. Visitors without a login were not affected (issue #88)
+
 #### Version 3.18.6:
 
     1. Calculators with their own print sheet (e.g. the worksheet of maths exercises, button
