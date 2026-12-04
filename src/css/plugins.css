@@ -1031,6 +1031,50 @@ form.cookies .btn {
 }
 
 /* ---------------------------------------------------------------- */
+/*  WordPress-Toolbar (angemeldet)                                  */
+/* ---------------------------------------------------------------- */
+/* Die Toolbar ist 32px hoch, ihre Eintraege schweben nebeneinander. Legen Plugins viele eigene
+   hinein (Site Kit, Cache, Statistik ...), passt auf mittleren Breiten nicht mehr alles in die
+   Zeile: Der rechte Teil (Suche, "Willkommen ...") rutschte in eine zweite Zeile und lag ueber
+   der Kopfleiste der Seite. Die Zeile bricht jetzt nicht mehr um - der rechte Teil behaelt seine
+   Breite, die Eintraege links ruecken zusammen und kuerzen ihre Beschriftung mit "...". Gekuerzt
+   wird nur am Link selbst, das Aufklappmenue darunter bleibt frei. Bis 782px zeigt WordPress
+   ohnehin nur Symbole. */
+@media screen and (width > 782px) {
+    #wpadminbar .quicklinks {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    #wpadminbar .quicklinks > .ab-top-menu {
+        flex: none;
+        float: none;
+    }
+
+    #wpadminbar .quicklinks > #wp-admin-bar-root-default {
+        display: flex;
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    #wpadminbar #wp-admin-bar-root-default > li {
+        flex: 0 1 auto;
+        min-width: 32px;
+    }
+
+    /* Logo, Kommentare und "Neu" sind schon kurz (Symbol mit Zahl bzw. einem Wort) */
+    #wpadminbar #wp-admin-bar-root-default > :is(#wp-admin-bar-wp-logo, #wp-admin-bar-comments, #wp-admin-bar-new-content) {
+        flex-shrink: 0;
+    }
+
+    #wpadminbar #wp-admin-bar-root-default > li > .ab-item {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+/* ---------------------------------------------------------------- */
 /*  Cookie-Knopf (Extensions) und Barrierefreiheit: Kaestchen wie bisher */
 /* ---------------------------------------------------------------- */
 /* Dunkles Kaestchen mit glaenzenden 30px-Knoepfen in Themefarbe. Am Desktop sitzen beide in der
