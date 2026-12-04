@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.18.8:
+
+    1. Logged in on medium-width screens: if plugins add many entries to the WordPress toolbar,
+       its right part (search, "Howdy ...") dropped into a second line and lay on top of the
+       top bar of the page. The toolbar stays on one line now: the entries on the left move
+       closer together and shorten their labels with "...", their dropdown menus are
+       unchanged (issue #90)
+
 #### Version 3.18.7:
 
     1. Logged in on small screens (up to 600px): the header stuck 46px below the upper edge
