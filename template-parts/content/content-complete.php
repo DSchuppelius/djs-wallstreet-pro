@@ -9,7 +9,7 @@
  *
  * Seiteninhalt (page.php und die Seitentemplates). Titel steht im Seitenbanner.
  * $args: footer (callable) gibt eine Abschlusszeile am Ende der Kachel aus,
- *        corner (callable) etwas fuer die Ecke oben rechts des Textfelds (z. B. das Hinweis-Symbol eines Tools).
+ *        corner (callable) etwas fuer rechts in der Kopfzeile, ohne Kopfzeile oben rechts im Text (z. B. das Hinweis-Symbol eines Tools).
  */
 
 $has_thumb = has_post_thumbnail() && !post_password_required(); ?>
@@ -26,15 +26,29 @@ $has_thumb = has_post_thumbnail() && !post_password_required(); ?>
         <?php if ($badge) {
             get_template_part("template-parts/content/content", "date-badge");
         } ?>
-        <?php get_template_part("template-parts/content/content", "meta-header", ["badge" => $badge, "format" => false]); ?>
+        <?php // Kopfzeile (Datum, Kommentare). Gibt es sie, steht das Ecksymbol rechts in dieser Zeile -
+        // sonst schwebt es oben rechts im Text.
+        $corner = isset($args["corner"]) && is_callable($args["corner"]) ? $args["corner"] : null;
+        ob_start();
+        get_template_part("template-parts/content/content", "meta-header", ["badge" => $badge, "format" => false]);
+        $meta_head = (string) ob_get_clean();
+        if ($corner && trim($meta_head) !== "") { ?>
+            <div class="entry__head">
+                <?php echo $meta_head; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Ausgabe eines Template-Teils ?>
+                <?php $corner();
+                $corner = null; ?>
+            </div>
+        <?php } else {
+            echo $meta_head; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Ausgabe eines Template-Teils
+        } ?>
         <?php if ($badge) { /* Titel steht als <h1> im Banner; neben der Plakette wie bisher wiederholt */ ?>
             <p class="entry__title post-card__title" aria-hidden="true"><?php the_title(); ?></p>
         <?php } ?>
 
         <div class="entry-content">
-            <?php // Ecke oben rechts des Textfelds (nicht des Bildes): schwebt rechts, der Text laeuft daran vorbei
-            if (isset($args["corner"]) && is_callable($args["corner"])) {
-                $args["corner"]();
+            <?php // Ohne Kopfzeile: Ecke oben rechts des Textfelds (nicht des Bildes), der Text laeuft daran vorbei
+            if ($corner) {
+                $corner();
             } ?>
             <?php the_content(); ?>
         </div>

@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.20.9:
+
+    1. Tools: if a tool shows the head line with date and comments, the symbol for the notice
+       sits at the right end of this line; without the line it stays in the corner of the text
+
 #### Version 3.20.8:
 
     1. Tools: the symbol for the notice sits in the upper right corner of the text area now,
