@@ -1814,8 +1814,8 @@
     }
 
     /* Symbol in der Ecke oben rechts des Tools, oeffnet den Hinweis als Dialog. Bewusst dezent:
-       nur das rote Zeichen als Kontur, ohne Kaestchen und Glanz. Es liegt oft auf dem Beitragsbild,
-       darum ist das Innere des Kreises dunkel hinterlegt - das haelt die Kontur auf hellen Bildern lesbar. */
+       nur das rote Zeichen als Kontur, ohne Kaestchen, Glanz oder Hintergrund. Es liegt oft auf
+       dem Beitragsbild, darum ein feiner Schatten am Zeichen. */
     .tool-notice-btn {
         position: absolute;
         top: 1.125rem;
@@ -1828,7 +1828,7 @@
         padding: 0;
         border: 0;
         border-radius: 50%;
-        background: radial-gradient(circle closest-side, rgb(0 0 0 / 0.5) 70%, transparent 76%);
+        background: none;
         color: var(--tool-notice-red, #ff4a4a);
         opacity: 0.9;
         cursor: pointer;
@@ -1838,6 +1838,7 @@
     .tool-notice-btn .material-icons {
         font-size: 1.5rem;
         line-height: 1;
+        text-shadow: 0 0 3px rgb(0 0 0 / 0.55);
     }
 
     .tool-notice-btn:hover,
