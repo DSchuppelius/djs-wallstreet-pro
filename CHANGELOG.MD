@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.20.8:
+
+    1. Tools: the symbol for the notice sits in the upper right corner of the text area now,
+       never on the featured image; text flows past it, calculators and tables start below
+
 #### Version 3.20.7:
 
     1. Tools: the symbol in the corner of a tool has no dark filling any more - only the red

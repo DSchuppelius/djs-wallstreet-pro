@@ -1813,18 +1813,17 @@
         display: none;
     }
 
-    /* Symbol in der Ecke oben rechts des Tools, oeffnet den Hinweis als Dialog. Bewusst dezent:
-       nur das rote Zeichen als Kontur, ohne Kaestchen, Glanz oder Hintergrund. Es liegt oft auf
-       dem Beitragsbild, darum ein feiner Schatten am Zeichen. */
+    /* Symbol fuer den Hinweis, oeffnet ihn als Dialog. Bewusst dezent: nur das rote Zeichen als
+       Kontur, ohne Kaestchen, Glanz oder Hintergrund. Es sitzt in der Ecke oben rechts des
+       Textfelds (nie auf dem Beitragsbild) und schwebt dort: Text laeuft links daran vorbei,
+       alles andere (Rechner, Tabellen, Bilder) beginnt darunter in voller Breite. */
     .tool-notice-btn {
-        position: absolute;
-        top: 1.125rem;
-        right: 1.125rem;
-        z-index: 2;
+        float: right;
         display: grid;
         place-items: center;
         width: 1.75rem;
         height: 1.75rem;
+        margin: -0.25rem -0.25rem 0.25rem 0.75rem;
         padding: 0;
         border: 0;
         border-radius: 50%;
@@ -1835,10 +1834,13 @@
         transition: opacity 0.15s ease;
     }
 
+    .tool-notice-btn + :not(p, h2, h3, h4, h5, h6, ul, ol, blockquote) {
+        clear: right;
+    }
+
     .tool-notice-btn .material-icons {
         font-size: 1.5rem;
         line-height: 1;
-        text-shadow: 0 0 3px rgb(0 0 0 / 0.55);
     }
 
     .tool-notice-btn:hover,
