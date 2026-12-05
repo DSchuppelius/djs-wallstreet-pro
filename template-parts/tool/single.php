@@ -55,7 +55,7 @@ while (have_posts()) {
     get_template_part("template-parts/content/content", "complete", ["corner" => !$notice_icon ? null : static function () use ($notice_name): void { ?>
         <button type="button" class="tool-notice-btn" data-dialog-open="tool-notice-dialog" aria-haspopup="dialog"
             aria-label="<?php echo esc_attr($notice_name); ?>" title="<?php echo esc_attr($notice_name); ?>">
-            <span class="material-icons" aria-hidden="true">error</span>
+            <span class="material-icons" aria-hidden="true">error_outline</span>
         </button>
     <?php }, "footer" => static function (): void { ?>
         <p class="tool-actions" data-tool-actions hidden>
