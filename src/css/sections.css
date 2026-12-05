@@ -1787,8 +1787,8 @@
        --strict: deutliche Fassung in Bereichen, in denen es um Sicherheit geht. */
     .tool-notice {
         display: flex;
-        align-items: flex-start;
-        gap: 0.75rem;
+        align-items: center;
+        gap: 1rem;
         border-left: 4px solid var(--color-info);
         font-size: 0.9rem;
         line-height: 1.5;
@@ -1801,8 +1801,9 @@
     .tool-notice__icon {
         flex: none;
         color: var(--color-info);
-        font-size: 1.5rem;
-        line-height: 1.35rem;
+        /* gleiche Groesse wie das Symbol des Spenden-Abschnitts (.support-box__icon) */
+        font-size: 2rem;
+        line-height: 1;
     }
 
     .tool-notice--strict .tool-notice__icon {
