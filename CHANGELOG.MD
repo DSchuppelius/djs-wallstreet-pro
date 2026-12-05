@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.20.2:
+
+    1. Tools: the symbol for the notice in the corner of a tool is unobtrusive now - only a
+       small red outlined sign without box, slightly faded, full colour on hover and focus
+
 #### Version 3.20.1:
 
     1. Tools: the dialog of the notice "without guarantee" is the standard window of the theme
