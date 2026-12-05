@@ -1819,9 +1819,9 @@
         display: none;
     }
 
-    /* Symbol in der Ecke oben rechts des Tools, oeffnet den Hinweis als Dialog. Bewusst dezent,
-       aber lesbar: kleine rote Scheibe mit weissem Ausrufezeichen, ohne Kaestchen und Glanz. Das
-       Zeichen der Schrift ist ausgestanzt - der weisse Kern dahinter faerbt es. */
+    /* Symbol in der Ecke oben rechts des Tools, oeffnet den Hinweis als Dialog. Bewusst dezent:
+       nur das rote Zeichen als Kontur, ohne Kaestchen und Glanz. Es liegt oft auf dem Beitragsbild,
+       darum ist das Innere des Kreises dunkel hinterlegt - das haelt die Kontur auf hellen Bildern lesbar. */
     .tool-notice-btn {
         position: absolute;
         top: 1.125rem;
@@ -1834,20 +1834,16 @@
         padding: 0;
         border: 0;
         border-radius: 50%;
-        background: none;
-        color: #e22;
+        background: radial-gradient(circle closest-side, rgb(0 0 0 / 0.5) 70%, transparent 76%);
+        color: #ff4a4a;
         opacity: 0.9;
         cursor: pointer;
         transition: opacity 0.15s ease;
     }
 
     .tool-notice-btn .material-icons {
-        border-radius: 50%;
-        background: radial-gradient(circle, #fff 50%, transparent 54%);
-        font-size: 1.625rem;
+        font-size: 1.5rem;
         line-height: 1;
-        /* liegt oft auf dem Beitragsbild: feiner Schatten hebt die Scheibe ab */
-        filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.45));
     }
 
     .tool-notice-btn:hover,

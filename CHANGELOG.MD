@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.20.4:
+
+    1. Tools: the symbol for the notice is the red outlined sign again; a dark filling
+       inside the circle keeps it readable on bright images
+
 #### Version 3.20.3:
 
     1. Tools: the symbol for the notice is easier to read - a small red disc with a white
