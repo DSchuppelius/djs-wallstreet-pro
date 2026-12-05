@@ -2216,6 +2216,11 @@
         margin-block: 0;
     }
 
+    /* Beschreibung des Bereichs als erste Zeile der Flaeche (ohne Ueberschrift darueber) */
+    .tool-hub .tool-area > .tool-hub__desc {
+        margin: 0;
+    }
+
     /* Ansicht eines Bereichs: je Unterbereich eine Gruppe im Aussehen der Gruppen der Rechner
        (.djs-sb__group im Post-Types-Plugin) - Rahmen mit Rundung, der Name sitzt als legend
        auf der oberen Linie */

@@ -42,9 +42,43 @@ function djs_tool_overview_title(string $kind): string {
     return $kind === DJS_TOOL_KIND_DATA ? __('Databox', 'djs-wallstreet-pro') : __('Toolbox', 'djs-wallstreet-pro');
 }
 
-/** Titel fuer das Seitenbanner der Uebersicht. */
+/**
+ * Titel fuer das Seitenbanner der Uebersicht. In der Darstellung "hub" nennt er in der Ansicht
+ * eines Bereichs auch diesen ("Toolbox – Netzwerk") - die Flaeche darunter hat dann keine eigene
+ * Ueberschrift.
+ */
 function djs_tool_overview_heading(): string {
+    $area = djs_tool_hub_area();
+    if ($area) {
+        return djs_tool_overview_title(djs_tool_view_kind()) . ' – ' . $area['name'];
+    }
     return is_tax() ? (string) single_term_title('', false) : djs_tool_overview_title(djs_tool_view_kind());
+}
+
+/**
+ * Der Bereich, den die Uebersicht (Archiv) in der Darstellung "hub" gerade allein zeigt
+ * (?tab=<Bereich> oder die Seite eines Bereichs) - sonst null.
+ *
+ * @return array{slug: string, name: string}|null
+ */
+function djs_tool_hub_area(): ?array {
+    static $area = false;
+    if ($area !== false) {
+        return $area;
+    }
+    $area = null;
+    if (!did_action('wp')) {
+        $area = false;
+        return null;
+    }
+    if (djs_is_tool_overview() && djs_tool_style('overview') === 'hub') {
+        $tab   = djs_tool_requested_tab();
+        $areas = $tab !== '' ? djs_tools_by_area(djs_tools_of_kind(djs_tools_catalog(), djs_tool_view_kind())) : [];
+        if (isset($areas[$tab])) {
+            $area = ['slug' => (string) $areas[$tab]['slug'], 'name' => (string) $areas[$tab]['name']];
+        }
+    }
+    return $area;
 }
 
 /** Vorbelegter Reiter: ?tab=, sonst auf einer Bereichsseite deren oberster Bereich. */
@@ -119,7 +153,13 @@ add_filter('djs_breadcrumb_trail', static function (array $trail): array {
     }
 
     if (is_post_type_archive(TOOL_POST_TYPE)) {
-        return [$trail[0], ['label' => esc_html(djs_tool_overview_title(djs_tool_view_kind()))]];
+        $kind = djs_tool_view_kind();
+        $area = djs_tool_hub_area();
+        // Darstellung "hub", Ansicht eines Bereichs: Start > Toolbox > Bereich
+        if ($area) {
+            return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind)), 'url' => djs_tool_archive_url($kind)], ['label' => esc_html($area['name'])]];
+        }
+        return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind))]];
     }
 
     return $trail;
@@ -128,7 +168,7 @@ add_filter('djs_breadcrumb_trail', static function (array $trail): array {
 /* Seitentitel im Browser fuer die Databox (sonst stuende dort der Name des Inhaltstyps) */
 add_filter('document_title_parts', static function (array $parts): array {
     if (djs_tools_available() && is_post_type_archive(TOOL_POST_TYPE)) {
-        $parts['title'] = djs_tool_overview_title(djs_tool_view_kind());
+        $parts['title'] = djs_tool_overview_heading();
     }
     return $parts;
 });
@@ -310,11 +350,9 @@ function djs_tool_overview_canonical(): string {
     $url  = djs_tool_archive_url($kind);
     // Darstellung "hub": die Startansicht zeigt nur die Bereiche, die Tools stehen in der Ansicht
     // eines Bereichs (?tab=<Bereich>) - sie ist dort eine eigene Seite mit eigenem Inhalt.
-    if (djs_tool_style('overview') === 'hub') {
-        $tab = djs_tool_requested_tab();
-        if ($tab !== '' && isset(djs_tools_by_area(djs_tools_of_kind(djs_tools_catalog(), $kind))[$tab])) {
-            $url = add_query_arg('tab', rawurlencode($tab), $url);
-        }
+    $area = djs_tool_hub_area();
+    if ($area) {
+        $url = add_query_arg('tab', rawurlencode($area['slug']), $url);
     }
     return $url;
 }

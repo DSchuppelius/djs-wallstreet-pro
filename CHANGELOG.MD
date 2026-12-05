@@ -4,8 +4,11 @@
 
     1. Tools (hub): in the view of an area every sub-area is a framed group like the groups
        of the calculators - the name sits on the upper line of the frame
-    2. Tools (hub): the view of an area has the centred section heading of the theme with
-       its separator; the number of tools is left out there, the fields below show it
+    2. Tools (hub): in the view of an area the page banner names the area ("Toolbox –
+       Netzwerk"), as do the browser title and the breadcrumbs (Start > Toolbox > Netzwerk);
+       the area below has no heading of its own and no number of tools - the fields of the
+       sub-areas show the numbers. A page template with ?tab= keeps a heading: the centred
+       section heading of the theme
 
 #### Version 3.21.4:
 

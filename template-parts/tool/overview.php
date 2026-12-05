@@ -244,9 +244,15 @@ if ($style === "hub") {
         <?php } else { /* Ein Bereich: seine Tools als dichte Karten, nach Unterbereichen gruppiert; die Felder darueber zeigen nur einen davon */
             $area  = $areas[$focus];
             $parts = $split($area); ?>
-            <section class="tool-area surface-card" id="bereich-<?php echo esc_attr($area["slug"]); ?>" data-tool-group>
-                <?php /* Ueberschrift der Abschnitte des Themes (mittig, mit Trenner); die Anzahlen stehen auf den Feldern darunter */
-                djs_section_heading(esc_html($area["name"]), esc_html((string) ($area["desc"] ?? "")));
+            <section class="tool-area surface-card" id="bereich-<?php echo esc_attr($area["slug"]); ?>" data-tool-group aria-label="<?php echo esc_attr($area["name"]); ?>">
+                <?php /* Im Archiv nennt das Seitenbanner den Bereich ("Toolbox – Netzwerk", djs_tool_overview_heading),
+                         auf der Seite fuer einen festen Bereich der Seitentitel. Nur ein Seitentemplate mit ?tab=
+                         braucht die Ueberschrift hier (mittig, mit Trenner). Die Anzahlen stehen auf den Feldern darunter. */
+                if (!djs_is_tool_overview() && !$only) {
+                    djs_section_heading(esc_html($area["name"]), esc_html((string) ($area["desc"] ?? "")));
+                } elseif (($area["desc"] ?? "") !== "") { ?>
+                    <p class="tool-area__desc tool-hub__desc"><?php echo esc_html($area["desc"]); ?></p>
+                <?php }
                 if (count($parts) > 1) { ?>
                     <div class="tool-hub__chips" data-hub-chips hidden role="group" aria-label="<?php esc_attr_e("Sub-areas", "djs-wallstreet-pro"); ?>">
                         <button type="button" class="tool-hub__tab tool-hub__chip" data-hub-sub="*" aria-pressed="true"><?php esc_html_e("All", "djs-wallstreet-pro"); ?><span class="tool-favs__hits"><?php echo (int) $total; ?></span></button>
