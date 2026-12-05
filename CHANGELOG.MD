@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.21.5:
+
+    1. Tools (hub): in the view of an area every sub-area is a framed group like the groups
+       of the calculators - the name sits on the upper line of the frame
+
 #### Version 3.21.4:
 
     1. Tools (hub): when a single sub-area is chosen in the view of an area, its heading is

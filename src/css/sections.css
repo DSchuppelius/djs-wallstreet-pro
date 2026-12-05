@@ -2209,38 +2209,65 @@
         gap: 0.5rem;
     }
 
-    /* Ansicht eines Bereichs: je Unterbereich eine Gruppe, die Ueberschrift mit Linie in
-       Themefarbe wie in den Kaesten der Liste (.tool-box__title) */
+    /* Ansicht eines Bereichs: je Unterbereich eine Gruppe im Aussehen der Gruppen der Rechner
+       (.djs-sb__group im Post-Types-Plugin) - Rahmen mit Rundung, der Name sitzt als legend
+       auf der oberen Linie */
     .tool-hub__groups {
         display: grid;
-        gap: 1.75rem;
+        gap: 1rem;
     }
 
     .tool-hub__group {
-        display: grid;
-        gap: 0.75rem;
+        --group-fill: rgb(0 0 0 / 0.12);
+        min-width: 0;
+        margin: 0;
+        padding: 0.35rem 0.85rem 0.85rem;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+        border-radius: 0.6rem;
+        background: var(--group-fill);
+    }
+
+    [data-theme="wallstreet-light"] .tool-hub__group,
+    :root:not([data-theme]) .tool-hub__group {
+        --group-fill: rgb(0 0 0 / 0.03);
     }
 
     .tool-hub__group[hidden] {
         display: none;
     }
 
-    .tool-hub__sub {
-        display: flex;
-        align-items: baseline;
-        gap: 0.6rem;
-        margin: 0;
-        padding-bottom: 0.4rem;
-        border-bottom: 1px solid color-mix(in oklab, var(--color-primary) 55%, transparent);
-        color: var(--heading-title);
-        font-size: 1.1rem;
-        font-weight: 600;
-        line-height: 1.4;
+    .tool-hub__legend {
+        padding: 0 0.4rem;
     }
 
-    /* Nur ein Unterbereich gewaehlt: das Feld darueber nennt ihn schon */
-    .tool-hub__groups.is-single .tool-hub__sub {
+    .tool-hub__sub {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        color: var(--heading-title);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.5;
+    }
+
+    .tool-hub__legend + .tool-hub__cards {
+        margin-top: 0.35rem;
+    }
+
+    /* Ohne Namen (nur eine Gruppe oder nur ein Unterbereich gewaehlt - das Feld darueber nennt
+       ihn schon): oben derselbe Abstand wie an den Seiten */
+    .tool-hub__group:not(:has(> .tool-hub__legend)),
+    .tool-hub__groups.is-single .tool-hub__group {
+        padding-top: 0.85rem;
+    }
+
+    .tool-hub__groups.is-single .tool-hub__legend {
         display: none;
+    }
+
+    .tool-hub__groups.is-single .tool-hub__legend + .tool-hub__cards {
+        margin-top: 0;
     }
 
     /* Karte eines Bereichs im Aufbau der Kaesten der Liste (.tool-box__group): blaue Kante

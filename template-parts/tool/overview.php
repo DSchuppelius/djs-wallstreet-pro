@@ -257,12 +257,12 @@ if ($style === "hub") {
                         <?php } ?>
                     </div>
                 <?php } ?>
-                <?php /* Je Unterbereich eine Gruppe mit Ueberschrift - bei nur einer Gruppe ohne */ ?>
+                <?php /* Je Unterbereich eine Gruppe im Aussehen der Gruppen der Rechner (fieldset mit legend) - bei nur einer Gruppe ohne Ueberschrift */ ?>
                 <div class="tool-hub__groups" data-hub-cards>
                     <?php foreach ($parts as $part) { ?>
-                        <section class="tool-hub__group" data-hub-group="<?php echo esc_attr($part["slug"]); ?>">
+                        <fieldset class="tool-hub__group" data-hub-group="<?php echo esc_attr($part["slug"]); ?>">
                             <?php if (count($parts) > 1) { ?>
-                                <h3 class="tool-hub__sub"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?><span class="tool-box__count"><?php echo count($part["tools"]); ?></span></h3>
+                                <legend class="tool-hub__legend"><h3 class="tool-hub__sub"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?><span class="tool-box__count"><?php echo count($part["tools"]); ?></span></h3></legend>
                             <?php } ?>
                             <ul class="tool-hub__cards">
                                 <?php foreach ($part["tools"] as $tool) {
@@ -278,7 +278,7 @@ if ($style === "hub") {
                                     </li>
                                 <?php } ?>
                             </ul>
-                        </section>
+                        </fieldset>
                     <?php } ?>
                 </div>
             </section>
