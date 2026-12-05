@@ -1819,44 +1819,37 @@
         display: none;
     }
 
-    /* Rotes Symbol in der Ecke oben rechts des Tools, oeffnet den Hinweis als Dialog. Aus derselben
-       Familie wie die Knoepfe fuer Cookies und Barrierefreiheit im Header: dunkles Kaestchen, darin
-       ein glaenzender Knopf - hier im Rot des Schliessen-Knopfs der Fenster. */
+    /* Symbol in der Ecke oben rechts des Tools, oeffnet den Hinweis als Dialog. Bewusst dezent:
+       nur das rote Zeichen ohne Flaeche, leicht zurueckgenommen, volle Farbe erst beim Zeigen. */
     .tool-notice-btn {
         position: absolute;
-        top: 0.5rem;
-        right: 0.5rem;
+        top: 1.125rem;
+        right: 1.125rem;
         z-index: 2;
         display: grid;
         place-items: center;
-        width: 2.125rem;
-        height: 2.125rem;
+        width: 1.75rem;
+        height: 1.75rem;
         padding: 0;
         border: 0;
-        border-radius: 8px;
-        background: rgb(0 0 0 / 0.3);
-        -webkit-backdrop-filter: var(--glass-filter);
-        backdrop-filter: var(--glass-filter);
-        box-shadow: 0 2px 5px rgb(0 0 0 / 0.2);
-        color: #fff;
+        border-radius: 50%;
+        background: none;
+        color: #f33;
+        opacity: 0.65;
         cursor: pointer;
+        transition: opacity 0.15s ease;
     }
 
     .tool-notice-btn .material-icons {
-        display: grid;
-        place-items: center;
-        width: 1.625rem;
-        height: 1.625rem;
-        border-radius: 5px;
-        background: #f00;
-        box-shadow: inset 0 2.65em 0 -1.9em rgb(255 255 255 / 0.15);
-        font-size: 1.125rem;
+        font-size: 1.375rem;
         line-height: 1;
-        transition: background-color 0.15s ease;
+        /* liegt oft auf dem Beitragsbild: feiner Schatten haelt das Zeichen lesbar */
+        text-shadow: 0 0 3px rgb(0 0 0 / 0.55);
     }
 
-    .tool-notice-btn:hover .material-icons {
-        background: #d00;
+    .tool-notice-btn:hover,
+    .tool-notice-btn:focus-visible {
+        opacity: 1;
     }
 
     .tool-notice-btn:focus-visible {
