@@ -2860,3 +2860,17 @@ msgstr "Tools"
 #: functions/theme/tools.php
 msgid "Tables"
 msgstr "Tabellen"
+
+#: template-parts/tool/overview.php
+#, php-format
+msgid "Search %s tool …"
+msgid_plural "Search %s tools …"
+msgstr[0] "In %s Tool suchen …"
+msgstr[1] "In %s Tools suchen …"
+
+#: template-parts/tool/overview.php
+#, php-format
+msgid "Search %s table …"
+msgid_plural "Search %s tables …"
+msgstr[0] "In %s Tabelle suchen …"
+msgstr[1] "In %s Tabellen suchen …"
