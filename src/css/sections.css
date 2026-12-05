@@ -1819,8 +1819,9 @@
         display: none;
     }
 
-    /* Symbol in der Ecke oben rechts des Tools, oeffnet den Hinweis als Dialog. Bewusst dezent:
-       nur das rote Zeichen ohne Flaeche, leicht zurueckgenommen, volle Farbe erst beim Zeigen. */
+    /* Symbol in der Ecke oben rechts des Tools, oeffnet den Hinweis als Dialog. Bewusst dezent,
+       aber lesbar: kleine rote Scheibe mit weissem Ausrufezeichen, ohne Kaestchen und Glanz. Das
+       Zeichen der Schrift ist ausgestanzt - der weisse Kern dahinter faerbt es. */
     .tool-notice-btn {
         position: absolute;
         top: 1.125rem;
@@ -1834,17 +1835,19 @@
         border: 0;
         border-radius: 50%;
         background: none;
-        color: #f33;
-        opacity: 0.65;
+        color: #e22;
+        opacity: 0.9;
         cursor: pointer;
         transition: opacity 0.15s ease;
     }
 
     .tool-notice-btn .material-icons {
-        font-size: 1.375rem;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fff 50%, transparent 54%);
+        font-size: 1.625rem;
         line-height: 1;
-        /* liegt oft auf dem Beitragsbild: feiner Schatten haelt das Zeichen lesbar */
-        text-shadow: 0 0 3px rgb(0 0 0 / 0.55);
+        /* liegt oft auf dem Beitragsbild: feiner Schatten hebt die Scheibe ab */
+        filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.45));
     }
 
     .tool-notice-btn:hover,

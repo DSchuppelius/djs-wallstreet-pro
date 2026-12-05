@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.20.3:
+
+    1. Tools: the symbol for the notice is easier to read - a small red disc with a white
+       exclamation mark, still without box
+
 #### Version 3.20.2:
 
     1. Tools: the symbol for the notice in the corner of a tool is unobtrusive now - only a
