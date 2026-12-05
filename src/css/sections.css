@@ -2238,6 +2238,11 @@
         line-height: 1.4;
     }
 
+    /* Nur ein Unterbereich gewaehlt: das Feld darueber nennt ihn schon */
+    .tool-hub__groups.is-single .tool-hub__sub {
+        display: none;
+    }
+
     /* Karte eines Bereichs im Aufbau der Kaesten der Liste (.tool-box__group): blaue Kante
        links, Linie in Themefarbe unter der Ueberschrift */
     /* Die Kante als Schatten: Flaechen im Rahmen (.has-frame .page-shell .surface-card) haben keinen Rand */

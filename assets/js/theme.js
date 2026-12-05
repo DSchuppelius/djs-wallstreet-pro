@@ -1344,6 +1344,8 @@
                         if (!group.hidden) shown += group.querySelectorAll("[data-tool-item]").length;
                     });
                     if (count) count.textContent = String(shown);
+                    // Ein einzelner Unterbereich: sein Name steht schon auf dem gewaehlten Feld
+                    groups[0].parentElement.classList.toggle("is-single", sub !== "*");
                 });
                 chips.hidden = false;
             }

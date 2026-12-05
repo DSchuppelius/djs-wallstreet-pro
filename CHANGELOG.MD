@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.21.4:
+
+    1. Tools (hub): when a single sub-area is chosen in the view of an area, its heading is
+       left out - the chosen field above already names it
+
 #### Version 3.21.3:
 
     1. Tools (hub): the fields of the sub-areas in the view of an area look like the tabs
