@@ -84,6 +84,8 @@
     #wpadminbar,
     .do-not-print,
     .tool-actions,
+    .tool-notice-btn,
+    .tool-notice-dialog,
     .tool-related,
     .tool-box__search,
     .tool-favs,
@@ -693,5 +695,18 @@
     h5,
     h6 {
         break-after: avoid;
+    }
+
+    /* Hinweis "ohne Gewaehr" eines Tools: gehoert aufs Blatt - auch wenn die Seite nur das Symbol zeigt */
+    .tool-notice {
+        display: flex !important;
+        margin-top: 1rem !important;
+        padding-left: 0.75rem !important;
+        border-left: 3px solid #000 !important;
+        break-inside: avoid !important;
+    }
+
+    .tool-notice__icon {
+        display: none !important;
     }
 }

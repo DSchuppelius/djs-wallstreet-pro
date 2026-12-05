@@ -1252,6 +1252,15 @@
         apply();
     }
 
+    /* Knopf mit data-dialog-open="<id>" oeffnet den <dialog> mit dieser ID (z. B. der Hinweis eines Tools) */
+    function initDialogButtons() {
+        doc.addEventListener("click", (event) => {
+            const button = event.target instanceof Element ? event.target.closest("[data-dialog-open]") : null;
+            const dialog = button ? doc.getElementById(button.dataset.dialogOpen) : null;
+            if (dialog && typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+        });
+    }
+
     function initDismiss() {
         doc.addEventListener("click", (event) => {
             const button = event.target.closest('[data-dismiss="alert"]');
@@ -1545,6 +1554,7 @@
         initToolFavorites();
         initTableTools();
         initDismiss();
+        initDialogButtons();
         openTargetDetails();
         markEmptyEmbeds();
         linkLegacyGalleries();

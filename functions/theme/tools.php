@@ -16,6 +16,10 @@ function djs_tools_available(): bool {
     return defined('TOOL_POST_TYPE') && function_exists('djs_tools_catalog');
 }
 
+// Den Hinweis "ohne Gewaehr" setzt das Theme als eigene Kachel unter das Tool
+// (template-parts/tool/single.php) - das Plugin haengt ihn dann nicht mehr an den Inhalt.
+add_filter('djs_tool_notice_in_content', '__return_false');
+
 function djs_is_tool_single(): bool {
     return djs_tools_available() && is_singular(TOOL_POST_TYPE);
 }
