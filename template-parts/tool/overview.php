@@ -195,32 +195,33 @@ if ($style === "hub") {
 
                     <section class="tool-hub__shelf" aria-label="<?php esc_attr_e("Your tools", "djs-wallstreet-pro"); ?>">
                         <?php /* Die Reiter schaltet das Skript: ohne es steht nur die erste Liste da */ ?>
-                        <div class="tool-hub__tabs" data-hub-tabs hidden>
-                            <?php foreach ($shelf as $name => $label) { ?>
-                                <button type="button" class="btn btn-primary btn-sm tool-hub__tab" data-hub-tab="<?php echo esc_attr($name); ?>" aria-pressed="<?php echo $name === $open ? "true" : "false"; ?>"><?php echo esc_html($label); ?></button>
-                            <?php } ?>
+                        <div class="portfolio-tabs tool-hub__tabs" data-hub-tabs hidden>
+                            <div class="portfolio-tabs__list">
+                                <?php foreach ($shelf as $name => $label) { ?>
+                                    <button type="button" class="btn btn-primary portfolio-tab<?php echo $name === $open ? " tab-active" : ""; ?>" data-hub-tab="<?php echo esc_attr($name); ?>" aria-pressed="<?php echo $name === $open ? "true" : "false"; ?>"><?php echo esc_html($label); ?></button>
+                                <?php } ?>
+                            </div>
                         </div>
                         <?php if ($popular) { ?>
-                            <div class="tool-hub__pane" data-hub-pane="popular">
-                                <ol class="tool-hub__cards">
+                            <?php /* dieselben Felder wie die Leisten "Beliebt" und "Gemerkt" der anderen Darstellungen */ ?>
+                            <div class="tool-hub__pane tool-favs--popular" data-hub-pane="popular">
+                                <ol class="tool-favs__list">
                                     <?php foreach ($popular as $tool) {
+                                        $hits  = number_format_i18n((int) $tool["hits"]);
                                         /* translators: 1: number of views, 2: number of days */
-                                        $label = sprintf(_n('%1$s view in the last %2$d days', '%1$s views in the last %2$d days', (int) $tool["hits"], "djs-wallstreet-pro"), number_format_i18n((int) $tool["hits"]), $days); ?>
-                                        <li data-tool-item>
-                                            <a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a>
-                                            <span class="tool-hub__meta"><?php echo esc_html($label); ?></span>
-                                        </li>
+                                        $label = sprintf(_n('%1$s view in the last %2$d days', '%1$s views in the last %2$d days', (int) $tool["hits"], "djs-wallstreet-pro"), $hits, $days); ?>
+                                        <li><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a><span class="tool-favs__hits" title="<?php echo esc_attr($label); ?>"><span aria-hidden="true"><?php echo esc_html($hits); ?></span><span class="screen-reader-text"><?php echo esc_html($label); ?></span></span></li>
                                     <?php } ?>
                                 </ol>
                             </div>
                         <?php } ?>
                         <div class="tool-hub__pane" data-hub-pane="favs"<?php echo $open === "favs" ? "" : " hidden"; ?>>
-                            <div data-tool-favs hidden><ul class="tool-hub__cards"></ul></div>
+                            <div data-tool-favs hidden><ul class="tool-favs__list"></ul></div>
                             <p class="tool-hub__none"><?php esc_html_e("Nothing remembered yet. The star on a tool puts it here.", "djs-wallstreet-pro"); ?></p>
                         </div>
                         <?php if ($recent) { ?>
                             <div class="tool-hub__pane" data-hub-pane="recent" hidden>
-                                <div data-hub-recent hidden><ul class="tool-hub__cards"></ul></div>
+                                <div data-hub-recent hidden><ul class="tool-favs__list"></ul></div>
                                 <p class="tool-hub__none"><?php esc_html_e("Nothing opened yet. The tools you used last appear here.", "djs-wallstreet-pro"); ?></p>
                             </div>
                         <?php } ?>
@@ -232,13 +233,13 @@ if ($style === "hub") {
         <?php if (!$narrow) { /* Startansicht: je Bereich eine Karte mit seinen meistbenutzten Tools */ ?>
             <section class="tool-area surface-card" aria-labelledby="tool-hub-areas">
                 <h2 class="tool-area__title" id="tool-hub-areas"><?php esc_html_e("Areas", "djs-wallstreet-pro"); ?><span class="tool-box__count"><?php echo count($areas); ?></span></h2>
-                <div class="card-grid card-grid--4 tool-area-grid">
+                <div class="card-grid card-grid--3 tool-area-grid">
                     <?php $n = 0;
                     foreach ($areas as $area) {
                         // Meistaufgerufene zuerst, dann die mit Haekchen "im Menue zeigen" (usort ist stabil)
                         $rank = static fn(array $tool): array => [$by_hits ? djs_tools_hits_of($tool) : 0, (int) !empty($tool["in_menu"])];
                         usort($area["tools"], static fn(array $a, array $b): int => $rank($b) <=> $rank($a));
-                        get_template_part("template-parts/tool/area-card", null, ["area" => $area, "index" => $n++, "limit" => 3, "sorted" => true, "subs" => true, "url" => add_query_arg("tab", $area["slug"], $base)]);
+                        get_template_part("template-parts/tool/area-card", null, ["area" => $area, "index" => $n++, "limit" => 4, "sorted" => true, "subs" => true, "url" => add_query_arg("tab", $area["slug"], $base)]);
                     } ?>
                 </div>
             </section>
@@ -252,9 +253,9 @@ if ($style === "hub") {
                 <?php }
                 if (count($parts) > 1) { ?>
                     <div class="tool-hub__chips" data-hub-chips hidden role="group" aria-label="<?php esc_attr_e("Sub-areas", "djs-wallstreet-pro"); ?>">
-                        <button type="button" class="tool-hub__chip" data-hub-sub="*" aria-pressed="true"><?php esc_html_e("All", "djs-wallstreet-pro"); ?> <span><?php echo (int) $total; ?></span></button>
+                        <button type="button" class="tool-hub__chip" data-hub-sub="*" aria-pressed="true"><?php esc_html_e("All", "djs-wallstreet-pro"); ?><span class="tool-favs__hits"><?php echo (int) $total; ?></span></button>
                         <?php foreach ($parts as $part) { ?>
-                            <button type="button" class="tool-hub__chip" data-hub-sub="<?php echo esc_attr($part["slug"]); ?>" aria-pressed="false"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?> <span><?php echo count($part["tools"]); ?></span></button>
+                            <button type="button" class="tool-hub__chip" data-hub-sub="<?php echo esc_attr($part["slug"]); ?>" aria-pressed="false"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?><span class="tool-favs__hits"><?php echo count($part["tools"]); ?></span></button>
                         <?php } ?>
                     </div>
                 <?php } ?>

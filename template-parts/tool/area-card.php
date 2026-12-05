@@ -40,7 +40,7 @@ $subs  = !empty($args["subs"]) ? array_values((array) ($area["subs"] ?? [])) : [
 $count = count($tools);
 $shown = array_slice($tools, 0, $limit); ?>
 
-<article class="tool-area-card surface-card reveal" style="--i: <?php echo $index % 8; ?>">
+<article class="tool-area-card<?php echo !empty($args["subs"]) ? " tool-area-card--hub" : ""; ?> surface-card reveal" style="--i: <?php echo $index % 8; ?>">
     <header class="tool-area-card__head">
         <span class="tool-area-card__icon" aria-hidden="true"><span class="material-icons"><?php echo esc_html($icon); ?></span></span>
         <h3 class="tool-area-card__title"><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($area["name"]); ?></a></h3>

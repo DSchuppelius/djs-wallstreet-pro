@@ -1190,7 +1190,10 @@
                 tabs.addEventListener("click", (event) => {
                     const button = event.target.closest("[data-hub-tab]");
                     if (!button) return;
-                    buttons.forEach((other) => other.setAttribute("aria-pressed", other === button ? "true" : "false"));
+                    buttons.forEach((other) => {
+                        other.setAttribute("aria-pressed", other === button ? "true" : "false");
+                        other.classList.toggle("tab-active", other === button);
+                    });
                     panes.forEach((pane) => {
                         pane.hidden = pane.dataset.hubPane !== button.dataset.hubTab;
                     });
@@ -1210,7 +1213,7 @@
                         link.href = item.u;
                         row.append(link);
                         const from = host(item.u);
-                        if (from) row.append(node("span", "tool-hub__meta", from));
+                        if (from) row.append(node("span", "tool-box__host", from));
                         return row;
                     }),
                 );
@@ -1218,7 +1221,7 @@
             };
             if (withRecent) {
                 root.addEventListener("click", (event) => {
-                    const link = event.target.closest(":is(.tool-hub__cards, .tool-area-card__list) a[href]");
+                    const link = event.target.closest(":is(.tool-hub__cards, .tool-favs__list, .tool-area-card__list) a[href]");
                     if (link) pushRecent(link.href, link.textContent.trim());
                 });
                 paintRecent();
