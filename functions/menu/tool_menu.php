@@ -137,11 +137,12 @@ function djs_tool_menu_children(int $holder_id, string $kind, int &$next_id): ar
         return $children;
     }
     $lazy = djs_tool_menu_is_lazy($kind);
-    $here = $lazy ? djs_tool_menu_current() : [];
+    $here = djs_tool_menu_current();
     $here = $here && $here['kind'] === $kind ? $here : [];
-    // Die Klasse, mit der WordPress den Eintrag ueber der aktuellen Seite markiert - hier von Hand,
-    // weil der Eintrag des Tools selbst nicht in der Seite steht. Wie im ausgeschriebenen Menue
-    // traegt sie nur die Gruppe direkt ueber dem Tool.
+    // Die Klasse, mit der WordPress den Eintrag ueber der aktuellen Seite markiert - hier von Hand:
+    // Der Eintrag des Tools selbst steht oft nicht in der Seite (nachgeladenes Menue, Tool ohne
+    // Haekchen "im Menue zeigen"). Sie traegt nur die Gruppe direkt ueber dem Tool, die Eintraege
+    // darueber - Bereich, "Toolbox" - markiert djs_menu_trail().
     $trail = ['current-menu-parent'];
 
     $flat = count($areas) === 1;
@@ -313,3 +314,69 @@ add_action('rest_api_init', static function (): void {
         },
     ]);
 });
+
+/*
+ * Markierung der aktuellen Seite bis zum obersten Menuepunkt durchreichen.
+ *
+ * WordPress markiert die Eintraege ueber der aktuellen Seite anhand der Datenbank (Postmeta
+ * _menu_item_menu_item_parent). Die Eintraege des Tool-Menues gibt es dort nicht: Auf einem Tool
+ * war deshalb nur die Gruppe direkt darueber markiert, Bereich und "Toolbox" blieben ohne
+ * Markierung - auf einer Tabelle der Databox ebenso "Databox". Hier bekommt jeder Eintrag ueber
+ * einem markierten die Klasse current-menu-ancestor (der Walker macht daraus "active").
+ *
+ * Dazu zwei Faelle, in denen die Markierung nicht stimmte:
+ *  - Uebersicht eines Bereichs (/toolbox/?tab=...): Gruppen und Platzhalter tragen dieselbe Adresse
+ *    wie der Bereich und galten alle als aktuelle Seite. Markiert bleibt der Bereich.
+ *  - Beitrag, Kategorie, Schlagwort, Autor, Datum: Ist die Blog-Seite eine Seite mit Blog-Vorlage
+ *    (template-blog/...) und keine "Beitragsseite" der WordPress-Einstellungen, war im Menue gar
+ *    nichts markiert. Sie wird markiert, wenn sonst kein Eintrag zur Seite gehoert.
+ */
+function djs_menu_trail($items) {
+    if (!is_array($items) || !$items) {
+        return $items;
+    }
+    $marks  = ['current-menu-item', 'current-menu-parent', 'current-menu-ancestor', 'current_page_ancestor'];
+    $marked = static fn(object $item): bool => (bool) array_intersect($marks, (array) ($item->classes ?? []));
+
+    // Bereichsuebersicht: Gruppen und Platzhalter sind nicht die aktuelle Seite
+    if (!djs_tool_menu_current()) {
+        foreach ($items as $item) {
+            $classes = (array) ($item->classes ?? []);
+            if (array_intersect(['djs-tool-menu__sub', 'djs-tool-menu__lazy'], $classes)) {
+                $item->classes = array_values(array_diff($classes, $marks));
+                $item->current = false;
+            }
+        }
+    }
+
+    // Beitraege und ihre Archive gehoeren zur Blog-Seite
+    if ((is_singular('post') || is_category() || is_tag() || is_author() || is_date()) && !array_filter($items, $marked)) {
+        foreach ($items as $item) {
+            if (($item->type ?? '') === 'post_type' && ($item->object ?? '') === 'page'
+                && str_starts_with((string) get_page_template_slug((int) $item->object_id), 'template-blog/')) {
+                $item->classes = array_merge((array) ($item->classes ?? []), ['current-menu-parent']);
+            }
+        }
+    }
+
+    $by_id = [];
+    foreach ($items as $item) {
+        $by_id[(int) ($item->db_id ?? $item->ID)] = $item;
+    }
+    foreach ($items as $item) {
+        if (!$marked($item)) {
+            continue;
+        }
+        $parent = (int) $item->menu_item_parent;
+        $guard  = 0;
+        while ($parent && isset($by_id[$parent]) && $guard++ < 20) {
+            $up = $by_id[$parent];
+            if (!in_array('current-menu-ancestor', (array) $up->classes, true)) {
+                $up->classes = array_merge((array) $up->classes, ['current-menu-ancestor']);
+            }
+            $parent = (int) $up->menu_item_parent;
+        }
+    }
+    return $items;
+}
+add_filter('wp_nav_menu_objects', 'djs_menu_trail', 20);
