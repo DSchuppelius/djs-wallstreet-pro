@@ -229,8 +229,8 @@ if ($style === "hub") {
         </article>
 
         <?php if (!$narrow) { /* Startansicht: je Bereich eine Karte mit seinen meistbenutzten Tools */ ?>
-            <section class="tool-area surface-card" aria-labelledby="tool-hub-areas">
-                <h2 class="tool-area__title" id="tool-hub-areas"><?php esc_html_e("Areas", "djs-wallstreet-pro"); ?><span class="tool-box__count"><?php echo count($areas); ?></span></h2>
+            <?php /* Ohne Ueberschrift: im Archiv nennen die Brotkruemel die Ansicht (Start > Toolbox > Bereiche) */ ?>
+            <section class="tool-area surface-card" aria-label="<?php esc_attr_e("Areas", "djs-wallstreet-pro"); ?>">
                 <div class="card-grid card-grid--3 tool-area-grid">
                     <?php $n = 0;
                     foreach ($areas as $area) {
@@ -244,10 +244,14 @@ if ($style === "hub") {
         <?php } else { /* Ein Bereich: seine Tools als dichte Karten, nach Unterbereichen gruppiert; die Felder darueber zeigen nur einen davon */
             $area  = $areas[$focus];
             $parts = $split($area); ?>
-            <section class="tool-area surface-card" id="bereich-<?php echo esc_attr($area["slug"]); ?>" data-tool-group>
-                <h2 class="tool-area__title"><?php echo esc_html($area["name"]); ?><span class="tool-box__count" data-hub-count><?php echo (int) $total; ?></span></h2>
-                <?php if (($area["desc"] ?? "") !== "") { ?>
-                    <p class="tool-area__desc"><?php echo esc_html($area["desc"]); ?></p>
+            <section class="tool-area surface-card" id="bereich-<?php echo esc_attr($area["slug"]); ?>" data-tool-group aria-label="<?php echo esc_attr($area["name"]); ?>">
+                <?php /* Im Archiv nennt das Seitenbanner den Bereich ("Toolbox – Netzwerk", djs_tool_overview_heading),
+                         auf der Seite fuer einen festen Bereich der Seitentitel. Nur ein Seitentemplate mit ?tab=
+                         braucht die Ueberschrift hier (mittig, mit Trenner). Die Anzahlen stehen auf den Feldern darunter. */
+                if (!djs_is_tool_overview() && !$only) {
+                    djs_section_heading(esc_html($area["name"]), esc_html((string) ($area["desc"] ?? "")));
+                } elseif (($area["desc"] ?? "") !== "") { ?>
+                    <p class="tool-area__desc tool-hub__desc"><?php echo esc_html($area["desc"]); ?></p>
                 <?php }
                 if (count($parts) > 1) { ?>
                     <div class="tool-hub__chips" data-hub-chips hidden role="group" aria-label="<?php esc_attr_e("Sub-areas", "djs-wallstreet-pro"); ?>">
@@ -257,12 +261,12 @@ if ($style === "hub") {
                         <?php } ?>
                     </div>
                 <?php } ?>
-                <?php /* Je Unterbereich eine Gruppe mit Ueberschrift - bei nur einer Gruppe ohne */ ?>
+                <?php /* Je Unterbereich eine Gruppe im Aussehen der Gruppen der Rechner (fieldset mit legend) - bei nur einer Gruppe ohne Ueberschrift */ ?>
                 <div class="tool-hub__groups" data-hub-cards>
                     <?php foreach ($parts as $part) { ?>
-                        <section class="tool-hub__group" data-hub-group="<?php echo esc_attr($part["slug"]); ?>">
+                        <fieldset class="tool-hub__group" data-hub-group="<?php echo esc_attr($part["slug"]); ?>">
                             <?php if (count($parts) > 1) { ?>
-                                <h3 class="tool-hub__sub"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?><span class="tool-box__count"><?php echo count($part["tools"]); ?></span></h3>
+                                <legend class="tool-hub__legend"><h3 class="tool-hub__sub"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?><span class="tool-box__count"><?php echo count($part["tools"]); ?></span></h3></legend>
                             <?php } ?>
                             <ul class="tool-hub__cards">
                                 <?php foreach ($part["tools"] as $tool) {
@@ -278,7 +282,7 @@ if ($style === "hub") {
                                     </li>
                                 <?php } ?>
                             </ul>
-                        </section>
+                        </fieldset>
                     <?php } ?>
                 </div>
             </section>

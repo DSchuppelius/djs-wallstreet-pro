@@ -1,5 +1,17 @@
 ### Versionhistory
 
+#### Version 3.21.5:
+
+    1. Tools (hub): in the view of an area every sub-area is a framed group like the groups
+       of the calculators - the name sits on the upper line of the frame
+    2. Tools (hub): in the view of an area the page banner names the area ("Toolbox –
+       Netzwerk"), as do the browser title and the breadcrumbs (Start > Toolbox > Netzwerk);
+       the area below has no heading of its own and no number of tools - the fields of the
+       sub-areas show the numbers. A page template with ?tab= keeps a heading: the centred
+       section heading of the theme
+    3. Tools (hub): the start view has no heading "Areas" any more - the breadcrumbs name
+       it with the number of areas (Start > Toolbox > Areas (14))
+
 #### Version 3.21.4:
 
     1. Tools (hub): when a single sub-area is chosen in the view of an area, its heading is

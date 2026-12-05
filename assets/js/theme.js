@@ -1331,19 +1331,15 @@
             const chips = root.querySelector("[data-hub-chips]");
             const groups = Array.from(root.querySelectorAll("[data-hub-cards] > [data-hub-group]"));
             if (chips && groups.length) {
-                const count = root.querySelector("[data-hub-count]");
                 const buttons = Array.from(chips.querySelectorAll("[data-hub-sub]"));
                 chips.addEventListener("click", (event) => {
                     const button = event.target.closest("[data-hub-sub]");
                     if (!button) return;
                     const sub = button.dataset.hubSub;
-                    let shown = 0;
                     buttons.forEach((other) => other.setAttribute("aria-pressed", other === button ? "true" : "false"));
                     groups.forEach((group) => {
                         group.hidden = sub !== "*" && group.dataset.hubGroup !== sub;
-                        if (!group.hidden) shown += group.querySelectorAll("[data-tool-item]").length;
                     });
-                    if (count) count.textContent = String(shown);
                     // Ein einzelner Unterbereich: sein Name steht schon auf dem gewaehlten Feld
                     groups[0].parentElement.classList.toggle("is-single", sub !== "*");
                 });
