@@ -2209,6 +2209,13 @@
         gap: 0.5rem;
     }
 
+    /* Ansicht eines Bereichs: die Ueberschrift der Abschnitte des Themes, ohne deren Abstand
+       nach unten (den gibt die Flaeche vor) */
+    .tool-hub .tool-area > .section-heading {
+        width: 100%;
+        margin-block: 0;
+    }
+
     /* Ansicht eines Bereichs: je Unterbereich eine Gruppe im Aussehen der Gruppen der Rechner
        (.djs-sb__group im Post-Types-Plugin) - Rahmen mit Rundung, der Name sitzt als legend
        auf der oberen Linie */

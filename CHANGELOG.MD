@@ -4,6 +4,8 @@
 
     1. Tools (hub): in the view of an area every sub-area is a framed group like the groups
        of the calculators - the name sits on the upper line of the frame
+    2. Tools (hub): the view of an area has the centred section heading of the theme with
+       its separator; the number of tools is left out there, the fields below show it
 
 #### Version 3.21.4:
 
