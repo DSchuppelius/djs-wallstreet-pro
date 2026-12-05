@@ -251,9 +251,9 @@ if ($style === "hub") {
                 <?php }
                 if (count($parts) > 1) { ?>
                     <div class="tool-hub__chips" data-hub-chips hidden role="group" aria-label="<?php esc_attr_e("Sub-areas", "djs-wallstreet-pro"); ?>">
-                        <button type="button" class="tool-hub__chip" data-hub-sub="*" aria-pressed="true"><?php esc_html_e("All", "djs-wallstreet-pro"); ?><span class="tool-favs__hits"><?php echo (int) $total; ?></span></button>
+                        <button type="button" class="tool-hub__tab tool-hub__chip" data-hub-sub="*" aria-pressed="true"><?php esc_html_e("All", "djs-wallstreet-pro"); ?><span class="tool-favs__hits"><?php echo (int) $total; ?></span></button>
                         <?php foreach ($parts as $part) { ?>
-                            <button type="button" class="tool-hub__chip" data-hub-sub="<?php echo esc_attr($part["slug"]); ?>" aria-pressed="false"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?><span class="tool-favs__hits"><?php echo count($part["tools"]); ?></span></button>
+                            <button type="button" class="tool-hub__tab tool-hub__chip" data-hub-sub="<?php echo esc_attr($part["slug"]); ?>" aria-pressed="false"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?><span class="tool-favs__hits"><?php echo count($part["tools"]); ?></span></button>
                         <?php } ?>
                     </div>
                 <?php } ?>
