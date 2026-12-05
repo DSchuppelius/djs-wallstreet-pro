@@ -123,6 +123,9 @@ while (have_posts()) {
         </section>
     <?php }
 
+    // Spenden-Abschnitt (Customizer: Globale Optionen > Unterstuetzung)
+    echo djs_support_box("tool");
+
     comments_template("", true);
 }
 

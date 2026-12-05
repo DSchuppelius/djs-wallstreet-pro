@@ -17,6 +17,8 @@ djs_layout_start(["class" => "single-post"]);
 while (have_posts()) {
     the_post();
     get_template_part("template-parts/content/content", "single");
+    // Spenden-Abschnitt (Customizer: Globale Optionen > Unterstuetzung)
+    echo djs_support_box("post");
     comments_template("", true);
 }
 
