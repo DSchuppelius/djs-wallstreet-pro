@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.19.0:
+
+    1. Tools: notice "without guarantee" (post-types plugin from 1.19.0) as a tile of its own
+       between a tool and what follows it - results without guarantee, errors possible; a
+       stronger text with a warning sign in areas where safety is at stake
+    2. Tools: alternatively or in addition a small red symbol in the upper right corner of the
+       tool; a click opens the notice as a dialog. Chosen in the plugin (Toolbox > Settings >
+       Notice below the tools). In print the notice always stands below the tool
+    3. Buttons with data-dialog-open="<id>" open the dialog with that id
+
 #### Version 3.18.9:
 
     1. Menu: the marking of the current page reaches the top entry again. On a tool only the

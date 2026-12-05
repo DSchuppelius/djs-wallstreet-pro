@@ -8,12 +8,16 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Seiteninhalt (page.php und die Seitentemplates). Titel steht im Seitenbanner.
- * $args: footer (callable) gibt eine Abschlusszeile am Ende der Kachel aus.
+ * $args: footer (callable) gibt eine Abschlusszeile am Ende der Kachel aus,
+ *        corner (callable) etwas fuer die Ecke oben rechts der Kachel (z. B. das Hinweis-Symbol eines Tools).
  */
 
 $has_thumb = has_post_thumbnail() && !post_password_required(); ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class("entry entry--page surface-card"); ?>>
+    <?php if (isset($args["corner"]) && is_callable($args["corner"])) {
+        $args["corner"]();
+    } ?>
     <?php if ($has_thumb) { ?>
         <figure class="entry__media">
             <?php the_post_thumbnail("fullpost-thumb", ["class" => "entry__img", "loading" => "eager", "fetchpriority" => "high"]); ?>

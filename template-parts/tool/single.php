@@ -37,8 +37,25 @@ while (have_posts()) {
     $kind    = djs_tool_kind($tool_id);
     $path    = djs_tools_area_path($tool_id);
 
+    // Hinweis "ohne Gewaehr" (Post-Types-Plugin ab 1.19.0, Toolbox > Einstellungen > Hinweis). Zwei
+    // Formen, einzeln oder zusammen: eine eigene Kachel zwischen dem Tool und dem, was darauf folgt,
+    // und ein rotes Symbol in der Ecke oben rechts des Tools, das den Text in einem Dialog zeigt.
+    $notice      = function_exists("djs_tool_notice") ? djs_tool_notice($tool_id) : [];
+    $notice_form = $notice ? (string) ($notice["style"] ?? "tile") : "";
+    $notice_icon = in_array($notice_form, ["icon", "both"], true);
+    $notice_text = static function () use ($notice): void { ?>
+        <strong><?php echo esc_html((string) $notice["label"]); ?></strong> <?php
+        echo wp_kses_post((string) $notice["text"]);
+        if (!empty($notice["url"])) { ?> <a href="<?php echo esc_url((string) $notice["url"]); ?>"><?php echo esc_html((string) $notice["link"]); ?></a><?php }
+    };
+
     // "Merken" steht als Abschlusszeile in der Kachel des Tools (nicht lose zwischen den Kacheln)
-    get_template_part("template-parts/content/content", "complete", ["footer" => static function (): void { ?>
+    get_template_part("template-parts/content/content", "complete", ["corner" => !$notice_icon ? null : static function () use ($notice): void { ?>
+        <button type="button" class="tool-notice-btn" data-dialog-open="tool-notice-dialog" aria-haspopup="dialog"
+            aria-label="<?php echo esc_attr(rtrim((string) $notice["label"], ":")); ?>" title="<?php echo esc_attr(rtrim((string) $notice["label"], ":")); ?>">
+            <span class="material-icons" aria-hidden="true">priority_high</span>
+        </button>
+    <?php }, "footer" => static function (): void { ?>
         <p class="tool-actions" data-tool-actions hidden>
             <button type="button" class="btn btn-primary btn-sm tool-fav-btn" aria-pressed="false" data-tool-fav<?php echo djs_tool_fav_labels(); ?>
                 data-on="<?php esc_attr_e("Remembered", "djs-wallstreet-pro"); ?>" data-url="<?php echo esc_url(get_permalink()); ?>" data-title="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>">
@@ -46,6 +63,28 @@ while (have_posts()) {
             </button>
         </p>
     <?php }]);
+
+    // Die Kachel steht auch beim Symbol allein in der Seite - nur fuer den Druck, wo es keinen
+    // Dialog gibt. <div> statt <aside>: Die Druckansicht der Tools blendet <aside> aus.
+    if ($notice) { ?>
+        <div class="tool-notice surface-card<?php echo !empty($notice["strict"]) ? " tool-notice--strict" : ""; echo $notice_form === "icon" ? " tool-notice--print" : ""; ?>" role="note">
+            <span class="material-icons tool-notice__icon" aria-hidden="true"><?php echo !empty($notice["strict"]) ? "warning" : "info"; ?></span>
+            <p class="tool-notice__text"><?php $notice_text(); ?></p>
+        </div>
+    <?php }
+    if ($notice_icon) { ?>
+        <dialog id="tool-notice-dialog" class="modal tool-notice-dialog" aria-label="<?php echo esc_attr(rtrim((string) $notice["label"], ":")); ?>">
+            <div class="modal-box tool-notice-dialog__box">
+                <p class="tool-notice__text"><?php $notice_text(); ?></p>
+                <form method="dialog" class="tool-notice-dialog__close">
+                    <button class="btn btn-primary btn-sm"><?php esc_html_e("Close", "djs-wallstreet-pro"); ?></button>
+                </form>
+            </div>
+            <form method="dialog" class="modal-backdrop">
+                <button tabindex="-1"><?php esc_html_e("Close", "djs-wallstreet-pro"); ?></button>
+            </form>
+        </dialog>
+    <?php }
 
     $near = djs_tool_neighbors($tool_id);
     if ($near["prev"] || $near["next"]) {

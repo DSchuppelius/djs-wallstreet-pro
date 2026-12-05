@@ -1783,6 +1783,82 @@
         display: none;
     }
 
+    /* Hinweis "ohne Gewaehr" unter einem Tool: eigene Flaeche zwischen dem Tool und dem, was folgt.
+       --strict: deutliche Fassung in Bereichen, in denen es um Sicherheit geht. */
+    .tool-notice {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        border-left: 4px solid var(--color-info);
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .tool-notice--strict {
+        border-left-color: var(--color-warning);
+    }
+
+    .tool-notice__icon {
+        flex: none;
+        color: var(--color-info);
+        font-size: 1.5rem;
+        line-height: 1.35rem;
+    }
+
+    .tool-notice--strict .tool-notice__icon {
+        color: var(--color-warning);
+    }
+
+    .tool-notice__text {
+        margin: 0;
+        min-width: 0;
+    }
+
+    /* Nur das Symbol ist gewaehlt: Die Kachel gibt es dann allein fuer den Druck (print.css) */
+    .tool-notice--print {
+        display: none;
+    }
+
+    /* Rotes Symbol in der Ecke oben rechts des Tools, oeffnet den Hinweis als Dialog */
+    .tool-notice-btn {
+        position: absolute;
+        top: 0.375rem;
+        right: 0.375rem;
+        z-index: 2;
+        display: inline-grid;
+        place-items: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--color-error);
+        color: var(--color-error-content);
+        cursor: pointer;
+        box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+        transition: transform 0.15s ease;
+    }
+
+    .tool-notice-btn:hover {
+        transform: scale(1.12);
+    }
+
+    .tool-notice-btn .material-icons {
+        font-size: 1.05rem;
+        font-weight: 700;
+    }
+
+    .tool-notice-dialog__box {
+        display: grid;
+        gap: 1rem;
+        line-height: 1.55;
+    }
+
+    .tool-notice-dialog__close {
+        justify-self: end;
+        margin: 0;
+    }
+
     /* "Mehr aus <Bereich>" unter einem Tool: eigene Flaeche mit Ueberschrift, Karten und Link */
     .tool-related {
         display: grid;
