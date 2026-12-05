@@ -193,8 +193,10 @@ if ($style === "hub") {
                         <p class="tool-hub__more"><button type="button" class="btn btn-primary btn-sm" data-hub-more hidden></button></p>
                     </div>
 
-                    <section class="tool-hub__shelf" aria-label="<?php esc_attr_e("Your tools", "djs-wallstreet-pro"); ?>">
-                        <?php /* Die Reiter schaltet das Skript: ohne es steht nur die erste Liste da */ ?>
+                    <?php /* Die Reiter schaltet das Skript: ohne es steht nur die erste Liste da. Ist das keine
+                             fertige Liste ("Beliebt"), sondern eine, die erst das Skript fuellt, bleibt die Ablage
+                             ohne Skript ganz weg - sonst stuende dort nur der Hinweis auf den Stern, den es dann nicht gibt. */ ?>
+                    <section class="tool-hub__shelf" data-hub-shelf<?php echo $popular ? "" : " hidden"; ?> aria-label="<?php esc_attr_e("Your tools", "djs-wallstreet-pro"); ?>">
                         <div class="tool-hub__tabs" data-hub-tabs hidden>
                             <?php foreach ($shelf as $name => $label) { ?>
                                 <button type="button" class="tool-hub__tab" data-hub-tab="<?php echo esc_attr($name); ?>" aria-pressed="<?php echo $name === $open ? "true" : "false"; ?>"><?php echo esc_html($label); ?></button>
@@ -243,7 +245,18 @@ if ($style === "hub") {
             </section>
         <?php } else { /* Ein Bereich: seine Tools als dichte Karten, nach Unterbereichen gruppiert; die Felder darueber zeigen nur einen davon */
             $area  = $areas[$focus];
-            $parts = $split($area); ?>
+            $parts = $split($area);
+            // Seite eines Unterbereichs (/netzwerk/ipv4/): das Skript waehlt dessen Feld vor
+            $chosen = "";
+            if (count($parts) > 1 && is_tax(TOOL_TAXONOMY) && ($term = get_queried_object()) instanceof WP_Term) {
+                foreach (array_merge([$term->term_id], get_ancestors($term->term_id, TOOL_TAXONOMY, "taxonomy")) as $id) {
+                    $slug = rawurldecode((string) (get_term((int) $id, TOOL_TAXONOMY)->slug ?? ""));
+                    if ($slug !== "" && $slug !== (string) $area["slug"] && isset($parts[$slug])) {
+                        $chosen = $slug;
+                        break;
+                    }
+                }
+            } ?>
             <section class="tool-area surface-card" id="bereich-<?php echo esc_attr($area["slug"]); ?>" data-tool-group aria-label="<?php echo esc_attr($area["name"]); ?>">
                 <?php /* Im Archiv nennt das Seitenbanner den Bereich ("Toolbox – Netzwerk", djs_tool_overview_heading),
                          auf der Seite fuer einen festen Bereich der Seitentitel. Nur ein Seitentemplate mit ?tab=
@@ -254,7 +267,7 @@ if ($style === "hub") {
                     <p class="tool-area__desc tool-hub__desc"><?php echo esc_html($area["desc"]); ?></p>
                 <?php }
                 if (count($parts) > 1) { ?>
-                    <div class="tool-hub__chips" data-hub-chips hidden role="group" aria-label="<?php esc_attr_e("Sub-areas", "djs-wallstreet-pro"); ?>">
+                    <div class="tool-hub__chips" data-hub-chips hidden<?php echo $chosen !== "" ? ' data-hub-open="' . esc_attr($chosen) . '"' : ""; ?> role="group" aria-label="<?php esc_attr_e("Sub-areas", "djs-wallstreet-pro"); ?>">
                         <button type="button" class="tool-hub__tab tool-hub__chip" data-hub-sub="*" aria-pressed="true"><?php esc_html_e("All", "djs-wallstreet-pro"); ?><span class="tool-favs__hits"><?php echo (int) $total; ?></span></button>
                         <?php foreach ($parts as $part) { ?>
                             <button type="button" class="tool-hub__tab tool-hub__chip" data-hub-sub="<?php echo esc_attr($part["slug"]); ?>" aria-pressed="false"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?><span class="tool-favs__hits"><?php echo count($part["tools"]); ?></span></button>

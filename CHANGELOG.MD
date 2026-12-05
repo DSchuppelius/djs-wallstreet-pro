@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.21.6:
+
+    1. Tools (hub): the page of a sub-area (/netzwerk/ipv4/) opens with its field chosen
+       instead of showing the whole area
+    2. Tools (hub): without JavaScript an area no longer shows the hint about the star
+       (there is no star then) - the shelf stays away unless it holds the popular tools
+
 #### Version 3.21.5:
 
     1. Tools (hub): in the view of an area every sub-area is a framed group like the groups
