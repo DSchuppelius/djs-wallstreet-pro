@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.21.8:
+
+    1. Tools (hub): the search field names the number of tools it searches
+       ("Search 882 tools …") - also on a page with the template "Tools: hub"
+
 #### Version 3.21.7:
 
     1. Tools: the breadcrumbs on the page of a sub-area name the area above it

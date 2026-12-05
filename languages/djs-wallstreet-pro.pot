@@ -2035,3 +2035,17 @@ msgstr ""
 #: functions/theme/tools.php
 msgid "Tables"
 msgstr ""
+
+#: template-parts/tool/overview.php
+#, php-format
+msgid "Search %s tool …"
+msgid_plural "Search %s tools …"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/tool/overview.php
+#, php-format
+msgid "Search %s table …"
+msgid_plural "Search %s tables …"
+msgstr[0] ""
+msgstr[1] ""

@@ -167,7 +167,11 @@ if ($style === "hub") {
     $shelf   = ($popular ? ["popular" => _x("Popular", "most viewed tools", "djs-wallstreet-pro")] : [])
         + ["favs" => __("Remembered", "djs-wallstreet-pro")]
         + ($recent ? ["recent" => __("Recently used", "djs-wallstreet-pro")] : []);
-    $open    = (string) array_key_first($shelf); ?>
+    $open    = (string) array_key_first($shelf);
+    // Das Suchfeld durchsucht den ganzen Katalog - sein Platzhalter nennt, wie viele Tools das sind
+    $all     = count(djs_tools_of_kind($catalog, $kind));
+    /* translators: %s: number of tools or tables */
+    $find    = sprintf($is_data ? _n("Search %s table …", "Search %s tables …", $all, "djs-wallstreet-pro") : _n("Search %s tool …", "Search %s tools …", $all, "djs-wallstreet-pro"), number_format_i18n($all)); ?>
     <div class="tool-shelf tool-hub" data-tool-overview data-tool-hub<?php echo djs_tool_fav_labels(); ?> data-kind="<?php echo $is_data ? 1 : 0; ?>"
         data-suggest="<?php echo esc_url(djs_tool_suggest_url()); ?>"<?php echo $recent ? " data-recent" : ""; ?>>
         <article class="entry entry--page surface-card tool-box tool-shelf__head">
@@ -182,7 +186,7 @@ if ($style === "hub") {
 
                     <div class="tool-box__search tool-hub__search">
                         <label for="tool-box-q"><?php echo esc_html($is_data ? __("Find a table", "djs-wallstreet-pro") : __("Find a tool", "djs-wallstreet-pro")); ?></label>
-                        <input type="text" id="tool-box-q" data-hub-filter autocomplete="off" spellcheck="false" placeholder="<?php echo esc_attr($is_data ? __("Find a table …", "djs-wallstreet-pro") : __("Find a tool …", "djs-wallstreet-pro")); ?>">
+                        <input type="text" id="tool-box-q" data-hub-filter autocomplete="off" spellcheck="false" placeholder="<?php echo esc_attr($find); ?>">
                     </div>
                     <?php /* Treffer aus dem ganzen Katalog - erst das Skript fuellt und zeigt sie */ ?>
                     <div class="tool-hub__results" data-hub-results hidden data-loading="<?php esc_attr_e("Loading …", "djs-wallstreet-pro"); ?>"
