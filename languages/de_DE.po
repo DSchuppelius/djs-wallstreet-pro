@@ -2596,8 +2596,8 @@ msgid "Toolbox on this page"
 msgstr "Toolbox auf dieser Seite"
 
 #: functions/theme/tools.php
-msgid "Applies to the page templates \"Tools: list\", \"Tools: tiles\" and \"Tools: tabs\"."
-msgstr "Gilt für die Seitentemplates „Tools: Liste“, „Tools: Kacheln“ und „Tools: Reiter“."
+msgid "Applies to the page templates \"Tools: list\", \"Tools: tiles\", \"Tools: tabs\" and \"Tools: hub\"."
+msgstr "Gilt für die Seitentemplates „Tools: Liste“, „Tools: Kacheln“, „Tools: Reiter“ und „Tools: Hub“."
 
 #: functions/theme/tools.php
 msgid "Show"
@@ -2808,3 +2808,47 @@ msgstr "Ein einfacher Link, z. B. https://www.paypal.com/donate/?hosted_button_i
 #: template-parts/tool/single.php
 msgid "Understood"
 msgstr "Verstanden"
+
+#: functions/theme/tools.php
+msgid "Tools: hub"
+msgstr "Tools: Hub"
+
+#: template-parts/tool/overview.php
+msgid "Recently used"
+msgstr "Zuletzt benutzt"
+
+#: template-parts/tool/overview.php
+msgid "Your tools"
+msgstr "Deine Tools"
+
+#: template-parts/tool/overview.php
+msgid "Loading …"
+msgstr "Wird geladen …"
+
+#: template-parts/tool/overview.php
+msgid "hit"
+msgstr "Treffer"
+
+#: template-parts/tool/overview.php
+msgid "hits"
+msgstr "Treffer"
+
+#: template-parts/tool/overview.php
+msgid "Show all"
+msgstr "Alle zeigen"
+
+#: template-parts/tool/overview.php
+msgid "Nothing remembered yet. The star on a tool puts it here."
+msgstr "Noch nichts gemerkt. Der Stern an einem Tool legt es hier ab."
+
+#: template-parts/tool/overview.php
+msgid "Nothing opened yet. The tools you used last appear here."
+msgstr "Noch nichts geöffnet. Hier stehen die Tools, die du zuletzt benutzt hast."
+
+#: template-parts/tool/overview.php
+msgid "Sub-areas"
+msgstr "Unterbereiche"
+
+#: template-parts/tool/overview.php
+msgid "General"
+msgstr "Allgemein"

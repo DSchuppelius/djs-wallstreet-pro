@@ -145,7 +145,7 @@ add_filter('document_title_parts', static function (array $parts): array {
  */
 function djs_tool_style(string $what, string $forced = ''): string {
     $styles = [
-        'overview' => ['tool_overview_style', ['list', 'tiles', 'tabs']],
+        'overview' => ['tool_overview_style', ['list', 'tiles', 'tabs', 'hub']],
         'single'   => ['tool_single_layout', ['full', 'sidebar', 'narrow', 'bare']],
         'home'     => ['tool_home_style', ['tiles', 'areas', 'carousel']],
     ];
@@ -174,7 +174,7 @@ function djs_tools_page_meta_box(WP_Post $post): void {
     $area  = (string) get_post_meta($post->ID, '_djs_tools_area', true);
     $areas = djs_tools_by_area(djs_tools_catalog());
     wp_nonce_field('djs_tools_page', 'djs_tools_page_nonce'); ?>
-    <p class="description"><?php esc_html_e('Applies to the page templates "Tools: list", "Tools: tiles" and "Tools: tabs".', 'djs-wallstreet-pro'); ?></p>
+    <p class="description"><?php esc_html_e('Applies to the page templates "Tools: list", "Tools: tiles", "Tools: tabs" and "Tools: hub".', 'djs-wallstreet-pro'); ?></p>
     <p>
         <label for="djs-tools-kind"><strong><?php esc_html_e('Show', 'djs-wallstreet-pro'); ?></strong></label><br>
         <select id="djs-tools-kind" name="djs_tools_kind" class="widefat">
@@ -306,7 +306,17 @@ function djs_tool_overview_canonical(): string {
         $link = get_term_link(get_queried_object());
         return is_string($link) ? $link : '';
     }
-    return djs_tool_archive_url(djs_tool_view_kind());
+    $kind = djs_tool_view_kind();
+    $url  = djs_tool_archive_url($kind);
+    // Darstellung "hub": die Startansicht zeigt nur die Bereiche, die Tools stehen in der Ansicht
+    // eines Bereichs (?tab=<Bereich>) - sie ist dort eine eigene Seite mit eigenem Inhalt.
+    if (djs_tool_style('overview') === 'hub') {
+        $tab = djs_tool_requested_tab();
+        if ($tab !== '' && isset(djs_tools_by_area(djs_tools_of_kind(djs_tools_catalog(), $kind))[$tab])) {
+            $url = add_query_arg('tab', rawurlencode($tab), $url);
+        }
+    }
+    return $url;
 }
 
 // WordPress setzt rel="canonical" nur auf Einzelseiten. Die Uebersicht ist auch mit ?tab=<Bereich>
@@ -416,6 +426,15 @@ function djs_tool_neighbors(int $post_id): array {
  * Gemerkt wird nur auf ausdruecklichen Klick und nur im Browser (localStorage) - nichts davon
  * erreicht den Server.
  */
+/**
+ * Liste "Zuletzt benutzt" (Darstellung "hub"; theme.js, initToolHub): die zuletzt geoeffneten
+ * Tools, wie das Merken nur im Browser (localStorage). Abschalten: Filter djs_tool_recent -
+ * dann wird nichts mehr aufgezeichnet und der Reiter entfaellt.
+ */
+function djs_tool_recent_enabled(): bool {
+    return (bool) apply_filters('djs_tool_recent', true);
+}
+
 function djs_tool_fav_labels(): string {
     return ' data-fav-add="' . esc_attr__('Remember', 'djs-wallstreet-pro') . '" data-fav-remove="' . esc_attr__('Forget', 'djs-wallstreet-pro') . '"';
 }

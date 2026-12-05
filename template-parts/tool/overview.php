@@ -16,8 +16,12 @@
  *   style  list  = je Bereich ein Kasten mit Linkliste (Aufbau der frueheren, von Hand gepflegten Seite)
  *          tiles = je Bereich eine Flaeche mit Kacheln (Bild oder Icon, Kurztext)
  *          tabs  = wie tiles, aber je Bereich ein Reiter - es steht immer nur ein Bereich da
- *   focus  Slug eines Bereichs: list/tiles zeigen dann nur ihn (Unterbereiche als eigene Kaesten),
- *          tabs oeffnet seinen Reiter
+ *          hub   = Startansicht mit Suche ueber den ganzen Katalog (theme.js, initToolHub), den Listen
+ *                  "Beliebt", "Gemerkt" und "Zuletzt benutzt" und je Bereich einer Karte; die Tools
+ *                  selbst stehen erst in der Ansicht eines Bereichs (focus), dort als dichte Karten
+ *                  mit den Unterbereichen als Filter
+ *   focus  Slug eines Bereichs: list/tiles/hub zeigen dann nur ihn (list/tiles: Unterbereiche als
+ *          eigene Kaesten), tabs oeffnet seinen Reiter
  *   base   Adresse dieser Uebersicht ohne ?tab= (fuer "Alle zeigen" und die Reiter)
  *   intro  Einleitung ueber dem Suchfeld (HTML, bereits bereinigt)
  *   other  Hinweis auf die jeweils andere Uebersicht (Databox bzw. Toolbox) zeigen
@@ -90,6 +94,10 @@ foreach ($boxes as $box) {
         array_push($listed, ...$part["tools"]);
     }
 }
+// Die Startansicht der Darstellung "hub" zeigt keine Tools, sondern die Bereiche
+if ($style === "hub" && !$narrow) {
+    $listed = array_map(static fn(array $area): array => ["title" => $area["name"], "url" => add_query_arg("tab", $area["slug"], $base)], array_values($areas));
+}
 djs_tool_overview_schema($listed, $narrow ? (string) $areas[$focus]["name"] : djs_tool_overview_title($kind), $narrow ? add_query_arg("tab", $focus, $base) : $base);
 
 $counts = [];
@@ -150,6 +158,129 @@ $foot = static function (string $class = "") use ($other, $is_data): void { ?>
             printf(esc_html($is_data ? __("Calculators and generators are in the %s.", "djs-wallstreet-pro") : __("Reference tables are in the %s.", "djs-wallstreet-pro")), $link); ?></p>
     <?php }
 };
+
+/* ---- Hub --------------------------------------------------------------- */
+if ($style === "hub") {
+    $recent  = djs_tool_recent_enabled();
+    $days    = defined("DJS_TOOLS_HITS_DAYS") ? (int) DJS_TOOLS_HITS_DAYS : 30;
+    $by_hits = function_exists("djs_tools_hits_of") && function_exists("djs_tools_hits_enabled") && djs_tools_hits_enabled();
+    $shelf   = ($popular ? ["popular" => _x("Popular", "most viewed tools", "djs-wallstreet-pro")] : [])
+        + ["favs" => __("Remembered", "djs-wallstreet-pro")]
+        + ($recent ? ["recent" => __("Recently used", "djs-wallstreet-pro")] : []);
+    $open    = (string) array_key_first($shelf); ?>
+    <div class="tool-shelf tool-hub" data-tool-overview data-tool-hub<?php echo djs_tool_fav_labels(); ?> data-kind="<?php echo $is_data ? 1 : 0; ?>"
+        data-suggest="<?php echo esc_url(djs_tool_suggest_url()); ?>"<?php echo $recent ? " data-recent" : ""; ?>>
+        <article class="entry entry--page surface-card tool-box tool-shelf__head">
+            <div class="entry__body">
+                <div class="entry-content">
+                    <?php if ($intro !== "") { ?>
+                        <p class="tool-box__intro"><?php echo wp_kses_post($intro); ?></p>
+                    <?php }
+                    if ($narrow && !$only) { ?>
+                        <p class="tool-box__back"><a class="btn btn-primary btn-sm" href="<?php echo esc_url($base); ?>"><?php echo esc_html($is_data ? __("Show all tables", "djs-wallstreet-pro") : __("Show all tools", "djs-wallstreet-pro")); ?></a></p>
+                    <?php } ?>
+
+                    <div class="tool-box__search tool-hub__search">
+                        <label for="tool-box-q"><?php echo esc_html($is_data ? __("Find a table", "djs-wallstreet-pro") : __("Find a tool", "djs-wallstreet-pro")); ?></label>
+                        <input type="text" id="tool-box-q" data-hub-filter autocomplete="off" spellcheck="false" placeholder="<?php echo esc_attr($is_data ? __("Find a table …", "djs-wallstreet-pro") : __("Find a tool …", "djs-wallstreet-pro")); ?>">
+                    </div>
+                    <?php /* Treffer aus dem ganzen Katalog - erst das Skript fuellt und zeigt sie */ ?>
+                    <div class="tool-hub__results" data-hub-results hidden data-loading="<?php esc_attr_e("Loading …", "djs-wallstreet-pro"); ?>"
+                        data-none="<?php esc_attr_e("Nothing matches your search.", "djs-wallstreet-pro"); ?>" data-one="<?php esc_attr_e("hit", "djs-wallstreet-pro"); ?>"
+                        data-many="<?php esc_attr_e("hits", "djs-wallstreet-pro"); ?>" data-of="<?php esc_attr_e("of", "djs-wallstreet-pro"); ?>" data-more="<?php esc_attr_e("Show all", "djs-wallstreet-pro"); ?>">
+                        <p class="tool-hub__status" role="status" aria-live="polite" data-hub-status></p>
+                        <ul class="tool-hub__cards tool-hub__cards--rows" data-hub-list></ul>
+                        <p class="tool-hub__more"><button type="button" class="btn btn-primary btn-sm" data-hub-more hidden></button></p>
+                    </div>
+
+                    <section class="tool-hub__shelf" aria-label="<?php esc_attr_e("Your tools", "djs-wallstreet-pro"); ?>">
+                        <?php /* Die Reiter schaltet das Skript: ohne es steht nur die erste Liste da */ ?>
+                        <div class="tool-hub__tabs" data-hub-tabs hidden>
+                            <?php foreach ($shelf as $name => $label) { ?>
+                                <button type="button" class="btn btn-primary btn-sm tool-hub__tab" data-hub-tab="<?php echo esc_attr($name); ?>" aria-pressed="<?php echo $name === $open ? "true" : "false"; ?>"><?php echo esc_html($label); ?></button>
+                            <?php } ?>
+                        </div>
+                        <?php if ($popular) { ?>
+                            <div class="tool-hub__pane" data-hub-pane="popular">
+                                <ol class="tool-hub__cards">
+                                    <?php foreach ($popular as $tool) {
+                                        /* translators: 1: number of views, 2: number of days */
+                                        $label = sprintf(_n('%1$s view in the last %2$d days', '%1$s views in the last %2$d days', (int) $tool["hits"], "djs-wallstreet-pro"), number_format_i18n((int) $tool["hits"]), $days); ?>
+                                        <li data-tool-item>
+                                            <a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a>
+                                            <span class="tool-hub__meta"><?php echo esc_html($label); ?></span>
+                                        </li>
+                                    <?php } ?>
+                                </ol>
+                            </div>
+                        <?php } ?>
+                        <div class="tool-hub__pane" data-hub-pane="favs"<?php echo $open === "favs" ? "" : " hidden"; ?>>
+                            <div data-tool-favs hidden><ul class="tool-hub__cards"></ul></div>
+                            <p class="tool-hub__none"><?php esc_html_e("Nothing remembered yet. The star on a tool puts it here.", "djs-wallstreet-pro"); ?></p>
+                        </div>
+                        <?php if ($recent) { ?>
+                            <div class="tool-hub__pane" data-hub-pane="recent" hidden>
+                                <div data-hub-recent hidden><ul class="tool-hub__cards"></ul></div>
+                                <p class="tool-hub__none"><?php esc_html_e("Nothing opened yet. The tools you used last appear here.", "djs-wallstreet-pro"); ?></p>
+                            </div>
+                        <?php } ?>
+                    </section>
+                </div>
+            </div>
+        </article>
+
+        <?php if (!$narrow) { /* Startansicht: je Bereich eine Karte mit seinen meistbenutzten Tools */ ?>
+            <section class="tool-area surface-card" aria-labelledby="tool-hub-areas">
+                <h2 class="tool-area__title" id="tool-hub-areas"><?php esc_html_e("Areas", "djs-wallstreet-pro"); ?><span class="tool-box__count"><?php echo count($areas); ?></span></h2>
+                <div class="card-grid card-grid--4 tool-area-grid">
+                    <?php $n = 0;
+                    foreach ($areas as $area) {
+                        // Meistaufgerufene zuerst, dann die mit Haekchen "im Menue zeigen" (usort ist stabil)
+                        $rank = static fn(array $tool): array => [$by_hits ? djs_tools_hits_of($tool) : 0, (int) !empty($tool["in_menu"])];
+                        usort($area["tools"], static fn(array $a, array $b): int => $rank($b) <=> $rank($a));
+                        get_template_part("template-parts/tool/area-card", null, ["area" => $area, "index" => $n++, "limit" => 3, "sorted" => true, "subs" => true, "url" => add_query_arg("tab", $area["slug"], $base)]);
+                    } ?>
+                </div>
+            </section>
+        <?php } else { /* Ein Bereich: seine Tools als dichte Karten, die Unterbereiche als Filter */
+            $area  = $areas[$focus];
+            $parts = $split($area); ?>
+            <section class="tool-area surface-card" id="bereich-<?php echo esc_attr($area["slug"]); ?>" data-tool-group>
+                <h2 class="tool-area__title"><?php echo esc_html($area["name"]); ?><span class="tool-box__count" data-hub-count><?php echo (int) $total; ?></span></h2>
+                <?php if (($area["desc"] ?? "") !== "") { ?>
+                    <p class="tool-area__desc"><?php echo esc_html($area["desc"]); ?></p>
+                <?php }
+                if (count($parts) > 1) { ?>
+                    <div class="tool-hub__chips" data-hub-chips hidden role="group" aria-label="<?php esc_attr_e("Sub-areas", "djs-wallstreet-pro"); ?>">
+                        <button type="button" class="tool-hub__chip" data-hub-sub="*" aria-pressed="true"><?php esc_html_e("All", "djs-wallstreet-pro"); ?> <span><?php echo (int) $total; ?></span></button>
+                        <?php foreach ($parts as $part) { ?>
+                            <button type="button" class="tool-hub__chip" data-hub-sub="<?php echo esc_attr($part["slug"]); ?>" aria-pressed="false"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?> <span><?php echo count($part["tools"]); ?></span></button>
+                        <?php } ?>
+                    </div>
+                <?php } ?>
+                <ul class="tool-hub__cards" data-hub-cards>
+                    <?php foreach ($parts as $part) {
+                        foreach ($part["tools"] as $tool) {
+                            $meta = implode(" · ", array_filter([$part["name"], djs_tool_link_host((string) $tool["url"])])); ?>
+                            <li data-tool-item data-sub="<?php echo esc_attr($part["slug"]); ?>">
+                                <a href="<?php echo esc_url($tool["url"]); ?>"><?php echo esc_html($tool["title"]); ?></a>
+                                <?php if ($tool["text"] !== "") { ?>
+                                    <span class="tool-hub__text"><?php echo esc_html($tool["text"]); ?></span>
+                                <?php }
+                                if ($meta !== "") { ?>
+                                    <span class="tool-hub__meta"><?php echo esc_html($meta); ?></span>
+                                <?php } ?>
+                            </li>
+                        <?php }
+                    } ?>
+                </ul>
+            </section>
+        <?php } ?>
+
+        <?php $foot(" tool-shelf__note surface-card"); ?>
+    </div>
+    <?php return;
+}
 
 /* ---- Liste ------------------------------------------------------------ */
 if ($style === "list") { ?>
