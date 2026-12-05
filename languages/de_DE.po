@@ -2852,3 +2852,11 @@ msgstr "Unterbereiche"
 #: template-parts/tool/overview.php
 msgid "General"
 msgstr "Allgemein"
+
+#: functions/theme/tools.php
+msgid "Tools"
+msgstr "Tools"
+
+#: functions/theme/tools.php
+msgid "Tables"
+msgstr "Tabellen"
