@@ -10,7 +10,7 @@
        sub-areas show the numbers. A page template with ?tab= keeps a heading: the centred
        section heading of the theme
     3. Tools (hub): the start view has no heading "Areas" any more - the breadcrumbs name
-       it (Start > Toolbox > Areas)
+       it with the number of areas (Start > Toolbox > Areas (14))
 
 #### Version 3.21.4:
 

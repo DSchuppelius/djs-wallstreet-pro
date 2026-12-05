@@ -159,9 +159,10 @@ add_filter('djs_breadcrumb_trail', static function (array $trail): array {
         if ($area) {
             return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind)), 'url' => djs_tool_archive_url($kind)], ['label' => esc_html($area['name'])]];
         }
-        // Darstellung "hub", Startansicht: sie zeigt die Bereiche - Start > Toolbox > Bereiche
+        // Darstellung "hub", Startansicht: sie zeigt die Bereiche - Start > Toolbox > Bereiche (14)
         if (djs_tool_style('overview') === 'hub') {
-            return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind)), 'url' => djs_tool_archive_url($kind)], ['label' => esc_html__('Areas', 'djs-wallstreet-pro')]];
+            $count = count(djs_tools_by_area(djs_tools_of_kind(djs_tools_catalog(), $kind)));
+            return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind)), 'url' => djs_tool_archive_url($kind)], ['label' => esc_html__('Areas', 'djs-wallstreet-pro') . ' (' . esc_html(number_format_i18n($count)) . ')']];
         }
         return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind))]];
     }
