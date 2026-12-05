@@ -2188,6 +2188,35 @@
         color: var(--heading-title);
     }
 
+    /* Ansicht eines Bereichs: je Unterbereich eine Gruppe, die Ueberschrift mit Linie in
+       Themefarbe wie in den Kaesten der Liste (.tool-box__title) */
+    .tool-hub__groups {
+        display: grid;
+        gap: 1.75rem;
+    }
+
+    .tool-hub__group {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    .tool-hub__group[hidden] {
+        display: none;
+    }
+
+    .tool-hub__sub {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        margin: 0;
+        padding-bottom: 0.4rem;
+        border-bottom: 1px solid color-mix(in oklab, var(--color-primary) 55%, transparent);
+        color: var(--heading-title);
+        font-size: 1.1rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
     /* Karte eines Bereichs im Aufbau der Kaesten der Liste (.tool-box__group): blaue Kante
        links, Linie in Themefarbe unter der Ueberschrift */
     /* Die Kante als Schatten: Flaechen im Rahmen (.has-frame .page-shell .surface-card) haben keinen Rand */
