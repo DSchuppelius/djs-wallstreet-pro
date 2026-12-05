@@ -70,7 +70,7 @@ while (have_posts()) {
     // Dialog gibt. <div> statt <aside>: Die Druckansicht der Tools blendet <aside> aus.
     if ($notice) { ?>
         <div class="tool-notice surface-card<?php echo !empty($notice["strict"]) ? " tool-notice--strict" : ""; echo $notice_form === "icon" ? " tool-notice--print" : ""; ?>" role="note">
-            <span class="material-icons tool-notice__icon" aria-hidden="true"><?php echo !empty($notice["strict"]) ? "warning" : "info"; ?></span>
+            <span class="material-icons tool-notice__icon" aria-hidden="true">error_outline</span>
             <p class="tool-notice__text"><?php $notice_text(); ?></p>
         </div>
     <?php }

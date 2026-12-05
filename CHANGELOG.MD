@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.20.6:
+
+    1. Tools: the notice tile shows the same red outlined sign as the symbol in the corner of
+       a tool (before: blue info sign or yellow warning sign); the unused coloured left
+       border of the tile is removed from the stylesheet
+
 #### Version 3.20.5:
 
     1. Tools: the notice tile below a tool matches the other tiles - symbol as large as the one
