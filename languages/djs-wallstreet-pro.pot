@@ -1979,3 +1979,7 @@ msgstr ""
 #: functions/customizer/childs/customizer-support.php
 msgid "A plain link, e.g. https://www.paypal.com/donate/?hosted_button_id=... - no script of the payment provider is loaded."
 msgstr ""
+
+#: template-parts/tool/single.php
+msgid "Understood"
+msgstr ""

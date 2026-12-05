@@ -941,6 +941,137 @@
         cursor: pointer;
     }
 
+    /*
+     * Dasselbe Glasfenster fuer kurze Meldungen (<dialog class="modal glass-dialog">, z. B. der
+     * Hinweis eines Tools): Titelzeile mit rotem Schliessen-Knopf, Text, Fusszeile mit Knopf -
+     * aufgebaut wie die Einwilligung. Schmaler als sie, weil nur wenige Zeilen darin stehen. Die
+     * Titelzeile ist Griff zum Verschieben (theme.js, initDraggable).
+     *
+     *   .glass-dialog > .glass-dialog__box > .glass-dialog__bar (__title, __close) + __body + __foot
+     */
+    .glass-dialog.modal,
+    .glass-dialog.modal[open] {
+        background-color: transparent;
+    }
+
+    .glass-dialog__box {
+        --drag-x: 0px;
+        --drag-y: 0px;
+        position: fixed;
+        top: 30dvh;
+        left: 50%;
+        width: min(100% - 2rem, 42rem);
+        max-width: none;
+        max-height: calc(100dvh - 2rem);
+        padding: 0;
+        overflow: auto;
+        translate: calc(-50% + var(--drag-x)) calc(var(--drag-y) - clamp(0px, 100% + 1rem - 70dvh, 30dvh - 1rem));
+        transform-origin: 50% 0;
+        scale: 0.92;
+        opacity: 0;
+        border: 15px solid var(--glass-window-frame);
+        border-radius: var(--radius-box);
+        background-color: var(--glass-window);
+        background-clip: padding-box;
+        -webkit-backdrop-filter: var(--glass-filter);
+        backdrop-filter: var(--glass-filter);
+        color: var(--color-base-content);
+        box-shadow:
+            -10px 0 13px -7px #000,
+            10px 0 13px -7px #000,
+            0 40px 80px -30px rgb(0 0 0 / 0.8);
+        transition:
+            opacity 0.25s ease,
+            scale 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .glass-dialog.modal[open]>.glass-dialog__box {
+        scale: 1;
+        opacity: 1;
+    }
+
+    .glass-dialog__box.is-dragging {
+        transition: none;
+        user-select: none;
+    }
+
+    .glass-dialog__bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0 1rem 0 1.25rem;
+        border-radius: max(0px, var(--radius-box) - 15px) max(0px, var(--radius-box) - 15px) 0 0;
+        background: var(--glass-window-bar);
+        cursor: move;
+        touch-action: none;
+    }
+
+    .glass-dialog__title {
+        margin: 0;
+        padding: 1.25rem 0;
+        color: var(--primary-text);
+        font-size: 1.5rem;
+        font-weight: 400;
+        line-height: 1.2;
+    }
+
+    .glass-dialog__close {
+        flex: none;
+        margin: 0;
+    }
+
+    .glass-dialog__close button {
+        display: inline-grid;
+        place-items: center;
+        width: 3.125rem;
+        height: 2.1875rem;
+        min-width: 0;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 5px;
+        background: #f00;
+        box-shadow: inset 0 2.65em 0 -1.85em rgb(255 255 255 / 0.15);
+        color: #fff;
+        font-size: 1.4rem;
+        cursor: pointer;
+    }
+
+    .glass-dialog__close button:hover {
+        background: #d00;
+    }
+
+    .glass-dialog__close .material-icons {
+        font-size: 1em;
+        font-weight: 900;
+    }
+
+    .glass-dialog__body {
+        padding: 1.25rem;
+        font-size: 1rem;
+        line-height: 1.45;
+    }
+
+    .glass-dialog__body > :first-child {
+        margin-top: 0;
+    }
+
+    .glass-dialog__body > :last-child {
+        margin-bottom: 0;
+    }
+
+    .glass-dialog__foot {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.625rem;
+        margin: 0;
+        padding: 1.0625rem 1.25rem;
+        border-radius: 0 0 max(0px, var(--radius-box) - 15px) max(0px, var(--radius-box) - 15px);
+        background: var(--glass-window-bar);
+    }
+
     /* Abstaende wie bisher: Band unter dem Schliessen-Knopf, Button mit Luft darunter */
     .site-search__form {
         display: flex;

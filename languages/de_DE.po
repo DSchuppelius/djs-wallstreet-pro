@@ -2804,3 +2804,7 @@ msgstr "Knopf %d: Adresse"
 #: functions/customizer/childs/customizer-support.php
 msgid "A plain link, e.g. https://www.paypal.com/donate/?hosted_button_id=... - no script of the payment provider is loaded."
 msgstr "Ein einfacher Link, z. B. https://www.paypal.com/donate/?hosted_button_id=... – es wird kein Skript des Zahlungsanbieters geladen."
+
+#: template-parts/tool/single.php
+msgid "Understood"
+msgstr "Verstanden"

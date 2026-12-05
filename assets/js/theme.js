@@ -1297,6 +1297,7 @@
     const DRAGGABLE = [
         ["#script_fullscreen", ".title_row"], // Einwilligung (DJS-Extensions)
         [".site-search__box", null], // Vollbild-Suche: das ganze Fenster ausser Eingaben
+        [".glass-dialog__box", ".glass-dialog__bar"], // Meldungen (z. B. Hinweis eines Tools)
     ];
 
     function initDraggable() {
