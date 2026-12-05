@@ -1198,6 +1198,9 @@
                 });
                 tabs.hidden = buttons.length < 2;
             }
+            // Ohne "Beliebt" haelt das Template die Ablage zurueck, bis das Skript sie fuellen kann
+            const shelf = root.querySelector("[data-hub-shelf]");
+            if (shelf) shelf.hidden = false;
 
             /* Zuletzt benutzt */
             const recentBox = root.querySelector("[data-hub-recent]");
@@ -1344,6 +1347,9 @@
                     groups[0].parentElement.classList.toggle("is-single", sub !== "*");
                 });
                 chips.hidden = false;
+                // Seite eines Unterbereichs: dessen Feld ist vorgewaehlt
+                const open = chips.dataset.hubOpen;
+                if (open) buttons.find((button) => button.dataset.hubSub === open)?.click();
             }
         });
     }
