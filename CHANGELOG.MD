@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.21.3:
+
+    1. Tools (hub): the fields of the sub-areas in the view of an area look like the tabs
+       above (dark fields, the chosen one with a border in the theme colour)
+
 #### Version 3.21.2:
 
     1. Tools (hub): the tabs "Popular / Remembered / Recently used" look like the tabs of the
