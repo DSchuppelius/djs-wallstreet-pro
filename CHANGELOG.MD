@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.21.1:
+
+    1. Tools (hub): in the view of an area the tools are grouped by sub-area, each group
+       with its own heading and number of tools; the fields above still show one sub-area
+       only
+
 #### Version 3.21.0:
 
     1. Tools: new layout "hub" for toolbox and databox (Toolbox > Settings, needs Post-Types

@@ -19,7 +19,7 @@
  *          hub   = Startansicht mit Suche ueber den ganzen Katalog (theme.js, initToolHub), den Listen
  *                  "Beliebt", "Gemerkt" und "Zuletzt benutzt" und je Bereich einer Karte; die Tools
  *                  selbst stehen erst in der Ansicht eines Bereichs (focus), dort als dichte Karten
- *                  mit den Unterbereichen als Filter
+ *                  je Unterbereich, mit den Unterbereichen als Filter
  *   focus  Slug eines Bereichs: list/tiles/hub zeigen dann nur ihn (list/tiles: Unterbereiche als
  *          eigene Kaesten), tabs oeffnet seinen Reiter
  *   base   Adresse dieser Uebersicht ohne ?tab= (fuer "Alle zeigen" und die Reiter)
@@ -243,7 +243,7 @@ if ($style === "hub") {
                     } ?>
                 </div>
             </section>
-        <?php } else { /* Ein Bereich: seine Tools als dichte Karten, die Unterbereiche als Filter */
+        <?php } else { /* Ein Bereich: seine Tools als dichte Karten, nach Unterbereichen gruppiert; die Felder darueber zeigen nur einen davon */
             $area  = $areas[$focus];
             $parts = $split($area); ?>
             <section class="tool-area surface-card" id="bereich-<?php echo esc_attr($area["slug"]); ?>" data-tool-group>
@@ -259,22 +259,30 @@ if ($style === "hub") {
                         <?php } ?>
                     </div>
                 <?php } ?>
-                <ul class="tool-hub__cards" data-hub-cards>
-                    <?php foreach ($parts as $part) {
-                        foreach ($part["tools"] as $tool) {
-                            $meta = implode(" · ", array_filter([$part["name"], djs_tool_link_host((string) $tool["url"])])); ?>
-                            <li data-tool-item data-sub="<?php echo esc_attr($part["slug"]); ?>">
-                                <a href="<?php echo esc_url($tool["url"]); ?>"><?php echo esc_html($tool["title"]); ?></a>
-                                <?php if ($tool["text"] !== "") { ?>
-                                    <span class="tool-hub__text"><?php echo esc_html($tool["text"]); ?></span>
-                                <?php }
-                                if ($meta !== "") { ?>
-                                    <span class="tool-hub__meta"><?php echo esc_html($meta); ?></span>
+                <?php /* Je Unterbereich eine Gruppe mit Ueberschrift - bei nur einer Gruppe ohne */ ?>
+                <div class="tool-hub__groups" data-hub-cards>
+                    <?php foreach ($parts as $part) { ?>
+                        <section class="tool-hub__group" data-hub-group="<?php echo esc_attr($part["slug"]); ?>">
+                            <?php if (count($parts) > 1) { ?>
+                                <h3 class="tool-hub__sub"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?><span class="tool-box__count"><?php echo count($part["tools"]); ?></span></h3>
+                            <?php } ?>
+                            <ul class="tool-hub__cards">
+                                <?php foreach ($part["tools"] as $tool) {
+                                    $host = djs_tool_link_host((string) $tool["url"]); ?>
+                                    <li data-tool-item>
+                                        <a href="<?php echo esc_url($tool["url"]); ?>"><?php echo esc_html($tool["title"]); ?></a>
+                                        <?php if ($tool["text"] !== "") { ?>
+                                            <span class="tool-hub__text"><?php echo esc_html($tool["text"]); ?></span>
+                                        <?php }
+                                        if ($host !== "") { ?>
+                                            <span class="tool-hub__meta"><?php echo esc_html($host); ?></span>
+                                        <?php } ?>
+                                    </li>
                                 <?php } ?>
-                            </li>
-                        <?php }
-                    } ?>
-                </ul>
+                            </ul>
+                        </section>
+                    <?php } ?>
+                </div>
             </section>
         <?php } ?>
 
