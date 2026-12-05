@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.20.1:
+
+    1. Tools: the dialog of the notice "without guarantee" is the standard window of the theme
+       now, like consent and search - glass frame, title bar with the red close button, text,
+       footer bar with the button "Understood"; it can be moved by its title bar
+    2. Tools: the red symbol in the corner of a tool belongs to the family of the buttons for
+       cookies and accessibility in the header - a small dark box with a glossy red button
+    3. New reusable window for short messages: <dialog class="modal glass-dialog"> with
+       .glass-dialog__box, __bar (__title, __close), __body and __foot
+
 #### Version 3.20.0:
 
     1. Support section (donations): a small tile with a title, a sentence and up to three

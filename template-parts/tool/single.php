@@ -43,16 +43,18 @@ while (have_posts()) {
     $notice      = function_exists("djs_tool_notice") ? djs_tool_notice($tool_id) : [];
     $notice_form = $notice ? (string) ($notice["style"] ?? "tile") : "";
     $notice_icon = in_array($notice_form, ["icon", "both"], true);
-    $notice_text = static function () use ($notice): void { ?>
-        <strong><?php echo esc_html((string) $notice["label"]); ?></strong> <?php
+    $notice_name = $notice ? rtrim((string) $notice["label"], ":") : "";
+    // $label: mit dem fett gesetzten "Hinweis:" davor (Kachel) - im Dialog steht er in der Titelzeile
+    $notice_text = static function (bool $label = true) use ($notice): void {
+        if ($label) { ?><strong><?php echo esc_html((string) $notice["label"]); ?></strong> <?php }
         echo wp_kses_post((string) $notice["text"]);
         if (!empty($notice["url"])) { ?> <a href="<?php echo esc_url((string) $notice["url"]); ?>"><?php echo esc_html((string) $notice["link"]); ?></a><?php }
     };
 
     // "Merken" steht als Abschlusszeile in der Kachel des Tools (nicht lose zwischen den Kacheln)
-    get_template_part("template-parts/content/content", "complete", ["corner" => !$notice_icon ? null : static function () use ($notice): void { ?>
+    get_template_part("template-parts/content/content", "complete", ["corner" => !$notice_icon ? null : static function () use ($notice_name): void { ?>
         <button type="button" class="tool-notice-btn" data-dialog-open="tool-notice-dialog" aria-haspopup="dialog"
-            aria-label="<?php echo esc_attr(rtrim((string) $notice["label"], ":")); ?>" title="<?php echo esc_attr(rtrim((string) $notice["label"], ":")); ?>">
+            aria-label="<?php echo esc_attr($notice_name); ?>" title="<?php echo esc_attr($notice_name); ?>">
             <span class="material-icons" aria-hidden="true">priority_high</span>
         </button>
     <?php }, "footer" => static function (): void { ?>
@@ -72,12 +74,20 @@ while (have_posts()) {
             <p class="tool-notice__text"><?php $notice_text(); ?></p>
         </div>
     <?php }
-    if ($notice_icon) { ?>
-        <dialog id="tool-notice-dialog" class="modal tool-notice-dialog" aria-label="<?php echo esc_attr(rtrim((string) $notice["label"], ":")); ?>">
-            <div class="modal-box tool-notice-dialog__box">
-                <p class="tool-notice__text"><?php $notice_text(); ?></p>
-                <form method="dialog" class="tool-notice-dialog__close">
-                    <button class="btn btn-primary btn-sm"><?php esc_html_e("Close", "djs-wallstreet-pro"); ?></button>
+    if ($notice_icon) { /* Fenster wie Einwilligung und Suche: Glasrahmen, Titelzeile mit rotem Schliessen-Knopf, Fusszeile (layout.css, .glass-dialog) */ ?>
+        <dialog id="tool-notice-dialog" class="modal glass-dialog tool-notice-dialog" aria-labelledby="tool-notice-dialog-title">
+            <div class="modal-box glass-dialog__box">
+                <div class="glass-dialog__bar">
+                    <h2 class="glass-dialog__title" id="tool-notice-dialog-title"><?php echo esc_html($notice_name); ?></h2>
+                    <form method="dialog" class="glass-dialog__close">
+                        <button aria-label="<?php esc_attr_e("Close", "djs-wallstreet-pro"); ?>"><span class="material-icons" aria-hidden="true">close</span></button>
+                    </form>
+                </div>
+                <div class="glass-dialog__body">
+                    <p><?php $notice_text(false); ?></p>
+                </div>
+                <form method="dialog" class="glass-dialog__foot">
+                    <button class="btn btn-primary"><?php esc_html_e("Understood", "djs-wallstreet-pro"); ?></button>
                 </form>
             </div>
             <form method="dialog" class="modal-backdrop">
