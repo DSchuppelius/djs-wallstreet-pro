@@ -1815,7 +1815,7 @@
 
     /* Symbol fuer den Hinweis, oeffnet ihn als Dialog. Bewusst dezent: nur das rote Zeichen als
        Kontur, ohne Kaestchen, Glanz oder Hintergrund. Es sitzt in der Ecke oben rechts des
-       Textfelds (nie auf dem Beitragsbild) und schwebt dort: Text laeuft links daran vorbei,
+       Textfelds (nie auf dem Beitragsbild) - in der Kopfzeile, wenn es sie gibt, sonst schwebt es: Text laeuft links daran vorbei,
        alles andere (Rechner, Tabellen, Bilder) beginnt darunter in voller Breite. */
     .tool-notice-btn {
         float: right;
@@ -1836,6 +1836,25 @@
 
     .tool-notice-btn + :not(p, h2, h3, h4, h5, h6, ul, ol, blockquote) {
         clear: right;
+    }
+
+    /* Gibt es die Kopfzeile mit Datum und Kommentaren, steht das Symbol rechts in dieser Zeile
+       (content-complete.php) */
+    .entry__head {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .entry__head > .post-meta {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .entry__head > .tool-notice-btn {
+        flex: none;
+        float: none;
+        margin: -0.25rem -0.25rem -0.25rem 0;
     }
 
     .tool-notice-btn .material-icons {
