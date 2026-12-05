@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.20.5:
+
+    1. Tools: the notice tile below a tool matches the other tiles - symbol as large as the one
+       of the support section, text vertically centred next to it
+
 #### Version 3.20.4:
 
     1. Tools: the symbol for the notice is the red outlined sign again; a dark filling
