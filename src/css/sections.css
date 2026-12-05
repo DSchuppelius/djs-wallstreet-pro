@@ -2126,20 +2126,60 @@
         backdrop-filter: none;
     }
 
-    /* Beliebt / Gemerkt / Zuletzt benutzt: Reiter des Themes (.portfolio-tabs), darunter die
-       Felder der Leisten "Gemerkt" und "Beliebt" (.tool-favs__list) */
+    /* Beliebt / Gemerkt / Zuletzt benutzt: Reiter im Aussehen der Rechner (Treppenrechner,
+       .tp-tab / .bk-tab im Post-Types-Plugin) - dunkle Felder ueber die ganze Breite, der
+       offene mit Rand in Themefarbe. Darunter die Felder der Leisten (.tool-favs__list). */
     .tool-hub__shelf {
         display: grid;
         gap: 0.75rem;
     }
 
-    .tool-hub__tabs.portfolio-tabs {
-        justify-content: flex-start;
-        margin-bottom: 0;
+    .tool-hub__tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
     }
 
-    .tool-hub__tabs .portfolio-tabs__list {
-        justify-content: flex-start;
+    .tool-hub__tab {
+        --tab-idle: rgb(0 0 0 / 0.3);
+        --tab-open: rgb(0 0 0 / 0.55);
+        flex: 1 1 auto;
+        margin: 0;
+        padding: 0.65rem 1rem;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+        border-radius: 0.6rem;
+        background: var(--tab-idle);
+        color: inherit;
+        font: inherit;
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    [data-theme="wallstreet-light"] .tool-hub__tab,
+    :root:not([data-theme]) .tool-hub__tab {
+        --tab-idle: rgb(0 0 0 / 0.05);
+        --tab-open: rgb(0 0 0 / 0.1);
+    }
+
+    .tool-hub__tab[aria-pressed="true"] {
+        border-color: var(--color-primary);
+        background: var(--tab-open);
+        box-shadow: inset 0 0 0 1px var(--color-primary);
+    }
+
+    .tool-hub__tab:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    @media (width <= 30rem) {
+        .tool-hub__tab {
+            flex: 1 1 40%;
+            padding: 0.55rem 0.4rem;
+            font-size: 0.85rem;
+        }
     }
 
     /* Hinweis einer leeren Liste: steht nur da, solange die Liste davor versteckt ist */

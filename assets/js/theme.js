@@ -1191,10 +1191,7 @@
                 tabs.addEventListener("click", (event) => {
                     const button = event.target.closest("[data-hub-tab]");
                     if (!button) return;
-                    buttons.forEach((other) => {
-                        other.setAttribute("aria-pressed", other === button ? "true" : "false");
-                        other.classList.toggle("tab-active", other === button);
-                    });
+                    buttons.forEach((other) => other.setAttribute("aria-pressed", other === button ? "true" : "false"));
                     panes.forEach((pane) => {
                         pane.hidden = pane.dataset.hubPane !== button.dataset.hubTab;
                     });
