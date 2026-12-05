@@ -1,5 +1,23 @@
 ### Versionhistory
 
+#### Version 3.21.0:
+
+    1. Tools: new layout "hub" for toolbox and databox (Toolbox > Settings, needs Post-Types
+       plugin 1.20.0; page template "Tools: hub" works without it) - made for many tools:
+       the start view shows a large search field, the lists "Popular", "Remembered" and
+       "Recently used" and one card per area with its sub-areas and most used tools; the
+       tools themselves are listed in the view of an area as compact cards, the sub-areas
+       filter them
+    2. Tools (hub): the search field searches the whole catalogue (the same list as the
+       suggestions of the header search, fetched on first use) and shows the hits below it,
+       each with area and a star to remember it; arrow keys walk through the hits, Enter
+       opens the first one, Esc clears the field
+    3. Tools (hub): "Recently used" lists the tools opened last - like the remembered tools
+       it is kept in the browser only (localStorage), nothing reaches the server; the filter
+       djs_tool_recent switches it off
+    4. Tools (hub): the view of an area (?tab=...) is its own canonical address, the
+       structured data of the start view lists the areas
+
 #### Version 3.20.9:
 
     1. Tools: if a tool shows the head line with date and comments, the symbol for the notice

@@ -445,7 +445,45 @@
     }
 
     /* ------------------------------------------------------------------
-     * 4b. Vorschlaege unter dem Suchfeld: passende Rechner und Tabellen aus der Toolbox.
+     * 4b. Katalog der Toolbox fuer die Suche (Header-Suche und Uebersicht "hub"): wird einmal
+     *     geholt, sobald jemand eine der beiden Suchen benutzt. Jedes Wort der Eingabe muss in
+     *     Titel, Kurztext, Bereich, Domain oder den Suchbegriffen vorkommen; Treffer im Titel
+     *     stehen oben.
+     * ---------------------------------------------------------------- */
+    let toolCatalog = null;
+    const loadToolCatalog = (url) => {
+        toolCatalog ??= fetch(url, { credentials: "same-origin" })
+            .then((response) => (response.ok ? response.json() : []))
+            .then((items) =>
+                (Array.isArray(items) ? items : []).map((item) => ({
+                    ...item,
+                    title: String(item.t || "").toLowerCase(),
+                    // w: Suchbegriffe des Tools (Synonyme, Abkuerzungen) - nur zum Finden, nie angezeigt
+                    text: [item.t, item.d, item.a, item.s, item.h, item.w].join(" ").toLowerCase(),
+                })),
+            )
+            .catch(() => []);
+        return toolCatalog;
+    };
+
+    // Rang: Titel beginnt mit der Eingabe, ein Titelwort beginnt damit, Titel enthaelt sie, Rest
+    const rankTool = (item, words) => {
+        let score = 0;
+        for (const word of words) {
+            if (!item.text.includes(word)) return -1;
+            const at = item.title.indexOf(word);
+            if (at === 0) score += 8;
+            else if (at > 0 && /[\s\-/(]/.test(item.title[at - 1])) score += 4;
+            else if (at > 0) score += 2;
+        }
+        return score;
+    };
+
+    // Merken (initToolFavorites) fuer Eintraege, die ein anderes Skript erst spaeter erzeugt
+    let toolFavs = null;
+
+    /* ------------------------------------------------------------------
+     * 4c. Vorschlaege unter dem Suchfeld: passende Rechner und Tabellen aus der Toolbox.
      *     Der Katalog wird einmal geholt, sobald jemand die Suche benutzt. Jedes Wort der
      *     Eingabe muss in Titel, Kurztext, Bereich, Domain oder den Suchbegriffen vorkommen; Treffer im Titel
      *     stehen oben. Pfeiltasten waehlen, Enter oeffnet die Auswahl - ohne Auswahl sucht
@@ -453,35 +491,8 @@
      * ---------------------------------------------------------------- */
     function initSearchSuggest() {
         const MAX = 6;
-        let catalog = null;
-
-        const load = (url) => {
-            catalog ??= fetch(url, { credentials: "same-origin" })
-                .then((response) => (response.ok ? response.json() : []))
-                .then((items) =>
-                    (Array.isArray(items) ? items : []).map((item) => ({
-                        ...item,
-                        title: String(item.t || "").toLowerCase(),
-                        // w: Suchbegriffe des Tools (Synonyme, Abkuerzungen) - nur zum Finden, nie angezeigt
-                        text: [item.t, item.d, item.a, item.s, item.h, item.w].join(" ").toLowerCase(),
-                    })),
-                )
-                .catch(() => []);
-            return catalog;
-        };
-
-        // Rang: Titel beginnt mit der Eingabe, ein Titelwort beginnt damit, Titel enthaelt sie, Rest
-        const rank = (item, words) => {
-            let score = 0;
-            for (const word of words) {
-                if (!item.text.includes(word)) return -1;
-                const at = item.title.indexOf(word);
-                if (at === 0) score += 8;
-                else if (at > 0 && /[\s\-/(]/.test(item.title[at - 1])) score += 4;
-                else if (at > 0) score += 2;
-            }
-            return score;
-        };
+        const load = loadToolCatalog;
+        const rank = rankTool;
 
         doc.querySelectorAll("[data-search-suggest]").forEach((box) => {
             const scope = box.closest("form, .site-popover__panel");
@@ -1097,12 +1108,247 @@
             if (row) row.hidden = false;
         });
 
+        toolFavs = {
+            /** Stern fuer einen nachtraeglich erzeugten Eintrag; danach paint() aufrufen */
+            button(url, title, labels) {
+                const button = makeButton(url, title, labels);
+                button.addEventListener("click", () => toggle(url, title));
+                return button;
+            },
+            /** Sterne vergessen, deren Eintrag nicht mehr im Dokument steht */
+            prune() {
+                for (let i = toggles.length - 1; i >= 0; i -= 1) {
+                    if (!toggles[i].button.isConnected) toggles.splice(i, 1);
+                }
+            },
+            paint: () => paint(),
+        };
+
         if (!toggles.length && !boxes.length) return;
         paint();
         window.addEventListener("storage", (event) => {
             if (event.key !== KEY) return;
             favs = read();
             paint();
+        });
+    }
+
+    /* ------------------------------------------------------------------
+     * 10e. Toolbox-/Databox-Uebersicht in der Darstellung "hub" (template-parts/tool/overview.php):
+     *      - Das Suchfeld sucht im ganzen Katalog (derselbe wie fuer die Vorschlaege der
+     *        Header-Suche, erst bei Benutzung geholt) und zeigt die Treffer darunter.
+     *        Pfeiltasten gehen durch die Treffer, Enter oeffnet den ersten, Esc leert das Feld.
+     *      - Reiter "Beliebt / Gemerkt / Zuletzt benutzt".
+     *      - "Zuletzt benutzt": die zuletzt geoeffneten Tools (Adresse und Titel), wie das
+     *        Merken nur im Browser (localStorage) - abschaltbar (Filter djs_tool_recent).
+     *      - Ansicht eines Bereichs: die Unterbereiche filtern die Karten.
+     * ---------------------------------------------------------------- */
+    function initToolHub() {
+        const KEY = "djs-tool-recent";
+        const MAX = 8;
+        const FIRST = 8;
+        const readRecent = () => {
+            try {
+                const list = JSON.parse(storage.get(KEY) || "[]");
+                return Array.isArray(list) ? list.filter((item) => item && typeof item.u === "string" && typeof item.t === "string").slice(0, MAX) : [];
+            } catch (e) {
+                return [];
+            }
+        };
+        const pushRecent = (url, title) => {
+            if (!url || !title) return;
+            storage.set(KEY, JSON.stringify([{ u: url, t: title }, ...readRecent().filter((item) => item.u !== url)].slice(0, MAX)));
+        };
+        const host = (url) => {
+            try {
+                const name = new URL(url, window.location.href).hostname;
+                return name === window.location.hostname ? "" : name.replace(/^www\./, "");
+            } catch (e) {
+                return "";
+            }
+        };
+        const node = (tag, className, text) => {
+            const el = doc.createElement(tag);
+            if (className) el.className = className;
+            if (text) el.textContent = text;
+            return el;
+        };
+
+        // Einzelnes Tool: der Aufruf selbst zaehlt als "benutzt"
+        const single = doc.querySelector("[data-tool-fav][data-recent]");
+        if (single) pushRecent(single.dataset.url, single.dataset.title);
+
+        doc.querySelectorAll("[data-tool-hub]").forEach((root) => {
+            const labels = { add: root.dataset.favAdd || "", remove: root.dataset.favRemove || "" };
+            const withRecent = root.hasAttribute("data-recent");
+
+            /* Reiter ueber den Listen */
+            const tabs = root.querySelector("[data-hub-tabs]");
+            const panes = Array.from(root.querySelectorAll("[data-hub-pane]"));
+            if (tabs) {
+                const buttons = Array.from(tabs.querySelectorAll("[data-hub-tab]"));
+                tabs.addEventListener("click", (event) => {
+                    const button = event.target.closest("[data-hub-tab]");
+                    if (!button) return;
+                    buttons.forEach((other) => {
+                        other.setAttribute("aria-pressed", other === button ? "true" : "false");
+                        other.classList.toggle("tab-active", other === button);
+                    });
+                    panes.forEach((pane) => {
+                        pane.hidden = pane.dataset.hubPane !== button.dataset.hubTab;
+                    });
+                });
+                tabs.hidden = buttons.length < 2;
+            }
+
+            /* Zuletzt benutzt */
+            const recentBox = root.querySelector("[data-hub-recent]");
+            const paintRecent = () => {
+                if (!recentBox) return;
+                const list = readRecent();
+                recentBox.querySelector("ul").replaceChildren(
+                    ...list.map((item) => {
+                        const row = node("li");
+                        const link = node("a", "", item.t);
+                        link.href = item.u;
+                        row.append(link);
+                        const from = host(item.u);
+                        if (from) row.append(node("span", "tool-box__host", from));
+                        return row;
+                    }),
+                );
+                recentBox.hidden = !list.length;
+            };
+            if (withRecent) {
+                root.addEventListener("click", (event) => {
+                    const link = event.target.closest(":is(.tool-hub__cards, .tool-favs__list, .tool-area-card__list) a[href]");
+                    if (link) pushRecent(link.href, link.textContent.trim());
+                });
+                paintRecent();
+                // Zurueck aus einem Tool: die Liste zeigt es dann schon
+                window.addEventListener("pageshow", paintRecent);
+            }
+
+            /* Suche im ganzen Katalog */
+            const field = root.querySelector("[data-hub-filter]");
+            const box = root.querySelector("[data-hub-results]");
+            const url = root.dataset.suggest;
+            if (field && box && url) {
+                const status = box.querySelector("[data-hub-status]");
+                const list = box.querySelector("[data-hub-list]");
+                const more = box.querySelector("[data-hub-more]");
+                const kind = Number(root.dataset.kind) || 0;
+                const text = box.dataset;
+                let limit = FIRST;
+                let serial = 0;
+                let loaded = false;
+
+                const close = () => {
+                    serial += 1;
+                    box.hidden = true;
+                    list.replaceChildren();
+                };
+                const render = (hits) => {
+                    const shown = hits.slice(0, limit);
+                    toolFavs?.prune();
+                    list.replaceChildren(
+                        ...shown.map((item) => {
+                            const row = node("li");
+                            const link = node("a", "", item.t);
+                            link.href = item.u;
+                            row.append(link);
+                            if (item.d) row.append(node("span", "tool-hub__text", item.d));
+                            row.append(node("span", "tool-hub__meta", [item.a, item.s, item.h].filter(Boolean).join(" · ")));
+                            const star = toolFavs?.button(item.u, item.t, labels);
+                            if (star) row.append(star);
+                            return row;
+                        }),
+                    );
+                    toolFavs?.paint();
+                    status.textContent = !hits.length
+                        ? text.none
+                        : (shown.length < hits.length ? shown.length + " " + text.of + " " : "") + hits.length + " " + (hits.length === 1 ? text.one : text.many);
+                    more.hidden = shown.length >= hits.length;
+                    more.textContent = text.more + " (" + hits.length + ")";
+                };
+                const update = () => {
+                    const words = field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+                    if (words.join("").length < 2) {
+                        close();
+                        return;
+                    }
+                    const run = ++serial;
+                    box.hidden = false;
+                    if (!loaded) status.textContent = text.loading;
+                    loadToolCatalog(url).then((items) => {
+                        loaded = true;
+                        // Eine aeltere Antwort darf eine neuere Eingabe nicht ueberschreiben
+                        if (run !== serial) return;
+                        const hits = [];
+                        items.forEach((item, order) => {
+                            if ((Number(item.k) || 0) !== kind) return;
+                            const score = rankTool(item, words);
+                            if (score >= 0) hits.push({ item, score, order });
+                        });
+                        hits.sort((a, b) => b.score - a.score || a.order - b.order);
+                        render(hits.map((hit) => hit.item));
+                    });
+                };
+                const links = () => Array.from(list.querySelectorAll("li > a"));
+
+                field.addEventListener("focus", () => loadToolCatalog(url), { once: true });
+                field.addEventListener("input", () => {
+                    limit = FIRST;
+                    update();
+                });
+                field.addEventListener("keydown", (event) => {
+                    if (event.key === "Escape" && field.value) {
+                        field.value = "";
+                        close();
+                    } else if (!box.hidden && (event.key === "ArrowDown" || event.key === "Enter")) {
+                        const first = links()[0];
+                        if (!first) return;
+                        event.preventDefault();
+                        if (event.key === "Enter") first.click();
+                        else first.focus();
+                    }
+                });
+                list.addEventListener("keydown", (event) => {
+                    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+                    const all = links();
+                    const at = all.indexOf(event.target.closest("a"));
+                    if (at < 0) return;
+                    event.preventDefault();
+                    (all[at + (event.key === "ArrowDown" ? 1 : -1)] || (event.key === "ArrowUp" ? field : all[at])).focus();
+                });
+                more.addEventListener("click", () => {
+                    limit = Infinity;
+                    update();
+                });
+                // Der Browser kann die Eingabe wiederherstellen (Zurueck, Neuladen)
+                if (field.value) update();
+            }
+
+            /* Ansicht eines Bereichs: Unterbereiche als Filter */
+            const chips = root.querySelector("[data-hub-chips]");
+            const cards = Array.from(root.querySelectorAll("[data-hub-cards] > [data-tool-item]"));
+            if (chips && cards.length) {
+                const count = root.querySelector("[data-hub-count]");
+                const buttons = Array.from(chips.querySelectorAll("[data-hub-sub]"));
+                chips.addEventListener("click", (event) => {
+                    const button = event.target.closest("[data-hub-sub]");
+                    if (!button) return;
+                    const sub = button.dataset.hubSub;
+                    let shown = 0;
+                    buttons.forEach((other) => other.setAttribute("aria-pressed", other === button ? "true" : "false"));
+                    cards.forEach((card) => {
+                        card.hidden = sub !== "*" && card.dataset.sub !== sub;
+                        if (!card.hidden) shown += 1;
+                    });
+                    if (count) count.textContent = String(shown);
+                });
+                chips.hidden = false;
+            }
         });
     }
 
@@ -1553,6 +1799,7 @@
         initTabs();
         initToolFilter();
         initToolFavorites();
+        initToolHub();
         initTableTools();
         initDismiss();
         initDialogButtons();

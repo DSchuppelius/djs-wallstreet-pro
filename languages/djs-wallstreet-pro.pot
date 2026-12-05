@@ -1771,7 +1771,7 @@ msgid "Toolbox on this page"
 msgstr ""
 
 #: functions/theme/tools.php
-msgid "Applies to the page templates \"Tools: list\", \"Tools: tiles\" and \"Tools: tabs\"."
+msgid "Applies to the page templates \"Tools: list\", \"Tools: tiles\", \"Tools: tabs\" and \"Tools: hub\"."
 msgstr ""
 
 #: functions/theme/tools.php
@@ -1982,4 +1982,48 @@ msgstr ""
 
 #: template-parts/tool/single.php
 msgid "Understood"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Tools: hub"
+msgstr ""
+
+#: template-parts/tool/overview.php
+msgid "Recently used"
+msgstr ""
+
+#: template-parts/tool/overview.php
+msgid "Your tools"
+msgstr ""
+
+#: template-parts/tool/overview.php
+msgid "Loading …"
+msgstr ""
+
+#: template-parts/tool/overview.php
+msgid "hit"
+msgstr ""
+
+#: template-parts/tool/overview.php
+msgid "hits"
+msgstr ""
+
+#: template-parts/tool/overview.php
+msgid "Show all"
+msgstr ""
+
+#: template-parts/tool/overview.php
+msgid "Nothing remembered yet. The star on a tool puts it here."
+msgstr ""
+
+#: template-parts/tool/overview.php
+msgid "Nothing opened yet. The tools you used last appear here."
+msgstr ""
+
+#: template-parts/tool/overview.php
+msgid "Sub-areas"
+msgstr ""
+
+#: template-parts/tool/overview.php
+msgid "General"
 msgstr ""

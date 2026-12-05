@@ -10,6 +10,9 @@
  * Karte eines Bereichs (Startseite, Darstellung "areas"): Icon, Name, Anzahl, Beschreibung,
  * die ersten Tools als Links und der Weg zur ganzen Liste. $args: area (Eintrag aus
  * djs_tools_by_area), index (gestaffeltes Einblenden), limit (Anzahl der Links, Standard 4).
+ * Fuer die Uebersicht in der Darstellung "hub": url (Adresse des Bereichs, wenn sie nicht die des
+ * Archivs ist), sorted (die Tools stehen schon in der gewuenschten Reihenfolge), subs (Zeile mit
+ * den Unterbereichen).
  */
 
 $area = $args["area"] ?? [];
@@ -20,7 +23,7 @@ $index = (int) ($args["index"] ?? 0);
 $limit = max(1, (int) ($args["limit"] ?? 4));
 $tools = $area["tools"];
 $kind  = (string) $tools[0]["kind"];
-$url   = djs_tool_archive_url($kind, (string) $area["slug"]);
+$url   = (string) ($args["url"] ?? "") ?: djs_tool_archive_url($kind, (string) $area["slug"]);
 // Das Icon gibt das erste Tool des Bereichs vor, das eines hat
 $icon  = $kind === DJS_TOOL_KIND_DATA ? "table_chart" : "calculate";
 foreach ($tools as $tool) {
@@ -30,11 +33,14 @@ foreach ($tools as $tool) {
     }
 }
 // Tools mit Haekchen "im Menue zeigen" zuerst (usort ist stabil)
-usort($tools, static fn(array $a, array $b): int => (int) !empty($b["in_menu"]) <=> (int) !empty($a["in_menu"]));
+if (empty($args["sorted"])) {
+    usort($tools, static fn(array $a, array $b): int => (int) !empty($b["in_menu"]) <=> (int) !empty($a["in_menu"]));
+}
+$subs  = !empty($args["subs"]) ? array_values((array) ($area["subs"] ?? [])) : [];
 $count = count($tools);
 $shown = array_slice($tools, 0, $limit); ?>
 
-<article class="tool-area-card surface-card reveal" style="--i: <?php echo $index % 8; ?>">
+<article class="tool-area-card<?php echo !empty($args["subs"]) ? " tool-area-card--hub" : ""; ?> surface-card reveal" style="--i: <?php echo $index % 8; ?>">
     <header class="tool-area-card__head">
         <span class="tool-area-card__icon" aria-hidden="true"><span class="material-icons"><?php echo esc_html($icon); ?></span></span>
         <h3 class="tool-area-card__title"><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($area["name"]); ?></a></h3>
@@ -42,6 +48,9 @@ $shown = array_slice($tools, 0, $limit); ?>
     </header>
     <?php if (($area["desc"] ?? "") !== "") { ?>
         <p class="tool-area-card__desc"><?php echo esc_html($area["desc"]); ?></p>
+    <?php } ?>
+    <?php if ($subs) { ?>
+        <p class="tool-area-card__subs"><?php echo esc_html(implode(" · ", array_slice($subs, 0, 4)) . (count($subs) > 4 ? " …" : "")); ?></p>
     <?php } ?>
     <ul class="tool-area-card__list">
         <?php foreach ($shown as $tool) { ?>
