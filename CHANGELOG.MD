@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.21.2:
+
+    1. Tools (hub): the tabs "Popular / Remembered / Recently used" look like the tabs of the
+       calculators (e.g. the stair calculator) - dark fields across the full width, the open
+       one with a border in the theme colour
+
 #### Version 3.21.1:
 
     1. Tools (hub): in the view of an area the tools are grouped by sub-area, each group

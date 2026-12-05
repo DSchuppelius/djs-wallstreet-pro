@@ -195,12 +195,10 @@ if ($style === "hub") {
 
                     <section class="tool-hub__shelf" aria-label="<?php esc_attr_e("Your tools", "djs-wallstreet-pro"); ?>">
                         <?php /* Die Reiter schaltet das Skript: ohne es steht nur die erste Liste da */ ?>
-                        <div class="portfolio-tabs tool-hub__tabs" data-hub-tabs hidden>
-                            <div class="portfolio-tabs__list">
-                                <?php foreach ($shelf as $name => $label) { ?>
-                                    <button type="button" class="btn btn-primary portfolio-tab<?php echo $name === $open ? " tab-active" : ""; ?>" data-hub-tab="<?php echo esc_attr($name); ?>" aria-pressed="<?php echo $name === $open ? "true" : "false"; ?>"><?php echo esc_html($label); ?></button>
-                                <?php } ?>
-                            </div>
+                        <div class="tool-hub__tabs" data-hub-tabs hidden>
+                            <?php foreach ($shelf as $name => $label) { ?>
+                                <button type="button" class="tool-hub__tab" data-hub-tab="<?php echo esc_attr($name); ?>" aria-pressed="<?php echo $name === $open ? "true" : "false"; ?>"><?php echo esc_html($label); ?></button>
+                            <?php } ?>
                         </div>
                         <?php if ($popular) { ?>
                             <?php /* dieselben Felder wie die Leisten "Beliebt" und "Gemerkt" der anderen Darstellungen */ ?>
