@@ -2754,3 +2754,53 @@ msgstr "Beiträge von %s"
 #: template-parts/global/header/topbar.php
 msgid "Contact and social networks"
 msgstr "Kontakt und soziale Netzwerke"
+
+#: functions/theme/support.php
+msgid "Support"
+msgstr "Unterstützung"
+
+#: functions/theme/support.php
+msgid "Do you like my work, or did a tool save you some time? I would be happy about a small thank-you."
+msgstr "Gefällt Ihnen meine Arbeit oder hat Ihnen ein Werkzeug Zeit gespart? Über ein kleines Dankeschön freue ich mich."
+
+#: functions/customizer/childs/customizer-support.php
+msgid "Support (donations)"
+msgstr "Unterstützung (Spenden)"
+
+#: functions/customizer/childs/customizer-support.php
+msgid "A small section with a sentence and up to three buttons, e.g. PayPal or a wish list. It only appears once it is enabled and at least one button has a label and an address. Elsewhere - a sidebar widget, a page - the shortcode [djs_support] shows it."
+msgstr "Ein kleiner Abschnitt mit einem Satz und bis zu drei Knöpfen, z. B. PayPal oder eine Wunschliste. Er erscheint erst, wenn er eingeschaltet ist und mindestens ein Knopf Beschriftung und Adresse hat. An anderer Stelle – Sidebar-Widget, Seite – zeigt ihn der Shortcode [djs_support]."
+
+#: functions/customizer/childs/customizer-support.php
+msgid "Enable the support section"
+msgstr "Abschnitt „Unterstützung“ einschalten"
+
+#: functions/customizer/childs/customizer-support.php
+msgid "Show below every single tool"
+msgstr "Unter jedem einzelnen Tool zeigen"
+
+#: functions/customizer/childs/customizer-support.php
+msgid "Show below every single post"
+msgstr "Unter jedem einzelnen Beitrag zeigen"
+
+#: functions/customizer/childs/customizer-support.php
+msgid "Empty: \"Support\"."
+msgstr "Leer: „Unterstützung“."
+
+#: functions/customizer/childs/customizer-support.php
+msgid "Empty: a default sentence."
+msgstr "Leer: ein Standardsatz."
+
+#: functions/customizer/childs/customizer-support.php
+#, php-format
+msgid "Button %d: label"
+msgstr "Knopf %d: Beschriftung"
+
+#: functions/customizer/childs/customizer-support.php
+#, php-format
+msgid "Button %d: address"
+msgstr "Knopf %d: Adresse"
+
+#: functions/customizer/childs/customizer-support.php
+msgid "A plain link, e.g. https://www.paypal.com/donate/?hosted_button_id=... - no script of the payment provider is loaded."
+msgstr "Ein einfacher Link, z. B. https://www.paypal.com/donate/?hosted_button_id=... – es wird kein Skript des Zahlungsanbieters geladen."

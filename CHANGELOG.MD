@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.20.0:
+
+    1. Support section (donations): a small tile with a title, a sentence and up to three
+       buttons, e.g. PayPal or a wish list. Customizer > Global options > Support (donations);
+       off until it is enabled and at least one button has a label and an address
+    2. Shown below every single tool (after "More from ...") and, if wanted, below every single
+       post; anywhere else with the shortcode [djs_support], e.g. in a sidebar widget
+    3. Plain links only - no script of a payment provider is loaded, so nothing is sent to
+       third parties before a visitor clicks. Not printed
+
 #### Version 3.19.0:
 
     1. Tools: notice "without guarantee" (post-types plugin from 1.19.0) as a tile of its own

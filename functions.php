@@ -75,6 +75,7 @@ $djs_dateien = [
     'theme/layout',
     'theme/posttypes',
     'theme/tools',
+    'theme/support',
     'scripts/scripts',
     'scripts/custom_style',
     'font/font',
@@ -107,6 +108,7 @@ if (is_admin() || is_customize_preview()) {
         'customizer/childs/customizer-social',
         'customizer/childs/customizer-template',
         'customizer/childs/customizer-copyright',
+        'customizer/childs/customizer-support',
         'customizer/childs/customizer-typography',
         'customizer/childs/customizer-theme_style',
         'customizer/single-blog-options'

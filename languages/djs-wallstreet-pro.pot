@@ -1929,3 +1929,53 @@ msgstr ""
 #: template-parts/global/header/topbar.php
 msgid "Contact and social networks"
 msgstr ""
+
+#: functions/theme/support.php
+msgid "Support"
+msgstr ""
+
+#: functions/theme/support.php
+msgid "Do you like my work, or did a tool save you some time? I would be happy about a small thank-you."
+msgstr ""
+
+#: functions/customizer/childs/customizer-support.php
+msgid "Support (donations)"
+msgstr ""
+
+#: functions/customizer/childs/customizer-support.php
+msgid "A small section with a sentence and up to three buttons, e.g. PayPal or a wish list. It only appears once it is enabled and at least one button has a label and an address. Elsewhere - a sidebar widget, a page - the shortcode [djs_support] shows it."
+msgstr ""
+
+#: functions/customizer/childs/customizer-support.php
+msgid "Enable the support section"
+msgstr ""
+
+#: functions/customizer/childs/customizer-support.php
+msgid "Show below every single tool"
+msgstr ""
+
+#: functions/customizer/childs/customizer-support.php
+msgid "Show below every single post"
+msgstr ""
+
+#: functions/customizer/childs/customizer-support.php
+msgid "Empty: \"Support\"."
+msgstr ""
+
+#: functions/customizer/childs/customizer-support.php
+msgid "Empty: a default sentence."
+msgstr ""
+
+#: functions/customizer/childs/customizer-support.php
+#, php-format
+msgid "Button %d: label"
+msgstr ""
+
+#: functions/customizer/childs/customizer-support.php
+#, php-format
+msgid "Button %d: address"
+msgstr ""
+
+#: functions/customizer/childs/customizer-support.php
+msgid "A plain link, e.g. https://www.paypal.com/donate/?hosted_button_id=... - no script of the payment provider is loaded."
+msgstr ""

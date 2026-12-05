@@ -222,6 +222,19 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             // Front page
             "front_page_data" => "blog",
 
+            // Spenden-Abschnitt (functions/theme/support.php)
+            "support_enabled" => false,
+            "support_on_tools" => true,
+            "support_on_posts" => false,
+            "support_title" => "",
+            "support_text" => "",
+            "support_link1_label" => "",
+            "support_link1_url" => "",
+            "support_link2_label" => "",
+            "support_link2_url" => "",
+            "support_link3_label" => "",
+            "support_link3_url" => "",
+
             // Footer customization
             "footerbar_enabled" => true,
             "footer_link_enabled" => true,
