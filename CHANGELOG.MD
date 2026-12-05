@@ -9,6 +9,8 @@
        the area below has no heading of its own and no number of tools - the fields of the
        sub-areas show the numbers. A page template with ?tab= keeps a heading: the centred
        section heading of the theme
+    3. Tools (hub): the start view has no heading "Areas" any more - the breadcrumbs name
+       it (Start > Toolbox > Areas)
 
 #### Version 3.21.4:
 

@@ -229,8 +229,8 @@ if ($style === "hub") {
         </article>
 
         <?php if (!$narrow) { /* Startansicht: je Bereich eine Karte mit seinen meistbenutzten Tools */ ?>
-            <section class="tool-area surface-card" aria-labelledby="tool-hub-areas">
-                <h2 class="tool-area__title" id="tool-hub-areas"><?php esc_html_e("Areas", "djs-wallstreet-pro"); ?><span class="tool-box__count"><?php echo count($areas); ?></span></h2>
+            <?php /* Ohne Ueberschrift: im Archiv nennen die Brotkruemel die Ansicht (Start > Toolbox > Bereiche) */ ?>
+            <section class="tool-area surface-card" aria-label="<?php esc_attr_e("Areas", "djs-wallstreet-pro"); ?>">
                 <div class="card-grid card-grid--3 tool-area-grid">
                     <?php $n = 0;
                     foreach ($areas as $area) {
