@@ -1,5 +1,18 @@
 ### Versionhistory
 
+#### Version 3.18.9:
+
+    1. Menu: the marking of the current page reaches the top entry again. On a tool only the
+       group directly above it was marked, the area and "Toolbox" were not; on a table of the
+       databox "Databox" was missing. WordPress finds the entries above the current page in
+       the database - the entries of the tool menu do not exist there. A tool that is not
+       shown in the menu marks its group, area and "Toolbox" as well
+    2. Menu: on the overview of a tool area every group of the area was marked as the current
+       page (they share the address of the area). Only the area is marked now
+    3. Menu: on posts and their archives (category, tag, author, date) nothing was marked if
+       the blog is a page with a blog template instead of the posts page of the WordPress
+       settings. That page is marked now, unless another entry already belongs to the page
+
 #### Version 3.18.8:
 
     1. Logged in on medium-width screens: if plugins add many entries to the WordPress toolbar,
