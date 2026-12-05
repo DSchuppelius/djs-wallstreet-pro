@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.20.7:
+
+    1. Tools: the symbol in the corner of a tool has no dark filling any more - only the red
+       outlined sign with a fine shadow
+
 #### Version 3.20.6:
 
     1. Tools: the notice tile shows the same red outlined sign as the symbol in the corner of
