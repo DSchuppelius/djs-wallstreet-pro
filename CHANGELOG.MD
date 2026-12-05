@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.21.7:
+
+    1. Tools: the breadcrumbs on the page of a sub-area name the area above it
+       (Start > Toolbox > Netzwerk > IPv4)
+    2. Tools (hub): the breadcrumbs of the start view also give the number of all tools
+       (Start > Toolbox > Areas (14) · Tools (882))
+
 #### Version 3.21.6:
 
     1. Tools (hub): the page of a sub-area (/netzwerk/ipv4/) opens with its field chosen

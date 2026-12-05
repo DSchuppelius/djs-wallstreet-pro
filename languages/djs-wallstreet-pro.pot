@@ -2027,3 +2027,11 @@ msgstr ""
 #: template-parts/tool/overview.php
 msgid "General"
 msgstr ""
+
+#: functions/theme/tools.php
+msgid "Tools"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Tables"
+msgstr ""

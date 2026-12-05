@@ -145,11 +145,20 @@ add_filter('djs_breadcrumb_trail', static function (array $trail): array {
     }
 
     if (is_tax(TOOL_TAXONOMY)) {
-        return [
-            $trail[0],
-            ['label' => esc_html(djs_tool_overview_title(DJS_TOOL_KIND_TOOL)), 'url' => djs_tool_archive_url()],
-            ['label' => esc_html((string) single_term_title('', false))],
-        ];
+        $out  = [$trail[0], ['label' => esc_html(djs_tool_overview_title(DJS_TOOL_KIND_TOOL)), 'url' => djs_tool_archive_url()]];
+        $term = get_queried_object();
+        // Seite eines Unterbereichs: die Bereiche darueber als Zwischenstufen (Start > Toolbox > Netzwerk > IPv4)
+        if ($term instanceof WP_Term) {
+            foreach (array_reverse(get_ancestors($term->term_id, TOOL_TAXONOMY, 'taxonomy')) as $id) {
+                $parent = get_term((int) $id, TOOL_TAXONOMY);
+                $link   = $parent instanceof WP_Term ? get_term_link($parent) : null;
+                if (is_string($link)) {
+                    $out[] = ['label' => esc_html($parent->name), 'url' => $link];
+                }
+            }
+        }
+        $out[] = ['label' => esc_html((string) single_term_title('', false))];
+        return $out;
     }
 
     if (is_post_type_archive(TOOL_POST_TYPE)) {
@@ -159,10 +168,12 @@ add_filter('djs_breadcrumb_trail', static function (array $trail): array {
         if ($area) {
             return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind)), 'url' => djs_tool_archive_url($kind)], ['label' => esc_html($area['name'])]];
         }
-        // Darstellung "hub", Startansicht: sie zeigt die Bereiche - Start > Toolbox > Bereiche (14)
+        // Darstellung "hub", Startansicht: sie zeigt die Bereiche - Start > Toolbox > Bereiche (14) · Tools (882)
         if (djs_tool_style('overview') === 'hub') {
-            $count = count(djs_tools_by_area(djs_tools_of_kind(djs_tools_catalog(), $kind)));
-            return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind)), 'url' => djs_tool_archive_url($kind)], ['label' => esc_html__('Areas', 'djs-wallstreet-pro') . ' (' . esc_html(number_format_i18n($count)) . ')']];
+            $tools = djs_tools_of_kind(djs_tools_catalog(), $kind);
+            $label = esc_html__('Areas', 'djs-wallstreet-pro') . ' (' . esc_html(number_format_i18n(count(djs_tools_by_area($tools)))) . ') · '
+                . esc_html($kind === DJS_TOOL_KIND_DATA ? __('Tables', 'djs-wallstreet-pro') : __('Tools', 'djs-wallstreet-pro')) . ' (' . esc_html(number_format_i18n(count($tools))) . ')';
+            return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind)), 'url' => djs_tool_archive_url($kind)], ['label' => $label]];
         }
         return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind))]];
     }
