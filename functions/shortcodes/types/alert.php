@@ -62,7 +62,7 @@ tinyMCEPopup.onInit.add(AlertDialog.init, AlertDialog);
             </tr>
             <tr>
                 <td class="lable-all">Title</td>
-                <td><input class="input-medium" placeholder="<?php echo FACEBOOK_URL; ?>" type="text" id="alert_heading"
+                <td><input class="input-medium" placeholder="https://example.com" type="text" id="alert_heading"
                         value="" name="alert_heading"></td>
             </tr>
             <tr>

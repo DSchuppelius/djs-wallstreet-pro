@@ -33,6 +33,21 @@ if (! defined('DJS_CORE_PLUGIN_DIR')) {
     });
 }
 
+// Ohne die Grundklasse des Core-Plugins (DJS_Setup) kann das Theme nicht laden: schon die Klasse
+// der Theme-Einstellungen waere ein fataler Fehler - auch in der Verwaltung, der Hinweis oben
+// kaeme nie an. Dann laedt das Theme nichts weiter; die Verwaltung bleibt bedienbar (Plugin
+// aktivieren), Besucher sehen eine Wartungsmeldung statt eines weissen Bildschirms.
+if (!defined('DJS_CORE_PLUGIN_CLASSES_PATH') || !file_exists(DJS_CORE_PLUGIN_CLASSES_PATH . 'djs_setup.php')) {
+    add_action('template_redirect', static function (): void {
+        wp_die(
+            esc_html__('The DJS-Wallstreet-Pro-Core plugin is required for this theme.', 'djs-wallstreet-pro'),
+            esc_html(get_bloginfo('name')),
+            ['response' => 503]
+        );
+    });
+    return;
+}
+
 if (! defined('DJS_POSTTYPE_PLUGIN_DIR')) {
     add_action('admin_notices', static function () {
         printf(

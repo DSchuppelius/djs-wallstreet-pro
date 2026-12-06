@@ -57,9 +57,10 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
             '--link-color_reduced-15'           => get_rgba_color($link, 0.15, '#303030'),  // 15 %
 
 			/* Input & Border */
-			'--input-base'                      => $current_setup->get('input_base') . 'em',
-			'--input-biggerbase'                => ($current_setup->get('input_base') + 0.2) . 'em',
-			'--input-smallerbase'               => ($current_setup->get('input_base') - 0.1) . 'em',
+			// (float): ein geleertes Feld im Customizer ist "" - damit zu rechnen waere ein fataler Fehler auf jeder Seite
+			'--input-base'                      => (float) $current_setup->get('input_base') . 'em',
+			'--input-biggerbase'                => ((float) $current_setup->get('input_base') + 0.2) . 'em',
+			'--input-smallerbase'               => ((float) $current_setup->get('input_base') - 0.1) . 'em',
 			'--border-base'                     => absint($current_setup->get('border_base'))           . 'px',
 			'--border-bigbase'                  => absint($current_setup->get('border_bigbase'))        . 'px',
 			'--border-smallbase'                => absint($current_setup->get('border_smallbase'))      . 'px',
@@ -111,9 +112,9 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
 
 		$vars += [
 			'--carousel-margin-bottom'          => (80 - $sub_corr) . 'px',
-			'--carousel-margin-bottom-alt'      => (80 - $current_setup->get('contentposition') - $sub_corr) . 'px',
-			'--breadcrumb-bottom'               => $current_setup->get('breadcrumbposition') . 'px',
-			'--title-padding-bottom'            => ($sub_corr + $current_setup->get('breadcrumbposition') - $header_corr) . 'px',
+			'--carousel-margin-bottom-alt'      => (80 - (int) $current_setup->get('contentposition') - $sub_corr) . 'px',
+			'--breadcrumb-bottom'               => (int) $current_setup->get('breadcrumbposition') . 'px',
+			'--title-padding-bottom'            => ($sub_corr + (int) $current_setup->get('breadcrumbposition') - $header_corr) . 'px',
 		];
 
 		/* --------------------------------------------------

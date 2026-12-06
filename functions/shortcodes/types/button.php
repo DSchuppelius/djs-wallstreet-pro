@@ -115,7 +115,7 @@ tinyMCEPopup.onInit.add(BUTTONDialog.init, BUTTONDialog);
 
             <tr>
                 <td class="lable-all">Link</td>
-                <td><input class="input-medium" placeholder="<?php echo FACEBOOK_URL; ?>" type="text" id="button-link"
+                <td><input class="input-medium" placeholder="https://example.com" type="text" id="button-link"
                         value="" name="button-link"></td>
             </tr>
             <tr>

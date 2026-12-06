@@ -124,7 +124,7 @@ function djs_tool_hub_view(): string {
 
 /** Vorbelegter Reiter: ?tab=, sonst auf einer Bereichsseite deren oberster Bereich. */
 function djs_tool_requested_tab(): string {
-    $tab = sanitize_title(wp_unslash($_GET['tab'] ?? ''));
+    $tab = sanitize_title(djs_request_text('tab'));
     if ($tab !== '' || !is_tax(TOOL_TAXONOMY)) {
         return $tab;
     }
@@ -477,7 +477,7 @@ function djs_tool_overview_schema(array $tools, string $name, string $url): void
         'numberOfItems'   => count($items),
         'itemListElement' => $items,
     ];
-    echo '<script type="application/ld+json">' . wp_json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>\n";
+    echo '<script type="application/ld+json">' . wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) . "</script>\n";
 }
 
 /* -------------------------------------------------------------------------

@@ -236,7 +236,7 @@ if ($style === "hub") {
                                         <li><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a></li>
                                     <?php } ?>
                                 </ol>
-                                <?php if (!$fresh) { ?>
+                                <?php if (!$fresh && !$only) { ?>
                                     <p class="tool-hub__all"><a class="tool-area-card__more" href="<?php echo esc_url(add_query_arg("view", "new", $base)); ?>"><?php
                                         /* translators: %s: number of tools */
                                         echo esc_html(sprintf(__("Show the %s newest", "djs-wallstreet-pro"), number_format_i18n(count($newest)))); ?><span class="material-icons" aria-hidden="true">arrow_forward</span></a></p>

@@ -20,7 +20,8 @@ $sent   = false;
 
 /* Spamschutz ohne Captcha und ohne Cookies:
  *  - Lockfeld "contact_note": fuer Menschen unsichtbar, Bots fuellen es aus -> Erfolg vortaeuschen, nichts senden
- *  - signierter Zeitstempel: wer das Formular in unter 3 Sekunden abschickt, ist kein Mensch
+ *  - signierter Zeitstempel: wer das Formular in unter 3 Sekunden abschickt, ist kein Mensch;
+ *    aelter als einen Tag gilt er nicht mehr (sonst liesse sich ein einmal geholter Stempel beliebig lange wiederverwenden)
  *  - hoechstens 5 Nachrichten je 10 Minuten und IP-Adresse (nur als Hash im Transient) */
 $stamp_sign = static fn(string $time): string => wp_hash($time . "|djs-contact");
 $rate_key   = "djs_contact_" . md5(wp_hash((string) ($_SERVER["REMOTE_ADDR"] ?? "")));
@@ -30,11 +31,11 @@ if (isset($_POST["contact_submit"])) {
         $errors["nonce"] = __("Sorry, your nonce did not verify", "djs-wallstreet-pro");
     } else {
         $form = [
-            "first_name" => sanitize_text_field(wp_unslash($_POST["first_name"] ?? "")),
-            "last_name"  => sanitize_text_field(wp_unslash($_POST["last_name"] ?? "")),
-            "email"      => sanitize_email(wp_unslash($_POST["email"] ?? "")),
-            "website"    => esc_url_raw(wp_unslash($_POST["website"] ?? "")),
-            "massage"    => sanitize_textarea_field(wp_unslash($_POST["massage"] ?? "")),
+            "first_name" => sanitize_text_field(djs_request_text("first_name", true)),
+            "last_name"  => sanitize_text_field(djs_request_text("last_name", true)),
+            "email"      => sanitize_email(djs_request_text("email", true)),
+            "website"    => esc_url_raw(djs_request_text("website", true)),
+            "massage"    => sanitize_textarea_field(djs_request_text("massage", true)),
         ];
         if ($form["first_name"] === "") {
             $errors["first_name"] = __("Please enter your first name.", "djs-wallstreet-pro");
@@ -49,9 +50,9 @@ if (isset($_POST["contact_submit"])) {
             $errors["massage"] = __("Please enter a message.", "djs-wallstreet-pro");
         }
 
-        $stamp   = explode("|", sanitize_text_field(wp_unslash($_POST["contact_ts"] ?? "")), 2);
-        $is_bot  = trim((string) wp_unslash($_POST["contact_note"] ?? "")) !== "";
-        $no_time = count($stamp) !== 2 || !hash_equals($stamp_sign($stamp[0]), $stamp[1]) || time() - (int) $stamp[0] < 3;
+        $stamp   = explode("|", sanitize_text_field(djs_request_text("contact_ts", true)), 2);
+        $is_bot  = !empty($_POST["contact_note"]) && (!is_string($_POST["contact_note"]) || trim($_POST["contact_note"]) !== "");
+        $no_time = count($stamp) !== 2 || !hash_equals($stamp_sign($stamp[0]), $stamp[1]) || time() - (int) $stamp[0] < 3 || time() - (int) $stamp[0] > DAY_IN_SECONDS;
         if ($is_bot) {
             $sent = true;
         } elseif (!$errors && ($no_time || (int) get_transient($rate_key) >= 5)) {

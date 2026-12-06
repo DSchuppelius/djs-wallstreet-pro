@@ -27,7 +27,7 @@ while (have_posts()) {
     $page_id = get_the_ID();
     $kind    = get_post_meta($page_id, "_djs_tools_kind", true) === DJS_TOOL_KIND_DATA ? DJS_TOOL_KIND_DATA : DJS_TOOL_KIND_TOOL;
     $area    = (string) get_post_meta($page_id, "_djs_tools_area", true);
-    $tab     = sanitize_title(wp_unslash($_GET["tab"] ?? ""));
+    $tab     = sanitize_title(djs_request_text("tab"));
 
     if (trim(get_the_content()) !== "") {
         get_template_part("template-parts/content/content", "complete");
@@ -38,7 +38,7 @@ while (have_posts()) {
         "kind"  => $kind,
         "style" => (string) ($args["style"] ?? "list"),
         "focus" => $area !== "" ? $area : $tab,
-        "base"  => $area !== "" ? "" : (string) get_permalink($page_id),
+        "base"  => (string) get_permalink($page_id),
         "only"  => $area !== "",
     ]);
 }

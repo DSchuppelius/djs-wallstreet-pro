@@ -22,8 +22,8 @@ $columns = match (true) {
 };
 $per_page    = (int) $pt->get("portfolio_numbers_on_templates");
 $page_param  = "portfolio_seite";
-$curpage     = max(1, (int) ($_GET[$page_param] ?? 1));
-$tab         = sanitize_title(wp_unslash($_GET["tab"] ?? ($_GET["div"] ?? "")));
+$curpage     = max(1, (int) djs_request_text($page_param));
+$tab         = sanitize_title(djs_request_text("tab") ?: djs_request_text("div"));
 $terms       = get_terms(["taxonomy" => PORTFOLIO_TAXONOMY, "hide_empty" => true, "orderby" => "id"]);
 $terms       = is_wp_error($terms) ? [] : $terms;
 
