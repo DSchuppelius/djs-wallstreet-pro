@@ -1763,10 +1763,10 @@
         text-align: center;
     }
 
-    /* Zaehler an Bereichen und Feldern (.tool-box__count, .tool-favs__hits): Zahl genau in die Mitte: die Zeile wird auf die Hoehe der Ziffern gestutzt und der Rest als
-       Innenabstand verteilt. Ueber die Zeilenhoehe allein sitzt die Zahl so hoch oder tief, wie die
-       Schrift der Website ihre Ziffern in die Zeile stellt (mit der mitgelieferten gut 1 px zu hoch).
-       Browser ohne text-box behalten die Zeilenhoehe. */
+    /* Zaehler an Bereichen und Feldern (.tool-box__count, .tool-favs__hits): Zahl genau in die
+       Mitte. Ueber die Zeilenhoehe allein sitzt sie so hoch oder tief, wie die Schrift der Website
+       ihre Ziffern in die Zeile stellt (mit der mitgelieferten rund 1 px zu hoch). Darum wird die
+       Zeile auf die Hoehe der Ziffern gestutzt und der Rest als Innenabstand verteilt (text-box). */
     @supports (text-box: trim-both cap alphabetic) {
         .tool-box__count,
         .tool-favs__hits {
@@ -1776,6 +1776,24 @@
             line-height: 1;
             text-box: trim-both cap alphabetic;
             vertical-align: middle;
+        }
+
+        .tool-favs__hits {
+            --count-size: 1.25rem;
+        }
+    }
+
+    /* Browser ohne text-box (Firefox): theme.js misst, wie weit die Ziffern der Schrift neben der
+       Mitte der Zeile liegen (--count-nudge, in em, nach unten positiv); um das Doppelte wird die
+       Zeile kuerzer und der Abstand auf der anderen Seite groesser. Ohne Skript bleibt es bei der Zeilenhoehe. */
+    @supports not (text-box: trim-both cap alphabetic) {
+        .tool-box__count,
+        .tool-favs__hits {
+            --count-size: 1.5rem;
+            --count-shift: calc(var(--count-nudge, 0) * 2em);
+            padding-top: max(0em, var(--count-shift));
+            padding-bottom: max(0em, -1 * var(--count-shift));
+            line-height: calc(var(--count-size) - max(var(--count-shift), -1 * var(--count-shift)));
         }
 
         .tool-favs__hits {

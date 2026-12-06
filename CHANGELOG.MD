@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.21.12:
+
+    1. Tools: the numbers in the round counters sit in the middle in Firefox as well (it has
+       no CSS text-box; the script measures the digits of the site font instead)
+
 #### Version 3.21.11:
 
     1. Tools: the numbers in the round counters (areas, sub-areas, views) sit in the middle -
