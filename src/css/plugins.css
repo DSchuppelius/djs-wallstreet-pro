@@ -1972,3 +1972,88 @@ p.demo_store {
         transition: none;
     }
 }
+
+/* ---------------------------------------------------------------- */
+/*  Telefon                                                         */
+/* ---------------------------------------------------------------- */
+/* Bis 480 px geht jeder Pixel Breite an den Inhalt: Rechner und Tabellen stehen in Rahmen,
+   Flaeche und Formular - zusammen blieben von 390 px nur 290 uebrig. Rahmen und Raender
+   bleiben, werden aber schmaler (rund 40 px mehr Breite). */
+@media (max-width: 30rem) {
+    :root {
+        --post-pad: 0.875rem;
+    }
+
+    .has-frame .page-shell {
+        width: calc(100% - 0.5rem);
+        padding: 0.375rem;
+    }
+
+    .has-frame.has-bigborder .page-shell {
+        border-width: min(var(--bigborder), 6px);
+    }
+
+    /* "Nach oben" verdeckt sonst Knoepfe und Einheiten am rechten Rand */
+    .page_scrollup {
+        right: 0.5rem;
+        width: 2.75rem;
+    }
+
+    .page_scrollup.is-visible {
+        opacity: 0.85;
+    }
+
+    /* Cookie-Knopf: naeher in die Ecke, schmalerer Kasten - er lag ueber dem Textanfang */
+    body > .cookie-control,
+    .admin-bar > .cookie-control {
+        left: 0.25rem;
+        bottom: 0.25rem;
+        padding: 4px;
+    }
+}
+
+/* Finger statt Maus */
+@media (pointer: coarse) {
+    /* iOS zoomt beim Antippen in jedes Feld mit weniger als 16 px Schrift und bleibt danach
+       vergroessert stehen - aeltere Rechner, Suche und Abo-Feld lagen bei 14 bis 15 px */
+    :is(.blog-form-control, .subnetting .input, .search-field, .wp-block-search__input):is(input, select, textarea),
+    .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-email input {
+        font-size: 16px !important;
+    }
+
+    /* Trefferflaechen: kleine Knoepfe bekommen rundum Luft, ohne groesser auszusehen */
+    .tool-notice-btn,
+    .post-meta__comments {
+        position: relative;
+    }
+
+    .tool-notice-btn::after,
+    .post-meta__comments::after {
+        content: "";
+        position: absolute;
+        inset: -0.5rem;
+    }
+
+    .post-meta__comments::after {
+        inset: -0.75rem -0.25rem;
+    }
+
+    .entry-content table .table-sort {
+        min-height: 2.5rem;
+    }
+
+    .entry-content .table-tools__csv {
+        padding: 0.5rem 0.75rem 0.5rem 0.625rem;
+        font-size: 0.8125rem;
+    }
+
+    /* Zeichnungen der Rechner: Ansichten wechseln und Bild speichern */
+    .entry-content .djs-draw__view {
+        min-height: 2.5rem;
+        padding-inline: 0.875rem;
+    }
+
+    .entry-content .djs-draw__save {
+        padding-block: 0.625rem;
+    }
+}
