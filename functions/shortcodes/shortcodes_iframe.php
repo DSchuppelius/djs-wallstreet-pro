@@ -6,76 +6,49 @@
  * Filename     : shortcodes_iframe.php
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
+ *
+ * Inhalt des Fensters "Theme Shortcode" (eigenes Dokument im iframe von TinyMCE). Ausgeliefert
+ * von shortcode_popup.php ueber admin-ajax.php - dort stehen Anmeldung, Nonce und Rechtepruefung.
+ * jQuery und tiny_mce_popup.js kommen aus WordPress.
  */
-// Das Verzeichnis von WordPress: von hier aus nach oben, bis wp-load.php gefunden ist.
-function djs_find_wp_load(string $directory): string {
-    for ($i = 0; $i < 12; $i++) {
-        if (is_file($directory . "/wp-load.php")) {
-            return $directory . "/wp-load.php";
-        }
-        $parent = dirname($directory);
-        if ($parent === $directory) {
-            break;
-        }
-        $directory = $parent;
-    }
-    return "";
-}
-if (!defined("ABSPATH")) {
-    $wp_load = djs_find_wp_load(__DIR__);
-    if ($wp_load === "") {
-        http_response_code(500);
-        exit;
-    }
-    include_once $wp_load;
-}
+defined("ABSPATH") || exit;
 
-// Diese Datei ist direkt ueber ihre URL aufrufbar und bootet dabei WordPress komplett.
-// Ohne Rechtepruefung konnte das jeder ausloesen. Der Dialog dient dem Einfuegen von
-// Shortcodes im Editor - dafuer reicht edit_posts.
-if (!function_exists("current_user_can") || !current_user_can("edit_posts")) {
-    if (function_exists("wp_die")) {
-        wp_die(esc_html__("You are not allowed to access this page.", "djs-wallstreet-pro"), "", ["response" => 403]);
-    }
-    header("HTTP/1.1 403 Forbidden");
-    exit;
-}
+$djs_sc_dir   = get_template_directory_uri() . "/functions/shortcodes";
+$djs_sc_css   = get_template_directory() . "/functions/shortcodes/css/shortcode_tinymce.css";
+$djs_sc_types = djs_shortcode_dialog_types();
 ?>
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html <?php language_attributes(); ?>>
 
 <head>
+    <meta charset="<?php echo esc_attr(get_bloginfo("charset")); ?>">
+    <meta name="robots" content="noindex">
     <title><?php esc_html_e("Insert Shortcode", "djs-wallstreet-pro"); ?></title>
-    <script type="text/javascript" src="<?php echo THEME_ASSETS_PATH_URI;?>/jquery/1.6.1/jquery.js"></script>
-    <script language="javascript" type="text/javascript"
-        src="<?php echo esc_url(home_url()); ?>/wp-includes/js/tinymce/tiny_mce_popup.js"></script>
-    <style type="text/css"
-        src="<?php echo esc_url(home_url()); ?>/wp-includes/js/tinymce/themes/advanced/skins/wp_theme/dialog.css">
-    </style>
-    <link rel="stylesheet" href="css/shortcode_tinymce.css" />
+    <script src="<?php echo esc_url(includes_url("js/jquery/jquery.min.js")); ?>"></script>
+    <script src="<?php echo esc_url(includes_url("js/tinymce/tiny_mce_popup.js")); ?>"></script>
+    <link rel="stylesheet" href="<?php echo esc_url($djs_sc_dir . "/css/shortcode_tinymce.css?ver=" . (string) @filemtime($djs_sc_css)); ?>">
     <script>
-    jQuery(document).ready(function($) {
-        //select shortcode
-        $("#shortcode-select").change(function ramboselect() {
-                var shortcodeSelectVal = "";
-                var shortcodeSelectText = "";
-                $("#shortcode-select option:selected").each(function ramboselect() {
-                    shortcodeSelectVal += $(this).val();
-                    shortcodeSelectText += $(this).text();
-                });
-
-                if (shortcodeSelectVal != 'default') {
-                    $('#selected-shortcode').load('types/' + shortcodeSelectVal + '.php',
-                        function ramboselect() {
-                            $('.shortcode-editor-title').text(shortcodeSelectText + ' Editor');
-                        });
-                } else {
-                    $('#selected-shortcode').text('Select Your Shortcode Above To Get Started').addClass(
-                        'padding-bottom');
-                    $('.shortcode-editor-title').text('Shortcode Editor');
+    jQuery(function($) {
+        var formUrl = <?php echo wp_json_encode(djs_shortcode_dialog_url("__type__")); ?>;
+        var idle = <?php echo wp_json_encode(__("Select your shortcode above to get started", "djs-wallstreet-pro")); ?>;
+        var failed = <?php echo wp_json_encode(__("The form could not be loaded.", "djs-wallstreet-pro")); ?>;
+        var editor = <?php echo wp_json_encode(__("Shortcode Editor", "djs-wallstreet-pro")); ?>;
+        $("#shortcode-select").on("change", function() {
+            var type = $(this).val();
+            var label = $(this).find("option:selected").text().trim();
+            var box = $("#selected-shortcode");
+            if (type === "default") {
+                box.text(idle).addClass("padding-bottom");
+                $(".shortcode-editor-title").text(editor);
+                return;
+            }
+            box.removeClass("padding-bottom").load(formUrl.replace("__type__", encodeURIComponent(type)), function(response, status) {
+                if (status === "error") {
+                    box.text(failed).addClass("padding-bottom");
                 }
-            })
-            .trigger('change');
+                $(".shortcode-editor-title").text(label + " – " + editor);
+            });
+        }).trigger("change");
     });
     </script>
 </head>
@@ -85,31 +58,18 @@ if (!function_exists("current_user_can") || !current_user_can("edit_posts")) {
         <h2 id="shortcode-selector-title"><?php esc_html_e("Shortcode Selector", "djs-wallstreet-pro"); ?></h2>
         <div id="select-shortcode">
             <div id="select-shortcode-inner">
-                <form action="/" method="get" accept-charset="utf-8">
+                <form action="#" method="get" accept-charset="utf-8" onsubmit="return false">
                     <div>
-                        <select name="shortcode-select" id="shortcode-select" size="1">
-                            <option value="default" selected="selected">
-                                <?php esc_html_e("Shortcodes", "djs-wallstreet-pro"); ?></option>
-                            <option value="column"><?php esc_html_e("column", "djs-wallstreet-pro"); ?></option>
-                            <option value="tabs"><?php esc_html_e("Tabs", "djs-wallstreet-pro"); ?></option>
-                            <option value="accordion"><?php esc_html_e("Accordion", "djs-wallstreet-pro"); ?></option>
-                            <option value="alert"><?php esc_html_e("Alert", "djs-wallstreet-pro"); ?></option>
-                            <option value="drop"><?php esc_html_e("Drop-Caps", "djs-wallstreet-pro"); ?></option>
-                            <option value="button"><?php esc_html_e("Button", "djs-wallstreet-pro"); ?></option>
-                            <option value="heading"><?php esc_html_e("Heading", "djs-wallstreet-pro"); ?></option>
-                            <option value="tooltip"><?php esc_html_e("Tool Tip", "djs-wallstreet-pro"); ?></option>
-                            <option value="list"><?php esc_html_e("List", "djs-wallstreet-pro"); ?></option>
-                            <?php // Eintrag ergaenzt: types/gridsystemlayout.php existiert und wird per
-                                    // jQuery nachgeladen, war ueber das Auswahlmenue aber nicht erreichbar.
-                                    // Der Shortcode [gridsystemlayout] selbst ist regulaer registriert. ?>
-                            <option value="gridsystemlayout"><?php esc_html_e("Grid system layout", "djs-wallstreet-pro"); ?></option>
+                        <select name="shortcode-select" id="shortcode-select" size="1" aria-labelledby="shortcode-selector-title">
+                            <option value="default" selected="selected"><?php esc_html_e("Shortcodes", "djs-wallstreet-pro"); ?></option>
+                            <?php foreach ($djs_sc_types as $djs_sc_type => $djs_sc_label) { ?>
+                                <option value="<?php echo esc_attr($djs_sc_type); ?>"><?php echo esc_html($djs_sc_label); ?></option>
+                            <?php } ?>
                         </select>
                     </div>
                 </form>
             </div>
-            <!-- /select-shortcode-inner -->
         </div>
-        <!-- /select-shortcode-wrap -->
         <h2 class="shortcode-editor-title"></h2>
         <div id="shortcode-editor">
             <div id="shortcode-editor-inner" class="clearfix">

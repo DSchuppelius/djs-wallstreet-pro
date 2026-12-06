@@ -16,7 +16,7 @@
  *   style  list  = je Bereich ein Kasten mit Linkliste (Aufbau der frueheren, von Hand gepflegten Seite)
  *          tiles = je Bereich eine Flaeche mit Kacheln (Bild oder Icon, Kurztext)
  *          tabs  = wie tiles, aber je Bereich ein Reiter - es steht immer nur ein Bereich da
- *          hub   = Startansicht mit Suche ueber den ganzen Katalog (theme.js, initToolHub), den Listen
+ *          hub   = Startansicht mit Suche ueber den ganzen Katalog (tools.js, initToolHub), den Listen
  *                  "Beliebt", "Gemerkt" und "Zuletzt benutzt" und je Bereich einer Karte; die Tools
  *                  selbst stehen erst in der Ansicht eines Bereichs (focus), dort als dichte Karten
  *                  je Unterbereich, mit den Unterbereichen als Filter
@@ -27,15 +27,16 @@
  *   other  Hinweis auf die jeweils andere Uebersicht (Databox bzw. Toolbox) zeigen
  *   only   es gibt hier nur den Bereich aus "focus" (Seite fuer einen Bereich): kein "Alle zeigen"
  *
- * Das Suchfeld filtert im Browser (theme.js, initToolFilter) ueber Titel, Kurztext, Bereich und
+ * Das Suchfeld filtert im Browser (tools.js, initToolFilter) ueber Titel, Kurztext, Bereich und
  * die Suchbegriffe des Tools (data-search). Ebenfalls im Browser: der Stern
- * an jedem Eintrag und die Leiste "Gemerkt" unter dem Suchfeld (theme.js, initToolFavorites).
+ * an jedem Eintrag und die Leiste "Gemerkt" unter dem Suchfeld (tools.js, initToolFavorites).
  * Darunter die Leiste "Beliebt" mit den meistaufgerufenen Tools dieser Uebersicht
  * (djs_tool_popular), jedes mit seiner Zahl der Aufrufe - sie entfaellt, solange es dafuer zu wenige Aufrufe gibt.
  */
 
 $kind    = ($args["kind"] ?? "") === DJS_TOOL_KIND_DATA ? DJS_TOOL_KIND_DATA : DJS_TOOL_KIND_TOOL;
 $style   = djs_tool_style("overview", (string) ($args["style"] ?? ""));
+djs_use_script("tools");
 $base    = (string) ($args["base"] ?? djs_tool_archive_url($kind));
 $is_data = $kind === DJS_TOOL_KIND_DATA;
 $other   = $is_data ? DJS_TOOL_KIND_TOOL : DJS_TOOL_KIND_DATA;

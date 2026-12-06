@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+// Nur ueber shortcode_popup.php (admin-ajax.php, angemeldet), nie direkt
+defined("ABSPATH") || exit;
 ?>
 <script type="text/javascript">
 var HeadingDialog = {

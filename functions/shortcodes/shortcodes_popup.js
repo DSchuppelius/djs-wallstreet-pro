@@ -1,13 +1,22 @@
-(function ramboshortcodes() {
+/*
+ * Knopf "Theme Shortcode" im klassischen Editor (TinyMCE 4). Das Fenster kommt aus WordPress
+ * (admin-ajax.php, siehe shortcode_popup.php) - die Adresse steht in den Einstellungen des Editors.
+ */
+(function () {
     tinymce.create("tinymce.plugins.wpex_shortcodesPlugin", {
         init: function (ed, url) {
-            // Register commands
-            ed.addCommand("mcetheme_shortcodes_shortcodes", function ramboshortcodes() {
+            var title = ed.getParam("djs_shortcode_title", "Insert Shortcode");
+
+            ed.addCommand("mcetheme_shortcodes_shortcodes", function () {
+                var dialog = ed.getParam("djs_shortcode_dialog", "");
+                if (!dialog) return;
+                var view = tinymce.DOM.getViewPort();
                 ed.windowManager.open(
                     {
-                        file: url + "/shortcodes_iframe.php", // file that contains HTML for our modal window
-                        width: 600 + parseInt(ed.getLang("theme_shortcodes.delta_width", 0)), // size of our window
-                        height: 700 + parseInt(ed.getLang("theme_shortcodes.delta_height", 0)), // size of our window
+                        title: title,
+                        file: dialog,
+                        width: Math.min(600, view.w - 40),
+                        height: Math.min(700, view.h - 120),
                         inline: 1,
                     },
                     {
@@ -16,11 +25,10 @@
                 );
             });
 
-            // Register wpex_shortcodess
-            ed.addButton("theme_shortcodes", { title: "Theme Shortcode", cmd: "mcetheme_shortcodes_shortcodes", image: url + "/assets/images/add1.png" });
+            ed.addButton("theme_shortcodes", { title: title, cmd: "mcetheme_shortcodes_shortcodes", image: url + "/images/add1.png" });
         },
 
-        getInfo: function ramboshortcodes() {
+        getInfo: function () {
             return {
                 longname: "Insert Shortcode",
                 author: "Daniel Jörg Schuppelius",
@@ -31,8 +39,6 @@
         },
     });
 
-    // Register plugin
-    // first parameter is the wpex_shortcodes ID and must match ID elsewhere
-    // second parameter must match the first parameter of the tinymce.create() function above
+    // Der erste Name muss dem Knopf und dem Eintrag in mce_external_plugins entsprechen
     tinymce.PluginManager.add("theme_shortcodes", tinymce.plugins.wpex_shortcodesPlugin);
 })();

@@ -162,8 +162,9 @@
         height: 1.125rem;
     }
 
+    /* 70 %: als Hinweis erkennbar blasser, aber lesbar (50 % lag hell bei 3,1:1) */
     ::placeholder {
-        color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
     }
 
     :where(label) {

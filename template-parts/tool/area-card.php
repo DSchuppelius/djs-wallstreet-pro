@@ -19,6 +19,8 @@ $area = $args["area"] ?? [];
 if (!$area || empty($area["tools"])) {
     return;
 }
+// Zaehler mittig (tools.js, initCountNudge)
+djs_use_script("tools");
 $index = (int) ($args["index"] ?? 0);
 $limit = max(1, (int) ($args["limit"] ?? 4));
 $tools = $area["tools"];

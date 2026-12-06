@@ -19,7 +19,7 @@
  *   glass.css       Grundidee des Themes: Glas, Rahmen, Rundungen, Reiter, Plakette ...
  *   plugins.css     Fremd-Markup (DJS-Extensions, CF7, Jetpack, WooCommerce ...)
  *   compat.css      Alt-Klassen aus gespeichertem Content (Bootstrap 3)
- *   print.css       Druckansicht
+ *   print.css       Druckansicht - eigene Datei (assets/dist/print.css), hier nicht importiert
  */
 
 @import "tailwindcss" source(none);
@@ -204,4 +204,3 @@
 @import "./glass.css";
 @import "./plugins.css";
 @import "./compat.css";
-@import "./print.css";
