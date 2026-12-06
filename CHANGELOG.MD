@@ -1,5 +1,17 @@
 ### Versionhistory
 
+#### Version 3.24.5:
+
+#### Version 3.24.5:
+    1. Phones (up to 480 px): frame, border and padding of posts and pages are narrower -
+       calculators and tables gain about 40 px of width (330 instead of 290 px at 390 px)
+    2. Phones: "Back to top" is narrower and the cookie button sits closer to the corner -
+       both covered buttons, units and the beginning of lines
+    3. Touch devices: fields of older calculators, search and subscription field have 16 px
+       font size - iOS zoomed into every smaller field and stayed zoomed
+    4. Touch devices: larger hit areas for the notice symbol of a tool, the comments link,
+       sorting and CSV download of tables and the view buttons of the drawings
+
 #### Version 3.24.4:
 
     1. Tool hub on phones: the overview was about 1000 px wide and cut off on the right (search
