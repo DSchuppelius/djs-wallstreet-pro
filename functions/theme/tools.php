@@ -52,6 +52,9 @@ function djs_tool_overview_heading(): string {
     if ($area) {
         return djs_tool_overview_title(djs_tool_view_kind()) . ' – ' . $area['name'];
     }
+    if (djs_tool_hub_view() === 'new') {
+        return djs_tool_overview_title(djs_tool_view_kind()) . ' – ' . _x('New', 'newest tools', 'djs-wallstreet-pro');
+    }
     return is_tax() ? (string) single_term_title('', false) : djs_tool_overview_title(djs_tool_view_kind());
 }
 
@@ -79,6 +82,44 @@ function djs_tool_hub_area(): ?array {
         }
     }
     return $area;
+}
+
+/**
+ * Die neuesten Tools einer Art, das juengste zuerst - hoechstens $limit (0: der Standard, 100,
+ * Filter djs_tool_newest_limit). Braucht den Zeitpunkt der Veroeffentlichung im Katalog
+ * (Post-Types-Plugin 1.21.0 oder neuer); ohne ihn ist die Liste leer und die Ansicht "Neu" entfaellt.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function djs_tool_newest(string $kind, int $limit = 0): array {
+    static $cache = [];
+    if (!isset($cache[$kind])) {
+        $tools = array_values(array_filter(djs_tools_of_kind(djs_tools_catalog(), $kind), static fn(array $tool): bool => (int) ($tool['date'] ?? 0) > 0));
+        // usort ist stabil: bei gleichem Zeitpunkt bleibt die Reihenfolge des Katalogs
+        usort($tools, static fn(array $a, array $b): int => (int) $b['date'] <=> (int) $a['date']);
+        $cache[$kind] = array_slice($tools, 0, max(1, (int) apply_filters('djs_tool_newest_limit', 100, $kind)));
+    }
+    return $limit > 0 ? array_slice($cache[$kind], 0, $limit) : $cache[$kind];
+}
+
+/**
+ * Sonderansicht der Uebersicht (Archiv) in der Darstellung "hub": "new" fuer die neuesten Tools
+ * (?view=new) - sonst leer. Die Ansicht eines Bereichs (?tab=) geht vor.
+ */
+function djs_tool_hub_view(): string {
+    static $view = null;
+    if ($view !== null) {
+        return $view;
+    }
+    if (!did_action('wp')) {
+        return '';
+    }
+    $view = '';
+    if (djs_tools_available() && is_post_type_archive(TOOL_POST_TYPE) && ($_GET['view'] ?? '') === 'new'
+        && djs_tool_style('overview') === 'hub' && !djs_tool_hub_area() && djs_tool_newest(djs_tool_view_kind())) {
+        $view = 'new';
+    }
+    return $view;
 }
 
 /** Vorbelegter Reiter: ?tab=, sonst auf einer Bereichsseite deren oberster Bereich. */
@@ -167,6 +208,11 @@ add_filter('djs_breadcrumb_trail', static function (array $trail): array {
         // Darstellung "hub", Ansicht eines Bereichs: Start > Toolbox > Bereich
         if ($area) {
             return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind)), 'url' => djs_tool_archive_url($kind)], ['label' => esc_html($area['name'])]];
+        }
+        // Darstellung "hub", die neuesten Tools: Start > Toolbox > Neu (100)
+        if (djs_tool_hub_view() === 'new') {
+            $label = esc_html(_x('New', 'newest tools', 'djs-wallstreet-pro')) . ' (' . esc_html(number_format_i18n(count(djs_tool_newest($kind)))) . ')';
+            return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind)), 'url' => djs_tool_archive_url($kind)], ['label' => $label]];
         }
         // Darstellung "hub", Startansicht: sie zeigt die Bereiche - Start > Toolbox > Bereiche (14) · Tools (882)
         if (djs_tool_style('overview') === 'hub') {
@@ -369,6 +415,9 @@ function djs_tool_overview_canonical(): string {
     $area = djs_tool_hub_area();
     if ($area) {
         $url = add_query_arg('tab', rawurlencode($area['slug']), $url);
+    } elseif (djs_tool_hub_view() === 'new') {
+        // ebenso die Ansicht der neuesten Tools
+        $url = add_query_arg('view', 'new', $url);
     }
     return $url;
 }

@@ -95,10 +95,19 @@ foreach ($boxes as $box) {
     }
 }
 // Die Startansicht der Darstellung "hub" zeigt keine Tools, sondern die Bereiche
-if ($style === "hub" && !$narrow) {
+$newest = $style === "hub" ? djs_tool_newest($kind) : [];
+// Darstellung "hub": ?view=new zeigt statt der Bereiche die neuesten Tools (nicht in der Ansicht eines Bereichs)
+$fresh  = $newest && !$narrow && ($_GET["view"] ?? "") === "new";
+if ($fresh) {
+    $listed = $newest;
+} elseif ($style === "hub" && !$narrow) {
     $listed = array_map(static fn(array $area): array => ["title" => $area["name"], "url" => add_query_arg("tab", $area["slug"], $base)], array_values($areas));
 }
-djs_tool_overview_schema($listed, $narrow ? (string) $areas[$focus]["name"] : djs_tool_overview_title($kind), $narrow ? add_query_arg("tab", $focus, $base) : $base);
+djs_tool_overview_schema(
+    $listed,
+    $narrow ? (string) $areas[$focus]["name"] : djs_tool_overview_title($kind) . ($fresh ? " – " . _x("New", "newest tools", "djs-wallstreet-pro") : ""),
+    $narrow ? add_query_arg("tab", $focus, $base) : ($fresh ? add_query_arg("view", "new", $base) : $base)
+);
 
 $counts = [];
 foreach ($boxes as $i => $box) {
@@ -165,6 +174,7 @@ if ($style === "hub") {
     $days    = defined("DJS_TOOLS_HITS_DAYS") ? (int) DJS_TOOLS_HITS_DAYS : 30;
     $by_hits = function_exists("djs_tools_hits_of") && function_exists("djs_tools_hits_enabled") && djs_tools_hits_enabled();
     $shelf   = ($popular ? ["popular" => _x("Popular", "most viewed tools", "djs-wallstreet-pro")] : [])
+        + ($newest ? ["new" => _x("New", "newest tools", "djs-wallstreet-pro")] : [])
         + ["favs" => __("Remembered", "djs-wallstreet-pro")]
         + ($recent ? ["recent" => __("Recently used", "djs-wallstreet-pro")] : []);
     $open    = (string) array_key_first($shelf);
@@ -177,10 +187,10 @@ if ($style === "hub") {
         <article class="entry entry--page surface-card tool-box tool-shelf__head">
             <div class="entry__body">
                 <div class="entry-content">
-                    <?php if ($intro !== "") { ?>
+                    <?php if ($intro !== "" && !$fresh) { ?>
                         <p class="tool-box__intro"><?php echo wp_kses_post($intro); ?></p>
                     <?php }
-                    if ($narrow && !$only) { ?>
+                    if (($narrow && !$only) || $fresh) { ?>
                         <p class="tool-box__back"><a class="btn btn-primary btn-sm" href="<?php echo esc_url($base); ?>"><?php echo esc_html($is_data ? __("Show all tables", "djs-wallstreet-pro") : __("Show all tools", "djs-wallstreet-pro")); ?></a></p>
                     <?php } ?>
 
@@ -200,7 +210,7 @@ if ($style === "hub") {
                     <?php /* Die Reiter schaltet das Skript: ohne es steht nur die erste Liste da. Ist das keine
                              fertige Liste ("Beliebt"), sondern eine, die erst das Skript fuellt, bleibt die Ablage
                              ohne Skript ganz weg - sonst stuende dort nur der Hinweis auf den Stern, den es dann nicht gibt. */ ?>
-                    <section class="tool-hub__shelf" data-hub-shelf<?php echo $popular ? "" : " hidden"; ?> aria-label="<?php esc_attr_e("Your tools", "djs-wallstreet-pro"); ?>">
+                    <section class="tool-hub__shelf" data-hub-shelf<?php echo in_array($open, ["popular", "new"], true) ? "" : " hidden"; ?> aria-label="<?php esc_attr_e("Your tools", "djs-wallstreet-pro"); ?>">
                         <div class="tool-hub__tabs" data-hub-tabs hidden>
                             <?php foreach ($shelf as $name => $label) { ?>
                                 <button type="button" class="tool-hub__tab" data-hub-tab="<?php echo esc_attr($name); ?>" aria-pressed="<?php echo $name === $open ? "true" : "false"; ?>"><?php echo esc_html($label); ?></button>
@@ -219,6 +229,20 @@ if ($style === "hub") {
                                 </ol>
                             </div>
                         <?php } ?>
+                        <?php if ($newest) { /* die juengsten als Felder, dahinter der Weg zur ganzen Liste */ ?>
+                            <div class="tool-hub__pane" data-hub-pane="new"<?php echo $open === "new" ? "" : " hidden"; ?>>
+                                <ol class="tool-favs__list">
+                                    <?php foreach (array_slice($newest, 0, 8) as $tool) { ?>
+                                        <li><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a></li>
+                                    <?php } ?>
+                                </ol>
+                                <?php if (!$fresh) { ?>
+                                    <p class="tool-hub__all"><a class="tool-area-card__more" href="<?php echo esc_url(add_query_arg("view", "new", $base)); ?>"><?php
+                                        /* translators: %s: number of tools */
+                                        echo esc_html(sprintf(__("Show the %s newest", "djs-wallstreet-pro"), number_format_i18n(count($newest)))); ?><span class="material-icons" aria-hidden="true">arrow_forward</span></a></p>
+                                <?php } ?>
+                            </div>
+                        <?php } ?>
                         <div class="tool-hub__pane" data-hub-pane="favs"<?php echo $open === "favs" ? "" : " hidden"; ?>>
                             <div data-tool-favs hidden><ul class="tool-favs__list"></ul></div>
                             <p class="tool-hub__none"><?php esc_html_e("Nothing remembered yet. The star on a tool puts it here.", "djs-wallstreet-pro"); ?></p>
@@ -234,7 +258,39 @@ if ($style === "hub") {
             </div>
         </article>
 
-        <?php if (!$narrow) { /* Startansicht: je Bereich eine Karte mit seinen meistbenutzten Tools */ ?>
+        <?php if ($fresh) { /* Die neuesten Tools: dichte Karten wie in der Ansicht eines Bereichs, je Monat eine Gruppe */
+            $months = [];
+            foreach ($newest as $tool) {
+                $months[wp_date("Y-m", (int) $tool["date"])][] = $tool;
+            } ?>
+            <section class="tool-area surface-card" id="neu" data-tool-group aria-label="<?php echo esc_attr_x("New", "newest tools", "djs-wallstreet-pro"); ?>">
+                <?php /* Im Archiv nennt das Seitenbanner die Ansicht ("Toolbox – Neu"); ein Seitentemplate braucht die Ueberschrift hier */
+                if (!djs_is_tool_overview()) {
+                    djs_section_heading(esc_html_x("New", "newest tools", "djs-wallstreet-pro"), "");
+                } ?>
+                <div class="tool-hub__groups" data-hub-cards>
+                    <?php foreach ($months as $month => $tools) { ?>
+                        <fieldset class="tool-hub__group" data-hub-group="<?php echo esc_attr($month); ?>">
+                            <legend class="tool-hub__legend"><h3 class="tool-hub__sub"><?php echo esc_html(wp_date("F Y", (int) $tools[0]["date"])); ?><span class="tool-box__count"><?php echo count($tools); ?></span></h3></legend>
+                            <ul class="tool-hub__cards">
+                                <?php foreach ($tools as $tool) {
+                                    $meta = implode(" · ", array_filter([(string) ($tool["area"]["name"] ?? ""), djs_tool_link_host((string) $tool["url"])])); ?>
+                                    <li data-tool-item>
+                                        <a href="<?php echo esc_url($tool["url"]); ?>"><?php echo esc_html($tool["title"]); ?></a>
+                                        <?php if ($tool["text"] !== "") { ?>
+                                            <span class="tool-hub__text"><?php echo esc_html($tool["text"]); ?></span>
+                                        <?php }
+                                        if ($meta !== "") { ?>
+                                            <span class="tool-hub__meta"><?php echo esc_html($meta); ?></span>
+                                        <?php } ?>
+                                    </li>
+                                <?php } ?>
+                            </ul>
+                        </fieldset>
+                    <?php } ?>
+                </div>
+            </section>
+        <?php } elseif (!$narrow) { /* Startansicht: je Bereich eine Karte mit seinen meistbenutzten Tools */ ?>
             <?php /* Ohne Ueberschrift: im Archiv nennen die Brotkruemel die Ansicht (Start > Toolbox > Bereiche) */ ?>
             <section class="tool-area surface-card" aria-label="<?php esc_attr_e("Areas", "djs-wallstreet-pro"); ?>">
                 <div class="card-grid card-grid--3 tool-area-grid">
