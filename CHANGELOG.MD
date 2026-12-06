@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.24.2:
+
+    1. Consent window for external content on small screens: it lies above the cookie banner,
+       which covered its title bar and close button on low windows and phones. On phones a
+       narrower frame, smaller spacing and ragged text - all buttons fit without scrolling
+
 #### Version 3.24.1:
 
     1. Classic block in the block editor: the "Theme Shortcode" window inserts again. WordPress
