@@ -83,6 +83,11 @@ add_action("wp_ajax_djs_shortcode_dialog", static function (): void {
     nocache_headers();
     header("Content-Type: text/html; charset=" . get_option("blog_charset"));
     header("X-Robots-Tag: noindex");
+    // Aufruf aus dem Block-Editor (shortcodes_popup.js haengt isolated=1 an): dieselbe Isolation wie
+    // die Seite des Editors, damit Fenster und Editor einander weiter erreichen
+    if (!empty($_GET["isolated"])) {
+        header("Document-Isolation-Policy: isolate-and-credentialless");
+    }
     $type = isset($_GET["type"]) ? sanitize_key(wp_unslash($_GET["type"])) : "";
     if ($type === "") {
         require __DIR__ . "/shortcodes_iframe.php";
