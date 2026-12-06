@@ -29,7 +29,7 @@ $djs_sc_types = djs_shortcode_dialog_types();
     <link rel="stylesheet" href="<?php echo esc_url($djs_sc_dir . "/css/shortcode_tinymce.css?ver=" . (string) @filemtime($djs_sc_css)); ?>">
     <script>
     jQuery(function($) {
-        var formUrl = <?php echo wp_json_encode(djs_shortcode_dialog_url("__type__")); ?>;
+        var formUrl = <?php echo wp_json_encode(djs_shortcode_dialog_url("__type__") . (empty($_GET["isolated"]) ? "" : "&isolated=1")); ?>;
         var idle = <?php echo wp_json_encode(__("Select your shortcode above to get started", "djs-wallstreet-pro")); ?>;
         var failed = <?php echo wp_json_encode(__("The form could not be loaded.", "djs-wallstreet-pro")); ?>;
         var editor = <?php echo wp_json_encode(__("Shortcode Editor", "djs-wallstreet-pro")); ?>;

@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.24.1:
+
+    1. Classic block in the block editor: the "Theme Shortcode" window inserts again. WordPress
+       7.1 isolates the page of the block editor (Document-Isolation-Policy); the window now
+       carries the same policy when it is opened from there, otherwise the browser treated it
+       as foreign and "Insert" had no effect
+
 #### Version 3.24.0:
 
     1. Speed: the toolbox script (filter, favourites, hub, table tools) is its own file

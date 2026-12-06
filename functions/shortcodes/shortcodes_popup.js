@@ -10,6 +10,10 @@
             ed.addCommand("mcetheme_shortcodes_shortcodes", function () {
                 var dialog = ed.getParam("djs_shortcode_dialog", "");
                 if (!dialog) return;
+                // Der Block-Editor (Classic-Block) isoliert seine Seite (Document-Isolation-Policy,
+                // WordPress 7.1). Das Fenster muss dieselbe Vorgabe tragen, sonst gilt es dem
+                // Browser als fremd und kommt nicht an den Editor heran.
+                if (window.crossOriginIsolated) dialog += "&isolated=1";
                 var view = tinymce.DOM.getViewPort();
                 ed.windowManager.open(
                     {
