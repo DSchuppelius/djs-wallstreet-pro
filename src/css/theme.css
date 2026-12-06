@@ -150,7 +150,7 @@
 
 @theme {
     --font-sans: var(--font-family-base, "SiteFont"), "SiteFont Fallback", "SiteFont Fallback Roboto", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-mono: "AnonymousPro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-mono: "Anonymous Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
     /* Ab hier zeigt die Hauptnavigation das volle Menue (vorher 1100px fest im JS). */
     --breakpoint-nav: 70rem;

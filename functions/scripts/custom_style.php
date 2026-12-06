@@ -150,7 +150,10 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
 			// nur ein Bruchteil so gross. Der Browser laedt nur das Bild der Regel, die gilt.
 			$small = djs_background_image_small($url);
 			if ($small !== '') {
-				$css .= "@media (max-width:782px){#page_fader{background-image:url('" . esc_url($small) . "');}}";
+				// Auch fuer den Hintergrund der Seite selbst: WordPress setzt ihn spaeter im <head> als
+				// body.custom-background - "html body" wiegt schwerer. Vorher lud ein Telefon die kleine
+				// Datei nur fuer die Ladeflaeche und dazu die grosse fuer die Seite.
+				$css .= "@media (max-width:782px){#page_fader,html body.custom-background{background-image:url('" . esc_url($small) . "');}}";
 			}
 		}
 
@@ -165,10 +168,17 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
  * Abschalten: Filter djs_background_image_small (leere Zeichenkette zurueckgeben).
  */
 function djs_background_image_small(string $url): string {
-	$key   = 'djs_bg_small_' . md5($url);
+	$key   = 'djs_bg_small_v2_' . md5($url);
 	$small = get_transient($key);
 	if (!is_string($small)) {
 		$small = '';
+		// Mitgeliefertes Standardbild des Themes: seine kleine Fassung liegt daneben (page-bg-1024.jpg)
+		$theme = set_url_scheme(get_template_directory_uri());
+		$twin  = (string) preg_replace('/(\.\w+)$/', '-1024$1', $url);
+		if (str_starts_with($url, $theme) && $twin !== $url && file_exists(get_template_directory() . substr($twin, strlen($theme)))) {
+			set_transient($key, $twin, DAY_IN_SECONDS);
+			return (string) apply_filters('djs_background_image_small', $twin, $url);
+		}
 		$id    = attachment_url_to_postid($url);
 		$full  = $id ? wp_get_attachment_image_src($id, 'full') : false;
 		$large = $id ? wp_get_attachment_image_src($id, 'large') : false;

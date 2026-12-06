@@ -17,7 +17,7 @@ the_post();
 if (has_post_thumbnail()) { ?>
     <div class="page-shell site-wrap about-hero">
         <figure class="about-hero__media surface-card">
-            <?php the_post_thumbnail("about-thumb", ["class" => "about-hero__img", "loading" => "eager", "fetchpriority" => "high"]); ?>
+            <?php the_post_thumbnail("about-thumb", ["class" => "about-hero__img", "loading" => "eager", "fetchpriority" => djs_lead_priority()]); ?>
         </figure>
     </div>
 <?php }

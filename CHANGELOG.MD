@@ -1,5 +1,22 @@
 ### Versionhistory
 
+#### Version 3.22.2:
+
+    1. Speed: phones load the small page background only - the 1024 px file was used for the
+       loading overlay alone, the page itself still fetched the full image
+    2. Speed: the default images of the theme are smaller (page background 2560 px instead
+       of 5184 px, 209 kB instead of 355 kB, with a 1024 px twin of 41 kB; header image
+       234 kB instead of 441 kB)
+    3. Speed: the font preload picks the regular weight of the site font - with five of the
+       nine fonts (Roboto among them) it preloaded "Light" and found the body font late
+    4. Speed: the Font Awesome v4 shims no longer block rendering
+    5. Speed: only the banner image carries fetchpriority="high" (the logo and the featured
+       image below a banner did as well)
+    6. Speed: thumbnails of secondary loops (home sections) are loaded in one go instead of
+       two queries per entry
+    7. Fix: monospace text uses the bundled font "Anonymous Pro" (the name in the style sheet
+       did not match the font file)
+
 #### Version 3.22.1:
 
     1. Security: the structured data of the tool overview (JSON-LD) escapes "<", ">" and "&" -
