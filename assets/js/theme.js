@@ -1144,6 +1144,25 @@
      *      - Ansicht eines Bereichs: die Tools stehen je Unterbereich in einer Gruppe, die
      *        Felder darueber zeigen nur eine davon.
      * ---------------------------------------------------------------- */
+    /* Runde Zaehler (.tool-box__count, .tool-favs__hits) in Browsern ohne CSS text-box: wie weit
+       liegt die Mitte der Ziffern neben der Mitte der Zeile? sections.css gleicht das mit
+       --count-nudge aus (in em, nach unten positiv). */
+    function initCountNudge() {
+        if (!window.CSS || CSS.supports("text-box: trim-both cap alphabetic")) return;
+        const sample = doc.querySelector(".tool-box__count, .tool-favs__hits");
+        if (!sample || !doc.fonts) return;
+        doc.fonts.ready.then(() => {
+            const style = window.getComputedStyle(sample);
+            const pen = doc.createElement("canvas").getContext("2d");
+            if (!pen) return;
+            pen.font = style.fontWeight + " 100px " + style.fontFamily;
+            const size = pen.measureText("0");
+            if (!(size.fontBoundingBoxAscent > 0)) return;
+            const nudge = (size.actualBoundingBoxAscent - size.actualBoundingBoxDescent - (size.fontBoundingBoxAscent - size.fontBoundingBoxDescent)) / 200;
+            if (Number.isFinite(nudge) && Math.abs(nudge) < 0.3) root.style.setProperty("--count-nudge", nudge.toFixed(3));
+        });
+    }
+
     function initToolHub() {
         const KEY = "djs-tool-recent";
         const MAX = 8;
@@ -1802,6 +1821,7 @@
         initToolFilter();
         initToolFavorites();
         initToolHub();
+        initCountNudge();
         initTableTools();
         initDismiss();
         initDialogButtons();
