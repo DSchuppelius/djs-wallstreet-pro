@@ -269,7 +269,7 @@
                     const hadFocus = doc.activeElement === holder;
                     const items = tools.map(([label, url, title]) => {
                         const item = doc.createElement("li");
-                        item.className = "menu-item menu-item-type-custom djs-tool-menu__item menu-item-object-custom";
+                        item.className = "menu-item djs-tool-menu__item";
                         const link = doc.createElement("a");
                         link.className = "site-menu__link";
                         link.href = url;

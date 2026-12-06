@@ -18,7 +18,9 @@
  * Pfeil-Icon als Inline-SVG - unabhaengig davon, ob eine Icon-Schrift geladen ist.
  */
 function djs_menu_chevron(): string {
-    return '<svg class="site-menu__chevron" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5.5 7.5 10 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    // Die Form zeichnet layout.css (.site-menu__chevron, Maske in der Textfarbe). Als eingebettetes
+    // SVG stand der Pfeil in einem grossen Menue ueber hundertmal im HTML jeder Seite (250 Byte je Stueck).
+    return '<span class="site-menu__chevron" aria-hidden="true"></span>';
 }
 
 class DJS_Walker_Nav_Menu extends Walker_Nav_Menu {
@@ -44,14 +46,22 @@ class DJS_Walker_Nav_Menu extends Walker_Nav_Menu {
         $is_current   = in_array('current-menu-item', $classes, true);
         $is_ancestor  = (bool) array_intersect(['current-menu-ancestor', 'current-menu-parent', 'current_page_ancestor'], $classes);
 
-        $classes[] = 'menu-item-' . $item->ID;
+        // Erzeugte Eintraege des Tool-Menues (Post-Types-Plugin) kommen ohne die Klassen und die id
+        // aus, die WordPress jedem Menuepunkt mitgibt - bei ueber 200 Eintraegen je Seite waren das
+        // rund 20 kB. Gestaltet und angesprochen werden sie ueber djs-tool-menu__*.
+        $generated = in_array('djs-tool-menu__item', $classes, true);
+        if ($generated) {
+            $classes = array_values(array_filter($classes, static fn($class): bool => !preg_match('/^menu-item-(type|object)-/', (string) $class)));
+        } else {
+            $classes[] = 'menu-item-' . $item->ID;
+        }
         if ($is_current || $is_ancestor) {
             $classes[] = 'active';
         }
 
         $args        = apply_filters('nav_menu_item_args', $args, $item, $depth);
         $class_names = implode(' ', apply_filters('nav_menu_css_class', array_filter($classes), $item, $args, $depth));
-        $li_id       = apply_filters('nav_menu_item_id', 'menu-item-' . $item->ID, $item, $args, $depth);
+        $li_id       = apply_filters('nav_menu_item_id', $generated ? '' : 'menu-item-' . $item->ID, $item, $args, $depth);
 
         $output .= '<li' . ($li_id ? ' id="' . esc_attr($li_id) . '"' : '') . ' class="' . esc_attr($class_names) . '">';
 
@@ -104,11 +114,11 @@ class DJS_Walker_Nav_Menu extends Walker_Nav_Menu {
 
             if ($has_children) {
                 $item_output .= sprintf(
-                    '<span class="site-menu__row">%s<button type="button" class="site-menu__toggle" aria-expanded="false" aria-controls="%s"><span class="screen-reader-text">%s</span>%s</button></span>',
+                    '<span class="site-menu__row">%s<button type="button" class="site-menu__toggle" aria-expanded="false" aria-controls="%s" aria-label="%s">%s</button></span>',
                     $link,
                     esc_attr($submenu_id),
                     /* translators: %s: menu item title */
-                    esc_html(sprintf(__('Submenu: %s', 'djs-wallstreet-pro'), wp_strip_all_tags($title))),
+                    esc_attr(sprintf(__('Submenu: %s', 'djs-wallstreet-pro'), wp_strip_all_tags($title))),
                     djs_menu_chevron()
                 );
             } else {
