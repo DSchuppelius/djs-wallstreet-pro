@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.21.9:
+
+    1. Tools: the arrow behind "All in ..." on an area card sits on the line of the text
+       (it hung slightly below)
+
 #### Version 3.21.8:
 
     1. Tools (hub): the search field names the number of tools it searches
