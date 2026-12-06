@@ -2341,6 +2341,12 @@
         padding-top: 0;
     }
 
+    /* Liste "Neu": unter den Feldern der Weg zur ganzen Liste (Link wie "Alle aus ..." der Karten) */
+    .entry-content .tool-hub__all {
+        display: flex;
+        margin: 0;
+    }
+
     /* Karte eines Bereichs: unter jedem Tool eine Zeile aus seinem Kurztext, am Ende abgeschnitten */
     .tool-area-card__text {
         display: block;

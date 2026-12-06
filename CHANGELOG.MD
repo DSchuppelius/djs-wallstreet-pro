@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.22.0:
+
+    1. Tools (hub): new view "New" with the newest tools (100, filter djs_tool_newest_limit),
+       one framed group per month - at ?view=new, named in the page banner ("Toolbox – New"),
+       the browser title and the breadcrumbs (Start > Toolbox > New (100))
+    2. Tools (hub): new tab "New" beside "Popular" with the eight newest tools and the way to
+       the whole list. Both need Post-Types plugin 1.21.0 or newer (it puts the time of
+       publication into the catalogue); with an older plugin nothing changes
+
 #### Version 3.21.12:
 
     1. Tools: the numbers in the round counters sit in the middle in Firefox as well (it has

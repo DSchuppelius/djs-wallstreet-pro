@@ -2049,3 +2049,14 @@ msgid "Search %s table …"
 msgid_plural "Search %s tables …"
 msgstr[0] ""
 msgstr[1] ""
+
+#: template-parts/tool/overview.php functions/theme/tools.php
+msgctxt "newest tools"
+msgid "New"
+msgstr ""
+
+#. translators: %s: number of tools
+#: template-parts/tool/overview.php
+#, php-format
+msgid "Show the %s newest"
+msgstr ""
