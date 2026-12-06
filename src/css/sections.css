@@ -1988,6 +1988,10 @@
      */
     .tool-shelf {
         display: grid;
+        /* minmax(0, 1fr): Die Spalte darf schmaler werden als ihr breitester Inhalt. Mit der
+           Vorgabe "auto" gab eine einzeilige Zeile (Kurztext einer Kachel) die Breite vor - auf dem
+           Telefon war die ganze Uebersicht dann rund 1000 px breit und rechts abgeschnitten. */
+        grid-template-columns: minmax(0, 1fr);
         gap: clamp(1rem, 2vw, 1.5rem);
     }
 
@@ -2010,6 +2014,7 @@
 
     .tool-area {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 1rem;
     }
 
@@ -2178,6 +2183,7 @@
        offene mit Rand in Themefarbe. Darunter die Felder der Leisten (.tool-favs__list). */
     .tool-hub__shelf {
         display: grid;
+        grid-template-columns: minmax(0, 1fr); /* lange Tool-Namen kuerzen statt die Leiste zu verbreitern */
         gap: 0.75rem;
     }
 
@@ -2365,6 +2371,36 @@
         opacity: 0.88;
         text-overflow: ellipsis;
         white-space: nowrap;
+    }
+
+    /* Telefon: Der Kurztext einer Tool-Karte hoechstens zweizeilig - bei 40 und mehr Tools je
+       Bereich wird die Liste sonst sehr lang; etwas weniger Rand in den Gruppen */
+    @media (max-width: 30rem) {
+        .tool-hub__cards:not(.tool-hub__cards--rows) .tool-hub__text {
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+        }
+
+        .tool-hub__group {
+            padding-inline: 0.5rem;
+        }
+    }
+
+    /* Finger statt Maus: Der Stern "Merken" ist 26 px gross - die Trefferflaeche reicht rundum
+       9 px weiter (44 px) */
+    @media (pointer: coarse) {
+        .tool-fav {
+            position: relative;
+        }
+
+        .tool-fav::after {
+            content: "";
+            position: absolute;
+            inset: -0.5625rem;
+        }
     }
 
     /* Karte eines Bereichs: Zeile mit seinen Unterbereichen */

@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.24.4:
+
+    1. Tool hub on phones: the overview was about 1000 px wide and cut off on the right (search
+       field, hits, tabs, tiles). A one-line text in a tile set the width of the whole grid; the
+       columns of the overview and of the shelf may now shrink below their widest content
+    2. Tool hub on phones: the short text of a tool card takes two lines at most, less padding
+       in the groups; on touch devices the star "remember" has a hit area of 44 px
+
 #### Version 3.24.3:
 
     1. Contact page: the map (Google Maps) is only loaded after consent, like every embedded
