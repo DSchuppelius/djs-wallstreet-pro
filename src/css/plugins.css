@@ -2017,6 +2017,8 @@ p.demo_store {
     /* iOS zoomt beim Antippen in jedes Feld mit weniger als 16 px Schrift und bleibt danach
        vergroessert stehen - aeltere Rechner, Suche und Abo-Feld lagen bei 14 bis 15 px */
     :is(.blog-form-control, .subnetting .input, .search-field, .wp-block-search__input):is(input, select, textarea),
+    .entry-content textarea:not([readonly], [disabled]),
+    .entry-content :is(.aggregate, .pre4suffix) input,
     .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-email input {
         font-size: 16px !important;
     }

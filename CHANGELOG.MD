@@ -1,8 +1,13 @@
 ### Versionhistory
 
-#### Version 3.24.5:
+#### Version 3.24.6:
+
+    1. Touch devices: editable text areas of the code, DNS and text tools (12 to 14 px) and the
+       fields of the network aggregation tool also have 16 px font size - no zoom under iOS.
+       Read-only output fields keep their small monospace font
 
 #### Version 3.24.5:
+
     1. Phones (up to 480 px): frame, border and padding of posts and pages are narrower -
        calculators and tables gain about 40 px of width (330 instead of 290 px at 390 px)
     2. Phones: "Back to top" is narrower and the cookie button sits closer to the corner -
