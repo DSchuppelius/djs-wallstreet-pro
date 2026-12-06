@@ -43,10 +43,10 @@ class wallstreet_latest_widget extends WP_Widget {
                         </a>
                     <?php } ?>
                     <div class="mini-post__body">
-                        <a class="mini-post__title" href="<?php echo esc_url(get_permalink($post)); ?>"><?php echo get_the_title($post); ?></a>
+                        <a class="mini-post__title" href="<?php echo esc_url(get_permalink($item)); ?>"><?php echo get_the_title($item); ?></a>
                         <span class="mini-post__meta">
-                            <time datetime="<?php echo esc_attr(get_the_date(DATE_W3C, $post->ID)); ?>"><?php echo esc_html(get_the_date($current_setup->get("fulldateformat"), $post->ID)); ?></time>
-                            · <?php echo esc_html(get_the_author_meta("display_name", (int) $post->post_author)); ?>
+                            <time datetime="<?php echo esc_attr(get_the_date(DATE_W3C, $item->ID)); ?>"><?php echo esc_html(get_the_date($current_setup->get("fulldateformat"), $item->ID)); ?></time>
+                            · <?php echo esc_html(get_the_author_meta("display_name", (int) $item->post_author)); ?>
                         </span>
                     </div>
                 </li>

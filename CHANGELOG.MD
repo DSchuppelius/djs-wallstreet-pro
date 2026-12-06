@@ -1,5 +1,21 @@
 ### Versionhistory
 
+#### Version 3.22.1:
+
+    1. Security: the structured data of the tool overview (JSON-LD) escapes "<", ">" and "&" -
+       a tool title or area name could close the script block and inject markup
+    2. Fix: a field in the address (?tab[]=...) no longer ends in an error 500 on the toolbox,
+       on tool pages, in the portfolio template and in the contact form
+    3. Fix: an emptied number field in the Customizer (button border-radius, breadcrumb
+       position, content position) no longer breaks every page
+    4. Fix: widget "Latest posts" - title, link, date and author of every row came from the
+       wrong post (each row linked to the current page)
+    5. Without the Core plugin the theme stops loading instead of failing with a fatal error:
+       the admin stays usable and shows the notice, visitors get a maintenance message (503)
+    6. Contact form: the signed time stamp expires after a day
+    7. Tools: a page with a fixed area gives its own address in the structured data (it was
+       relative); shortcode forms no longer use an undefined constant
+
 #### Version 3.22.0:
 
     1. Tools (hub): new view "New" with the newest tools (100, filter djs_tool_newest_limit),

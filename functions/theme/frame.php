@@ -118,6 +118,15 @@ function djs_header_search_mode(): string {
     return $current_setup->get('search_effect_style_setting') === 'toogle' ? 'overlay' : 'dropdown';
 }
 
+/**
+ * Wert aus der Adresse (?name=...) als Text. Ein Feld (?name[]=...) gibt "" - die
+ * Bereinigungsfunktionen von WordPress werfen bei einem Array einen Fehler (HTTP 500).
+ */
+function djs_request_text(string $name, bool $post = false): string {
+    $value = ($post ? $_POST : $_GET)[$name] ?? '';
+    return is_string($value) ? wp_unslash($value) : '';
+}
+
 /* -------------------------------------------------------------------------
  *  Meta-Angaben im <head>
  * ---------------------------------------------------------------------- */
