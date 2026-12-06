@@ -2303,6 +2303,17 @@
         padding-top: 0;
     }
 
+    /* Karte eines Bereichs: unter jedem Tool eine Zeile aus seinem Kurztext, am Ende abgeschnitten */
+    .tool-area-card__text {
+        display: block;
+        overflow: hidden;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        opacity: 0.75;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
     /* Karte eines Bereichs: Zeile mit seinen Unterbereichen */
     .tool-area-card__subs {
         margin: 0;

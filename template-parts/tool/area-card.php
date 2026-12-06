@@ -54,7 +54,9 @@ $shown = array_slice($tools, 0, $limit); ?>
     <?php } ?>
     <ul class="tool-area-card__list">
         <?php foreach ($shown as $tool) { ?>
-            <li><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a></li>
+            <li><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a><?php
+                // Uebersicht "hub": darunter eine Zeile aus dem Kurztext des Tools (der ganze Text steht im title des Links)
+                if (!empty($args["subs"]) && $tool["text"] !== "") { ?><span class="tool-area-card__text"><?php echo esc_html($tool["text"]); ?></span><?php } ?></li>
         <?php } ?>
     </ul>
     <?php if ($count > count($shown)) { ?>
