@@ -3,12 +3,11 @@
  * Glasflaechen, Rahmen, Schatten, Navigation und Bedienelemente. Oben eine schmale Kopfzeile
  * (.print-head aus header.php) mit dem Namen der Website und der Adresse der Seite, damit ein
  * Ausdruck (Rechenergebnis aus der Toolbox, Beitrag) spaeter zuzuordnen ist.
+ *
+ * Eigene Datei (assets/dist/print.css, npm run build:print), eingebunden mit media="print" nach
+ * theme.css: Der Bildschirm muss sie weder abwarten noch auswerten. Die Ebene "base" ist dort
+ * schon angelegt - die Reihenfolge der Ebenen bleibt also die von theme.css.
  */
-
-/* Die Kopfzeile gibt es nur auf Papier */
-.print-head {
-    display: none;
-}
 
 /* Farben und Flaechen zuruecksetzen. Bewusst in der fruehesten Ebene: wichtige (!important)
    Angaben einer frueheren Ebene schlagen alle spaeteren Ebenen und das ungelayerte Plugin-CSS. */

@@ -229,7 +229,7 @@ body.fixed_Footer .grecaptcha-badge {
 }
 
 /*
- * Tabellen der Databox (theme.js, initTableTools): Der Spaltenkopf ist ein Knopf zum Sortieren
+ * Tabellen der Databox (tools.js, initTableTools): Der Spaltenkopf ist ein Knopf zum Sortieren
  * mit zwei kleinen Pfeilen - der aktive Pfeil zeigt die Richtung. Ueber der Tabelle rechts der
  * Knopf zum Speichern als CSV.
  */
@@ -606,6 +606,9 @@ rs-module-wrap a:not([class*="btn"]) {
     border: 15px solid var(--glass-window-frame);
     border-radius: var(--radius-box);
     background-color: var(--glass-window);
+    /* Flaeche deckend: Wo der Weichzeichner nicht greift (Firefox ohne Grafikbeschleunigung), stand
+       der Seitentext sonst scharf hinter dem Dialogtext. Das Glas bleibt im Rahmen. */
+    background-color: rgb(from var(--glass-window) r g b / 1);
     -webkit-backdrop-filter: var(--glass-filter);
     backdrop-filter: var(--glass-filter);
     background-clip: padding-box;

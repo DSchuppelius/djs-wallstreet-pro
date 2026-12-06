@@ -1,5 +1,20 @@
 ### Versionhistory
 
+#### Version 3.24.0:
+
+    1. Speed: the toolbox script (filter, favourites, hub, table tools) is its own file
+       (assets/js/tools.js) and only loaded where there are tools; theme.js on every other
+       page is a third smaller. The print view is its own style sheet (assets/dist/print.css,
+       media="print"), which the screen neither waits for nor evaluates
+    2. Classic editor: the "Theme Shortcode" window works again. It is served by WordPress
+       (admin-ajax.php: logged in, nonce, right to edit posts or pages) with WordPress' own
+       jQuery instead of a missing copy; its files can no longer be called directly. Button
+       icon restored, "Grid system layout" form repaired
+    3. Contrast: small labels in the tool overview (sub-areas, origin), the one-line text in
+       the area tiles and placeholders of input fields reach 4.5:1 in both colour schemes
+    4. Consent window for external content: opaque surface. Where the browser does not blur
+       the background (seen in Firefox), the page text stood sharp behind the text of the window
+
 #### Version 3.23.1:
 
     1. Speed: slimmer main menu - the arrow of a sub-menu is drawn by the style sheet instead

@@ -237,3 +237,10 @@
         min-height: 0;
     }
 }
+
+/* Kopfzeile fuer den Ausdruck (header.php): nur auf Papier - dort blendet print.css sie ein */
+@media not print {
+    .print-head {
+        display: none;
+    }
+}

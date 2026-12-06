@@ -525,12 +525,12 @@ function djs_tool_neighbors(int $post_id): array {
 }
 
 /**
- * Beschriftungen fuer das Merken von Tools (theme.js, initToolFavorites) als data-Attribute.
+ * Beschriftungen fuer das Merken von Tools (tools.js, initToolFavorites) als data-Attribute.
  * Gemerkt wird nur auf ausdruecklichen Klick und nur im Browser (localStorage) - nichts davon
  * erreicht den Server.
  */
 /**
- * Liste "Zuletzt benutzt" (Darstellung "hub"; theme.js, initToolHub): die zuletzt geoeffneten
+ * Liste "Zuletzt benutzt" (Darstellung "hub"; tools.js, initToolHub): die zuletzt geoeffneten
  * Tools, wie das Merken nur im Browser (localStorage). Abschalten: Filter djs_tool_recent -
  * dann wird nichts mehr aufgezeichnet und der Reiter entfaellt.
  */
@@ -571,7 +571,7 @@ function djs_tool_popular(string $kind, string $area, int $total): array {
 
 /**
  * Ueber dem Inhalt eines Tools der Art "Tabelle" steht ein Suchfeld fuer alle Tabellen der Seite.
- * Es erscheint erst, wenn theme.js (initTableTools) dort Tabellen findet, die sich dafuer eignen
+ * Es erscheint erst, wenn tools.js (initTableTools) dort Tabellen findet, die sich dafuer eignen
  * (mit Kopfzeile, ohne verbundene Zellen, nicht von einem Skript gefuellt); dieselben Tabellen
  * lassen sich per Klick auf eine Spalte sortieren und als CSV speichern.
  * Abschalten: Filter djs_tool_table_tools; eine einzelne Tabelle mit der CSS-Klasse "no-tools".

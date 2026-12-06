@@ -2076,3 +2076,15 @@ msgstr ""
 #: functions/customizer/childs/customizer-global.php
 msgid "Blocked on the whole page"
 msgstr ""
+
+#: functions/shortcodes/shortcodes_iframe.php
+msgid "Select your shortcode above to get started"
+msgstr ""
+
+#: functions/shortcodes/shortcodes_iframe.php
+msgid "The form could not be loaded."
+msgstr ""
+
+#: functions/shortcodes/shortcodes_iframe.php
+msgid "Shortcode Editor"
+msgstr ""

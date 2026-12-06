@@ -17,11 +17,14 @@
  * (template-single/tool-*.php). Darunter weitere Tools aus demselben Bereich (der Bereich selbst
  * steht in den Brotkruemeln). Autor und Datum unter dem Inhalt nur, wenn es in den
  * Toolbox-Einstellungen eingeschaltet ist (siehe djs_show_post_meta).
- * Am Ende der Kachel: "Merken" (erscheint mit JavaScript, theme.js initToolFavorites). Darunter
+ * Am Ende der Kachel: "Merken" (erscheint mit JavaScript, tools.js initToolFavorites). Darunter
  * der Weg zum vorherigen und naechsten Tool des Bereichs - im Aufbau der Beitragsnavigation.
  */
 
 $layout = djs_tool_style("single", (string) ($args["layout"] ?? ""));
+
+// Merken, zuletzt benutzt, Tabellen suchen und sortieren
+djs_use_script("tools");
 
 get_template_part("template-parts/index/index", "banner");
 

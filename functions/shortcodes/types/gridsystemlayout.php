@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+// Nur ueber shortcode_popup.php (admin-ajax.php, angemeldet), nie direkt
+defined("ABSPATH") || exit;
 ?>
 <script type="text/javascript">
 var GLSDialog = {
@@ -134,38 +136,38 @@ function SelectGridLayout() {
     var grid_layout = jQuery('select#grid_layout').val();
 
     if (grid_layout == "one-column") {
-        $('#grid_layout_system_one').show();
-        $('#grid_layout_system_two').hide();
-        $('#grid_layout_system_three').hide();
-        $('#grid_layout_system_fourth').hide();
+        jQuery('#grid_layout_system_one').show();
+        jQuery('#grid_layout_system_two').hide();
+        jQuery('#grid_layout_system_three').hide();
+        jQuery('#grid_layout_system_fourth').hide();
     }
 
     if (grid_layout == "two-column") {
-        $('#grid_layout_system_one').show();
-        $('#grid_layout_system_two').show();
-        $('#grid_layout_system_three').hide();
-        $('#grid_layout_system_fourth').hide();
+        jQuery('#grid_layout_system_one').show();
+        jQuery('#grid_layout_system_two').show();
+        jQuery('#grid_layout_system_three').hide();
+        jQuery('#grid_layout_system_fourth').hide();
     }
 
     if (grid_layout == "three-column") {
-        $('#grid_layout_system_one').show();
-        $('#grid_layout_system_two').show();
-        $('#grid_layout_system_three').show();
-        $('#grid_layout_system_fourth').hide();
+        jQuery('#grid_layout_system_one').show();
+        jQuery('#grid_layout_system_two').show();
+        jQuery('#grid_layout_system_three').show();
+        jQuery('#grid_layout_system_fourth').hide();
     }
 
     if (grid_layout == "fourth-column") {
-        $('#grid_layout_system_one').show();
-        $('#grid_layout_system_two').show();
-        $('#grid_layout_system_three').show();
-        $('#grid_layout_system_fourth').show();
+        jQuery('#grid_layout_system_one').show();
+        jQuery('#grid_layout_system_two').show();
+        jQuery('#grid_layout_system_three').show();
+        jQuery('#grid_layout_system_fourth').show();
     }
 }
 </script>
 <form action="/" method="get" accept-charset="utf-8">
     <div class="form-section clearfix">
         <label for="Grid Layout">Grid Layout</label>
-        <select name="grid_layout" id="grid_layout" onchange=SelectGridLayout();>
+        <select name="grid_layout" id="grid_layout" onchange="SelectGridLayout();">
 
             <option value="two-column">two-column</option>
             <option value="three-column">three-column</option>
@@ -179,7 +181,7 @@ function SelectGridLayout() {
         </div>
         <div class="form-section clearfix">
             <label for="hr-margin-top">Description one-column </label>
-            <textarea name="one_column_description" id="one_column_description" />
+            <textarea name="one_column_description" id="one_column_description"></textarea>
         </div>
     </div>
     <div id="grid_layout_system_two" style="display:none">
@@ -189,7 +191,7 @@ function SelectGridLayout() {
         </div>
         <div class="form-section clearfix">
             <label for="hr-margin-top">Description two-column</label>
-            <textarea name="two_column_description" id="two_column_description" />
+            <textarea name="two_column_description" id="two_column_description"></textarea>
         </div>
     </div>
     <div id="grid_layout_system_three" style="display:none">
@@ -199,7 +201,7 @@ function SelectGridLayout() {
         </div>
         <div class="form-section clearfix">
             <label for="hr-margin-top">Description three-column</label>
-            <textarea name="three_column_description" id="three_column_description" />
+            <textarea name="three_column_description" id="three_column_description"></textarea>
         </div>
     </div>
     <div id="grid_layout_system_fourth" style="display:none">
@@ -209,9 +211,13 @@ function SelectGridLayout() {
         </div>
         <div class="form-section clearfix">
             <label for="hr-margin-top">Description fourth-column</label>
-            <textarea name="fourth_column_description" id="fourth_column_description" />
+            <textarea name="fourth_column_description" id="fourth_column_description"></textarea>
         </div>
     </div>
     <a href="javascript:GLSDialog.insert(GLSDialog.local_ed)" id="insert"
         style="display: block; line-height: 24px;">Insert</a>
 </form>
+<script type="text/javascript">
+// Felder passend zur vorgewaehlten Spaltenzahl zeigen
+SelectGridLayout();
+</script>

@@ -154,6 +154,9 @@ function theme_scripts() {
     $inline .= djs_position_vars();
     wp_add_inline_style("djs-wallstreet-pro", $inline);
 
+    // Druckansicht: eigene Datei, die der Bildschirm nicht abwartet (media="print")
+    wp_enqueue_style("djs-wallstreet-pro-print", djs_asset_uri("dist/print.css"), ["djs-wallstreet-pro"], djs_asset_version("dist/print.css"), "print");
+
     // Child-Themes bringen ihre style.css mit; das Eltern-Theme hat dort nur den Theme-Header.
     if (is_child_theme()) {
         wp_enqueue_style("djs-wallstreet-pro-child", get_stylesheet_uri(), ["djs-wallstreet-pro"], wp_get_theme()->get("Version"));
