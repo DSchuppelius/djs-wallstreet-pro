@@ -2440,8 +2440,11 @@
         font-weight: 600;
     }
 
+    /* Die Schrift der Seite sitzt in ihrer Zeile hoeher als das Symbol in seinem Kasten: mittig
+       ausgerichtet laege der Pfeil unter der Mitte der Kleinbuchstaben */
     .tool-area-card__more .material-icons {
         font-size: 1.125rem;
+        translate: 0 -0.08em;
     }
 
     /*
