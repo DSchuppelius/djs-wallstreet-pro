@@ -649,6 +649,12 @@ html:not(.fonts-ready) #script_fullscreen.open {
     }
 }
 
+/* Ueber dem Cookie-Banner (cookieconsent liegt mit z-index 9999 am oberen Rand): Auf niedrigen
+   Fenstern und Telefonen verdeckte es sonst Titelzeile und Schliessen-Knopf des Dialogs. */
+#script_fullscreen.open {
+    z-index: 10000;
+}
+
 #script_fullscreen.is-dragging {
     transition: none;
     user-select: none;
@@ -740,6 +746,38 @@ html:not(.fonts-ready) #script_fullscreen.open {
     border: 0;
     border-radius: 0 0 max(0px, var(--radius-box) - 15px) max(0px, var(--radius-box) - 15px);
     background: var(--glass-window-bar);
+}
+
+/* Telefon: schmalerer Rahmen und kleinere Abstaende, damit moeglichst alle Schaltflaechen ohne
+   Scrollen im Dialog erreichbar sind; Flattersatz statt Blocksatz in der schmalen Spalte */
+@media (max-width: 30rem) {
+    #script_fullscreen {
+        width: calc(100% - 1rem);
+        max-height: calc(100dvh - 1rem);
+        padding-bottom: 0.75rem;
+        border-width: 8px;
+    }
+
+    #script_fullscreen p {
+        padding: 0.75rem 0.875rem 0;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+        text-align: start;
+    }
+
+    #script_fullscreen h3 {
+        font-size: 1.25rem;
+    }
+
+    #script_fullscreen form.script {
+        padding: 1rem 0.875rem 0;
+    }
+
+    #script_fullscreen form .footer_row {
+        flex-basis: calc(100% + 1.75rem);
+        margin: 0.25rem -0.875rem -0.75rem;
+        padding: 0.75rem 0.875rem;
+    }
 }
 
 /* Buttons im Fenster und in Einbettungs-Platzhaltern: Theme-Stil mit Farbvarianten */
