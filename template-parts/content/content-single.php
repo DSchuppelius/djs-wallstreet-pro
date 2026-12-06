@@ -20,7 +20,7 @@ $show_title = $has_thumb || !has_post_format(); ?>
     <?php if ($has_thumb) { ?>
         <figure class="entry__media">
             <a href="<?php echo esc_url(get_attachment_link(get_post_thumbnail_id())); ?>">
-                <?php the_post_thumbnail("bigpost-thumb", ["class" => "entry__img", "loading" => "eager", "fetchpriority" => "high"]); ?>
+                <?php the_post_thumbnail("bigpost-thumb", ["class" => "entry__img", "loading" => "eager", "fetchpriority" => djs_lead_priority()]); ?>
             </a>
             <?php if ($caption = get_the_post_thumbnail_caption()) { ?>
                 <figcaption><?php echo wp_kses_post($caption); ?></figcaption>

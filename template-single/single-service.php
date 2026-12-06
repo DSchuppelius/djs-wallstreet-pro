@@ -20,7 +20,7 @@ while (have_posts()) {
     $badge = djs_show_post_date(); ?>
     <article id="post-<?php the_ID(); ?>" <?php post_class("entry entry--service surface-card"); ?>>
         <?php if (has_post_thumbnail()) { ?>
-            <figure class="entry__media"><?php the_post_thumbnail("bigpost-thumb", ["class" => "entry__img", "loading" => "eager", "fetchpriority" => "high"]); ?></figure>
+            <figure class="entry__media"><?php the_post_thumbnail("bigpost-thumb", ["class" => "entry__img", "loading" => "eager", "fetchpriority" => djs_lead_priority()]); ?></figure>
         <?php } ?>
         <?php /* Wie bisher: Datums-Plakette, daneben der Titel, darunter die Beschreibung */ ?>
         <div class="entry__body<?php echo $badge ? " has-date-badge" : ""; ?>">

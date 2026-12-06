@@ -110,6 +110,40 @@ function theme_font_scripts() {
 }
 add_action("wp_enqueue_scripts", "theme_font_scripts");
 
+/*
+ * Die v4-Shims (alte Icon-Namen aus Freitextfeldern) halten den Seitenaufbau nicht auf: der
+ * Browser laedt sie als Druck-Stylesheet nebenher und schaltet sie danach scharf. Ohne
+ * JavaScript greift die <noscript>-Fassung.
+ */
+add_filter("style_loader_tag", static function (string $tag, string $handle): string {
+    if ($handle !== "font-awesome-v4-shims" || is_admin() || !str_contains($tag, "media='all'")) {
+        return $tag;
+    }
+    return str_replace("media='all'", "media='print' onload=\"this.media='all'\"", $tag) . "<noscript>" . trim($tag) . "</noscript>\n";
+}, 10, 2);
+
+/*
+ * Vorschaubilder in Nebenschleifen (Startseiten-Abschnitte, Widgets): WordPress laedt die Anhaenge
+ * nur in der Hauptschleife gesammelt, sonst je Bild einzeln (zwei Abfragen pro Eintrag). Hier
+ * werden sie fuer jede weitere Abfrage mit mehreren Beitraegen in einem Zug geholt.
+ */
+add_filter("the_posts", static function ($posts, $query) {
+    if (is_admin() || !is_array($posts) || count($posts) < 2 || !$query instanceof WP_Query || $query->is_main_query()) {
+        return $posts;
+    }
+    $ids = [];
+    foreach ($posts as $post) {
+        $id = $post instanceof WP_Post ? (int) get_post_meta($post->ID, "_thumbnail_id", true) : 0;
+        if ($id > 0) {
+            $ids[$id] = $id;
+        }
+    }
+    if ($ids) {
+        _prime_post_caches(array_values($ids), false, true);
+    }
+    return $posts;
+}, 10, 2);
+
 /* -------------------------------------------------------------------------
  *  Theme-Stylesheet (Tailwind/daisyUI-Build) und Theme-Skript
  * ---------------------------------------------------------------------- */
@@ -329,11 +363,15 @@ add_action('wp_head', function () {
         $srcs[$handle] = $styles->registered[$handle]->src ?? '';
     }
 
-    $cache_key = 'djs_ws_font_preload_v4_' . md5(implode('|', $srcs));
+    $cache_key = 'djs_ws_font_preload_v5_' . md5(implode('|', $srcs));
     $out = get_transient($cache_key);
 
     if ($out === false) {
         $out = [];
+        // Je Familie die Datei, deren Staerke am naechsten an 400 liegt (Fliesstext) - nicht einfach
+        // die erste: in mehreren Schriftdateien steht "Light" (300) vorn und wurde vorab geladen,
+        // waehrend der Browser die normale Staerke erst nach dem Stylesheet fand.
+        $near = [];
         foreach ($handles as $handle) {
             $src = $srcs[$handle];
             if (!$src) continue;
@@ -367,8 +405,14 @@ add_action('wp_head', function () {
                     }
                     $url = preg_replace('#^https?:#i', '', $url);
 
-                    $key = strtolower($family);
-                    if (!isset($out[$key])) $out[$key] = esc_url($url);
+                    $key    = strtolower($family);
+                    $weight = preg_match('/font-weight\s*:\s*(\d{3}|normal|bold)/i', $blk[0], $w) ? (strtolower($w[1]) === 'bold' ? 700 : ((int) $w[1] ?: 400)) : 400;
+                    $italic = (bool) preg_match('/font-style\s*:\s*(italic|oblique)/i', $blk[0]);
+                    $dist   = abs($weight - 400) + ($italic ? 1000 : 0);
+                    if (!isset($out[$key]) || $dist < $near[$key]) {
+                        $out[$key]  = esc_url($url);
+                        $near[$key] = $dist;
+                    }
                 }
             }
         }

@@ -21,7 +21,8 @@ $title_tag = (is_front_page() && !$has_logo) ? "h1" : "p"; ?>
             "class"         => "custom-logo",
             "alt"           => get_bloginfo("name", "display"),
             "loading"       => "eager",
-            "fetchpriority" => "high",
+            // "auto": sonst vergibt WordPress dem ersten Bild der Seite von sich aus "high" - das gehoert dem Banner
+            "fetchpriority" => "auto",
             "decoding"      => "async",
         ]); ?>
         <a class="site-logo" href="<?php echo $home_url; ?>" rel="home">

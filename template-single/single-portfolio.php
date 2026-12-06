@@ -65,7 +65,7 @@ $full      = has_post_thumbnail() ? wp_get_attachment_image_url(get_post_thumbna
             <figure class="portfolio-detail__media surface-card">
                 <?php if ($full) { ?>
                     <a href="<?php echo esc_url($full); ?>" data-lightbox="project" data-title="<?php the_title_attribute(); ?>">
-                        <?php the_post_thumbnail("bigport-thumb", ["class" => "portfolio-detail__img", "loading" => "eager", "fetchpriority" => "high"]); ?>
+                        <?php the_post_thumbnail("bigport-thumb", ["class" => "portfolio-detail__img", "loading" => "eager", "fetchpriority" => djs_lead_priority()]); ?>
                     </a>
                 <?php } else { ?>
                     <div class="portfolio-detail__plain" aria-hidden="true">

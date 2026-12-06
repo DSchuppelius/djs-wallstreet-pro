@@ -19,7 +19,7 @@ $attachment_id = get_queried_object_id(); ?>
     <figure class="media-hero__media surface-card attachment-figure">
         <?php if (wp_attachment_is_image($attachment_id)) { ?>
             <a href="<?php echo esc_url(wp_get_attachment_url($attachment_id)); ?>">
-                <?php echo wp_get_attachment_image($attachment_id, "fullpost-thumb", false, ["class" => "media-hero__img", "loading" => "eager", "fetchpriority" => "high"]); ?>
+                <?php echo wp_get_attachment_image($attachment_id, "fullpost-thumb", false, ["class" => "media-hero__img", "loading" => "eager", "fetchpriority" => djs_lead_priority()]); ?>
             </a>
         <?php } else {
             echo wp_get_attachment_link($attachment_id, "fullpost-thumb", false, true);

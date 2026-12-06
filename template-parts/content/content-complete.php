@@ -17,7 +17,7 @@ $has_thumb = has_post_thumbnail() && !post_password_required(); ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class("entry entry--page surface-card"); ?>>
     <?php if ($has_thumb) { ?>
         <figure class="entry__media">
-            <?php the_post_thumbnail("fullpost-thumb", ["class" => "entry__img", "loading" => "eager", "fetchpriority" => "high"]); ?>
+            <?php the_post_thumbnail("fullpost-thumb", ["class" => "entry__img", "loading" => "eager", "fetchpriority" => djs_lead_priority()]); ?>
         </figure>
     <?php } ?>
 

@@ -23,6 +23,8 @@ $header_url   = get_header_image();
 $header_id    = 0;
 $header_ratio = 0.0;
 if (!empty($header_url)) {
+    // Das Bannerbild ist das groesste Bild im ersten Bildschirm: nur es bekommt fetchpriority="high" (djs_lead_priority)
+    DJS_Context::set("banner_image", true);
     $cache_key = "djs_ws_banner_" . md5($header_url);
     $cached    = get_transient($cache_key);
     if (!is_array($cached) || count($cached) !== 2) {
