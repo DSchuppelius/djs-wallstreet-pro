@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.21.10:
+
+    1. Tools (hub): the area cards of the start view show one line of every tool's short
+       text below its name
+
 #### Version 3.21.9:
 
     1. Tools: the arrow behind "All in ..." on an area card sits on the line of the text
