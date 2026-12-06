@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.24.3:
+
+    1. Contact page: the map (Google Maps) is only loaded after consent, like every embedded
+       frame in the content (DJS-Extensions, cookie consent). Until then the usual hint with
+       its button stands in its place
+
 #### Version 3.24.2:
 
     1. Consent window for external content on small screens: it lies above the cookie banner,

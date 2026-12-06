@@ -116,8 +116,21 @@ get_template_parts(["template-parts/index/index", "banner"], true); ?>
             <?php if ($current_setup->get("contact_google_map_title") != "") { ?>
                 <h2 class="contact-map__title google-map-title"><?php echo esc_html($current_setup->get("contact_google_map_title")); ?></h2>
             <?php } ?>
-            <iframe class="contact-map__frame" src="<?php echo esc_url($map_src); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                title="<?php echo esc_attr($current_setup->get("contact_google_map_title") ?: __("Location map", "djs-wallstreet-pro")); ?>"></iframe>
+            <?php
+            // Die Karte kommt von Google: wie jedes eingebettete Fenster im Inhalt erst nach Einwilligung
+            // (DJS-Extensions, iframe_cookie_lazy_load - bis dahin steht dort der Hinweis mit Knopf)
+            $map_html = '<iframe class="contact-map__frame" src="' . esc_url($map_src) . '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"'
+                . ' title="' . esc_attr($current_setup->get("contact_google_map_title") ?: __("Location map", "djs-wallstreet-pro")) . '"></iframe>';
+            if (function_exists("iframe_cookie_lazy_load")) {
+                $guarded = (string) iframe_cookie_lazy_load($map_html);
+                // Die Funktion liefert ein ganzes Dokument - gebraucht wird nur der Inhalt von <body>
+                if (preg_match('~<body[^>]*>(.*)</body>~is', $guarded, $map_body)) {
+                    $guarded = $map_body[1];
+                }
+                $map_html = $guarded !== "" ? $guarded : $map_html;
+            }
+            echo $map_html; // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped -- oben escaped
+            ?>
         </section>
     <?php } ?>
 
