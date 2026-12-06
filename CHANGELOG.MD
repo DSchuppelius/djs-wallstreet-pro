@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.23.1:
+
+    1. Speed: slimmer main menu - the arrow of a sub-menu is drawn by the style sheet instead
+       of an inline SVG in every entry (250 bytes each), generated entries of the tool menu
+       carry no WordPress classes and no id, and the toggle is named by aria-label. About a
+       third less markup for a large menu on every page; looks and behaviour are unchanged
+
 #### Version 3.23.0:
 
     1. Customizer "Enable Contextmenu" is a choice now: allowed, blocked on images only, or
