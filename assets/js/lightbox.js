@@ -54,8 +54,12 @@
         const link = group[index];
         const thumb = link.querySelector("img");
         image.src = link.href;
-        image.alt = thumb?.alt || "";
         const text = link.dataset.title || link.getAttribute("title") || thumb?.alt || "";
+        // Links ohne Vorschaubild (Lupe im Portfolio) haben kein alt - dann die Beschriftung
+        image.alt = thumb?.alt || text;
+        // Name des Dialogs fuer Screenreader: die Beschriftung des Bildes
+        if (text) dialog.setAttribute("aria-label", text);
+        else dialog.removeAttribute("aria-label");
         caption.textContent = text;
         caption.hidden = text === "";
         dialog.classList.toggle("is-group", group.length > 1);

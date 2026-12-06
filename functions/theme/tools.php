@@ -425,7 +425,7 @@ function djs_tool_overview_canonical(): string {
 // WordPress setzt rel="canonical" nur auf Einzelseiten. Die Uebersicht ist auch mit ?tab=<Bereich>
 // erreichbar - ohne Canonical gaelte jede Variante als eigene Seite mit demselben Inhalt.
 add_action('wp_head', static function (): void {
-    $url = djs_tool_overview_canonical();
+    $url = function_exists('djs_seo_plugin_active') && djs_seo_plugin_active() ? '' : djs_tool_overview_canonical();
     if ($url !== '') {
         echo '<link rel="canonical" href="' . esc_url($url) . '">' . "\n";
     }

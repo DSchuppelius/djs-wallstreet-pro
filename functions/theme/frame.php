@@ -119,6 +119,44 @@ function djs_header_search_mode(): string {
 }
 
 /**
+ * Kontextmenue (Rechtsklick), Customizer "Enable Contextmenu": "on" erlaubt, "images" nur auf
+ * Bildern gesperrt, "page" auf der ganzen Seite gesperrt. Die fruehere Checkbox kannte nur an
+ * und aus - ihr gespeicherter Wert gilt weiter (aus = ganze Seite).
+ */
+function djs_context_menu_mode(): string {
+    $value = DJS_Wallstreet_Pro_Theme_Setup::instance()->get("contextmenu_enabled");
+    if ($value === "images" || $value === "page") {
+        return $value;
+    }
+    return $value && $value !== "0" ? "on" : "page";
+}
+
+/**
+ * Laeuft ein SEO-Plugin, schreibt es Beschreibung und Canonical selbst - das Theme laesst seine
+ * dann weg, sonst stuenden beide doppelt im <head>. Filter: djs_seo_plugin_active.
+ */
+function djs_seo_plugin_active(): bool {
+    $active = defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('AIOSEO_VERSION')
+        || defined('SEOPRESS_VERSION') || defined('THE_SEO_FRAMEWORK_VERSION') || defined('SLIM_SEO_VER');
+    return (bool) apply_filters('djs_seo_plugin_active', $active);
+}
+
+/** Meta-Beschreibung und Schlagwoerter im <head> - jeweils nur, wenn es etwas Eigenes zu sagen gibt. */
+function djs_head_meta(): void {
+    if (djs_seo_plugin_active()) {
+        return;
+    }
+    $description = djs_meta_description();
+    if ($description !== '') {
+        echo '<meta name="description" content="' . esc_attr($description) . '">' . "\n";
+    }
+    $keywords = djs_meta_keywords();
+    if ($keywords !== '') {
+        echo '    <meta name="keywords" content="' . esc_attr($keywords) . '">' . "\n";
+    }
+}
+
+/**
  * fetchpriority fuer das grosse Bild eines Inhalts (Beitragsbild oben): "high" nur, wenn kein
  * Bannerbild darueber steht - mehrere Bilder mit "high" heben den Hinweis gegenseitig auf.
  */
@@ -229,11 +267,23 @@ function djs_archive_canonical(): string {
 }
 
 add_action('wp_head', static function (): void {
-    $url = djs_archive_canonical();
+    $url = djs_seo_plugin_active() ? '' : djs_archive_canonical();
     if ($url !== '') {
         echo '<link rel="canonical" href="' . esc_url($url) . '">' . "\n";
     }
 }, 5);
+
+// Seiten mit Beitragsliste (Blog-Templates) blaettern ueber /page/2/ - WordPress nennt als Canonical
+// einer Seite aber immer ihre erste. Jede Folgeseite verweist deshalb auf sich selbst.
+add_filter('get_canonical_url', static function ($url, $post) {
+    $paged = (int) get_query_var('paged');
+    if ($paged > 1 && is_page() && $post instanceof WP_Post && $post->ID === get_queried_object_id()) {
+        return get_option('permalink_structure') !== ''
+            ? trailingslashit(get_permalink($post)) . user_trailingslashit('page/' . $paged, 'paged')
+            : add_query_arg('paged', $paged, get_permalink($post));
+    }
+    return $url;
+}, 10, 2);
 
 // Datumsarchive wiederholen nur, was Kategorien und Schlagwoerter schon zeigen: nicht in den Index,
 // den Links darin aber folgen (wie bei der Suche).
@@ -278,6 +328,16 @@ function djs_meta_description(): string {
         if (!empty($description)) {
             return get_bloginfo('name') . ' - ' . wp_strip_all_tags($description);
         }
+        // Seite ohne eigenes Feld: der Anfang ihres Inhalts statt "Name - Untertitel" auf jeder Seite
+        if (!is_front_page()) {
+            $description = djs_trim_description(html_entity_decode(wp_strip_all_tags(get_the_excerpt($post_id), true), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            if ($description !== '') {
+                return $description;
+            }
+        }
+    } elseif (is_search() || is_404()) {
+        // nichts Eigenes zu sagen - keine Beschreibung ist besser als auf jeder Seite dieselbe
+        return '';
     } elseif (is_archive()) {
         $description = djs_archive_description();
         if ($description !== '') {
@@ -291,7 +351,9 @@ function djs_meta_description(): string {
         return $description;
     }
 
-    return get_bloginfo('name') . ' - ' . get_bloginfo('description');
+    // "Name - Untertitel" nur dort, wo er passt (Startseite, Beitragsseite) - nicht als gleiche
+    // Beschreibung auf jeder Seite ohne eigenen Text
+    return is_front_page() || is_home() ? get_bloginfo('name') . ' - ' . get_bloginfo('description') : '';
 }
 
 /**
@@ -482,7 +544,8 @@ function djs_meta_keywords(): string {
             return html_entity_decode(implode(', ', $keywords), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         }
     }
-    $keywords = ['Blog'];
+    // Nur echte Schlagwoerter - das fruehere feste "Blog" auf jeder Seite sagte nichts
+    $keywords = [];
     if (is_singular()) {
         $tags = get_the_tags(get_queried_object_id());
         if (!empty($tags) && !is_wp_error($tags)) {

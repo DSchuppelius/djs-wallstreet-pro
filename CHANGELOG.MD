@@ -1,5 +1,25 @@
 ### Versionhistory
 
+#### Version 3.23.0:
+
+    1. Customizer "Enable Contextmenu" is a choice now: allowed, blocked on images only, or
+       blocked on the whole page (the stored value of the former checkbox keeps working).
+       Blocked on images only leaves links, text and the keyboard menu alone
+    2. Accessibility: the opened menu on narrow screens takes the focus, the page behind it
+       is inert, and closing returns the focus to the menu button
+    3. Accessibility: the colour scheme switch works with the arrow keys (one tab stop);
+       the lightbox dialog is named after the image; carousel dots have a 24 px hit area;
+       search fields in widgets show a focus ring; four more animations respect "reduce motion"
+    4. System setting "reduce transparency": glass without blur and with more opaque
+       surfaces. Nothing changes for everyone else
+    5. SEO: description and canonical are left to an SEO plugin when one is active (Yoast,
+       Rank Math, AIOSEO, SEOPress, The SEO Framework, Slim SEO; filter djs_seo_plugin_active)
+    6. SEO: pages without a description field use the beginning of their content; search
+       and 404 carry no description instead of "name - tagline"; the fixed keyword "Blog"
+       and the made-up generator tag are gone
+    7. SEO: page 2 and following of a page with a blog template name themselves as canonical
+    8. 404 page: search form and a link to the toolbox
+
 #### Version 3.22.2:
 
     1. Speed: phones load the small page background only - the 1024 px file was used for the

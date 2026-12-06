@@ -124,8 +124,15 @@ class theme_global_customizer extends DJS_Theme_Customizer {
 
         $this->option($wp_customize, "contextmenu_enabled", true, [
             "label" => esc_html__("Enable Contextmenu", "djs-wallstreet-pro"),
+            "description" => esc_html__("The context menu (right click) also opens links in a new tab and copies them. Blocking it on images only keeps that working.", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
-            "type" => "checkbox",
+            "type" => "select",
+            // "1" und "" sind die Werte der frueheren Checkbox (an / aus)
+            "choices" => [
+                "1" => esc_html__("Allowed", "djs-wallstreet-pro"),
+                "images" => esc_html__("Blocked on images only", "djs-wallstreet-pro"),
+                "" => esc_html__("Blocked on the whole page", "djs-wallstreet-pro"),
+            ],
             "priority" => 10,
         ]);
 
