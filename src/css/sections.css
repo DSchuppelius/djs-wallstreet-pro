@@ -1763,6 +1763,26 @@
         text-align: center;
     }
 
+    /* Zaehler an Bereichen und Feldern (.tool-box__count, .tool-favs__hits): Zahl genau in die Mitte: die Zeile wird auf die Hoehe der Ziffern gestutzt und der Rest als
+       Innenabstand verteilt. Ueber die Zeilenhoehe allein sitzt die Zahl so hoch oder tief, wie die
+       Schrift der Website ihre Ziffern in die Zeile stellt (mit der mitgelieferten gut 1 px zu hoch).
+       Browser ohne text-box behalten die Zeilenhoehe. */
+    @supports (text-box: trim-both cap alphabetic) {
+        .tool-box__count,
+        .tool-favs__hits {
+            --count-size: 1.5rem;
+            display: inline-block;
+            padding-block: calc((var(--count-size) - 1cap) / 2);
+            line-height: 1;
+            text-box: trim-both cap alphabetic;
+            vertical-align: middle;
+        }
+
+        .tool-favs__hits {
+            --count-size: 1.25rem;
+        }
+    }
+
     /* "Merken" als Abschlusszeile in der Kachel des Tools: rechts, hinter der gepunkteten Linie,
        die auch Autor und Datum absetzt. Stehen die schon da, entfaellt die zweite Linie. */
     .tool-actions {

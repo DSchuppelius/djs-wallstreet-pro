@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.21.11:
+
+    1. Tools: the numbers in the round counters (areas, sub-areas, views) sit in the middle -
+       with the site font they stood a good pixel too high
+
 #### Version 3.21.10:
 
     1. Tools (hub): the area cards of the start view show one line of every tool's short
