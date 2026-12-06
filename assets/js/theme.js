@@ -159,13 +159,32 @@
             }
         };
 
+        // Aufgeklapptes Menue auf schmalen Bildschirmen: der Inhalt dahinter ist nicht bedienbar
+        // (inert), der Fokus geht ins Menue und beim Schliessen zurueck auf den Schalter. Sonst
+        // wanderte die Tabulatortaste in die Seite hinter dem Menue.
+        const behind = [doc.getElementById("site-content"), doc.querySelector(".site-footer")].filter(Boolean);
         const setNavOpen = (open) => {
+            const was = header.classList.contains("nav-open");
+            const narrow = !mqNav.matches;
             header.classList.toggle("nav-open", open);
             toggle?.setAttribute("aria-expanded", String(open));
-            root.classList.toggle("nav-locked", open && !mqNav.matches);
+            root.classList.toggle("nav-locked", open && narrow);
+            behind.forEach((el) => {
+                el.inert = open && narrow;
+            });
             if (!open) closeAll();
             fitNavPanel();
+            if (!narrow || open === was) return;
+            if (open) {
+                nav.querySelector("a[href], button:not([disabled])")?.focus({ preventScroll: true });
+            } else if (nav.contains(doc.activeElement)) {
+                toggle?.focus({ preventScroll: true });
+            }
         };
+        // Breiter Bildschirm: nichts bleibt gesperrt
+        mqNav.addEventListener?.("change", () => {
+            if (mqNav.matches) behind.forEach((el) => (el.inert = false));
+        });
 
         window.addEventListener("resize", fitNavPanel, { passive: true });
 
@@ -647,8 +666,23 @@
                 const on = button.dataset.colorMode === active;
                 button.setAttribute("aria-checked", String(on));
                 button.classList.toggle("btn-active", on);
+                // Auswahlgruppe (radiogroup): nur der gewaehlte Knopf liegt in der Tab-Reihenfolge,
+                // gewechselt wird mit den Pfeiltasten
+                button.tabIndex = on ? 0 : -1;
             });
+            if (!Array.from(colorButtons).some((button) => button.tabIndex === 0)) colorButtons[0].tabIndex = 0;
         };
+        const colorList = Array.from(colorButtons);
+        colorList.forEach((button, at) => {
+            button.addEventListener("keydown", (event) => {
+                const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+                if (!step) return;
+                event.preventDefault();
+                const next = colorList[(at + step + colorList.length) % colorList.length];
+                next.click();
+                next.focus();
+            });
+        });
 
         colorButtons.forEach((button) => {
             button.addEventListener("click", () => {
@@ -1147,6 +1181,19 @@
     /* Runde Zaehler (.tool-box__count, .tool-favs__hits) in Browsern ohne CSS text-box: wie weit
        liegt die Mitte der Ziffern neben der Mitte der Zeile? sections.css gleicht das mit
        --count-nudge aus (in em, nach unten positiv). */
+    /* Kontextmenue nur auf Bildern sperren (Customizer "Enable Contextmenu": "Blocked on images only").
+       Links, Text und das Menue der Tastatur bleiben wie gewohnt. */
+    function initImageMenu() {
+        if (doc.body?.dataset.imageMenu !== "off") return;
+        doc.addEventListener("contextmenu", (event) => {
+            if (event.target instanceof Element && event.target.closest("img, picture, canvas, video, svg image")) event.preventDefault();
+        });
+        // Ziehen eines Bildes auf den Schreibtisch waere derselbe Weg
+        doc.addEventListener("dragstart", (event) => {
+            if (event.target instanceof HTMLImageElement) event.preventDefault();
+        });
+    }
+
     function initCountNudge() {
         if (!window.CSS || CSS.supports("text-box: trim-both cap alphabetic")) return;
         const sample = doc.querySelector(".tool-box__count, .tool-favs__hits");
@@ -1822,6 +1869,7 @@
         initToolFavorites();
         initToolHub();
         initCountNudge();
+        initImageMenu();
         initTableTools();
         initDismiss();
         initDialogButtons();

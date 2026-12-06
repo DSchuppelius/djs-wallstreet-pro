@@ -1692,6 +1692,7 @@ p.demo_store {
 .wp-block-search.wp-block-search .wp-block-search__input:focus {
     background: var(--search-field-focus, #565963);
     outline: none;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 30%, transparent);
 }
 
 .wp-block-search.wp-block-search .wp-block-search__button:not(.has-icon) {
@@ -1832,6 +1833,7 @@ p.demo_store {
 .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-email input:focus {
     background: var(--search-field-focus, #565963);
     outline: none;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 30%, transparent);
 }
 
 .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-submit {

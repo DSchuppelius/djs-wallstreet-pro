@@ -164,6 +164,7 @@
     }
 
     .carousel__dot {
+        position: relative;
         width: 0.625rem;
         height: 0.625rem;
         padding: 0;
@@ -174,6 +175,14 @@
         transition:
             width 0.25s var(--ease-snappy),
             background-color 0.2s ease;
+    }
+
+    /* Der Punkt bleibt klein, die Flaeche zum Treffen ist 24 px hoch (WCAG 2.5.8) - seitlich bis
+       zur Mitte des Abstands, damit sich die Flaechen benachbarter Punkte nicht ueberdecken */
+    .carousel__dot::after {
+        content: "";
+        position: absolute;
+        inset: -0.4375rem -0.1875rem;
     }
 
     .carousel__dot.is-active {
@@ -2682,6 +2691,18 @@
 
         .tool-card:hover .tool-card__media > * {
             transform: scale(1.06);
+        }
+    }
+
+    /* "Bewegung reduzieren": auch diese Einblendungen entfallen (Titel im Slider, Bild der
+       Lightbox, aufklappendes Menue, Glanz ueber dem Teamfoto) */
+    @media (prefers-reduced-motion: reduce) {
+        .carousel--hero.carousel--fade .carousel__slide.is-active .hero-slide__caption .site-wrap > *,
+        .lightbox__img,
+        .site-header--inline .site-nav,
+        .site-header--stacked.nav-open .site-header__menubar,
+        .team-card--1 .team-card__media:hover::before {
+            animation: none;
         }
     }
 }

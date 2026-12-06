@@ -17,10 +17,8 @@ $sticky        = (bool) $current_setup->get("fixedheader_enabled"); ?>
 <head>
     <meta charset="<?php bloginfo("charset"); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="description" content="<?php echo esc_attr(djs_meta_description()); ?>">
-    <meta name="keywords" content="<?php echo esc_attr(djs_meta_keywords()); ?>">
+    <?php djs_head_meta(); ?>
     <meta name="contributor" content="Daniel J&ouml;rg Schuppelius">
-    <meta name="generator" content="Schuppelius v1.0">
     <link rel="profile" href="https://gmpg.org/xfn/11">
     <?php if ($current_setup->get("upload_image_favicon") != "" && !has_site_icon()) { ?>
         <link rel="icon" href="<?php echo esc_url($current_setup->get("upload_image_favicon")); ?>">
@@ -28,7 +26,10 @@ $sticky        = (bool) $current_setup->get("fixedheader_enabled"); ?>
     <?php wp_head(); ?>
 </head>
 
-<body id="djs-body" <?php body_class(); ?><?php if (!$current_setup->get("contextmenu_enabled")) { echo ' oncontextmenu="return false;"'; } ?>>
+<body id="djs-body" <?php body_class(); ?><?php
+    // Kontextmenue (Customizer): erlaubt, nur auf Bildern gesperrt (theme.js) oder auf der ganzen Seite gesperrt
+    $context_menu = djs_context_menu_mode();
+    echo $context_menu === "page" ? ' oncontextmenu="return false;"' : ($context_menu === "images" ? ' data-image-menu="off"' : ""); ?>>
     <?php wp_body_open(); ?>
     <a class="skip-link screen-reader-text" href="#site-content"><?php esc_html_e("Skip to content", "djs-wallstreet-pro"); ?></a>
 

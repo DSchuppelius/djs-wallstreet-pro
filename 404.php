@@ -19,6 +19,11 @@ get_template_parts(["template-parts/index/index", "banner"], true); ?>
         <a class="btn btn-primary more back" href="<?php echo esc_url(home_url("/")); ?>">
             <?php esc_html_e("Go back", "djs-wallstreet-pro"); ?><span class="material-icons" aria-hidden="true">fast_rewind</span>
         </a>
+        <?php /* Weiter statt nur zurueck: Suche und, wo es sie gibt, die Toolbox */ ?>
+        <div class="error-404__search"><?php get_search_form(); ?></div>
+        <?php if (function_exists("djs_tools_available") && djs_tools_available()) { ?>
+            <p class="error-404__more"><a href="<?php echo esc_url(djs_tool_archive_url()); ?>"><?php echo esc_html(djs_tool_overview_title(DJS_TOOL_KIND_TOOL)); ?></a></p>
+        <?php } ?>
     </div>
 </main>
 

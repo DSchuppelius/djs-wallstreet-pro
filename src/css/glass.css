@@ -1597,6 +1597,15 @@
         margin: 0 0 0.5rem;
     }
 
+    .error-404__search {
+        width: min(100%, 26rem);
+        margin-top: 1rem;
+    }
+
+    .error-404__more {
+        margin: 0;
+    }
+
     /* Ohne Inhaltsrahmen faellt die Seite sonst unter die Bildschirmhoehe */
     .error404 .site-content {
         min-height: 100svh;
@@ -2192,6 +2201,8 @@
         border-color: var(--color-primary);
         background: var(--search-field-focus);
         outline: none;
+        /* sichtbarer Fokus wie bei allen Feldern (base.css) - der Farbwechsel allein reicht nicht */
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 30%, transparent);
     }
 
     .widget .search-submit.btn-primary {

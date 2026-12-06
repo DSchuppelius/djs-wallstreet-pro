@@ -2885,3 +2885,19 @@ msgstr "Neu"
 #, php-format
 msgid "Show the %s newest"
 msgstr "Die %s neuesten zeigen"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "The context menu (right click) also opens links in a new tab and copies them. Blocking it on images only keeps that working."
+msgstr "Das Kontextmenü (Rechtsklick) öffnet auch Links in einem neuen Tab und kopiert sie. Nur auf Bildern gesperrt bleibt das möglich."
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Allowed"
+msgstr "Erlaubt"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Blocked on images only"
+msgstr "Nur auf Bildern gesperrt"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Blocked on the whole page"
+msgstr "Auf der ganzen Seite gesperrt"
