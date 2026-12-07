@@ -92,6 +92,7 @@ $djs_dateien = [
     'theme/tools',
     'theme/not_found',
     'theme/svg',
+    'theme/maintenance',
     'theme/support',
     'scripts/scripts',
     'scripts/custom_style',

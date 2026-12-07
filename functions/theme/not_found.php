@@ -84,17 +84,52 @@ function djs_404_score(array $words, string $url, string $title, string $more = 
 }
 
 /**
+ * Traegt das Ziel denselben Namen wie die aufgerufene Adresse? Verglichen wird der letzte
+ * Abschnitt: entweder gleich ohne Trennzeichen ("akku-pack" = "akkupack"), oder das Ziel enthaelt
+ * alle Woerter des aufgerufenen Namens und sonst nur Woerter, die in der aufgerufenen Adresse
+ * davor standen (".../fahrrad/felgenbelastung-berechnen/" -> "felgenbelastung-berechnen-fahrrad").
+ *
+ * @param array<string, int> $words Woerter der aufgerufenen Adresse mit ihrem Gewicht (3 = letzter Abschnitt)
+ */
+function djs_404_same_slug(string $url, array $words): bool {
+    $main = array_keys(array_filter($words, static function ($weight) { return $weight >= 3; }));
+    if (mb_strlen(implode("", $main)) < 6) {
+        return false;
+    }
+    $segments = array_values(array_filter(explode("/", (string) parse_url($url, PHP_URL_PATH)), "strlen"));
+    $target = array_keys(djs_404_words("/" . (string) end($segments) . "/"));
+    if (!$target) {
+        return false;
+    }
+    if (implode("", $target) === implode("", $main)) {
+        return true;
+    }
+    return !array_diff($main, $target) && !array_diff($target, array_keys($words));
+}
+
+/**
  * Moegliche Ziele zur aufgerufenen Adresse, die besten zuerst.
  *
- * @return array<int, array{title: string, url: string, site: string, icon: string, score: int}>
+ * @return array<int, array{title: string, url: string, site: string, icon: string, score: int, exact: bool}>
  */
 function djs_404_suggestions(int $limit = 5, ?string $uri = null): array {
+    // Weiterleitung und 404-Seite fragen im selben Aufruf dasselbe
+    static $memo = [];
+    $key = $limit . "|" . ($uri ?? (string) ($_SERVER["REQUEST_URI"] ?? ""));
+    if (!isset($memo[$key])) {
+        $memo[$key] = djs_404_suggestions_find($limit, $uri);
+    }
+    return $memo[$key];
+}
+
+function djs_404_suggestions_find(int $limit = 5, ?string $uri = null): array {
     $words = djs_404_words($uri);
     if (!$words) {
         return [];
     }
     // Schwelle: mindestens ein Wort des letzten Abschnitts im Slug oder Titel (3 * 3), sonst
     // mindestens zwei schwaechere Treffer
+    $path_words = $words; // Gewichte nach Lage in der Adresse - $words wird unten nach Seltenheit umgerechnet
     $min = (int) apply_filters("djs_404_min_score", max(array_values($words)) >= 3 ? 9 : 6, $words);
     $found = [];
     // Woerter des letzten Abschnitts ohne Trennung
@@ -134,6 +169,7 @@ function djs_404_suggestions(int $limit = 5, ?string $uri = null): array {
                     "site" => $host !== $own_host ? $host : "",
                     "icon" => (string) ($tool["icon"] ?? "") ?: "calculate",
                     "score" => $score + 1, // bei Gleichstand vor Beitraegen
+                    "exact" => djs_404_same_slug($url, $path_words),
                 ];
             }
         }
@@ -157,7 +193,7 @@ function djs_404_suggestions(int $limit = 5, ?string $uri = null): array {
         $title = wp_strip_all_tags(get_the_title($post));
         $score = djs_404_score($words, $url, $title, "x " . implode(" ", $main), $joined); // die Suche hat den Text schon geprueft
         if ($score >= $min) {
-            $found[$url] = ["title" => $title, "url" => $url, "site" => "", "icon" => $post->post_type === "page" ? "description" : "article", "score" => $score];
+            $found[$url] = ["title" => $title, "url" => $url, "site" => "", "icon" => $post->post_type === "page" ? "description" : "article", "score" => $score, "exact" => djs_404_same_slug($url, $path_words)];
         }
     }
 
@@ -173,4 +209,61 @@ function djs_404_suggestions(int $limit = 5, ?string $uri = null): array {
         }));
     }
     return (array) apply_filters("djs_404_suggestions", array_slice($found, 0, max(1, $limit)), $words);
+}
+
+/**
+ * Ziel fuer eine Weiterleitung - nur wenn es eindeutig ist: Genau ein Treffer traegt denselben
+ * Namen wie die aufgerufene Adresse (die Seite ist umgezogen, ihr Name blieb). Alles andere
+ * bleibt bei der 404-Seite mit Vorschlaegen.
+ */
+function djs_404_redirect_target(?string $uri = null): string {
+    $exact = array_values(array_filter(djs_404_suggestions(5, $uri), static function (array $hit): bool {
+        return !empty($hit["exact"]);
+    }));
+    return count($exact) === 1 ? (string) $exact[0]["url"] : "";
+}
+
+// Umgezogene Seite: dauerhaft weiterleiten statt 404 - alte Links und Suchmaschinen-Treffer
+// kommen so wieder an. Abschalten: add_filter("djs_404_redirect", "__return_empty_string").
+add_action("template_redirect", static function (): void {
+    if (!is_404() || is_admin() || !in_array($_SERVER["REQUEST_METHOD"] ?? "GET", ["GET", "HEAD"], true)) {
+        return;
+    }
+    $target = (string) apply_filters("djs_404_redirect", djs_404_redirect_target());
+    if ($target === "" || !wp_http_validate_url($target)) {
+        return;
+    }
+    // nie auf die aufgerufene Adresse selbst
+    $here = (string) parse_url(home_url("/"), PHP_URL_HOST) . (string) parse_url((string) ($_SERVER["REQUEST_URI"] ?? ""), PHP_URL_PATH);
+    $there = (string) parse_url($target, PHP_URL_HOST) . (string) parse_url($target, PHP_URL_PATH);
+    if (untrailingslashit($here) === untrailingslashit($there)) {
+        return;
+    }
+    wp_redirect($target, 301, "DJS Wallstreet Pro");
+    exit;
+}, 20);
+
+/**
+ * Vorschlaege zu einem Suchbegriff, der nichts gefunden hat: dieselbe Suche wie bei 404 - sie
+ * kennt auch die Tools der Schwesterseiten, die die Suche dieser Website nicht sieht.
+ */
+function djs_search_suggestions(?string $query = null, int $limit = 5): array {
+    $query = sanitize_title_with_dashes(remove_accents((string) ($query ?? get_search_query(false))));
+    return $query === "" ? [] : djs_404_suggestions($limit, "/" . $query . "/");
+}
+
+/** Die Trefferliste als Markup (404.php und die leere Suchseite). */
+function djs_404_hits_html(array $suggestions, string $id = "error-404-hits"): string {
+    if (!$suggestions) {
+        return "";
+    }
+    $html = '<nav class="error-404__hits" aria-labelledby="' . esc_attr($id) . '"><h3 id="' . esc_attr($id) . '" class="error-404__hits-title">'
+        . esc_html__("Perhaps you were looking for this:", "djs-wallstreet-pro") . "</h3><ul>";
+    foreach ($suggestions as $hit) {
+        $html .= '<li><a href="' . esc_url($hit["url"]) . '"><span class="material-icons" aria-hidden="true">' . esc_html($hit["icon"]) . "</span>"
+            . '<span class="error-404__hit-title">' . esc_html($hit["title"]) . "</span>"
+            . ($hit["site"] !== "" ? '<span class="error-404__hit-site">' . esc_html($hit["site"]) . "</span>" : "")
+            . "</a></li>";
+    }
+    return $html . "</ul></nav>";
 }
