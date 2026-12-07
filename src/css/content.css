@@ -240,6 +240,41 @@
         border: 0;
     }
 
+    /* Einbettungen aus Kurzbefehlen ([zdf], [iframe]) tragen die Klassen eines Einbettungs-Blocks,
+       der Core laedt seine Regeln dafuer aber nur mit einem echten Block: ohne sie blieb der
+       iframe bei 600 x 338 links im Beitrag stehen. Hier in der Ebene, damit die Core-Regeln
+       (ohne Ebene) gewinnen, wo sie geladen sind. */
+    .entry-content .wp-block-embed.wp-has-aspect-ratio iframe {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .entry-content .wp-block-embed.wp-embed-aspect-21-9 iframe {
+        aspect-ratio: 21 / 9;
+    }
+
+    .entry-content .wp-block-embed.wp-embed-aspect-18-9 iframe {
+        aspect-ratio: 18 / 9;
+    }
+
+    .entry-content .wp-block-embed.wp-embed-aspect-4-3 iframe {
+        aspect-ratio: 4 / 3;
+    }
+
+    .entry-content .wp-block-embed.wp-embed-aspect-1-1 iframe {
+        aspect-ratio: 1;
+    }
+
+    .entry-content .wp-block-embed.wp-embed-aspect-9-16 iframe {
+        aspect-ratio: 9 / 16;
+    }
+
+    .entry-content .wp-block-embed.wp-embed-aspect-1-2 iframe {
+        aspect-ratio: 1 / 2;
+    }
+
     /* ---- Buttons, Trenner, Gruppen ------------------------------- */
     .entry-content .wp-block-button__link,
     .entry-content .wp-element-button {

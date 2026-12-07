@@ -1,6 +1,6 @@
 {
   "name": "djs-wallstreet-pro",
-  "version": "3.26.0",
+  "version": "3.26.1",
   "private": true,
   "description": "Build tooling for the DJS-Wallstreet-Pro WordPress theme (Tailwind CSS + daisyUI)",
   "license": "GPL-3.0-or-later",

@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.26.1:
+
+1. Einbettungen aus den Kurzbefehlen [zdf] und [iframe] fuellen wieder die Beitragsbreite im Seitenverhaeltnis 16:9. Bisher blieb der Player nach erteilter Einwilligung bei 600 x 338 links im Beitrag stehen (am Telefon 330 x 338), weil WordPress seine Regeln fuer Einbettungen nur mit einem echten Einbettungs-Block laedt.
+
 #### Version 3.26.0:
 
     1. SVG uploads work without an additional plugin. Every SVG file is cleaned when it is
