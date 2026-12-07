@@ -1467,27 +1467,44 @@
         text-align: center;
     }
 
-    /* Suchergebnisse: Band in Themefarbe ueber der Liste */
-    .search-head {
+    /* Suchergebnisse: Kopf ueber der Liste - dieselbe Glasflaeche wie die Treffer darunter, die
+       Themefarbe nur in der Trefferzahl und im Button (vorher ein Band in Vollfarbe, auf dem
+       der Such-Button verschwand) */
+    .search-head.surface-card {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 0.75rem 1.5rem;
-        padding: 1rem 1.25rem;
-        border-radius: var(--radius-panel);
-        background: var(--color-primary);
-        color: var(--color-primary-content);
-        font-size: 1.25rem;
+        padding: 0.875rem 1.25rem;
+        font-size: 1.125rem;
     }
 
     .search-head__count {
         margin: 0;
+        color: var(--heading-title);
+    }
+
+    .search-head__count strong {
+        color: var(--primary-text);
+        font-size: 1.5rem;
+        font-weight: 600;
     }
 
     .search-head .search-form {
         flex: 1 1 18rem;
-        max-width: 26rem;
+        max-width: 28rem;
+    }
+
+    .search-head .search-field {
+        border-color: color-mix(in oklab, var(--color-base-content) 25%, transparent);
+        background: var(--search-field);
+        color: var(--search-field-text);
+    }
+
+    .search-head .search-field:focus {
+        border-color: var(--color-primary);
+        background: var(--search-field-focus);
     }
 
     /* Beitragstitel in Listen: gross und leicht (wie bisher, unabhaengig vom Customizer);

@@ -2755,6 +2755,62 @@
         opacity: 0.82;
     }
 
+    /* Tool als Zeile zwischen Beitraegen (Suchergebnisse): links Bild oder Icon, rechts Box und
+       Bereich, Titel und Kurztext - so ist ein Rechner auf einen Blick kein Beitrag */
+    .tool-card--row.surface-card {
+        display: grid;
+        grid-template-columns: 13rem minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .tool-card--row .tool-card__media {
+        aspect-ratio: auto;
+        min-height: 7.5rem;
+    }
+
+    .tool-card--row .tool-card__body {
+        justify-content: center;
+        gap: 0.375rem;
+        padding: 1rem 1.5rem;
+    }
+
+    .tool-card--row .tool-card__title {
+        font-size: 1.5rem;
+        font-weight: 400;
+        line-height: 1.25;
+    }
+
+    .tool-card--row .tool-card__text {
+        font-size: 0.9375rem;
+    }
+
+    .tool-card--row .tool-card__site {
+        margin: 0;
+        padding-top: 0;
+    }
+
+    @media (width < 40rem) {
+        .tool-card--row.surface-card {
+            grid-template-columns: 5rem minmax(0, 1fr);
+        }
+
+        .tool-card--row .tool-card__media {
+            min-height: 5.5rem;
+        }
+
+        .tool-card--row .tool-card__media .material-icons {
+            font-size: 2rem;
+        }
+
+        .tool-card--row .tool-card__body {
+            padding: 0.75rem 0.875rem;
+        }
+
+        .tool-card--row .tool-card__title {
+            font-size: 1.125rem;
+        }
+    }
+
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
         .tool-card {
             transition: transform 200ms ease-out;

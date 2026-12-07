@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.30.0:
+
+1. Suche: Tools stehen in den Suchergebnissen als Tool da - eine Zeile mit Bild oder Icon, Box und Bereich ("Toolbox · Netzwerk"), Titel und Kurztext - statt als Beitrag mit Datum, Kommentarzahl, Autor und "Weiterlesen" (#142)
+2. Suche: Der Kopf ueber den Treffern ist dieselbe Glasflaeche wie die Treffer darunter statt eines Bandes in Vollfarbe, auf dem der Such-Button verschwand; die Trefferzahl steht in Themefarbe (#142)
+
 #### Version 3.29.0:
 
 1. Tools am Telefon kuerzer: "Mehr aus ..." zeigt die verwandten Tools als Zeilen (Bild oder Icon links, Unterbereich und Titel rechts) statt als vier grosse Kacheln untereinander - rund 490 statt 1300 Pixel
