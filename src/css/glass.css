@@ -1613,8 +1613,9 @@
         border: 1px solid rgb(255 255 255 / 0.18);
         border-radius: var(--radius-box);
         background: rgb(0 0 0 / 0.35);
-        -webkit-backdrop-filter: var(--glass-filter);
-        backdrop-filter: var(--glass-filter);
+        /* kraeftiger als das uebliche Glas (5px): Dahinter liegt das Bild des Seitenkopfs */
+        -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(125%);
+        backdrop-filter: blur(var(--surface-blur)) saturate(125%);
         text-align: start;
     }
 
