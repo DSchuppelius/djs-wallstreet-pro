@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.35.0:
+
+1. Bilder im Inhalt: Ein verlinktes Bild, dessen Link auf die Bilddatei zeigt, oeffnet sich im Dialog statt als nackte Datei im Browser (Schliessen ueber Knopf, Escape oder Klick daneben). Bilder einer Bildreihe (djs-bilder) oder Galerie lassen sich im Dialog durchblaettern, die Beschriftung kommt aus der Bildunterschrift. Galerien mit dem Jetpack-Karussell bleiben bei diesem; das Skript wird nur geladen, wenn der Inhalt ein solches Bild hat
+
 #### Version 3.34.0:
 
 1. Bilder in Werkzeugen und Daten-Seiten: einheitliche Karten mit Unterschrift ueber die Klasse djs-bilder (ein div um mehrere figure). Varianten: --plan (Zeichnung ganz zeigen, weisser Grund), --quadrat, --drei (feste Dreierreihe), --paar (zwei Bilder, schmaler und mittig), --rechts und --links (ein Bild im Textfluss). Enthaelt ein Inhalt ein umflossenes Bild, beginnen Ueberschriften darunter. Im Druck bleiben Bild und Unterschrift zusammen
