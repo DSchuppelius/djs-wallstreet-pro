@@ -1669,10 +1669,6 @@
         opacity: 0.75;
     }
 
-    .error-404__more {
-        margin: 0;
-    }
-
     /* Ohne Inhaltsrahmen faellt die Seite sonst unter die Bildschirmhoehe */
     .error404 .site-content {
         min-height: 100svh;

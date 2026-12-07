@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.25.1:
+
+    1. Page not found: the link to the toolbox is gone as well - it is in the header
+
 #### Version 3.25.0:
 
     1. Page not found: the page suggests possible targets. The words of the requested address
