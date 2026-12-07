@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.33.0:
+
+1. Aehnliche Beitraege/Tools: Ohne Beitragsbild nahm Jetpack irgendein Bild aus dem Inhalt - bei Tools etwa eine Formel, die auf Kachelgroesse gezogen unscharf dastand. Als Bild gilt jetzt nur noch das Beitragsbild (oder das Vorschaubild eines Videos); alle anderen bekommen die Platzhalterflaeche mit Symbol wie die uebrigen Kacheln ohne Bild. Filter: djs_related_content_image (#150)
+
 #### Version 3.32.2:
 
 1. Suche: Die Reiter folgen dem Theme-Button jetzt auch im Aufbau und im Takt - das dunkle Feld ist dasselbe ::before (gleiche Breite und Tiefe) und schiebt sich in 0.5s ueber den Reiter, bei kurzen wie langen gleich; vorher lief die Animation zu schnell

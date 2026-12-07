@@ -116,3 +116,24 @@ add_filter("jetpack_relatedposts_filter_headline", static function ($headline) {
         : __("Similar posts", "djs-wallstreet-pro");
     return '<h3 class="jp-relatedposts-headline"><em>' . esc_html($text) . "</em></h3>";
 });
+
+// Jetpack "Aehnliche Beitraege": Ohne Beitragsbild nimmt Jetpack irgendein Bild aus dem Inhalt -
+// bei Tools etwa eine Formel, die auf Kachelgroesse gezogen unscharf dasteht. Als Bild gilt nur
+// das Beitragsbild (oder das Vorschaubild eines Videos aus dem Extensions-Plugin); alles andere
+// bekommt die Platzhalterflaeche des Themes (plugins.css). Filter: djs_related_content_image
+add_filter("jetpack_relatedposts_returned_results", static function ($results) {
+    if (!is_array($results)) {
+        return $results;
+    }
+    foreach ($results as $i => $item) {
+        $id = (int) ($item["id"] ?? 0);
+        if (!$id || empty($item["img"]["src"])) {
+            continue;
+        }
+        $own = has_post_thumbnail($id) || (string) get_post_meta($id, "_djs_video_preview", true) !== "";
+        if (!$own && !apply_filters("djs_related_content_image", false, $id)) {
+            $results[$i]["img"] = array_merge((array) $item["img"], ["src" => "", "srcset" => "", "width" => 0, "height" => 0, "alt_text" => ""]);
+        }
+    }
+    return $results;
+});
