@@ -1526,8 +1526,8 @@
         opacity: 0.8;
         filter: saturate(0.55);
         transition:
-            opacity 0.2s ease,
-            filter 0.2s ease;
+            opacity 0.5s ease,
+            filter 0.5s ease;
     }
 
     .search-tab:is(:hover, :focus-visible),
@@ -1550,49 +1550,52 @@
         padding: 0.8em 1.1em 0.7em;
     }
 
-    /* Die Schrift des Themes kennt nur Minuskelziffern (3, 9 haengen unter die Zeile) - im Feld
-       stehen sie damit nie mittig. Hier deshalb die Systemschrift mit Versalziffern. */
-    .search-tab__count {
-        order: -1;
-        display: grid;
-        place-items: center;
-        min-width: 2.4em;
-        padding: 0 0.5em;
-        background: rgb(0 0 0 / 0.22);
-        font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        font-size: 0.8rem;
-        font-weight: 600;
-        font-variant-numeric: lining-nums tabular-nums;
-        text-shadow: none;
-    }
-
-    /* Wie beim Theme-Button schiebt sich das dunkle Feld bei Hover ueber den ganzen Reiter: Das
-       Feld der Zahl verlaengert sich nach rechts, der Reiter schneidet es ab. */
-    .search-tab__count {
+    /* Das abgedunkelte Feld ist wie beim Theme-Button ein ::before des Reiters mit denselben
+       Werten (Breite 2.125em bei 1.125rem, 15 % Schwarz) und derselben Animation: Bei Hover
+       schiebt es sich in 0.5s ueber den ganzen Reiter. Die Zahl steht darueber. */
+    .search-tab {
         position: relative;
+        isolation: isolate;
     }
 
-    .search-tab__count::after {
+    .search-tab::before {
         content: "";
         position: absolute;
         inset-block: 0;
-        inset-inline-start: 100%;
-        width: 0;
-        background: rgb(0 0 0 / 0.22);
+        inset-inline-start: 0;
+        z-index: -1;
+        width: 2.125em;
+        background: rgb(0 0 0 / 0.15);
+        font-size: 1.125rem;
         transition: width 0.5s ease;
     }
 
-    .search-tab:is(:hover, :focus-visible) .search-tab__count::after {
-        width: 24rem;
+    .search-tab:is(:hover, :focus-visible)::before {
+        width: 100%;
     }
 
     .search-tab__label {
-        position: relative;
         transition: text-shadow 0.3s ease;
     }
 
     .search-tab:is(:hover, :focus-visible) .search-tab__label {
         text-shadow: 0 0 1px #18191b;
+    }
+
+    /* Die Schrift des Themes kennt nur Minuskelziffern (3, 9 haengen unter die Zeile) - im Feld
+       stehen sie damit nie mittig. Hier deshalb die Systemschrift mit Versalziffern. Breite wie
+       das Feld darunter (2.125 x 1.125rem). */
+    .search-tab__count {
+        order: -1;
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 2.390625rem;
+        font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 0.8rem;
+        font-weight: 600;
+        font-variant-numeric: lining-nums tabular-nums;
+        text-shadow: none;
     }
 
     /* Beitragstitel in Listen: gross und leicht (wie bisher, unabhaengig vom Customizer);
