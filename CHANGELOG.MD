@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.36.1:
+
+1. Druck: Formeln (LaTeX-Bilder, djs-formel, djs-fi) stehen am Bildschirm hell auf dunklem Grund und waren auf Papier unsichtbar - im Druck jetzt umgekehrt zu Schwarz auf Weiss, ohne Flaeche, Rahmen und Rundung
+
 #### Version 3.36.0:
 
 1. Bilder im Dialog: Gezeigt wird die groesste Fassung mit Wasserzeichen, nicht mehr das Original ohne. Welche Groessen markiert sind, liest das Theme aus dem Wasserzeichen-Plugin (DJS Watermark je Bild, Image Watermark ueber seine Einstellung); beschnittene Formate (Banner, Quadrat) nur, wenn es keine Fassung im Seitenverhaeltnis des Originals gibt. Auch der Link des Bildes im Inhalt zeigt danach auf diese Fassung. Filter: djs_image_marked_sizes, djs_image_view_url

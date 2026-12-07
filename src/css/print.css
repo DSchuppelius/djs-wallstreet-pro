@@ -469,6 +469,28 @@
         border-radius: 6px !important;
     }
 
+    /* Formeln (LaTeX-Bilder, .djs-formel, .djs-fi): Am Bildschirm stehen sie hell auf dunklem
+       Grund - auf Papier waeren sie unsichtbar. Hier umgekehrt zu Schwarz auf Weiss, ohne Flaeche,
+       Rahmen und Rundung. */
+    .djs-formel,
+    .djs-fi {
+        background: none !important;
+        box-shadow: none !important;
+        border: 0 !important;
+    }
+
+    img.latex,
+    .djs-fi img,
+    .djs-formel img {
+        filter: invert(1) grayscale(1) brightness(1.3) contrast(1.2) !important;
+        mix-blend-mode: multiply !important;
+        background: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
     /* Beitragsbild und Projektbild: hoechstens ein Drittel der Seite, nicht beschnitten */
     .entry__img,
     .post-card__img,
