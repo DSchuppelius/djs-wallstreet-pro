@@ -1701,6 +1701,18 @@
             height: max(var(--error-h), 40rem);
         }
 
+        /* Unter dem Inhalt liegt noch der Streifen, aus dem die Fussleiste ragt: Die Abdunklung
+           reicht bis ans Seitenende (der Rahmen schneidet den Rest ab), die Leiste liegt darueber */
+        .error-404 {
+            bottom: -6rem;
+            padding-bottom: 8rem;
+        }
+
+        .error404 .site-footer {
+            position: relative;
+            z-index: 4;
+        }
+
         .error404 .page-banner {
             max-height: calc(100% + var(--header-h, 0px));
             overflow: clip;
