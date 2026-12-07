@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.32.2:
+
+1. Suche: Die Reiter folgen dem Theme-Button jetzt auch im Aufbau und im Takt - das dunkle Feld ist dasselbe ::before (gleiche Breite und Tiefe) und schiebt sich in 0.5s ueber den Reiter, bei kurzen wie langen gleich; vorher lief die Animation zu schnell
+
 #### Version 3.32.1:
 
 1. Suche: Die Reiter haben die Hover-Animation des Theme-Buttons - das dunkle Feld mit der Trefferzahl schiebt sich ueber den ganzen Reiter (auch bei Tastaturfokus)
