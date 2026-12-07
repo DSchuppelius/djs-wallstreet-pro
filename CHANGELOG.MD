@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.32.1:
+
+1. Suche: Die Reiter haben die Hover-Animation des Theme-Buttons - das dunkle Feld mit der Trefferzahl schiebt sich ueber den ganzen Reiter (auch bei Tastaturfokus)
+
 #### Version 3.32.0:
 
 1. Suche: Die Reiter haben die Form des Theme-Buttons (Verlauf, Glanzkante, abgedunkeltes Feld links); im Feld steht die Trefferzahl. Nicht gewaehlte Reiter sind gedaempft, der gewaehlte leuchtet in Themefarbe
