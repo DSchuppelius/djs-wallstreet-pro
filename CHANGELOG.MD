@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.25.7:
+
+    1. Page not found, wide screens: the darkening reaches down to the footer bar - a strip
+       above the bar had remained without it
+
 #### Version 3.25.6:
 
     1. Short pages could be scrolled although nothing followed: the closed sub-menus of the
