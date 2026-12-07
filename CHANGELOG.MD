@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.32.0:
+
+1. Suche: Die Reiter haben die Form des Theme-Buttons (Verlauf, Glanzkante, abgedunkeltes Feld links); im Feld steht die Trefferzahl. Nicht gewaehlte Reiter sind gedaempft, der gewaehlte leuchtet in Themefarbe
+
 #### Version 3.31.1:
 
 1. Suche: Die Trefferzahlen in den Reitern stehen mittig in ihrer Plakette - die Schrift des Themes kennt nur Minuskelziffern, die unter die Zeile haengen; die Zahlen nutzen dort jetzt die Systemschrift

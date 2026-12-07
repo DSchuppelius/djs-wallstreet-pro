@@ -110,7 +110,7 @@ function djs_search_tabs_html(): string {
         $on    = (string) $key === $active;
         $html .= '<a class="search-tab' . ($on ? ' is-active' : '') . '"' . ($on ? ' aria-current="true"' : '')
             . ' href="' . esc_url($key === '' ? $base : add_query_arg(DJS_SEARCH_FILTER_VAR, $key, $base)) . '">'
-            . esc_html($tab['label']) . ' <span class="search-tab__count">' . esc_html(number_format_i18n($tab['count'])) . '</span></a>';
+            . '<span class="search-tab__label">' . esc_html($tab['label']) . '</span> <span class="search-tab__count">' . esc_html(number_format_i18n($tab['count'])) . '</span></a>';
     }
     return $html . '</nav>';
 }
