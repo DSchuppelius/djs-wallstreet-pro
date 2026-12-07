@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.25.4:
+
+    1. Page not found: the box with the suggestions blurs what lies behind it more strongly
+       (12 instead of 5 px) - the picture of the header runs through it
+
 #### Version 3.25.3:
 
     1. Page not found: header, breadcrumb trail and arrangement as before 3.25.2 again - only
