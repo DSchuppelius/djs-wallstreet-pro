@@ -1606,6 +1606,79 @@ form.cookies .btn {
     height: auto;
 }
 
+/* Gemischte Reihe: Haben manche Kacheln ein Vorschaubild und andere nicht, bekommen die ohne
+   Bild eine Flaeche im selben Format mit dem Zeichen ihres Beitragsformats (Jetpack liefert es als
+   data-post-format) in der Farbe der Format-LED. Ohne jedes Bild in der Reihe bleibt es bei der
+   schlichten Kachel mit Kante. */
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs {
+    --rel-glyph: "\f1ea";
+    --rel-tint: var(--color-primary);
+    border-top: 0;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs::before {
+    content: var(--rel-glyph);
+    display: grid;
+    place-items: center;
+    flex: none;
+    aspect-ratio: 7 / 4;
+    font: 900 clamp(2.5rem, 18cqi, 3.5rem) / 1 "Font Awesome 7 Free", "Font Awesome 6 Free", "FontAwesome";
+    color: color-mix(in oklab, var(--rel-tint) 55%, #fff);
+    text-shadow: 0 2px 10px rgb(0 0 0 / 0.45);
+    background:
+        radial-gradient(120% 90% at 50% 0%, color-mix(in oklab, var(--rel-tint) 45%, transparent), transparent 70%),
+        linear-gradient(160deg, color-mix(in oklab, var(--rel-tint) 30%, #14171c), #14171c);
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs[data-post-format="video"] {
+    --rel-glyph: "\f03d";
+    --rel-tint: #0a6fd8;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs[data-post-format="image"] {
+    --rel-glyph: "\f03e";
+    --rel-tint: #a019ca;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs[data-post-format="gallery"] {
+    --rel-glyph: "\f302";
+    --rel-tint: #818bcf;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs[data-post-format="audio"] {
+    --rel-glyph: "\f001";
+    --rel-tint: #4ab;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs[data-post-format="quote"] {
+    --rel-glyph: "\f10d";
+    --rel-tint: #b9d615;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs[data-post-format="link"] {
+    --rel-glyph: "\f0c1";
+    --rel-tint: #c60;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs[data-post-format="chat"] {
+    --rel-glyph: "\f086";
+    --rel-tint: #a90;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs[data-post-format="aside"] {
+    --rel-glyph: "\f249";
+    --rel-tint: #690;
+}
+
+#jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs[data-post-format="status"] {
+    --rel-glyph: "\f4ad";
+    --rel-tint: #337ab7;
+}
+
+.single-wallstreet_tool #jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs {
+    --rel-glyph: "\f7d9";
+}
+
 /* "minimal" hat keinen solchen Link - dort spannt der Titel-Link die Kachel auf */
 #jp-relatedposts.jp-relatedposts .jp-relatedposts-items p.jp-relatedposts-post .jp-relatedposts-post-title a::after {
     content: "";

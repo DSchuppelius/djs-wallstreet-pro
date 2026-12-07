@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.27.0:
+
+1. Aehnliche Beitraege: Stehen in der Reihe Kacheln mit und ohne Vorschaubild, bekommen die ohne Bild eine Flaeche im selben Format mit dem Zeichen ihres Beitragsformats (Video, Bild, Galerie, Audio, Zitat, Link, Chat, Kurzmitteilung, Status, sonst Zeitung; bei Tools Werkzeug) in der Farbe der Format-LED. Hat keine Kachel ein Bild, bleibt es bei der schlichten Kachel mit Kante.
+
 #### Version 3.26.1:
 
 1. Einbettungen aus den Kurzbefehlen [zdf] und [iframe] fuellen wieder die Beitragsbreite im Seitenverhaeltnis 16:9. Bisher blieb der Player nach erteilter Einwilligung bei 600 x 338 links im Beitrag stehen (am Telefon 330 x 338), weil WordPress seine Regeln fuer Einbettungen nur mit einem echten Einbettungs-Block laedt.
