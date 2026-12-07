@@ -2092,3 +2092,31 @@ msgstr ""
 #: 404.php
 msgid "Perhaps you were looking for this:"
 msgstr ""
+
+#: functions/theme/svg.php
+msgid "SVG files cannot be checked on this server (PHP extension dom is missing)."
+msgstr ""
+
+#: functions/theme/svg.php
+msgid "Compressed SVG files (svgz) are not accepted."
+msgstr ""
+
+#: functions/theme/svg.php
+msgid "The SVG file is too large."
+msgstr ""
+
+#: functions/theme/svg.php
+msgid "The SVG file must be encoded in UTF-8."
+msgstr ""
+
+#: functions/theme/svg.php
+msgid "The SVG file contains entity declarations and is not accepted."
+msgstr ""
+
+#: functions/theme/svg.php
+msgid "The file is not a valid SVG image."
+msgstr ""
+
+#: functions/theme/svg.php
+msgid "The SVG file could not be cleaned and was not accepted."
+msgstr ""

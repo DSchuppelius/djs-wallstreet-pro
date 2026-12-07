@@ -1,5 +1,20 @@
 ### Versionhistory
 
+#### Version 3.26.0:
+
+    1. SVG uploads work without an additional plugin. Every SVG file is cleaned when it is
+       uploaded: only elements and attributes of a positive list remain, references only within
+       the file (at <image> an embedded raster image, at <a> a web address). Script, event
+       attributes, foreignObject, external style sheets and references, processing instructions
+       and comments are removed; files with entity declarations, compressed files (svgz), files
+       not in UTF-8 and files that are no SVG are refused. If the plugin "Safe SVG" is active,
+       it does the cleaning. Width and height are taken from the file for the media library.
+       Before, SVG was blocked without that plugin (with a notice in the backend). Filters:
+       djs_svg_upload_enabled, djs_svg_allowed_elements, djs_svg_allowed_attributes,
+       djs_svg_max_bytes
+    2. Backend: the toolbar no longer wraps into a second line that lay over the header of the
+       editor - the same rule as on the website now also applies in wp-admin
+
 #### Version 3.25.7:
 
     1. Page not found, wide screens: the darkening reaches down to the footer bar - a strip

@@ -2917,3 +2917,31 @@ msgstr "Shortcode-Editor"
 #: 404.php
 msgid "Perhaps you were looking for this:"
 msgstr "Vielleicht hast du das gesucht:"
+
+#: functions/theme/svg.php
+msgid "SVG files cannot be checked on this server (PHP extension dom is missing)."
+msgstr "SVG-Dateien können auf diesem Server nicht geprüft werden (PHP-Erweiterung dom fehlt)."
+
+#: functions/theme/svg.php
+msgid "Compressed SVG files (svgz) are not accepted."
+msgstr "Komprimierte SVG-Dateien (svgz) werden nicht angenommen."
+
+#: functions/theme/svg.php
+msgid "The SVG file is too large."
+msgstr "Die SVG-Datei ist zu groß."
+
+#: functions/theme/svg.php
+msgid "The SVG file must be encoded in UTF-8."
+msgstr "Die SVG-Datei muss in UTF-8 kodiert sein."
+
+#: functions/theme/svg.php
+msgid "The SVG file contains entity declarations and is not accepted."
+msgstr "Die SVG-Datei enthält Entitäts-Deklarationen und wird nicht angenommen."
+
+#: functions/theme/svg.php
+msgid "The file is not a valid SVG image."
+msgstr "Die Datei ist kein gültiges SVG-Bild."
+
+#: functions/theme/svg.php
+msgid "The SVG file could not be cleaned and was not accepted."
+msgstr "Die SVG-Datei konnte nicht bereinigt werden und wurde nicht angenommen."
