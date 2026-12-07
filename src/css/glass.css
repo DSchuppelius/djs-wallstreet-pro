@@ -1547,6 +1547,9 @@
     /* 404: Meldung ueber dem Seitenkopf (Bannertitel nur fuer Screenreader) */
     .error404 #wall_wrapper {
         position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 100svh;
     }
 
     .error404 .page-banner__title {
@@ -1558,14 +1561,12 @@
     }
 
     .error-404 {
-        position: absolute;
-        inset: 0 0 auto;
+        position: relative;
         z-index: 3;
         display: grid;
         place-items: center;
-        min-height: 100svh;
         /* seitlich 28px: am Rand liegen die Laschen der schwebenden Widgets (24px) */
-        padding: calc(var(--header-h, 0px) + 2rem) 1.75rem 2rem;
+        padding: 2rem 1.75rem;
         background: rgb(0 0 0 / 0.5);
         color: #fff;
         text-align: center;
@@ -1669,9 +1670,27 @@
         opacity: 0.75;
     }
 
-    /* Ohne Inhaltsrahmen faellt die Seite sonst unter die Bildschirmhoehe */
+    /* Die Seite fuellt genau den Bildschirm: Der Inhalt nimmt, was Kopf und Fuss uebrig lassen
+       (vorher fest 100svh unter dem Kopf - die Seite war um dessen Hoehe zu hoch und liess sich
+       scrollen). Bild und Meldung liegen in derselben Rasterzelle uebereinander; die Meldung
+       steht im Fluss, eine lange Vorschlagsliste macht die Seite also hoeher statt ueberzulaufen. */
     .error404 .site-content {
-        min-height: 100svh;
+        flex: 1 0 auto;
+        display: grid;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    }
+
+    .error404 .site-content > :is(.page-banner, .error-404) {
+        grid-area: 1 / 1;
+    }
+
+    /* Der Brotkruemelpfad ("Start » Fehler 404") sagt nichts und laege quer unter der Meldung */
+    .error404 .page-breadcrumbs {
+        display: none;
+    }
+
+    .error404 .site-content > .site-footer {
+        grid-area: 2 / 1;
     }
 
     /* Titel in Listen: im hellen Schema in Themefarbe (wie bisher light.css), Token --list-title */

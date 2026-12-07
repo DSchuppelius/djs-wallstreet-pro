@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.25.2:
+
+    1. Page not found: the page fills the screen exactly. Its content was fixed at full screen
+       height but starts below header and contact bar - the page was too tall by exactly that
+       much and could be scrolled into nothing. Picture and message now share one grid cell;
+       a long list of suggestions makes the page taller instead of running over the footer
+    2. Page not found: no breadcrumb trail ("Home » Error 404")
+
 #### Version 3.25.1:
 
     1. Page not found: the link to the toolbox is gone as well - it is in the header
