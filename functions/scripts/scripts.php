@@ -73,6 +73,30 @@ function theme_admin_enqueue_iconfonts() {
 }
 add_action("admin_enqueue_scripts", "theme_admin_enqueue_iconfonts");
 
+/*
+ * Toolbar im Backend: Mit vielen Eintraegen (Cache, Statistik, Site Kit ...) passt auf mittleren
+ * Breiten nicht alles in die Zeile - der rechte Teil rutschte in eine zweite Zeile und lag ueber
+ * der Kopfleiste des Editors. Dieselbe Regel wie auf der Website (src/css/plugins.css): Die Zeile
+ * bricht nicht um, die Eintraege links ruecken zusammen und kuerzen ihre Beschriftung mit "...".
+ */
+function djs_admin_toolbar_css(): void {
+    if (!is_admin_bar_showing()) {
+        return;
+    }
+    wp_add_inline_style(
+        "admin-bar",
+        "@media screen and (min-width:783px){"
+        . "#wpadminbar .quicklinks{display:flex;justify-content:space-between}"
+        . "#wpadminbar .quicklinks>.ab-top-menu{flex:none;float:none}"
+        . "#wpadminbar .quicklinks>#wp-admin-bar-root-default{display:flex;flex:0 1 auto;min-width:0}"
+        . "#wpadminbar #wp-admin-bar-root-default>li{flex:0 1 auto;min-width:32px}"
+        . "#wpadminbar #wp-admin-bar-root-default>:is(#wp-admin-bar-wp-logo,#wp-admin-bar-comments,#wp-admin-bar-new-content){flex-shrink:0}"
+        . "#wpadminbar #wp-admin-bar-root-default>li>.ab-item{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+        . "}"
+    );
+}
+add_action("admin_enqueue_scripts", "djs_admin_toolbar_css", 20);
+
 function theme_custom_enqueue_css() {
     // Bearbeiten-Maske eines Beitrags, einer Seite oder eines anderen Inhaltstyps
     $screen = function_exists("get_current_screen") ? get_current_screen() : null;
