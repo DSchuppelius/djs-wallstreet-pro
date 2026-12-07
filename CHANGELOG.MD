@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.36.0:
+
+1. Bilder im Dialog: Gezeigt wird die groesste Fassung mit Wasserzeichen, nicht mehr das Original ohne. Welche Groessen markiert sind, liest das Theme aus dem Wasserzeichen-Plugin (DJS Watermark je Bild, Image Watermark ueber seine Einstellung); beschnittene Formate (Banner, Quadrat) nur, wenn es keine Fassung im Seitenverhaeltnis des Originals gibt. Auch der Link des Bildes im Inhalt zeigt danach auf diese Fassung. Filter: djs_image_marked_sizes, djs_image_view_url
+2. Beitragsbild in der Einzelansicht (Beitraege, Seiten, Tools): Ein Klick oeffnet es im Dialog statt auf der Anhang-Seite, und beim Ueberfahren zoomt es leicht wie die Bilder der Beitragskarten
+
 #### Version 3.35.0:
 
 1. Bilder im Inhalt: Ein verlinktes Bild, dessen Link auf die Bilddatei zeigt, oeffnet sich im Dialog statt als nackte Datei im Browser (Schliessen ueber Knopf, Escape oder Klick daneben). Bilder einer Bildreihe (djs-bilder) oder Galerie lassen sich im Dialog durchblaettern, die Beschriftung kommt aus der Bildunterschrift. Galerien mit dem Jetpack-Karussell bleiben bei diesem; das Skript wird nur geladen, wenn der Inhalt ein solches Bild hat

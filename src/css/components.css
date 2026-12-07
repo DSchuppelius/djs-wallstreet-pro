@@ -449,6 +449,22 @@
         object-fit: cover;
     }
 
+    /* Beitragsbild als Link zum grossen Bild: beim Ueberfahren zoomt es leicht, wie die Bilder
+       der Beitragskarten */
+    .entry__zoom {
+        display: block;
+        overflow: hidden;
+        cursor: zoom-in;
+    }
+
+    .entry__zoom .entry__img {
+        transition: transform 0.6s var(--ease-snappy);
+    }
+
+    .entry__zoom:is(:hover, :focus-visible) .entry__img {
+        transform: scale(1.04);
+    }
+
     .entry__media figcaption {
         padding: 0.625rem 1.25rem;
         font-size: 0.8125rem;
