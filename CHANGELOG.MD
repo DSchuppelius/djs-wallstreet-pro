@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.31.1:
+
+1. Suche: Die Trefferzahlen in den Reitern stehen mittig in ihrer Plakette - die Schrift des Themes kennt nur Minuskelziffern, die unter die Zeile haengen; die Zahlen nutzen dort jetzt die Systemschrift
+
 #### Version 3.31.0:
 
 1. Suche: Reiter ueber den Treffern filtern nach Art - Alle, Toolbox, Databox, Beitraege, Seiten und weitere Beitragstypen, jeder mit seiner Trefferzahl (Adresse: ?s=...&in=<art>). Sie erscheinen nur, wenn die Treffer aus mindestens zwei Arten stammen. Filter: djs_search_groups

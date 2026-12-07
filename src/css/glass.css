@@ -1536,9 +1536,17 @@
         color: var(--color-primary-content);
     }
 
+    /* Die Schrift des Themes kennt nur Minuskelziffern (3, 9 haengen unter die Zeile) - in der
+       Plakette stehen sie damit nie mittig. Hier deshalb die Systemschrift mit Versalziffern. */
     .search-tab__count {
+        display: inline-grid;
+        place-items: center;
         min-width: 1.5rem;
-        padding: 0.0625rem 0.375rem;
+        height: 1.5rem;
+        padding: 0 0.375rem;
+        font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-variant-numeric: lining-nums tabular-nums;
+        line-height: 1;
         border-radius: 999px;
         background: rgb(0 0 0 / 0.25);
         font-size: 0.75rem;
