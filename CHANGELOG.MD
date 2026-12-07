@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.25.3:
+
+    1. Page not found: header, breadcrumb trail and arrangement as before 3.25.2 again - only
+       the surplus height is gone. The content takes what contact bar, header and footer bar
+       leave (and the admin bar, when logged in); on wide screens the page can no longer be
+       scrolled although nothing follows. On narrow screens the whole footer follows below
+
 #### Version 3.25.2:
 
     1. Page not found: the page fills the screen exactly. Its content was fixed at full screen
