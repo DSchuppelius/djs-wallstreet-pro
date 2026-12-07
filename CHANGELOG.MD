@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.29.0:
+
+1. Tools am Telefon kuerzer: "Mehr aus ..." zeigt die verwandten Tools als Zeilen (Bild oder Icon links, Unterbereich und Titel rechts) statt als vier grosse Kacheln untereinander - rund 490 statt 1300 Pixel
+2. Tools am Telefon: Das Kommentarformular steht eingeklappt da (nur die Titelzeile) und oeffnet sich beim Antippen. Ueber "Antworten", einen Link zum Formular oder zu einem Kommentar ist es sofort offen; ohne JavaScript bleibt es offen. Zusammen ist eine Tool-Seite am Telefon etwa ein Viertel kuerzer
+
 #### Version 3.28.0:
 
 1. 404: Ist die Seite umgezogen und ihr Name geblieben, wird dauerhaft (301) weitergeleitet statt die Fehlerseite zu zeigen - alte Links und Suchmaschinen-Treffer kommen wieder an. Nur wenn genau ein Ziel denselben Namen traegt (auch mit umgestellten Woertern aus der alten Adresse, z. B. .../fahrrad/felgenbelastung-berechnen/ -> felgenbelastung-berechnen-fahrrad); alles andere bleibt bei der 404-Seite mit Vorschlaegen. Filter: djs_404_redirect

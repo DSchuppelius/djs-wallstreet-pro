@@ -2594,6 +2594,49 @@
         height: 9rem;
     }
 
+    /* Telefon: Vier grosse Kacheln untereinander machten "Mehr aus ..." gut 1200px hoch - laenger
+       als das Tool darueber. Hier sind es Zeilen: links das Bild oder Icon, rechts Unterbereich
+       und Titel, ohne Kurztext. */
+    @media (width < 40rem) {
+        .tool-related .tool-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .tool-related .tool-card.surface-card {
+            display: grid;
+            grid-template-columns: 4.5rem minmax(0, 1fr);
+            align-items: stretch;
+        }
+
+        .tool-related .tool-card__media {
+            height: auto;
+            min-height: 4rem;
+        }
+
+        .tool-related .tool-card__media .material-icons {
+            font-size: 1.75rem;
+        }
+
+        .tool-related .tool-card__body {
+            justify-content: center;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .tool-related .tool-card__title {
+            font-size: 1rem;
+        }
+
+        .tool-related .tool-card__text {
+            display: none;
+        }
+
+        .tool-related .tool-card__site {
+            margin: 0;
+            padding-top: 0;
+        }
+    }
+
     /* In einer Flaeche (Mehr aus ...) liegen die Karten dunkler abgesetzt statt als Flaeche in der Flaeche */
     :is(.tool-related, .tool-area) .tool-card {
         background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
