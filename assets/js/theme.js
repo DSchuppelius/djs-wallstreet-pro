@@ -1290,7 +1290,47 @@
         initDraggable();
         initPostShade();
         initConsentButtons();
-        initPrint();
+        initPrint();
+        initCommentFold();
+    };
+
+    /* Tools am Telefon: Das Kommentarformular (rund 900px) steht eingeklappt da - nur seine
+       Titelzeile, die es beim Antippen oeffnet. Wer ueber einen Link zum Formular oder zu einem
+       Kommentar kommt oder auf "Antworten" tippt, bekommt es offen. Ohne Skript bleibt es offen. */
+    const initCommentFold = () => {
+        const respond = doc.getElementById("respond");
+        const title = doc.getElementById("reply-title");
+        if (!respond || !title || !doc.getElementById("commentform") || !doc.body.classList.contains("single-wallstreet_tool")) return;
+        if (!window.matchMedia("(max-width: 40rem)").matches) return;
+        if (/^#(respond|comment)/.test(window.location.hash) || /[?&]replytocom=/.test(window.location.search)) return;
+
+        const open = (focus) => {
+            if (!respond.classList.contains("is-folded")) return;
+            respond.classList.remove("is-folded");
+            ["role", "tabindex", "aria-expanded"].forEach((name) => title.removeAttribute(name));
+            const field = focus ? respond.querySelector("textarea") : null;
+            if (field) field.focus();
+        };
+        respond.classList.add("is-folded");
+        title.setAttribute("role", "button");
+        title.setAttribute("tabindex", "0");
+        title.setAttribute("aria-expanded", "false");
+        title.addEventListener("click", (event) => {
+            if (!event.target.closest("a")) open(true);
+        });
+        title.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                open(true);
+            }
+        });
+        // "Antworten" und Spruenge zum Formular
+        doc.addEventListener("click", (event) => {
+            if (event.target.closest('.comment-reply-link, a[href$="#respond"]')) open(false);
+        }, true);
+        window.addEventListener("hashchange", () => {
+            if (/^#(respond|comment)/.test(window.location.hash)) open(false);
+        });
     };
 
     /* Druck (print.css): Die Kopfzeile nennt den Tag des Ausdrucks - bei einem Rechenergebnis
