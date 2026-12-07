@@ -2120,3 +2120,7 @@ msgstr ""
 #: functions/theme/svg.php
 msgid "The SVG file could not be cleaned and was not accepted."
 msgstr ""
+
+#: functions/theme/search.php
+msgid "Filter results"
+msgstr ""
