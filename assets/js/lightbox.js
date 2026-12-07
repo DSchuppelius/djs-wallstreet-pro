@@ -4,6 +4,10 @@
  * Browser). Ersetzt die jQuery-Lightbox und versteht deren Markup:
  *   <a href="bild.jpg" data-lightbox="gruppe" data-title="Bildunterschrift">
  * Links derselben Gruppe lassen sich mit Pfeiltasten/Buttons durchblaettern.
+ * Im Inhalt (.entry-content) oeffnet auch jedes verlinkte Bild, dessen Link auf eine Bilddatei
+ * zeigt, den Dialog - ohne Attribut. Bilder derselben Bildreihe (.djs-bilder) oder Galerie bilden
+ * eine Gruppe, die Beschriftung kommt aus der Bildunterschrift. Galerien mit dem Jetpack-Karussell
+ * bleiben bei diesem.
  */
 (() => {
     "use strict";
@@ -54,7 +58,7 @@
         const link = group[index];
         const thumb = link.querySelector("img");
         image.src = link.href;
-        const text = link.dataset.title || link.getAttribute("title") || thumb?.alt || "";
+        const text = link.dataset.title || link.getAttribute("title") || link.closest("figure")?.querySelector("figcaption")?.textContent.trim() || thumb?.alt || "";
         // Links ohne Vorschaubild (Lupe im Portfolio) haben kein alt - dann die Beschriftung
         image.alt = thumb?.alt || text;
         // Name des Dialogs fuer Screenreader: die Beschriftung des Bildes
@@ -67,13 +71,22 @@
 
     document.addEventListener("click", (e) => {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        const link = e.target.closest("a[data-lightbox]");
+        const link = e.target.closest("a");
         if (!link || !isImage(link.href)) return;
+        const marked = link.dataset.lightbox !== undefined;
+        // Verlinktes Bild im Inhalt
+        const inContent = (a) => a.querySelector("img") && !a.closest("[data-carousel-extra]");
+        if (!marked && !(link.closest(".entry-content") && inContent(link))) return;
         e.preventDefault();
 
         if (!dialog) build();
         const name = link.dataset.lightbox;
-        group = name && name !== "image" ? Array.from(document.querySelectorAll(`a[data-lightbox="${CSS.escape(name)}"]`)).filter((a) => isImage(a.href)) : [link];
+        if (marked) {
+            group = name && name !== "image" ? Array.from(document.querySelectorAll(`a[data-lightbox="${CSS.escape(name)}"]`)).filter((a) => isImage(a.href)) : [link];
+        } else {
+            const row = link.closest(".djs-bilder, .wp-block-gallery, .gallery");
+            group = row ? Array.from(row.querySelectorAll("a")).filter((a) => isImage(a.href) && inContent(a)) : [link];
+        }
         show(group.indexOf(link));
         document.documentElement.classList.add("lightbox-open");
         dialog.showModal();

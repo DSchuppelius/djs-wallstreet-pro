@@ -137,3 +137,13 @@ add_filter("jetpack_relatedposts_returned_results", static function ($results) {
     }
     return $results;
 });
+
+// Verlinkte Bilder im Inhalt, deren Link auf die Bilddatei zeigt, oeffnen sich im Dialog statt
+// als nackte Datei, von der nur "Zurueck" im Browser wieder wegfuehrt (assets/js/lightbox.js).
+// Das Skript wird nur geladen, wenn der Inhalt ein solches Bild hat.
+add_filter("the_content", static function ($content) {
+    if (is_string($content) && preg_match('~<a\b[^>]+href=["\'][^"\']+\.(?:jpe?g|png|gif|webp|avif|svg)(?:\?[^"\']*)?["\'][^>]*>\s*(?:<[a-z]+\b[^>]*>\s*)?<img\b~i', $content)) {
+        djs_use_script("lightbox");
+    }
+    return $content;
+}, 20);
