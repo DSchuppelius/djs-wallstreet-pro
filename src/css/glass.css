@@ -1678,6 +1678,24 @@
         opacity: 0.75;
     }
 
+    /* Dieselbe Liste auf der leeren Suchseite: in der Karte, mittig, ohne eigenes Glas */
+    .empty-state .error-404__hits {
+        margin: 1rem auto;
+        border-color: color-mix(in oklab, var(--color-base-content) 14%, transparent);
+        background: color-mix(in oklab, var(--color-base-content) 5%, transparent);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .empty-state .error-404__hits-title {
+        color: inherit;
+    }
+
+    .empty-state .error-404__hits a:not(:hover, :focus-visible) {
+        background: color-mix(in oklab, var(--color-base-content) 7%, transparent);
+        color: inherit;
+    }
+
     /* Ohne Inhaltsrahmen faellt die Seite sonst unter die Bildschirmhoehe. Der Inhalt nimmt, was
        Kontaktzeile, Kopf und Fuss uebrig lassen, mindestens aber so viel, wie die Meldung braucht. */
     .error404 .site-content {
@@ -1713,6 +1731,17 @@
             z-index: 4;
         }
 
+        /* Die Seite ist hier fest so hoch wie das Fenster (mindestens 40rem). Viele Vorschlaege
+           machten die Meldung hoeher - der Knopf darunter wurde abgeschnitten. Die Liste nimmt
+           deshalb nur, was neben Kopf, Meldung, Knopf und Fussleiste (zusammen rund 34rem)
+           bleibt, und rollt sonst in sich. */
+        .error-404__hits ul {
+            max-height: max(3.75rem, calc(max(var(--error-h), 40rem) - 34.5rem));
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+        }
+
         .error404 .page-banner {
             max-height: calc(100% + var(--header-h, 0px));
             overflow: clip;
@@ -1723,6 +1752,15 @@
     @media (width < 70rem) {
         .error404 .site-content {
             min-height: max(27rem, calc(var(--error-h, 100svh) - var(--header-h, 0px)));
+        }
+
+        /* Mit mehreren Vorschlaegen braucht die Meldung mehr als 27rem - sonst liefe sie in den Fuss */
+        .error404 .site-content:has(.error-404__hits li:nth-child(2)) {
+            min-height: max(34rem, calc(var(--error-h, 100svh) - var(--header-h, 0px)));
+        }
+
+        .error404 .site-content:has(.error-404__hits li:nth-child(4)) {
+            min-height: max(47rem, calc(var(--error-h, 100svh) - var(--header-h, 0px)));
         }
     }
 

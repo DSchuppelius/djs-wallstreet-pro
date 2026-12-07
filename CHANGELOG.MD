@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.28.0:
+
+1. 404: Ist die Seite umgezogen und ihr Name geblieben, wird dauerhaft (301) weitergeleitet statt die Fehlerseite zu zeigen - alte Links und Suchmaschinen-Treffer kommen wieder an. Nur wenn genau ein Ziel denselben Namen traegt (auch mit umgestellten Woertern aus der alten Adresse, z. B. .../fahrrad/felgenbelastung-berechnen/ -> felgenbelastung-berechnen-fahrrad); alles andere bleibt bei der 404-Seite mit Vorschlaegen. Filter: djs_404_redirect
+2. Suche ohne Treffer: Die Seite zeigt dieselben Vorschlaege wie die 404-Seite - sie kennt auch die Tools der Schwesterseiten, die die Suche dieser Website nicht sieht
+3. 404 in niedrigen Fenstern: Mit mehreren Vorschlaegen war die Meldung hoeher als die Seite, der Knopf "Zurueck gehen" wurde abgeschnitten. Die Liste rollt jetzt in sich (breit) bzw. die Seite wird entsprechend hoeher (schmal)
+4. Wartungsseite im Stil des Themes statt der einen Zeile Text, die WordPress waehrend Aktualisierungen zeigt (Status 503, laedt sich selbst neu, deutsch/englisch). Das Theme legt sie als wp-content/maintenance.php ab, sobald ein Verwalter das Backend oeffnet; eine vorhandene fremde Datei bleibt unangetastet. Filter: djs_maintenance_dropin
+
 #### Version 3.27.0:
 
 1. Aehnliche Beitraege: Stehen in der Reihe Kacheln mit und ohne Vorschaubild, bekommen die ohne Bild eine Flaeche im selben Format mit dem Zeichen ihres Beitragsformats (Video, Bild, Galerie, Audio, Zitat, Link, Chat, Kurzmitteilung, Status, sonst Zeitung; bei Tools Werkzeug) in der Farbe der Format-LED. Hat keine Kachel ein Bild, bleibt es bei der schlichten Kachel mit Kante.
