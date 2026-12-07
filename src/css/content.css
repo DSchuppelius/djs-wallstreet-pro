@@ -415,6 +415,119 @@
     }
 }
 
+/*
+ * Bilder in Werkzeugen und Daten-Seiten: einheitliche Karten mit Unterschrift.
+ * Aufbau:    <div class="djs-bilder [Varianten]"> <figure>...</figure> ... </div>
+ * Varianten: --plan     Zeichnung/Schema: ganz zeigen, weisser Grund, 3:2
+ *            --quadrat  fast quadratische Fotos, 1:1
+ *            --drei     feste Dreierreihe (unter 600px untereinander)
+ *            --paar     zwei Bilder, schmaler und mittig
+ *            --rechts   ein Bild rechts im Textfluss
+ *            --links    ein Bild links im Textfluss
+ * Rahmen und Grund aus der Textfarbe gemischt (wie die Tool-Karten in einer Flaeche) - passt
+ * damit im dunklen wie im hellen Design.
+ */
+@layer utilities {
+    .djs-bilder {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        gap: 0.9rem;
+        margin: 1.5rem 0;
+    }
+
+    .djs-bilder figure {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+        border-radius: var(--radius-small);
+        background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+    }
+
+    .djs-bilder a {
+        display: block;
+        line-height: 0;
+    }
+
+    /* Das Bild fuellt die Karte bis an den Rand: ohne die Rundung und den Schatten, die Bilder
+       im Inhalt sonst bekommen */
+    .djs-bilder img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .djs-bilder figcaption {
+        margin: 0;
+        padding: 0.5rem 0.7rem;
+        font-size: 0.88em;
+        line-height: 1.35;
+        text-align: center;
+    }
+
+    /* Zeichnungen und Schemas: nichts abschneiden */
+    .djs-bilder--plan img {
+        aspect-ratio: 3 / 2;
+        object-fit: contain;
+        background: #fff;
+    }
+
+    .djs-bilder--quadrat img {
+        aspect-ratio: 1 / 1;
+    }
+
+    .djs-bilder--drei {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .djs-bilder--paar {
+        max-width: 31rem;
+        margin-inline: auto;
+    }
+
+    /* Ein Bild im Textfluss. Das Element steht VOR dem Absatz, der es umfliesst. */
+    .djs-bilder--rechts,
+    .djs-bilder--links {
+        display: block;
+        width: min(46%, 21rem);
+    }
+
+    .djs-bilder--rechts {
+        float: right;
+        margin: 0.35rem 0 1rem 1.4rem;
+    }
+
+    .djs-bilder--links {
+        float: left;
+        margin: 0.35rem 1.4rem 1rem 0;
+    }
+
+    /* Ueberschriften beginnen unter einem umflossenen Bild. Nur in Inhalten, die ein solches
+       Bild haben - aeltere Beitraege mit eigenen umflossenen Bildern bleiben, wie sie sind. */
+    .entry-content:has(.djs-bilder--rechts, .djs-bilder--links) :is(h2, h3, h4) {
+        clear: both;
+    }
+
+    @media (width <= 600px) {
+        .djs-bilder--drei {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .djs-bilder--rechts,
+        .djs-bilder--links {
+            float: none;
+            width: auto;
+            margin: 1.5rem 0;
+        }
+    }
+}
+
 /* Shortcodes des Themes (functions/shortcodes) */
 @layer utilities {
     .sc-accordion {

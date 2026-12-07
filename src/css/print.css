@@ -265,6 +265,12 @@
         break-after: avoid;
     }
 
+    /* Bildkarten (.djs-bilder): Bild und Unterschrift bleiben zusammen, feiner grauer Rahmen */
+    .djs-bilder figure {
+        break-inside: avoid;
+        border-color: #ccc;
+    }
+
     .post-date-badge__date {
         display: block !important;
         padding: 0 !important;
