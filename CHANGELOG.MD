@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.31.0:
+
+1. Suche: Reiter ueber den Treffern filtern nach Art - Alle, Toolbox, Databox, Beitraege, Seiten und weitere Beitragstypen, jeder mit seiner Trefferzahl (Adresse: ?s=...&in=<art>). Sie erscheinen nur, wenn die Treffer aus mindestens zwei Arten stammen. Filter: djs_search_groups
+
 #### Version 3.30.1:
 
 1. Suche: Die Zeile ueber den Treffern zeigt nur noch Trefferzahl und Suchwort, ohne eigenes Suchfeld - mit dem Feld im Kopf der Seite und dem in der Seitenleiste standen drei Suchen auf der Seite. Ohne Treffer bringt die Meldung weiterhin ihr eigenes Feld mit

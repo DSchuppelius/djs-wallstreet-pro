@@ -2945,3 +2945,7 @@ msgstr "Die Datei ist kein gültiges SVG-Bild."
 #: functions/theme/svg.php
 msgid "The SVG file could not be cleaned and was not accepted."
 msgstr "Die SVG-Datei konnte nicht bereinigt werden und wurde nicht angenommen."
+
+#: functions/theme/search.php
+msgid "Filter results"
+msgstr "Treffer filtern"
