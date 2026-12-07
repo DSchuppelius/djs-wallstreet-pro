@@ -485,6 +485,29 @@ function djs_tool_overview_schema(array $tools, string $name, string $url): void
  * ---------------------------------------------------------------------- */
 
 /**
+ * Der Katalog-Eintrag zu einem Tool dieser Seite - fuer Listen, in denen Tools zwischen Beitraegen
+ * stehen (Suche): dort erscheinen sie als Tool-Karte statt als Beitrag mit Datum und Autor.
+ *
+ * @return array<string, mixed>|null
+ */
+function djs_tool_entry(int $post_id): ?array {
+    static $map = [];
+    if (!djs_tools_available()) {
+        return null;
+    }
+    $blog_id = get_current_blog_id();
+    if (!isset($map[$blog_id])) {
+        $map[$blog_id] = [];
+        foreach (djs_tools_catalog() as $tool) {
+            if ((int) $tool['blog_id'] === $blog_id) {
+                $map[$blog_id][(int) $tool['id']] = $tool;
+            }
+        }
+    }
+    return $map[$blog_id][$post_id] ?? null;
+}
+
+/**
  * Das vorherige und das naechste Tool im selben Bereich - in der Reihenfolge der Uebersicht
  * (erst die Tools ohne Unterbereich, dann je Unterbereich). In einem Netzwerk-Katalog koennen
  * die Nachbarn auf einer anderen Seite liegen.

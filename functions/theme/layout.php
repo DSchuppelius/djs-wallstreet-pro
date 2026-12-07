@@ -245,6 +245,21 @@ function djs_blog_loop(?WP_Query $query = null, array $args = []): void {
                 default    => 'stack',
             };
 
+            // Tools stehen auch zwischen Beitraegen als Tool da: Bild oder Icon, Bereich, Titel und
+            // Kurztext - ohne Datum, Autor, Kommentarzahl und "Weiterlesen"
+            $tool = defined('TOOL_POST_TYPE') && get_post_type() === TOOL_POST_TYPE && function_exists('djs_tool_entry') ? djs_tool_entry(get_the_ID()) : null;
+            if ($tool) {
+                get_template_part('template-parts/tool/card', null, [
+                    'tool'    => $tool,
+                    'index'   => $index,
+                    'heading' => 'h2',
+                    'row'     => true,
+                    'sizes'   => '(min-width: 40rem) 13rem, 5rem',
+                ]);
+                $index++;
+                continue;
+            }
+
             get_template_part('template-parts/content/content', null, [
                 'mode'    => $mode,
                 'variant' => $variant,
