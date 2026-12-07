@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.25.6:
+
+    1. Short pages could be scrolled although nothing followed: the closed sub-menus of the
+       header are invisible but present - a long one (toolbox with many areas) reached below the
+       end of the page. The page frame now clips downwards as well (overflow: clip, before only
+       sideways). Open sub-menus are fitted into the window height and stay complete
+    2. Page not found: the darkening hangs on the content and is exactly as high as it is,
+       instead of a fixed screen height on the page frame - no empty strip between its end and
+       the footer on narrow screens, no distance above the footer
+
 #### Version 3.25.5:
 
     1. With the WordPress toolbar every short page could be scrolled by the height of the

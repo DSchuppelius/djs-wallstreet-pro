@@ -11,13 +11,17 @@
     /* ---------------------------------------------------------------- */
     /*  Grundgeruest                                                    */
     /* ---------------------------------------------------------------- */
-    /* overflow-x: clip (nicht hidden): schneidet seitlich ueberstehende, unsichtbare
-       Untermenues ab, ohne einen Scroll-Container zu bilden - position: sticky bleibt intakt. */
+    /* overflow: clip (nicht hidden): schneidet ueberstehende, unsichtbare Untermenues ab,
+       ohne einen Scroll-Container zu bilden - position: sticky bleibt intakt. */
     #wall_wrapper.site {
         display: flex;
         flex-direction: column;
         min-height: calc(100dvh - var(--adminbar-room, 0px));
-        overflow-x: clip;
+        /* auch nach unten: Die geschlossenen Untermenues des Kopfs sind unsichtbar, aber da - ein
+           langes (Toolbox mit vielen Bereichen) ragte auf kurzen Seiten unter das Seitenende und
+           machte sie scrollbar, obwohl nichts mehr kam. Offene Untermenues passt theme.js
+           (fitSubmenu) in die Fensterhoehe ein, sie liegen also immer im Rahmen. */
+        overflow: clip;
     }
 
     .site-content {
