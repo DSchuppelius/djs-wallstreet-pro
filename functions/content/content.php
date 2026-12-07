@@ -138,12 +138,95 @@ add_filter("jetpack_relatedposts_returned_results", static function ($results) {
     return $results;
 });
 
+/**
+ * Die Bildgroessen eines Anhangs, die ein Wasserzeichen tragen - so wie es das Wasserzeichen-Plugin
+ * festgehalten hat (DJS Watermark je Anhang, Image Watermark ueber seine Einstellung). Leer, wenn
+ * kein Plugin etwas markiert hat.
+ *
+ * @return string[]
+ */
+function djs_image_marked_sizes(int $attachment_id): array {
+    $sizes = get_post_meta($attachment_id, "_djs_watermarked_sizes", true);
+    if (!is_array($sizes) || !$sizes) {
+        $sizes = [];
+        if ((int) get_post_meta($attachment_id, "iw-is-watermarked", true) === 1) {
+            $options = get_option("image_watermark_options");
+            $on      = is_array($options) && is_array($options["watermark_on"] ?? null) ? $options["watermark_on"] : [];
+            $sizes   = array_keys(array_filter($on, static fn($v): bool => (int) $v === 1));
+        }
+    }
+    return array_map("strval", (array) apply_filters("djs_image_marked_sizes", $sizes, $attachment_id));
+}
+
+/**
+ * Adresse, unter der ein Bild gross gezeigt wird (Dialog): die groesste Fassung mit Wasserzeichen.
+ * Das Original nur, wenn es selbst markiert ist oder kein Plugin etwas markiert hat.
+ */
+function djs_image_view_url(int $attachment_id): string {
+    static $cache = [];
+    if (isset($cache[$attachment_id])) {
+        return $cache[$attachment_id];
+    }
+    $url    = (string) wp_get_attachment_url($attachment_id);
+    $marked = djs_image_marked_sizes($attachment_id);
+    if ($marked && !in_array("full", $marked, true)) {
+        // Die breiteste markierte Fassung im Seitenverhaeltnis des Originals; beschnittene
+        // Fassungen (Banner, Quadrat) nur, wenn es keine andere gibt.
+        $meta  = wp_get_attachment_metadata($attachment_id);
+        $ratio = !empty($meta["width"]) && !empty($meta["height"]) ? $meta["width"] / $meta["height"] : 0;
+        $best  = "";
+        $score = 0;
+        foreach ($marked as $size) {
+            $width  = (int) ($meta["sizes"][$size]["width"] ?? 0);
+            $height = (int) ($meta["sizes"][$size]["height"] ?? 0);
+            if (!$width || !$height) {
+                continue;
+            }
+            $whole = $ratio > 0 && abs($width / $height - $ratio) <= 0.02 * $ratio;
+            $value = $width + ($whole ? 1000000 : 0);
+            if ($value > $score) {
+                $best  = $size;
+                $score = $value;
+            }
+        }
+        $src = $best !== "" ? wp_get_attachment_image_src($attachment_id, $best) : false;
+        if ($src) {
+            $url = (string) $src[0];
+        }
+    }
+    return $cache[$attachment_id] = (string) apply_filters("djs_image_view_url", $url, $attachment_id);
+}
+
 // Verlinkte Bilder im Inhalt, deren Link auf die Bilddatei zeigt, oeffnen sich im Dialog statt
 // als nackte Datei, von der nur "Zurueck" im Browser wieder wegfuehrt (assets/js/lightbox.js).
-// Das Skript wird nur geladen, wenn der Inhalt ein solches Bild hat.
+// Das Skript wird nur geladen, wenn der Inhalt ein solches Bild hat. Der Link zeigt danach auf die
+// Fassung mit Wasserzeichen (djs_image_view_url), nicht mehr auf das Original.
 add_filter("the_content", static function ($content) {
-    if (is_string($content) && preg_match('~<a\b[^>]+href=["\'][^"\']+\.(?:jpe?g|png|gif|webp|avif|svg)(?:\?[^"\']*)?["\'][^>]*>\s*(?:<[a-z]+\b[^>]*>\s*)?<img\b~i', $content)) {
+    if (!is_string($content) || stripos($content, "<img") === false) {
+        return $content;
+    }
+    $found  = false;
+    $result = preg_replace_callback('~(<a\b[^>]+href=["\'])([^"\']+\.(?:jpe?g|png|gif|webp|avif|svg)(?:\?[^"\']*)?)(["\'][^>]*>\s*(?:<[a-z]+\b[^>]*>\s*)?<img\b[^>]*>)~i', static function (array $m) use (&$found): string {
+        $found = true;
+        $id    = preg_match('~\bwp-image-(\d+)\b~', $m[3], $c) ? (int) $c[1] : (int) attachment_url_to_postid(html_entity_decode($m[2]));
+        $view  = $id ? djs_image_view_url($id) : "";
+        return $m[1] . ($view !== "" ? esc_url($view) : $m[2]) . $m[3];
+    }, $content);
+    if ($found) {
         djs_use_script("lightbox");
     }
-    return $content;
+    return is_string($result) ? $result : $content;
 }, 20);
+
+/**
+ * Das Beitragsbild einer Einzelansicht als Link, der es im Dialog gross zeigt (Fassung mit
+ * Wasserzeichen). Laedt das Skript des Dialogs.
+ */
+function djs_lead_image(string $size): void {
+    $id = (int) get_post_thumbnail_id();
+    djs_use_script("lightbox"); ?>
+    <a class="entry__zoom" href="<?php echo esc_url(djs_image_view_url($id)); ?>" data-lightbox="image">
+        <?php the_post_thumbnail($size, ["class" => "entry__img", "loading" => "eager", "fetchpriority" => djs_lead_priority()]); ?>
+    </a>
+    <?php
+}
