@@ -1467,44 +1467,30 @@
         text-align: center;
     }
 
-    /* Suchergebnisse: Kopf ueber der Liste - dieselbe Glasflaeche wie die Treffer darunter, die
-       Themefarbe nur in der Trefferzahl und im Button (vorher ein Band in Vollfarbe, auf dem
-       der Such-Button verschwand) */
+    /* Suchergebnisse: eine Zeile ueber der Liste mit Trefferzahl und Suchwort - dieselbe
+       Glasflaeche wie die Treffer darunter. Ohne eigenes Suchfeld: Die Suche steht schon im Kopf
+       der Seite und in der Seitenleiste. */
     .search-head.surface-card {
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem 1.5rem;
-        padding: 0.875rem 1.25rem;
-        font-size: 1.125rem;
-    }
-
-    .search-head__count {
+        align-items: baseline;
+        gap: 0.25rem 0.625rem;
         margin: 0;
+        padding: 0.625rem 1.25rem;
         color: var(--heading-title);
+        font-size: 1.0625rem;
     }
 
-    .search-head__count strong {
+    .search-head strong {
         color: var(--primary-text);
-        font-size: 1.5rem;
+        font-size: 1.375rem;
         font-weight: 600;
     }
 
-    .search-head .search-form {
-        flex: 1 1 18rem;
-        max-width: 28rem;
-    }
-
-    .search-head .search-field {
-        border-color: color-mix(in oklab, var(--color-base-content) 25%, transparent);
-        background: var(--search-field);
-        color: var(--search-field-text);
-    }
-
-    .search-head .search-field:focus {
-        border-color: var(--color-primary);
-        background: var(--search-field-focus);
+    .search-head__query {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        opacity: 0.8;
     }
 
     /* Beitragstitel in Listen: gross und leicht (wie bisher, unabhaengig vom Customizer);

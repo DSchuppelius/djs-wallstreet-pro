@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.30.1:
+
+1. Suche: Die Zeile ueber den Treffern zeigt nur noch Trefferzahl und Suchwort, ohne eigenes Suchfeld - mit dem Feld im Kopf der Seite und dem in der Seitenleiste standen drei Suchen auf der Seite. Ohne Treffer bringt die Meldung weiterhin ihr eigenes Feld mit
+
 #### Version 3.30.0:
 
 1. Suche: Tools stehen in den Suchergebnissen als Tool da - eine Zeile mit Bild oder Icon, Box und Bereich ("Toolbox · Netzwerk"), Titel und Kurztext - statt als Beitrag mit Datum, Kommentarzahl, Autor und "Weiterlesen" (#142)
