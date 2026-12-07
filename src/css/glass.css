@@ -1562,13 +1562,16 @@
         clip: rect(0, 0, 0, 0);
     }
 
+    /* Die Abdunklung haengt am Inhalt (.site-content) und ist genau so hoch wie er, dazu nach
+       oben das Stueck unter dem Kopf (--header-h, wie das Bild). Vorher hing sie am Seitenrahmen
+       und war fest eine Bildschirmhoehe hoch: Zwischen ihrem Ende und dem Fuss blieb je nach
+       Fenster ein leerer Streifen, oder sie reichte ueber das Ende der Seite hinaus. */
     .error-404 {
         position: absolute;
-        inset: 0 0 auto;
+        inset: calc(-1 * var(--header-h, 0px)) 0 0;
         z-index: 3;
         display: grid;
         place-items: center;
-        min-height: var(--error-h, 100svh);
         /* seitlich 28px: am Rand liegen die Laschen der schwebenden Widgets (24px) */
         padding: calc(var(--header-h, 0px) + 2rem) 1.75rem 2rem;
         background: rgb(0 0 0 / 0.5);
@@ -1676,33 +1679,38 @@
     }
 
     /* Ohne Inhaltsrahmen faellt die Seite sonst unter die Bildschirmhoehe. Der Inhalt nimmt, was
-       Kontaktzeile, Kopf und Fussleiste uebrig lassen - vorher fest 100svh unter dem Kopf: Die
-       Seite war um dessen Hoehe (und die der Adminleiste) zu hoch und liess sich scrollen,
-       obwohl nichts mehr kam. */
+       Kontaktzeile, Kopf und Fuss uebrig lassen, mindestens aber so viel, wie die Meldung braucht. */
     .error404 .site-content {
-        flex: 1 0 auto;
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 27rem;
     }
 
-    /* Breit: Das Bild des Seitenkopfs ist so hoch, wie es die Fensterbreite vorgibt - in einem
-       niedrigen Fenster hoeher als der Bildschirm, die Seite liess sich dann scrollen. Der Inhalt
-       darf deshalb schrumpfen und schneidet das Bild an der Unterkante ab. Die Meldung selbst
-       haengt am Rahmen der Seite und bleibt ganz; passt sie nicht, scrollt die Seite. */
+    /* Der Fuss schliesst direkt an die Abdunklung an (sonst 3 bis 5rem Abstand) */
+    .error404 .site-footer {
+        margin-top: 0;
+    }
+
+    /* Breit: Der Fuss ist nur eine Leiste, die Seite ist genau so hoch wie das Fenster. Das Bild
+       des Seitenkopfs ist so hoch, wie es die Fensterbreite vorgibt - in einem niedrigen Fenster
+       hoeher als der Bildschirm: Es wird an der Unterkante des Inhalts abgeschnitten, statt die
+       Seite zu verlaengern. */
     @media (width >= 70rem) {
+        /* mindestens Kopf + Meldung + Fussleiste: Der Rahmen schneidet ab, was uebersteht */
         .error404 #wall_wrapper {
-            height: var(--error-h);
+            height: max(var(--error-h), 40rem);
         }
 
-        .error404 .site-content {
-            flex-shrink: 1;
-            min-height: 0;
+        .error404 .page-banner {
+            max-height: calc(100% + var(--header-h, 0px));
             overflow: clip;
         }
     }
 
-    /* Schmal steht der ganze Fuss unter der Meldung: Sie behaelt ihre Bildschirmhoehe */
+    /* Schmal folgt der ganze Fuss: Die Meldung bekommt bis dahin eine Bildschirmhoehe */
     @media (width < 70rem) {
         .error404 .site-content {
-            min-height: calc(var(--error-h, 100svh) - var(--header-h, 0px));
+            min-height: max(27rem, calc(var(--error-h, 100svh) - var(--header-h, 0px)));
         }
     }
 
