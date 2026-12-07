@@ -1,5 +1,16 @@
 ### Versionhistory
 
+#### Version 3.25.0:
+
+    1. Page not found: the page suggests possible targets. The words of the requested address
+       are compared with all tools of the network (a calculator may have moved to a sister
+       site) and with posts and pages of this website. The last part of the address counts
+       most, rare words more than everyday ones ("berechnen", "rechner"); requests of robots
+       for files (/.env, /wp-login.php) get no suggestions. Filters: djs_404_suggestions,
+       djs_404_stopwords, djs_404_min_score
+    2. Page not found: the search field is gone - the search in the header knows more (tools)
+    3. Page not found: text no longer runs under the tabs of the floating widgets on phones
+
 #### Version 3.24.6:
 
     1. Touch devices: editable text areas of the code, DNS and text tools (12 to 14 px) and the

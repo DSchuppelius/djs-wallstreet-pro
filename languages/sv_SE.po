@@ -1533,3 +1533,7 @@ msgstr "Startsidan"
 msgctxt "header image description"
 msgid "MyPic"
 msgstr "MinBild"
+
+#: 404.php
+msgid "Perhaps you were looking for this:"
+msgstr "Du kanske letade efter detta:"
