@@ -2209,3 +2209,7 @@ msgstr "Por"
 #: C:\xampp\htdocs\wp_pro\wp-content\themes\wallstreet-pro/functions/widget/wallstreet-latest-widget.php:125
 msgid "Title:"
 msgstr "Título:"
+
+#: 404.php
+msgid "Perhaps you were looking for this:"
+msgstr "Quizá buscabas esto:"

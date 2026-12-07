@@ -1469,3 +1469,6 @@ msgstr "Настройки стилей темы"
 msgid "WBR : Latest Posts"
 msgstr "WBR : последние записи"
 
+#: 404.php
+msgid "Perhaps you were looking for this:"
+msgstr "Возможно, вы искали это:"

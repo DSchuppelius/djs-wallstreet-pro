@@ -2088,3 +2088,7 @@ msgstr ""
 #: functions/shortcodes/shortcodes_iframe.php
 msgid "Shortcode Editor"
 msgstr ""
+
+#: 404.php
+msgid "Perhaps you were looking for this:"
+msgstr ""
