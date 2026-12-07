@@ -1549,7 +1549,9 @@
         position: relative;
         display: flex;
         flex-direction: column;
-        min-height: 100svh;
+        /* --error-h: sichtbare Hoehe - mit Adminleiste entsprechend weniger */
+        --error-h: calc(100svh - var(--wp-admin--admin-bar--height, 0px));
+        min-height: var(--error-h);
     }
 
     .error404 .page-banner__title {
@@ -1561,12 +1563,14 @@
     }
 
     .error-404 {
-        position: relative;
+        position: absolute;
+        inset: 0 0 auto;
         z-index: 3;
         display: grid;
         place-items: center;
+        min-height: var(--error-h, 100svh);
         /* seitlich 28px: am Rand liegen die Laschen der schwebenden Widgets (24px) */
-        padding: 2rem 1.75rem;
+        padding: calc(var(--header-h, 0px) + 2rem) 1.75rem 2rem;
         background: rgb(0 0 0 / 0.5);
         color: #fff;
         text-align: center;
@@ -1670,27 +1674,19 @@
         opacity: 0.75;
     }
 
-    /* Die Seite fuellt genau den Bildschirm: Der Inhalt nimmt, was Kopf und Fuss uebrig lassen
-       (vorher fest 100svh unter dem Kopf - die Seite war um dessen Hoehe zu hoch und liess sich
-       scrollen). Bild und Meldung liegen in derselben Rasterzelle uebereinander; die Meldung
-       steht im Fluss, eine lange Vorschlagsliste macht die Seite also hoeher statt ueberzulaufen. */
+    /* Ohne Inhaltsrahmen faellt die Seite sonst unter die Bildschirmhoehe. Der Inhalt nimmt, was
+       Kontaktzeile, Kopf und Fussleiste uebrig lassen - vorher fest 100svh unter dem Kopf: Die
+       Seite war um dessen Hoehe (und die der Adminleiste) zu hoch und liess sich scrollen,
+       obwohl nichts mehr kam. */
     .error404 .site-content {
         flex: 1 0 auto;
-        display: grid;
-        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     }
 
-    .error404 .site-content > :is(.page-banner, .error-404) {
-        grid-area: 1 / 1;
-    }
-
-    /* Der Brotkruemelpfad ("Start » Fehler 404") sagt nichts und laege quer unter der Meldung */
-    .error404 .page-breadcrumbs {
-        display: none;
-    }
-
-    .error404 .site-content > .site-footer {
-        grid-area: 2 / 1;
+    /* Schmal steht der ganze Fuss unter der Meldung: Sie behaelt ihre Bildschirmhoehe */
+    @media (width < 70rem) {
+        .error404 .site-content {
+            min-height: calc(var(--error-h, 100svh) - var(--header-h, 0px));
+        }
     }
 
     /* Titel in Listen: im hellen Schema in Themefarbe (wie bisher light.css), Token --list-title */
