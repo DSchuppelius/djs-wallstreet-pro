@@ -1566,6 +1566,35 @@
         text-shadow: none;
     }
 
+    /* Wie beim Theme-Button schiebt sich das dunkle Feld bei Hover ueber den ganzen Reiter: Das
+       Feld der Zahl verlaengert sich nach rechts, der Reiter schneidet es ab. */
+    .search-tab__count {
+        position: relative;
+    }
+
+    .search-tab__count::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 100%;
+        width: 0;
+        background: rgb(0 0 0 / 0.22);
+        transition: width 0.5s ease;
+    }
+
+    .search-tab:is(:hover, :focus-visible) .search-tab__count::after {
+        width: 24rem;
+    }
+
+    .search-tab__label {
+        position: relative;
+        transition: text-shadow 0.3s ease;
+    }
+
+    .search-tab:is(:hover, :focus-visible) .search-tab__label {
+        text-shadow: 0 0 1px #18191b;
+    }
+
     /* Beitragstitel in Listen: gross und leicht (wie bisher, unabhaengig vom Customizer);
        auf dem Handy kleiner, sonst laeuft ein Titel ueber sechs, sieben Zeilen */
     .post-card__title {
