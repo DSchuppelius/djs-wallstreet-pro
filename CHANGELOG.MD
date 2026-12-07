@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.34.0:
+
+1. Bilder in Werkzeugen und Daten-Seiten: einheitliche Karten mit Unterschrift ueber die Klasse djs-bilder (ein div um mehrere figure). Varianten: --plan (Zeichnung ganz zeigen, weisser Grund), --quadrat, --drei (feste Dreierreihe), --paar (zwei Bilder, schmaler und mittig), --rechts und --links (ein Bild im Textfluss). Enthaelt ein Inhalt ein umflossenes Bild, beginnen Ueberschriften darunter. Im Druck bleiben Bild und Unterschrift zusammen
+
 #### Version 3.33.0:
 
 1. Aehnliche Beitraege/Tools: Ohne Beitragsbild nahm Jetpack irgendein Bild aus dem Inhalt - bei Tools etwa eine Formel, die auf Kachelgroesse gezogen unscharf dastand. Als Bild gilt jetzt nur noch das Beitragsbild (oder das Vorschaubild eines Videos); alle anderen bekommen die Platzhalterflaeche mit Symbol wie die uebrigen Kacheln ohne Bild. Filter: djs_related_content_image (#150)
