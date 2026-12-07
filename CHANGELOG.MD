@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.25.5:
+
+    1. With the WordPress toolbar every short page could be scrolled by the height of the
+       toolbar: page and frame were 100dvh high, but html is moved down by 32 px (46 px on
+       narrow screens). Both now subtract that height (--adminbar-room)
+    2. Page not found, wide screens: in a low window the picture of the header was taller than
+       the screen and the page could be scrolled although nothing followed. The page now has
+       exactly the visible height and cuts the picture off at the bottom; if the message itself
+       does not fit, the page still scrolls
+
 #### Version 3.25.4:
 
     1. Page not found: the box with the suggestions blurs what lies behind it more strongly

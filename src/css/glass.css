@@ -1550,7 +1550,7 @@
         display: flex;
         flex-direction: column;
         /* --error-h: sichtbare Hoehe - mit Adminleiste entsprechend weniger */
-        --error-h: calc(100svh - var(--wp-admin--admin-bar--height, 0px));
+        --error-h: calc(100svh - var(--adminbar-room, 0px));
         min-height: var(--error-h);
     }
 
@@ -1681,6 +1681,22 @@
        obwohl nichts mehr kam. */
     .error404 .site-content {
         flex: 1 0 auto;
+    }
+
+    /* Breit: Das Bild des Seitenkopfs ist so hoch, wie es die Fensterbreite vorgibt - in einem
+       niedrigen Fenster hoeher als der Bildschirm, die Seite liess sich dann scrollen. Der Inhalt
+       darf deshalb schrumpfen und schneidet das Bild an der Unterkante ab. Die Meldung selbst
+       haengt am Rahmen der Seite und bleibt ganz; passt sie nicht, scrollt die Seite. */
+    @media (width >= 70rem) {
+        .error404 #wall_wrapper {
+            height: var(--error-h);
+        }
+
+        .error404 .site-content {
+            flex-shrink: 1;
+            min-height: 0;
+            overflow: clip;
+        }
     }
 
     /* Schmal steht der ganze Fuss unter der Meldung: Sie behaelt ihre Bildschirmhoehe */
