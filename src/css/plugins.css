@@ -1365,27 +1365,45 @@ form.cookies .btn {
     outline-offset: 1px;
 }
 
-/* Schliessen: roter Knopf wie im Dialog "Skripte von Drittanbietern", in der Zeile statt in der Ecke */
+/* Schliessen: derselbe rote Knopf wie in den Dialogen des Themes (layout.css, .glass-dialog__close:
+   gleiche Masse, gleicher Glanz, Symbol aus den Material Icons), in der Zeile statt in der Ecke.
+   Das Textzeichen des Plugins bleibt fuer Vorleser stehen und ist nur unsichtbar. */
 .cc-window .gdpr-close {
+    display: flex;
     flex: none;
     border-radius: 5px;
 }
 
 .cc-window .cc-close {
-    position: static;
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 3.125rem;
     height: 2.1875rem;
+    margin: 0;
     padding: 0;
+    overflow: hidden;
     border-radius: 5px;
     background: #f00;
     box-shadow: inset 0 2.65em 0 -1.85em rgb(255 255 255 / 0.15);
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 900;
+    color: transparent;
+    font-size: 1.4rem;
     line-height: 1;
     opacity: 1;
+}
+
+.cc-window .cc-close::before {
+    content: "close";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-family: "Material Icons";
+    font-size: 1em;
+    font-weight: 900;
+    line-height: 1;
+    font-feature-settings: "liga";
 }
 
 .cc-window .cc-close:hover {
