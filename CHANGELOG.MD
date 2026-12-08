@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.37.0:
+
+1. Skripte von Drittanbietern: Der Dialog oeffnet sich nicht mehr von selbst (ab DJS-Extensions 1.16.0). Solange nichts entschieden ist und auf der Seite ein Fremdskript gesperrt wurde, leuchtet stattdessen das Cookie-Symbol in Themefarbe - fuenfmal an- und abschwellend, danach ruhig; bei "Bewegung reduzieren" nur der ruhige Lichtrand
+2. Der Dialog hat nur noch das eine Button-Paar (erlauben, ablehnen); die Regeln fuer die Fusszeile mit "alles akzeptieren/ablehnen" und das Warten des Dialogs auf die Schriften entfallen
+
 #### Version 3.36.1:
 
 1. Druck: Formeln (LaTeX-Bilder, djs-formel, djs-fi) stehen am Bildschirm hell auf dunklem Grund und waren auf Papier unsichtbar - im Druck jetzt umgekehrt zu Schwarz auf Weiss, ohne Flaeche, Rahmen und Rundung

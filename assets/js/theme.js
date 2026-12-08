@@ -1096,15 +1096,15 @@
     }
 
     /* ------------------------------------------------------------------
-     * 13. Einwilligungs-Fenster: gleich breite Button-Paare
-     * Jede Zeile (Skript-Paar im Formular, Cookie-Paar in der Fusszeile) wird so breit wie ihre
-     * laengere Beschriftung: --btn-row-w in em, damit die Schriftgroessen-Einstellung mitskaliert.
+     * 13. Einwilligungs-Fenster: gleich breites Button-Paar
+     * Beide Buttons werden so breit wie die laengere Beschriftung: --btn-row-w in em, damit die
+     * Schriftgroessen-Einstellung mitskaliert.
      * Das CSS kuerzt einzeilig mit Ellipse; gekuerzte Buttons zeigen den vollen Text als Tooltip.
      * ---------------------------------------------------------------- */
     function initConsentButtons() {
         const box = doc.getElementById("script_fullscreen");
         if (!box) return;
-        const rows = [box.querySelector("form.script"), box.querySelector("form.script .footer_row")].filter(Boolean);
+        const rows = [box.querySelector("form.script")].filter(Boolean);
         const buttonsOf = (row) => Array.from(row.children).filter((el) => el.matches(".btn"));
         const all = rows.flatMap(buttonsOf);
         if (!all.length) return;
@@ -1255,12 +1255,6 @@
         new MutationObserver(queue).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
         narrow.addEventListener("change", queue);
     }
-
-    // Schriften geladen (oder gescheitert): Was auf sie gewartet hat, darf erscheinen - siehe
-    // plugins.css, Dialog "Skripte von Drittanbietern".
-    const fontsReady = () => root.classList.add("fonts-ready");
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fontsReady, fontsReady);
-    else fontsReady();
 
     // Fuer tools.js (nur auf Seiten mit Tools geladen): Speicher und Katalog gibt es einmal
     window.djsTheme = { storage, loadToolCatalog, rankTool };
