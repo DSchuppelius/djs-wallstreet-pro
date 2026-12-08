@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.39.0:
+
+1. Knoepfe fuer Standardaktionen (#159): Im Inhalt bekommen sie das Symbol ihrer Aktion statt des Pfeils - kopieren, Link kopieren, drucken, teilen, herunterladen, speichern, zuruecksetzen, loeschen. Herunterladen und Speichern sind gruen, Zuruecksetzen und Loeschen rot, die uebrigen bleiben in Themefarbe. Die Rueckmeldung nach dem Kopieren ("Kopiert", "Link kopiert") zeigt einen gruenen Knopf mit Haken. Die Werkzeuge bauen ihre Knoepfe per Skript und nur mit Beschriftung, deshalb erkennt theme.js die Aktion daran (auch nach dem Neuaufbau eines Ergebnisses); im eigenen Markup laesst sie sich mit data-action="copy|link|print|share|download|save|reset|delete|done" direkt setzen. Knoepfe mit eigenem Symbol, symbol-name oder einer Symbol-Klasse bleiben unveraendert
+2. Cookie-Hinweis (#160): Der Schliessen-Knopf sitzt auf schmalen Fenstern oben rechts in der Ecke, der Text laeuft um ihn herum. Auf Telefonen zeigt das Plugin den Hinweis als schwebenden Kasten (Erkennung ueber die Browserkennung, nicht ueber die Breite) - dort stand der Knopf als eigene Zeile unter "Ablehnen" und "Akzeptieren"
+3. Datums-Plakette (#158): In der schmalen Ansicht (Datum und Kommentare nebeneinander) waren links an den Ecken des Datums weisse Spitzen zu sehen - das Datum liegt dort ohne eigene Rundung an der Kante der Plakette
+
 #### Version 3.38.0:
 
 1. Cookie-Hinweis (GDPR-Framework): Statt der farbigen Leiste des Plugins erscheint er im Glas des Themes - dunkle bzw. helle Glasflaeche mit Linie in Themefarbe, Titel und Link in Themefarbe, Schrift des Themes. "Ablehnen" und "Akzeptieren" sind beide Theme-Buttons und gleich gewichtet (vorher war "Ablehnen" nur Text), der Schliessen-Knopf ist der rote aus dem Dialog und steht in der Zeile. Schmal: Titel und Schliessen oben, darunter Text, Link und das Knopfpaar ueber die ganze Breite

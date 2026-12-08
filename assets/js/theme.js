@@ -1285,7 +1285,8 @@
         initPostShade();
         initConsentButtons();
         initPrint();
-        initCommentFold();
+        initCommentFold();
+        initActionButtons();
     };
 
     /* Tools am Telefon: Das Kommentarformular (rund 900px) steht eingeklappt da - nur seine
@@ -1349,6 +1350,61 @@
             opened.forEach((el) => { el.open = false; });
             opened = [];
         });
+    };
+
+    /* Standardaktionen (glass.css, [data-action]): Knoepfe im Inhalt bekommen Symbol und Farbe
+       ihrer Aktion - kopieren, Link kopieren, drucken, herunterladen, speichern, teilen,
+       zuruecksetzen, loeschen und die Rueckmeldung "Kopiert". Die Werkzeuge bauen ihre Knoepfe per
+       Skript und nur mit Beschriftung, deshalb wird die Aktion daran erkannt - auch wenn ein
+       Ergebnis neu aufgebaut wird oder die Beschriftung wechselt ("Kopieren" - "Kopiert").
+       Wer data-action, ein eigenes Symbol oder eine Symbol-Klasse der alten button.css setzt,
+       behaelt seine Wahl. */
+    const initActionButtons = () => {
+        const areas = doc.querySelectorAll(".entry-content");
+        if (!areas.length) return;
+        const actions = [
+            ["done", /\b(kopiert|copied|gespeichert|saved)\b/],
+            ["link", /\blink\b.*(kopier|copy)|(kopier|copy).*\blink\b/],
+            ["copy", /kopier|\bcopy\b|zwischenablage|clipboard/],
+            ["print", /druck|\bprint/],
+            ["download", /download|herunterladen|export|\bcsv\b/],
+            ["save", /speicher|\bsave\b/],
+            ["share", /\bteilen\b|\bshare\b/],
+            ["reset", /zur(ü|ue)cksetzen|\breset\b|\bleeren\b|\bclear\b/],
+            ["delete", /l(ö|oe)schen|entfernen|\bdelete\b|\bremove\b/],
+        ];
+        const own = ".not, [symbol-name], .warning, .password, .copy, .encrypted, .date, .back, .forward, .buy, .more, .tab, .next, .history, .prev, .update, .btn-circle, .btn-square, .btn-ghost, .btn-link, .btn-outline";
+        const scan = () => {
+            areas.forEach((area) => {
+                area.querySelectorAll(".btn, .btn-primary").forEach((button) => {
+                    if (button.matches(own) || button.querySelector(".material-icons, svg, img")) return;
+                    if (button.dataset.action && button.dataset.actionFrom !== "label") return;
+                    const label = (button.value || button.textContent || "").trim().toLowerCase();
+                    const hit = label.length <= 40 ? actions.find((entry) => entry[1].test(label)) : null;
+                    if (hit) {
+                        if (button.dataset.action !== hit[0]) {
+                            button.dataset.action = hit[0];
+                            button.dataset.actionFrom = "label";
+                        }
+                    } else if (button.dataset.action) {
+                        delete button.dataset.action;
+                        delete button.dataset.actionFrom;
+                    }
+                });
+            });
+        };
+        scan();
+        if (!("MutationObserver" in window)) return;
+        let queued = false;
+        const observer = new MutationObserver(() => {
+            if (queued) return;
+            queued = true;
+            window.requestAnimationFrame(() => {
+                queued = false;
+                scan();
+            });
+        });
+        areas.forEach((area) => observer.observe(area, { childList: true, subtree: true, characterData: true }));
     };
 
     if (doc.readyState === "loading") {
