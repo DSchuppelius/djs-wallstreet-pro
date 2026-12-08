@@ -1345,11 +1345,15 @@
             align-self: flex-start;
         }
 
+        /* Links liegt das Datum an der Kante der Plakette: dort ohne eigene Rundung, sonst schaut
+           in den Ecken der weisse Grund hervor */
         .post-date-badge__date {
             display: flex;
             align-items: baseline;
             gap: 0.35rem;
             padding: 0.4rem 0.75rem;
+            border-start-start-radius: 0;
+            border-end-start-radius: 0;
         }
 
         .post-date-badge__day {
@@ -2381,6 +2385,56 @@
 
     .entry-content .btn:is(.prev, .update) {
         --btn-glyph: "update";
+    }
+
+    /*
+     * Standardaktionen: data-action waehlt das Symbol, bei Rueckmeldung, Sichern und Verwerfen auch
+     * die Farbe (festes Gruen/Rot statt der Themefarbe, in beiden Farbschemata gleich, weil die
+     * Schrift wie auf jedem Theme-Button weiss bleibt - 5:1). theme.js (initActionButtons) setzt das Attribut im Inhalt anhand der
+     * Beschriftung; im eigenen Markup laesst es sich direkt angeben.
+     */
+    :is(.btn, .btn-primary)[data-action="copy"]:not(.not) {
+        --btn-glyph: "content_copy";
+    }
+
+    :is(.btn, .btn-primary)[data-action="link"]:not(.not) {
+        --btn-glyph: "link";
+    }
+
+    :is(.btn, .btn-primary)[data-action="print"]:not(.not) {
+        --btn-glyph: "print";
+    }
+
+    :is(.btn, .btn-primary)[data-action="share"]:not(.not) {
+        --btn-glyph: "share";
+    }
+
+    :is(.btn, .btn-primary)[data-action="download"]:not(.not) {
+        --btn-glyph: "download";
+    }
+
+    :is(.btn, .btn-primary)[data-action="save"]:not(.not) {
+        --btn-glyph: "save";
+    }
+
+    :is(.btn, .btn-primary)[data-action="done"]:not(.not) {
+        --btn-glyph: "check";
+    }
+
+    :is(.btn, .btn-primary)[data-action="reset"]:not(.not) {
+        --btn-glyph: "restart_alt";
+    }
+
+    :is(.btn, .btn-primary)[data-action="delete"]:not(.not) {
+        --btn-glyph: "delete";
+    }
+
+    :is(.btn, .btn-primary):is([data-action="done"], [data-action="download"], [data-action="save"]):not(.not) {
+        --color-primary: #15803d;
+    }
+
+    :is(.btn, .btn-primary):is([data-action="reset"], [data-action="delete"]):not(.not) {
+        --color-primary: #d42a2a;
     }
 
     .entry-content .btn[symbol-name]:not(.not, .swiper-pagination-bullet, [class*="btn-"])::before {

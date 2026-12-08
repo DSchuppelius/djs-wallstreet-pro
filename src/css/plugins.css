@@ -1410,7 +1410,7 @@ form.cookies .btn {
     background: #d00;
 }
 
-/* Schmal: Titel und Schliessen-Knopf oben, darunter Text, Link und das Knopfpaar ueber die Breite */
+/* Schmal: Text, Link und das Knopfpaar ueber die Breite */
 @media (width < 62rem) {
     .cc-window.cc-banner {
         flex-flow: row wrap;
@@ -1419,13 +1419,8 @@ form.cookies .btn {
     }
 
     .cc-window.cc-banner .cc-header {
-        flex: 1 1 0;
+        flex: 1 1 100%;
         order: 1;
-    }
-
-    .cc-window.cc-banner .gdpr-close {
-        order: 2;
-        margin-left: auto;
     }
 
     .cc-window.cc-banner .cc-message {
@@ -1448,6 +1443,61 @@ form.cookies .btn {
     .cc-window.cc-banner .cc-btn {
         flex: 1 1 0;
         min-width: 0;
+    }
+}
+
+/* Schliessen-Knopf oben rechts in der Ecke: auf schmalen Fenstern und immer im schwebenden Kasten.
+   Den zeigt cookieconsent auf Telefonen unabhaengig von Breite und Einstellung (Erkennung ueber die
+   Browserkennung) - dort stand der Knopf sonst als letzte Zeile unter dem Knopfpaar. Der Text laeuft
+   um den Knopf herum: ein schwebender Platzhalter in seiner Groesse haelt die Ecke frei; steht ein
+   Titel darueber, weicht dieser aus. */
+.cc-window {
+    --cc-close-inset: 0.75rem;
+}
+
+.cc-window.cc-floating {
+    padding: var(--cc-close-inset) 0.875rem 0.875rem;
+}
+
+.cc-window .cc-header:empty {
+    display: none;
+}
+
+.cc-window.cc-floating .gdpr-close {
+    position: absolute;
+    top: var(--cc-close-inset);
+    right: var(--cc-close-inset);
+}
+
+.cc-window.cc-floating .cc-header {
+    min-height: 2.1875rem;
+    padding-right: 3.625rem;
+}
+
+.cc-window.cc-floating:not(:has(.cc-header:not(:empty))) .cc-message::before {
+    content: "";
+    float: right;
+    width: 3.375rem;
+    height: 2.1875rem;
+}
+
+@media (width < 62rem) {
+    .cc-window.cc-banner .gdpr-close {
+        position: absolute;
+        top: var(--cc-close-inset);
+        right: var(--cc-close-inset);
+    }
+
+    .cc-window.cc-banner .cc-header {
+        min-height: 2.1875rem;
+        padding-right: 3.625rem;
+    }
+
+    .cc-window.cc-banner:not(:has(.cc-header:not(:empty))) .cc-message::before {
+        content: "";
+        float: right;
+        width: 3.375rem;
+        height: 2.1875rem;
     }
 }
 
