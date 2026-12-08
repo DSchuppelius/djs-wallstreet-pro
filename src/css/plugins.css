@@ -632,23 +632,6 @@ rs-module-wrap a:not([class*="btn"]) {
     visibility: visible;
 }
 
-/* Beim ersten Besuch steht der Dialog schon offen im HTML. Erscheint er, bevor die Seitenschrift
-   geladen ist, bricht sein langer Text beim Schriftwechsel neu um und seine Schaltflaechen
-   rutschen - auf dem Telefon nimmt er fast den ganzen Bildschirm ein. Er wartet deshalb auf die
-   Schrift (theme.js setzt .fonts-ready), hoechstens aber drei Sekunden - auch ohne JavaScript. */
-html:not(.fonts-ready) #script_fullscreen.open {
-    opacity: 0;
-    visibility: hidden;
-    animation: djs-dialog-late 0s linear 3s forwards;
-}
-
-@keyframes djs-dialog-late {
-    to {
-        opacity: 1;
-        visibility: visible;
-    }
-}
-
 /* Ueber dem Cookie-Banner (cookieconsent liegt mit z-index 9999 am oberen Rand): Auf niedrigen
    Fenstern und Telefonen verdeckte es sonst Titelzeile und Schliessen-Knopf des Dialogs. */
 #script_fullscreen.open {
@@ -721,9 +704,9 @@ html:not(.fonts-ready) #script_fullscreen.open {
     hyphens: auto;
 }
 
-/* Button-Paare mittig und je Zeile gleich breit: so breit wie die laengere Beschriftung der Zeile
-   (theme.js misst sie als --btn-row-w), immer einzeilig - fehlt der Platz, kuerzt eine Ellipse.
-   Nebeneinander, solange jeder Button noch rund 70 % seiner Breite hat, sonst untereinander */
+/* Button-Paar mittig und gleich breit: so breit wie die laengere Beschriftung (theme.js misst sie
+   als --btn-row-w), immer einzeilig - fehlt der Platz, kuerzt eine Ellipse. Nebeneinander, solange
+   jeder Button noch rund 70 % seiner Breite hat, sonst untereinander */
 #script_fullscreen form.script {
     display: flex;
     flex-wrap: wrap;
@@ -731,21 +714,6 @@ html:not(.fonts-ready) #script_fullscreen.open {
     gap: 0.625rem;
     margin: 0;
     padding: 1.875rem 1.25rem 0;
-}
-
-/* Fusszeile ueber die volle Fensterbreite bis an den Rahmen */
-#script_fullscreen form .footer_row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.625rem;
-    flex: 0 0 calc(100% + 2.5rem);
-    min-width: 0; /* sonst gibt die laengste einzeilige Beschriftung die Mindestbreite vor */
-    margin: 0.625rem -1.25rem -1.25rem;
-    padding: 1.0625rem 1.25rem;
-    border: 0;
-    border-radius: 0 0 max(0px, var(--radius-box) - 15px) max(0px, var(--radius-box) - 15px);
-    background: var(--glass-window-bar);
 }
 
 /* Telefon: schmalerer Rahmen und kleinere Abstaende, damit moeglichst alle Schaltflaechen ohne
@@ -771,12 +739,6 @@ html:not(.fonts-ready) #script_fullscreen.open {
 
     #script_fullscreen form.script {
         padding: 1rem 0.875rem 0;
-    }
-
-    #script_fullscreen form .footer_row {
-        flex-basis: calc(100% + 1.75rem);
-        margin: 0.25rem -0.875rem -0.75rem;
-        padding: 0.75rem 0.875rem;
     }
 }
 
@@ -858,18 +820,6 @@ html:not(.fonts-ready) #script_fullscreen.open {
 
 #script_fullscreen .btn.no {
     --btn-glyph: "visibility_off";
-}
-
-#script_fullscreen .btn.all-ok {
-    --btn-edge: rgb(13 114 0);
-    --btn-main: rgb(13 114 0);
-    --btn-glyph: "cookie";
-}
-
-#script_fullscreen .btn.all-no {
-    --btn-edge: rgb(114 0 6);
-    --btn-main: rgb(114 0 6);
-    --btn-glyph: "cookie_off";
 }
 
 /* Platzhalter fuer blockierte Einbettungen (DJS-Extensions iframe.php): Hinweis-Kasten,
@@ -1171,6 +1121,32 @@ form.cookies .btn {
 .font-size-controls button .material-symbols-outlined {
     font-size: 20px;
     line-height: 1;
+}
+
+/* Noch nichts entschieden und auf dieser Seite ist ein Fremdskript gesperrt (Extensions setzt
+   is-pending): Der Dialog geht nicht mehr von selbst auf, stattdessen leuchtet das Kaestchen in
+   Themefarbe - ein paar Mal an- und abschwellend, danach ruhig. */
+.cookie-control.is-pending {
+    --consent-glow: color-mix(in oklab, var(--color-primary) 75%, #fff);
+    box-shadow:
+        0 2px 5px rgb(0 0 0 / 0.2),
+        0 0 0 1px var(--consent-glow),
+        0 0 12px 1px var(--consent-glow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cookie-control.is-pending {
+        animation: consent-glow 2s ease-in-out 1s 5;
+    }
+}
+
+@keyframes consent-glow {
+    50% {
+        box-shadow:
+            0 2px 5px rgb(0 0 0 / 0.2),
+            0 0 0 2px var(--consent-glow),
+            0 0 26px 7px var(--consent-glow);
+    }
 }
 
 /* Bis zum Umsetzen durch theme.js nicht unten links aufblitzen */
