@@ -742,9 +742,11 @@ rs-module-wrap a:not([class*="btn"]) {
     }
 }
 
-/* Buttons im Fenster und in Einbettungs-Platzhaltern: Theme-Stil mit Farbvarianten */
+/* Buttons im Fenster, in Einbettungs-Platzhaltern und im Cookie-Hinweis (GDPR-Framework, weiter
+   unten): Theme-Stil mit Farbvarianten */
 #script_fullscreen .btn:not(.close),
-.cookies .btn {
+.cookies .btn,
+.cc-window .cc-btn {
     --btn-edge: color-mix(in oklab, var(--color-primary) 88%, #000);
     --btn-main: var(--color-primary);
     --btn-glyph: "visibility";
@@ -788,7 +790,8 @@ rs-module-wrap a:not([class*="btn"]) {
 }
 
 #script_fullscreen .btn:not(.close)::before,
-.cookies .btn::before {
+.cookies .btn::before,
+.cc-window .cc-btn::before {
     content: var(--btn-glyph);
     position: absolute;
     inset-block: 0;
@@ -809,12 +812,14 @@ rs-module-wrap a:not([class*="btn"]) {
 }
 
 #script_fullscreen .btn:not(.close):is(:hover, :focus-visible)::before,
-.cookies .btn:is(:hover, :focus-visible)::before {
+.cookies .btn:is(:hover, :focus-visible)::before,
+.cc-window .cc-btn:is(:hover, :focus-visible)::before {
     width: 100%;
 }
 
 #script_fullscreen .btn:not(.close):is(:hover, :focus-visible),
-.cookies .btn:is(:hover, :focus-visible) {
+.cookies .btn:is(:hover, :focus-visible),
+.cc-window .cc-btn:is(:hover, :focus-visible) {
     text-shadow: 0 0 1px #18191b;
 }
 
@@ -1271,14 +1276,179 @@ form.cookies .btn {
         inset 0 0 0 2px #fff;
 }
 
-/* GDPR-Framework (Cookie-Banner): Schrift des Themes */
+/* GDPR-Framework (Cookie-Hinweis): Glas, Schrift und Knoepfe des Themes statt der farbigen Leiste
+   des Plugins. Das Plugin setzt seine Farben per Skript als eigene Regel (cc-color-override-...),
+   deshalb hier mit !important. Aufbau: Titel, Text, Link, Knopfpaar, Schliessen-Knopf. */
 .cc-window,
-.cc-window .cc-btn {
+.cc-revoke {
+    border: 0 solid var(--color-primary);
+    background: var(--glass-popover) !important;
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    box-shadow: var(--glass-drop);
+    color: var(--color-base-content) !important;
     font-family: var(--font-sans) !important;
+    font-size: 1rem;
+    line-height: 1.45;
 }
 
+/* Linie in Themefarbe zur Seite hin */
+.cc-window.cc-top,
+.cc-revoke.cc-top {
+    border-bottom-width: 2px;
+}
+
+.cc-window.cc-bottom,
+.cc-revoke.cc-bottom {
+    border-top-width: 2px;
+}
+
+.cc-window.cc-floating {
+    border-width: 2px;
+    border-radius: var(--radius-box);
+}
+
+.cc-window.cc-banner {
+    gap: 0.625rem 1rem;
+    padding: 0.75rem 1.25rem;
+}
+
+.cc-window .cc-header {
+    flex: none;
+    color: var(--primary-text);
+    font-size: 1.125rem;
+    font-weight: 400;
+}
+
+.cc-window.cc-banner .cc-message {
+    margin: 0;
+}
+
+.cc-window .cc-link,
+.cc-window .cc-link:is(:active, :visited) {
+    flex: none;
+    padding: 0;
+    color: var(--primary-text) !important;
+    opacity: 1;
+}
+
+.cc-window .cc-compliance {
+    flex: none;
+    gap: 0.625rem;
+}
+
+/* Beide Knoepfe gleich gewichtet (das Plugin zeigte "Ablehnen" nur als Text) */
 .cc-window .cc-btn {
-    border-radius: var(--radius-field);
+    --btn-glyph: "check";
+    display: block;
+    flex: 1 1 auto;
+    min-width: 9.5rem;
+    border-color: transparent !important;
+    background-color: transparent !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+.cc-window .cc-btn.cc-deny {
+    --btn-glyph: "block";
+}
+
+.cc-window .cc-btn + .cc-btn {
+    margin-left: 0;
+}
+
+.cc-window .cc-btn:focus-visible,
+.cc-window .cc-close:focus-visible,
+.cc-window .gdpr-close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+}
+
+/* Schliessen: derselbe rote Knopf wie in den Dialogen des Themes (layout.css, .glass-dialog__close:
+   gleiche Masse, gleicher Glanz, Symbol aus den Material Icons), in der Zeile statt in der Ecke.
+   Das Textzeichen des Plugins bleibt fuer Vorleser stehen und ist nur unsichtbar. */
+.cc-window .gdpr-close {
+    display: flex;
+    flex: none;
+    border-radius: 5px;
+}
+
+.cc-window .cc-close {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 3.125rem;
+    height: 2.1875rem;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #f00;
+    box-shadow: inset 0 2.65em 0 -1.85em rgb(255 255 255 / 0.15);
+    color: transparent;
+    font-size: 1.4rem;
+    line-height: 1;
+    opacity: 1;
+}
+
+.cc-window .cc-close::before {
+    content: "close";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-family: "Material Icons";
+    font-size: 1em;
+    font-weight: 900;
+    line-height: 1;
+    font-feature-settings: "liga";
+}
+
+.cc-window .cc-close:hover {
+    background: #d00;
+}
+
+/* Schmal: Titel und Schliessen-Knopf oben, darunter Text, Link und das Knopfpaar ueber die Breite */
+@media (width < 62rem) {
+    .cc-window.cc-banner {
+        flex-flow: row wrap;
+        align-items: center;
+        padding: 0.75rem 0.875rem;
+    }
+
+    .cc-window.cc-banner .cc-header {
+        flex: 1 1 0;
+        order: 1;
+    }
+
+    .cc-window.cc-banner .gdpr-close {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .cc-window.cc-banner .cc-message {
+        flex: 1 1 100%;
+        order: 3;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+    }
+
+    .cc-window.cc-banner .cc-link {
+        order: 4;
+        margin-right: auto;
+    }
+
+    .cc-window.cc-banner .cc-compliance {
+        flex: 1 1 100%;
+        order: 5;
+    }
+
+    .cc-window.cc-banner .cc-btn {
+        flex: 1 1 0;
+        min-width: 0;
+    }
 }
 
 /* ---------------------------------------------------------------- */

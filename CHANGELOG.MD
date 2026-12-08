@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.38.0:
+
+1. Cookie-Hinweis (GDPR-Framework): Statt der farbigen Leiste des Plugins erscheint er im Glas des Themes - dunkle bzw. helle Glasflaeche mit Linie in Themefarbe, Titel und Link in Themefarbe, Schrift des Themes. "Ablehnen" und "Akzeptieren" sind beide Theme-Buttons und gleich gewichtet (vorher war "Ablehnen" nur Text), der Schliessen-Knopf ist der rote aus dem Dialog und steht in der Zeile. Schmal: Titel und Schliessen oben, darunter Text, Link und das Knopfpaar ueber die ganze Breite
+
 #### Version 3.37.0:
 
 1. Skripte von Drittanbietern: Der Dialog oeffnet sich nicht mehr von selbst (ab DJS-Extensions 1.16.0). Solange nichts entschieden ist und auf der Seite ein Fremdskript gesperrt wurde, leuchtet stattdessen das Cookie-Symbol in Themefarbe - fuenfmal an- und abschwellend, danach ruhig; bei "Bewegung reduzieren" nur der ruhige Lichtrand
