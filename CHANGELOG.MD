@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.39.1:
+
+1. Formeln im Inhalt (LaTeX-Bilder, djs-fi, djs-formel): ohne die Rundung und den Schatten der Inhaltsbilder - die Rundung schnitt Zeichen an den Ecken an. Die Regel musste bisher jede Seite selbst mitbringen
+
 #### Version 3.39.0:
 
 1. Knoepfe fuer Standardaktionen (#159): Im Inhalt bekommen sie das Symbol ihrer Aktion statt des Pfeils - kopieren, Link kopieren, drucken, teilen, herunterladen, speichern, zuruecksetzen, loeschen. Herunterladen und Speichern sind gruen, Zuruecksetzen und Loeschen rot, die uebrigen bleiben in Themefarbe. Die Rueckmeldung nach dem Kopieren ("Kopiert", "Link kopiert") zeigt einen gruenen Knopf mit Haken. Die Werkzeuge bauen ihre Knoepfe per Skript und nur mit Beschriftung, deshalb erkennt theme.js die Aktion daran (auch nach dem Neuaufbau eines Ergebnisses); im eigenen Markup laesst sie sich mit data-action="copy|link|print|share|download|save|reset|delete|done" direkt setzen. Knoepfe mit eigenem Symbol, symbol-name oder einer Symbol-Klasse bleiben unveraendert
