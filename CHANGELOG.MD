@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.39.2:
+
+1. Cookie-Hinweis mit WordPress-Toolbar (#163): Der Hinweis am oberen Rand lag fuer angemeldete Nutzer zur Haelfte hinter der Toolbar - er rueckt jetzt um ihre Hoehe nach unten
+
 #### Version 3.39.1:
 
 1. Formeln im Inhalt (LaTeX-Bilder, djs-fi, djs-formel): ohne die Rundung und den Schatten der Inhaltsbilder - die Rundung schnitt Zeichen an den Ecken an. Die Regel musste bisher jede Seite selbst mitbringen

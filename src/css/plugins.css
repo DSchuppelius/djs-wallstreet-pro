@@ -1308,6 +1308,18 @@ form.cookies .btn {
     border-radius: var(--radius-box);
 }
 
+/* Mit WordPress-Toolbar (#163): Der Hinweis oben klebt am Fensterrand und lag hinter der Toolbar.
+   Er rueckt um ihre Hoehe nach unten (--adminbar-h, layout.css: schmal 0, dort scrollt die
+   Toolbar weg). cc-static steht im Seitenfluss und bleibt, wo es ist. */
+.admin-bar .cc-window.cc-banner.cc-top:not(.cc-static),
+.admin-bar .cc-revoke.cc-top {
+    top: var(--adminbar-h, 0px);
+}
+
+.admin-bar .cc-window.cc-floating.cc-top {
+    top: calc(var(--adminbar-h, 0px) + 1em);
+}
+
 .cc-window.cc-banner {
     gap: 0.625rem 1rem;
     padding: 0.75rem 1.25rem;
