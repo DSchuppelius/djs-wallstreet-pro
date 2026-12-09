@@ -222,8 +222,9 @@
         flex: none;
     }
 
-    /* Lupe wie bisher in Themefarbe (Vollbild-Suche und Pop-up-Suche) */
-    .site-header__tools :is([data-search-open], .site-popover > summary) .fa-magnifying-glass {
+    /* Lupe wie bisher in Themefarbe (Vollbild-Suche und Pop-up-Suche), die Weltkugel des
+       Sprachumschalters ebenso */
+    .site-header__tools :is([data-search-open], .site-popover > summary) :is(.fa-magnifying-glass, .fa-globe) {
         color: var(--primary-text);
     }
 

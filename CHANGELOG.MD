@@ -2,7 +2,7 @@
 
 #### Version 3.40.1:
 
-1. Sprachumschalter: Das Feld sieht jetzt aus wie die Aufklappmenues des Themes - Zeilen aus Text mit denselben Massen, Rundungen und derselben Hover-Flaeche, rechts das Kuerzel der Sprache, die aktuelle Sprache in Themefarbe. Die Ueberschrift und die farbigen Kaestchen mit dem Kuerzel entfallen
+1. Sprachumschalter: Das Feld sieht jetzt aus wie die Aufklappmenues des Themes - Zeilen aus Text mit denselben Massen, Rundungen und derselben Hover-Flaeche, rechts das Kuerzel der Sprache, die aktuelle Sprache in Themefarbe. Die Ueberschrift und die farbigen Kaestchen mit dem Kuerzel entfallen. Die Weltkugel im Kopf hat die Themefarbe der Lupe
 
 #### Version 3.40.0:
 
