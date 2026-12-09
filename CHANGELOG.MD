@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.40.0:
+
+1. Sprachumschalter im Kopf: Ist das Plugin DJS Wallstreet Pro Multilingual aktiv und mehr als eine Sprache eingerichtet, steht neben der Suche ein Knopf mit Weltkugel. Er oeffnet ein Feld im Aufbau der uebrigen Kopf-Felder (Glas, Masse und Zeiten wie Suche und Barrierefreiheit) mit einer Zeile je Sprache - Kuerzel, Name, die aktuelle Sprache hervorgehoben. Gibt es die Seite in einer Sprache nicht, fuehrt die Zeile zur Uebersicht der Tools in dieser Sprache und sagt das dazu. Ohne das Plugin erscheint nichts
+2. Tools im Menue: Die Adresse der Abfrage wird nicht mehr an die REST-Adresse angehaengt, sondern in ihren Pfad gesetzt - sie darf jetzt Parameter tragen (Sprache im Verzeichnis-Modus, einfache Permalinks)
+
 #### Version 3.39.2:
 
 1. Cookie-Hinweis mit WordPress-Toolbar (#163): Der Hinweis am oberen Rand lag fuer angemeldete Nutzer zur Haelfte hinter der Toolbar - er rueckt jetzt um ihre Hoehe nach unten
