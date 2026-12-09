@@ -154,6 +154,16 @@
         border-radius: var(--radius-small);
     }
 
+    /* Formeln (LaTeX-Bilder, .djs-fi, .djs-formel) sind Schrift, keine Fotos: ohne Rundung
+       (sie schneidet Zeichen an den Ecken an) und ohne Schatten. !important, weil Plugins und
+       eigenes CSS der Seiten Bilder im Inhalt teils ungelayert gestalten. */
+    img.latex,
+    .djs-fi img,
+    .djs-formel img {
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
     .entry-content .wp-block-image :where(img) {
         display: block;
     }
