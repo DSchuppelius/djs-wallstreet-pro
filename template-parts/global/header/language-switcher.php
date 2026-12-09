@@ -21,15 +21,14 @@ $languages = array_filter(djs_ml_switcher(), static fn(array $language): bool =>
 if (count($languages) < 2) {
     return;
 }
-$title_id = wp_unique_id("site-lang-"); ?>
+?>
 <details class="dropdown dropdown-end site-popover site-lang" data-popover>
     <summary class="btn btn-ghost btn-circle">
         <i class="fa-solid fa-globe" aria-hidden="true"></i>
         <span class="screen-reader-text"><?php esc_html_e("Language", "djs-wallstreet-pro"); ?></span>
     </summary>
     <div class="dropdown-content site-popover__panel site-popover__panel--lang">
-        <p class="site-lang__title" id="<?php echo esc_attr($title_id); ?>"><?php esc_html_e("Language", "djs-wallstreet-pro"); ?></p>
-        <ul class="site-lang__list" aria-labelledby="<?php echo esc_attr($title_id); ?>">
+        <ul class="site-lang__list" aria-label="<?php esc_attr_e("Language", "djs-wallstreet-pro"); ?>">
             <?php foreach ($languages as $language) { ?>
                 <li>
                     <a class="site-lang__item" href="<?php echo esc_url($language["url"]); ?>" lang="<?php echo esc_attr($language["tag"]); ?>" hreflang="<?php echo esc_attr($language["code"]); ?>"<?php echo $language["current"] ? ' aria-current="true"' : ""; ?>>
