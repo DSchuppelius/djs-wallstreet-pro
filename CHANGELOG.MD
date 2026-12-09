@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.40.1:
+
+1. Sprachumschalter: Das Feld sieht jetzt aus wie die Aufklappmenues des Themes - Zeilen aus Text mit denselben Massen, Rundungen und derselben Hover-Flaeche, rechts das Kuerzel der Sprache, die aktuelle Sprache in Themefarbe. Die Ueberschrift und die farbigen Kaestchen mit dem Kuerzel entfallen. Die Weltkugel im Kopf hat die Themefarbe der Lupe
+
 #### Version 3.40.0:
 
 1. Sprachumschalter im Kopf: Ist das Plugin DJS Wallstreet Pro Multilingual aktiv und mehr als eine Sprache eingerichtet, steht neben der Suche ein Knopf mit Weltkugel. Er oeffnet ein Feld im Aufbau der uebrigen Kopf-Felder (Glas, Masse und Zeiten wie Suche und Barrierefreiheit) mit einer Zeile je Sprache - Kuerzel, Name, die aktuelle Sprache hervorgehoben. Gibt es die Seite in einer Sprache nicht, fuehrt die Zeile zur Uebersicht der Tools in dieser Sprache und sagt das dazu. Ohne das Plugin erscheint nichts
