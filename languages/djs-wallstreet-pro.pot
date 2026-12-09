@@ -2124,3 +2124,11 @@ msgstr ""
 #: functions/theme/search.php
 msgid "Filter results"
 msgstr ""
+
+#: template-parts/global/header/language-switcher.php
+msgid "Language"
+msgstr ""
+
+#: template-parts/global/header/language-switcher.php
+msgid "This page is not translated - to the overview"
+msgstr ""

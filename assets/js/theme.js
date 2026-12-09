@@ -289,7 +289,11 @@
                 nav.querySelectorAll("li.is-open, .menu-item-has-children:hover").forEach((li) => placeSubmenu(li));
             };
             const load = () => {
-                request ??= fetch(api.href + "djs/v1/tools/menu", { credentials: "same-origin" })
+                // Die REST-Adresse kann Parameter tragen (Sprache, einfache Permalinks): Route in den Pfad setzen
+                const menuUrl = new URL(api.href);
+                if (menuUrl.searchParams.has("rest_route")) menuUrl.searchParams.set("rest_route", "/djs/v1/tools/menu");
+                else menuUrl.pathname = menuUrl.pathname.replace(/\/?$/, "/") + "djs/v1/tools/menu";
+                request ??= fetch(menuUrl.href, { credentials: "same-origin" })
                     .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
                     .then(fill)
                     .catch(() => {

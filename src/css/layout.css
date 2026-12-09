@@ -841,7 +841,7 @@
     }
 
     /* ---------------------------------------------------------------- */
-    /*  Pop-overs im Header (Suche, Darstellung)                        */
+    /*  Pop-overs im Header (Suche, Sprache)                            */
     /* ---------------------------------------------------------------- */
     .site-popover>summary {
         list-style: none;
@@ -865,6 +865,110 @@
 
     .site-popover__panel--search {
         width: min(26rem, calc(100vw - 2rem));
+    }
+
+    /* Sprachumschalter (Plugin DJS-Wallstreet-Pro Multilingual): Eintraege wie die Suchvorschlaege,
+       statt des Symbols das Kuerzel der Sprache */
+    .site-popover__panel--lang {
+        width: min(16rem, calc(100vw - 2rem));
+    }
+
+    /* Schmale Fenster: Rechts vom Knopf stehen noch Darstellung und Menue, ein am Knopf
+       ausgerichtetes Feld liefe links aus dem Bild - es richtet sich am Rand der Kopfleiste aus */
+    @media (width < 40rem) {
+        .site-lang {
+            position: static;
+        }
+
+        .site-popover__panel--lang {
+            inset-inline: auto 1rem;
+        }
+    }
+
+    .site-lang__title {
+        margin: 0 0 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+    }
+
+    .site-lang__list {
+        display: grid;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .site-lang__list > li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .site-lang__item {
+        display: grid;
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        grid-template-areas:
+            "code name"
+            "code meta";
+        align-items: center;
+        column-gap: 0.75rem;
+        padding: 0.3125rem 0.625rem 0.3125rem 0.3125rem;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+        color: var(--color-base-content);
+        text-decoration: none;
+        transition:
+            background-color 0.15s ease,
+            border-color 0.15s ease;
+    }
+
+    .site-lang__code {
+        display: grid;
+        grid-area: code;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 4px;
+        background: var(--color-primary);
+        box-shadow: inset 0 1.125rem 0 0 rgb(255 255 255 / 0.12);
+        color: #fff;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .site-lang__name {
+        grid-area: name;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.25;
+    }
+
+    /* ohne Zusatzzeile steht der Name mittig neben dem Kuerzel */
+    .site-lang__name:last-child {
+        grid-row: 1 / -1;
+    }
+
+    .site-lang__meta {
+        grid-area: meta;
+        font-size: 0.8125rem;
+        line-height: 1.25;
+        color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+    }
+
+    .site-lang__item:hover,
+    .site-lang__item[aria-current] {
+        border-color: color-mix(in oklab, var(--color-primary) 60%, transparent);
+        color: var(--color-base-content);
+    }
+
+    .site-lang__item:hover {
+        background: color-mix(in oklab, var(--color-primary) 20%, transparent);
     }
 
     .site-display__label {

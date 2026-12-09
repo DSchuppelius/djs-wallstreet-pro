@@ -7,7 +7,7 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Werkzeugleiste im Header: Suche, Warenkorb, Darstellung (Schriftgroesse, Farbschema)
+ * Werkzeugleiste im Header: Suche, Warenkorb, Sprache, Darstellung (Schriftgroesse, Farbschema)
  * und der Menue-Button fuer kleine Bildschirme.
  */
 
@@ -44,6 +44,8 @@ $search_mode   = djs_header_search_mode(); ?>
             <span class="screen-reader-text"><?php echo esc_html(sprintf(_n("%d item", "%d items", $count, "djs-wallstreet-pro"), $count)); ?></span>
         </a>
     <?php } ?>
+
+    <?php get_template_part("template-parts/global/header/language", "switcher"); ?>
 
     <?php get_template_part("template-parts/global/header/navbar", "button"); ?>
 

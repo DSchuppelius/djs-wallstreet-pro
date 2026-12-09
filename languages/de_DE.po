@@ -2949,3 +2949,11 @@ msgstr "Die SVG-Datei konnte nicht bereinigt werden und wurde nicht angenommen."
 #: functions/theme/search.php
 msgid "Filter results"
 msgstr "Treffer filtern"
+
+#: template-parts/global/header/language-switcher.php
+msgid "Language"
+msgstr "Sprache"
+
+#: template-parts/global/header/language-switcher.php
+msgid "This page is not translated - to the overview"
+msgstr "Diese Seite ist nicht übersetzt – zur Übersicht"
