@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.40.2:
+
+1. Mehrsprachigkeit: Die Umleitung der Kategorie-Kurzform auf die eigentliche Adresse vertraegt Sprachfassungen. Unter /en/ leitete eine Kategorie bisher endlos auf sich selbst um, weil ihre Adresse das Sprachkuerzel traegt, der verglichene Aufruf aber nicht mehr.
+
 #### Version 3.40.1:
 
 1. Sprachumschalter: Das Feld sieht jetzt aus wie die Aufklappmenues des Themes - Zeilen aus Text mit denselben Massen, Rundungen und derselben Hover-Flaeche, rechts das Kuerzel der Sprache, die aktuelle Sprache in Themefarbe. Die Ueberschrift und die farbigen Kaestchen mit dem Kuerzel entfallen. Die Weltkugel im Kopf hat die Themefarbe der Lupe

@@ -483,7 +483,9 @@ add_action('template_redirect', static function (): void {
     $path = static fn(string $url): string => trim(rawurldecode((string) wp_parse_url($url, PHP_URL_PATH)), '/');
     $here = $path((string) wp_unslash($_SERVER['REQUEST_URI'] ?? ''));
     // Nur die Kurzform umleiten: Adressen mit ?cat= und abweichender Schreibweise richtet WordPress selbst.
-    if ($here === '' || $here === $path($link) || str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '?')) {
+    // Mehrsprachigkeit: Die Adresse der Sprachfassung traegt ein Sprachkuerzel, der Aufruf hier nicht mehr.
+    $plain = function_exists('djs_ml_url') && function_exists('djs_ml_default') ? djs_ml_url($link, djs_ml_default()) : $link;
+    if ($here === '' || $here === $path($link) || $here === $path($plain) || str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '?')) {
         return;
     }
     wp_safe_redirect($link, 301, 'DJS-Wallstreet-Pro');
