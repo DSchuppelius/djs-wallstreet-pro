@@ -492,6 +492,29 @@ add_action('template_redirect', static function (): void {
     exit;
 });
 
+/*
+ * Beitraege, deren Name eine Zahl ist, in einer Unterkategorie: /video/filme/42/ liest WordPress als
+ * Seite 42 eines Beitrags "filme" und findet nichts. Gibt es diesen Beitrag nicht, wohl aber die
+ * Kategorie und einen Beitrag mit der Zahl als Namen, ist der gemeint.
+ */
+add_filter('request', static function ($vars) {
+    if (!is_array($vars) || is_admin() || empty($vars['category_name']) || empty($vars['name']) || empty($vars['page']) || isset($vars['post_type'])) {
+        return $vars;
+    }
+    $parent = (string) $vars['name'];
+    $number = trim((string) $vars['page'], '/');
+    if (!ctype_digit($number) || get_page_by_path($parent, OBJECT, 'post') || !get_term_by('slug', $parent, 'category')) {
+        return $vars;
+    }
+    $post = get_page_by_path($number, OBJECT, 'post');
+    if ($post instanceof WP_Post && $post->post_status === 'publish') {
+        $vars['category_name'] .= '/' . $parent;
+        $vars['name'] = $number;
+        $vars['page'] = '';
+    }
+    return $vars;
+});
+
 /* -------------------------------------------------------------------------
  *  Open Graph (Plugins "OG" und Jetpack)
  * ---------------------------------------------------------------------- */

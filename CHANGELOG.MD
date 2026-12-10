@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.40.3:
+
+1. Beitraege, deren Name eine Zahl ist (/video/filme/42/), sind auch in einer Unterkategorie erreichbar. WordPress hielt die Zahl fuer die Seitenzahl eines Beitrags mit dem Namen der Kategorie und zeigte die Fehlerseite.
+
 #### Version 3.40.2:
 
 1. Mehrsprachigkeit: Die Umleitung der Kategorie-Kurzform auf die eigentliche Adresse vertraegt Sprachfassungen. Unter /en/ leitete eine Kategorie bisher endlos auf sich selbst um, weil ihre Adresse das Sprachkuerzel traegt, der verglichene Aufruf aber nicht mehr.
