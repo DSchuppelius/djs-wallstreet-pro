@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.40.4:
+
+1. Tabellen in Tools sortieren Zahlen in der Schreibweise der Seite: 1.234,5 auf Deutsch, 1,234.5 auf Englisch, 1 234,5 auf Franzoesisch, dazu technisch mit Punkt. Gelesen wird mit dem Zahlen-Baustein des Post-Types-Plugins (ab 1.24.0, window.djsNumber); ohne ihn bleibt es beim bisherigen Lesen. Geaendert: "1.234" ist auf einer deutschen Seite jetzt 1234 (bisher 1,234)
+
 #### Version 3.40.3:
 
 1. Beitraege, deren Name eine Zahl ist (/video/filme/42/), sind auch in einer Unterkategorie erreichbar. WordPress hielt die Zahl fuer die Seitenzahl eines Beitrags mit dem Namen der Kategorie und zeigte die Fehlerseite.
