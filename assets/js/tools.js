@@ -474,8 +474,17 @@
         if (!bar || !content) return;
         const text = bar.dataset;
         const collator = new Intl.Collator(root.lang || undefined, { numeric: true, sensitivity: "base" });
+        // Zahlen in der Schreibweise der Seite: Auf Tool-Seiten liest sie der Zahlen-Baustein des Post-Types-
+        // Plugins (window.djsNumber) - 1.234,5 auf Deutsch, 1,234.5 auf Englisch, 1 234,5 auf Franzoesisch,
+        // dazu technisch mit Punkt. Eine Zelle zaehlt nur als Zahl, wenn sie ganz aus einer Zahl besteht.
+        const PLAIN = /^[+-]?\d+(?:\.\d+)?$/;
         const NUMBER = /^[+-]?\d{1,3}(?:[.\s]?\d{3})*(?:,\d+)?$|^[+-]?\d+(?:\.\d+)?$/;
         const number = (value) => {
+            const N = window.djsNumber;
+            if (N) {
+                const plain = N.normalize(value);
+                return PLAIN.test(plain) ? parseFloat(plain) : NaN;
+            }
             if (!NUMBER.test(value)) return NaN;
             return value.includes(",") ? parseFloat(value.replace(/[.\s]/g, "").replace(",", ".")) : parseFloat(value);
         };
