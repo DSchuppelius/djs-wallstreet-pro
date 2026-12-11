@@ -2207,3 +2207,53 @@ msgstr ""
 #: template-parts/tool/app.php
 msgid "This website does not allow saving pages on this device at the moment."
 msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Theme: Primary"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Theme: Accent"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Theme: Dark"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Theme: Surface dark"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Theme: Light"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Theme: Text on dark"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Glass"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Tile"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Site font"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Monospace"
+msgstr ""

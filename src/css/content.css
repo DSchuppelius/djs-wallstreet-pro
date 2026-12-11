@@ -286,6 +286,10 @@
     }
 
     /* ---- Buttons, Trenner, Gruppen ------------------------------- */
+    /* Farben, Rundung, Innenabstand und Schriftstaerke des Button-Blocks (auch "Kontur") stehen in
+       theme.json unter styles.elements.button: WordPress gibt seine eigenen Vorgaben dafuer
+       ungelayert aus, gegen sie kommt keine Regel aus dieser Ebene an. Hier nur, was theme.json
+       nicht ausdruecken kann. */
     .entry-content .wp-block-button__link,
     .entry-content .wp-element-button {
         display: inline-flex;
@@ -293,12 +297,6 @@
         justify-content: center;
         gap: 0.5rem;
         min-height: 2.75rem;
-        padding: 0.625rem 1.5rem;
-        border-radius: var(--radius-field);
-        background-color: var(--color-primary);
-        color: var(--color-primary-content);
-        font-weight: 600;
-        text-decoration: none;
         transition:
             filter 0.15s ease,
             transform 0.15s ease;
@@ -307,12 +305,6 @@
     .entry-content .wp-block-button__link:hover {
         filter: brightness(1.08);
         transform: translateY(-1px);
-    }
-
-    .entry-content .is-style-outline .wp-block-button__link {
-        background: transparent;
-        border: 2px solid currentColor;
-        color: var(--primary-text);
     }
 
     /* Trennlinie: volle Breite wie bisher - eigene Aussenabstaende aus dem Editor (z. B.

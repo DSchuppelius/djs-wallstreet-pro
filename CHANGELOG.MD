@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.44.0:
+
+1. Block-Editor bietet nur noch die Vorgaben des Themes an (theme.json): die Farben "Theme: ..." (jetzt deutsch benannt), die Schriftgroessen Klein, Mittel, Gross und Extragross nach den Ueberschriften im Beitrag (0,875rem, 1,25rem, 1,75rem wie eine Zwischenueberschrift, 2,2rem wie h1 im Beitrag), die Abstaende 2XS bis 2XL nach den Abstaenden des Themes (Mittel ist der Abstand zwischen zwei Bloecken, Gross der Innenabstand einer Flaeche, die grossen werden auf schmalen Bildschirmen kleiner) und die Schatten "Glas" und "Kachel" aus dem Glas-Design, im hellen Schema heller. Farben, Groessen, Abstaende und Schatten von WordPress stehen nicht mehr zur Auswahl. Gespeicherte Inhalte mit Farben oder Schatten von WordPress behalten sie; Schriftgroessen und Abstaende mit den Kennungen von WordPress (z. B. "Gross" oder Abstand 50) haben jetzt die Werte des Themes
+2. Button-Block im Aufbau des Theme-Buttons: Themefarbe, Rundung der Buttons aus dem Customizer, Innenabstand und Schriftstaerke wie vorgesehen, "Kontur" mit Rand und Schrift in Themefarbe und gleich hoch. Bisher setzte sich auf der Website und im Editor die dunkle Pille aus den Vorgaben von WordPress durch, weil WordPress sie ausserhalb der CSS-Ebenen des Themes ausgibt. Dasselbe gilt fuer den Download-Knopf des Datei-Blocks
+3. tests/theme-json.test.mjs prueft in npm run check: die Vorgaben von WordPress sind aus, die Kennungen gespeicherter Inhalte haben einen Wert, jede Variable des Themes in theme.json gibt es in src/css, jeder Name ist uebersetzt
+
 #### Version 3.43.0:
 
 1. Block-Editor zeigt Beitraege wie die Website: Schrift, Farben, Hell- oder Dunkel-Schema aus dem Customizer, Ueberschriften, Listen, Zitate, Tabellen, Trennlinien, Akkordeon, Reiter, Playlist und Theme-Buttons im Aufbau des Themes, die Flaeche in der Farbe der Inhaltsflaeche (mit Rahmen das Glas), "Links unterstreichen" und "Ziele markieren" wie eingestellt. Das Stylesheet entsteht aus denselben Quellen wie das der Website (assets/dist/editor.css) und steht im Editor hinter den Grundregeln von WordPress wie auf der Website. "Theme-Stile verwenden" in den Einstellungen des Editors schaltet es ab. Das bisherige, von Hand gepflegte assets/css/editor.css entfaellt
