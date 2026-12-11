@@ -18,6 +18,7 @@
  * (Aufrufe zaehlt das Post-Types-Plugin ab 1.10.0); Tools ohne Aufrufe folgen wie bisher.
  * Ohne Tools gibt der Abschnitt nichts aus.
  */
+defined("ABSPATH") || exit;
 
 if (!djs_tools_available()) {
     return;

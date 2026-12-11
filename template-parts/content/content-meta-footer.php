@@ -9,6 +9,7 @@
  *
  * Fusszeile eines Beitrags: Autor, Kategorien, Schlagwoerter, Aktualisierungsdatum.
  */
+defined("ABSPATH") || exit;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 

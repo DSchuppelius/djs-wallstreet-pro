@@ -11,6 +11,7 @@
  * shape ("", "block" oder "clover").
  * Ohne Beitragsbild zeigt die Kachel statt einer Grafik den Titel auf einem Band in Themefarbe.
  */
+defined("ABSPATH") || exit;
 
 $item   = $args["item"] ?? [];
 $button = (string) ($args["button"] ?? "");

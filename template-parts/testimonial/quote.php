@@ -9,6 +9,7 @@
  *
  * Einzelnes Testimonial. $args: item (name, text, image), variant (1-4).
  */
+defined("ABSPATH") || exit;
 
 $item    = $args["item"] ?? [];
 $variant = (int) ($args["variant"] ?? 1);

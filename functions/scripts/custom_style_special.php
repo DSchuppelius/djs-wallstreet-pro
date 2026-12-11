@@ -10,6 +10,7 @@
  * Werte aus dem Post-Types-Plugin als CSS-Variablen (Slider-Rundung, Logo-Leisten).
  * Wird nur von scripts.php eingebunden, wenn das Plugin aktiv ist.
  */
+defined("ABSPATH") || exit;
 
 $current_setup = PostTypes_Plugin_Setup::instance();
 

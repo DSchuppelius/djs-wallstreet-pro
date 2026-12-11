@@ -10,5 +10,6 @@
  * Einzelnes Tool im Standard-Layout aus Toolbox > Einstellungen (Header/Footer laedt single.php).
  * Aufbau und Layouts: template-parts/tool/single.php.
  */
+defined("ABSPATH") || exit;
 
 get_template_part("template-parts/tool/single");

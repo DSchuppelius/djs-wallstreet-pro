@@ -12,6 +12,7 @@
  *  1 = Raster (3 Spalten, nur Standard-/Chat-Beitraege)   2-4 = Masonry mit 2/3/4 Spalten
  *  5 = Liste                                              6 = Wechselansicht
  */
+defined("ABSPATH") || exit;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 $design        = max(1, min(6, (int) $current_setup->get("home_blog_design")));

@@ -9,6 +9,8 @@
  *
  * Customizer: Globale Optionen > Unterstuetzung (Spenden-Abschnitt, functions/theme/support.php).
  */
+defined("ABSPATH") || exit;
+
 class theme_support_customizer extends DJS_Theme_Customizer {
 
     public function customize_register_panel($wp_customize) {

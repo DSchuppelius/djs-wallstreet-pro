@@ -7,6 +7,7 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
 
 add_action("widgets_init", "wallstreet_latest_widget");
 function wallstreet_latest_widget() {

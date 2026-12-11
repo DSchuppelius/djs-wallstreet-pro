@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
+
 // Toolbox / Databox: eigene Uebersicht aus dem Katalog des Post-Types-Plugins
 if (djs_is_tool_overview()) {
     get_template_part("template-parts/tool/archive");

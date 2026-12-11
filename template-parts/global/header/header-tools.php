@@ -10,6 +10,7 @@
  * Werkzeugleiste im Header: Suche, Warenkorb, Sprache, Darstellung (Schriftgroesse, Farbschema)
  * und der Menue-Button fuer kleine Bildschirme.
  */
+defined("ABSPATH") || exit;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 $search_mode   = djs_header_search_mode(); ?>

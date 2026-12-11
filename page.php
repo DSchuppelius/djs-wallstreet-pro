@@ -7,6 +7,7 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
 
 $is_woocommerce = class_exists("WooCommerce") && (is_account_page() || is_cart() || is_checkout());
 

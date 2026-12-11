@@ -10,6 +10,7 @@
  * Standard-Auszug mit Customizer-Laenge (Zeichen) und Weiterlesen-Button.
  * Titel und Meta gibt die Beitragskarte aus (template-parts/content/content.php).
  */
+defined("ABSPATH") || exit;
 
 $current_setup  = DJS_Wallstreet_Pro_Theme_Setup::instance();
 $excerpt_laenge = (int) $current_setup->get("blog_template_content_excerpt_length");

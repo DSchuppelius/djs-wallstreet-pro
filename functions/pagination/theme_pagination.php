@@ -9,6 +9,7 @@
  *
  * Seitennavigation fuer Beitragslisten (Customizer: maximale Anzahl Seitenknoepfe).
  */
+defined("ABSPATH") || exit;
 
 class Theme_Pagination {
     private $current_setup;

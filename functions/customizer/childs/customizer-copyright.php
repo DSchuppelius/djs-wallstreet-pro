@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
+
 class theme_copyright_customizer extends DJS_Theme_Customizer {
 
     public function __construct() {

@@ -10,6 +10,7 @@
  * Auszug fuer das Format "Video": erstes Video bzw. Embed.
  * Titel und Meta gibt die Beitragskarte aus (template-parts/content/content.php).
  */
+defined("ABSPATH") || exit;
 
 $content = get_the_content();
 if (has_block("core/video", $content)) {

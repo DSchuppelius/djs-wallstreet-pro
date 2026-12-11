@@ -14,6 +14,7 @@
  *   variant  stack | media | media-reverse | compact
  *   first    erster Beitrag der Liste (bekommt ein groesseres Bild)
  */
+defined("ABSPATH") || exit;
 
 $mode    = $args["mode"] ?? (DJS_Wallstreet_Pro_Theme_Setup::instance()->get("blog_template_content_excerpt_get_setting") === "content" ? "content" : "excerpt");
 $variant = $args["variant"] ?? "stack";

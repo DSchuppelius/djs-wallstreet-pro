@@ -42,12 +42,15 @@ function djs_search_groups(string $term): array {
         'update_post_meta_cache' => false,
         'update_post_term_cache' => false,
     ]))->posts;
-    $ids = array_map('intval', $ids);
-    _prime_post_caches($ids, false, false);
+    $ids   = array_map('intval', $ids);
+    $types = djs_search_post_types($ids);
 
     $groups = [];
     foreach ($ids as $id) {
-        $type  = (string) get_post_type($id);
+        if (!isset($types[$id])) {
+            continue;
+        }
+        $type  = $types[$id];
         $key   = $type;
         $label = '';
         if (defined('TOOL_POST_TYPE') && $type === TOOL_POST_TYPE && function_exists('djs_tool_entry') && ($tool = djs_tool_entry($id))) {
@@ -68,6 +71,27 @@ function djs_search_groups(string $term): array {
         }
     }
     return $cache[$term] = (array) apply_filters('djs_search_groups', $order + $groups, $term);
+}
+
+/**
+ * Beitragstyp je Treffer in einer schlanken Abfrage. Die Suche selbst liefert nur IDs; die
+ * vollstaendigen Beitraege (mit Inhalt) zu laden, nur um den Typ zu lesen, kostete bei bis zu
+ * 2000 Treffern je Suchbegriff viel Datenbank-Last - und jeder neue Begriff umgeht den Seiten-Cache.
+ *
+ * @param int[] $ids
+ * @return array<int, string> ID => Beitragstyp
+ */
+function djs_search_post_types(array $ids): array {
+    global $wpdb;
+    $types = [];
+    foreach (array_chunk($ids, 500) as $chunk) {
+        $placeholders = implode(',', array_fill(0, count($chunk), '%d'));
+        $rows = $wpdb->get_results($wpdb->prepare("SELECT ID, post_type FROM {$wpdb->posts} WHERE ID IN ($placeholders)", $chunk));
+        foreach ((array) $rows as $row) {
+            $types[(int) $row->ID] = (string) $row->post_type;
+        }
+    }
+    return $types;
 }
 
 /** Der gewaehlte Reiter - leer, wenn keiner gewaehlt ist oder er keine Treffer hat. */

@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
+
 // Durchgaengig mb_substr()/mb_strlen(): substr() und strlen() rechnen in Bytes und
 // zerschneiden damit Umlaute (aus "ä" wird ein kaputtes Zeichen), ausserdem war der
 // Laengenvergleich fuer den Read-More-Link durch die Byte-Zaehlung systematisch falsch.

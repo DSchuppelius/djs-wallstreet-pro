@@ -9,6 +9,7 @@
  *
  * Raster aus Service-Karten. $args: items, variant (1-6), hover (bool), padding (bool).
  */
+defined("ABSPATH") || exit;
 
 $items   = $args["items"] ?? [];
 $variant = max(1, min(6, (int) ($args["variant"] ?? 1)));

@@ -3,9 +3,13 @@
  *   1. Skripte in assets/js sind syntaktisch gueltig
  *   2. Versionsnummer stimmt in style.css, package.json, package-lock.json, README und CHANGELOG ueberein
  *   3. assets/dist passt zum Quellstand: Build laufen lassen, danach darf Git dort keine Aenderung sehen
+ *   4. Jede PHP-Datei bricht ab, wenn sie direkt aufgerufen wird: erste Anweisung ist
+ *      defined("ABSPATH") || exit; - Tests in tests/ laufen nur auf der Kommandozeile
+ *      (PHP_SAPI === "cli" || exit;)
+ *   5. Tests in tests/*.test.mjs (die PHP-Tests tests/*.test.php laufen im PHP-Teil der CI)
  */
 import { execFileSync } from "node:child_process";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 const fehler = [];
 const lies = (datei) => readFileSync(datei, "utf8");
@@ -42,6 +46,36 @@ try {
     }
 } catch {
     fehler.push("Build fehlgeschlagen");
+}
+
+// 4. Direktaufruf von PHP-Dateien
+const ersteAnweisung = (code) => {
+    let rest = code.replace(/^\uFEFF?<\?php\b/, "");
+    for (;;) {
+        const vorher = rest;
+        rest = rest.replace(/^\s+/, "").replace(/^\/\*[\s\S]*?\*\//, "").replace(/^(\/\/|#(?!\[))[^\n]*/, "");
+        if (rest === vorher) return rest;
+    }
+};
+const wache = /^(defined\(\s*(['"])ABSPATH\2\s*\)\s*(\|\||or)\s*(exit|die)\b|if\s*\(\s*!\s*defined\(\s*(['"])ABSPATH\5\s*\)\s*\)\s*\{?\s*(exit|die)\b)/;
+const nurKonsole = /^(PHP_SAPI\s*===\s*(['"])cli\2\s*\|\|\s*(exit|die)\b|if\s*\(\s*PHP_SAPI\s*!==\s*(['"])cli\4\s*\)\s*\{?\s*(exit|die)\b)/;
+for (const datei of lauf("git", ["ls-files", "*.php"]).split("\n").filter(Boolean)) {
+    if (!existsSync(datei)) continue;
+    const test = datei.startsWith("tests/");
+    if (!(test ? nurKonsole : wache).test(ersteAnweisung(lies(datei)))) {
+        fehler.push(datei + ": erste Anweisung muss " + (test ? 'PHP_SAPI === "cli" || exit;' : 'defined("ABSPATH") || exit;') + " sein");
+    }
+}
+
+// 5. Tests (JavaScript)
+if (existsSync("tests")) {
+    for (const datei of readdirSync("tests").filter((d) => d.endsWith(".test.mjs"))) {
+        try {
+            execFileSync(process.execPath, ["tests/" + datei], { stdio: ["ignore", "inherit", "inherit"] });
+        } catch {
+            fehler.push("Test fehlgeschlagen: tests/" + datei);
+        }
+    }
 }
 
 if (fehler.length) {

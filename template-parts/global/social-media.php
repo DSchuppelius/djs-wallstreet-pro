@@ -10,6 +10,7 @@
  * Aufruf: get_template_part("template-parts/global/social-media", null, ["context" => "footer"]);
  * Kontexte: head, footer, about.
  */
+defined("ABSPATH") || exit;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 $context       = (string) ($args["context"] ?? "");

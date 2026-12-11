@@ -11,6 +11,7 @@
  * Tabs sind Links (?tab=slug) und funktionieren ohne JavaScript; theme.js schaltet sie ohne
  * Neuladen um. Seitenzahl ueber ?portfolio_seite= (WordPress raeumt paged auf Seiten weg).
  */
+defined("ABSPATH") || exit;
 
 $pt = PostTypes_Plugin_Setup::instance();
 djs_use_script("lightbox");

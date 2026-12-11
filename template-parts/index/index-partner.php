@@ -9,5 +9,6 @@
  *
  * Logo-Leiste (partner).
  */
+defined("ABSPATH") || exit;
 
 get_template_part("template-parts/global/logo-strip", null, ["type" => "partner"]);

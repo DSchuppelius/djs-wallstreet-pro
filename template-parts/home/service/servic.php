@@ -11,6 +11,7 @@
  * Customizer: service_variation (1-6), service_list (Anzahl), service_hover_change_effect,
  * service_middle_extrapadding.
  */
+defined("ABSPATH") || exit;
 
 $pt = djs_pt();
 if (!$pt) {

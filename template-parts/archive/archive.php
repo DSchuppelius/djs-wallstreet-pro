@@ -12,6 +12,7 @@
  * $args: type  Abfrage-Variable der Archiv-Art ("cat", "tag_id", "author") - das Archiv zeigt dann
  *              nur Beitraege; ohne Angabe (Datum, Formate, Inhaltstypen) gilt die Hauptabfrage.
  */
+defined("ABSPATH") || exit;
 
 $archive_type = in_array($args["type"] ?? "", ["cat", "tag_id", "author"], true) ? $args["type"] : "";
 

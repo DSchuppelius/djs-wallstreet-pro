@@ -10,6 +10,7 @@
  * Datums-Plakette links neben dem Beitrag (Tag, Monat, Kommentaranzahl) - das
  * Erkennungszeichen der Blog-Ansicht seit den ersten Theme-Versionen.
  */
+defined("ABSPATH") || exit;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 $count         = (int) get_comments_number();

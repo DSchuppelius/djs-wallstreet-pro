@@ -10,6 +10,7 @@
  * Seitenlayout (Hauptspalte + Sidebar), Beitrags-Meta, Blog-Schleife.
  * Ersetzt die Bootstrap-Spalten (col-md-8/col-md-4) in allen Templates.
  */
+defined("ABSPATH") || exit;
 
 /* -------------------------------------------------------------------------
  *  Hauptspalte + Sidebar

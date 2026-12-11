@@ -7,6 +7,7 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
 
 // Der WPBakery Page Builder (js_composer) ist nicht mehr aktiv. Drei Seiten tragen seine
 // Shortcodes aber weiterhin im Content:
