@@ -70,7 +70,7 @@ Alle Rundungen kommen aus dem Customizer ("Theme corner") ueber `tokens.css`:
 
 - **Schriftart:** die Website-Schrift aus dem Customizer (`--font-sans`, Name "SiteFont"); fuer Code Anonymous Pro.
 - **Grundgroesse:** aus dem Customizer am `<html>` (Standard 16px). Alle rem-Werte wachsen mit.
-- **Ueberschriften der Seite** (`src/css/base.css`): h1 bis h3 gleitend (`clamp`), h4 1.25rem, h5 1.0625rem, h6 0.9375rem in Grossbuchstaben. Zeilen umbrechen ausgewogen (`text-wrap: balance`).
+- **Ueberschriften der Seite** (`src/css/base.css`): h1 bis h3 gleitend (`clamp`), h4 1.25rem, h5 1.0625rem, h6 0.9375rem in Grossbuchstaben. Zeilen umbrechen ausgewogen (`text-wrap: balance`), Absaetze und Bildunterschriften ohne einzelnes Wort in der letzten Zeile (`text-wrap-style: pretty`).
 - **Ueberschriften im Beitrag** (`glass.css`, aus dem alten Theme): h1 2.2em, h2 Customizer "Beitragstitel" (`--post-font-size`, 1.75rem), h3 1.8em, h4 1.6em, h5 1.4em, h6 1em.
 - **Schriftgroessen im Block-Editor** (`theme.json`): Klein 0.875rem, Mittel 1.25rem, Gross 1.75rem (wie h2 im Beitrag), Extragross 2.2rem (wie h1 im Beitrag).
 - **Symbole:** Material Icons (Ligaturen, z. B. `chevron_right`) und Font Awesome. Beide bleiben vollstaendig, werden also weder entfernt noch auf eine Auswahl gekuerzt: Gespeicherte Inhalte und Plugins im ganzen Netzwerk nutzen Symbole, die im Theme-Code nicht vorkommen.
@@ -133,8 +133,12 @@ Quelle: `glass.css`.
 
 ## Barrierefreiheit
 
+Was das Theme bietet, wie es geprueft wird und wo es Grenzen hat: [ACCESSIBILITY.md](ACCESSIBILITY.md). Fuer neue Elemente gilt:
+
 - **Fokus:** `:focus-visible` mit 2px-Rahmen in Themefarbe und 2px Abstand. Buttons zeigen beim Fokus dasselbe wie beim Ueberfahren.
 - **Kontrast:** Text in Themefarbe immer ueber `--primary-text`, nie direkt in `--color-primary`.
+- **Zielflaechen:** mindestens 24 x 24 px oder genug Abstand zum naechsten Ziel (WCAG 2.5.8) - ein kleiner Punkt bekommt die Flaeche ueber `::after`, wie bei den Karussell-Punkten.
+- **Namen:** Jeder Bereich (Navigation, Suche, Seitenleiste ...) bekommt einen eigenen Namen, wenn es ihn mehrfach gibt. Eine Seite hat genau eine `<h1>`.
 - **Systemeinstellungen:** "Bewegung reduzieren" und "Transparenz reduzieren" werden beachtet.
 - **Druck:** eine eigene Ansicht (`src/css/print.css`). Akkordeon und Reiter stehen dort ganz auf dem Papier.
 

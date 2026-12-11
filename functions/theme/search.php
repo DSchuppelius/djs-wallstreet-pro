@@ -138,3 +138,62 @@ function djs_search_tabs_html(): string {
     }
     return $html . '</nav>';
 }
+
+/*
+ * Namen der Suchbereiche. Fuer Bildschirmleser ist jede Suche ein eigener Bereich; stehen mehrere
+ * auf einer Seite, unterscheidet sie nur ihr Name. Die Suche im Kopf heisst "Website durchsuchen"
+ * (search-overlay.php, header-tools.php). Der Suchblock heisst wie seine Beschriftung, in einem
+ * Widget-Bereich mit dessen Kurznamen dahinter: "Suchen – Seitenleiste". Ein Name, der schon am
+ * Block steht, bleibt.
+ */
+
+/**
+ * Kennung des Widget-Bereichs, der gerade ausgegeben wird ('' ausserhalb). Mit $set setzen.
+ */
+function djs_widget_area(?string $set = null): string {
+    static $area = '';
+    if ($set !== null) {
+        $area = $set;
+    }
+    return $area;
+}
+
+add_action('dynamic_sidebar_before', static function ($index): void {
+    djs_widget_area((string) $index);
+});
+add_action('dynamic_sidebar_after', static function (): void {
+    djs_widget_area('');
+});
+
+/**
+ * Kurzname eines Widget-Bereichs fuer Namen von Bereichen darin. Bereiche, die Plugins anlegen,
+ * behalten ihren Namen.
+ */
+function djs_widget_area_name(string $id): string {
+    return match ($id) {
+        '' => '',
+        'sidebar_primary', 'woocommerce' => __('Sidebar', 'djs-wallstreet-pro'),
+        'footer-widget-area' => __('Footer', 'djs-wallstreet-pro'),
+        default => (string) ($GLOBALS['wp_registered_sidebars'][$id]['name'] ?? ''),
+    };
+}
+
+add_filter('render_block_core/search', static function (string $html, array $block): string {
+    $tags = new WP_HTML_Tag_Processor($html);
+    if (!$tags->next_tag() || $tags->get_attribute('aria-label') !== null || $tags->get_attribute('aria-labelledby') !== null) {
+        return $html;
+    }
+    $label = trim(wp_strip_all_tags((string) ($block['attrs']['label'] ?? '')));
+    if ($label === '') {
+        // Vorgabe des Blocks, wie WordPress sie ausgibt (Textdomain von WordPress)
+        $label = __('Search');
+    }
+    $area = djs_widget_area_name(djs_widget_area());
+    $tags->set_attribute('aria-label', $area === '' ? $label : sprintf(
+        /* translators: name of a search area: 1: label of the search block, 2: short name of the widget area, e.g. "Search – Sidebar" */
+        __('%1$s – %2$s', 'djs-wallstreet-pro'),
+        $label,
+        $area
+    ));
+    return $tags->get_updated_html();
+}, 10, 2);

@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.44.1
+- **Version:** 3.45.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.0
 - **Requires PHP:** 8.0
@@ -38,7 +38,7 @@ npm run check    # script syntax, version numbers, assets/dist up to date, tests
 - `src/css/print.css` – print view, built to its own file (`assets/dist/print.css`) and linked with `media="print"`
 - `src/css/editor.css` – the block editor shows posts like the website: the same sources as theme.css plus the editor canvas, built to `assets/dist/editor.css`; `tools/editor-css.mjs` then moves every rule for `.entry-content` to the editor's content (`.is-root-container`). `functions/scripts/editor.php` adds it to the post editor's settings (after WordPress's base styles, as on the website) and sets color scheme and content options on the editor frame
 
-Design rules (look and identity, colors and tokens, type, spacing, building blocks, motion, accessibility, theme CSS against WordPress's unlayered CSS) are in [DESIGN.md](DESIGN.md) (German).
+Design rules (look and identity, colors and tokens, type, spacing, building blocks, motion, accessibility, theme CSS against WordPress's unlayered CSS) are in [DESIGN.md](DESIGN.md) (German). What the theme does for accessibility, how it is checked (`tools/a11y.mjs` against a running site: axe-core, keyboard, 400 % zoom) and its known limits: [ACCESSIBILITY.md](ACCESSIBILITY.md) (German).
 
 Header presets, blog/service/team/testimonial variants are configuration (`djs_header_preset()`, template arguments),
 not separate template files.

@@ -3083,3 +3083,18 @@ msgstr "Schrift der Website"
 msgctxt "Font family name"
 msgid "Monospace"
 msgstr "Festbreite"
+
+#: template-parts/global/header/header-tools.php
+#: template-parts/global/header/search-overlay.php
+msgid "Search the website"
+msgstr "Website durchsuchen"
+
+#: functions/theme/search.php
+msgid "Footer"
+msgstr "Fußbereich"
+
+#. translators: name of a search area: 1: label of the search block, 2: short name of the widget area, e.g. "Search – Sidebar"
+#: functions/theme/search.php
+#, php-format
+msgid "%1$s – %2$s"
+msgstr "%1$s – %2$s"

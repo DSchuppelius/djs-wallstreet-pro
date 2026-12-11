@@ -1,0 +1,94 @@
+# Barrierefreiheit von DJS-Wallstreet-Pro
+
+Was das Theme fuer die Barrierefreiheit tut, wie das geprueft wird und wo es Grenzen hat. Ziel sind die WCAG 2.2, Stufe AA.
+
+Diese Datei beschreibt nur das Theme. Fuer die Erklaerung zur Barrierefreiheit einer Website, wie sie etwa das Barrierefreiheitsstaerkungsgesetz verlangt, zaehlt der ganze Auftritt mit seinen Inhalten und Plugins. Diese Datei kann dafuer eine Grundlage sein, ersetzt die Erklaerung aber nicht.
+
+## Was das Theme mitbringt
+
+### Aufbau und Orientierung
+
+- Als erstes Element steht ein Sprunglink "Zum Inhalt springen".
+- Die Seite ist in benannte Bereiche gegliedert: Kopf, Hauptnavigation, Brotkruemelpfad, Hauptinhalt, Seitenleiste, Fuss und "Rechtliches".
+- Jede Suche hat einen eigenen Namen. So kann ein Bildschirmleser sie auseinanderhalten:
+  - Die Suche im Kopf heisst "Website durchsuchen".
+  - Ein Suchblock heisst wie seine Beschriftung, in einem Widget-Bereich mit dessen Namen dahinter, z. B. "Suchen – Seitenleiste".
+- Jede Seite hat genau eine Hauptueberschrift; die Titel der Widgets sind Ueberschriften der zweiten Ebene.
+
+### Tastatur und Fokus
+
+- Alles Bedienbare ist mit der Tastatur erreichbar, in der Reihenfolge des Lesens.
+- Der Fokus ist immer sichtbar: ein 2px-Rahmen in Themefarbe mit 2px Abstand. Buttons zeigen beim Fokus dasselbe wie beim Ueberfahren.
+- Die Vollbild-Suche ist ein natives `<dialog>`. Der Fokus bleibt darin, Escape schliesst sie.
+- Beim Springen zu einem Element scrollt die Seite so, dass es nicht unter dem festen Kopf liegt.
+
+### Lesen und Sehen
+
+- Text in Themefarbe ist in der Helligkeit begrenzt, damit er sich vom Grund abhebt: im dunklen Schema mindestens 80 %, im hellen hoechstens 55 % (OKLCH). Die Farbe im Customizer kann dafuer beliebig sein.
+- Anzeige-Einstellungen im Kopf:
+  - Schrift verkleinern, vergroessern und zuruecksetzen; die ganze Seite waechst mit.
+  - Auf Wunsch die Wahl zwischen hellem, dunklem und dem Farbschema des Systems.
+- Ueberschriften brechen ausgewogen um. Absaetze und Bildunterschriften lassen kein einzelnes Wort allein in der letzten Zeile.
+- Bis 400 % Zoom (320 CSS-Pixel Breite) bleibt alles ohne waagerechtes Scrollen lesbar.
+- Bedienelemente bieten eine Zielflaeche von mindestens 24 x 24 px oder genug Abstand zum naechsten, auch die kleinen Punkte unter Karussells.
+
+### Systemeinstellungen
+
+- **Bewegung reduzieren:** Uebergaenge und Animationen entfallen, die Seite scrollt ohne Gleiten.
+- **Transparenz reduzieren:** Glas ohne Unschaerfe, deckendere Flaechen.
+- **Farbschema des Systems:** Im Modus "Automatisch" folgt das Theme der Einstellung hell oder dunkel.
+- **Kontrastmodus von Windows (Forced Colors):** Die Seite bleibt bedienbar. Text bekommt Hinterlegungen, Buttons und Reiter behalten ihre Kanten, und der Fokus bleibt sichtbar.
+
+### Druck
+
+Eine eigene Druckansicht zeigt den ganzen Inhalt. Akkordeon und Reiter stehen dabei ganz auf dem Papier, und Links in neuem Fenster nennen ihre Adresse.
+
+## Wie geprueft wird
+
+`tools/a11y.mjs` prueft eine laufende Installation; die Anleitung steht im Kopf der Datei. Das Skript gehoert nicht zu `npm run check`, weil es eine Website mit Inhalten und einen Browser braucht.
+
+| Pruefung | Was | Womit |
+| --- | --- | --- |
+| Regeln | WCAG 2.0 bis 2.2, Stufe A und AA, je Seite | axe-core |
+| Tastatur | Tab durch eine Seite: Reihenfolge, sichtbarer Fokus, nichts verdeckt | Browser, Schritt fuer Schritt |
+| Zoom 400 % | 320 x 256 CSS-Pixel: kein waagerechtes Scrollen | Browser |
+
+Von Hand kommen dazu: der Kontrastmodus (Forced Colors), die Anzeige-Einstellungen sowie dunkles und helles Schema mit und ohne Rahmen.
+
+### Letzter Durchgang
+
+Stand 2026-12-11, Version 3.45.0, auf einer lokalen Installation mit WordPress 7.2. Geprueft wurden Startseite, Beitrag, eine Seite mit den Standardbloecken, eine Seite mit den neuen Bloecken, Suchergebnisse und eine fehlende Seite, jeweils im dunklen und im hellen Schema.
+
+- **Tastatur:** In Ordnung. Alle Elemente sind erreichbar, die Reihenfolge ist logisch, der Fokus sichtbar und nirgends verdeckt.
+- **Zoom 400 %:** In Ordnung, auf keiner Seite waagerechtes Scrollen. Mit festem Kopf bleiben bei 256px Fensterhoehe 184px fuer den Inhalt.
+- **Kontrastmodus:** In Ordnung.
+- **Regeln (axe-core):** Gefunden wurde nur zu wenig Kontrast bei weisser Schrift auf der Themefarbe, siehe Grenzen.
+- **Mit 3.45.0 behoben:** die zu kleinen Zielflaechen der Karussell-Punkte und eine zweite Hauptueberschrift auf der Startseite ohne Logo; der Seitenname im Kopf war dort ebenfalls eine `<h1>`.
+
+## Bekannte Grenzen
+
+### Weisse Schrift auf der Themefarbe
+
+Folgende Elemente tragen weisse Schrift auf der Themefarbe:
+
+- der aktive Menuepunkt,
+- offene Titel von Akkordeon und Details,
+- die Glanz-Buttons,
+- der Download-Knopf des Datei-Blocks.
+
+Mit dem Standard-Blau #2793ff kommt das auf 3,1:1. Das erfuellt 3:1 fuer grosse Schrift und Bedienelemente, aber nicht 4,5:1 fuer normale Schrift. Hellere Farben aus dem Customizer liegen noch darunter, Tuerkis #00c2a9 etwa bei 2,3:1.
+
+Weiss auf Themefarbe gehoert zum Erscheinungsbild des Themes. Eine Loesung ist noch nicht entschieden.
+
+### Inhalte
+
+- Der Kontrast selbst gewaehlter Farben, Alternativtexte von Bildern, eine sinnvolle Folge der Ueberschriften und verstaendliche Linktexte liegen bei den Inhalten.
+- Der Block-Editor warnt bei zu wenig Kontrast.
+
+### Plugins
+
+Fremd-Markup richtet das Theme optisch ein, prueft es aber nicht auf Barrierefreiheit. Das gilt etwa fuer Slider Revolution, Formulare und WooCommerce.
+
+## Rueckmeldung
+
+Hinweise auf Barrieren bitte als Issue im Repository melden, mit Seite, Browser und gegebenenfalls Hilfsmittel (Bildschirmleser, Vergroesserung, Tastatur).

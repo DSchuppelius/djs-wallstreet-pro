@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.45.0:
+
+1. Jede Suche hat fuer Bildschirmleser einen eigenen Namen: die Suche im Kopf "Website durchsuchen" (Vollbild-Suche und Aufklappfeld), ein Suchblock seine Beschriftung und in einem Widget-Bereich dessen Namen dahinter, z. B. "Suchen – Seitenleiste". Bisher hiessen die Suche im Dialog und der Suchblock in der Seitenleiste gar nicht und waren nicht auseinanderzuhalten. Ein Name, der schon am Block steht, bleibt
+2. Startseite ohne Logo: Der Seitenname im Kopf ist keine zweite Hauptueberschrift (<h1>) mehr neben der des Sliders - jede Startseite bringt ihre eigene mit. Das Aussehen bleibt gleich
+3. Punkte unter Karussells: Die Flaeche zum Treffen ist jetzt 24 x 24 px (WCAG 2.5.8), dafuer stehen die Punkte etwas weiter auseinander (14px statt 6px). Bisher war sie nur 16px breit
+4. Absaetze und Bildunterschriften lassen kein einzelnes Wort allein in der letzten Zeile (text-wrap-style: pretty), wo der Browser es kann
+5. ACCESSIBILITY.md beschreibt, was das Theme fuer die Barrierefreiheit tut, wie es geprueft wird und wo es Grenzen hat, mit dem Ergebnis des ersten Pruefdurchgangs. tools/a11y.mjs wiederholt die Pruefung gegen eine laufende Website: axe-core mit den Regeln der WCAG 2.2 A/AA, Tastatur und 400 % Zoom
+
 #### Version 3.44.1:
 
 1. Button-Block ist der Glanz-Button des Themes wie die Buttons im Inhalt und die Reiter: Verlauf in Themefarbe mit aufgehellter oberer Haelfte, Icon-Feld mit Pfeil, das sich beim Ueberfahren ueber den Button schiebt, Mindestbreite 250px. 3.44.0 hatte ihm den flachen Button aus der ersten Facelift-Phase gegeben, nicht den Theme-Button. Am Block eingestellte Farbe, Schriftgroesse, Breite, Rundung und Innenabstand gelten weiter; mit eigener Hintergrundfarbe ist er flach in dieser Farbe, Glanzkante und Icon-Feld bleiben
