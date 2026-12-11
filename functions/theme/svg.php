@@ -18,6 +18,9 @@
  * wp.uploadFile, Importe) schreibt die Daten so, wie sie kommen. Dort wird eine SVG-Datei nur
  * angenommen, wenn die Bereinigung nichts Sicherheitsrelevantes entfernen muesste - sonst abgewiesen.
  *
+ * SVG ist auf allen Seiten eines Netzwerks erlaubt, unabhaengig von der Netzwerkeinstellung
+ * "Erlaubte Dateitypen" (siehe upload_mimes unten).
+ *
  * Filter: djs_svg_upload_enabled (bool), djs_svg_allowed_elements, djs_svg_allowed_attributes,
  *         djs_svg_metadata_namespaces, djs_svg_max_bytes.
  */
@@ -358,6 +361,10 @@ function djs_svg_is_svg_upload(array $file): bool {
 }
 
 if (djs_svg_upload_enabled()) {
+    // Im Multisite kuerzt WordPress die Liste mit check_upload_mimes auf die Netzwerkeinstellung
+    // "Erlaubte Dateitypen". Dieser Filter laeuft danach und erlaubt SVG trotzdem auf allen Seiten des
+    // Netzwerks - bewusst (Entscheidung vom 2026-12-11): Jede SVG-Datei wird ohnehin bereinigt bzw. auf
+    // dem Weg ueber wp_upload_bits() geprueft. Eine Seite ohne SVG: Filter djs_svg_upload_enabled = false.
     add_filter("upload_mimes", static function ($types) {
         $types["svg"] = "image/svg+xml";
         return $types;
