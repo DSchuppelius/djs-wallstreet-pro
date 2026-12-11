@@ -1,0 +1,166 @@
+# Design von DJS-Wallstreet-Pro
+
+Die Regeln, nach denen das Theme aussieht und sich verhaelt - fuer alle, die etwas Sichtbares daran aendern, ob Mensch oder Werkzeug. Was hier steht, gilt; die Werte selbst stehen in den genannten Dateien, nicht hier. Wer einen Wert aendert, prueft, ob diese Beschreibung noch stimmt.
+
+Bau, Pruefung und Aufbau der Dateien: [README.MD](README.MD).
+
+## Grundidee
+
+Glas, Rahmen und Rundungen praegen das Theme seit den ersten Versionen. Version 3 behaelt sie und setzt sie sauberer um. Neues darf dazukommen, soll aber edler wirken, nicht anders. Sichtbare Elemente zaehlen wie Funktionen: Keines faellt weg, ohne dass das ausdruecklich entschieden ist.
+
+Die Erkennungsmerkmale (Quelle: `src/css/glass.css`):
+
+- Topbar in Themefarbe, Header als Glasleiste ueber Banner und Slider
+- Menue-Reiter in Themefarbe ueber die volle Leistenhoehe
+- Banner und Slider mit elliptisch gerundeter Unterkante (Customizer "Round Corner Value")
+- Brotkruemel als Glasbalken quer ueber das Banner
+- Inhalt in einem Glasrahmen mit dunkler Kante (Customizer "Rahmen auf Seiten", "Grosser Rahmen"), darin Inhaltsflaechen und eine durchgehende Sidebar
+- Datums-Plakette und Format-LED an Beitraegen
+- Trennlinie mit Balken und Raute unter Abschnittsueberschriften
+- Glanz-Buttons mit Icon-Feld
+- Kacheln mit dunkler Kante und asymmetrischer Rundung auf der Startseite
+- Glas-Footer mit dunkler Oberkante
+
+Verfeinern heisst: Schatten, Glanzkanten, Abstaende und Uebergaenge besser machen. Ersetzen heisst: ein Merkmal gegen etwas Allgemeines tauschen - das ist nicht gewollt. Bei Zweifeln den alten Stand mit denselben Einstellungen danebenlegen.
+
+## Neue Bedienelemente
+
+Ein neues Element uebernimmt Aufbau, Masse und Animationszeiten des naechstliegenden Bausteins, statt sie nachzubauen. Vor dem Bau die Regeln dieses Bausteins lesen und dieselben Werte nehmen.
+
+- Ein Button ist der Glanz-Button. So sind die Reiter des Reiter-Blocks (3.42.0) und der Button-Block (3.44.1) gebaut.
+- Ein Akkordeon sieht aus wie der Shortcode `[accordian]`; die Bloecke "Akkordeon" und "Details" teilen seine Regeln.
+- Ein Fenster sieht aus wie das Hinweis-Fenster (`--glass-window*`).
+
+## Farben
+
+**Schemata.** Es gibt ein dunkles (`wallstreet-dark`, der Standard-Look) und ein helles Schema (`wallstreet-light`). Der Customizer waehlt Dunkel, Hell oder Automatisch. Bei Dunkel und Hell steht `data-theme` am `<html>`; bei Automatisch fehlt es, und das Schema folgt der Einstellung des Betriebssystems.
+
+**Tokens statt Farbwerten.** Bausteine nehmen Farben aus Variablen, nie als festen Wert - jede Flaeche muss in beiden Schemata stimmen. Die Glas-Farben (`--glass-*`) und die uebrigen Schema-Farben stehen in `src/css/tokens.css`, je einmal fuer dunkel und hell. Die daisyUI-Farben der Schemata stehen in `src/css/theme.css`.
+
+**Themefarbe.** Die Linkfarbe aus dem Customizer wird zu `--color-primary`. Dabei gilt:
+
+- `--color-primary` fuer Flaechen, Kanten und Buttons.
+- `--color-primary-content` fuer Schrift auf der Themefarbe. Der Customizer waehlt Weiss oder Schwarz nach der Helligkeit.
+- `--primary-text`, wenn die Themefarbe Textfarbe ist (Links, Ueberschriften, Kontur-Buttons). Sie hat denselben Farbton, aber eine begrenzte Helligkeit: im dunklen Schema mindestens 80 %, im hellen hoechstens 55 % (OKLCH). Die Skin-Farbe selbst erreicht auf den Glasflaechen nur rund 3:1.
+
+**Block-Editor.** Die Palette steht in `theme.json`. "Theme: Primary" folgt der Linkfarbe aus dem Customizer (`functions/theme/theme_colors.php`).
+
+## Glas, Flaechen, Schatten
+
+- **Glas:** `--glass-filter` (Unschaerfe 5px, Saettigung 125 %) auf halbdurchsichtigen Flaechen. Header, Rahmen, Panel, Kachel, Popover und Fenster haben je eigene Tokens.
+- **Kacheln ausserhalb des Rahmens:** `--glass-tile`, eine feine Kante in `--glass-shine`, `--tile-drop` als Schatten, Rundung `--radius-box`. Mit "Grosser Rahmen" bekommen sie eine dunkle Kante `--bigborder` (16px, schmal 10px) in `--glass-edge` und die Rundung `--radius-big`.
+- **Inhaltsflaechen im Rahmen:** deckender (`--glass-panel`), kleine Rundung `--radius-panel`, keine eigene Unschaerfe.
+- **Transparenz reduzieren:** Stellt das System das ein, faellt die Unschaerfe weg und die Flaechen werden deckender (`tokens.css`).
+- **Schatten:** `--glass-drop` fuer schwebendes Glas, `--tile-drop` fuer Kacheln. Im Block-Editor heissen sie "Glas" und "Kachel".
+
+## Rundungen
+
+Alle Rundungen kommen aus dem Customizer ("Theme corner") ueber `tokens.css`:
+
+| Token | Fuer | Vorgabe |
+| --- | --- | --- |
+| `--radius-box` | Karten, Kacheln, Fenster | 1rem |
+| `--radius-field` | Buttons, Felder | 0.5rem |
+| `--radius-selector` | kleine Schalter | 0.5rem |
+| `--radius-big` | Kacheln mit grossem Rahmen | 2rem |
+| `--radius-small` | kleine Flaechen im Inhalt | 0.625rem |
+| `--radius-panel` | Inhaltsflaechen im Rahmen | 5px |
+
+## Schrift
+
+- **Schriftart:** die Website-Schrift aus dem Customizer (`--font-sans`, Name "SiteFont"); fuer Code Anonymous Pro.
+- **Grundgroesse:** aus dem Customizer am `<html>` (Standard 16px). Alle rem-Werte wachsen mit.
+- **Ueberschriften der Seite** (`src/css/base.css`): h1 bis h3 gleitend (`clamp`), h4 1.25rem, h5 1.0625rem, h6 0.9375rem in Grossbuchstaben. Zeilen umbrechen ausgewogen (`text-wrap: balance`).
+- **Ueberschriften im Beitrag** (`glass.css`, aus dem alten Theme): h1 2.2em, h2 Customizer "Beitragstitel" (`--post-font-size`, 1.75rem), h3 1.8em, h4 1.6em, h5 1.4em, h6 1em.
+- **Schriftgroessen im Block-Editor** (`theme.json`): Klein 0.875rem, Mittel 1.25rem, Gross 1.75rem (wie h2 im Beitrag), Extragross 2.2rem (wie h1 im Beitrag).
+- **Symbole:** Material Icons (Ligaturen, z. B. `chevron_right`) und Font Awesome. Beide bleiben vollstaendig, werden also weder entfernt noch auf eine Auswahl gekuerzt: Gespeicherte Inhalte und Plugins im ganzen Netzwerk nutzen Symbole, die im Theme-Code nicht vorkommen.
+
+## Abstaende und Breiten
+
+- **Zwischen Bloecken im Inhalt:** `--flow` (1.25em, `content.css`).
+- **Innenabstand von Beitraegen und Seiten:** `--post-pad` (`clamp(1.25rem, 2.5vw, 1.875rem)`).
+- **Seitenbreite:** `--container-site`, 73.125rem; ab 120rem 98.125rem.
+- **Abstaende im Block-Editor** (`theme.json`):
+
+  | Stufe | Wert | Bedeutung |
+  | --- | --- | --- |
+  | 2XS (20) | 0.5rem | |
+  | XS (30) | 0.75rem | |
+  | Klein (40) | 1rem | |
+  | Mittel (50) | 1.25rem | der Abstand zwischen Bloecken |
+  | Gross (60) | `clamp(1.5rem, 3vw, 2.375rem)` | Innenabstand einer Flaeche |
+  | XL (70) | `clamp(2.25rem, 5vw, 3.5rem)` | |
+  | 2XL (80) | `clamp(3rem, 7vw, 5rem)` | |
+
+- **Umbrueche:** 40rem, 48rem, 62rem, 70rem (ab hier volle Navigation, `--breakpoint-nav`), 75rem, 120rem. Neue Regeln nutzen diese Stufen; neue Stufen nur mit gutem Grund.
+
+## Bausteine
+
+### Glanz-Button
+
+Quelle: `glass.css`, Abschnitt Buttons.
+
+- Der Verlauf in Themefarbe laeuft zu den Raendern durchscheinend aus. Die obere Haelfte ist aufgehellt: `inset 0 2.75em 0 -1.5em` in Weiss mit 15 %.
+- Links liegt ein Icon-Feld als `::before`: 2.125em breit, 15 % Schwarz, mit dem Material-Icon aus `--btn-glyph` (Standard `chevron_right`) oder einem eigenen `<span class="material-icons">`.
+- Beim Ueberfahren schiebt sich das Feld ueber den ganzen Button (`width 0.5s ease`). Die Textkante wechselt von `0 1px 1px` auf `0 0 1px` (`0.3s ease`).
+- Schrift `--btn-font-size` (0.9rem), Staerke 300. Mindestbreite `--btn-min-width` (250px), Mindesthoehe 2.3125rem, Rundung `--radius-field`.
+- Eingesetzt bei `.btn-primary`, `.btn` im Inhalt, Kommentar-Antwort, Suche im Widget, im Reiter-Block und im Button-Block (Stil "Gefuellt").
+
+### Rahmen-Button
+
+- `.btn-outline` hat eine feine helle Kante und fuellt sich beim Ueberfahren in Themefarbe.
+- Der Stil "Kontur" des Button-Blocks ist gleich gebaut, hat Kante und Schrift aber in `--primary-text`, damit er auf hellen Flaechen sichtbar bleibt. Er ist so hoch wie der Glanz-Button.
+
+### Abschnittsueberschrift
+
+Quelle: `glass.css`.
+
+- Titel in `--heading-title` mit Textkontur.
+- Darunter eine 2px-Linie, hoechstens 250px oder 70 % breit, mit einem Balken (100 x 6px) und einer Raute (12px, leuchtend) in Themefarbe.
+
+### Weitere Bausteine
+
+- **Datums-Plakette und Format-LED** an Beitraegen: `glass.css`, Abschnitt Beitraege.
+- **Reiter:** Glanz-Buttons. Nicht gewaehlte sind gedaempft, der gewaehlte leuchtet in Themefarbe.
+- **Akkordeon:** feine Kante, getoente Flaeche, Titelzeile mit Hover-Flaeche, offen in Themefarbe, der Pfeil dreht sich beim Oeffnen.
+
+## Bewegung
+
+- Uebliche Zeiten: 0.3s ease fuer Farben und Textschatten, 0.5s ease fuer das Icon-Feld der Buttons, 0.15 bis 0.2s fuer kleine Hover-Effekte, 0.6s fuer das Einblenden (`--animate-fade-up`).
+- Neue Bewegungen nehmen diese Zeiten. Schnellere wirken im Theme hektisch.
+- Bei "Bewegung reduzieren" (`prefers-reduced-motion`) fallen die Uebergaenge weg. Das gilt auch fuer jede neue Animation.
+- Keine Ueberblendung zwischen Seiten per `@view-transition`. Waehrend sie laeuft, nimmt der Browser keine Eingaben an, und Klicks liefen ins Leere. Langsame Seitenwechsel ueberbrueckt die Ladeblende (`layout.css`).
+
+## Barrierefreiheit
+
+- **Fokus:** `:focus-visible` mit 2px-Rahmen in Themefarbe und 2px Abstand. Buttons zeigen beim Fokus dasselbe wie beim Ueberfahren.
+- **Kontrast:** Text in Themefarbe immer ueber `--primary-text`, nie direkt in `--color-primary`.
+- **Systemeinstellungen:** "Bewegung reduzieren" und "Transparenz reduzieren" werden beachtet.
+- **Druck:** eine eigene Ansicht (`src/css/print.css`). Akkordeon und Reiter stehen dort ganz auf dem Papier.
+
+## CSS-Aufbau: Ebenen und WordPress
+
+**Ebenen.** Die Theme-Regeln liegen in der Ebene `utilities`, hinter daisyUI (`theme.css` beschreibt die Reihenfolge). `tokens.css`, `plugins.css` und `blocks.css` liegen bewusst ausserhalb jeder Ebene.
+
+**WordPress gewinnt sonst.** WordPress gibt das CSS seiner Bloecke und die Stile aus `theme.json` ohne Ebene aus. Eine Regel in einer Ebene verliert dagegen immer, egal wie spezifisch sie ist. Wo WordPress etwas vorgibt, gibt es drei Wege:
+
+1. Der Wert steht in `theme.json` (`styles`). Beispiele: die Knoepfe anderer Bloecke, der Stil "Kontur".
+2. Die Regel steht ungelayert in `blocks.css`. Abstaende stehen dort in `:where()`, mit derselben Spezifitaet wie bei WordPress.
+3. Eine ungelayerte Regel setzt die betroffenen Eigenschaften auf `revert-layer` und gibt sie so an die Theme-Ebene zurueck. So halten es die Reiter, der Button-Block und der Abstand ueber `<figure>`. Die Gestaltung bleibt dabei an einer Stelle, meist in `glass.css`.
+
+Was am Block eingestellt ist, gilt immer weiter: Inline-Stile und die `has-*`-Klassen mit `!important`.
+
+**Block-Editor.** `src/css/editor.css` entsteht aus denselben Quellen wie die Website. `tools/editor-css.mjs` schreibt dabei jede Regel fuer `.entry-content` auf `.is-root-container` um. Regeln fuer Beitragsinhalte haengen deshalb an `.entry-content`, dann gelten sie automatisch auch im Editor.
+
+### theme.json
+
+- Die Vorgaben von WordPress (Palette, Schriftgroessen, Abstaende, Schatten) sind abgeschaltet.
+- Schriftgroessen und Abstaende behalten die Kennungen von WordPress (`small` bis `x-large`, `20` bis `80`), weil gespeicherte Inhalte darauf verweisen.
+- Verweise auf Theme-Variablen sind erlaubt, wenn `src/css` sie deklariert.
+- Schriftgroessen in `styles` nicht als festen Wert eintragen: WordPress rechnet sie gleitend um (`typography.fluid`). Ein Token wie `--btn-font-size` bleibt, wie er ist.
+
+`tests/theme-json.test.mjs` prueft das alles in `npm run check`.
+
+## Netzwerk
+
+Die Schwesterdomains im Multisite-Netzwerk nutzen dasselbe Theme. Jede Aenderung wirkt dort mit, auf Inhalten, die hier niemand sieht. Gespeicherte Inhalte, Alt-Klassen (`compat.css`) und Fremd-Markup (`plugins.css`) brauchen deshalb Vorsicht.
