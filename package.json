@@ -1,13 +1,14 @@
 {
   "name": "djs-wallstreet-pro",
-  "version": "3.42.0",
+  "version": "3.43.0",
   "private": true,
   "description": "Build tooling for the DJS-Wallstreet-Pro WordPress theme (Tailwind CSS + daisyUI)",
   "license": "GPL-3.0-or-later",
   "scripts": {
-    "build": "npm run build:css && npm run build:print && npm run build:js",
+    "build": "npm run build:css && npm run build:print && npm run build:editor && npm run build:js",
     "build:js": "node ./node_modules/terser/bin/terser assets/js/theme.js -c -m -o assets/dist/theme.min.js && node ./node_modules/terser/bin/terser assets/js/tools.js -c -m -o assets/dist/tools.min.js && node ./node_modules/terser/bin/terser assets/js/carousel.js -c -m -o assets/dist/carousel.min.js && node ./node_modules/terser/bin/terser assets/js/lightbox.js -c -m -o assets/dist/lightbox.min.js",
     "build:css": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./src/css/theme.css -o ./assets/dist/theme.css --minify",
+    "build:editor": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./src/css/editor.css -o ./assets/dist/editor.css --minify && node ./tools/editor-css.mjs assets/dist/editor.css",
     "build:print": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./src/css/print.css -o ./assets/dist/print.css --minify",
     "check": "node ./tools/check.mjs",
     "watch": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./src/css/theme.css -o ./assets/dist/theme.css --watch"
@@ -15,6 +16,7 @@
   "devDependencies": {
     "@tailwindcss/cli": "4.3.3",
     "daisyui": "5.7.48",
+    "lightningcss": "1.32.0",
     "tailwindcss": "4.3.3",
     "terser": "5.51.4"
   }

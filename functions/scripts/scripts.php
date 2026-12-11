@@ -172,12 +172,17 @@ add_filter("the_posts", static function ($posts, $query) {
 /* -------------------------------------------------------------------------
  *  Theme-Stylesheet (Tailwind/daisyUI-Build) und Theme-Skript
  * ---------------------------------------------------------------------- */
+/**
+ * Customizer-Werte als Custom Properties auf :root - fuer die Website und den Block-Editor.
+ */
+function djs_root_inline_css(): string {
+    $css = function_exists("djs_wallstreet_root_css") ? djs_wallstreet_root_css() : "";
+    return $css . djs_position_vars();
+}
+
 function theme_scripts() {
     djs_enqueue_style("djs-wallstreet-pro", "dist/theme.css", ["wallstreet-fonts"]);
-
-    $inline = function_exists("djs_wallstreet_root_css") ? djs_wallstreet_root_css() : "";
-    $inline .= djs_position_vars();
-    wp_add_inline_style("djs-wallstreet-pro", $inline);
+    wp_add_inline_style("djs-wallstreet-pro", djs_root_inline_css());
 
     // Druckansicht: eigene Datei, die der Bildschirm nicht abwartet (media="print")
     wp_enqueue_style("djs-wallstreet-pro-print", djs_asset_uri("dist/print.css"), ["djs-wallstreet-pro"], djs_asset_version("dist/print.css"), "print");
