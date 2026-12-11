@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.42.0:
+
+1. Neue Bloecke von WordPress (6.9 bis 7.2) im Aufbau des Themes statt im neutralen Grau von WordPress (src/css/blocks.css). Akkordeon und Details sehen aus wie der Akkordeon-Shortcode: feine Kante, getoente Flaeche, Titelzeile mit Hover-Flaeche, offen in Themefarbe, Pfeil expand_more, der sich beim Oeffnen dreht. Reiter sind Theme-Buttons mit dem Reiter-Symbol der Projekt-Reiter; wie bei den Reitern der Suche sind die nicht gewaehlten gedaempft und der gewaehlte leuchtet in Themefarbe. Formeln (MathML) stehen etwas groesser, Symbole in der Groesse der Material Icons und in Themefarbe. Die Playlist zeichnet die Wellenform in Themefarbe, der Abspielknopf sieht aus wie die Kaestchen im Kopf (Themefarbe, aufgehellte obere Haelfte, weisses Symbol), der laufende Titel und Hover mit der Flaeche des Akkordeons. Was im Editor am Block eingestellt ist (Abstand, Innenabstand, Farben, Schriftgroesse), gilt weiterhin
+2. Druck: Akkordeon und Reiter stehen ganz auf dem Papier - jedes Feld offen, die Reiterleiste entfaellt, jedes Feld traegt den Namen seines Reiters als Ueberschrift. Die Playlist erscheint als Titelliste ohne Abspieler
+3. Druck: Beim Akkordeon-Shortcode fehlte der Inhalt aller Abschnitte bis auf einen - seine Abschnitte bilden eine Gruppe, in der nur einer offen sein kann. Die Gruppe ruht jetzt bis nach dem Druck
+4. Akkordeon-Shortcode und Details: Der Tastaturfokus liegt als Rahmen innen in der Titelzeile - aussen schnitt ihn die Kante des Eintrags ab
+
 #### Version 3.41.2:
 
 1. Karte eines Bereichs (Startseite, Uebersicht der Tools): Sie zeigt das Symbol, das am Bereich eingetragen ist (Tools > Bereiche, DJS-Wallstreet-Pro Post-Types ab 1.26.0). Ohne eingetragenes Symbol bleibt es wie bisher beim Symbol des ersten Tools mit einem, sonst beim Standard der Art. Symbolnamen aus Material Symbols oder Font Awesome, die bisher als leeres Kaestchen erschienen (z. B. bei "Gesundheit und Sport"), bringt das Plugin schon im Katalog auf einen Namen der Schrift

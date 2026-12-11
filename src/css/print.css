@@ -494,6 +494,61 @@
         print-color-adjust: exact;
     }
 
+    /* Akkordeon und Reiter (Bloecke von WordPress): Auf Papier steht alles - jedes Feld offen, ohne
+       Symbol; die Reiterleiste entfaellt, jedes Feld traegt seinen Reiter als Ueberschrift (data-label,
+       functions/content/content.php). Zugeklappte <details> oeffnet theme.js (initPrint). */
+    .wp-block-accordion-panel[hidden],
+    .wp-block-tab-panel[hidden] {
+        display: block !important;
+        content-visibility: visible !important;
+        padding: 1rem 1.125rem !important;
+    }
+
+    .wp-block-tab-panel[hidden] {
+        padding: 0 !important;
+    }
+
+    .wp-block-accordion-heading__toggle-icon,
+    .wp-block-details > summary::after,
+    .sc-accordion__icon,
+    .wp-block-tab-list {
+        display: none !important;
+    }
+
+    .wp-block-tab-panel[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin: 1.25rem 0 0.5rem;
+        font-weight: 700;
+    }
+
+    .wp-block-tab-panel[data-label]:first-child::before {
+        margin-top: 0;
+    }
+
+    /* Die Titelzeile des Akkordeons ist ein Knopf (Knoepfe entfallen oben) - sie bleibt als Text,
+       wie die Titel der aufgeklappten Abschnitte in den Rechnern */
+    .entry-content .wp-block-accordion-heading__toggle {
+        display: block !important;
+        padding: 0.875rem 1.125rem !important;
+        font: inherit !important;
+        font-weight: 600 !important;
+        text-align: left !important;
+    }
+
+    /* Playlist: Abspielen geht auf Papier nicht - statt Wellenform und Knopf steht die Titelliste da
+       (Nummer, Titel, Kuenstler, Laenge; ihre Zeilen sind Knoepfe und bleiben deshalb als Text) */
+    .wp-block-playlist__waveform-player {
+        display: none !important;
+    }
+
+    .entry-content .wp-block-playlist-track__button {
+        display: flex !important;
+        padding: 0.25rem 0 !important;
+        border: 0 !important;
+        font: inherit !important;
+    }
+
     /* Beitragsbild und Projektbild: hoechstens ein Drittel der Seite, nicht beschnitten */
     .entry__img,
     .post-card__img,

@@ -219,6 +219,22 @@ add_filter("the_content", static function ($content) {
     return is_string($result) ? $result : $content;
 }, 20);
 
+// Block "Reiter" (WordPress): Jedes Feld traegt den Namen seines Reiters als data-label. Auf Papier
+// entfaellt die Reiterleiste, und print.css setzt den Namen als Ueberschrift ueber das Feld - sonst
+// stuenden die Felder ohne Zuordnung untereinander.
+add_filter("render_block_core/tab-panel", static function ($html, $block) {
+    $label = trim(wp_strip_all_tags((string) ($block["attrs"]["label"] ?? "")));
+    if (!is_string($html) || $label === "") {
+        return $html;
+    }
+    $tags = new WP_HTML_Tag_Processor($html);
+    if (!$tags->next_tag(["class_name" => "wp-block-tab-panel"])) {
+        return $html;
+    }
+    $tags->set_attribute("data-label", $label);
+    return $tags->get_updated_html();
+}, 10, 2);
+
 /**
  * Das Beitragsbild einer Einzelansicht als Link, der es im Dialog gross zeigt (Fassung mit
  * Wasserzeichen). Laedt das Skript des Dialogs.
