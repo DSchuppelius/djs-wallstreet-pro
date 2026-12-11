@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.42.0
+- **Version:** 3.43.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.0
 - **Requires PHP:** 8.0
@@ -22,9 +22,9 @@ The compiled stylesheet `assets/dist/theme.css` and the minified scripts `assets
 
 ```bash
 npm install      # once
-npm run build    # src/css/* -> assets/dist/theme.css, assets/js/*.js -> assets/dist/*.min.js
+npm run build    # src/css/* -> assets/dist/theme.css + editor.css + print.css, assets/js/*.js -> assets/dist/*.min.js
 npm run watch    # rebuild on every change
-npm run check    # script syntax, version numbers, assets/dist up to date (also runs in CI)
+npm run check    # script syntax, version numbers, assets/dist up to date, tests/ (also runs in CI)
 ```
 
 - `src/css/theme.css` – entry point: Tailwind, daisyUI themes (wallstreet-dark / wallstreet-light), imports
@@ -35,6 +35,7 @@ npm run check    # script syntax, version numbers, assets/dist up to date (also 
 - `assets/js/theme.js` – navigation, sticky header, search, display settings, page fader, parallax, tabs
 - `assets/js/tools.js` (toolbox: filter, favourites, hub, table tools), `assets/js/carousel.js`, `assets/js/lightbox.js` – loaded only where needed
 - `src/css/print.css` – print view, built to its own file (`assets/dist/print.css`) and linked with `media="print"`
+- `src/css/editor.css` – the block editor shows posts like the website: the same sources as theme.css plus the editor canvas, built to `assets/dist/editor.css`; `tools/editor-css.mjs` then moves every rule for `.entry-content` to the editor's content (`.is-root-container`). `functions/scripts/editor.php` adds it to the post editor's settings (after WordPress's base styles, as on the website) and sets color scheme and content options on the editor frame
 
 Header presets, blog/service/team/testimonial variants are configuration (`djs_header_preset()`, template arguments),
 not separate template files.

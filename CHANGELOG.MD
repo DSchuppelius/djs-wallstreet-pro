@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.43.0:
+
+1. Block-Editor zeigt Beitraege wie die Website: Schrift, Farben, Hell- oder Dunkel-Schema aus dem Customizer, Ueberschriften, Listen, Zitate, Tabellen, Trennlinien, Akkordeon, Reiter, Playlist und Theme-Buttons im Aufbau des Themes, die Flaeche in der Farbe der Inhaltsflaeche (mit Rahmen das Glas), "Links unterstreichen" und "Ziele markieren" wie eingestellt. Das Stylesheet entsteht aus denselben Quellen wie das der Website (assets/dist/editor.css) und steht im Editor hinter den Grundregeln von WordPress wie auf der Website. "Theme-Stile verwenden" in den Einstellungen des Editors schaltet es ab. Das bisherige, von Hand gepflegte assets/css/editor.css entfaellt
+2. Kein "wp-block-styles" mehr: Die Zusatzstile von WordPress fuer Bloecke erreichten die Website klassischer Themes seit WordPress 6.9 nicht mehr, nur noch den Editor - dort zeigten sie Zitate, Trennlinien, Bildunterschriften und hervorgehobene Zitate anders als die Website
+3. Bild, Tabelle, Einbettung und hervorgehobenes Zitat halten oben den Abstand des Themes zum Block davor - bisher klebte z. B. eine Tabelle an den Buttons darueber
+4. Gruppe mit Hintergrundfarbe: Innenabstand wie bei Spalten mit Hintergrund, der Text klebte am Rand der Flaeche. Ein im Editor eingestellter Innenabstand gilt weiterhin
+
 #### Version 3.42.0:
 
 1. Neue Bloecke von WordPress (6.9 bis 7.2) im Aufbau des Themes statt im neutralen Grau von WordPress (src/css/blocks.css). Akkordeon und Details sehen aus wie der Akkordeon-Shortcode: feine Kante, getoente Flaeche, Titelzeile mit Hover-Flaeche, offen in Themefarbe, Pfeil expand_more, der sich beim Oeffnen dreht. Reiter sind Theme-Buttons mit dem Reiter-Symbol der Projekt-Reiter; wie bei den Reitern der Suche sind die nicht gewaehlten gedaempft und der gewaehlte leuchtet in Themefarbe. Formeln (MathML) stehen etwas groesser, Symbole in der Groesse der Material Icons und in Themefarbe. Die Playlist zeichnet die Wellenform in Themefarbe, der Abspielknopf sieht aus wie die Kaestchen im Kopf (Themefarbe, aufgehellte obere Haelfte, weisses Symbol), der laufende Titel und Hover mit der Flaeche des Akkordeons. Was im Editor am Block eingestellt ist (Abstand, Innenabstand, Farben, Schriftgroesse), gilt weiterhin

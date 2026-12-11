@@ -1,0 +1,50 @@
+/*
+ * DJS-Wallstreet-Pro - Stylesheet fuer die Flaeche des Block-Editors
+ *
+ * Build:  npm run build:editor   (schreibt assets/dist/editor.css)
+ *
+ * Der Editor zeigt Beitraege so wie die Website: dieselben Quellen wie theme.css, nur dass
+ * tools/editor-css.mjs danach jede Regel fuer den Beitragsinhalt (.entry-content) auf den
+ * Inhalt des Editors umhaengt (.is-root-container). Geladen wird die Datei nur im Rahmen
+ * (iframe) des Editors - functions/scripts/editor.php. Dort setzt ein kleines Skript auch
+ * Farbschema und Optionen am <html>: data-theme wie auf der Website, dazu die Klassen der
+ * Customizer-Optionen, die den Inhalt veraendern (Links unterstreichen, Ziele markieren, Rahmen).
+ *
+ * Die Regeln unten gelten nur hier. Sie liegen ausserhalb jeder @layer: Der Rahmen bringt eigene
+ * Grundregeln mit (weisse Flaeche, Abstaende zwischen Bloecken), die sonst gewinnen.
+ */
+@import "./theme.css";
+
+/* Flaeche wie die Inhaltsflaeche der Website: ohne Rahmen die Grundflaeche des Schemas, mit
+   Rahmen das Glas darueber. Die Hintergrundfarbe bleibt deckend und schlicht (Hex/RGB) - der
+   Editor liest an ihr ab, ob die Flaeche dunkel ist, und stellt danach seine Auswahlrahmen ein. */
+body.editor-styles-wrapper {
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+}
+
+.has-frame body.editor-styles-wrapper {
+    background-image: linear-gradient(var(--glass-panel), var(--glass-panel));
+}
+
+/* Breite und Innenabstand wie ein Beitrag ohne Seitenleiste: Seitenbreite abzueglich Rand und
+   Innenabstand des Beitrags. Der Titel steht in derselben Spalte. */
+.is-root-container,
+.editor-visual-editor__post-title-wrapper {
+    box-sizing: border-box;
+    max-width: calc(var(--container-site) - 1.875rem);
+    margin-inline: auto;
+    padding-inline: var(--post-pad);
+}
+
+/* Titel ueber dem Inhalt mit dem Abstand zwischen Kopf und Text eines Beitrags */
+.editor-visual-editor__post-title-wrapper {
+    margin-bottom: var(--post-pad);
+}
+
+/* Bloecke der obersten Ebene: Abstaende wie im Beitrag (content.css). Der Editor legt die
+   Abstaende eines Fluss-Layouts darueber (24px je Block) - revert-layer gibt sie ans Theme zurueck. */
+:root :where(.is-root-container.is-layout-flow) > * {
+    margin-block-start: revert-layer;
+    margin-block-end: revert-layer;
+}

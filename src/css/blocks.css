@@ -5,6 +5,7 @@
  *     denselben Regeln)
  *   - Reiter als Theme-Buttons (glass.css), wie die Reiter der Suche und der Projekte
  *   - Symbole und Wellenform der Playlist in Themefarbe, der Abspielknopf wie die Kaestchen im Kopf
+ * Dazu der Abstand ueber Bloecken in <figure> (Bild, Tabelle, Einbettung ...) im Rhythmus des Themes.
  *
  * Bewusst OHNE @layer (wie plugins.css): Das CSS dieser Bloecke und die Layout-Abstaende von
  * WordPress (":root :where(.is-layout-flow) > * { margin-block-start: 24px }") sind ungelayert
@@ -13,6 +14,17 @@
  * im Editor am Block eingestellt wird (Abstand, Innenabstand, Farbe, Schriftgroesse), kommt als
  * Inline-Stil, als !important-Klasse oder nach theme.css und gilt weiterhin.
  */
+
+/* ------------------------------------------------------------------ */
+/*  Abstand ueber Bloecken in <figure>                                 */
+/* ------------------------------------------------------------------ */
+/* Bild, Tabelle, Einbettung, hervorgehobenes Zitat ... stehen in <figure>. Dafuer setzt WordPress
+   ":where(figure) { margin: 0 0 1em }" ausserhalb jeder Ebene, der Abstand des Themes zwischen
+   Bloecken (content.css: ".entry-content > * + *") kam nicht an - eine Tabelle klebte am Block
+   darueber. revert-layer gibt den oberen Abstand an das Theme zurueck. */
+.entry-content > * + :where(figure) {
+    margin-block-start: revert-layer;
+}
 
 /* ------------------------------------------------------------------ */
 /*  Akkordeon: Shortcode [accordian], Block "Akkordeon", Block "Details" */

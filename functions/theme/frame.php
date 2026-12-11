@@ -587,39 +587,36 @@ function djs_meta_keywords(): string {
  *  Body-Klassen aus den Customizer-Schaltern
  * ---------------------------------------------------------------------- */
 
+/**
+ * Klassen der eingeschalteten Customizer-Optionen (Option => Klasse). Die Website setzt sie ans
+ * <body>, der Block-Editor die fuer den Inhalt wichtigen ans <html> seines Rahmens (editor.php).
+ */
+function djs_option_classes(): array {
+    $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
+    $options       = [
+        'fixedheader_enabled'        => 'fixed_Header',
+        'fixedfooter_enabled'        => 'fixed_Footer',
+        'a_underlined'               => 'a_underlined',
+        'scrollbar_always_enabled'   => 'scrollbar-always',
+        'a_mark_targets'             => 'a_mark_targets',
+        'parallaxbackground_enabled' => 'parallax-background',
+        'addframe'                   => 'has-frame',
+        'bigborder'                  => 'has-bigborder',
+    ];
+
+    return array_values(array_filter($options, static fn(string $option): bool => (bool) $current_setup->get($option), ARRAY_FILTER_USE_KEY));
+}
+
 add_filter('body_class', static function (array $classes): array {
     $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
     $preset        = djs_header_preset();
 
     $classes[] = 'header-preset-' . $preset['id'];
 
-    if ($current_setup->get('fixedheader_enabled')) {
-        $classes[] = 'fixed_Header';
-    }
-    if ($current_setup->get('fixedfooter_enabled')) {
-        $classes[] = 'fixed_Footer';
-    }
     if ($current_setup->get('breadcrumbposition') != 0 || $current_setup->get('contentposition') != 0) {
         $classes[] = 'custom-positions';
     }
-    if ($current_setup->get('a_underlined')) {
-        $classes[] = 'a_underlined';
-    }
-    if ($current_setup->get('scrollbar_always_enabled')) {
-        $classes[] = 'scrollbar-always';
-    }
-    if ($current_setup->get('a_mark_targets')) {
-        $classes[] = 'a_mark_targets';
-    }
-    if ($current_setup->get('parallaxbackground_enabled')) {
-        $classes[] = 'parallax-background';
-    }
-    if ($current_setup->get('addframe')) {
-        $classes[] = 'has-frame';
-    }
-    if ($current_setup->get('bigborder')) {
-        $classes[] = 'has-bigborder';
-    }
+    $classes = array_merge($classes, djs_option_classes());
     if (function_exists('is_denied_specialtemplate') && is_denied_specialtemplate()) {
         $classes[] = 'denied_template_loaded';
     }

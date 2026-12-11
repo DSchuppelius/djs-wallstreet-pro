@@ -98,6 +98,7 @@ $djs_dateien = [
     'theme/maintenance',
     'theme/support',
     'scripts/scripts',
+    'scripts/editor',
     'scripts/custom_style',
     'font/font',
     'content/content',
@@ -156,11 +157,13 @@ function djs_wallstreet_setup() {
     // Content‑Width (Legacy)
     $GLOBALS['content_width'] = $GLOBALS['content_width'] ?? 600;
 
-    // Editor‑Styles & Block‑Styles
+    // Editor-Styles: Das Stylesheet des Themes fuer den Editor liefert functions/scripts/editor.php -
+    // ohne add_editor_style().
+    // Kein "wp-block-styles": Die Zusatzstile von WordPress fuer Bloecke (block-library/theme.css)
+    // erreichen die Website klassischer Themes seit WordPress 6.9 ohnehin nicht mehr, nur noch den
+    // Editor. Das Theme gestaltet die Bloecke selbst (content.css) - so sehen Editor und Website gleich
+    // aus, und eine spaetere Aenderung in WordPress veraendert die Website nicht unbemerkt.
     add_theme_support('editor-styles');
-    add_theme_support('wp-block-styles');
-    // Seitenschrift + Editor-Styles, damit Beitraege im Editor wie im Frontend aussehen
-    add_editor_style(['assets/' . djs_site_font_file(), 'assets/css/editor.css']);
 
     // Grundlegende Supports
     add_theme_supports([

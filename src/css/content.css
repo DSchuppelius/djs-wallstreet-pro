@@ -352,6 +352,13 @@
         border-radius: var(--radius-small);
     }
 
+    /* Gruppe mit Hintergrund: Innenabstand wie bei Spalten mit Hintergrund. WordPress setzt ihn nur in
+       block-library/theme.css, das das Theme nicht laedt - der Text klebte am Rand der Flaeche.
+       Ein im Editor gesetzter Innenabstand steht am Block selbst und gewinnt. */
+    .entry-content .wp-block-group.has-background {
+        padding: 1.25em 2.375em;
+    }
+
     .entry-content .wp-block-cover {
         overflow: hidden;
     }
