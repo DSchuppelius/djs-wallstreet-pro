@@ -22,6 +22,11 @@
     --radius-big: var(--border-bigbase, 2rem);
     --radius-small: var(--border-smallbase, 0.625rem);
 
+    /* Glanz-Button (glass.css): Schrift und Mindestbreite. Auch theme.json (Stil "Kontur" des
+       Button-Blocks) und blocks.css (Breite des Button-Blocks) richten sich danach. */
+    --btn-font-size: 0.9rem;
+    --btn-min-width: 15.625rem;
+
     /* Flaechen ueber dem Hintergrundbild */
     --surface-alpha: 90%;
     --surface-blur: 12px;

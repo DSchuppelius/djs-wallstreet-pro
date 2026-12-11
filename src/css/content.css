@@ -286,12 +286,20 @@
     }
 
     /* ---- Buttons, Trenner, Gruppen ------------------------------- */
-    /* Farben, Rundung, Innenabstand und Schriftstaerke des Button-Blocks (auch "Kontur") stehen in
-       theme.json unter styles.elements.button: WordPress gibt seine eigenen Vorgaben dafuer
-       ungelayert aus, gegen sie kommt keine Regel aus dieser Ebene an. Hier nur, was theme.json
-       nicht ausdruecken kann. */
-    .entry-content .wp-block-button__link,
-    .entry-content .wp-element-button {
+    /* Knoepfe aus WordPress-Bloecken. Der Button-Block ist der Glanz-Button des Themes (glass.css,
+       blocks.css). Sein Stil "Kontur" und die Knoepfe anderer Bloecke (z. B. Download im Datei-Block)
+       bekommen Farben, Rundung, Innenabstand und Schrift aus theme.json (styles.elements.button,
+       styles.blocks.core/button.variations.outline): WordPress gibt seine Vorgaben dafuer ungelayert
+       aus, gegen sie kommt keine Regel aus dieser Ebene an. Hier nur, was theme.json nicht kann. */
+    .entry-content .wp-block-button.is-style-outline > .wp-block-button__link {
+        min-height: 2.3125rem; /* wie der Glanz-Button */
+        transition:
+            background-color 0.3s ease,
+            border-color 0.3s ease,
+            color 0.3s ease;
+    }
+
+    .entry-content .wp-element-button:not(.wp-block-button__link) {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -302,7 +310,7 @@
             transform 0.15s ease;
     }
 
-    .entry-content .wp-block-button__link:hover {
+    .entry-content .wp-element-button:not(.wp-block-button__link):hover {
         filter: brightness(1.08);
         transform: translateY(-1px);
     }
