@@ -1,21 +1,26 @@
-# Security Policy
+# Sicherheitsrichtlinie
 
-## Supported Versions
+## Unterstuetzte Versionen
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Sicherheitskorrekturen erscheinen als neue Version der aktuellen 3.x-Reihe. Aeltere Staende werden nicht nachgebessert - bitte immer auf die neueste Version aktualisieren.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| Version              | Unterstuetzt       |
+| -------------------- | ------------------ |
+| 3.x (neueste)        | :white_check_mark: |
+| aeltere 3.x          | :x:                |
+| < 3.0                | :x:                |
 
-## Reporting a Vulnerability
+Das Theme arbeitet mit den Plugins DJS Wallstreet Pro Core, Post Types, Extensions, AngularJS und Multilingual zusammen. Jedes hat ein eigenes Repository unter [DSchuppelius](https://github.com/DSchuppelius) - Schwachstellen in einem Plugin bitte dort melden.
 
-Use this section to tell people how to report a vulnerability.
+## Schwachstelle melden
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Bitte **kein oeffentliches Issue** anlegen. Meldungen gehen vertraulich ueber GitHub: im Repository unter **Security > Report a vulnerability** (Private Vulnerability Reporting).
+
+Hilfreich sind:
+
+- betroffene Version des Themes (und der Plugins) und WordPress-Version, Einzelseite oder Multisite
+- Schritte zum Nachstellen, moeglichst mit Beispiel-Anfrage oder -Inhalt
+- welche Rolle noetig ist (Besucher ohne Anmeldung, Mitarbeiter, Autor, Redakteur, Administrator)
+- was ein Angreifer damit erreicht
+
+Jede Meldung wird geprueft. Bestaetigt sie sich, folgt eine korrigierte Version; der CHANGELOG nennt die Korrektur, Einzelheiten erst, wenn die neue Version verfuegbar ist. Wird eine Meldung nicht als Schwachstelle eingestuft, gibt es eine Begruendung.
