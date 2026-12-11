@@ -50,6 +50,7 @@ Ein neues Element uebernimmt Aufbau, Masse und Animationszeiten des naechstliege
 - **Glas:** `--glass-filter` (Unschaerfe 5px, Saettigung 125 %) auf halbdurchsichtigen Flaechen. Header, Rahmen, Panel, Kachel, Popover und Fenster haben je eigene Tokens.
 - **Kacheln ausserhalb des Rahmens:** `--glass-tile`, eine feine Kante in `--glass-shine`, `--tile-drop` als Schatten, Rundung `--radius-box`. Mit "Grosser Rahmen" bekommen sie eine dunkle Kante `--bigborder` (16px, schmal 10px) in `--glass-edge` und die Rundung `--radius-big`.
 - **Inhaltsflaechen im Rahmen:** deckender (`--glass-panel`), kleine Rundung `--radius-panel`, keine eigene Unschaerfe.
+- **Ohne Rahmen:** Inhalte liegen direkt auf dem Hintergrund, getrennt durch Linien. Im hellen Schema liegt darueber ein Schleier in der Grundfarbe (`--page-veil`, so deckend wie `--surface-alpha`), sonst stuende dunkle Schrift auf dem dunklen Bild. Im dunklen Schema gibt es keinen.
 - **Transparenz reduzieren:** Stellt das System das ein, faellt die Unschaerfe weg und die Flaechen werden deckender (`tokens.css`).
 - **Schatten:** `--glass-drop` fuer schwebendes Glas, `--tile-drop` fuer Kacheln. Im Block-Editor heissen sie "Glas" und "Kachel".
 

@@ -55,6 +55,7 @@
     .page-breadcrumbs,
     .page_scrollup,
     .page-fader,
+    body::before,
     .layout__sidebar,
     .columnfiller,
     .author-box,

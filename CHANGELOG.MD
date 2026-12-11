@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.45.2:
+
+1. Helles Schema ohne Rahmen: Ueber dem Hintergrundbild liegt ein Schleier in der Grundfarbe, so deckend wie die Flaechen ueber Fotos (94 %, mit "Transparenz reduzieren" 98 %). Das Bild bleibt als Struktur zu ahnen. Bisher stand dunkle Schrift direkt auf dem dunklen Bild und war kaum zu lesen. Die Ladeblende bekommt denselben Schleier. Dunkles Schema, Rahmen und Block-Editor bleiben unveraendert
+2. Ohne Rahmen (beide Schemata): Die Datums-Plakette steht an der Kante der Spalte, Titel und Text ruecken um ihre Breite ein. Bisher stand sie 30px weit drin und lag ueber dem Anfang von Titel und erster Zeile
+3. "Transparenz reduzieren" im automatischen Farbmodus: Flaechen ueber Fotos werden wie in den festen Schemata deckender (98 %). Bisher blieb es dort bei 94 % (hell) bzw. 90 % (dunkel)
+4. DESIGN.md beschreibt den Inhalt ohne Rahmen, ACCESSIBILITY.md die Behebung
+
 #### Version 3.45.1:
 
 1. Linkfarbe leer oder ungueltig gespeichert: Das Theme nimmt die Voreinstellung (#00c2a9) statt Schwarz. Bisher wurde aus einem leeren Wert ueberall #000000 - Links, Buttons, aktive Menuepunkte und "Theme: Primaerfarbe" im Block-Editor. Dasselbe gilt fuer eine unbekannte Skin-Auswahl
