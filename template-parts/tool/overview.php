@@ -155,6 +155,10 @@ $head = static function () use ($intro, $narrow, $only, $base, $is_data, $total,
             </ol>
         </section>
     <?php }
+
+    if (djs_tool_app_available()) { /* Installieren und offline speichern - erscheint, wenn der Browser es kann (tools.js, initToolApp) */ ?>
+        <div class="tool-app-row" data-tool-app-row hidden><?php djs_tool_app_button(); ?></div>
+    <?php }
 };
 
 /* Fuss: "nichts gefunden" und der Hinweis auf die andere Uebersicht */
@@ -255,6 +259,9 @@ if ($style === "hub") {
                             </div>
                         <?php } ?>
                     </section>
+                    <?php if (djs_tool_app_available()) { /* Installieren und offline speichern - erscheint, wenn der Browser es kann (tools.js, initToolApp) */ ?>
+                        <div class="tool-app-row" data-tool-app-row hidden><?php djs_tool_app_button(); ?></div>
+                    <?php } ?>
                 </div>
             </div>
         </article>

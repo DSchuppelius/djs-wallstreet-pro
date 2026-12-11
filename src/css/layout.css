@@ -1165,6 +1165,43 @@
         background: var(--glass-window-bar);
     }
 
+    /* Web-App ohne Netz (Post-Types-Plugin, djs-app.js setzt html.djs-app-offline): unten in der
+       Mitte ein Glasschild, dass die Seite aus dem Speicher des Geraets kommt. */
+    .app-offline-note {
+        display: none;
+    }
+
+    .djs-app-offline .app-offline-note {
+        position: fixed;
+        right: 0;
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        left: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        /* Mittig ueber left/right und margin: left 50% liesse ihm nur die halbe Breite und braeche den Text um */
+        width: max-content;
+        max-width: calc(100% - 2rem);
+        margin: 0 auto;
+        padding: 0.5rem 1rem;
+        border: 5px solid var(--glass-window-frame);
+        border-radius: 999px;
+        background-color: var(--glass-window);
+        background-clip: padding-box;
+        -webkit-backdrop-filter: var(--glass-filter);
+        backdrop-filter: var(--glass-filter);
+        color: var(--color-base-content);
+        font-size: 0.9rem;
+        box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.8);
+        pointer-events: none;
+    }
+
+    .app-offline-note .material-icons {
+        color: var(--theme-color, var(--color-primary));
+        font-size: 1.25rem;
+    }
+
     /* Abstaende wie bisher: Band unter dem Schliessen-Knopf, Button mit Luft darunter */
     .site-search__form {
         display: flex;

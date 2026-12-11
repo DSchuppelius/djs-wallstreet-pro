@@ -2132,3 +2132,69 @@ msgstr ""
 #: template-parts/global/header/language-switcher.php
 msgid "This page is not translated - to the overview"
 msgstr ""
+
+#: template-parts/tool/app.php
+msgid "Use as an app"
+msgstr ""
+
+#: template-parts/tool/app.php
+msgid "Install the website like an app: it opens without the browser bar, straight into the toolbox."
+msgstr ""
+
+#: template-parts/tool/app.php
+msgid "You are using the app right now."
+msgstr ""
+
+#: template-parts/tool/app.php
+msgid "On iPhone and iPad: tap \"Share\", then \"Add to Home Screen\"."
+msgstr ""
+
+#: template-parts/tool/app.php
+msgid "No button to install? Then the menu of your browser offers it (\"Install app\" or \"Add to home screen\") - if the browser supports apps."
+msgstr ""
+
+#: template-parts/tool/app.php
+msgid "Without a network"
+msgstr ""
+
+#: template-parts/tool/app.php
+msgid "\"Save offline\" keeps the start page of the toolbox, your remembered tools and every page you open afterwards on this device, so they also work without a network. Nothing is sent to us; switching it off deletes the saved pages again."
+msgstr ""
+
+#: template-parts/tool/app.php
+#, php-format
+msgid "%s page saved on this device"
+msgstr ""
+
+#: template-parts/tool/app.php
+#, php-format
+msgid "%s pages saved on this device"
+msgstr ""
+
+#: template-parts/tool/app.php
+msgid "Saving …"
+msgstr ""
+
+#: template-parts/tool/app.php
+msgid "Saving is not possible right now. Please try again with a network."
+msgstr ""
+
+#: template-parts/tool/app.php
+msgid "Install app"
+msgstr ""
+
+#: template-parts/tool/app.php
+msgid "Delete saved pages"
+msgstr ""
+
+#: template-parts/tool/app.php
+msgid "Save offline"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "App & offline"
+msgstr ""
+
+#: functions/theme/tools.php
+msgid "Offline - saved pages only"
+msgstr ""

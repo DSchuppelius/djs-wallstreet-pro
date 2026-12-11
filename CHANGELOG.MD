@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.41.0:
+
+1. Web-App (DJS-Wallstreet-Pro Post-Types ab 1.25.0): Knopf "App & offline" im Kopf jeder Uebersicht der Tools (im Hub unter den Leisten) und neben "Merken" unter jedem Tool. Er erscheint nur, wenn der Browser es kann, und oeffnet das Fenster "Als App nutzen" im Aufbau des Hinweis-Fensters: "App installieren", sobald der Browser es anbietet, auf iPhone und iPad der Weg ueber "Teilen", sonst der Hinweis auf das Menue des Browsers. Darunter "Offline speichern" mit der Zahl gespeicherter Seiten und dem belegten Speicher, eingeschaltet "Gespeicherte Seiten loeschen". Liegt die Seite auf dem Geraet, zeigt der Knopf einen Haken
+2. Gemerkte Tools sind offline verfuegbar: tools.js meldet die Liste der Sterne bei jedem Aufruf und jeder Aenderung an die App, solange sie offline speichert
+3. Ohne Netz steht unten auf jeder Seite das Glasschild "Offline - nur gespeicherte Seiten"
+4. Farben der App aus dem Theme: Leiste in der Farbe der Links, Startbildschirm im Hintergrund der Seite. Der Katalog der Suche kommt ohne Netz aus dem Speicher der App
+
 #### Version 3.40.4:
 
 1. Tabellen in Tools sortieren Zahlen in der Schreibweise der Seite: 1.234,5 auf Deutsch, 1,234.5 auf Englisch, 1 234,5 auf Franzoesisch, dazu technisch mit Punkt. Gelesen wird mit dem Zahlen-Baustein des Post-Types-Plugins (ab 1.24.0, window.djsNumber); ohne ihn bleibt es beim bisherigen Lesen. Geaendert: "1.234" ist auf einer deutschen Seite jetzt 1234 (bisher 1,234)
