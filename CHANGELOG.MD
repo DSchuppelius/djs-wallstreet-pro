@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.45.1:
+
+1. Linkfarbe leer oder ungueltig gespeichert: Das Theme nimmt die Voreinstellung (#00c2a9) statt Schwarz. Bisher wurde aus einem leeren Wert ueberall #000000 - Links, Buttons, aktive Menuepunkte und "Theme: Primaerfarbe" im Block-Editor. Dasselbe gilt fuer eine unbekannte Skin-Auswahl
+2. Customizer: "Leeren" im Farbwaehler der Linkfarbe setzt die Voreinstellung zurueck, alles andere als eine Hex-Farbe weist er mit "Der Wert ist ungueltig" ab. Bisher nahm er jeden Text an
+3. Dreistellige Farben (#abc) werden zu sechs Stellen (#aabbcc), weil die Farbhelfer des Core-Plugins nur diese lesen - Kontrastfarbe und Abstufungen waren sonst falsch
+4. tests/theme-colors.test.php prueft Farbpruefung, Customizer-Filter und den Rueckfall auf die Voreinstellung
+
 #### Version 3.45.0:
 
 1. Jede Suche hat fuer Bildschirmleser einen eigenen Namen: die Suche im Kopf "Website durchsuchen" (Vollbild-Suche und Aufklappfeld), ein Suchblock seine Beschriftung und in einem Widget-Bereich dessen Namen dahinter, z. B. "Suchen – Seitenleiste". Bisher hiessen die Suche im Dialog und der Suchblock in der Seitenleiste gar nicht und waren nicht auseinanderzuhalten. Ein Name, der schon am Block steht, bleibt
