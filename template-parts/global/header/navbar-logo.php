@@ -12,8 +12,9 @@ defined("ABSPATH") || exit;
 $has_logo  = has_custom_logo();
 $show_text = display_header_text();
 $home_url  = esc_url(home_url("/"));
-// Auf der Startseite ist der Seitenname die Hauptueberschrift, sonst nicht.
-$title_tag = (is_front_page() && !$has_logo) ? "h1" : "p"; ?>
+// Der Seitenname ist nie die Hauptueberschrift: Jede Startseite bringt ihre eigene <h1> mit (Slider,
+// Banner oder die unsichtbare Ueberschrift in template/homepage.php) - eine zweite verwirrt.
+$title_tag = "p"; ?>
 
 <div class="site-logo-area <?php echo $has_logo ? "with-Logo" : "no-Logo"; ?> <?php echo $show_text ? "with-Text" : "no-Text"; ?>">
     <?php if ($has_logo) {

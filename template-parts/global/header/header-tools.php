@@ -29,7 +29,7 @@ $search_mode   = djs_header_search_mode(); ?>
                 <span class="screen-reader-text"><?php esc_html_e("Search", "djs-wallstreet-pro"); ?></span>
             </summary>
             <div class="dropdown-content site-popover__panel site-popover__panel--search" data-theme="<?php echo esc_attr($panel_theme); ?>">
-                <?php get_search_form(["aria_label" => __("Search", "djs-wallstreet-pro")]); ?>
+                <?php get_search_form(["aria_label" => __("Search the website", "djs-wallstreet-pro")]); ?>
                 <?php get_template_part("template-parts/global/header/search", "suggest"); ?>
             </div>
         </details>

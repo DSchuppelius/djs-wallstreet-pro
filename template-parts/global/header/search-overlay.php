@@ -15,7 +15,7 @@ defined("ABSPATH") || exit;
 ?>
 <dialog id="site-search" class="modal site-search" aria-label="<?php esc_attr_e("Search", "djs-wallstreet-pro"); ?>">
     <div class="modal-box site-search__box">
-        <form method="get" role="search" autocomplete="off" class="site-search__form" action="<?php echo esc_url(home_url("/")); ?>">
+        <form method="get" role="search" autocomplete="off" class="site-search__form" action="<?php echo esc_url(home_url("/")); ?>" aria-label="<?php esc_attr_e("Search the website", "djs-wallstreet-pro"); ?>">
             <label class="site-search__field">
                 <span class="screen-reader-text"><?php esc_html_e("Search for:", "djs-wallstreet-pro"); ?></span>
                 <input type="search" class="site-search__input" name="s" required placeholder="<?php esc_attr_e("Search", "djs-wallstreet-pro"); ?> …" value="<?php echo esc_attr(get_search_query()); ?>" autofocus>

@@ -49,6 +49,13 @@
         color: var(--color-base-content);
     }
 
+    /* Fliesstext und Bildunterschriften: kein einzelnes Wort allein in der letzten Zeile. Nur der
+       Stil des Umbruchs (text-wrap-style), damit ein "white-space: nowrap" weiter gilt. */
+    p,
+    figcaption {
+        text-wrap-style: pretty;
+    }
+
     h1 {
         font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
     }
