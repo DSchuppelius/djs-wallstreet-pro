@@ -27,12 +27,16 @@ $limit = max(1, (int) ($args["limit"] ?? 4));
 $tools = $area["tools"];
 $kind  = (string) $tools[0]["kind"];
 $url   = (string) ($args["url"] ?? "") ?: djs_tool_archive_url($kind, (string) $area["slug"]);
-// Das Icon gibt das erste Tool des Bereichs vor, das eines hat
-$icon  = $kind === DJS_TOOL_KIND_DATA ? "table_chart" : "calculate";
-foreach ($tools as $tool) {
-    if ($tool["icon"] !== "") {
-        $icon = $tool["icon"];
-        break;
+// Das Icon: das des Bereichs (Tools > Bereiche, ab Post-Types 1.26.0), sonst das des ersten Tools,
+// das eines hat, sonst das Standard-Icon der Art. Die Namen hat der Katalog schon auf die Schrift gebracht.
+$icon  = (string) ($area["icon"] ?? "");
+if ($icon === "") {
+    $icon = $kind === DJS_TOOL_KIND_DATA ? "table_chart" : "calculate";
+    foreach ($tools as $tool) {
+        if ($tool["icon"] !== "") {
+            $icon = $tool["icon"];
+            break;
+        }
     }
 }
 // Tools mit Haekchen "im Menue zeigen" zuerst (usort ist stabil)

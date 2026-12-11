@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.41.2:
+
+1. Karte eines Bereichs (Startseite, Uebersicht der Tools): Sie zeigt das Symbol, das am Bereich eingetragen ist (Tools > Bereiche, DJS-Wallstreet-Pro Post-Types ab 1.26.0). Ohne eingetragenes Symbol bleibt es wie bisher beim Symbol des ersten Tools mit einem, sonst beim Standard der Art. Symbolnamen aus Material Symbols oder Font Awesome, die bisher als leeres Kaestchen erschienen (z. B. bei "Gesundheit und Sport"), bringt das Plugin schon im Katalog auf einen Namen der Schrift
+
 #### Version 3.41.1:
 
 1. Fenster "Als App nutzen": Verbietet die Website den Service Worker (Content-Security-Policy ohne worker-src 'self'), steht dort jetzt "Diese Website lässt das Speichern auf diesem Gerät zurzeit nicht zu" statt "Bitte mit Netz noch einmal versuchen" - Netz hilft dann nicht. Scheitert das Einschalten, bleibt der Knopf bei "Offline speichern" (DJS-Wallstreet-Pro Post-Types ab 1.25.1 meldet den Grund und nimmt das Einschalten zurück; der Website-Zustand nennt, was in der Richtlinie fehlt)
