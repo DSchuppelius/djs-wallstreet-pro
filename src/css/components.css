@@ -20,6 +20,28 @@
         border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
     }
 
+    /* Im hellen Schema stuende dunkle Schrift so auf dem dunklen Hintergrundbild: darueber liegt
+       ein Schleier in der Grundfarbe, so deckend wie Flaechen ueber Fotos (--page-veil aus
+       --surface-alpha), das Bild bleibt als Struktur zu ahnen. Die Ladeblende zeigt dasselbe Bild.
+       isolation: html hat einen eigenen Hintergrund, der des body wird deshalb wie ein normaler
+       Block gemalt - ueber allem mit negativem z-index. Erst als eigener Stapelkontext malt der
+       body seinen Hintergrund zuerst, dann den Schleier, dann den Inhalt.
+       .custom-background: nur mit Hintergrund (Bild oder Farbe aus dem Customizer) und nur auf
+       der Website - im Editor steht .has-frame am html, dort passte body:not(.has-frame) immer. */
+    body.custom-background:not(.has-frame) {
+        isolation: isolate;
+    }
+
+    body.custom-background:not(.has-frame)::before,
+    body.custom-background:not(.has-frame) .page-fader::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-color: var(--page-veil);
+        pointer-events: none;
+    }
+
     /* ---------------------------------------------------------------- */
     /*  Hauptspalte + Sidebar                                           */
     /* ---------------------------------------------------------------- */

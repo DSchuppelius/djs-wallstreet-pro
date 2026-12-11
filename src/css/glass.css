@@ -1333,6 +1333,17 @@
             inset-inline-start: var(--post-pad);
         }
 
+        /* Ohne Rahmen steht der Text buendig an der Spalte (components.css nimmt den seitlichen
+           Innenabstand weg): die Plakette an die Kante, der Text um ihre Breite eingerueckt.
+           Bisher stand sie 30px weit drin, ueber dem Anfang von Titel und erster Zeile. */
+        body:not(.has-frame) :is(.post-card__body, .entry__body).has-date-badge {
+            padding-inline-start: calc(3.75rem + 1.5rem);
+        }
+
+        body:not(.has-frame) .has-date-badge > .post-date-badge {
+            inset-inline-start: 0;
+        }
+
     }
 
     /* Schmal: Plakette waagerecht ueber dem Titel */

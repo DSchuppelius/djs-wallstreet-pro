@@ -64,6 +64,7 @@ Stand 2026-12-11, Version 3.45.0, auf einer lokalen Installation mit WordPress 7
 - **Kontrastmodus:** In Ordnung.
 - **Regeln (axe-core):** Gefunden wurde nur zu wenig Kontrast bei weisser Schrift auf der Themefarbe, siehe Grenzen.
 - **Mit 3.45.0 behoben:** die zu kleinen Zielflaechen der Karussell-Punkte und eine zweite Hauptueberschrift auf der Startseite ohne Logo; der Seitenname im Kopf war dort ebenfalls eine `<h1>`.
+- **Mit 3.45.2 behoben:** Im hellen Schema ohne Rahmen stand dunkle Schrift direkt auf dem dunklen Hintergrundbild (axe meldet das nicht, weil es durch Hintergrundbilder nicht messen kann). Ohne Rahmen lag ausserdem die Datums-Plakette ueber dem Anfang von Titel und Text, und im automatischen Farbmodus machte "Transparenz reduzieren" die Flaechen ueber Fotos nicht deckender.
 
 ## Bekannte Grenzen
 
