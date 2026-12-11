@@ -58,8 +58,8 @@ class theme_style_customizer extends DJS_Theme_Customizer {
 
         $wp_customize->add_setting($this->theme_options_name . "[link_color]", [
             "capability" => "edit_theme_options",
-            "default" => "#00c2a9",
-            "sanitize_callback" => "sanitize_text_field",
+            "default" => DJS_Wallstreet_Pro_Theme_Setup::instance()->get_default("link_color"),
+            "sanitize_callback" => "djs_theme_sanitize_hex_color",
             "type" => "option",
         ]);
 

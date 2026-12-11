@@ -32,6 +32,14 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
         return static::$instance;
     }
 
+    /**
+     * Voreinstellung eines Schluessels, unabhaengig davon, was gespeichert ist. Damit koennen
+     * Getter und Customizer auf denselben Wert zurueckfallen, statt ihn zu wiederholen.
+     */
+    public function get_default(string $key) {
+        return $this->get_initial_setup()[$key] ?? null;
+    }
+
     protected function get_initial_setup() {
         static $initial_setup = null;
 

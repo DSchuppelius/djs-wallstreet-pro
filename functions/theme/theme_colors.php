@@ -12,14 +12,41 @@ defined("ABSPATH") || exit;
 /* -------------------------------------------------------------------------
  *  Primäre Farb‑Getter
  * ---------------------------------------------------------------------- */
+/**
+ * Hex-Farbe, gespeichert als "#rgb" oder "#rrggbb", mit oder ohne fuehrendes "#", immer als
+ * "#rrggbb" - die Farbhelfer des Core-Plugins lesen nur sechs Stellen. Liefert "" fuer leere
+ * oder ungueltige Werte (maybe_hex_prefix() machte daraus Schwarz).
+ */
+function djs_theme_hex_color( ?string $color ): string {
+    $color = (string) sanitize_hex_color( '#' . ltrim( trim( (string) $color ), '#' ) );
+    if ( strlen( $color ) === 4 ) {
+        $color = '#' . $color[1] . $color[1] . $color[2] . $color[2] . $color[3] . $color[3];
+    }
+    return $color;
+}
+
+/**
+ * sanitize_callback fuer Farbeinstellungen im Customizer: "Leeren" im Farbwaehler setzt die
+ * Voreinstellung zurueck, alles andere als eine Hex-Farbe weist der Customizer mit
+ * Fehlermeldung ab (null), statt es zu speichern.
+ */
+function djs_theme_sanitize_hex_color( $value, $setting ): ?string {
+    if ( trim( (string) $value ) === '' ) {
+        return $setting->default;
+    }
+    return djs_theme_hex_color( (string) $value ) ?: null;
+}
+
 function get_theme_link_color(): string {
     $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
     $stylesheet = $current_setup->get( 'stylesheet' );
+    $color = in_array( $stylesheet, [ 'default.css', 'light.css' ], true )
+        ? $current_setup->get( 'link_color' )
+        : $stylesheet;
 
-    if ( in_array( $stylesheet, [ 'default.css', 'light.css' ], true ) ) {
-        return maybe_hex_prefix( $current_setup->get( 'link_color' ) );
-    }
-    return maybe_hex_prefix( $stylesheet );
+    // Leer oder kaputt gespeichert: Voreinstellung des Themes statt Schwarz
+    return djs_theme_hex_color( $color )
+        ?: djs_theme_hex_color( $current_setup->get_default( 'link_color' ) );
 }
 
 /**
