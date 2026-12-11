@@ -9,6 +9,7 @@
  *  3. Runde Zaehler mittig (Browser ohne CSS text-box)
  *  4. Uebersicht "hub": Suche im Katalog, Reiter, zuletzt benutzt
  *  5. Tabellen der Databox: suchen, sortieren, CSV
+ *  6. Web-App: installieren und offline speichern (Post-Types-Plugin, window.djsApp)
  */
 (() => {
     "use strict";
@@ -21,6 +22,8 @@
 
     // Merken (initToolFavorites) fuer Eintraege, die initToolHub erst spaeter erzeugt
     let toolFavs = null;
+    // Gemerkte Tools im Speicher des Browsers (initToolFavorites, pinFavorites)
+    const FAV_KEY = "djs-tool-favs";
 
 
     /* ------------------------------------------------------------------
@@ -97,7 +100,7 @@
      *      des Netzwerks merken.
      * ---------------------------------------------------------------- */
     function initToolFavorites() {
-        const KEY = "djs-tool-favs";
+        const KEY = FAV_KEY;
         const MAX = 50;
         const read = () => {
             try {
@@ -169,6 +172,8 @@
             favs = has(url) ? favs.filter((fav) => fav.u !== url) : [{ u: url, t: title }, ...favs].slice(0, MAX);
             storage.set(KEY, JSON.stringify(favs));
             paint();
+            // Speichert die Web-App offline, folgt sie dem Stern
+            pinFavorites();
         };
 
         // Uebersicht: ein Stern je Eintrag (Listenzeile oder Kachel)
@@ -621,12 +626,134 @@
         apply();
     }
 
+    /* ------------------------------------------------------------------
+     * 10f. Web-App (Post-Types-Plugin ab 1.25.0, window.djsApp aus djs-app.js): der Knopf
+     *      "App & offline" und das Fenster "Als App nutzen" (template-parts/tool/app.php).
+     *      Installieren nur, wenn der Browser es anbietet; "Offline speichern" legt Start- und
+     *      Ersatzseite, die gemerkten Tools und jede danach geoeffnete Seite auf dem Geraet ab.
+     *      Die gemerkten Tools gleicht pinFavorites() bei jedem Aufruf und jedem Stern ab - der
+     *      Service Worker holt dabei nur, was fehlt oder aelter als einen Tag ist.
+     * ---------------------------------------------------------------- */
+
+    /** Gemerkte Tools an die App melden - nur, solange sie offline speichert. Fremde Domains filtert djsApp. */
+    function pinFavorites() {
+        const app = window.djsApp;
+        if (!app || !app.state.offline) return Promise.resolve(null);
+        let favs = [];
+        try {
+            favs = JSON.parse(storage.get(FAV_KEY) || "[]");
+        } catch (e) {
+            favs = [];
+        }
+        const urls = (Array.isArray(favs) ? favs : []).map((fav) => fav && fav.u).filter((url) => typeof url === "string");
+        return app.pin(urls).catch(() => null);
+    }
+
+    function initToolApp() {
+        const app = window.djsApp;
+        const buttons = Array.from(doc.querySelectorAll("[data-tool-app]"));
+        if (!app || !app.state.supported || !buttons.length) return;
+        const dialog = doc.getElementById("tool-app-dialog");
+        const status = dialog?.querySelector("[data-app-status]");
+        const install = dialog?.querySelector("[data-app-install]");
+        const offline = dialog?.querySelector("[data-app-offline]");
+        const lang = root.lang || undefined;
+        const here = window.location.href.split("#")[0];
+        let busy = false;
+
+        buttons.forEach((button) => {
+            button.hidden = false;
+            const row = button.closest("[data-tool-app-row]");
+            if (row) row.hidden = false;
+        });
+
+        // Knopf an der Seite: Haken, sobald sie auf dem Geraet liegt
+        const markStored = (stored) => {
+            buttons.forEach((button) => {
+                const glyph = button.querySelector(".material-icons");
+                if (glyph) glyph.textContent = stored ? "offline_pin" : "install_mobile";
+                button.classList.toggle("is-stored", stored);
+            });
+        };
+        const describe = (info) => {
+            if (!status || busy) return;
+            if (!app.state.offline) {
+                status.textContent = "";
+                return;
+            }
+            const count = info.pages.length;
+            let text = (count === 1 ? status.dataset.one : status.dataset.many).replace("%s", count.toLocaleString(lang));
+            if (info.bytes > 0) text += " \u00b7 " + (info.bytes / 1048576).toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " MB";
+            status.textContent = text;
+        };
+        const refresh = () => {
+            if (!app.state.offline) {
+                describe({ pages: [], bytes: 0 });
+                markStored(false);
+                return Promise.resolve();
+            }
+            return app.status().then((info) => {
+                describe(info);
+                markStored(info.pages.some((page) => page.url === here));
+            });
+        };
+
+        const paint = () => {
+            const state = app.state;
+            dialog?.querySelectorAll("[data-app-show]").forEach((note) => {
+                const kind = note.dataset.appShow;
+                note.hidden = kind === "standalone" ? !state.standalone : kind === "ios" ? !state.ios : state.standalone || state.ios || state.installable;
+            });
+            if (install) install.hidden = !state.installable;
+            if (offline) {
+                offline.disabled = busy;
+                offline.querySelector(".material-icons").textContent = state.offline ? "delete_outline" : "download_for_offline";
+                offline.querySelector("[data-app-label]").textContent = state.offline ? offline.dataset.labelOn : offline.dataset.labelOff;
+            }
+        };
+
+        const work = (job) => {
+            busy = true;
+            if (status) status.textContent = status.dataset.busy;
+            paint();
+            const done = (failed) => {
+                busy = false;
+                paint();
+                if (failed && status) status.textContent = status.dataset.failed;
+                else refresh();
+            };
+            job().then(
+                (result) => done(!!result && result.ok === false),
+                () => done(true),
+            );
+        };
+
+        install?.addEventListener("click", () => {
+            app.install().then(paint);
+        });
+        offline?.addEventListener("click", () => {
+            if (busy) return;
+            if (app.state.offline) work(() => app.disable());
+            else work(() => app.enable().then((result) => pinFavorites().then(() => result)));
+        });
+        // Beim Oeffnen des Fensters den Stand holen
+        buttons.forEach((button) => button.addEventListener("click", () => refresh()));
+        doc.addEventListener("djs-app:change", () => {
+            paint();
+            if (!busy) refresh();
+        });
+
+        paint();
+        if (app.state.offline) pinFavorites().then(refresh, refresh);
+    }
+
     const init = () => {
         initToolFilter();
         initToolFavorites();
         initToolHub();
         initCountNudge();
         initTableTools();
+        initToolApp();
     };
 
     if (doc.readyState === "loading") {

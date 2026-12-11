@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.41.0:
+
+1. Web-App (DJS-Wallstreet-Pro Post-Types ab 1.25.0): Knopf "App & offline" im Kopf jeder Uebersicht der Tools (im Hub unter den Leisten) und neben "Merken" unter jedem Tool. Er erscheint nur, wenn der Browser es kann, und oeffnet das Fenster "Als App nutzen" im Aufbau des Hinweis-Fensters: "App installieren", sobald der Browser es anbietet, auf iPhone und iPad der Weg ueber "Teilen", sonst der Hinweis auf das Menue des Browsers. Darunter "Offline speichern" mit der Zahl gespeicherter Seiten und dem belegten Speicher, eingeschaltet "Gespeicherte Seiten loeschen". Liegt die Seite auf dem Geraet, zeigt der Knopf einen Haken
+2. Gemerkte Tools sind offline verfuegbar: tools.js meldet die Liste der Sterne bei jedem Aufruf und jeder Aenderung an die App, solange sie offline speichert
+3. Ohne Netz steht unten auf jeder Seite das Glasschild "Offline - nur gespeicherte Seiten"
+4. Farben der App aus dem Theme: Leiste in der Farbe der Links, Startbildschirm im Hintergrund der Seite. Der Katalog der Suche kommt ohne Netz aus dem Speicher der App
+
 #### Version 3.40.5:
 
 1. Sicherheit: SVG-Dateien, die ohne vorherige Bereinigung ins Upload-Verzeichnis geschrieben werden (wp_upload_bits - XML-RPC wp.uploadFile/metaWeblog.newMediaObject, Importe), werden nur noch angenommen, wenn die Bereinigung nichts Sicherheitsrelevantes entfernen muesste (Skript, Ereignisse, Verweise nach aussen, unbekannte SVG- oder HTML-Elemente). Sonst lehnt der Upload mit Hinweis auf die Mediathek ab. Bisher landeten solche Dateien unbereinigt in /uploads. Daten von Zeichenprogrammen (Inkscape, Illustrator ...) gelten nicht als sicherheitsrelevant, harmlose Dateien gehen weiter durch

@@ -2958,6 +2958,72 @@ msgstr "Sprache"
 msgid "This page is not translated - to the overview"
 msgstr "Diese Seite ist nicht übersetzt – zur Übersicht"
 
+#: template-parts/tool/app.php
+msgid "Use as an app"
+msgstr "Als App nutzen"
+
+#: template-parts/tool/app.php
+msgid "Install the website like an app: it opens without the browser bar, straight into the toolbox."
+msgstr "Installieren Sie die Website wie eine App: Sie startet ohne Browserleiste direkt in der Toolbox."
+
+#: template-parts/tool/app.php
+msgid "You are using the app right now."
+msgstr "Sie nutzen gerade die App."
+
+#: template-parts/tool/app.php
+msgid "On iPhone and iPad: tap \"Share\", then \"Add to Home Screen\"."
+msgstr "Auf iPhone und iPad: auf „Teilen“ tippen, dann auf „Zum Home-Bildschirm“."
+
+#: template-parts/tool/app.php
+msgid "No button to install? Then the menu of your browser offers it (\"Install app\" or \"Add to home screen\") - if the browser supports apps."
+msgstr "Kein Knopf zum Installieren? Dann bietet ihn das Menü Ihres Browsers an („App installieren“ oder „Zum Startbildschirm hinzufügen“) – sofern der Browser Apps unterstützt."
+
+#: template-parts/tool/app.php
+msgid "Without a network"
+msgstr "Ohne Netz"
+
+#: template-parts/tool/app.php
+msgid "\"Save offline\" keeps the start page of the toolbox, your remembered tools and every page you open afterwards on this device, so they also work without a network. Nothing is sent to us; switching it off deletes the saved pages again."
+msgstr "„Offline speichern“ legt die Startseite der Toolbox, Ihre gemerkten Tools und jede Seite, die Sie danach öffnen, auf diesem Gerät ab – so funktionieren sie auch ohne Netz. An uns wird dabei nichts übertragen; Ausschalten löscht die gespeicherten Seiten wieder."
+
+#: template-parts/tool/app.php
+#, php-format
+msgid "%s page saved on this device"
+msgstr "%s Seite auf diesem Gerät gespeichert"
+
+#: template-parts/tool/app.php
+#, php-format
+msgid "%s pages saved on this device"
+msgstr "%s Seiten auf diesem Gerät gespeichert"
+
+#: template-parts/tool/app.php
+msgid "Saving …"
+msgstr "Wird gespeichert …"
+
+#: template-parts/tool/app.php
+msgid "Saving is not possible right now. Please try again with a network."
+msgstr "Speichern ist gerade nicht möglich. Bitte mit Netz noch einmal versuchen."
+
+#: template-parts/tool/app.php
+msgid "Install app"
+msgstr "App installieren"
+
+#: template-parts/tool/app.php
+msgid "Delete saved pages"
+msgstr "Gespeicherte Seiten löschen"
+
+#: template-parts/tool/app.php
+msgid "Save offline"
+msgstr "Offline speichern"
+
+#: functions/theme/tools.php
+msgid "App & offline"
+msgstr "App & offline"
+
+#: functions/theme/tools.php
+msgid "Offline - saved pages only"
+msgstr "Offline – nur gespeicherte Seiten"
+
 #. translators: %s: list of removed SVG parts, e.g. "<script>, <svg onload>"
 #: functions/theme/svg.php
 #, php-format

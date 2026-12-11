@@ -1830,6 +1830,64 @@
         display: none;
     }
 
+    /* Mehrere Knoepfe in der Zeile ("App & offline", "Merken"): Abstand wie in der Fusszeile der Fenster */
+    .tool-actions {
+        flex-wrap: wrap;
+        gap: 0.625rem;
+    }
+
+    /* Web-App (template-parts/tool/app.php): Knopf "App & offline" im Kopf jeder Uebersicht (im "hub"
+       unter den Leisten), rechts wie "Merken" unter einem Tool. Erscheint erst, wenn der Browser es kann. */
+    .tool-app-row {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 1rem;
+    }
+
+    .tool-app-row[hidden],
+    .tool-app-btn[hidden] {
+        display: none;
+    }
+
+    /* Fenster "Als App nutzen": Hinweise mit Symbol in Themefarbe, Zwischenueberschrift wie im
+       Text der Seite, die Anzahl gespeicherter Seiten hervorgehoben */
+    .tool-app-dialog .glass-dialog__body p:not(:last-child) {
+        margin: 0 0 0.75rem;
+    }
+
+    .tool-app__note {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .tool-app__note[hidden] {
+        display: none;
+    }
+
+    .tool-app__note .material-icons {
+        flex: none;
+        color: var(--theme-color, var(--color-primary));
+        font-size: 1.25rem;
+        line-height: 1.45rem;
+    }
+
+    .tool-app__head {
+        margin: 1.25rem 0 0.5rem;
+        color: var(--primary-text);
+        font-size: 1.15rem;
+        font-weight: 600;
+    }
+
+    .tool-app__status {
+        min-height: 1.45em;
+        font-weight: 600;
+    }
+
+    .tool-app__status:empty {
+        min-height: 0;
+    }
+
     /* Hinweis "ohne Gewaehr" unter einem Tool: eigene Flaeche zwischen dem Tool und dem, was folgt.
        --strict: deutliche Fassung in Bereichen, in denen es um Sicherheit geht. */
     .tool-notice {

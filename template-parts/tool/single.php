@@ -17,7 +17,8 @@
  * (template-single/tool-*.php). Darunter weitere Tools aus demselben Bereich (der Bereich selbst
  * steht in den Brotkruemeln). Autor und Datum unter dem Inhalt nur, wenn es in den
  * Toolbox-Einstellungen eingeschaltet ist (siehe djs_show_post_meta).
- * Am Ende der Kachel: "Merken" (erscheint mit JavaScript, tools.js initToolFavorites). Darunter
+ * Am Ende der Kachel: "App & offline" (Web-App des Post-Types-Plugins, tools.js initToolApp) und
+ * "Merken" (erscheinen mit JavaScript, tools.js initToolFavorites). Darunter
  * der Weg zum vorherigen und naechsten Tool des Bereichs - im Aufbau der Beitragsnavigation.
  */
 defined("ABSPATH") || exit;
@@ -63,6 +64,7 @@ while (have_posts()) {
         </button>
     <?php }, "footer" => static function (): void { ?>
         <p class="tool-actions" data-tool-actions hidden>
+            <?php djs_tool_app_button(); ?>
             <button type="button" class="btn btn-primary btn-sm tool-fav-btn" aria-pressed="false" data-tool-fav<?php echo djs_tool_fav_labels(); ?><?php echo djs_tool_recent_enabled() ? " data-recent" : ""; ?>
                 data-on="<?php esc_attr_e("Remembered", "djs-wallstreet-pro"); ?>" data-url="<?php echo esc_url(get_permalink()); ?>" data-title="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>">
                 <span class="material-icons" aria-hidden="true">star_border</span><span data-fav-label><?php esc_html_e("Remember", "djs-wallstreet-pro"); ?></span>

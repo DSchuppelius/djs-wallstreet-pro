@@ -619,3 +619,63 @@ add_filter('the_content', static function ($content) {
         . '<p class="tool-box__empty" data-table-empty hidden>' . esc_html__('Nothing matches your search.', 'djs-wallstreet-pro') . '</p>';
     return $bar . $content;
 }, 20);
+
+/* -------------------------------------------------------------------------
+ *  Web-App (Post-Types-Plugin ab 1.25.0)
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Bietet sich die Website als App an? Das Plugin liefert Manifest und Service Worker, das Theme
+ * die Knoepfe, das Fenster "Als App nutzen" (template-parts/tool/app.php) und die Farben.
+ */
+function djs_tool_app_available(): bool {
+    return function_exists('djs_app_enabled') && djs_app_enabled();
+}
+
+/**
+ * Knopf "App & offline", der das Fenster oeffnet. Erscheint erst, wenn tools.js (initToolApp)
+ * feststellt, dass der Browser es kann. Das Fenster selbst steht einmal am Ende der Seite.
+ */
+function djs_tool_app_button(string $class = 'btn btn-primary btn-sm'): void {
+    if (!djs_tool_app_available()) {
+        return;
+    }
+    static $dialog = false;
+    if (!$dialog) {
+        $dialog = true;
+        add_action('wp_footer', static function (): void {
+            get_template_part('template-parts/tool/app');
+        }, 5);
+    } ?>
+    <button type="button" class="<?php echo esc_attr($class); ?> tool-app-btn" data-tool-app data-dialog-open="tool-app-dialog" aria-haspopup="dialog" hidden>
+        <span class="material-icons" aria-hidden="true">install_mobile</span><span><?php esc_html_e('App & offline', 'djs-wallstreet-pro'); ?></span>
+    </button>
+<?php }
+
+// Farben der App: Leiste in der Farbe der Links, Hintergrund des Startbildschirms wie die Seite
+// (--color-base-100 der Themes in src/css/theme.css; "auto" startet hell wie daisyUI ohne Vorgabe).
+const DJS_APP_BACKGROUND = ['light' => '#ffffff', 'dark' => '#24262d'];
+add_filter('djs_app_site', static function ($site) {
+    if (!is_array($site)) {
+        return $site;
+    }
+    $site['theme_color'] = get_theme_link_color();
+    $site['background_color'] = DJS_APP_BACKGROUND[djs_color_mode()] ?? DJS_APP_BACKGROUND['light'];
+    return $site;
+});
+
+// Der Katalog der Suche (Header-Suche, Suchfeld der Uebersicht) kommt ohne Netz aus dem Speicher der App
+add_filter('djs_app_data', static function ($routes) {
+    $routes = is_array($routes) ? $routes : [];
+    $routes[] = 'djs/v1/tools';
+    return $routes;
+});
+
+// Ohne Netz zeigt jede Seite unten einen Hinweis, dass sie aus dem Speicher kommt. Sichtbar nur,
+// solange <html> die Klasse djs-app-offline traegt (setzt djs-app.js des Plugins).
+add_action('wp_footer', static function (): void {
+    if (!djs_tool_app_available()) {
+        return;
+    } ?>
+    <p class="app-offline-note" role="status"><span class="material-icons" aria-hidden="true">cloud_off</span><span><?php esc_html_e('Offline - saved pages only', 'djs-wallstreet-pro'); ?></span></p>
+<?php }, 5);
