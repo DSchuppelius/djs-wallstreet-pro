@@ -1288,10 +1288,10 @@
         initDraggable();
         initPostShade();
         initConsentButtons();
-        initPrint();
+        initPrint();
         initCommentFold();
-        initActionButtons();
-    };
+        initActionButtons();
+    };
 
     /* Tools am Telefon: Das Kommentarformular (rund 900px) steht eingeklappt da - nur seine
        Titelzeile, die es beim Antippen oeffnet. Wer ueber einen Link zum Formular oder zu einem
@@ -1335,7 +1335,8 @@
     /* Druck (print.css): Die Kopfzeile nennt den Tag des Ausdrucks - bei einem Rechenergebnis
        gehoert er dazu, und aus PHP kaeme bei Seiten aus dem Cache der Tag der Erzeugung.
        Zugeklappte Bereiche (details) werden fuer den Ausdruck geoeffnet und danach wieder
-       geschlossen, damit ihr Inhalt auf dem Papier steht. */
+       geschlossen, damit ihr Inhalt auf dem Papier steht. Bereiche einer Gruppe (name, z. B. der
+       Akkordeon-Shortcode) schliessen sich gegenseitig - die Gruppe ruht deshalb bis nach dem Druck. */
     const initPrint = () => {
         const stamp = doc.querySelector(".print-head__date");
         const today = () => {
@@ -1344,15 +1345,20 @@
             }
         };
         let opened = [];
+        let grouped = [];
         today();
         window.addEventListener("beforeprint", () => {
             today();
+            grouped = [...doc.querySelectorAll("#main details[name]")].map((el) => [el, el.getAttribute("name")]);
+            grouped.forEach(([el]) => el.removeAttribute("name"));
             opened = [...doc.querySelectorAll("#main details:not([open])")];
             opened.forEach((el) => { el.open = true; });
         });
         window.addEventListener("afterprint", () => {
             opened.forEach((el) => { el.open = false; });
+            grouped.forEach(([el, name]) => el.setAttribute("name", name));
             opened = [];
+            grouped = [];
         });
     };
 

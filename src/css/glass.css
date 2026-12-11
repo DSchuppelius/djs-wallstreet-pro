@@ -2184,7 +2184,8 @@
     .entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]),
     .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item),
     .comment-reply-link,
-    .widget .search-submit {
+    .widget .search-submit,
+    .entry-content .wp-block-tab-list > [role="tab"] {
         --btn-glyph: "chevron_right";
         --btn-edge: color-mix(in oklab, var(--color-primary) 88%, #000);
         position: relative;
@@ -2218,7 +2219,8 @@
     .entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"])::before,
     .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item)::before,
     .comment-reply-link::before,
-    .widget .search-submit::before {
+    .widget .search-submit::before,
+    .entry-content .wp-block-tab-list > [role="tab"]::before {
         content: var(--btn-glyph);
         position: absolute;
         inset-block: 0;
@@ -2246,14 +2248,16 @@
     .entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]):is(:hover, :focus-visible),
     .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item):is(:hover, :focus-visible),
     .comment-reply-link:is(:hover, :focus-visible),
-    .widget .search-submit:is(:hover, :focus-visible) {
+    .widget .search-submit:is(:hover, :focus-visible),
+    .entry-content .wp-block-tab-list > [role="tab"]:is(:hover, :focus-visible) {
         text-shadow: 0 0 1px #18191b;
     }
 
     .entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]):is(:hover, :focus-visible)::before,
     .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item):is(:hover, :focus-visible)::before,
     .comment-reply-link:is(:hover, :focus-visible)::before,
-    .widget .search-submit:is(:hover, :focus-visible)::before {
+    .widget .search-submit:is(:hover, :focus-visible)::before,
+    .entry-content .wp-block-tab-list > [role="tab"]:is(:hover, :focus-visible)::before {
         width: 100%;
     }
 
@@ -2266,7 +2270,8 @@
 
     @media (prefers-reduced-motion: reduce) {
         .btn-primary::before,
-        .comment-reply-link::before {
+        .comment-reply-link::before,
+        .entry-content .wp-block-tab-list > [role="tab"]::before {
             transition: none;
         }
     }
@@ -2377,6 +2382,30 @@
 
     .entry-content .btn.tab {
         --btn-glyph: "tab";
+    }
+
+    /* Block "Reiter" (WordPress): Theme-Buttons mit dem Reiter-Symbol der Projekt-Reiter. Wie bei
+       den Reitern der Suche sind die nicht gewaehlten gedaempft, der gewaehlte leuchtet in
+       Themefarbe. Das ungelayerte CSS von WordPress fuer diese Knoepfe gibt blocks.css zurueck. */
+    .entry-content .wp-block-tab-list > [role="tab"] {
+        --btn-glyph: "tab";
+        min-width: min(10rem, 100%);
+        opacity: 0.8;
+        filter: saturate(0.55);
+        transition:
+            text-shadow 0.3s ease,
+            opacity 0.5s ease,
+            filter 0.5s ease;
+    }
+
+    .entry-content .wp-block-tab-list > [role="tab"]:is(:hover, :focus-visible, [aria-selected="true"]) {
+        opacity: 1;
+        filter: none;
+    }
+
+    .entry-content .wp-block-tab-list > [role="tab"][aria-selected="true"] {
+        --btn-glyph: "tab_unselected";
+        background-color: var(--color-primary);
     }
 
     .entry-content .btn:is(.next, .history) {

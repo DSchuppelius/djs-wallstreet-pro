@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.41.2
+- **Version:** 3.42.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.0
 - **Requires PHP:** 8.0
@@ -31,6 +31,7 @@ npm run check    # script syntax, version numbers, assets/dist up to date (also 
 - `src/css/tokens.css` – Customizer values (colors, radii, logo sizes) mapped to design tokens
 - `src/css/layout.css`, `components.css`, `sections.css`, `content.css` – theme styles
 - `src/css/plugins.css` – styles for plugin markup (unlayered on purpose), `compat.css` – Bootstrap 3 classes in stored content
+- `src/css/blocks.css` – WordPress blocks since 6.9 (accordion, details, tabs, math, icon, playlist) in the theme's look, unlayered like plugins.css because the core block and layout CSS is unlayered
 - `assets/js/theme.js` – navigation, sticky header, search, display settings, page fader, parallax, tabs
 - `assets/js/tools.js` (toolbox: filter, favourites, hub, table tools), `assets/js/carousel.js`, `assets/js/lightbox.js` – loaded only where needed
 - `src/css/print.css` – print view, built to its own file (`assets/dist/print.css`) and linked with `media="print"`

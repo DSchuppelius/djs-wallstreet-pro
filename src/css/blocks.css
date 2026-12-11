@@ -1,0 +1,303 @@
+/*
+ * Kernbloecke von WordPress (ab 6.9): Akkordeon, Details, Reiter, Formel, Symbol, Playlist - im
+ * Aufbau der vorhandenen Bausteine des Themes:
+ *   - Akkordeon und Details wie der Akkordeon-Shortcode [accordian] (.sc-accordion, hier mit
+ *     denselben Regeln)
+ *   - Reiter als Theme-Buttons (glass.css), wie die Reiter der Suche und der Projekte
+ *   - Symbole und Wellenform der Playlist in Themefarbe, der Abspielknopf wie die Kaestchen im Kopf
+ *
+ * Bewusst OHNE @layer (wie plugins.css): Das CSS dieser Bloecke und die Layout-Abstaende von
+ * WordPress (":root :where(.is-layout-flow) > * { margin-block-start: 24px }") sind ungelayert
+ * und schlagen jede Regel in einer Ebene. Abstaende stehen deshalb in :where() mit derselben
+ * Spezifitaet wie die Regel von WordPress - sie gewinnen nur, weil theme.css spaeter kommt. Was
+ * im Editor am Block eingestellt wird (Abstand, Innenabstand, Farbe, Schriftgroesse), kommt als
+ * Inline-Stil, als !important-Klasse oder nach theme.css und gilt weiterhin.
+ */
+
+/* ------------------------------------------------------------------ */
+/*  Akkordeon: Shortcode [accordian], Block "Akkordeon", Block "Details" */
+/* ------------------------------------------------------------------ */
+.sc-accordion {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 1.5em;
+}
+
+.sc-accordion__group {
+    margin: 0 0 0.25rem;
+}
+
+.entry-content :where(.wp-block-accordion > * + *) {
+    margin-block-start: 0.5rem;
+}
+
+/* Eintrag: feine Kante, leicht getoente Flaeche */
+.sc-accordion__item,
+.entry-content .wp-block-accordion-item,
+.entry-content .wp-block-details {
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+    border-radius: var(--radius-small);
+    background-color: color-mix(in oklab, var(--color-base-content) 4%, transparent);
+}
+
+/* Die Ueberschrift des Blocks (h2 bis h6) ist nur die Huelle der Titelzeile: ohne die Groesse,
+   Farbe und Abstaende der Zwischenueberschriften im Beitrag */
+.entry-content .wp-block-accordion-heading {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    line-height: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* Titelzeile */
+.sc-accordion__title,
+.entry-content .wp-block-accordion-heading__toggle,
+.entry-content .wp-block-details > summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin: 0;
+    padding: 0.875rem 1.125rem;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: start;
+    list-style: none;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.sc-accordion__title::-webkit-details-marker,
+.entry-content .wp-block-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+/* WordPress unterstreicht den Titel bei Hover - im Theme zeigt das die Flaeche */
+.entry-content .wp-block-accordion-heading .wp-block-accordion-heading__toggle .wp-block-accordion-heading__toggle-title {
+    flex: 1;
+    min-width: 0;
+    text-decoration: none;
+}
+
+.sc-accordion__title:hover,
+.entry-content .wp-block-accordion-heading__toggle:hover,
+.entry-content .wp-block-details > summary:hover {
+    background-color: color-mix(in oklab, var(--color-primary) 14%, transparent);
+}
+
+.sc-accordion__item[open] > .sc-accordion__title,
+.entry-content .wp-block-accordion-item.is-open > .wp-block-accordion-heading > .wp-block-accordion-heading__toggle,
+.entry-content .wp-block-details[open] > summary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+}
+
+/* Fokus innen: Der Eintrag schneidet alles ab, was ueber seinen Rand ragt (overflow: hidden) */
+.sc-accordion__title:focus-visible,
+.entry-content .wp-block-accordion-heading__toggle:focus-visible,
+.entry-content .wp-block-details > summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+    border-radius: var(--radius-small);
+}
+
+/* Symbol: expand_more am Zeilenende, offen um 180 Grad gedreht. Der Shortcode bringt es als
+   eigenes Element mit; WordPress zeigt ein "+" (ausgeblendet), Details hat keins. */
+.sc-accordion__icon,
+.sc-accordion__fa,
+.entry-content .wp-block-details > summary::after {
+    margin-inline-start: auto;
+}
+
+.entry-content .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+    width: auto;
+    height: auto;
+    font-size: 0;
+}
+
+.entry-content .wp-block-accordion-heading__toggle-icon::before,
+.entry-content .wp-block-details > summary::after {
+    content: "expand_more";
+    font-family: "Material Icons";
+    font-size: 1.5rem;
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    -webkit-font-feature-settings: "liga";
+    font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+}
+
+.sc-accordion__icon,
+.entry-content .wp-block-details > summary::after,
+.entry-content .wp-block-accordion-item > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+    transition: transform 0.25s var(--ease-snappy);
+}
+
+.sc-accordion__item[open] .sc-accordion__icon,
+.entry-content .wp-block-details[open] > summary::after,
+.entry-content .wp-block-accordion-item.is-open > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-accordion__icon,
+    .entry-content .wp-block-details > summary::after,
+    .entry-content .wp-block-accordion-item > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+        transition: none;
+    }
+}
+
+/* Font Awesome setzt display ueber --fa-display (ungelayert) - daher die Variable */
+.sc-accordion__fa--open,
+.sc-accordion__item[open] .sc-accordion__fa--closed {
+    --fa-display: none;
+}
+
+.sc-accordion__item[open] .sc-accordion__fa--open {
+    --fa-display: inline-block;
+}
+
+/* Inhalt */
+.sc-accordion__body,
+.entry-content .wp-block-accordion-panel {
+    padding: 1rem 1.125rem;
+}
+
+.sc-accordion__body > :first-child {
+    margin-top: 0;
+}
+
+.sc-accordion__body > :last-child {
+    margin-bottom: 0;
+}
+
+.entry-content :where(.wp-block-accordion-item > .wp-block-accordion-panel) {
+    margin-block-start: 0;
+}
+
+/* Details hat keinen eigenen Inhaltsbereich: die Bloecke nach der Titelzeile ruecken ein */
+.entry-content :where(.wp-block-details) > :not(summary) {
+    margin-inline: 1.125rem;
+}
+
+.entry-content :where(.wp-block-details > summary + *) {
+    margin-block-start: 1rem;
+}
+
+.entry-content :where(.wp-block-details > :last-child:not(summary)) {
+    margin-block-end: 1rem;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reiter                                                            */
+/* ------------------------------------------------------------------ */
+/* Die Reiter sind Theme-Buttons (glass.css, Abschnitt Buttons und "Block Reiter"). WordPress setzt
+   fuer sie ungelayert Hintergrund, Rahmen, Innenabstand, Schrift und einen Unterstrich als ::before
+   (":where(.wp-block-tab-list button)") - das schluege jede Regel dort. revert-layer gibt diese
+   Eigenschaften an die Ebenen des Themes zurueck; die Gestaltung selbst steht nur in glass.css. */
+.entry-content .wp-block-tab-list > [role="tab"],
+.entry-content .wp-block-tab-list > [role="tab"]::before {
+    all: revert-layer;
+}
+
+/* Abstand der Reiter wie bei den Projekt-Reitern (WordPress: 24px) */
+.entry-content :where(.wp-block-tab-list) {
+    gap: 0.5rem;
+}
+
+.entry-content :where(.wp-block-tabs > .wp-block-tab-panels) {
+    margin-block-start: 1rem;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Formel (MathML)                                                   */
+/* ------------------------------------------------------------------ */
+.entry-content :where(.wp-block-math) {
+    font-size: 1.25em;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Symbol                                                            */
+/* ------------------------------------------------------------------ */
+/* So gross wie die Material Icons des Themes und in Themefarbe wie die Symbole im Inhalt - ausser
+   der Block oder ein Bereich um ihn hat eine eigene Textfarbe */
+.entry-content :where(.wp-block-icon) {
+    width: 1.5em;
+}
+
+.entry-content :where(.wp-block-icon:not(.has-text-color, .has-text-color *)) {
+    color: var(--primary-text);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Playlist                                                          */
+/* ------------------------------------------------------------------ */
+/* Die Wellenform zeichnet das Skript von WordPress in der Schriftfarbe ihres Containers (30 % bzw.
+   60 % deckend). Es liest nur rgb()/Hex - die lesbare Themefarbe --primary-text ist oklch() und
+   wuerde zu Schwarz. Der Container bekommt deshalb die Skin-Farbe selbst; Titel und Zeit, die das
+   Skript ebenfalls in dieser Farbe setzt, stehen in --primary-text bzw. in gedaempfter Schrift.
+   Der Abspielknopf wie die Kaestchen im Kopf: Themefarbe, obere Haelfte aufgehellt, weisses
+   Symbol, bei Hover heller. Hat der Block eigene Farben (Schrift, Wellenform, Bild auf dem Knopf),
+   bleibt es bei diesen. */
+.entry-content .wp-block-playlist:not(.has-text-color) .wp-block-playlist__waveform-player:not([data-waveform-player-color], [data-waveform-player-gradient]) {
+    color: var(--color-primary);
+}
+
+.entry-content .wp-block-playlist:not(.has-text-color) .wp-block-playlist__waveform-player:not([data-waveform-player-color], [data-waveform-player-gradient]) .waveform-player {
+    --wfp-button-color: var(--color-primary-content);
+}
+
+.entry-content .wp-block-playlist:not(.has-text-color) .wp-block-playlist__waveform-player:not([data-waveform-player-color], [data-waveform-player-gradient]) .waveform-title {
+    color: var(--primary-text);
+}
+
+.entry-content .wp-block-playlist:not(.has-text-color) .wp-block-playlist__waveform-player:not([data-waveform-player-color], [data-waveform-player-gradient]) :is(.waveform-artist, .waveform-time) {
+    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+}
+
+.entry-content .wp-block-playlist:not(.has-text-color) .wp-block-playlist__waveform-player:not([data-waveform-player-color], [data-waveform-player-gradient]) .waveform-player:not(.has-play-button-artwork) .waveform-btn {
+    background-color: var(--color-primary);
+    box-shadow: inset 0 50px 0 0 rgb(255 255 255 / 0.15);
+    transition: background-color 0.2s ease;
+}
+
+.entry-content .wp-block-playlist:not(.has-text-color) .wp-block-playlist__waveform-player:not([data-waveform-player-color], [data-waveform-player-gradient]) .waveform-player:not(.has-play-button-artwork) .waveform-btn:is(:hover, :focus-visible):not(:disabled) {
+    background-color: color-mix(in oklab, var(--color-primary) 80%, #fff);
+}
+
+/* Das Skript faerbt das Symbol je nach Helligkeit des Knopfs schwarz oder weiss (inline) - auf
+   Themefarbe steht im Theme immer die Schrift der Themefarbe, auch bei hellen Skins */
+.entry-content .wp-block-playlist:not(.has-text-color) .wp-block-playlist__waveform-player:not([data-waveform-player-color], [data-waveform-player-gradient]) .waveform-player:not(.has-play-button-artwork) .waveform-btn svg path {
+    fill: currentColor !important;
+}
+
+.entry-content .wp-block-playlist .waveform-btn {
+    border-radius: var(--radius-small);
+}
+
+/* Titelliste: der laufende Titel und Hover mit der Flaeche des Akkordeons */
+.entry-content .wp-block-playlist .wp-block-playlist-track {
+    border-radius: var(--radius-small);
+    transition: background-color 0.2s ease;
+}
+
+.entry-content .wp-block-playlist .wp-block-playlist-track:has([aria-current="true"]) {
+    background-color: color-mix(in oklab, var(--color-primary) 14%, transparent);
+}
+
+.entry-content .wp-block-playlist .wp-block-playlist-track:hover {
+    background-color: color-mix(in oklab, var(--color-primary) 22%, transparent);
+}
