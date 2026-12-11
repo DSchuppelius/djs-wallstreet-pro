@@ -2180,12 +2180,15 @@
      *   - Icon-Feld links (abgedunkelt), das sich bei Hover ueber den ganzen Button schiebt
      *   - Mindestbreite 250px, Schrift leicht, dunkle Textkante
      * Icon: eigenes <span class="material-icons"> im Button oder --btn-glyph (Standard: Pfeil).
+     * Auch der Button-Block von WordPress (Stil "Gefuellt"); blocks.css gibt dafuer die ungelayerten
+     * Vorgaben von WordPress an diese Ebene zurueck.
      */
     .entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]),
     .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item),
     .comment-reply-link,
     .widget .search-submit,
-    .entry-content .wp-block-tab-list > [role="tab"] {
+    .entry-content .wp-block-tab-list > [role="tab"],
+    .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link {
         --btn-glyph: "chevron_right";
         --btn-edge: color-mix(in oklab, var(--color-primary) 88%, #000);
         position: relative;
@@ -2194,7 +2197,7 @@
         align-items: center;
         justify-content: center;
         gap: 0;
-        min-width: min(15.625rem, 100%);
+        min-width: min(var(--btn-min-width), 100%);
         height: auto;
         min-height: 2.3125rem;
         padding: 0.75em 1em 0.65em 3.5em;
@@ -2207,7 +2210,7 @@
         background-size: auto;
         box-shadow: inset 0 2.75em 0 -1.5em rgb(255 255 255 / 0.15);
         color: var(--color-primary-content);
-        font-size: 0.9rem;
+        font-size: var(--btn-font-size);
         font-weight: 300;
         line-height: 1;
         text-decoration: none;
@@ -2220,7 +2223,8 @@
     .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item)::before,
     .comment-reply-link::before,
     .widget .search-submit::before,
-    .entry-content .wp-block-tab-list > [role="tab"]::before {
+    .entry-content .wp-block-tab-list > [role="tab"]::before,
+    .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link::before {
         content: var(--btn-glyph);
         position: absolute;
         inset-block: 0;
@@ -2249,7 +2253,8 @@
     .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item):is(:hover, :focus-visible),
     .comment-reply-link:is(:hover, :focus-visible),
     .widget .search-submit:is(:hover, :focus-visible),
-    .entry-content .wp-block-tab-list > [role="tab"]:is(:hover, :focus-visible) {
+    .entry-content .wp-block-tab-list > [role="tab"]:is(:hover, :focus-visible),
+    .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link:is(:hover, :focus-visible) {
         text-shadow: 0 0 1px #18191b;
     }
 
@@ -2257,7 +2262,8 @@
     .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item):is(:hover, :focus-visible)::before,
     .comment-reply-link:is(:hover, :focus-visible)::before,
     .widget .search-submit:is(:hover, :focus-visible)::before,
-    .entry-content .wp-block-tab-list > [role="tab"]:is(:hover, :focus-visible)::before {
+    .entry-content .wp-block-tab-list > [role="tab"]:is(:hover, :focus-visible)::before,
+    .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link:is(:hover, :focus-visible)::before {
         width: 100%;
     }
 
@@ -2271,7 +2277,8 @@
     @media (prefers-reduced-motion: reduce) {
         .btn-primary::before,
         .comment-reply-link::before,
-        .entry-content .wp-block-tab-list > [role="tab"]::before {
+        .entry-content .wp-block-tab-list > [role="tab"]::before,
+        .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link::before {
             transition: none;
         }
     }

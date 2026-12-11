@@ -4,6 +4,7 @@
  *   - Akkordeon und Details wie der Akkordeon-Shortcode [accordian] (.sc-accordion, hier mit
  *     denselben Regeln)
  *   - Reiter als Theme-Buttons (glass.css), wie die Reiter der Suche und der Projekte
+ *   - Button-Block als Glanz-Button des Themes (glass.css), "Kontur" wie die Rahmen-Buttons
  *   - Symbole und Wellenform der Playlist in Themefarbe, der Abspielknopf wie die Kaestchen im Kopf
  * Dazu der Abstand ueber Bloecken in <figure> (Bild, Tabelle, Einbettung ...) im Rhythmus des Themes.
  *
@@ -211,6 +212,51 @@
 
 .entry-content :where(.wp-block-details > :last-child:not(summary)) {
     margin-block-end: 1rem;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Button                                                            */
+/* ------------------------------------------------------------------ */
+/* Stil "Gefuellt" ist der Glanz-Button des Themes (glass.css, Abschnitt Buttons). WordPress setzt fuer
+   den Button ungelayert Anzeige, Hoehe, Innenabstand, Rahmen, Rundung, Farben, Schrift und Schatten
+   (CSS des Blocks und styles.elements.button aus theme.json) - das schluege jede Regel dort.
+   revert-layer gibt genau diese Eigenschaften an die Ebenen des Themes zurueck; Breite und Ausrichtung
+   des Blocks bleiben bei WordPress. Was am Block eingestellt ist (Inline-Stil, has-*-Klassen mit
+   !important), gilt weiter. */
+.entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link {
+    display: revert-layer;
+    height: revert-layer;
+    padding: revert-layer;
+    border-width: revert-layer;
+    border-radius: revert-layer;
+    background-color: revert-layer;
+    box-shadow: revert-layer;
+    color: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    line-height: revert-layer;
+}
+
+/* Mindestbreite des Glanz-Buttons: Der Button steht in einem eigenen Element (.wp-block-button), das in
+   der Buttons-Gruppe nur so breit wird wie sein Inhalt - "min(..., 100%)" am Button ergaebe dort die
+   Breite des Textes. Mit eigener Breite am Block (25 % ...) gilt diese. */
+.entry-content .wp-block-button:not(.is-style-outline, .has-custom-width) {
+    min-width: min(var(--btn-min-width), 100%);
+}
+
+/* Eigene Hintergrundfarbe am Block: flach in dieser Farbe statt des Verlaufs in Themefarbe, Glanzkante
+   und Icon-Feld bleiben */
+.entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link.has-background {
+    background-image: none;
+}
+
+/* Stil "Kontur": Masse und Farben in theme.json (styles.blocks.core/button.variations.outline), so hoch
+   wie der Glanz-Button. Hover wie die Rahmen-Buttons des Themes (.btn-outline): Flaeche in Themefarbe -
+   nicht, wenn am Block eigene Farben eingestellt sind. */
+.entry-content .wp-block-button.is-style-outline > .wp-block-button__link:not(.has-background, .has-text-color):is(:hover, :focus-visible) {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
 }
 
 /* ------------------------------------------------------------------ */

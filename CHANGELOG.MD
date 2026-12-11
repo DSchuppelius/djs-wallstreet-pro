@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.44.1:
+
+1. Button-Block ist der Glanz-Button des Themes wie die Buttons im Inhalt und die Reiter: Verlauf in Themefarbe mit aufgehellter oberer Haelfte, Icon-Feld mit Pfeil, das sich beim Ueberfahren ueber den Button schiebt, Mindestbreite 250px. 3.44.0 hatte ihm den flachen Button aus der ersten Facelift-Phase gegeben, nicht den Theme-Button. Am Block eingestellte Farbe, Schriftgroesse, Breite, Rundung und Innenabstand gelten weiter; mit eigener Hintergrundfarbe ist er flach in dieser Farbe, Glanzkante und Icon-Feld bleiben
+2. Stil "Kontur" des Button-Blocks: feine Kante und Schrift in Themefarbe, so hoch wie der Glanz-Button, beim Ueberfahren in Themefarbe gefuellt wie die Rahmen-Buttons des Themes
+3. Schriftgroesse und Mindestbreite des Glanz-Buttons stehen als --btn-font-size und --btn-min-width in tokens.css; glass.css, blocks.css und theme.json nutzen dieselben Werte
+
 #### Version 3.44.0:
 
 1. Block-Editor bietet nur noch die Vorgaben des Themes an (theme.json): die Farben "Theme: ..." (jetzt deutsch benannt), die Schriftgroessen Klein, Mittel, Gross und Extragross nach den Ueberschriften im Beitrag (0,875rem, 1,25rem, 1,75rem wie eine Zwischenueberschrift, 2,2rem wie h1 im Beitrag), die Abstaende 2XS bis 2XL nach den Abstaenden des Themes (Mittel ist der Abstand zwischen zwei Bloecken, Gross der Innenabstand einer Flaeche, die grossen werden auf schmalen Bildschirmen kleiner) und die Schatten "Glas" und "Kachel" aus dem Glas-Design, im hellen Schema heller. Farben, Groessen, Abstaende und Schatten von WordPress stehen nicht mehr zur Auswahl. Gespeicherte Inhalte mit Farben oder Schatten von WordPress behalten sie; Schriftgroessen und Abstaende mit den Kennungen von WordPress (z. B. "Gross" oder Abstand 50) haben jetzt die Werte des Themes
