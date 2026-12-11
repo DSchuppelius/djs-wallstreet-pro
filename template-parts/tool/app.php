@@ -38,7 +38,8 @@ defined("ABSPATH") || exit;
                 <?php /* translators: %s: number of saved pages */ ?>
                 data-many="<?php esc_attr_e("%s pages saved on this device", "djs-wallstreet-pro"); ?>"
                 data-busy="<?php esc_attr_e("Saving …", "djs-wallstreet-pro"); ?>"
-                data-failed="<?php esc_attr_e("Saving is not possible right now. Please try again with a network.", "djs-wallstreet-pro"); ?>"></p>
+                data-failed="<?php esc_attr_e("Saving is not possible right now. Please try again with a network.", "djs-wallstreet-pro"); ?>"
+                data-blocked="<?php esc_attr_e("This website does not allow saving pages on this device at the moment.", "djs-wallstreet-pro"); ?>"></p>
         </div>
         <div class="glass-dialog__foot">
             <button type="button" class="btn btn-primary" data-app-install hidden>

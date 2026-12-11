@@ -716,14 +716,16 @@
             busy = true;
             if (status) status.textContent = status.dataset.busy;
             paint();
-            const done = (failed) => {
+            // Gescheitert: "blocked" - die Website verbietet den Service Worker (Content-Security-Policy),
+            // Netz hilft dann nicht; sonst der Hinweis, es mit Netz noch einmal zu versuchen
+            const done = (failed, reason) => {
                 busy = false;
                 paint();
-                if (failed && status) status.textContent = status.dataset.failed;
+                if (failed && status) status.textContent = (reason === "blocked" && status.dataset.blocked) || status.dataset.failed;
                 else refresh();
             };
             job().then(
-                (result) => done(!!result && result.ok === false),
+                (result) => done(!!result && result.ok === false, result && result.error),
                 () => done(true),
             );
         };

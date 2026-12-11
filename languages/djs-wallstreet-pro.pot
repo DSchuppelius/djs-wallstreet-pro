@@ -2203,3 +2203,7 @@ msgid "Offline - saved pages only"
 #, php-format
 msgid "The SVG file contains parts that are not allowed (%s) and was not accepted. Upload it through the media library, which cleans it."
 msgstr ""
+
+#: template-parts/tool/app.php
+msgid "This website does not allow saving pages on this device at the moment."
+msgstr ""

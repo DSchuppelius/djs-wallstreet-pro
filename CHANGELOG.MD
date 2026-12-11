@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.41.1:
+
+1. Fenster "Als App nutzen": Verbietet die Website den Service Worker (Content-Security-Policy ohne worker-src 'self'), steht dort jetzt "Diese Website lässt das Speichern auf diesem Gerät zurzeit nicht zu" statt "Bitte mit Netz noch einmal versuchen" - Netz hilft dann nicht. Scheitert das Einschalten, bleibt der Knopf bei "Offline speichern" (DJS-Wallstreet-Pro Post-Types ab 1.25.1 meldet den Grund und nimmt das Einschalten zurück; der Website-Zustand nennt, was in der Richtlinie fehlt)
+
 #### Version 3.41.0:
 
 1. Web-App (DJS-Wallstreet-Pro Post-Types ab 1.25.0): Knopf "App & offline" im Kopf jeder Uebersicht der Tools (im Hub unter den Leisten) und neben "Merken" unter jedem Tool. Er erscheint nur, wenn der Browser es kann, und oeffnet das Fenster "Als App nutzen" im Aufbau des Hinweis-Fensters: "App installieren", sobald der Browser es anbietet, auf iPhone und iPad der Weg ueber "Teilen", sonst der Hinweis auf das Menue des Browsers. Darunter "Offline speichern" mit der Zahl gespeicherter Seiten und dem belegten Speicher, eingeschaltet "Gespeicherte Seiten loeschen". Liegt die Seite auf dem Geraet, zeigt der Knopf einen Haken

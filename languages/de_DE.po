@@ -3029,3 +3029,7 @@ msgstr "Offline – nur gespeicherte Seiten"
 #, php-format
 msgid "The SVG file contains parts that are not allowed (%s) and was not accepted. Upload it through the media library, which cleans it."
 msgstr "Die SVG-Datei enthält unerlaubte Teile (%s) und wurde nicht angenommen. Bitte über die Mediathek hochladen, die sie bereinigt."
+
+#: template-parts/tool/app.php
+msgid "This website does not allow saving pages on this device at the moment."
+msgstr "Diese Website lässt das Speichern auf diesem Gerät zurzeit nicht zu."
