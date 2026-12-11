@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
+
 define("FACEBOOK_URL", "https://facebook.com");
 define("TWITTER_URL", "https://twitter.com");
 define("LINKEDIN_URL", "https://linkedin.com");

@@ -11,6 +11,7 @@
  * (Spaltenbreite), portfolio_homepage_item_layouts (single/block/clover-items = Rundungen je Position),
  * view_all_projects_btn_enabled.
  */
+defined("ABSPATH") || exit;
 
 $pt = djs_pt();
 if (!$pt || !defined("PORTFOLIO_POST_TYPE")) {

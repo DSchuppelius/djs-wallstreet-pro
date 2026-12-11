@@ -9,6 +9,7 @@
  *
  * Einzelansicht eines Projekts mit Details, Vor/Zurueck und verwandten Projekten.
  */
+defined("ABSPATH") || exit;
 
 if (!defined("DJS_POSTTYPE_PLUGIN")) {
     get_template_part("template-specials/not_loaded", "plugin");

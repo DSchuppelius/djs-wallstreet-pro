@@ -9,6 +9,7 @@
  *
  * Einzelbeitrag. Der Titel steht als <h1> im Seitenbanner.
  */
+defined("ABSPATH") || exit;
 
 $has_thumb = has_post_thumbnail() && !post_password_required();
 $badge     = djs_show_post_date();

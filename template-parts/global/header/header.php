@@ -10,6 +10,7 @@
  * Gemeinsames Template fuer die Header-Presets 1-6 (ersetzt header-1.php ... header-6.php).
  * Die Unterschiede stehen als Konfiguration in djs_header_preset().
  */
+defined("ABSPATH") || exit;
 
 $preset = $args["preset"] ?? djs_header_preset();
 $sticky = $args["sticky"] ?? false;

@@ -10,6 +10,7 @@
  * Auszug fuer das Format "Bild": erstes Bild.
  * Titel und Meta gibt die Beitragskarte aus (template-parts/content/content.php).
  */
+defined("ABSPATH") || exit;
 
 $content = get_the_content();
 if (has_block("core/image", $content)) {

@@ -11,6 +11,8 @@
  * Das Bild ist ein echtes <img> (statt CSS-Hintergrund): es kann priorisiert geladen
  * werden (LCP), bekommt srcset und fuer "Parallax-Header" verschiebt es theme.js.
  */
+defined("ABSPATH") || exit;
+
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 // Der Fuss schliesst den Parallax-Container nur, wenn das Banner ihn geoeffnet hat (show_rellax_div)
 DJS_Context::set("banner", true);

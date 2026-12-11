@@ -11,6 +11,7 @@
  * $args: footer (callable) gibt eine Abschlusszeile am Ende der Kachel aus,
  *        corner (callable) etwas fuer rechts in der Kopfzeile, ohne Kopfzeile oben rechts im Text (z. B. das Hinweis-Symbol eines Tools).
  */
+defined("ABSPATH") || exit;
 
 $has_thumb = has_post_thumbnail() && !post_password_required(); ?>
 

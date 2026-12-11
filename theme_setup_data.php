@@ -7,6 +7,7 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
 
 if (defined('DJS_CORE_PLUGIN_CLASSES_PATH') && file_exists(DJS_CORE_PLUGIN_CLASSES_PATH . 'djs_setup.php')) {
     require_once DJS_CORE_PLUGIN_CLASSES_PATH . 'djs_setup.php';

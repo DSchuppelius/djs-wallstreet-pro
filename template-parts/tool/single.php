@@ -20,6 +20,7 @@
  * Am Ende der Kachel: "Merken" (erscheint mit JavaScript, tools.js initToolFavorites). Darunter
  * der Weg zum vorherigen und naechsten Tool des Bereichs - im Aufbau der Beitragsnavigation.
  */
+defined("ABSPATH") || exit;
 
 $layout = djs_tool_style("single", (string) ($args["layout"] ?? ""));
 

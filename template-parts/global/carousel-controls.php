@@ -9,6 +9,7 @@
  *
  * Bedienelemente fuer [data-carousel] (siehe assets/js/carousel.js).
  */
+defined("ABSPATH") || exit;
 
 ?>
 <div class="carousel__controls">

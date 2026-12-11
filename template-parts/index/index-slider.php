@@ -12,6 +12,7 @@
  *  - slidertype "revolution": Slider Revolution ueber add_revslider() - unveraendert
  *  - sonst:                   Seitenbanner
  */
+defined("ABSPATH") || exit;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 $pt            = djs_pt();

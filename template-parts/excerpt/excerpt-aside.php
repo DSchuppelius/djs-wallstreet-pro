@@ -10,5 +10,6 @@
  * Auszug fuer das Format "Kurzmitteilung": der ganze (kurze) Inhalt.
  * Titel und Meta gibt die Beitragskarte aus (template-parts/content/content.php).
  */
+defined("ABSPATH") || exit;
 
 the_content();

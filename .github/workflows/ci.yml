@@ -1,7 +1,9 @@
 # Pruefung bei jedem Push und Pull Request:
-#   - PHP-Syntax aller Dateien mit der aeltesten und der aktuellen unterstuetzten PHP-Version
+#   - PHP-Syntax aller Dateien und die PHP-Tests (tests/*.test.php) mit der aeltesten und der
+#     aktuellen unterstuetzten PHP-Version
 #   - Build (CSS + JS) passt zu den eingecheckten Dateien in assets/dist
 #   - Versionsnummer ist in style.css, package.json, README und CHANGELOG dieselbe
+#   - PHP-Dateien brechen bei Direktaufruf ab, JavaScript-Tests (tests/*.test.mjs)
 # Diese Datei hat bewusst LF-Zeilenenden (Shell-Zeilen in "run").
 name: CI
 
@@ -33,6 +35,14 @@ jobs:
           while IFS= read -r -d '' f; do
             php -l "$f" > /dev/null || fail=1
           done < <(git ls-files -z '*.php')
+          exit $fail
+      - name: PHP-Tests
+        run: |
+          fail=0
+          for f in tests/*.test.php; do
+            [ -e "$f" ] || continue
+            php "$f" || fail=1
+          done
           exit $fail
 
   build:

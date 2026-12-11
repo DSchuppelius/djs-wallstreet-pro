@@ -9,6 +9,7 @@
  *
  * Feature-Sektion: Bild + bis zu drei Merkmale (Customizer des Post-Types-Plugins).
  */
+defined("ABSPATH") || exit;
 
 $pt = djs_pt();
 if (!$pt || !$pt->get("theme_feature_enabled")) {

@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
+
 if (defined("WP_ADMIN") && WP_ADMIN) require_once "shortcode_popup.php";
 
 // parse_shortcode_content() entfernt: nirgends aufgerufen (Theme und alle drei Plugins
@@ -291,6 +293,8 @@ function tooltip_function($atts, $content = null) {
     );
     $text = str_replace($atts["tooltip_word"], "\0", wp_kses_post($atts["tooltip_text"]));
 
-    return '<p class="sc-tooltip short-tooltip">' . str_replace("\0", $link, $text) . "</p>";
+    // Das Wort kann auch in einem Attribut des Textes stehen (title="..."): Dort wuerden die
+    // Anfuehrungszeichen des Links das Attribut beenden. Darum das fertige Ergebnis noch einmal filtern.
+    return wp_kses_post('<p class="sc-tooltip short-tooltip">' . str_replace("\0", $link, $text) . "</p>");
 }
 add_shortcode("tooltip", "tooltip_function");

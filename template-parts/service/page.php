@@ -10,6 +10,7 @@
  * Seitentemplates "Service Two ... Six": drei Services, Call-out, weitere Services.
  * $args: variant (2-6).
  */
+defined("ABSPATH") || exit;
 
 $pt      = djs_pt();
 $variant = max(1, min(6, (int) ($args["variant"] ?? 2)));

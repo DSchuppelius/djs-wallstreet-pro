@@ -14,6 +14,7 @@
  * Archivs ist), sorted (die Tools stehen schon in der gewuenschten Reihenfolge), subs (Zeile mit
  * den Unterbereichen).
  */
+defined("ABSPATH") || exit;
 
 $area = $args["area"] ?? [];
 if (!$area || empty($area["tools"])) {

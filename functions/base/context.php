@@ -27,6 +27,7 @@
  * Was WordPress selbst global fuehrt, bleibt dessen Sache; wo das Theme es braucht, holt es
  * die Werte ueber die beiden Funktionen am Ende dieser Datei.
  */
+defined("ABSPATH") || exit;
 
 final class DJS_Context {
     /** @var array<string, mixed> */

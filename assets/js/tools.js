@@ -595,7 +595,13 @@
             save.addEventListener("click", () => {
                 // Wie gezeigt: aktuelle Reihenfolge, nur die Zeilen der Suche. Semikolon und BOM fuer Excel.
                 // innerText statt textContent: ein Zeilenumbruch (<br>) im Kopf wird zum Leerzeichen
-                const quote = (cell) => '"' + cell.innerText.replace(/\s+/g, " ").trim().replace(/"/g, '""') + '"';
+                // Beginnt eine Zelle mit = + - @ (oder Tab/CR), fuehrt Excel sie als Formel aus: mit ' entschaerfen.
+                // Reine Zahlen (-12,5 %, +3 EUR) und ein einzelnes - als Platzhalter bleiben, wie sie sind.
+                const quote = (cell) => {
+                    let value = cell.innerText.replace(/\s+/g, " ").trim();
+                    if (/^[=+\-@\t\r]/.test(value) && !/^([+-]?\d[\d.,\s]*[^\d\s=+\-@*/^&|!<>(){}[\];:"']{0,4}|[+-])$/.test(value)) value = "'" + value;
+                    return '"' + value.replace(/"/g, '""') + '"';
+                };
                 const shown = (row) => !row.hidden && row.style.display !== "none";
                 const lines = [entry.table.tHead.rows[0], ...Array.from(entry.body.rows).filter(shown)].map((row) => Array.from(row.cells).map(quote).join(";"));
                 const link = doc.createElement("a");

@@ -13,6 +13,7 @@
  * mit nur einer Sprache steht hier nichts. Gibt es die Ansicht in einer Sprache nicht, fuehrt
  * der Eintrag zum Einstieg dieser Sprache und sagt das dazu.
  */
+defined("ABSPATH") || exit;
 
 if (!function_exists("djs_ml_switcher")) {
     return;

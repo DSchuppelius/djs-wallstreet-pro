@@ -15,6 +15,7 @@
  * row: Zeile statt Kachel (Suchergebnisse), heading dann auch h2.
  * sizes: Breite der Karte fuer die Bildauswahl (srcset), wenn sie vom ueblichen Raster abweicht.
  */
+defined("ABSPATH") || exit;
 
 $tool = $args["tool"] ?? [];
 if (!$tool) {

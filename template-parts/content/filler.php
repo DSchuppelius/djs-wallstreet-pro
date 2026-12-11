@@ -9,6 +9,7 @@
  *
  * Fuellflaeche am Spaltenende (Customizer: Fuellelemente hinzufuegen).
  */
+defined("ABSPATH") || exit;
 
 if (DJS_Wallstreet_Pro_Theme_Setup::instance()->get("addflexelements")) { ?>
     <div class="columnfiller surface-card" aria-hidden="true"></div>

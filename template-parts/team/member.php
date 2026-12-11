@@ -9,6 +9,7 @@
  *
  * Karte eines Team-Mitglieds. $args: member (siehe djs_team_member), variant (1-4, about).
  */
+defined("ABSPATH") || exit;
 
 $member  = $args["member"] ?? [];
 $variant = sanitize_html_class((string) ($args["variant"] ?? "1"));

@@ -9,6 +9,7 @@
  *
  * Inhalt der Ueber-uns-Seite: Titel, Text, Autor + Datum (ohne Datums-Plakette).
  */
+defined("ABSPATH") || exit;
 
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class("entry entry--about surface-card"); ?>>

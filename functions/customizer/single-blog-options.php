@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
+
 function wallstreet_single_blog_customizer( $wp_customize ) {
 
     // Die Labels werden hier direkt uebersetzt. Vorher stand weiter unten

@@ -9,6 +9,8 @@
  *
  * Ueber-uns: Beitragsbild, Text + Sidebar, Social-Links, Team, Call-out.
  */
+defined("ABSPATH") || exit;
+
 $current_setup_posttypes = defined("DJS_POSTTYPE_PLUGIN") ? PostTypes_Plugin_Setup::instance() : DJS_Wallstreet_Pro_Theme_Setup::instance();
 
 get_template_parts(["template-parts/index/index", "banner"], true);

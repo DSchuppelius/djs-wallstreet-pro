@@ -2957,3 +2957,9 @@ msgstr "Sprache"
 #: template-parts/global/header/language-switcher.php
 msgid "This page is not translated - to the overview"
 msgstr "Diese Seite ist nicht übersetzt – zur Übersicht"
+
+#. translators: %s: list of removed SVG parts, e.g. "<script>, <svg onload>"
+#: functions/theme/svg.php
+#, php-format
+msgid "The SVG file contains parts that are not allowed (%s) and was not accepted. Upload it through the media library, which cleans it."
+msgstr "Die SVG-Datei enthält unerlaubte Teile (%s) und wurde nicht angenommen. Bitte über die Mediathek hochladen, die sie bereinigt."

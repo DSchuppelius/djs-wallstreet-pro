@@ -11,6 +11,7 @@
  * Auf der Startseite und den Karussell-Templates als Karussell (Customizer: Effekt, Anzahl,
  * Dauer, Pause), auf den Grid-Templates als Raster. Kartenstil 1-4 = testimonial_design_style.
  */
+defined("ABSPATH") || exit;
 
 $pt = djs_pt();
 if (!$pt) {

@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.40.5:
+
+1. Sicherheit: SVG-Dateien, die ohne vorherige Bereinigung ins Upload-Verzeichnis geschrieben werden (wp_upload_bits - XML-RPC wp.uploadFile/metaWeblog.newMediaObject, Importe), werden nur noch angenommen, wenn die Bereinigung nichts Sicherheitsrelevantes entfernen muesste (Skript, Ereignisse, Verweise nach aussen, unbekannte SVG- oder HTML-Elemente). Sonst lehnt der Upload mit Hinweis auf die Mediathek ab. Bisher landeten solche Dateien unbereinigt in /uploads. Daten von Zeichenprogrammen (Inkscape, Illustrator ...) gelten nicht als sicherheitsrelevant, harmlose Dateien gehen weiter durch
+2. Sicherheit/Last: Die Reiter der Suche laden fuer die Zaehlung nur noch ID und Beitragstyp der Treffer statt bis zu 2000 vollstaendiger Beitraege. Jeder neue Suchbegriff umgeht den Seiten-Cache - so liess sich die Datenbank mit wechselnden Begriffen stark belasten. Zahlen und Treffer bleiben gleich
+3. Sicherheit: Kurzcode [tooltip] filtert das fertige Ergebnis noch einmal mit wp_kses_post. Stand das Wort in einem Attribut des Textes (title="..."), konnten die Anfuehrungszeichen des eingesetzten Links das Attribut beenden
+4. Sicherheit: Der CSV-Export der Tool-Tabellen entschaerft Zellen, die Excel als Formel ausfuehren wuerde (= + - @ am Anfang), mit einem vorangestellten '. Zahlen wie -12,5 % bleiben Zahlen
+5. Jede PHP-Datei des Themes bricht beim direkten Aufruf ab (defined("ABSPATH") || exit;) - bisher konnte ein Aufruf je nach Server-Einstellung Pfade in Fehlermeldungen zeigen. Das gilt auch fuer die Wartungsseite wp-content/maintenance.php, die bisher jedem direkt aufgerufen die 503-Seite zeigte: Drop-in-Version 2, ein Verwalter erneuert sie beim naechsten Aufruf des Backends. npm run check prueft das kuenftig fuer alle Dateien, Tests duerfen nur auf der Kommandozeile laufen
+6. SECURITY.MD beschreibt, welche Versionen Korrekturen bekommen und wie Schwachstellen vertraulich gemeldet werden
+7. Tests im Repository: tests/svg.test.php (SVG-Bereinigung und wp_upload_bits mit 31 Faellen, laeuft in der CI mit PHP 8.0 und 8.4) und tests/csv.test.mjs (CSV-Export, laeuft in npm run check)
+
 #### Version 3.40.4:
 
 1. Tabellen in Tools sortieren Zahlen in der Schreibweise der Seite: 1.234,5 auf Deutsch, 1,234.5 auf Englisch, 1 234,5 auf Franzoesisch, dazu technisch mit Punkt. Gelesen wird mit dem Zahlen-Baustein des Post-Types-Plugins (ab 1.24.0, window.djsNumber); ohne ihn bleibt es beim bisherigen Lesen. Geaendert: "1.234" ist auf einer deutschen Seite jetzt 1234 (bisher 1,234)

@@ -10,6 +10,7 @@
  * Weiterlesen-/Alle-anzeigen-Buttons. Frueher GET-Formulare (dabei ging der Anker
  * #more-ID verloren, und Screenreader meldeten ein Formular) - jetzt echte Links.
  */
+defined("ABSPATH") || exit;
 
 function form_more_button($more = "") {
     $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();

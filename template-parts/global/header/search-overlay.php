@@ -10,6 +10,8 @@
  * Vollbild-Suche (Customizer "Suche: Toogle") als natives <dialog>:
  * Fokusfalle, Escape und Hintergrund-Sperre liefert der Browser.
  */
+defined("ABSPATH") || exit;
+
 ?>
 <dialog id="site-search" class="modal site-search" aria-label="<?php esc_attr_e("Search", "djs-wallstreet-pro"); ?>">
     <div class="modal-box site-search__box">

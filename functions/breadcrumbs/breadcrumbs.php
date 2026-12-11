@@ -11,6 +11,7 @@
  * dann als gueltige <ol>-Liste (vorher entstanden verschachtelte <li> ohne <ul>).
  * Zusaetzlich wird schema.org/BreadcrumbList als Microdata ausgegeben.
  */
+defined("ABSPATH") || exit;
 
 /**
  * @return array<int, array{label:string, url?:string, icon?:string}>

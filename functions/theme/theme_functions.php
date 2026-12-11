@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
+
 function get_values_on_current_option($option, $positive, $negative = "", $prefix = "", $suffix = "") {
     $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 

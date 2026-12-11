@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
+
 function get_template_parts($templates, $with_header = false, $with_footer = false) {
     if ($with_header) {
         get_header();

@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
+
 if(defined("DJS_POSTTYPE_PLUGIN")) {
     $templates = [["template-parts/index/index", "banner"], ["template-parts/content/content", "portfolio"]];
     get_template_parts($templates, true, true);

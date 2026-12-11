@@ -9,6 +9,7 @@
  *
  * Einzelbeitrag (Header/Footer laedt single.php).
  */
+defined("ABSPATH") || exit;
 
 get_template_part("template-parts/index/index", "banner");
 

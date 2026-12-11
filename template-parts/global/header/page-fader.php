@@ -11,6 +11,8 @@
  * unsichtbar (Klasse .js wird erst per Skript gesetzt), statt die Seite zu verdecken.
  * Der leuchtende Rahmen (SVG) zeigt den Ladefortschritt, theme.js setzt --p.
  */
+defined("ABSPATH") || exit;
+
 ?>
 <?php /* War die Blende beim Verlassen der letzten Seite schon zu sehen - auch erst halb eingeblendet -
          (theme.js merkt sich Zeit und Deckkraft als "Zeit:Deckkraft"), steht sie hier sofort und
