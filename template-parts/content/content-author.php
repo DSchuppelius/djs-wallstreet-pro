@@ -9,6 +9,7 @@
  *
  * Autorbox unter Beitraegen.
  */
+defined("ABSPATH") || exit;
 
 $author_id   = get_the_author_meta("ID");
 $description = get_the_author_meta("description");

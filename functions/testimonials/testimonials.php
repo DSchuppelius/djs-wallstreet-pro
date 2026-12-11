@@ -1,4 +1,6 @@
 <?php
+defined("ABSPATH") || exit;
+
 function is_testimonial_grid() {
     return str_contains(djs_loaded_template(), "testimonial-grid");
 }

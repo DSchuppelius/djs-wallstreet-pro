@@ -9,6 +9,7 @@
  *
  * Keine Treffer (Suche, leere Archive).
  */
+defined("ABSPATH") || exit;
 
 ?>
 <section class="empty-state surface-card">

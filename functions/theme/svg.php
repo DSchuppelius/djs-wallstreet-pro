@@ -14,8 +14,12 @@
  * abgelehnt. Ist das Plugin "Safe SVG" aktiv, uebernimmt es die Bereinigung und dieser Teil
  * haelt sich zurueck.
  *
+ * Nicht jeder Weg ins Upload-Verzeichnis laesst die Datei vorher aendern: wp_upload_bits() (XML-RPC
+ * wp.uploadFile, Importe) schreibt die Daten so, wie sie kommen. Dort wird eine SVG-Datei nur
+ * angenommen, wenn die Bereinigung nichts Sicherheitsrelevantes entfernen muesste - sonst abgewiesen.
+ *
  * Filter: djs_svg_upload_enabled (bool), djs_svg_allowed_elements, djs_svg_allowed_attributes,
- *         djs_svg_max_bytes.
+ *         djs_svg_metadata_namespaces, djs_svg_max_bytes.
  */
 defined("ABSPATH") || exit;
 
@@ -82,6 +86,53 @@ function djs_svg_allowed_attributes(): array {
 }
 
 /**
+ * Namensraeume, in denen Zeichenprogramme ihre Daten ablegen (Inkscape, Sodipodi, RDF/Dublin Core,
+ * Creative Commons, Adobe, Sketch, Serif). Der Browser zeigt diese Elemente nicht an und fuehrt
+ * nichts aus - werden sie entfernt, ist das keine Bereinigung aus Sicherheitsgruenden.
+ *
+ * @return string[] Anfaenge der Namensraum-Adressen
+ */
+function djs_svg_metadata_namespaces(): array {
+    static $list = null;
+    return $list ??= (array) apply_filters("djs_svg_metadata_namespaces", [
+        "http://www.inkscape.org/namespaces/inkscape",
+        "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+        "http://purl.org/dc/",
+        "http://creativecommons.org/ns#",
+        "http://web.resource.org/cc/",
+        "http://ns.adobe.com/",
+        "adobe:ns:meta/",
+        "http://www.bohemiancoding.com/sketch/ns",
+        "http://www.serif.com/",
+    ]);
+}
+
+/**
+ * Nur Daten eines Zeichenprogramms? Gilt fuer ein Element in einem dieser Namensraeume, wenn auch
+ * darunter nur solche Elemente (und Text) stehen.
+ */
+function djs_svg_is_metadata(DOMElement $el): bool {
+    $is_meta = static function (string $ns): bool {
+        foreach (djs_svg_metadata_namespaces() as $prefix) {
+            if ($prefix !== "" && strncmp($ns, $prefix, strlen($prefix)) === 0) {
+                return true;
+            }
+        }
+        return false;
+    };
+    if (!$is_meta((string) $el->namespaceURI)) {
+        return false;
+    }
+    foreach ($el->getElementsByTagName("*") as $child) {
+        if (!$is_meta((string) $child->namespaceURI)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/**
  * Ist ein Wert frei von Verweisen nach aussen und von Skript? url() darf nur auf eine Kennung
  * in derselben Datei zeigen. Maskierungen (\6a...) gelten als Versuch, das zu umgehen.
  */
@@ -124,9 +175,16 @@ function djs_svg_href_is_safe(string $element, string $value): bool {
 /**
  * SVG bereinigen.
  *
+ * $removed nennt danach, was aus Sicherheitsgruenden entfernt wurde (Skript, Ereignisse, Verweise
+ * nach aussen, unbekannte SVG- oder HTML-Elemente, Verarbeitungsanweisungen). Nicht darin stehen
+ * Kommentare, die Dokumenttyp-Angabe, Daten von Zeichenprogrammen und unbekannte Attribute ohne
+ * gefaehrlichen Inhalt - deren Wegfall aendert an der Sicherheit nichts.
+ *
+ * @param string[]|null $removed
  * @return string|WP_Error bereinigtes SVG oder der Grund, warum die Datei nicht angenommen wird
  */
-function djs_svg_sanitize(string $svg) {
+function djs_svg_sanitize(string $svg, ?array &$removed = null) {
+    $removed = [];
     if (!class_exists("DOMDocument")) {
         return new WP_Error("djs_svg", __("SVG files cannot be checked on this server (PHP extension dom is missing).", "djs-wallstreet-pro"));
     }
@@ -171,6 +229,9 @@ function djs_svg_sanitize(string $svg) {
     // Alles ausserhalb des Wurzelelements (Verarbeitungsanweisungen wie xml-stylesheet) entfernen
     foreach (iterator_to_array($doc->childNodes) as $node) {
         if ($node !== $root) {
+            if ($node instanceof DOMProcessingInstruction) {
+                $removed[] = "<?" . $node->target . "?>";
+            }
             $doc->removeChild($node);
         }
     }
@@ -205,6 +266,14 @@ function djs_svg_sanitize(string $svg) {
                 $keep = false;
             }
             if (!$keep) {
+                // Sicherheitsrelevant ist ein Attribut ohne Namensraum (bzw. SVG/xlink/XHTML), das ein Ereignis
+                // oder einen Verweis traegt, oder dessen Wert nicht sicher ist. Ein nur unbekanntes
+                // Attribut (enable-background ...) und Attribute fremder Namensraeume (inkscape:...,
+                // xml:base) fuehren nichts aus.
+                if (in_array($ns, ["", $svg_ns, $xlink_ns, "http://www.w3.org/1999/xhtml"], true)
+                    && (stripos($local, "on") === 0 || isset($attributes[$local]) || in_array(strtolower($local), ["href", "src", "action", "formaction", "base"], true) || !djs_svg_value_is_safe($value))) {
+                    $removed[] = "<$name " . ($ns === $xlink_ns ? "xlink:" : "") . "$local>";
+                }
                 $el->removeAttributeNode($attr);
             }
         }
@@ -223,10 +292,14 @@ function djs_svg_sanitize(string $svg) {
         foreach (iterator_to_array($el->childNodes) as $child) {
             if ($child instanceof DOMElement) {
                 if ($child->namespaceURI !== $svg_ns || !isset($elements[$child->localName])) {
+                    if (!djs_svg_is_metadata($child)) {
+                        $removed[] = "<" . $child->nodeName . ">";
+                    }
                     $el->removeChild($child);
                 } elseif ($child->localName === "style") {
                     $type = strtolower(trim($child->getAttribute("type")));
                     if (($type !== "" && $type !== "text/css") || !djs_svg_value_is_safe($child->textContent) || strpos($child->textContent, "<") !== false) {
+                        $removed[] = "<style>";
                         $el->removeChild($child);
                     } else {
                         $stack[] = $child;
@@ -235,6 +308,7 @@ function djs_svg_sanitize(string $svg) {
                     $stack[] = $child;
                 }
             } elseif ($child instanceof DOMProcessingInstruction || $child instanceof DOMEntityReference || $child instanceof DOMDocumentType) {
+                $removed[] = $child instanceof DOMProcessingInstruction ? "<?" . $child->target . "?>" : "<!" . $child->nodeName . ">";
                 $el->removeChild($child);
             } elseif ($child instanceof DOMComment) {
                 $el->removeChild($child);
@@ -247,6 +321,35 @@ function djs_svg_sanitize(string $svg) {
         return new WP_Error("djs_svg", __("The file is not a valid SVG image.", "djs-wallstreet-pro"));
     }
     return '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . $out . "\n";
+}
+
+/**
+ * SVG-Daten fuer wp_upload_bits(): annehmen, wenn die Bereinigung nichts Sicherheitsrelevantes
+ * entfernen muesste, sonst mit Begruendung abweisen.
+ *
+ * @param array|string $upload ['name' => ..., 'bits' => ..., 'time' => ...] oder bereits eine Fehlermeldung
+ * @return array|string
+ */
+function djs_svg_upload_bits($upload) {
+    if (!is_array($upload) || !preg_match('~\.svgz?$~i', (string) ($upload["name"] ?? ""))) {
+        return $upload;
+    }
+    if (preg_match('~\.svgz$~i', (string) $upload["name"])) {
+        return __("Compressed SVG files (svgz) are not accepted.", "djs-wallstreet-pro");
+    }
+    $removed = [];
+    $clean = djs_svg_sanitize((string) ($upload["bits"] ?? ""), $removed);
+    if (is_wp_error($clean)) {
+        return $clean->get_error_message();
+    }
+    if ($removed) {
+        return sprintf(
+            /* translators: %s: list of removed SVG parts, e.g. "<script>, <svg onload>" */
+            __("The SVG file contains parts that are not allowed (%s) and was not accepted. Upload it through the media library, which cleans it.", "djs-wallstreet-pro"),
+            implode(", ", array_slice(array_unique($removed), 0, 5))
+        );
+    }
+    return $upload;
 }
 
 /** Ist das eine SVG-Datei (nach Name oder gemeldetem Typ)? */
@@ -296,6 +399,11 @@ if (djs_svg_upload_enabled()) {
         add_filter("wp_handle_upload_prefilter", $djs_svg_prefilter);
         add_filter("wp_handle_sideload_prefilter", $djs_svg_prefilter);
     }
+
+    // wp_upload_bits() (XML-RPC wp.uploadFile/metaWeblog.newMediaObject, Importe) schreibt die Daten
+    // unveraendert - der Filter kann sie nur abweisen. Gilt auch, wenn "Safe SVG" aktiv ist: Hier wird
+    // nichts veraendert, eine zweite Pruefung schadet also nicht.
+    add_filter("wp_upload_bits", "djs_svg_upload_bits");
 
     // Breite und Hoehe aus der Datei (width/height, sonst viewBox): WordPress kennt sie bei SVG
     // nicht - Bildbloecke und die Mediathek braeuchten sonst geratene Masse.

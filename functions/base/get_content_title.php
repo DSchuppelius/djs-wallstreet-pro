@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
+
 function get_content_title($separator = ': ') {
     $output = "";
     $title = get_the_title();

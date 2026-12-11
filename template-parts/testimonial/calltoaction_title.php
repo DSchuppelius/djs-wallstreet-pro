@@ -9,6 +9,7 @@
  *
  * Ueberschrift ueber den Testimonials (Testimonial-Seitentemplates).
  */
+defined("ABSPATH") || exit;
 
 $pt = djs_pt();
 if (!$pt) {

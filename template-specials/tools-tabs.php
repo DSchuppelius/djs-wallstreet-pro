@@ -7,4 +7,6 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
+
 get_template_part("template-parts/tool/page", null, ["style" => "tabs"]);

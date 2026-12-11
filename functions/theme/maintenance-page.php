@@ -1,13 +1,14 @@
 <?php
 /*
  * DJS Wallstreet Pro - Wartungsseite (maintenance drop-in)
- * djs-maintenance-version: 1
+ * djs-maintenance-version: 2
  *
  * WordPress zeigt waehrend Aktualisierungen diese Datei, wenn sie als wp-content/maintenance.php
  * liegt - sonst nur eine Zeile Text ohne Gestaltung. Das Theme legt sie dort ab
  * (functions/theme/maintenance.php). Zu diesem Zeitpunkt sind weder Datenbank noch Theme oder
  * Plugins geladen: Die Seite kommt deshalb ohne jede WordPress-Funktion und ohne fremde Dateien aus.
  */
+defined("ABSPATH") || exit;
 
 $djs_lang = stripos((string) ($_SERVER["HTTP_ACCEPT_LANGUAGE"] ?? "de"), "de") === 0 ? "de" : "en";
 $djs_host = preg_replace('~[^a-z0-9.\-]~i', "", (string) ($_SERVER["HTTP_HOST"] ?? ""));

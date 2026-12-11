@@ -25,6 +25,7 @@
  * JavaScript bleibt der Platzhalter ein gewoehnlicher Link. Bei mehreren hundert Tools machte das
  * Menue sonst den groessten Teil jeder Seite aus.
  */
+defined("ABSPATH") || exit;
 
 const DJS_TOOL_MENU_ID_BASE = 900000000;
 

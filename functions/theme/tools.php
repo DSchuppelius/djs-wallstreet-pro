@@ -11,6 +11,7 @@
  * Die Daten (Katalog, auf Wunsch ueber alle Seiten des Netzwerks) liefert das Plugin;
  * ohne Plugin oder mit einer aelteren Plugin-Version bleibt hier alles still.
  */
+defined("ABSPATH") || exit;
 
 function djs_tools_available(): bool {
     return defined('TOOL_POST_TYPE') && function_exists('djs_tools_catalog');

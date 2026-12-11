@@ -12,6 +12,7 @@
  * oder Tabellen) und ob nur ein Bereich gezeigt wird, legt der Kasten "Toolbox on this page" an
  * der Seite fest (functions/theme/tools.php). $args: style (list, tiles, tabs).
  */
+defined("ABSPATH") || exit;
 
 if (!djs_tools_available()) {
     get_template_part("template-specials/not_loaded", "plugin");

@@ -11,6 +11,7 @@
  * Barrierefreiheits-Symbol; bei Hover/Fokus fahren Schrift kleiner, Zuruecksetzen und Schrift
  * groesser aus - und, falls im Customizer erlaubt, die Wahl des Farbschemas.
  */
+defined("ABSPATH") || exit;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 $font_controls = (bool) $current_setup->get("font_size_controls_enabled");

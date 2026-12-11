@@ -16,6 +16,7 @@
  * Daten an Dritte schickt. Ein PayPal-Spendenknopf ist als Link genauso erreichbar:
  * https://www.paypal.com/donate/?hosted_button_id=...
  */
+defined("ABSPATH") || exit;
 
 /**
  * Die Knoepfe des Abschnitts - nur Paare mit Beschriftung und Adresse.

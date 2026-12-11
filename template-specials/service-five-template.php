@@ -9,6 +9,7 @@
  *
  * Service-Seite, Variante 5 (Darstellung wie Startseiten-Service 5).
  */
+defined("ABSPATH") || exit;
 
 if (!defined("DJS_POSTTYPE_PLUGIN")) {
     get_template_part("template-specials/not_loaded", "plugin");

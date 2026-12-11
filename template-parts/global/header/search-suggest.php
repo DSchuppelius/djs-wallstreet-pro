@@ -12,6 +12,7 @@
  * Seiten. Die Liste fuellt theme.js (initSearchSuggest) aus /wp-json/djs/v1/tools; ohne Tools oder
  * ohne das Post-Types-Plugin steht hier nichts.
  */
+defined("ABSPATH") || exit;
 
 $suggest_url = function_exists("djs_tool_suggest_url") ? djs_tool_suggest_url() : "";
 if ($suggest_url === "") {

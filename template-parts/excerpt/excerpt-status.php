@@ -10,6 +10,7 @@
  * Format "Status": Inhalt als Terminal-Anzeige mit Zeichenzaehler (255 Zeichen je Seite).
  * Titel und Meta gibt die Beitragskarte aus (template-parts/content/content.php).
  */
+defined("ABSPATH") || exit;
 
 $content        = wp_strip_all_tags(get_the_content());
 $content_length = mb_strlen($content);

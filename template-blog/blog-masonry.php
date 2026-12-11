@@ -9,6 +9,7 @@
  *
  * Kompatibilitaet: Masonry-Liste, Spaltenzahl aus dem Namen des Seitentemplates.
  */
+defined("ABSPATH") || exit;
 
 $columns = (int) filter_var(basename((string) get_page_template_slug(), ".php"), FILTER_SANITIZE_NUMBER_INT);
 djs_blog_page(["view" => "masonry", "sidebar" => "none", "columns" => $columns ? abs($columns) : 3]);

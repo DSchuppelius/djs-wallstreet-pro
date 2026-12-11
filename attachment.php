@@ -9,6 +9,7 @@
  *
  * Anhangseite: Bild gross, Beschreibung, EXIF-Daten, verknuepfter Beitrag.
  */
+defined("ABSPATH") || exit;
 
 get_template_parts(["template-parts/index/index", "banner"], true);
 

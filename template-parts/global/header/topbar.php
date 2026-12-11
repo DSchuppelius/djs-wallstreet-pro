@@ -9,6 +9,7 @@
  *
  * Kopfzeile ueber dem Header: Social-Media-Links und Kontaktdaten.
  */
+defined("ABSPATH") || exit;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 $show_social   = (bool) $current_setup->get("header_social_media_enabled");

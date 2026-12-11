@@ -9,6 +9,7 @@
  *
  * Helfer fuer die Inhalte des Post-Types-Plugins (Team, Testimonials, Kunden ...) und gemeinsame Abschnitts-Bausteine.
  */
+defined("ABSPATH") || exit;
 
 /**
  * Abschnittsueberschrift (Startseiten-Sektionen, Team, Testimonials ...).

@@ -9,6 +9,7 @@
  *
  * Kopfzeile eines Beitrags: Format, Datum, Kommentaranzahl.
  */
+defined("ABSPATH") || exit;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 $format_label  = ($args["format"] ?? true) ? djs_post_format_label() : "";

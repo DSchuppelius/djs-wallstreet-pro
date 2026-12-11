@@ -7,6 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
+
 if (class_exists("WP_Customize_Control")) {
     if (!class_exists("WP_Color_Customize_Control")) {
         class WP_Color_Customize_Control extends WP_Customize_Control {

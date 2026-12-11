@@ -9,6 +9,7 @@
  *
  * Hinweis, wenn ein Seitentemplate das Post-Types-Plugin braucht.
  */
+defined("ABSPATH") || exit;
 
 get_template_parts(["template-parts/index/index", "banner"], true);
 

@@ -9,6 +9,7 @@
  *
  * Logo-Leiste fuer Kunden und Partner. $args: type (client|partner).
  */
+defined("ABSPATH") || exit;
 
 $pt   = djs_pt();
 $type = ($args["type"] ?? "client") === "partner" ? "partner" : "client";

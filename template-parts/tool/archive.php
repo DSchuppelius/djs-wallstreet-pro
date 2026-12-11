@@ -11,6 +11,7 @@
  * (Liste, Kacheln, Reiter) kommt aus Toolbox > Einstellungen; gebaut wird sie in overview.php.
  * Mit ?tab=<bereich> oder auf einer Bereichsseite steht nur dieser Bereich da.
  */
+defined("ABSPATH") || exit;
 
 get_template_parts(["template-parts/index/index", "banner"], true);
 

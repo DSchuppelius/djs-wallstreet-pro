@@ -9,6 +9,7 @@
  *
  * Call-out-Bereich (Customizer: Call-out).
  */
+defined("ABSPATH") || exit;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 if (!$current_setup->get("call_out_area_enabled")) {

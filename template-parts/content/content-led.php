@@ -9,6 +9,7 @@
  *
  * Format-LED oben rechts an Beitraegen mit Beitragsformat (Farbe je Format, blinkt bei Hover).
  */
+defined("ABSPATH") || exit;
 
 $format = get_post_format();
 if (!$format) {

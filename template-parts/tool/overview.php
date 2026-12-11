@@ -33,6 +33,7 @@
  * Darunter die Leiste "Beliebt" mit den meistaufgerufenen Tools dieser Uebersicht
  * (djs_tool_popular), jedes mit seiner Zahl der Aufrufe - sie entfaellt, solange es dafuer zu wenige Aufrufe gibt.
  */
+defined("ABSPATH") || exit;
 
 $kind    = ($args["kind"] ?? "") === DJS_TOOL_KIND_DATA ? DJS_TOOL_KIND_DATA : DJS_TOOL_KIND_TOOL;
 $style   = djs_tool_style("overview", (string) ($args["style"] ?? ""));

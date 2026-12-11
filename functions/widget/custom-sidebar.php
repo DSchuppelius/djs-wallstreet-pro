@@ -10,6 +10,8 @@
  * Widget-Bereiche. Titel sind <h2> statt <h1> (eine Seite hat genau eine h1),
  * Spalten entstehen per CSS Grid statt ueber Bootstrap-Klassen.
  */
+defined("ABSPATH") || exit;
+
 function theme_widgets_init() {
     register_sidebar([
         "name"          => esc_html__("Sidebar widget area", "djs-wallstreet-pro"),

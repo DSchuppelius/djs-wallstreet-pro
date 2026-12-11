@@ -9,6 +9,7 @@
  *
  * Seitenrahmen: Farbmodus, Header-Presets, Meta-Angaben, Body-Klassen.
  */
+defined("ABSPATH") || exit;
 
 /* -------------------------------------------------------------------------
  *  Farbmodus (daisyUI-Themes)

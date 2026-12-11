@@ -13,6 +13,7 @@
  *  - aria-expanded/aria-controls fuer Screenreader, aria-current fuer die aktive Seite
  * Das Verhalten (Hover/Fokus am Desktop, Akkordeon mobil) steckt in assets/js/theme.js.
  */
+defined("ABSPATH") || exit;
 
 /**
  * Pfeil-Icon als Inline-SVG - unabhaengig davon, ob eine Icon-Schrift geladen ist.

@@ -10,6 +10,7 @@
  * Freier Inhaltsabschnitt der Startseite: gibt den Inhalt der im Customizer
  * gewaehlten Seite aus (Homepage-Einstellungen: "Seite fuer den Inhaltsabschnitt").
  */
+defined("ABSPATH") || exit;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 $page_id = absint($current_setup->get("home_content_page"));

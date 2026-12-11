@@ -10,6 +10,7 @@
  * Team-Sektion (Startseite, Team-Seitentemplates). Ersetzt team-1.php ... team-4.php.
  * Customizer: team_design_style (Kartenstil 1-4), team_design_layout_style (Spaltenbreite).
  */
+defined("ABSPATH") || exit;
 
 $pt = djs_pt();
 if (!$pt || !defined("TEAM_POST_TYPE")) {

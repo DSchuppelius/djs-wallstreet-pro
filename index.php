@@ -9,6 +9,7 @@
  *
  * Blog-Startseite und Fallback aller Listen.
  */
+defined("ABSPATH") || exit;
 
 get_template_parts(["template-parts/index/index", "banner"], true);
 

@@ -11,6 +11,8 @@
  * Layout "narrow" fuer ein einzelnes Tool, unabhaengig vom Standard der Seite
  * (siehe template-parts/tool/single.php).
  */
+defined("ABSPATH") || exit;
+
 if (!function_exists("djs_tools_available") || !djs_tools_available()) {
     get_template_part("template-specials/not_loaded", "plugin");
     return;

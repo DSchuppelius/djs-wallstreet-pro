@@ -11,6 +11,8 @@
  * Das Formular wird VOR der Ausgabe verarbeitet; Fehler und Erfolg rendert das Template
  * selbst (vorher blendeten nachgeladene jQuery-Schnipsel die Meldungen ein).
  */
+defined("ABSPATH") || exit;
+
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 
 /* ---- Formularverarbeitung ------------------------------------------- */

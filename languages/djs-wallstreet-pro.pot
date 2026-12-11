@@ -2197,4 +2197,9 @@ msgstr ""
 
 #: functions/theme/tools.php
 msgid "Offline - saved pages only"
+
+#. translators: %s: list of removed SVG parts, e.g. "<script>, <svg onload>"
+#: functions/theme/svg.php
+#, php-format
+msgid "The SVG file contains parts that are not allowed (%s) and was not accepted. Upload it through the media library, which cleans it."
 msgstr ""

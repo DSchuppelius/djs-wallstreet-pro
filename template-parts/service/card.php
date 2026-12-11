@@ -9,6 +9,7 @@
  *
  * Service-Karte. $args: item (djs_service_item), variant (1-6).
  */
+defined("ABSPATH") || exit;
 
 $item    = $args["item"] ?? [];
 $variant = (int) ($args["variant"] ?? 1);

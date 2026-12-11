@@ -7,6 +7,7 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  */
+defined("ABSPATH") || exit;
 
 $field_id = wp_unique_id("search-field-");
 $label    = !empty($args["aria_label"]) ? $args["aria_label"] : __("Search", "djs-wallstreet-pro"); ?>
