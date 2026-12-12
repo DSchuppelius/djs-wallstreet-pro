@@ -277,7 +277,11 @@
         }
 
         .site-header--tab .site-menu > li:is(.active, :hover, .is-open, :has(> .site-menu__link:focus-visible, > .site-menu__row :focus-visible)) > :is(.site-menu__link, .site-menu__row),
-        .site-header--tab .site-menu > li:is(.active, :hover, .is-open, :has(> .site-menu__link:focus-visible, > .site-menu__row :focus-visible)) > .site-menu__row > * {
+        /* Die Kinder der Zeile beim Namen (Link, Aufklapp-Knopf) statt "*": Hinter einem :has() macht
+           "*" jedes Element der Seite von der Regel abhaengig - jede Klassenaenderung irgendwo
+           (Karussell-Wechsel) liess den Browser dann alle Stile neu berechnen, das Scrollen stockte.
+           :where() laesst die Gewichtung wie bei "*". */
+        .site-header--tab .site-menu > li:is(.active, :hover, .is-open, :has(> .site-menu__link:focus-visible, > .site-menu__row :focus-visible)) > .site-menu__row > :where(.site-menu__link, .site-menu__toggle) {
             color: var(--color-primary-content);
         }
 

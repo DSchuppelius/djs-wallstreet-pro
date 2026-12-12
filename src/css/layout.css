@@ -844,6 +844,15 @@
     /* ---------------------------------------------------------------- */
     /*  Pop-overs im Header (Suche, Sprache)                            */
     /* ---------------------------------------------------------------- */
+    /* Das Panel eines Dropdowns bekommt keinen sichtbaren Fokusrahmen (im Kontrastmodus des Systems
+       zeigt der Browser den durchsichtigen Rahmen). Ersetzt die Regel von daisyUI, die der Build
+       herausnimmt, weil sie bei jedem Klassenwechsel auf der Seite Rechenzeit kostete
+       (tools/dist-css.mjs). */
+    .dropdown > .dropdown-content:focus {
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+    }
+
     .site-popover>summary {
         list-style: none;
     }

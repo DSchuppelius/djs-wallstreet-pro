@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.48.8:
+
+1. Kleine Ruckler beim Scrollen: Aenderte sich waehrend des Scrollens irgendwo eine Klasse - der Header schrumpft, ein Karussell wechselt -, berechnete der Browser die Stile der ganzen Seite neu, und ein Bild fiel aus. Schuld waren drei Selektoren: eine Regel von daisyUI fuer das Typography-Plugin (.prose, vom Theme nicht genutzt; "[class~=not-prose] *" haengt jedes Element an die Klassenliste aller Vorfahren), eine fuer den Fokusrahmen von Dropdowns (":has(~ [class*=dropdown-content])") und eine eigene fuer die Reiter des Menues ("*" hinter einem :has()). Die beiden von daisyUI nimmt der Build heraus (neu: tools/dist-css.mjs, den Fokusrahmen regelt ".dropdown > .dropdown-content:focus"), die eigene nennt Link und Aufklapp-Knopf beim Namen. Gemessen in Chrome: Klassenwechsel am body 0,2 statt 13 ms, an anderen Elementen 0,1 statt 4 ms; lange Stilberechnungen waehrend eines Scrollwegs ueber die Startseite 1-2 statt 37. Am Aussehen aendert sich nichts
+2. Karussells ruhen ausserhalb des Fensters: Der automatische Wechsel lief weiter, auch wenn der Slider laengst weggescrollt war, und kostete bei jedem Schritt Stilberechnung und Malen. Zurueck im Fenster laeuft er weiter. Punkte, Pause-Knopf und inert werden nur noch geschrieben, wenn sich ihr Zustand aendert
+3. Fester Header: Die Variablen am <html> (--page-w, --header-h, --sticky-offset) werden nur bei neuem Wert geschrieben. --sticky-offset (Abstand fuer Sprungziele) folgte bisher der Hoehe des Headers Bild fuer Bild, waehrend er schrumpft - jeder Zwischenwert war eine Stilberechnung der ganzen Seite. Er wird jetzt einmal nach dem Uebergang gesetzt und richtet sich nach dem verkleinerten Header
+4. tests/style-recalc.test.mjs prueft das gebaute Stylesheet auf solche Selektoren, den Nachlauf und die Schreibstellen in den Skripten
+
 #### Version 3.48.7:
 
 1. Schriftgroesse und Farbschema des Besuchers gelten fuer alle Sprachfassungen: Der Browser merkte sich beides im Speicher der Adresse (localStorage). Laeuft eine Sprache unter eigener Subdomain (en.example.org), hatte sie ihre eigene Einstellung - wer in einer Fassung die Schrift groesser oder kleiner gestellt hatte, sah dort einen breiteren oder schmaleren Inhaltsrahmen als in der anderen. Beides liegt jetzt in Cookies (djs-font-size, djs-color-mode, ein Jahr); die gemeinsame Domain nennt der Filter djs_prefs_cookie_domain (das Multilingual-Plugin ab 0.10.1), ohne ihn gilt die Einstellung wie bisher fuer die aufgerufene Adresse
