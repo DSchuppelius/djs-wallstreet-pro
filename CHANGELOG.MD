@@ -1,5 +1,17 @@
 ### Versionhistory
 
+#### Version 3.46.0:
+
+1. Flaechen in Themefarbe mit Schrift darauf werden im selben Farbton so weit abgedunkelt, dass weisse Schrift 4,5:1 erreicht - bei hellen Linkfarben mit schwarzer Schrift entsprechend aufgehellt. Das betrifft Buttons, Reiter, den aktiven Menuepunkt, Topbar, Seitenzahlen, Plaketten, Kreise mit Icon, offene Akkordeon-Titel, den Datei-Knopf und die Baender ueber Fotos. Mit dem Customizer-Standard #00c2a9 wird die flache Flaeche #008674, die unter der Glanzkante #006e60; bisher stand weisse Schrift dort auf 2,3:1. Linien, Fokusrahmen, Punkte und Toenungen sowie Links und Text in Themefarbe bleiben, wie sie sind
+2. Die Farben rechnet PHP aus der Linkfarbe (djs_theme_surface_color() in functions/theme/theme_colors.php) und gibt sie als --link-color-surface und --link-color-surface-shine aus; das CSS nimmt sie als --primary-surface, --primary-surface-shine und --primary-surface-glass (tokens.css). Auch im Block-Editor
+3. Glanz-Buttons haben unter dem Verlauf die dunklere Randfarbe statt Transparenz: Im hellen Schema schien sonst Weiss durch die Raender. Flaechen in Themefarbe werden beim Ueberfahren dunkler statt heller. Nicht gewaehlte Reiter sind nur noch ueber die Saettigung gedaempft, nicht mehr ueber die Deckkraft, die auch die Schrift blasser machte
+4. Block-Editor: Ein Hintergrund aus der Palette ohne eigene Schriftfarbe bringt die passende Schrift mit; bisher stand im hellen Schema dunkle Schrift auf "Theme: Surface dark". "Theme: Primary" wird dann zur abgedunkelten Flaeche, im Button-Block zu der unter der Glanzkante, helle Palettenfarben bekommen am Button dunkle Schrift. Links darin nehmen die Themefarbe passend zum Grund, auf Primaer- und Akzentfarbe die Schrift der Flaeche mit Unterstreichung. Selbst gewaehlte Schrift- und Linkfarben bleiben
+5. Helles Schema mit Rahmen: Auf der Startseite aus Abschnitten liegt ueber dem Hintergrundbild derselbe Schleier wie ohne Rahmen (3.45.2). Bisher stand dort dunkle Schrift auf dem dunklen Bild
+6. Footer: Links nehmen in beiden Schemata die Themefarbe fuer dunklen Grund - der Footer ist immer dunkel, im hellen Schema standen sie bei 2,5:1. Dafuer gibt es --primary-text-on-dark und --primary-text-on-light (tokens.css)
+7. Testimonial-Band: Zitat und Name in der Schrift der Themefarbe; der Name stand bisher dunkel auf dem Band. Abspielknopf der Playlist auf der abgedunkelten Flaeche
+8. Graue Schrift im hellen Schema #666666 statt #777 (Untertitel der Abschnitte, 4,48:1 auf Weiss) und #727272 (Seitenleiste, Schlagwortwolke, Team-Karten "Ueber uns")
+9. tools/a11y.mjs pixel misst den Kontrast jedes Textes gegen die Bildpunkte dahinter, auch auf Verlaeufen, Glanzkanten, Glas und dem Hintergrundbild, wo axe nicht messen kann. tests/theme-colors.test.php prueft die Farbrechnung. DESIGN.md beschreibt die Flaechen-Tokens, ACCESSIBILITY.md das Ergebnis und die verbleibenden Grenzen
+
 #### Version 3.45.2:
 
 1. Helles Schema ohne Rahmen: Ueber dem Hintergrundbild liegt ein Schleier in der Grundfarbe, so deckend wie die Flaechen ueber Fotos (94 %, mit "Transparenz reduzieren" 98 %). Das Bild bleibt als Struktur zu ahnen. Bisher stand dunkle Schrift direkt auf dem dunklen Bild und war kaum zu lesen. Die Ladeblende bekommt denselben Schleier. Dunkles Schema, Rahmen und Block-Editor bleiben unveraendert

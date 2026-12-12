@@ -110,7 +110,7 @@
 .sc-accordion__item[open] > .sc-accordion__title,
 .entry-content .wp-block-accordion-item.is-open > .wp-block-accordion-heading > .wp-block-accordion-heading__toggle,
 .entry-content .wp-block-details[open] > summary {
-    background-color: var(--color-primary);
+    background-color: var(--primary-surface);
     color: var(--color-primary-content);
 }
 
@@ -254,9 +254,61 @@
    wie der Glanz-Button. Hover wie die Rahmen-Buttons des Themes (.btn-outline): Flaeche in Themefarbe -
    nicht, wenn am Block eigene Farben eingestellt sind. */
 .entry-content .wp-block-button.is-style-outline > .wp-block-button__link:not(.has-background, .has-text-color):is(:hover, :focus-visible) {
-    border-color: var(--color-primary);
-    background-color: var(--color-primary);
+    border-color: var(--primary-surface);
+    background-color: var(--primary-surface);
     color: var(--color-primary-content);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Flaechen aus der Palette                                          */
+/* ------------------------------------------------------------------ */
+/* Hintergrund aus der Palette ohne eigene Schriftfarbe: die passende Schrift dazu - sonst erbt der
+   Block die des Schemas, z. B. dunkle Schrift auf "Theme: Flaeche dunkel" im hellen Schema (1:1).
+   "Theme: Primaerfarbe" ist dann eine Flaeche wie alle des Themes (--primary-surface mit
+   --color-primary-content, tokens.css). WordPress setzt die Hintergruende mit !important.
+   Selbst gewaehlte Schriftfarben bleiben, wie sie sind; der Editor warnt bei zu wenig Kontrast. */
+.entry-content .has-theme-primary-background-color:not(.has-text-color) {
+    background-color: var(--primary-surface) !important;
+    color: var(--color-primary-content);
+}
+
+.entry-content :is(.has-theme-dark-background-color, .has-theme-surface-dark-background-color):not(.has-text-color) {
+    color: var(--wp--preset--color--theme-text-light);
+}
+
+.entry-content :is(.has-theme-light-background-color, .has-theme-text-light-background-color, .has-theme-accent-background-color):not(.has-text-color) {
+    color: var(--wp--preset--color--theme-dark);
+}
+
+/* Links darin: Themefarbe passend zum Grund. Auf Primaer- und Akzentfarbe verschwaende sie - dort in
+   der Schrift der Flaeche und immer unterstrichen. Eigene Linkfarben am Block (WordPress, ungelayert)
+   bleiben. */
+.entry-content :is(.has-theme-dark-background-color, .has-theme-surface-dark-background-color) {
+    --primary-text: var(--primary-text-on-dark);
+}
+
+.entry-content :is(.has-theme-light-background-color, .has-theme-text-light-background-color) {
+    --primary-text: var(--primary-text-on-light);
+}
+
+.entry-content :is(.has-theme-primary-background-color, .has-theme-accent-background-color) {
+    --primary-text: currentColor;
+}
+
+.entry-content :is(.has-theme-primary-background-color, .has-theme-accent-background-color) a:not(.btn, .wp-block-button__link, .wp-element-button, :has(img, svg, iframe)) {
+    text-decoration-line: underline;
+}
+
+/* Glanz-Button (Abschnitt Button oben): Schrift und Schatten kommen per revert-layer aus glass.css und
+   schluegen die Regeln oben. Primaerfarbe in der Abstufung unter dem Glanz, auf hellen Flaechen dunkle
+   Schrift ohne den dunklen Schriftschatten. */
+.entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link.has-theme-primary-background-color:not(.has-text-color) {
+    background-color: var(--primary-surface-shine) !important;
+}
+
+.entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link:is(.has-theme-light-background-color, .has-theme-text-light-background-color, .has-theme-accent-background-color):not(.has-text-color) {
+    color: var(--wp--preset--color--theme-dark);
+    text-shadow: none;
 }
 
 /* ------------------------------------------------------------------ */
@@ -307,8 +359,8 @@
    60 % deckend). Es liest nur rgb()/Hex - die lesbare Themefarbe --primary-text ist oklch() und
    wuerde zu Schwarz. Der Container bekommt deshalb die Skin-Farbe selbst; Titel und Zeit, die das
    Skript ebenfalls in dieser Farbe setzt, stehen in --primary-text bzw. in gedaempfter Schrift.
-   Der Abspielknopf wie die Kaestchen im Kopf: Themefarbe, obere Haelfte aufgehellt, weisses
-   Symbol, bei Hover heller. Hat der Block eigene Farben (Schrift, Wellenform, Bild auf dem Knopf),
+   Der Abspielknopf wie die Kaestchen im Kopf: Themefarbe in der Abstufung unter dem Glanz, Symbol
+   in der Schrift der Themefarbe, bei Hover dunkler. Hat der Block eigene Farben (Schrift, Wellenform, Bild auf dem Knopf),
    bleibt es bei diesen. */
 .entry-content .wp-block-playlist:not(.has-text-color) .wp-block-playlist__waveform-player:not([data-waveform-player-color], [data-waveform-player-gradient]) {
     color: var(--color-primary);
@@ -327,13 +379,13 @@
 }
 
 .entry-content .wp-block-playlist:not(.has-text-color) .wp-block-playlist__waveform-player:not([data-waveform-player-color], [data-waveform-player-gradient]) .waveform-player:not(.has-play-button-artwork) .waveform-btn {
-    background-color: var(--color-primary);
+    background-color: var(--primary-surface-shine);
     box-shadow: inset 0 50px 0 0 rgb(255 255 255 / 0.15);
     transition: background-color 0.2s ease;
 }
 
 .entry-content .wp-block-playlist:not(.has-text-color) .wp-block-playlist__waveform-player:not([data-waveform-player-color], [data-waveform-player-gradient]) .waveform-player:not(.has-play-button-artwork) .waveform-btn:is(:hover, :focus-visible):not(:disabled) {
-    background-color: color-mix(in oklab, var(--color-primary) 80%, #fff);
+    background-color: color-mix(in oklab, var(--primary-surface-shine) 85%, #000);
 }
 
 /* Das Skript faerbt das Symbol je nach Helligkeit des Knopfs schwarz oder weiss (inline) - auf

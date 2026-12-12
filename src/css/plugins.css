@@ -81,7 +81,7 @@
    wie bisher (input[type="submit"]:not(...) schlug sie auch). */
 :is(.entry-content, .wpcf7, .post-password-form) input[type="submit"]:not(.btn, [class*="btn-"]) {
     --submit-field: calc(2.125 * 1.125rem);
-    --btn-edge: color-mix(in oklab, var(--color-primary) 88%, #000);
+    --btn-edge: color-mix(in oklab, var(--primary-surface-shine) 88%, #000);
     min-width: min(15.625rem, 100%);
     min-height: 2.3125rem;
     margin: 0;
@@ -91,7 +91,8 @@
     background:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M2.01 21 23 12 2.01 3 2 10l15 2-15 2z'/%3E%3C/svg%3E") no-repeat calc(0.55 * 1.125rem) 50% / 1.125rem,
         linear-gradient(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.15)) no-repeat 0 0 / var(--submit-field) 100%,
-        linear-gradient(90deg, color-mix(in oklab, var(--btn-edge) 60%, transparent), var(--color-primary) 55%, color-mix(in oklab, var(--btn-edge) 70%, transparent));
+        linear-gradient(90deg, color-mix(in oklab, var(--btn-edge) 60%, transparent), var(--primary-surface-shine) 55%, color-mix(in oklab, var(--btn-edge) 70%, transparent));
+    background-color: var(--btn-edge);
     box-shadow: inset 0 2.75em 0 -1.5em rgb(255 255 255 / 0.15);
     color: var(--color-primary-content);
     font-size: 0.9rem;
@@ -131,7 +132,7 @@ body.fixed_Footer .grecaptcha-badge {
 /* Layout (Hoehe der Lasche, 175px Inhalt) kommt aus dem Plugin; das Theme setzt nur
    Glas in Themefarbe und haelt Preflight/daisyUI aus dem Plugin-Markup heraus. */
 .wallstreet.fixed-widget {
-    background-color: color-mix(in oklab, color-mix(in oklab, var(--color-primary) 72%, #000) 72%, transparent);
+    background-color: var(--primary-surface-glass);
     -webkit-backdrop-filter: var(--glass-filter);
     backdrop-filter: var(--glass-filter);
     border: 1px solid color-mix(in oklab, var(--color-primary) 30%, transparent);
@@ -747,8 +748,8 @@ rs-module-wrap a:not([class*="btn"]) {
 #script_fullscreen .btn:not(.close),
 .cookies .btn,
 .cc-window .cc-btn {
-    --btn-edge: color-mix(in oklab, var(--color-primary) 88%, #000);
-    --btn-main: var(--color-primary);
+    --btn-edge: color-mix(in oklab, var(--primary-surface-shine) 88%, #000);
+    --btn-main: var(--primary-surface-shine);
     --btn-glyph: "visibility";
     position: relative;
     top: auto;
@@ -767,6 +768,7 @@ rs-module-wrap a:not([class*="btn"]) {
     border: 1px solid transparent;
     border-radius: var(--radius-field);
     background: linear-gradient(90deg, color-mix(in oklab, var(--btn-edge) 60%, transparent), var(--btn-main) 55%, color-mix(in oklab, var(--btn-edge) 70%, transparent));
+    background-color: var(--btn-edge);
     box-shadow: inset 0 2.75em 0 -1.5em rgb(255 255 255 / 0.15);
     color: #fff;
     font-family: var(--font-sans);
@@ -1114,7 +1116,7 @@ form.cookies .btn {
     overflow: hidden;
     border: 0;
     border-radius: 5px;
-    background: var(--color-primary);
+    background: var(--primary-surface);
     box-shadow: inset 0 2.65em 0 -1.9em rgb(255 255 255 / 0.15);
     color: #fff;
     font-size: 20px;
@@ -1260,7 +1262,7 @@ form.cookies .btn {
 
 .font-size-controls button:is(:hover, :focus-visible),
 #cookie-settings:is(:hover, :focus-visible) {
-    background-color: color-mix(in oklab, var(--color-primary) 80%, #fff);
+    background-color: color-mix(in oklab, var(--primary-surface) 85%, #000);
 }
 
 .font-size-controls button:focus-visible,
@@ -1550,7 +1552,7 @@ form.cookies .btn {
 }
 
 .sharedaddy .sd-sharing .sd-content ul li a.sd-button {
-    --btn-edge: color-mix(in oklab, var(--color-primary) 88%, #000);
+    --btn-edge: color-mix(in oklab, var(--primary-surface-shine) 88%, #000);
     position: relative !important;
     isolation: isolate;
     display: inline-flex !important;
@@ -1560,8 +1562,8 @@ form.cookies .btn {
     overflow: hidden;
     border: 1px solid transparent !important;
     border-radius: var(--radius-field) !important;
-    background-color: transparent !important;
-    background-image: linear-gradient(90deg, color-mix(in oklab, var(--btn-edge) 60%, transparent), var(--color-primary) 55%, color-mix(in oklab, var(--btn-edge) 70%, transparent)) !important;
+    background-color: var(--btn-edge) !important;
+    background-image: linear-gradient(90deg, color-mix(in oklab, var(--btn-edge) 60%, transparent), var(--primary-surface-shine) 55%, color-mix(in oklab, var(--btn-edge) 70%, transparent)) !important;
     box-shadow: inset 0 2.75em 0 -1.5em rgb(255 255 255 / 0.15) !important;
     color: var(--color-primary-content) !important;
     font-family: inherit !important;
@@ -1930,7 +1932,7 @@ form.cookies .btn {
 }
 
 .woocommerce :is(a.button, button.button, input.button):hover {
-    background: color-mix(in oklab, var(--color-primary) 85%, #000);
+    background: color-mix(in oklab, var(--primary-surface) 85%, #000);
     color: var(--color-primary-content);
 }
 
@@ -1960,7 +1962,7 @@ form.cookies .btn {
 
 .woocommerce-store-notice,
 p.demo_store {
-    background: var(--color-primary);
+    background: var(--primary-surface);
     color: var(--color-primary-content);
 }
 
@@ -2030,7 +2032,7 @@ p.demo_store {
     overflow: hidden;
     border: 1px solid transparent;
     border-radius: 0 0.1em 0.1em 0;
-    background: var(--color-primary);
+    background: var(--primary-surface-shine);
     box-shadow: inset 0 2.55em 0 -1em rgb(255 255 255 / 0.15);
     color: var(--color-primary-content);
     font-family: inherit;
@@ -2086,7 +2088,7 @@ p.demo_store {
     padding: 0 1rem;
     border: 1px solid transparent;
     border-radius: 0 0.1em 0.1em 0;
-    background-color: var(--color-primary);
+    background-color: var(--primary-surface-shine);
     box-shadow: inset 0 2.55em 0 -1em rgb(255 255 255 / 0.15);
     color: var(--color-primary-content);
     cursor: pointer;
@@ -2177,7 +2179,7 @@ p.demo_store {
     overflow: hidden;
     border: 1px solid transparent !important;
     border-radius: 0 0.1em 0.1em 0 !important;
-    background: var(--color-primary);
+    background: var(--primary-surface-shine);
     box-shadow: inset 0 2.55em 0 -1em rgb(255 255 255 / 0.15);
     color: var(--color-primary-content);
     font-family: inherit;

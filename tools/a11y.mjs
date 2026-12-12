@@ -5,12 +5,15 @@
  *   axe   axe-core mit den Regeln fuer WCAG 2.0 bis 2.2, Stufe A und AA, je Seite
  *   keys  Tab durch die erste Seite: Reihenfolge, sichtbarer Fokus, nichts verdeckt oder unsichtbar
  *   zoom  400 % Zoom (320 x 256 CSS-Pixel): kein waagerechtes Scrollen
+ *   pixel Kontrast jedes Textes aus den Bildpunkten dahinter - auch auf Verlaeufen, Glanzkanten, Glas
+ *         und Bildern, wo axe nicht messen kann (nicht im Standard-Durchgang)
  *
  * Einmalig: npm i --no-save playwright-core axe-core   und ein Chromium (npx playwright install chromium
  *           oder CHROME=/pfad/zum/browser)
- * Aufruf:   BASE=https://example.org node tools/a11y.mjs [axe] [keys] [zoom]
+ * Aufruf:   BASE=https://example.org node tools/a11y.mjs [axe] [keys] [zoom] [pixel]
  *           PAGES=/,/ein-beitrag/,/?s=test   Seiten (Standard: Startseite, Suche, eine fehlende Seite)
  *           STEPS=40                          Tab-Schritte fuer keys
+ *           SCHEME=dark                       Farbschema des Systems (Modus "Automatisch"), Standard light
  * Ergebnis: Bericht auf der Konsole; Exit-Code 1, sobald etwas gefunden wurde.
  */
 import { readFileSync } from "node:fs";
@@ -24,7 +27,7 @@ if (!BASE) {
 }
 const PAGES = (process.env.PAGES || "/,/?s=test,/diese-seite-gibt-es-nicht/").split(",");
 const MODI = process.argv.slice(2).length ? process.argv.slice(2) : ["axe", "keys", "zoom"];
-const axeQuelle = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+const axeQuelle = MODI.includes("axe") ? readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8") : "";
 const adresse = (pfad) => BASE + pfad + (pfad.includes("?") ? "&" : "?") + "a11y=" + Date.now();
 
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
@@ -52,6 +55,138 @@ if (MODI.includes("axe")) {
         console.log(`axe ${pfad}: ${verstoesse.length ? verstoesse.map((v) => v.id + " x" + v.stellen.length).join(", ") : "nichts gefunden"}`);
         for (const v of verstoesse) {
             console.log(`   ${v.id}: ${v.hilfe}\n      ${v.stellen.slice(0, 5).join("\n      ")}`);
+        }
+    }
+}
+
+if (MODI.includes("pixel")) {
+    // Je Element mit eigenem Text: die Schrift unsichtbar machen, den Grund darunter fotografieren und
+    // gegen den unguenstigsten Bildpunkt rechnen (helle Schrift: hellster, dunkle: dunkelster - ohne
+    // die aeussersten 2 % fuer Kantenglaettung). 3:1 fuer grosse Schrift und Symbole, sonst 4,5:1.
+    const FENSTER = { width: 1280, height: 900 };
+    const seite = await (await browser.newContext({ viewport: FENSTER, colorScheme: process.env.SCHEME || "light", reducedMotion: "reduce" })).newPage();
+    for (const pfad of PAGES) {
+        await seite.goto(adresse(pfad), { waitUntil: "networkidle" });
+        // ohne Uebergaenge, eingeblendete Inhalte gleich sichtbar
+        await seite.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; } .reveal { opacity: 1 !important; transform: none !important; }" });
+        const kandidaten = await seite.evaluate(() => {
+            const liste = [];
+            // jede CSS-Farbe (auch oklch(), color-mix()) als sRGB mit Deckkraft 0 bis 255
+            const punkt = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
+            const srgb = (farbe) => {
+                punkt.clearRect(0, 0, 1, 1);
+                punkt.fillStyle = farbe;
+                punkt.fillRect(0, 0, 1, 1);
+                return [...punkt.getImageData(0, 0, 1, 1).data];
+            };
+            for (const e of document.querySelectorAll("body *")) {
+                if (e.closest("math, script, style, noscript, svg, [aria-hidden='true'], .screen-reader-text, .sr-only, #wpadminbar")) {
+                    continue;
+                }
+                const texte = [...e.childNodes].filter((t) => t.nodeType === 3 && t.textContent.trim());
+                const cs = getComputedStyle(e);
+                const farbe = srgb(cs.color);
+                if (!texte.length || cs.visibility !== "visible" || farbe[3] < 128) {
+                    continue;
+                }
+                let deckkraft = 1;
+                for (let a = e; a; a = a.parentElement) {
+                    deckkraft *= +getComputedStyle(a).opacity;
+                }
+                if (deckkraft < 0.5) {
+                    continue;
+                }
+                const nr = liste.length;
+                e.dataset.a11yPixel = nr;
+                const groesse = parseFloat(cs.fontSize);
+                const symbol = /material|font ?awesome|dashicons/i.test(cs.fontFamily);
+                liste.push({
+                    nr,
+                    farbe: farbe.slice(0, 3),
+                    gross: symbol || groesse >= 24 || (groesse >= 18.66 && +cs.fontWeight >= 700),
+                    was: e.tagName.toLowerCase() + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : "") + ' "' + texte.map((t) => t.textContent.trim()).join(" ").slice(0, 30) + '"',
+                });
+            }
+            return liste;
+        });
+        // Schrift des Elements und seiner Kinder per Inline-Stil mit !important verstecken (schlaegt
+        // auch !important in Ebenen) bzw. den alten Inline-Stil zurueckgeben
+        const verstecken = (nr, an) =>
+            seite.evaluate(([nr, an]) => {
+                const e = document.querySelector(`[data-a11y-pixel="${nr}"]`);
+                for (const x of [e, ...e.querySelectorAll("*")]) {
+                    if (an) {
+                        x.dataset.a11yStil = x.getAttribute("style") ?? "\u0000";
+                        for (const k of ["color", "-webkit-text-fill-color", "text-decoration-color"]) {
+                            x.style.setProperty(k, "transparent", "important");
+                        }
+                        x.style.setProperty("text-shadow", "none", "important");
+                    } else {
+                        x.dataset.a11yStil === "\u0000" ? x.removeAttribute("style") : x.setAttribute("style", x.dataset.a11yStil);
+                        delete x.dataset.a11yStil;
+                    }
+                }
+                if (!an) {
+                    return null;
+                }
+                // Text ins Bild holen, dann neu vermessen (Kopf und Inhalte koennen sich verschieben)
+                const rahmen = () => {
+                    const r = [...e.childNodes].filter((t) => t.nodeType === 3 && t.textContent.trim()).flatMap((t) => {
+                        const b = document.createRange();
+                        b.selectNodeContents(t);
+                        return [...b.getClientRects()];
+                    }).filter((q) => q.width > 2 && q.height > 4);
+                    return r.length ? { x: Math.min(...r.map((q) => q.left)), y: Math.min(...r.map((q) => q.top)), r: Math.max(...r.map((q) => q.right)), u: Math.max(...r.map((q) => q.bottom)) } : null;
+                };
+                const vorher = rahmen();
+                if (!vorher) {
+                    return null;
+                }
+                scrollTo({ top: scrollY + vorher.y - 300, behavior: "instant" });
+                const r = rahmen();
+                // nur, was obenauf liegt (nicht unter einem Popover, einem anderen Reiter ...)
+                const oben = document.elementFromPoint((r.x + r.r) / 2, (r.y + r.u) / 2);
+                return oben && (oben === e || e.contains(oben)) ? r : null;
+            }, [nr, an]);
+        const zuSchwach = [];
+        let gemessen = 0;
+        for (const k of kandidaten) {
+            const r = await verstecken(k.nr, true);
+            const ausschnitt = r && { x: Math.max(0, Math.round(r.x)), y: Math.max(0, Math.round(r.y)), width: Math.round(r.r - r.x), height: Math.round(r.u - r.y) };
+            const bild = ausschnitt && ausschnitt.width > 0 && ausschnitt.height > 0 && ausschnitt.x + ausschnitt.width <= FENSTER.width && ausschnitt.y + ausschnitt.height <= FENSTER.height ? await seite.screenshot({ clip: ausschnitt }) : null;
+            await verstecken(k.nr, false);
+            if (!bild) {
+                continue;
+            }
+            gemessen++;
+            const kontrast = await seite.evaluate(
+                async ([png, farbe]) => {
+                    const lin = (c) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+                    const leucht = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+                    const b = await createImageBitmap(await (await fetch("data:image/png;base64," + png)).blob());
+                    const leinwand = new OffscreenCanvas(b.width, b.height).getContext("2d");
+                    leinwand.drawImage(b, 0, 0);
+                    const d = leinwand.getImageData(0, 0, b.width, b.height).data;
+                    const werte = [];
+                    for (let i = 0; i < d.length; i += 4) {
+                        werte.push(leucht(d[i], d[i + 1], d[i + 2]));
+                    }
+                    werte.sort((x, y) => x - y);
+                    const schrift = leucht(...farbe);
+                    const grund = schrift > 0.4 ? werte[Math.floor(werte.length * 0.98)] : werte[Math.floor(werte.length * 0.02)];
+                    return (Math.max(schrift, grund) + 0.05) / (Math.min(schrift, grund) + 0.05);
+                },
+                [bild.toString("base64"), k.farbe],
+            );
+            const noetig = k.gross ? 3 : 4.5;
+            if (kontrast < noetig) {
+                zuSchwach.push(`${kontrast.toFixed(2)}:1 (noetig ${noetig})  ${k.was}`);
+            }
+        }
+        funde += zuSchwach.length;
+        console.log(`Pixel ${pfad}: ${gemessen} Texte gemessen, ${zuSchwach.length ? zuSchwach.length + " zu schwach" : "alle lesbar"}`);
+        for (const z of zuSchwach) {
+            console.log(`   ${z}`);
         }
     }
 }

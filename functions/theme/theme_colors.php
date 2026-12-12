@@ -37,6 +37,78 @@ function djs_theme_sanitize_hex_color( $value, $setting ): ?string {
     return djs_theme_hex_color( (string) $value ) ?: null;
 }
 
+/**
+ * Relative Leuchtdichte nach WCAG 2 fuer "#rrggbb" (0 = Schwarz, 1 = Weiss).
+ */
+function djs_theme_luminance( string $hex ): float {
+    $lin = static function ( int $c ): float {
+        $c /= 255;
+        return $c <= 0.04045 ? $c / 12.92 : ( ( $c + 0.055 ) / 1.055 ) ** 2.4;
+    };
+    [ $r, $g, $b ] = sscanf( $hex, '#%02x%02x%02x' );
+    return 0.2126 * $lin( $r ) + 0.7152 * $lin( $g ) + 0.0722 * $lin( $b );
+}
+
+/** Kontrastverhaeltnis nach WCAG 2 zwischen zwei "#rrggbb" (1 bis 21). */
+function djs_theme_contrast( string $a, string $b ): float {
+    $la = djs_theme_luminance( $a );
+    $lb = djs_theme_luminance( $b );
+    return ( max( $la, $lb ) + 0.05 ) / ( min( $la, $lb ) + 0.05 );
+}
+
+/** "#rrggbb" um $t (0 bis 1) zu $to hin gemischt, kanalweise wie color-mix() in sRGB. */
+function djs_theme_mix( string $hex, string $to, float $t ): string {
+    $a = sscanf( $hex, '#%02x%02x%02x' );
+    $b = sscanf( $to, '#%02x%02x%02x' );
+    $out = '#';
+    for ( $i = 0; $i < 3; $i++ ) {
+        $out .= sprintf( '%02x', (int) round( $a[ $i ] + ( $b[ $i ] - $a[ $i ] ) * $t ) );
+    }
+    return $out;
+}
+
+/** Aufhellung der Glanzkante (glass.css: obere Haelfte der Buttons rgb(255 255 255 / 0.15)). */
+const DJS_THEME_SHINE = 0.15;
+
+/**
+ * Themefarbe als Flaeche unter Schrift in $text (--primary-surface, --primary-surface-shine): so
+ * weit zu Schwarz hin gemischt (bei heller Schrift, sonst zu Weiss hin), bis die Schrift mindestens
+ * $ratio erreicht. $shine: Aufhellung, die auf der Flaeche noch hinter der Schrift liegt (Glanz-
+ * Buttons: DJS_THEME_SHINE) - bei heller Schrift zaehlt dieser hellste Teil. Der Farbton bleibt,
+ * nur die Helligkeit aendert sich; reicht der Kontrast schon, bleibt die Farbe, wie sie ist.
+ * Links und Text in Themefarbe betrifft das nicht (dafuer --primary-text in tokens.css).
+ */
+function djs_theme_surface_color( string $hex, string $text = '#ffffff', float $ratio = 4.5, float $shine = 0.0 ): string {
+    $light_text = djs_theme_luminance( $text ) > 0.5;
+    $target     = $light_text ? '#000000' : '#ffffff';
+    $worst      = static fn( string $c ): float => djs_theme_contrast(
+        $text,
+        $light_text && $shine > 0 ? djs_theme_mix( $c, '#ffffff', $shine ) : $c
+    );
+
+    if ( $worst( $hex ) >= $ratio ) {
+        return $hex;
+    }
+    // Kleinster Anteil, der reicht (halbieren), dann auf ganze Farbwerte gerundet nachpruefen
+    $lo = 0.0;
+    $hi = 1.0;
+    for ( $i = 0; $i < 20; $i++ ) {
+        $mid = ( $lo + $hi ) / 2;
+        if ( $worst( djs_theme_mix( $hex, $target, $mid ) ) >= $ratio ) {
+            $hi = $mid;
+        } else {
+            $lo = $mid;
+        }
+    }
+    $t       = $hi;
+    $surface = djs_theme_mix( $hex, $target, $t );
+    while ( $worst( $surface ) < $ratio && $t < 1 ) {
+        $t       = min( 1, $t + 0.005 );
+        $surface = djs_theme_mix( $hex, $target, $t );
+    }
+    return $surface;
+}
+
 function get_theme_link_color(): string {
     $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
     $stylesheet = $current_setup->get( 'stylesheet' );

@@ -39,18 +39,21 @@ Ein neues Element uebernimmt Aufbau, Masse und Animationszeiten des naechstliege
 
 **Themefarbe.** Die Linkfarbe aus dem Customizer wird zu `--color-primary`. Dabei gilt:
 
-- `--color-primary` fuer Flaechen, Kanten und Buttons.
+- `--color-primary` fuer Kanten, Linien, Punkte, Fokusrahmen und leichte Toenungen - alles ohne Schrift darauf.
 - `--color-primary-content` fuer Schrift auf der Themefarbe. Der Customizer waehlt Weiss oder Schwarz nach der Helligkeit.
-- `--primary-text`, wenn die Themefarbe Textfarbe ist (Links, Ueberschriften, Kontur-Buttons). Sie hat denselben Farbton, aber eine begrenzte Helligkeit: im dunklen Schema mindestens 80 %, im hellen hoechstens 55 % (OKLCH). Die Skin-Farbe selbst erreicht auf den Glasflaechen nur rund 3:1.
+- `--primary-surface` fuer Flaechen mit Schrift oder Symbol darauf (Plakette, aktive Elemente, Kreise mit Icon). Bei weisser Schrift ist das die Themefarbe so weit abgedunkelt, dass die Schrift 4,5:1 erreicht; bei schwarzer entsprechend aufgehellt. Der Farbton bleibt, Farben mit genug Kontrast bleiben unveraendert. Gerechnet wird in PHP (`djs_theme_surface_color()` in `functions/theme/theme_colors.php`). Mit dem Customizer-Standard #00c2a9 wird daraus #008674, mit #2793ff #2078d0.
+- `--primary-surface-shine` fuer Flaechen mit Glanzkante (Glanz-Buttons, Topbar, Menue-Reiter, Seitenzahlen): so dunkel, dass die Schrift auch unter der aufgehellten oberen Haelfte 4,5:1 erreicht (#00c2a9 wird #006e60).
+- `--primary-surface-glass` fuer durchscheinende Flaechen in Themefarbe (Glas, Baender ueber Fotos): `--primary-surface-shine` mit 85 % Deckkraft. Es scheint hoechstens so viel durch wie der Glanz aufhellt.
+- `--primary-text`, wenn die Themefarbe Textfarbe ist (Links, Ueberschriften, Kontur-Buttons). Sie hat denselben Farbton, aber eine begrenzte Helligkeit: im dunklen Schema mindestens 80 %, im hellen hoechstens 55 % (OKLCH). Die Skin-Farbe selbst erreicht auf den Glasflaechen nur rund 3:1. Auf Grund, der unabhaengig vom Schema dunkel oder hell ist (Footer, Flaechen aus der Palette), gilt `--primary-text-on-dark` bzw. `--primary-text-on-light`.
 
-**Block-Editor.** Die Palette steht in `theme.json`. "Theme: Primary" folgt der Linkfarbe aus dem Customizer (`functions/theme/theme_colors.php`).
+**Block-Editor.** Die Palette steht in `theme.json`. "Theme: Primary" folgt der Linkfarbe aus dem Customizer (`functions/theme/theme_colors.php`). Als Hintergrund ohne eigene Schriftfarbe bringt jede Palettenfarbe die passende Schrift mit, und "Theme: Primary" wird dann zu `--primary-surface` (`blocks.css`, Abschnitt "Flaechen aus der Palette"). Links darin nehmen die Themefarbe passend zum Grund, auf Primaer- und Akzentfarbe die Schrift der Flaeche mit Unterstreichung.
 
 ## Glas, Flaechen, Schatten
 
 - **Glas:** `--glass-filter` (Unschaerfe 5px, Saettigung 125 %) auf halbdurchsichtigen Flaechen. Header, Rahmen, Panel, Kachel, Popover und Fenster haben je eigene Tokens.
 - **Kacheln ausserhalb des Rahmens:** `--glass-tile`, eine feine Kante in `--glass-shine`, `--tile-drop` als Schatten, Rundung `--radius-box`. Mit "Grosser Rahmen" bekommen sie eine dunkle Kante `--bigborder` (16px, schmal 10px) in `--glass-edge` und die Rundung `--radius-big`.
 - **Inhaltsflaechen im Rahmen:** deckender (`--glass-panel`), kleine Rundung `--radius-panel`, keine eigene Unschaerfe.
-- **Ohne Rahmen:** Inhalte liegen direkt auf dem Hintergrund, getrennt durch Linien. Im hellen Schema liegt darueber ein Schleier in der Grundfarbe (`--page-veil`, so deckend wie `--surface-alpha`), sonst stuende dunkle Schrift auf dem dunklen Bild. Im dunklen Schema gibt es keinen.
+- **Ohne Rahmen:** Inhalte liegen direkt auf dem Hintergrund, getrennt durch Linien. Im hellen Schema liegt darueber ein Schleier in der Grundfarbe (`--page-veil`, so deckend wie `--surface-alpha`), sonst stuende dunkle Schrift auf dem dunklen Bild. Im dunklen Schema gibt es keinen. Mit Rahmen gilt dasselbe ueberall, wo kein Rahmen (`.page-shell`) den Inhalt traegt, also auf der Startseite aus Abschnitten.
 - **Transparenz reduzieren:** Stellt das System das ein, faellt die Unschaerfe weg und die Flaechen werden deckender (`tokens.css`).
 - **Schatten:** `--glass-drop` fuer schwebendes Glas, `--tile-drop` fuer Kacheln. Im Block-Editor heissen sie "Glas" und "Kachel".
 
@@ -101,7 +104,8 @@ Alle Rundungen kommen aus dem Customizer ("Theme corner") ueber `tokens.css`:
 
 Quelle: `glass.css`, Abschnitt Buttons.
 
-- Der Verlauf in Themefarbe laeuft zu den Raendern durchscheinend aus. Die obere Haelfte ist aufgehellt: `inset 0 2.75em 0 -1.5em` in Weiss mit 15 %.
+- Der Verlauf in `--primary-surface-shine` laeuft zu den Raendern in eine dunklere Kante (`--btn-edge`) aus. Darunter liegt `--btn-edge` als Grundfarbe, nicht Transparenz: sonst hellte ein heller Hintergrund die Raender auf. Die obere Haelfte ist aufgehellt: `inset 0 2.75em 0 -1.5em` in Weiss mit 15 %.
+- Beim Ueberfahren werden Flaechen in Themefarbe dunkler, nicht heller (15 % Schwarz), damit die Schrift lesbar bleibt.
 - Links liegt ein Icon-Feld als `::before`: 2.125em breit, 15 % Schwarz, mit dem Material-Icon aus `--btn-glyph` (Standard `chevron_right`) oder einem eigenen `<span class="material-icons">`.
 - Beim Ueberfahren schiebt sich das Feld ueber den ganzen Button (`width 0.5s ease`). Die Textkante wechselt von `0 1px 1px` auf `0 0 1px` (`0.3s ease`).
 - Schrift `--btn-font-size` (0.9rem), Staerke 300. Mindestbreite `--btn-min-width` (250px), Mindesthoehe 2.3125rem, Rundung `--radius-field`.
@@ -122,7 +126,7 @@ Quelle: `glass.css`.
 ### Weitere Bausteine
 
 - **Datums-Plakette und Format-LED** an Beitraegen: `glass.css`, Abschnitt Beitraege.
-- **Reiter:** Glanz-Buttons. Nicht gewaehlte sind gedaempft, der gewaehlte leuchtet in Themefarbe.
+- **Reiter:** Glanz-Buttons. Nicht gewaehlte sind ueber die Saettigung gedaempft (weniger Deckkraft machte auch die Schrift blasser), der gewaehlte leuchtet in Themefarbe.
 - **Akkordeon:** feine Kante, getoente Flaeche, Titelzeile mit Hover-Flaeche, offen in Themefarbe, der Pfeil dreht sich beim Oeffnen.
 
 ## Bewegung
@@ -137,7 +141,7 @@ Quelle: `glass.css`.
 Was das Theme bietet, wie es geprueft wird und wo es Grenzen hat: [ACCESSIBILITY.md](ACCESSIBILITY.md). Fuer neue Elemente gilt:
 
 - **Fokus:** `:focus-visible` mit 2px-Rahmen in Themefarbe und 2px Abstand. Buttons zeigen beim Fokus dasselbe wie beim Ueberfahren.
-- **Kontrast:** Text in Themefarbe immer ueber `--primary-text`, nie direkt in `--color-primary`.
+- **Kontrast:** Text in Themefarbe immer ueber `--primary-text`, nie direkt in `--color-primary`. Flaechen in Themefarbe mit Schrift oder Symbol darauf ueber `--primary-surface` (mit Glanzkante `--primary-surface-shine`, durchscheinend `--primary-surface-glass`), nie direkt in `--color-primary`. Gemessen wird mit `node tools/a11y.mjs pixel`.
 - **Zielflaechen:** mindestens 24 x 24 px oder genug Abstand zum naechsten Ziel (WCAG 2.5.8) - ein kleiner Punkt bekommt die Flaeche ueber `::after`, wie bei den Karussell-Punkten.
 - **Namen:** Jeder Bereich (Navigation, Suche, Seitenleiste ...) bekommt einen eigenen Namen, wenn es ihn mehrfach gibt. Eine Seite hat genau eine `<h1>`.
 - **Systemeinstellungen:** "Bewegung reduzieren" und "Transparenz reduzieren" werden beachtet.

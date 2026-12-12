@@ -240,7 +240,7 @@
         margin: 0 0 1rem;
         padding: 0.375rem 0.875rem;
         border-radius: 999px;
-        background: color-mix(in oklab, var(--color-primary) 80%, transparent);
+        background: var(--primary-surface-glass);
         color: var(--color-primary-content);
         font-size: 0.875rem;
         font-weight: 600;
@@ -341,7 +341,7 @@
         width: 4rem;
         height: 4rem;
         border-radius: 1.25rem;
-        background: linear-gradient(135deg, var(--color-primary), color-mix(in oklab, var(--color-primary) 55%, #0b0d12));
+        background: linear-gradient(135deg, var(--primary-surface), color-mix(in oklab, var(--primary-surface) 55%, #0b0d12));
         color: var(--color-primary-content);
         font-size: 1.625rem;
         box-shadow: 0 14px 30px -14px color-mix(in oklab, var(--color-primary) 80%, transparent);
@@ -389,7 +389,7 @@
     /* Wie bisher bei allen Stilen, auch ohne Hover-Effekt: die Kachel faerbt sich in Themefarbe (70 %),
        der Button wird dunkel */
     .service-grid > .service-card:hover {
-        background-color: var(--link-color_additional-70, color-mix(in srgb, var(--color-primary) 70%, transparent));
+        background-color: var(--primary-surface-glass);
     }
 
     .service-grid > .service-card:hover .service-card__more {
@@ -455,7 +455,7 @@
         inset: 0 auto 0 0;
         z-index: -1;
         width: 0;
-        background-color: var(--color-primary);
+        background-color: var(--primary-surface);
         transition: width 0.5s;
     }
 
@@ -470,7 +470,7 @@
     /* 4: Kachel hebt sich und wird zur Themefarbe, Bild bzw. Symbol waechst */
     .service-grid--hover.service-grid--v4 .service-card:hover {
         transform: translateY(-7px);
-        background-color: var(--color-primary);
+        background-color: var(--primary-surface);
         box-shadow: 0 10px 25px 0 rgb(0 0 0 / 0.1);
         color: #fff;
     }
@@ -499,7 +499,7 @@
 
     /* 6: Kachel in Themefarbe, Symbol weiss mit Themefarbe, dreht sich; Button dunkel */
     .service-grid--hover.service-grid--v6 .service-card:hover {
-        background-color: var(--color-primary);
+        background-color: var(--primary-surface);
         color: #fff;
     }
 
@@ -798,7 +798,7 @@
     }
 
     .section--bleed .quote-card__name {
-        color: #fff;
+        color: inherit;
     }
 
     .quote-card__name::before {
@@ -1010,7 +1010,7 @@
         place-items: center;
         height: 44%;
         padding: 0 1rem;
-        background: var(--color-primary);
+        background: var(--primary-surface);
         transition: opacity 0.3s ease;
     }
 
@@ -1040,7 +1040,7 @@
         }
 
         .portfolio-card--plain .portfolio-card__overlay {
-            background: color-mix(in oklab, var(--color-primary) 80%, #000);
+            background: color-mix(in oklab, var(--primary-surface) 80%, #000);
         }
     }
 
@@ -1134,7 +1134,7 @@
 
     .portfolio-tabs .portfolio-tab.btn.tab-active {
         --btn-glyph: "tab_unselected";
-        background-color: var(--color-primary);
+        background-color: var(--primary-surface-shine);
     }
 
     .portfolio-pane .pagination {
@@ -1697,7 +1697,7 @@
 
     .tool-card > .tool-fav:is(:hover, :focus-visible),
     .tool-card > .tool-fav[aria-pressed="true"] {
-        background: var(--color-primary);
+        background: var(--primary-surface);
         color: #fff;
     }
 

@@ -33,14 +33,18 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
 		/* --------------------------------------------------
 		 * 1. Variablen sammeln
 		 * ------------------------------------------------*/
-        $link = esc_attr(get_theme_link_color());
+        $link     = esc_attr(get_theme_link_color());
+        $contrast = is_dark_color($link, 0.9) ? '#ffffff' : '#000000';
 		$vars = [
 			/* Farben */
             '--theme-background-color'          => esc_attr(get_theme_bg_color()),
             '--theme-color'                     => esc_attr(get_theme_link_color()),
 
             '--link-color'                      => $link,                                      // Volle Farbe
-            '--link-color-contrast'             => is_dark_color($link, 0.9) ? '#ffffff' : '#000000',
+            '--link-color-contrast'             => $contrast,
+            // Als Flaeche unter Schrift in --link-color-contrast: 4,5:1, flach und unter der Glanzkante
+            '--link-color-surface'              => djs_theme_surface_color($link, $contrast),
+            '--link-color-surface-shine'        => djs_theme_surface_color($link, $contrast, 4.5, DJS_THEME_SHINE),
 
             // «additional» = zusätzliche Deckkraft / Aufhellen
             '--link-color_additional-100'       => get_rgba_color($link, 1.00, '#101010'),  // 100 %
