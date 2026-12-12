@@ -895,12 +895,38 @@
         // Header-Bild (Customizer "Parallax Header")
         const images = Array.from(doc.querySelectorAll("img[data-parallax]"));
 
+        // Die Ebene wird als Ganzes verschoben (transform): Das kostet kein Neumalen - eine neue
+        // Bildposition liess den Browser die fenstergrosse Flaeche bei jedem Scroll-Ereignis neu
+        // malen, das Scrollen ruckelte. Kann der Browser Animationen an den Scrollweg koppeln,
+        // laeuft der Versatz dort mit (base.css: backdrop-shift) und haengt dem Finger nicht nach;
+        // das Skript nennt nur die Laenge des Scrollwegs.
+        const layer = parallaxBg && backdrop !== body;
+        const scrollLinked = layer && window.CSS && CSS.supports("animation-timeline: scroll()");
+        if (scrollLinked) backdrop.classList.add("page-backdrop--parallax");
+        const shiftByScript = parallaxBg && !scrollLinked;
+        // Laenge des Scrollwegs: beim Scrollen nachgefuehrt (die Seite waechst mit nachgeladenen
+        // Bildern), geschrieben nur bei einem neuen Wert. Kein ResizeObserver am body - er meldete
+        // sich mit dem des Headers (keepFlow) im selben Durchlauf, der Browser meldete eine Schleife.
+        let range = -1;
+        const measureRange = () => {
+            const root = doc.documentElement;
+            const next = Math.max(0, root.scrollHeight - root.clientHeight);
+            if (next === range) return;
+            range = next;
+            backdrop.style.setProperty("--backdrop-range", `${range}px`);
+        };
+
         if (parallaxBg || images.length) {
             const update = rafThrottle(() => {
                 const y = window.scrollY;
+                if (scrollLinked) measureRange();
                 // Wie bisher: das feste Hintergrundbild wandert ganz langsam mit (1/68 der Strecke).
-                // Inline, weil WordPress' Customizer-<style> sonst die Position vorgibt.
-                if (parallaxBg) backdrop.style.backgroundPositionY = `${(y / 68).toFixed(1)}px`;
+                // Am body (Bild laeuft mit der Seite) inline als Bildposition, weil WordPress'
+                // Customizer-<style> sonst die Position vorgibt.
+                if (shiftByScript) {
+                    if (layer) backdrop.style.transform = `translate3d(0, ${(y / 68).toFixed(1)}px, 0)`;
+                    else body.style.backgroundPositionY = `${(y / 68).toFixed(1)}px`;
+                }
                 // Bild bleibt um den Faktor hinter der Seite zurueck (0.8 = laeuft mit 20 % Tempo, wie
                 // parallax.js mit speed 0.2), sobald der Banner oben aus dem Bild laeuft.
                 images.forEach((img) => {
@@ -911,6 +937,7 @@
                 });
             });
             window.addEventListener("scroll", update, PASSIVE);
+            if (scrollLinked) window.addEventListener("resize", update, PASSIVE);
             update();
         }
 

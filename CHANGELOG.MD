@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.48.5:
+
+1. Scrollen und "Parallax Background" ruckelten seit 3.48.4: Der langsame Versatz aenderte bei jedem Scroll-Ereignis die Bildposition der festen Hintergrundebene, der Browser malte die fenstergrosse Flaeche jedes Mal neu. Die Ebene wird jetzt als Ganzes verschoben (transform) und liegt als eigene Flaeche im Compositor - Scrollen und Versatz malen sie nicht neu
+2. Kann der Browser Animationen an den Scrollweg koppeln (animation-timeline: scroll(), Safari ab 26, Chrome, Edge), laeuft der Versatz dort ohne Skript im Takt des Scrollens und haengt dem Finger nicht nach; theme.js nennt nur die Laenge des Scrollwegs. Andere Browser verschiebt theme.js wie bisher je Bild. Das Bild behaelt dabei seine im Customizer eingestellte Lage (bisher sprang es beim Start des Skripts an den oberen Rand)
+3. tests/touch-devices.test.mjs prueft, dass die Ebene verschoben und nicht neu positioniert wird
+
 #### Version 3.48.4:
 
 1. Safari auf iPhone und iPad (Issue #191): Das feste Hintergrundbild der Seite war dort stark vergroessert und unscharf. Safari kennt background-attachment: fixed auf diesen Geraeten nicht - das Bild lief mit der Seite mit und wurde bei "cover" auf die ganze Seitenhoehe aufgezogen. Ein festes Bild liegt jetzt in jedem Browser auf einer eigenen festen Ebene (.page-backdrop) hinter der Seite statt am body; sie ist so hoch wie das Fenster mit eingefahrenen Leisten, das Bild aendert seine Groesse beim Scrollen nicht. Der langsame Versatz "Parallax Background" bewegt diese Ebene. Mit "Mit Seite scrollen" bleibt das Bild wie bisher am body
