@@ -3098,3 +3098,53 @@ msgstr "Fußbereich"
 #, php-format
 msgid "%1$s – %2$s"
 msgstr "%1$s – %2$s"
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Glass"
+msgstr "Glasfläche"
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Section heading"
+msgstr "Abschnittsüberschrift"
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Cards"
+msgstr "Karten"
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Cards: drawings"
+msgstr "Karten: Zeichnungen"
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Cards: square"
+msgstr "Karten: quadratisch"
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Card"
+msgstr "Karte"
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Card: drawing"
+msgstr "Karte: Zeichnung"
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Download"
+msgstr "Herunterladen"
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Print"
+msgstr "Drucken"
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Share"
+msgstr "Teilen"

@@ -2437,7 +2437,8 @@
      * Standardaktionen: data-action waehlt das Symbol, bei Rueckmeldung, Sichern und Verwerfen auch
      * die Farbe (festes Gruen/Rot statt der Themefarbe, in beiden Farbschemata gleich, weil die
      * Schrift wie auf jedem Theme-Button weiss bleibt - 5:1). theme.js (initActionButtons) setzt das Attribut im Inhalt anhand der
-     * Beschriftung; im eigenen Markup laesst es sich direkt angeben.
+     * Beschriftung; im eigenen Markup laesst es sich direkt angeben. Im Button-Block als Stil
+     * (functions/theme/block_styles.php: Herunterladen, Drucken, Teilen).
      */
     :is(.btn, .btn-primary)[data-action="copy"]:not(.not) {
         --btn-glyph: "content_copy";
@@ -2447,15 +2448,18 @@
         --btn-glyph: "link";
     }
 
-    :is(.btn, .btn-primary)[data-action="print"]:not(.not) {
+    :is(.btn, .btn-primary)[data-action="print"]:not(.not),
+    .entry-content .wp-block-button.is-style-print > .wp-block-button__link {
         --btn-glyph: "print";
     }
 
-    :is(.btn, .btn-primary)[data-action="share"]:not(.not) {
+    :is(.btn, .btn-primary)[data-action="share"]:not(.not),
+    .entry-content .wp-block-button.is-style-share > .wp-block-button__link {
         --btn-glyph: "share";
     }
 
-    :is(.btn, .btn-primary)[data-action="download"]:not(.not) {
+    :is(.btn, .btn-primary)[data-action="download"]:not(.not),
+    .entry-content .wp-block-button.is-style-download > .wp-block-button__link {
         --btn-glyph: "download";
     }
 
@@ -2475,7 +2479,8 @@
         --btn-glyph: "delete";
     }
 
-    :is(.btn, .btn-primary):is([data-action="done"], [data-action="download"], [data-action="save"]):not(.not) {
+    :is(.btn, .btn-primary):is([data-action="done"], [data-action="download"], [data-action="save"]):not(.not),
+    .entry-content .wp-block-button.is-style-download > .wp-block-button__link {
         --color-primary: var(--action-ok);
         --primary-surface: var(--action-ok-surface);
         --primary-surface-shine: var(--action-ok-surface-shine);

@@ -312,6 +312,156 @@
 }
 
 /* ------------------------------------------------------------------ */
+/*  Blockstile (functions/theme/block_styles.php)                     */
+/* ------------------------------------------------------------------ */
+/* Die Erkennungszeichen des Themes als Stile im Editor. Ungelayert wie alles hier: WordPress gibt
+   die CSS von Gruppe, Galerie und Bild ungelayert aus. Was am Block eingestellt ist (Farben,
+   Abstaende, Seitenverhaeltnis), gilt weiter. */
+
+/* Gruppe "Glas": wie die Kacheln des Themes (glass.css), aber auf --glass-panel-deep - die Kachel
+   waere im dunklen Schema heller als die Inhaltsflaeche, Text in Themefarbe kaeme darauf nicht mehr
+   auf 4,5:1 (DJS_THEME_DARK_GROUND in theme_colors.php). */
+.entry-content .wp-block-group.is-style-glass {
+    padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--60);
+    border: 1px solid var(--glass-shine);
+    border-radius: var(--radius-box);
+    background-color: var(--glass-panel-deep);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    box-shadow:
+        var(--tile-drop),
+        inset 0 1px 0 var(--glass-shine);
+}
+
+/* Ueberschrift "Abschnitt": wie die Abschnittsueberschrift (glass.css) Titel mit Kontur, darunter
+   die Linie (hier als Hintergrund), der Balken (::after) und die Raute (::before). Sie folgen der
+   Ausrichtung des Texts: --sep-at 0 links, 0.5 mittig, 1 rechts. */
+.entry-content .wp-block-heading.is-style-section {
+    --sep-width: min(15.625rem, 70%);
+    --sep-at: 0;
+    position: relative;
+    margin-bottom: 1.75rem;
+    padding-bottom: calc(1.4rem + 12px);
+    background: linear-gradient(90deg, transparent, var(--sep-line) 14%, var(--sep-line) 86%, transparent) no-repeat;
+    background-position: calc(var(--sep-at) * 100%) calc(100% - 5px);
+    background-size: var(--sep-width) 2px;
+    color: var(--heading-title);
+    text-shadow: var(--text-outline);
+}
+
+.entry-content .wp-block-heading.is-style-section.has-text-align-center {
+    --sep-at: 0.5;
+}
+
+.entry-content .wp-block-heading.is-style-section.has-text-align-right {
+    --sep-at: 1;
+}
+
+.entry-content .wp-block-heading.is-style-section::before,
+.entry-content .wp-block-heading.is-style-section::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: calc((100% - var(--sep-width)) * var(--sep-at) + var(--sep-width) / 2);
+    translate: -50% 50%;
+    border-radius: 3px;
+    background: var(--color-primary);
+}
+
+.entry-content .wp-block-heading.is-style-section::after {
+    width: 6.25rem;
+    height: 6px;
+}
+
+.entry-content .wp-block-heading.is-style-section::before {
+    z-index: 1;
+    width: 12px;
+    height: 12px;
+    rotate: 45deg;
+    box-shadow: 0 0 14px color-mix(in oklab, var(--color-primary) 65%, transparent);
+}
+
+/* Galerie "Karten" und Bild "Karte": wie .djs-bilder (content.css) - Kante und Grund aus der
+   Textfarbe, das Bild bis an den Rand ohne eigene Rundung und Schatten, die Unterschrift darunter
+   statt ueber dem Bild. In der Galerie 4:3 beschnitten, "Zeichnungen" ganz auf weissem Grund in
+   3:2, "quadratisch" 1:1; das einzelne Bild behaelt sein Seitenverhaeltnis. */
+.entry-content .wp-block-gallery:is(.is-style-cards, .is-style-cards-plan, .is-style-cards-square) > figure.wp-block-image,
+.entry-content figure.wp-block-image:is(.is-style-card, .is-style-card-plan) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+    border-radius: var(--radius-small);
+    background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+}
+
+/* Ausgerichtet: nur so breit wie das Bild (WordPress nimmt dafuer display: table) */
+.entry-content figure.wp-block-image:is(.is-style-card, .is-style-card-plan):is(.alignleft, .alignright) {
+    display: table;
+}
+
+.entry-content .wp-block-gallery:is(.is-style-cards, .is-style-cards-plan, .is-style-cards-square) > figure.wp-block-image img,
+.entry-content figure.wp-block-image:is(.is-style-card, .is-style-card-plan) img {
+    display: block;
+    width: 100%;
+    flex: none;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* WordPress beschneidet Galerien mit :not(#individual-image) - dieselbe Spezifitaet hier */
+.entry-content .wp-block-gallery.has-nested-images:is(.is-style-cards, .is-style-cards-plan, .is-style-cards-square) > figure.wp-block-image:not(#individual-image) img {
+    flex: none;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.entry-content .wp-block-gallery.has-nested-images.is-style-cards-plan > figure.wp-block-image:not(#individual-image) img {
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+}
+
+.entry-content .wp-block-gallery.has-nested-images.is-style-cards-square > figure.wp-block-image:not(#individual-image) img {
+    aspect-ratio: 1 / 1;
+}
+
+.entry-content .wp-block-gallery.is-style-cards-plan > figure.wp-block-image img,
+.entry-content figure.wp-block-image.is-style-card-plan img {
+    background: #fff;
+}
+
+/* Unterschrift unter dem Bild: ohne den Verlauf und die Unschaerfe, die WordPress darunterlegt */
+.entry-content .wp-block-gallery:is(.is-style-cards, .is-style-cards-plan, .is-style-cards-square) > figure.wp-block-image:has(figcaption)::before {
+    content: none;
+}
+
+.entry-content .wp-block-gallery:is(.is-style-cards, .is-style-cards-plan, .is-style-cards-square) > figure.wp-block-image figcaption,
+.entry-content figure.wp-block-image:is(.is-style-card, .is-style-card-plan) figcaption {
+    position: static;
+    max-height: none;
+    margin: 0;
+    padding: 0.5rem 0.7rem;
+    overflow: visible;
+    background: none;
+    color: inherit;
+    font-size: 0.88em;
+    line-height: 1.35;
+    text-align: center;
+    text-shadow: none;
+}
+
+.entry-content figure.wp-block-image:is(.is-style-card, .is-style-card-plan):is(.alignleft, .alignright) figcaption {
+    display: table-caption;
+    caption-side: bottom;
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+    border-top: 0;
+    border-radius: 0 0 var(--radius-small) var(--radius-small);
+    background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
 /*  Reiter                                                            */
 /* ------------------------------------------------------------------ */
 /* Die Reiter sind Theme-Buttons (glass.css, Abschnitt Buttons und "Block Reiter"). WordPress setzt

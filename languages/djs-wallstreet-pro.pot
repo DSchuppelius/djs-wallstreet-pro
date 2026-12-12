@@ -2272,3 +2272,53 @@ msgstr ""
 #, php-format
 msgid "%1$s – %2$s"
 msgstr ""
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Glass"
+msgstr ""
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Section heading"
+msgstr ""
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Cards"
+msgstr ""
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Cards: drawings"
+msgstr ""
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Cards: square"
+msgstr ""
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Card"
+msgstr ""
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Card: drawing"
+msgstr ""
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Download"
+msgstr ""
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Print"
+msgstr ""
+
+#: functions/theme/block_styles.php
+msgctxt "Block style name"
+msgid "Share"
+msgstr ""
