@@ -2476,11 +2476,15 @@
     }
 
     :is(.btn, .btn-primary):is([data-action="done"], [data-action="download"], [data-action="save"]):not(.not) {
-        --color-primary: #15803d;
+        --color-primary: var(--action-ok);
+        --primary-surface: var(--action-ok-surface);
+        --primary-surface-shine: var(--action-ok-surface-shine);
     }
 
     :is(.btn, .btn-primary):is([data-action="reset"], [data-action="delete"]):not(.not) {
-        --color-primary: #d42a2a;
+        --color-primary: var(--action-danger);
+        --primary-surface: var(--action-danger-surface);
+        --primary-surface-shine: var(--action-danger-surface-shine);
     }
 
     .entry-content .btn[symbol-name]:not(.not, .swiper-pagination-bullet, [class*="btn-"])::before {

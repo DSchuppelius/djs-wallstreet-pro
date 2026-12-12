@@ -14,6 +14,8 @@
  *   - djs_theme_luminance(), djs_theme_contrast(), djs_theme_mix(): Rechnung nach WCAG 2 bzw. color-mix().
  *   - djs_theme_surface_color(): Themefarbe als Flaeche erreicht 4,5:1 (auch unter dem Glanz), behaelt
  *     den Farbton und wird nicht dunkler (bzw. heller) als noetig.
+ *   - Feste Farben in tokens.css (--action-*) haben die Flaechen, die djs_theme_surface_color() rechnet,
+ *     und keine Regel setzt --color-primary lokal ohne die Flaechen (sie sind am :root aufgeloest).
  */
 PHP_SAPI === "cli" || exit;
 
@@ -155,6 +157,33 @@ foreach (["#00c2a9", "#2793ff", "#ffc400", "#c1c1c1", "#ff0000", "#7fff00", "#ff
     }
 }
 check("Flaeche, die schon reicht, bleibt", djs_theme_surface_color("#1c1d22") === "#1c1d22");
+
+// Feste Farben in tokens.css: Flaechen wie gerechnet
+$css    = dirname(__DIR__) . "/src/css";
+$tokens = file_get_contents("$css/tokens.css");
+preg_match_all('/--action-([a-z]+):\s*(#[0-9a-f]{6});/i', $tokens, $farben, PREG_SET_ORDER);
+check("tokens.css: Farben fuer data-action gefunden", count($farben) >= 2, (string) count($farben));
+foreach ($farben as [, $name, $farbe]) {
+    foreach (["surface" => 0.0, "surface-shine" => DJS_THEME_SHINE] as $stufe => $shine) {
+        preg_match('/--action-' . $name . '-' . $stufe . ':\s*(#[0-9a-f]{6});/i', $tokens, $m);
+        $soll = djs_theme_surface_color($farbe, "#ffffff", 4.5, $shine);
+        check("--action-$name-$stufe = djs_theme_surface_color($farbe)", strtolower($m[1] ?? "") === $soll, "steht: " . ($m[1] ?? "fehlt") . ", gerechnet: $soll");
+    }
+}
+
+// Lokales --color-primary nur zusammen mit den Flaechen (ausser in den Schema-Definitionen)
+foreach (glob("$css/*.css") as $datei) {
+    if (in_array(basename($datei), ["tokens.css", "theme.css"], true)) {
+        continue;
+    }
+    preg_match_all('/([^{}]*)\{([^{}]*)\}/', preg_replace('#/\*.*?\*/#s', "", file_get_contents($datei)), $regeln, PREG_SET_ORDER);
+    foreach ($regeln as [, $wer, $was]) {
+        if (preg_match('/--color-primary\s*:/', $was)) {
+            check(basename($datei) . ": " . trim(preg_replace('/\s+/', " ", $wer)) . " setzt mit --color-primary auch --primary-surface und --primary-surface-shine",
+                preg_match('/--primary-surface\s*:/', $was) && preg_match('/--primary-surface-shine\s*:/', $was));
+        }
+    }
+}
 
 echo $failed ? "\n$failed von " . ($failed + $passed) . " Pruefungen fehlgeschlagen.\n" : "Alle $passed Pruefungen bestanden.\n";
 exit($failed ? 1 : 0);
