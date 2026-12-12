@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.48.3:
+
+1. Call-out-Bereich im Customizer auch ohne das Post-Types-Plugin: Titel, Text, Button und Link des Call-outs (About-Seite, Kundenstimmen, Leistungen) liegen jetzt unter "Template settings" > "Call-to-Action area". Bisher bot sie nur das Post-Types-Plugin an (Leistungen > Call-to-Action) - ohne das Plugin zeigte die About-Seite den Bereich, aber niemand konnte ihn einstellen. Schluessel und Vorgaben bleiben im Setup des Themes, gespeicherte Werte gelten weiter. Das Theme meldet das mit add_theme_support('djs-wallstreet-pro-callout'); das Post-Types-Plugin bietet die Einstellungen ab 1.26.2 nur noch fuer aeltere Fassungen des Themes an
+2. Die Datei custom_style_special.php wird mit __DIR__ eingebunden statt nur mit ihrem Namen: Ein Name allein wird zuerst im Arbeitsverzeichnis gesucht. npm run check meldet jetzt jedes include/require mit relativem Pfad
+3. tests/customizer-defaults.test.php prueft den Call-out: vom Theme angemeldet, im eigenen Abschnitt, mit den Vorgaben des Setups, Theme-Support gesetzt. Neuer Text "Call-to-Action area" (de_DE, en_GB)
+
 #### Version 3.48.2:
 
 1. Customizer zeigt, was die Website zeigt: Bisher brachte jede Einstellung eine eigene Vorgabe mit, und 21 wichen von dem Wert ab, den die Website ohne gespeicherte Einstellung nutzt - die Schriftgroessen und -schnitte der Typografie (z. B. 13 statt 16px), die zweite E-Mail-Zeile der Kontaktseite (www.webriti.com), der Schalter fuer die Karte (eine E-Mail-Adresse als Vorgabe), der Button-Text des Call-outs, die Abschnitte der Startseite und sechs Texte und Werte aus dem Post-Types-Plugin. Jetzt traegt djs_customizer_setup_defaults() jeder Einstellung in wallstreet_pro_options die Vorgabe des Setups ein, das ihren Schluessel fuehrt - des Themes oder eines DJS-Plugins. Die 125 Anmeldungen des Themes bringen keine eigene Vorgabe mehr mit

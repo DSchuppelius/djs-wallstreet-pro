@@ -971,6 +971,10 @@ msgstr "Call-to-Action title"
 msgid "Call-to-Action description"
 msgstr "Call-to-Action description"
 
+#: functions/customizer/childs/customizer-template.php
+msgid "Call-to-Action area"
+msgstr "Call-to-Action area"
+
 #: customizer/childs/customizer-typography.php:121
 msgid "Call-to-Action button"
 msgstr "Call-to-Action button"

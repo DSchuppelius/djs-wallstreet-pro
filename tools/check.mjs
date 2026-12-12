@@ -7,6 +7,9 @@
  *      defined("ABSPATH") || exit; - Tests in tests/ laufen nur auf der Kommandozeile
  *      (PHP_SAPI === "cli" || exit;)
  *   5. Tests in tests/*.test.mjs (die PHP-Tests tests/*.test.php laufen im PHP-Teil der CI)
+ *   6. include/require nehmen keinen relativen Pfad: Ein Dateiname allein wird zuerst im
+ *      Arbeitsverzeichnis gesucht (include_path ".") - WP-CLI im Ordner eines Plugins mit
+ *      gleichnamiger Datei laedt dann die falsche. Pfade beginnen mit __DIR__ oder einer Konstante.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -59,8 +62,12 @@ const ersteAnweisung = (code) => {
 };
 const wache = /^(defined\(\s*(['"])ABSPATH\2\s*\)\s*(\|\||or)\s*(exit|die)\b|if\s*\(\s*!\s*defined\(\s*(['"])ABSPATH\5\s*\)\s*\)\s*\{?\s*(exit|die)\b)/;
 const nurKonsole = /^(PHP_SAPI\s*===\s*(['"])cli\2\s*\|\|\s*(exit|die)\b|if\s*\(\s*PHP_SAPI\s*!==\s*(['"])cli\4\s*\)\s*\{?\s*(exit|die)\b)/;
+const relativ = /^[ \t]*(?:require|include)(?:_once)?\b[ \t(]*(['"])(?!\/)([^'"]*)\1/gm;
 for (const datei of lauf("git", ["ls-files", "*.php"]).split("\n").filter(Boolean)) {
     if (!existsSync(datei)) continue;
+    for (const treffer of lies(datei).matchAll(relativ)) {
+        fehler.push(datei + ": relativer Pfad in " + treffer[0].trim() + " - __DIR__ . \"/" + treffer[2] + "\" verwenden");
+    }
     const test = datei.startsWith("tests/");
     if (!(test ? nurKonsole : wache).test(ersteAnweisung(lies(datei)))) {
         fehler.push(datei + ": erste Anweisung muss " + (test ? 'PHP_SAPI === "cli" || exit;' : 'defined("ABSPATH") || exit;') + " sein");
