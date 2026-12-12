@@ -24,7 +24,7 @@ Diese Datei beschreibt nur das Theme. Fuer die Erklaerung zur Barrierefreiheit e
 
 ### Lesen und Sehen
 
-- Text in Themefarbe ist in der Helligkeit begrenzt, damit er sich vom Grund abhebt: im dunklen Schema mindestens 80 %, im hellen hoechstens 55 % (OKLCH). Die Farbe im Customizer kann dafuer beliebig sein.
+- Text in Themefarbe wird im selben Farbton so weit abgedunkelt (hell) bzw. aufgehellt (dunkel), dass er auf der unguenstigsten Flaeche des Schemas 4,5:1 erreicht. Die Farbe im Customizer kann dafuer beliebig sein.
 - Flaechen in Themefarbe mit Schrift darauf (Buttons, Reiter, Menuepunkt, Plaketten, Topbar) werden im selben Farbton so weit abgedunkelt, dass weisse Schrift 4,5:1 erreicht, auch unter der Glanzkante und als Glas ueber Fotos. Bei hellen Farben mit schwarzer Schrift wird entsprechend aufgehellt.
 - Hintergruende aus der Palette des Block-Editors bringen ohne eigene Schriftfarbe eine passende Schrift mit, Links darin eingeschlossen.
 - Anzeige-Einstellungen im Kopf:
@@ -70,7 +70,7 @@ Stand 2026-12-11, Version 3.45.0, auf einer lokalen Installation mit WordPress 7
 - **Regeln (axe-core):** Mit 3.45.0 gefunden wurde nur zu wenig Kontrast bei weisser Schrift auf der Themefarbe. Mit 3.46.0 (2026-12-12, dunkel und hell) bleibt nur eine Kombination, die die Beispielseite bewusst selbst waehlt ("Theme: Text on dark" auf "Theme: Accent", 1,8:1); dafuer warnt der Editor.
 - **Mit 3.45.0 behoben:** die zu kleinen Zielflaechen der Karussell-Punkte und eine zweite Hauptueberschrift auf der Startseite ohne Logo; der Seitenname im Kopf war dort ebenfalls eine `<h1>`.
 - **Mit 3.45.2 behoben:** Im hellen Schema ohne Rahmen stand dunkle Schrift direkt auf dem dunklen Hintergrundbild (axe meldet das nicht, weil es durch Hintergrundbilder nicht messen kann). Ohne Rahmen lag ausserdem die Datums-Plakette ueber dem Anfang von Titel und Text, und im automatischen Farbmodus machte "Transparenz reduzieren" die Flaechen ueber Fotos nicht deckender.
-- **Pixel (3.46.0):** Stand 2026-12-12, dieselben Seiten und eine Seite mit allen Palettenflaechen, dunkel mit Rahmen und hell mit und ohne Rahmen. Alle Flaechen in Themefarbe erreichen 4,5:1. Was bleibt, steht unter Grenzen.
+- **Pixel (3.47.0):** Stand 2026-12-12, dieselben Seiten und eine Seite mit allen Palettenflaechen, dunkel mit Rahmen und hell mit und ohne Rahmen. Im hellen Schema ist alles lesbar ausser Schrift auf Fotos und der selbst gewaehlten Kombination der Beispielseite; im dunklen kommen die Brotkruemel dazu. Siehe Grenzen.
 - **Mit 3.46.0 behoben:**
   - Weisse Schrift auf der Themefarbe: mit #00c2a9 vorher 2,3:1 (siehe oben, Flaechen werden abgedunkelt).
   - Im hellen Schema mit Rahmen stand auf der Startseite dunkle Schrift auf dem dunklen Hintergrundbild.
@@ -78,16 +78,15 @@ Stand 2026-12-11, Version 3.45.0, auf einer lokalen Installation mit WordPress 7
   - Palettenflaechen ohne Schriftfarbe: im hellen Schema dunkle Schrift auf "Theme: Surface dark" (1:1), Links in Themefarbe auf "Theme: Primary".
   - Graue Schrift im hellen Schema: Untertitel der Abschnitte (#777, 4,48:1 auf Weiss), Seitenleiste und Schlagwortwolke (#727272); jetzt #666666.
   - Das Testimonial-Band traegt jetzt die Schrift der Themefarbe, auch den Namen (vorher dunkel auf dunkler Themefarbe).
+- **Mit 3.47.0 behoben:**
+  - Text in Themefarbe im hellen Schema: Links, Rollen der Team-Karten und Kommentar-Links lagen mit #00c2a9 auf Glas bei 3,5 bis 4,1:1, Beitragstitel in Listen bei 2:1.
+  - Brotkruemel im hellen Schema: weiss mit grauer Kontur auf 70 % Weiss, etwa 1,4:1.
 
 ## Bekannte Grenzen
 
-### Text in Themefarbe im hellen Schema
+### Brotkruemel im dunklen Schema
 
-Die Grenze von 55 % Helligkeit reicht auf Weiss fuer 4,5:1, auf den hellen Glasflaechen und dem Schleier ueber dem Hintergrundbild aber nicht immer. Mit dem Customizer-Standard #00c2a9 liegen Links, Rollen der Team-Karten und Kommentar-Links bei 3,5 bis 4,1:1. Beitragstitel in Listen stehen im hellen Schema wie bisher in der Skin-Farbe selbst (`--list-title`), mit #00c2a9 bei 2:1. Eine Loesung ist noch nicht entschieden.
-
-### Brotkruemel im hellen Schema
-
-Wie im bisherigen hellen Schema: weisse Schrift mit grauer Kontur auf hellem Glas, etwa 1,4:1. Das gehoert zum gewohnten Erscheinungsbild; eine Aenderung ist noch nicht entschieden.
+Weisse Schrift auf 58 % Schwarz ueber dem Bannerbild: ueber sehr hellen Stellen des Bilds knapp unter 4,5:1 (gemessen 4,4:1). Bewusst unveraendert.
 
 ### Schrift auf Fotos
 

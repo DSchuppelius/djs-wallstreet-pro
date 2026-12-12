@@ -13,7 +13,7 @@ Die Erkennungsmerkmale (Quelle: `src/css/glass.css`):
 - Topbar in Themefarbe, Header als Glasleiste ueber Banner und Slider
 - Menue-Reiter in Themefarbe ueber die volle Leistenhoehe
 - Banner und Slider mit elliptisch gerundeter Unterkante (Customizer "Round Corner Value")
-- Brotkruemel als Glasbalken quer ueber das Banner
+- Brotkruemel als Glasbalken quer ueber das Banner (dunkel: weisse Schrift; hell: dunkle Schrift, Trenner und aktuelle Seite in Themefarbe)
 - Inhalt in einem Glasrahmen mit dunkler Kante (Customizer "Rahmen auf Seiten", "Grosser Rahmen"), darin Inhaltsflaechen und eine durchgehende Sidebar
 - Datums-Plakette und Format-LED an Beitraegen
 - Trennlinie mit Balken und Raute unter Abschnittsueberschriften
@@ -44,7 +44,7 @@ Ein neues Element uebernimmt Aufbau, Masse und Animationszeiten des naechstliege
 - `--primary-surface` fuer Flaechen mit Schrift oder Symbol darauf (Plakette, aktive Elemente, Kreise mit Icon). Bei weisser Schrift ist das die Themefarbe so weit abgedunkelt, dass die Schrift 4,5:1 erreicht; bei schwarzer entsprechend aufgehellt. Der Farbton bleibt, Farben mit genug Kontrast bleiben unveraendert. Gerechnet wird in PHP (`djs_theme_surface_color()` in `functions/theme/theme_colors.php`). Mit dem Customizer-Standard #00c2a9 wird daraus #008674, mit #2793ff #2078d0.
 - `--primary-surface-shine` fuer Flaechen mit Glanzkante (Glanz-Buttons, Topbar, Menue-Reiter, Seitenzahlen): so dunkel, dass die Schrift auch unter der aufgehellten oberen Haelfte 4,5:1 erreicht (#00c2a9 wird #006e60).
 - `--primary-surface-glass` fuer durchscheinende Flaechen in Themefarbe (Glas, Baender ueber Fotos): `--primary-surface-shine` mit 85 % Deckkraft. Es scheint hoechstens so viel durch wie der Glanz aufhellt.
-- `--primary-text`, wenn die Themefarbe Textfarbe ist (Links, Ueberschriften, Kontur-Buttons). Sie hat denselben Farbton, aber eine begrenzte Helligkeit: im dunklen Schema mindestens 80 %, im hellen hoechstens 55 % (OKLCH). Die Skin-Farbe selbst erreicht auf den Glasflaechen nur rund 3:1. Auf Grund, der unabhaengig vom Schema dunkel oder hell ist (Footer, Flaechen aus der Palette), gilt `--primary-text-on-dark` bzw. `--primary-text-on-light`.
+- `--primary-text`, wenn die Themefarbe Textfarbe ist (Links, Ueberschriften, Kontur-Buttons, Titel in Listen). Gleicher Farbton, aber so weit abgedunkelt (hell) bzw. aufgehellt (dunkel), dass der Text auf der unguenstigsten Flaeche des Schemas 4,5:1 erreicht. Im hellen Schema ist das die Kachel ueber einem schwarzen Bild (#e1e1e1), im dunklen die Inhaltsflaeche (#50525a). Gerechnet wird in PHP (`djs_theme_text_color()`); mit #00c2a9 wird daraus #007163 bzw. #5dd8c9. Die Skin-Farbe selbst erreicht auf den Glasflaechen oft nur 2 bis 3:1. Auf Grund, der unabhaengig vom Schema dunkel oder hell ist (Footer, Flaechen aus der Palette), gilt `--primary-text-on-dark` bzw. `--primary-text-on-light`.
 
 **Block-Editor.** Die Palette steht in `theme.json`. "Theme: Primary" folgt der Linkfarbe aus dem Customizer (`functions/theme/theme_colors.php`). Als Hintergrund ohne eigene Schriftfarbe bringt jede Palettenfarbe die passende Schrift mit, und "Theme: Primary" wird dann zu `--primary-surface` (`blocks.css`, Abschnitt "Flaechen aus der Palette"). Links darin nehmen die Themefarbe passend zum Grund, auf Primaer- und Akzentfarbe die Schrift der Flaeche mit Unterstreichung.
 

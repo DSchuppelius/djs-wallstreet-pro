@@ -11,13 +11,14 @@
 [data-theme] {
     --color-primary: var(--link-color, #2793ff);
     --color-primary-content: var(--link-color-contrast, #ffffff);
-    /* Themefarbe als TEXTfarbe (Links, Ueberschriften, Eckdaten): Flaechen und Buttons behalten
-       --color-primary, Text bekommt --primary-text - siehe unten, je Farbschema lesbar abgestimmt.
-       --primary-text-on-dark/-on-light: dieselbe Grenze fuer einen Grund, der unabhaengig vom Schema
-       dunkel bzw. hell ist (Footer, Flaechen aus der Palette). */
-    --primary-text: var(--color-primary);
-    --primary-text-on-dark: var(--color-primary);
-    --primary-text-on-light: var(--color-primary);
+    /* Themefarbe als TEXTfarbe (Links, Ueberschriften, Eckdaten): --primary-text, je Farbschema. Im
+       selben Farbton so weit abgedunkelt bzw. aufgehellt, dass sie auf der unguenstigsten hellen bzw.
+       dunklen Flaeche 4,5:1 erreicht (djs_theme_text_color() in theme_colors.php); die Skin-Farbe
+       selbst kommt auf den Glasflaechen oft nur auf 2 bis 3:1. --primary-text-on-dark/-on-light
+       fuer einen Grund, der unabhaengig vom Schema dunkel bzw. hell ist (Footer, Palette). */
+    --primary-text-on-dark: var(--link-color-text-dark, var(--color-primary));
+    --primary-text-on-light: var(--link-color-text-light, var(--color-primary));
+    --primary-text: var(--primary-text-on-dark);
     /* Themefarbe als FLAECHE unter Schrift oder Symbol in --color-primary-content: so weit
        abgedunkelt, dass sie 4,5:1 erreicht (djs_theme_surface_color() in theme_colors.php).
        --primary-surface-shine fuer Flaechen mit Glanzkante (obere Haelfte 15 % Weiss): dort
@@ -156,12 +157,15 @@
     --tile-drop: 0 10px 13px -7px rgb(20 24 32 / 0.35);
     --section-edge: rgb(0 0 0 / 0.22);
     --text-outline: 1px 1px 1px rgb(255 255 255 / 0.6), 1px -1px 1px rgb(255 255 255 / 0.6), -1px 1px 1px rgb(255 255 255 / 0.6), -1px -1px 1px rgb(255 255 255 / 0.6);
-    --crumb-bg: rgb(255 255 255 / 0.7);
-    /* Brotkruemel wie bisher light.css: weiss mit grauer Kontur, aktuelle Seite in Themefarbe */
-    --crumb-link: #fff;
-    --crumb-accent: #fff;
-    --crumb-shadow: 1px 1px 1px rgb(100 100 100 / 0.6), 1px -1px 1px rgb(100 100 100 / 0.6), -1px 1px 1px rgb(100 100 100 / 0.6), -1px -1px 1px rgb(100 100 100 / 0.6);
-    --list-title: var(--color-primary);
+    --primary-text: var(--primary-text-on-light);
+    /* Brotkruemel: dunkle Schrift, Trenner und aktuelle Seite in Themefarbe. Bisher (light.css)
+       weiss mit grauer Kontur auf 70 % Weiss, rund 1,4:1; die Leiste deckt jetzt wie die Kacheln. */
+    --crumb-bg: rgb(255 255 255 / 0.9);
+    --crumb-link: var(--color-base-content);
+    --crumb-accent: var(--primary-text);
+    --crumb-shadow: none;
+    /* Titel in Listen in Themefarbe wie bisher, als lesbarer Text (bisher die Skin-Farbe selbst, 2:1) */
+    --list-title: var(--primary-text);
     --card-title: #2a2c33;
     /* Abschnittsueberschriften wie bisher light.css */
     --heading-title: #2a2c33;
@@ -179,6 +183,7 @@
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
+        --primary-text: var(--primary-text-on-dark);
         --surface-alpha: 90%;
         --page-veil: transparent;
         --glass-header: rgb(0 0 0 / 0.4);
@@ -238,33 +243,6 @@
 @media (width >= 120rem) {
     :root {
         --container-site: 98.125rem;
-    }
-}
-
-/*
- * Lesbare Themefarbe fuer Text. Die Skin-Farbe selbst (z. B. #2793ff) kommt auf den grauen
- * Glasflaechen nur auf rund 2,8:1 Kontrast, auf Weiss auf 3,2:1. Als Textfarbe wird sie deshalb
- * bei gleichem Farbton nur in der Helligkeit begrenzt: im dunklen Schema mindestens 80 %, im
- * hellen hoechstens 55 % (OKLCH). Skin-Farben, die schon hell bzw. dunkel genug sind, bleiben
- * unveraendert. Ohne Unterstuetzung fuer relative Farben bleibt es bei der Skin-Farbe.
- */
-@supports (color: oklch(from red l c h)) {
-    :root,
-    [data-theme] {
-        --primary-text-on-dark: oklch(from var(--color-primary) max(l, 0.8) c h);
-        --primary-text-on-light: oklch(from var(--color-primary) min(l, 0.55) c h);
-        --primary-text: var(--primary-text-on-dark);
-    }
-
-    [data-theme="wallstreet-light"],
-    :root:not([data-theme]) {
-        --primary-text: var(--primary-text-on-light);
-    }
-
-    @media (prefers-color-scheme: dark) {
-        :root:not([data-theme]) {
-            --primary-text: var(--primary-text-on-dark);
-        }
     }
 }
 

@@ -71,18 +71,26 @@ function djs_theme_mix( string $hex, string $to, float $t ): string {
 const DJS_THEME_SHINE = 0.15;
 
 /**
- * Themefarbe als Flaeche unter Schrift in $text (--primary-surface, --primary-surface-shine): so
- * weit zu Schwarz hin gemischt (bei heller Schrift, sonst zu Weiss hin), bis die Schrift mindestens
- * $ratio erreicht. $shine: Aufhellung, die auf der Flaeche noch hinter der Schrift liegt (Glanz-
- * Buttons: DJS_THEME_SHINE) - bei heller Schrift zaehlt dieser hellste Teil. Der Farbton bleibt,
- * nur die Helligkeit aendert sich; reicht der Kontrast schon, bleibt die Farbe, wie sie ist.
- * Links und Text in Themefarbe betrifft das nicht (dafuer --primary-text in tokens.css).
+ * Dunkelste helle Flaeche, auf der im hellen Schema Text in Themefarbe steht: die Kachel
+ * (--glass-tile, rgb(250 250 250 / 0.9)) ueber einem schwarzen Hintergrundbild.
+ * Hellste dunkle Flaeche im dunklen Schema: die Inhaltsflaeche (--glass-panel, rgb(80 82 90))
+ * deckend - ueber einem dunklen Bild wird sie nur dunkler. tests/theme-colors.test.php rechnet
+ * beide aus tokens.css nach.
  */
-function djs_theme_surface_color( string $hex, string $text = '#ffffff', float $ratio = 4.5, float $shine = 0.0 ): string {
-    $light_text = djs_theme_luminance( $text ) > 0.5;
+const DJS_THEME_LIGHT_GROUND = '#e1e1e1';
+const DJS_THEME_DARK_GROUND  = '#50525a';
+
+/**
+ * $hex im selben Farbton so weit zu Schwarz hin gemischt (wenn $against hell ist, sonst zu Weiss
+ * hin), bis es gegen $against mindestens $ratio erreicht. $shine: Aufhellung, die auf einer Flaeche
+ * noch hinter heller Schrift $against liegt (Glanz-Buttons: DJS_THEME_SHINE) - dann zaehlt dieser
+ * hellste Teil. Nur die Helligkeit aendert sich; reicht der Kontrast schon, bleibt die Farbe.
+ */
+function djs_theme_readable_color( string $hex, string $against, float $ratio = 4.5, float $shine = 0.0 ): string {
+    $light_text = djs_theme_luminance( $against ) > 0.5;
     $target     = $light_text ? '#000000' : '#ffffff';
     $worst      = static fn( string $c ): float => djs_theme_contrast(
-        $text,
+        $against,
         $light_text && $shine > 0 ? djs_theme_mix( $c, '#ffffff', $shine ) : $c
     );
 
@@ -107,6 +115,22 @@ function djs_theme_surface_color( string $hex, string $text = '#ffffff', float $
         $surface = djs_theme_mix( $hex, $target, $t );
     }
     return $surface;
+}
+
+/**
+ * Themefarbe als Flaeche unter Schrift in $text (--primary-surface, --primary-surface-shine): 4,5:1
+ * fuer die Schrift, mit $shine auch unter der Glanzkante.
+ */
+function djs_theme_surface_color( string $hex, string $text = '#ffffff', float $ratio = 4.5, float $shine = 0.0 ): string {
+    return djs_theme_readable_color( $hex, $text, $ratio, $shine );
+}
+
+/**
+ * Themefarbe als Text auf $ground (--primary-text-on-light, --primary-text-on-dark): 4,5:1 auf der
+ * unguenstigsten Flaeche des Schemas, DJS_THEME_LIGHT_GROUND bzw. DJS_THEME_DARK_GROUND.
+ */
+function djs_theme_text_color( string $hex, string $ground ): string {
+    return djs_theme_readable_color( $hex, $ground );
 }
 
 function get_theme_link_color(): string {

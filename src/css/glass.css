@@ -1886,7 +1886,7 @@
         }
     }
 
-    /* Titel in Listen: im hellen Schema in Themefarbe (wie bisher light.css), Token --list-title */
+    /* Titel in Listen: im hellen Schema in Themefarbe als Text (wie bisher light.css), Token --list-title */
     .post-card__title a,
     .entry__title {
         color: var(--list-title);

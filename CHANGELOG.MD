@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.47.0:
+
+1. Text in Themefarbe (Links, Titel, Rollen, Kontur-Buttons) wird wie die Flaechen seit 3.46.0 in PHP gerechnet: im selben Farbton so weit abgedunkelt (helles Schema) bzw. aufgehellt (dunkles), dass er auf der unguenstigsten Flaeche 4,5:1 erreicht - der hellen Kachel ueber einem schwarzen Bild bzw. der dunklen Inhaltsflaeche. Mit #00c2a9 wird daraus #007163 bzw. #5dd8c9. Bisher begrenzte das Theme nur die Helligkeit (hoechstens 55 % bzw. mindestens 80 % OKLCH); im hellen Schema lagen Links auf Glas damit bei 3,5 bis 4,1:1. Ausgabe als --link-color-text-light und --link-color-text-dark, im CSS --primary-text-on-light und --primary-text-on-dark; die Rechnung braucht keine relativen CSS-Farben mehr
+2. Titel in Listen (Beitraege, Suche, Archive) im hellen Schema in dieser Textfarbe statt in der Skin-Farbe selbst (mit #00c2a9 bisher 2:1)
+3. Brotkruemel im hellen Schema: dunkle Schrift ohne Kontur, Trenner, Startsymbol und aktuelle Seite in Themefarbe, die Leiste deckt wie die Kacheln (90 % statt 70 % Weiss). Bisher weiss mit grauer Kontur, etwa 1,4:1. Das dunkle Schema bleibt
+4. tests/theme-colors.test.php prueft die Textfarben fuer 8 Farben in beiden Schemata und rechnet die beiden Flaechen aus den Glas-Tokens in tokens.css nach. DESIGN.md und ACCESSIBILITY.md beschreiben die Rechnung
+
 #### Version 3.46.1:
 
 1. Buttons mit data-action (Speichern, Fertig, Herunterladen gruen; Zuruecksetzen, Loeschen rot) sind wieder gruen bzw. rot. Seit 3.46.0 waren sie in Themefarbe, weil die Flaechen-Tokens schon am :root aufgeloest sind und ein lokal gesetztes --color-primary sie nicht mehr erreicht. Die Farben stehen jetzt als --action-ok und --action-danger mit ihren Flaechen in tokens.css (unter der Glanzkante #127036 bzw. #c72727, 4,5:1)
