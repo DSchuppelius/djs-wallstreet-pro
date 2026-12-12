@@ -6,9 +6,9 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.48.9
+- **Version:** 3.48.10
 - **Requires at least:** 6.3
-- **Tested up to:** 7.0
+- **Tested up to:** 7.2
 - **Requires PHP:** 8.0
 - **Requires MySQL:** 5.0
 - **License:** GNU General Public License v3 or later
@@ -25,6 +25,13 @@ npm install      # once
 npm run build    # src/css/* -> assets/dist/theme.css + editor.css + print.css, assets/js/*.js -> assets/dist/*.min.js
 npm run watch    # rebuild on every change
 npm run check    # script syntax, version numbers, assets/dist up to date, tests/ (also runs in CI)
+```
+
+Static analysis of the PHP code (PHPStan, level 5, checked against the oldest supported PHP version) needs Composer and the DJS plugins next to the theme, the way they sit in a WordPress installation (`wp-content/plugins/djs-wallstreet-pro-core`, `-post-types`, `-extensions`, `-angularjs`). The theme itself needs no Composer; `vendor/` is not part of the repository.
+
+```bash
+composer install # once
+composer stan    # phpstan.neon.dist (also runs in CI)
 ```
 
 - `src/css/theme.css` – entry point: Tailwind, daisyUI themes (wallstreet-dark / wallstreet-light), imports

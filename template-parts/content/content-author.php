@@ -11,7 +11,7 @@
  */
 defined("ABSPATH") || exit;
 
-$author_id   = get_the_author_meta("ID");
+$author_id   = (int) get_the_author_meta("ID");
 $description = get_the_author_meta("description");
 $profiles    = [
     "facebook_profile" => ["fa-brands fa-facebook", "Facebook"],

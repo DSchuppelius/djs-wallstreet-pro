@@ -29,7 +29,7 @@ $updated  = get_the_modified_date("Ymd") > get_the_date("Ymd"); ?>
     <?php /* Wie bisher: hinter einer gepunkteten Linie der Autor (Stift) links, Schlagwoerter und
        Kategorien rechts; Seiten zeigen nur den Autor */ ?>
     <div class="post-meta__row">
-        <a class="post-meta__author" href="<?php echo esc_url(get_author_posts_url(get_the_author_meta("ID"))); ?>" rel="author">
+        <a class="post-meta__author" href="<?php echo esc_url(get_author_posts_url((int) get_the_author_meta("ID"))); ?>" rel="author">
             <i class="fa-solid <?php echo $is_post ? "fa-user-pen" : "fa-user"; ?>" aria-hidden="true"></i><span><?php the_author(); ?></span>
         </a>
 

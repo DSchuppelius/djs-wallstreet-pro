@@ -24,7 +24,7 @@ echo '<main id="main">';
 
 if ($current_setup_posttypes->get("team_template_team_section_show_hide") == true) {
     $variant = (int) ltrim(filter_var(djs_loaded_template(), FILTER_SANITIZE_NUMBER_INT), "-");
-    get_template_part("template-parts/team/team", $variant, ["variant" => $variant]);
+    get_template_part("template-parts/team/team", (string) $variant, ["variant" => $variant]);
 }
 
 if ($current_setup_posttypes->get("team_template_feature_section_show_hide") == true) {

@@ -12,6 +12,8 @@
 # (package-lock.json bleibt versioniert -> reproduzierbare Builds;
 #  assets/dist/ bleibt versioniert -> auf dem Server ist kein Node noetig)
 node_modules/
+# Composer nur fuer Entwicklungswerkzeuge (PHPStan) - composer.lock bleibt versioniert
+vendor/
 .npm/
 .cache/
 npm-debug.log*

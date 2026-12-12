@@ -47,12 +47,17 @@ if ($all->posts) {
     $relations = wp_get_object_terms(wp_list_pluck($all->posts, "ID"), PORTFOLIO_TAXONOMY, ["fields" => "all_with_object_id"]);
     if (!is_wp_error($relations)) {
         foreach ($relations as $rel) {
-            $slugs_per_post[$rel->object_id][$rel->slug] = true;
+            // object_id haengt WordPress bei "all_with_object_id" an den Begriff: der Beitrag dazu
+            $post_id = (int) ($rel->object_id ?? 0);
+            if (!$post_id) {
+                continue;
+            }
+            $slugs_per_post[$post_id][$rel->slug] = true;
             $parent = (int) $rel->parent;
             $seen   = [];
             while ($parent && isset($term_by_id[$parent]) && !isset($seen[$parent])) {
                 $seen[$parent] = true;
-                $slugs_per_post[$rel->object_id][$term_by_id[$parent]->slug] = true;
+                $slugs_per_post[$post_id][$term_by_id[$parent]->slug] = true;
                 $parent = (int) $term_by_id[$parent]->parent;
             }
         }

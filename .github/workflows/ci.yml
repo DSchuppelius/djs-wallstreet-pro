@@ -4,6 +4,8 @@
 #   - Build (CSS + JS) passt zu den eingecheckten Dateien in assets/dist
 #   - Versionsnummer ist in style.css, package.json, README und CHANGELOG dieselbe
 #   - PHP-Dateien brechen bei Direktaufruf ab, JavaScript-Tests (tests/*.test.mjs)
+#   - Statische Analyse (PHPStan, phpstan.neon.dist): Theme und DJS-Plugins liegen dafuer wie in
+#     einer WordPress-Installation nebeneinander (wp-content/themes, wp-content/plugins)
 # Diese Datei hat bewusst LF-Zeilenenden (Shell-Zeilen in "run").
 name: CI
 
@@ -56,3 +58,38 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run check
+
+  phpstan:
+    name: Statische Analyse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: wp-content/themes/djs-wallstreet-pro
+      - uses: actions/checkout@v4
+        with:
+          repository: DSchuppelius/djs-wallstreet-pro-core
+          path: wp-content/plugins/djs-wallstreet-pro-core
+      - uses: actions/checkout@v4
+        with:
+          repository: DSchuppelius/djs-wallstreet-pro-post-types
+          path: wp-content/plugins/djs-wallstreet-pro-post-types
+      - uses: actions/checkout@v4
+        with:
+          repository: DSchuppelius/djs-wallstreet-pro-extensions
+          path: wp-content/plugins/djs-wallstreet-pro-extensions
+      - uses: actions/checkout@v4
+        with:
+          repository: DSchuppelius/djs-wallstreet-pro-angularjs
+          path: wp-content/plugins/djs-wallstreet-pro-angularjs
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          coverage: none
+          tools: composer
+      - name: composer install
+        working-directory: wp-content/themes/djs-wallstreet-pro
+        run: composer install --no-interaction --no-progress
+      - name: PHPStan
+        working-directory: wp-content/themes/djs-wallstreet-pro
+        run: composer stan

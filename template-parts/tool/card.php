@@ -22,7 +22,8 @@ if (!$tool) {
     return;
 }
 $index   = (int) ($args["index"] ?? 0);
-$heading = in_array($args["heading"] ?? "h3", ["h2", "h4"], true) ? $args["heading"] : "h3";
+$heading = (string) ($args["heading"] ?? "h3");
+$heading = in_array($heading, ["h2", "h4"], true) ? $heading : "h3";
 // Zeile statt Kachel (Suchergebnisse): Bild oder Icon links, daneben der Text; vor dem Bereich
 // steht, aus welcher Box das Tool stammt ("Toolbox · Zeit").
 $row     = !empty($args["row"]);

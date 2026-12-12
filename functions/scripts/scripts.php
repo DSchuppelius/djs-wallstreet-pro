@@ -393,7 +393,7 @@ add_action('wp_head', function () {
 
     $srcs = [];
     foreach ($handles as $handle) {
-        $srcs[$handle] = $styles->registered[$handle]->src ?? '';
+        $srcs[$handle] = (string) $styles->registered[$handle]->src;
     }
 
     $cache_key = 'djs_ws_font_preload_v6_' . md5(implode('|', $srcs));

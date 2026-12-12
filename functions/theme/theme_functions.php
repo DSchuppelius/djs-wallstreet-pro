@@ -106,10 +106,6 @@ function contains_page_templates($templates) {
         foreach ($templates as $template) {
             if (is_page_template($template)) {
                 return true;
-            } elseif (!empty($templates)) {
-                if (is_page_template($templates)) {
-                    return true;
-                }
             }
         }
     }

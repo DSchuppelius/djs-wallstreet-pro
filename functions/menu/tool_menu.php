@@ -219,9 +219,7 @@ add_action('init', static function (): void {
         return;
     }
     foreach ((array) wp_get_nav_menus() as $menu) {
-        if (isset($menu->term_id)) {
-            delete_transient('saswp_nav_menu' . $menu->term_id);
-        }
+        delete_transient('saswp_nav_menu' . $menu->term_id);
     }
     update_option('djs_nav_schema_reset', '2', true);
 }, 20);

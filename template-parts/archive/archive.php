@@ -14,7 +14,8 @@
  */
 defined("ABSPATH") || exit;
 
-$archive_type = in_array($args["type"] ?? "", ["cat", "tag_id", "author"], true) ? $args["type"] : "";
+$archive_type = (string) ($args["type"] ?? "");
+$archive_type = in_array($archive_type, ["cat", "tag_id", "author"], true) ? $archive_type : "";
 
 get_template_parts(["template-parts/index/index", "banner"], true);
 

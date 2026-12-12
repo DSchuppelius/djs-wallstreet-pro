@@ -23,13 +23,13 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
     // @return plugin|null
     public static function instance() {
         // Only run these methods if they haven't been ran previously
-        if (null === static::$instance) {
-            static::$instance = new DJS_Wallstreet_Pro_Theme_Setup();
-            static::$instance->load_current_setup();
+        if (null === self::$instance) {
+            self::$instance = new DJS_Wallstreet_Pro_Theme_Setup();
+            self::$instance->load_current_setup();
         }
 
         // Always return the instance
-        return static::$instance;
+        return self::$instance;
     }
 
     /**
