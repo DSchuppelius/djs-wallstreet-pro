@@ -101,14 +101,16 @@
                 this.slides.forEach((slide, i) => {
                     const active = i === this.index;
                     slide.classList.toggle("is-active", active);
-                    slide.inert = !active;
+                    if (slide.inert === active) slide.inert = !active;
                 });
             } else if (this.vertical) {
                 // Senkrecht: Viewport hat die Hoehe einer Slide, die Spur verschiebt sich per transform
                 this.viewport.style.height = `${this.slides[0].offsetHeight}px`;
                 this.track.style.transitionDuration = smooth && !reduceMotion.matches ? "" : "0s";
                 this.track.style.transform = `translateY(${-this.slides[this.index].offsetTop}px)`;
-                this.slides.forEach((slide, i) => (slide.inert = i !== this.index));
+                this.slides.forEach((slide, i) => {
+                    if (slide.inert !== (i !== this.index)) slide.inert = i !== this.index;
+                });
             } else {
                 const target = this.slides[this.index];
                 const left = target.offsetLeft - this.slides[0].offsetLeft;
@@ -147,9 +149,12 @@
             this.updateDots();
         }
 
+        // Nur Punkte anfassen, deren Zustand sich aendert: Jede Aenderung an Klasse oder Attribut
+        // laesst den Browser Stile neu berechnen - mitten im Scrollen ist das als Stocken zu sehen.
         updateDots() {
             (this.dots || []).forEach((dot, i) => {
                 const on = i === this.index;
+                if (dot.classList.contains("is-active") === on) return;
                 dot.classList.toggle("is-active", on);
                 if (on) dot.setAttribute("aria-current", "true");
                 else dot.removeAttribute("aria-current");
@@ -170,8 +175,11 @@
                 this.pauseBtn.setAttribute("aria-pressed", String(this.userPaused));
                 const icon = this.pauseBtn.querySelector(".material-icons");
                 const label = this.pauseBtn.querySelector(".screen-reader-text");
-                if (icon) icon.textContent = this.userPaused ? "play_arrow" : "pause";
-                if (label) label.textContent = this.userPaused ? l10n.play : l10n.pause;
+                // Nur bei neuem Inhalt schreiben - auch ein gleicher Text ist fuer den Browser ein neuer Knoten
+                const symbol = this.userPaused ? "play_arrow" : "pause";
+                const text = this.userPaused ? l10n.play : l10n.pause;
+                if (icon && icon.textContent !== symbol) icon.textContent = symbol;
+                if (label && label.textContent !== text) label.textContent = text;
             }
         }
 
@@ -206,6 +214,11 @@
                 if (!this.root.contains(e.relatedTarget)) this.hold("focus", false);
             });
             document.addEventListener("visibilitychange", () => this.syncAutoplay());
+            // Ausserhalb des Fensters ruht der Wechsel: Er waere nicht zu sehen, kostet aber bei jedem
+            // Schritt Stilberechnung und Malen - beim Scrollen weiter unten als Stocken zu spueren.
+            if ("IntersectionObserver" in window) {
+                new IntersectionObserver((entries) => this.hold("offscreen", !entries[entries.length - 1].isIntersecting)).observe(this.root);
+            }
             reduceMotion.addEventListener?.("change", () => this.syncAutoplay());
 
             this.viewport.tabIndex = 0;

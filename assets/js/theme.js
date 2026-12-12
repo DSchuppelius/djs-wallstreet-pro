@@ -374,20 +374,48 @@
         const bar = header.querySelector(".site-header__bar");
         const stacked = header.classList.contains("site-header--stacked");
 
+        // Eine Variable am <html> erbt jedes Element: Jeder neue Wert laesst den Browser die Stile
+        // der ganzen Seite neu berechnen. Geschrieben wird deshalb nur ein Wert, der sich geaendert hat.
+        const written = new Map();
+        const setVar = (el, name, value) => {
+            if (written.get(name) === value) return;
+            written.set(name, value);
+            el.style.setProperty(name, value);
+        };
+
+        // Abstand fuer Sprungziele unter dem festen Header (--sticky-offset). Waehrend der Header
+        // schrumpft oder waechst, aendert sich seine Hoehe mit jedem Bild - jeder Zwischenwert waere
+        // eine volle Stilberechnung mitten im Scrollen. Gebraucht wird der Abstand erst, wenn die
+        // Seite steht: Er folgt der Hoehe des verkleinerten Headers (unter dem landet ein Sprung),
+        // geschrieben einmal nach dem Uebergang. Sofort nur beim Start und bei neuer Fensterbreite.
+        let stickyTimer = 0;
+        let stickyWidth = -1;
+        const writeSticky = () => {
+            const hide = stacked && mqNav.matches && bar ? bar.offsetHeight : 0;
+            setVar(root, "--sticky-offset", `${header.offsetHeight - hide}px`);
+        };
+
         const measure = () => {
+            const width = root.clientWidth;
             // Seitenbreite ohne Scrollbalken (CSS: --page-w, z. B. fuer die Bannerhoehe)
-            root.style.setProperty("--page-w", `${root.clientWidth}px`);
+            setVar(root, "--page-w", `${width}px`);
             // Glas-Header: Banner und Slider liegen darunter (CSS: --header-h). Gemessen wird nur
             // im Ausgangszustand, der verkleinerte Header soll den Seitenkopf nicht verschieben.
             if (!header.classList.contains("is-scrolled")) {
                 const margin = parseFloat(getComputedStyle(header).marginTop) || 0;
-                root.style.setProperty("--header-h", `${Math.round(header.offsetHeight + margin)}px`);
+                setVar(root, "--header-h", `${Math.round(header.offsetHeight + margin)}px`);
             }
             if (!sticky) return;
             // Gestapelte Header: die Logo-Zeile scrollt weg, die Menueleiste bleibt stehen.
             const hide = stacked && mqNav.matches && bar ? bar.offsetHeight : 0;
-            header.style.setProperty("--header-hide", `${hide}px`);
-            root.style.setProperty("--sticky-offset", `${header.offsetHeight - hide}px`);
+            setVar(header, "--header-hide", `${hide}px`);
+            window.clearTimeout(stickyTimer);
+            if (width !== stickyWidth) {
+                stickyWidth = width;
+                writeSticky();
+            } else if (header.classList.contains("is-scrolled")) {
+                stickyTimer = window.setTimeout(writeSticky, 400);
+            }
         };
 
         // Fester Platz im Seitenfluss: Der Header ist sticky (liegt im Fluss). Verkleinert er sich,
