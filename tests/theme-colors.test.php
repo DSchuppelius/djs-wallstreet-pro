@@ -14,6 +14,8 @@
  *   - djs_theme_luminance(), djs_theme_contrast(), djs_theme_mix(): Rechnung nach WCAG 2 bzw. color-mix().
  *   - djs_theme_surface_color(): Themefarbe als Flaeche erreicht 4,5:1 (auch unter dem Glanz), behaelt
  *     den Farbton und wird nicht dunkler (bzw. heller) als noetig.
+ *   - djs_theme_text_color(): Themefarbe als Text erreicht 4,5:1 auf der unguenstigsten hellen bzw.
+ *     dunklen Flaeche, und diese Flaechen passen zu den Glas-Tokens in tokens.css.
  *   - Feste Farben in tokens.css (--action-*) haben die Flaechen, die djs_theme_surface_color() rechnet,
  *     und keine Regel setzt --color-primary lokal ohne die Flaechen (sie sind am :root aufgeloest).
  */
@@ -158,9 +160,44 @@ foreach (["#00c2a9", "#2793ff", "#ffc400", "#c1c1c1", "#ff0000", "#7fff00", "#ff
 }
 check("Flaeche, die schon reicht, bleibt", djs_theme_surface_color("#1c1d22") === "#1c1d22");
 
-// Feste Farben in tokens.css: Flaechen wie gerechnet
+// Themefarbe als Text: 4,5:1 auf dem unguenstigsten Grund, nicht weiter gemischt als noetig
+foreach (["#00c2a9", "#2793ff", "#ffc400", "#c1c1c1", "#e91e63", "#7fff00", "#1c1d22", "#ffffff"] as $color) {
+    foreach (["hell" => DJS_THEME_LIGHT_GROUND, "dunkel" => DJS_THEME_DARK_GROUND] as $schema => $ground) {
+        $text = djs_theme_text_color($color, $ground);
+        check("Textfarbe $color ($schema) erreicht 4,5:1", djs_theme_contrast($text, $ground) >= 4.5, "$text: " . round(djs_theme_contrast($text, $ground), 2) . ":1");
+        if ($text !== $color) {
+            $to = $schema === "hell" ? "#000000" : "#ffffff";
+            // Anteil t aus dem Kanal mit der groessten Aenderung, 2 % weniger reicht nicht
+            [$o, $s] = [sscanf($color, "#%02x%02x%02x"), sscanf($text, "#%02x%02x%02x")];
+            $diff = array_map(static fn($a, $b) => abs($a - $b), $o, $s);
+            $k    = array_search(max($diff), $diff, true);
+            $t    = ($o[$k] - $s[$k]) / ($o[$k] - ($schema === "hell" ? 0 : 255));
+            check("Textfarbe $color ($schema) nicht weiter als noetig", djs_theme_contrast(djs_theme_mix($color, $to, max(0, $t - 0.02)), $ground) < 4.5, $text);
+        }
+    }
+}
+
+// Die Gruende passen zu tokens.css: helle Kachel ueber Schwarz, dunkle Inhaltsflaeche deckend
 $css    = dirname(__DIR__) . "/src/css";
 $tokens = file_get_contents("$css/tokens.css");
+$block  = static function (string $kopf) use ($tokens): string {
+    return preg_match('/' . $kopf . '\s*\{(.*?)\r?\n\}/s', $tokens, $m) ? $m[1] : "";
+};
+$rgba = static function (string $block, string $name): ?array {
+    return preg_match('/' . $name . ':\s*rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/', $block, $m) ? array_map("floatval", array_slice($m, 1)) : null;
+};
+$hell   = $rgba($block('\[data-theme="wallstreet-light"\],\s*:root:not\(\[data-theme\]\)'), "--glass-tile");
+$dunkel = $rgba($block(':root,\s*\[data-theme\]'), "--glass-panel");
+check("tokens.css: helles --glass-tile gefunden", $hell !== null);
+check("tokens.css: dunkles --glass-panel gefunden", $dunkel !== null);
+if ($hell && $dunkel) {
+    $ueberSchwarz = vsprintf("#%02x%02x%02x", array_map(static fn($c) => (int) round($c * $hell[3]), array_slice($hell, 0, 3)));
+    $deckend      = vsprintf("#%02x%02x%02x", array_slice($dunkel, 0, 3));
+    check("DJS_THEME_LIGHT_GROUND = --glass-tile hell ueber Schwarz", DJS_THEME_LIGHT_GROUND === $ueberSchwarz, "steht " . DJS_THEME_LIGHT_GROUND . ", aus tokens.css $ueberSchwarz");
+    check("DJS_THEME_DARK_GROUND = --glass-panel dunkel deckend", DJS_THEME_DARK_GROUND === $deckend, "steht " . DJS_THEME_DARK_GROUND . ", aus tokens.css $deckend");
+}
+
+// Feste Farben in tokens.css: Flaechen wie gerechnet
 preg_match_all('/--action-([a-z]+):\s*(#[0-9a-f]{6});/i', $tokens, $farben, PREG_SET_ORDER);
 check("tokens.css: Farben fuer data-action gefunden", count($farben) >= 2, (string) count($farben));
 foreach ($farben as [, $name, $farbe]) {
