@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.46.1:
+
+1. Buttons mit data-action (Speichern, Fertig, Herunterladen gruen; Zuruecksetzen, Loeschen rot) sind wieder gruen bzw. rot. Seit 3.46.0 waren sie in Themefarbe, weil die Flaechen-Tokens schon am :root aufgeloest sind und ein lokal gesetztes --color-primary sie nicht mehr erreicht. Die Farben stehen jetzt als --action-ok und --action-danger mit ihren Flaechen in tokens.css (unter der Glanzkante #127036 bzw. #c72727, 4,5:1)
+2. tests/theme-colors.test.php prueft, dass diese Flaechen der Rechnung entsprechen und keine Regel --color-primary lokal setzt, ohne auch die Flaechen zu setzen
+
 #### Version 3.46.0:
 
 1. Flaechen in Themefarbe mit Schrift darauf werden im selben Farbton so weit abgedunkelt, dass weisse Schrift 4,5:1 erreicht - bei hellen Linkfarben mit schwarzer Schrift entsprechend aufgehellt. Das betrifft Buttons, Reiter, den aktiven Menuepunkt, Topbar, Seitenzahlen, Plaketten, Kreise mit Icon, offene Akkordeon-Titel, den Datei-Knopf und die Baender ueber Fotos. Mit dem Customizer-Standard #00c2a9 wird die flache Flaeche #008674, die unter der Glanzkante #006e60; bisher stand weisse Schrift dort auf 2,3:1. Linien, Fokusrahmen, Punkte und Toenungen sowie Links und Text in Themefarbe bleiben, wie sie sind

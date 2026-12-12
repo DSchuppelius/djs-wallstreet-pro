@@ -27,6 +27,15 @@
     /* Durchscheinend (Glas in Themefarbe, Bandueberlagerungen): scheint hoechstens 15 % durch,
        haelt die Schrift auch ueber Weiss 4,5:1 - dieselbe Rechnung wie unter der Glanzkante */
     --primary-surface-glass: color-mix(in oklab, var(--primary-surface-shine) 85%, transparent);
+    /* Buttons mit data-action (glass.css) in eigener Farbe statt der Themefarbe. Ein lokal gesetztes
+       --color-primary erreicht die Flaechen oben nicht - sie sind hier schon aufgeloest. Deshalb je
+       Farbe auch die Flaechen, wie djs_theme_surface_color() sie rechnet (tests/theme-colors.test.php). */
+    --action-ok: #15803d;
+    --action-ok-surface: #15803d;
+    --action-ok-surface-shine: #127036;
+    --action-danger: #d42a2a;
+    --action-danger-surface: #d42a2a;
+    --action-danger-surface-shine: #c72727;
 
     /* Customizer "Theme corner": Basis-, kleiner und sehr kleiner Radius, Button-Radius */
     --radius-box: var(--border-base, 1rem);
