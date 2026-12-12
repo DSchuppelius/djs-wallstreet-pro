@@ -49,13 +49,6 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
             '--link-color-text-light'           => djs_theme_text_color($link, DJS_THEME_LIGHT_GROUND),
             '--link-color-text-dark'            => djs_theme_text_color($link, DJS_THEME_DARK_GROUND),
 
-            // «additional» = zusätzliche Deckkraft / Aufhellen
-            '--link-color_additional-100'       => get_rgba_color($link, 1.00, '#101010'),  // 100 %
-            '--link-color_additional-70'        => get_rgba_color($link, 0.70, '#101010'),  // 70 %
-            '--link-color_additional-65'        => get_rgba_color($link, 0.65, '#101010'),  // 65 %
-            '--link-color_additional-60'        => get_rgba_color($link, 0.60, '#101010'),  // 60 %
-            '--link-color_additional-15'        => get_rgba_color($link, 0.15, '#101010'),  // 70 %
-
             // «reduced» = abgedunkelte Variante (je nach Bedarf Farbe #303030 anpassen)
             '--link-color_reduced-100'          => get_rgba_color($link, 1.00, '#303030'),  // 100 %
             '--link-color_reduced-85'           => get_rgba_color($link, 0.85, '#303030'),  // 85 %

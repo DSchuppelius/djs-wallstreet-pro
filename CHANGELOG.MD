@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.48.1:
+
+1. Farbmodus "Automatisch": Seitennavigation, Schlagwort-Wolke, Team-Karte "Ueber uns" und die Titel der Seitenleiste im Rahmen sahen bei hellem System aus wie im dunklen Schema - auf der Team-Karte stand weisse Schrift auf Weiss, im Rahmen weisse Widget-Titel auf heller Flaeche. Ihre Regeln fragten nach data-theme="wallstreet-light", und das fehlt im automatischen Modus. Umgekehrt bekamen Reiter und Gruppen der Werkzeug-Uebersicht bei dunklem System die hellen Flaechen
+2. Diese Bausteine nehmen ihre Werte jetzt aus Tokens in tokens.css (--pager-idle-*, --tag-*, --team-*, --tool-*), im dunklen, hellen und automatisch-dunklen Block. Im dunklen und hellen Schema bleibt alles, wie es war; einzig der Name auf der ueberfahrenen Team-Karte ist im dunklen Schema #fff statt #f5f5f5 wie Text und Symbole daneben
+3. tests/color-schemes.test.mjs prueft, dass der automatisch-dunkle Block jeden hellen Wert auf den dunklen zuruecksetzt (auch bei "Transparenz reduzieren") und dass ausser tokens.css und theme.css keine CSS-Datei nach dem Farbschema fragt. DESIGN.md beschreibt die Regel
+4. Die ungenutzten Variablen --link-color_additional-* sind entfernt: Sie sollten die Skin-Farbe aufhellen, dunkelten sie aber ab, und seit 3.46.0 nutzt sie keine Regel mehr
+5. Customizer: Die Voreinstellung der Farbauswahl kommt aus dem Theme-Setup (Dunkel, Skin-Farbe aus der Linkfarbe). Bisher zeigte der Customizer die feste Skin "Tuerkis dunkel" als gewaehlt, solange nichts gespeichert war; die Website nutzte da schon das dunkle Schema mit der eingestellten Linkfarbe
+
 #### Version 3.48.0:
 
 1. Blockstile fuer die Erkennungszeichen des Themes: Im Block-Editor stehen sie unter "Stile" zur Wahl, bisher brauchte es dafuer CSS-Klassen. Liste in functions/theme/block_styles.php

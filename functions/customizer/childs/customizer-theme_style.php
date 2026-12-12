@@ -23,8 +23,10 @@ class theme_style_customizer extends DJS_Theme_Customizer {
     public function customize_register_settings_and_controls($wp_customize) {
         $wp_customize->remove_control("header_textcolor");
 
+        // Voreinstellung wie im Theme-Setup (dunkel, Skin-Farbe aus link_color) - bisher stand hier
+        // die feste Skin "#00c2a9": der Customizer zeigte sie gewaehlt, die Website nutzte default.css
         $wp_customize->add_setting($this->theme_options_name . "[stylesheet]", [
-            "default" => "#00c2a9",
+            "default" => DJS_Wallstreet_Pro_Theme_Setup::instance()->get_default("stylesheet"),
             "capability" => "edit_theme_options",
             "sanitize_callback" => "sanitize_text_field",
             "type" => "option",

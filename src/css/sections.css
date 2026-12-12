@@ -2251,15 +2251,14 @@
         gap: 0.4rem;
     }
 
+    /* Flaechen je Schema: --tool-tab-idle/-open, --tool-group-fill (tokens.css) */
     .tool-hub__tab {
-        --tab-idle: rgb(0 0 0 / 0.3);
-        --tab-open: rgb(0 0 0 / 0.55);
         flex: 1 1 auto;
         margin: 0;
         padding: 0.65rem 1rem;
         border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
         border-radius: 0.6rem;
-        background: var(--tab-idle);
+        background: var(--tool-tab-idle);
         color: inherit;
         font: inherit;
         font-weight: 600;
@@ -2268,15 +2267,9 @@
         cursor: pointer;
     }
 
-    [data-theme="wallstreet-light"] .tool-hub__tab,
-    :root:not([data-theme]) .tool-hub__tab {
-        --tab-idle: rgb(0 0 0 / 0.05);
-        --tab-open: rgb(0 0 0 / 0.1);
-    }
-
     .tool-hub__tab[aria-pressed="true"] {
         border-color: var(--color-primary);
-        background: var(--tab-open);
+        background: var(--tool-tab-open);
         box-shadow: inset 0 0 0 1px var(--color-primary);
     }
 
@@ -2341,18 +2334,12 @@
     }
 
     .tool-hub__group {
-        --group-fill: rgb(0 0 0 / 0.12);
         min-width: 0;
         margin: 0;
         padding: 0.35rem 0.85rem 0.85rem;
         border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
         border-radius: 0.6rem;
-        background: var(--group-fill);
-    }
-
-    [data-theme="wallstreet-light"] .tool-hub__group,
-    :root:not([data-theme]) .tool-hub__group {
-        --group-fill: rgb(0 0 0 / 0.03);
+        background: var(--tool-group-fill);
     }
 
     .tool-hub__group[hidden] {
