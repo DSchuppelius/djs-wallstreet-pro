@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.48.0:
+
+1. Blockstile fuer die Erkennungszeichen des Themes: Im Block-Editor stehen sie unter "Stile" zur Wahl, bisher brauchte es dafuer CSS-Klassen. Liste in functions/theme/block_styles.php
+2. Gruppe "Glasflaeche": Glas wie die Kacheln, mit feiner Kante, Rundung und Schatten
+3. Ueberschrift "Abschnittsueberschrift": Titel mit Kontur, darunter Linie, Balken und Raute in Themefarbe; links, mittig oder rechts nach der Textausrichtung
+4. Galerie "Karten", "Karten: Zeichnungen", "Karten: quadratisch": Bildkarten wie .djs-bilder mit der Unterschrift unter dem Bild statt darueber - 4:3 beschnitten, ganz auf weissem Grund oder quadratisch. Bild "Karte" und "Karte: Zeichnung": eine Bildkarte, links oder rechts ausgerichtet im Textfluss. Im Druck bleiben Bild und Unterschrift zusammen
+5. Button "Herunterladen", "Drucken", "Teilen": Glanz-Button mit Symbol und Farbe der Standardaktion. Kopieren, Speichern und Loeschen gibt es nur in den Werkzeugen, weil sie ein Skript brauchen
+6. tests/block-styles.test.php prueft, dass jeder Stil registriert wird, Regeln fuer Website und Editor hat und deutsch bezeichnet ist. DESIGN.md beschreibt die Stile
+
 #### Version 3.47.0:
 
 1. Text in Themefarbe (Links, Titel, Rollen, Kontur-Buttons) wird wie die Flaechen seit 3.46.0 in PHP gerechnet: im selben Farbton so weit abgedunkelt (helles Schema) bzw. aufgehellt (dunkles), dass er auf der unguenstigsten Flaeche 4,5:1 erreicht - der hellen Kachel ueber einem schwarzen Bild bzw. der dunklen Inhaltsflaeche. Mit #00c2a9 wird daraus #007163 bzw. #5dd8c9. Bisher begrenzte das Theme nur die Helligkeit (hoechstens 55 % bzw. mindestens 80 % OKLCH); im hellen Schema lagen Links auf Glas damit bei 3,5 bis 4,1:1. Ausgabe als --link-color-text-light und --link-color-text-dark, im CSS --primary-text-on-light und --primary-text-on-dark; die Rechnung braucht keine relativen CSS-Farben mehr

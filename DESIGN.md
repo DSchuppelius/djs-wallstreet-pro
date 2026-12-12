@@ -129,6 +129,18 @@ Quelle: `glass.css`.
 - **Reiter:** Glanz-Buttons. Nicht gewaehlte sind ueber die Saettigung gedaempft (weniger Deckkraft machte auch die Schrift blasser), der gewaehlte leuchtet in Themefarbe.
 - **Akkordeon:** feine Kante, getoente Flaeche, Titelzeile mit Hover-Flaeche, offen in Themefarbe, der Pfeil dreht sich beim Oeffnen.
 
+### Blockstile
+
+Die Erkennungszeichen stehen im Block-Editor unter "Stile" zur Wahl, statt ueber Klassen, die man kennen muss. Die Liste steht in `functions/theme/block_styles.php`, das Aussehen in `blocks.css` (Abschnitt "Blockstile"):
+
+- **Gruppe "Glasflaeche":** wie die Kacheln, aber auf `--glass-panel-deep`, damit Text in Themefarbe auch im dunklen Schema 4,5:1 behaelt.
+- **Ueberschrift "Abschnittsueberschrift":** Titel mit Kontur, darunter Linie, Balken und Raute wie bei der Abschnittsueberschrift. Sie folgen der Textausrichtung.
+- **Galerie "Karten", "Karten: Zeichnungen", "Karten: quadratisch":** Bildkarten wie `.djs-bilder`, Unterschrift unter dem Bild; 4:3 beschnitten, ganz auf Weiss in 3:2, oder 1:1.
+- **Bild "Karte", "Karte: Zeichnung":** eine Bildkarte; links oder rechts ausgerichtet wie `.djs-bilder--links`/`--rechts`.
+- **Button "Herunterladen", "Drucken", "Teilen":** Glanz-Button mit Symbol und Farbe der Standardaktion (`data-action`, `glass.css`). Nur Aktionen, die ein Link sein kann; Kopieren, Speichern und Loeschen brauchen ein Skript.
+
+Ein neuer Stil braucht Regeln fuer Website und Editor und eine deutsche Bezeichnung; `tests/block-styles.test.php` prueft beides.
+
 ## Bewegung
 
 - Uebliche Zeiten: 0.3s ease fuer Farben und Textschatten, 0.5s ease fuer das Icon-Feld der Buttons, 0.15 bis 0.2s fuer kleine Hover-Effekte, 0.6s fuer das Einblenden (`--animate-fade-up`).

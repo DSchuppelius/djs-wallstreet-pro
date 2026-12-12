@@ -269,10 +269,14 @@
         break-after: avoid;
     }
 
-    /* Bildkarten (.djs-bilder): Bild und Unterschrift bleiben zusammen, feiner grauer Rahmen */
-    .djs-bilder figure {
+    /* Bildkarten (.djs-bilder, Blockstile "Karten" und "Karte"): Bild und Unterschrift bleiben
+       zusammen, feiner grauer Rahmen */
+    .djs-bilder figure,
+    .wp-block-gallery:is(.is-style-cards, .is-style-cards-plan, .is-style-cards-square) > figure.wp-block-image,
+    figure.wp-block-image:is(.is-style-card, .is-style-card-plan) {
         break-inside: avoid;
-        border-color: #ccc;
+        /* !important: die Blockstile stehen ungelayert in blocks.css */
+        border-color: #ccc !important;
     }
 
     .post-date-badge__date {
