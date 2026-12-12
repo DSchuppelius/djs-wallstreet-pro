@@ -64,6 +64,11 @@ for (const teil of ["function djs_background_is_fixed(", "function djs_custom_ba
 }
 pruefe(lies("functions/scripts/custom_style.php").includes("'.page-backdrop{'"), "custom_style.php: Regel fuer .page-backdrop fehlt");
 pruefe(lies("assets/js/theme.js").includes('doc.querySelector(".page-backdrop")'), "theme.js: der Parallax-Versatz muss die Ebene .page-backdrop bewegen");
+// Der Versatz verschiebt die Ebene (transform), er aendert nicht die Bildposition: Das liesse den
+// Browser die fenstergrosse Flaeche bei jedem Scroll-Ereignis neu malen, das Scrollen ruckelte.
+pruefe(!/backdrop\.style\.backgroundPosition/.test(lies("assets/js/theme.js")), "theme.js: die Ebene .page-backdrop per transform verschieben, nicht per background-position");
+pruefe(/will-change:\s*transform/.test(ebene), "base.css: .page-backdrop braucht will-change: transform");
+pruefe(/animation-timeline:\s*scroll\(/.test(regel(lies("src/css/base.css"), ".page-backdrop--parallax")), "base.css: .page-backdrop--parallax muss an den Scrollweg gekoppelt sein (animation-timeline: scroll())");
 
 // 4. Portfolio-Kacheln ohne Zeiger: Text als Fuss unter dem Bild, nicht darauf
 const kachel = ohneZeiger(lies("src/css/glass.css"));

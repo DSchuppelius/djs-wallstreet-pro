@@ -51,6 +51,25 @@
         height: 100vh;
         height: 100lvh;
         pointer-events: none;
+        /* Eigene Flaeche im Compositor: Scrollen und der Versatz unten malen sie nicht neu */
+        will-change: transform;
+    }
+
+    /* "Parallax Background": Die Ebene wandert ganz langsam mit, 1/68 des Scrollwegs. An den
+       Scrollweg gekoppelt laeuft das ohne Skript im Takt des Scrollens; theme.js setzt die Klasse
+       und die Laenge des Scrollwegs (--backdrop-range). Browser ohne animation-timeline
+       verschiebt theme.js selbst. */
+    @supports (animation-timeline: scroll()) {
+        .page-backdrop--parallax {
+            animation: backdrop-shift linear both;
+            animation-timeline: scroll(root block);
+        }
+    }
+
+    @keyframes backdrop-shift {
+        to {
+            transform: translate3d(0, calc(var(--backdrop-range, 0px) / 68), 0);
+        }
     }
 
     h1,
