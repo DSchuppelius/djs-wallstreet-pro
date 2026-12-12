@@ -893,7 +893,18 @@
         const backdrop = doc.querySelector(".page-backdrop") || body;
 
         // Header-Bild (Customizer "Parallax Header")
-        const images = Array.from(doc.querySelectorAll("img[data-parallax]"));
+        // Kann der Browser Animationen an die Lage eines Elements im Fenster koppeln, schiebt er
+        // das Bild selbst nach (layout.css: parallax-shift) - im Takt des Scrollens statt ein
+        // Bild spaeter wie das Skript, das auf Telefonen sichtbar nachhing. Das Skript nennt nur
+        // den Faktor; nachgeschoben werden hier bloss die Bilder der uebrigen Browser.
+        const viewLinked = window.CSS && CSS.supports("animation-timeline: view()");
+        const images = Array.from(doc.querySelectorAll("img[data-parallax]")).filter((img) => {
+            if (!viewLinked) return true;
+            img.style.setProperty("--parallax-shift", `${(parseFloat(img.dataset.parallax) || 0.8) * 100}%`);
+            img.parentElement.classList.add("parallax-frame");
+            img.classList.add("is-scroll-linked");
+            return false;
+        });
 
         // Die Ebene wird als Ganzes verschoben (transform): Das kostet kein Neumalen - eine neue
         // Bildposition liess den Browser die fenstergrosse Flaeche bei jedem Scroll-Ereignis neu

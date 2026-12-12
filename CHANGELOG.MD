@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.48.6:
+
+1. Kopfbild der Unterseiten ("Parallax Header") ruckelte beim Scrollen, vor allem auf Telefonen: Das Skript schob das Bild erst nach jedem Scroll-Ereignis nach, es hing dem Scrollen ein Bild hinterher. Kann der Browser Animationen an die Lage eines Elements im Fenster koppeln (animation-timeline, Safari ab 26, Chrome, Edge), schiebt er das Bild jetzt selbst nach - im Takt des Scrollens und ohne Skript. Weg und Tempo sind unveraendert (das Bild laeuft mit 20 % des Tempos der Seite). Andere Browser schiebt theme.js wie bisher nach
+2. Der Banner schneidet dafuer mit overflow: clip statt hidden ab (nur mit "Parallax Header"); zu sehen ist kein Unterschied
+3. tests/touch-devices.test.mjs prueft die Kopplung des Kopfbilds
+
 #### Version 3.48.5:
 
 1. Scrollen und "Parallax Background" ruckelten seit 3.48.4: Der langsame Versatz aenderte bei jedem Scroll-Ereignis die Bildposition der festen Hintergrundebene, der Browser malte die fenstergrosse Flaeche jedes Mal neu. Die Ebene wird jetzt als Ganzes verschoben (transform) und liegt als eigene Flaeche im Compositor - Scrollen und Versatz malen sie nicht neu

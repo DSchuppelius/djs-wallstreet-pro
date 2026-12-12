@@ -1445,10 +1445,39 @@
         object-fit: cover;
     }
 
-    /* Parallax: theme.js schiebt das Bild nach, sobald der Banner oben aus dem Bild laeuft -
-       es bleibt dabei immer deckend, ein Zoom ist nicht noetig */
+    /* Parallax: Das Bild wird nachgeschoben, sobald der Banner oben aus dem Bild laeuft - es
+       bleibt dabei immer deckend, ein Zoom ist nicht noetig */
     .page-banner--parallax .page-banner__img {
         will-change: transform;
+    }
+
+    /* An den Scrollweg gekoppelt (theme.js setzt die Klassen und den Faktor --parallax-shift):
+       Vom Moment, in dem die Oberkante des Rahmens den oberen Fensterrand erreicht, bis er ganz
+       hinausgelaufen ist, wandert das Bild um den Faktor seiner Hoehe nach unten - 80 % heisst,
+       es laeuft mit 20 % des Tempos der Seite. inset 0: sonst zaehlte scroll-padding des html
+       (Platz fuer den festen Header) als Fensterrand. overflow: clip am Banner statt hidden:
+       hidden macht ihn zum Scrollbereich, an dem die Lage des Rahmens dann gemessen wuerde -
+       und der bewegt sich nie. Browser ohne animation-timeline schiebt theme.js je Bild nach. */
+    @supports (animation-timeline: view()) {
+        .page-banner--parallax {
+            overflow: clip;
+        }
+        .parallax-frame {
+            view-timeline: --parallax-frame block;
+            view-timeline-inset: 0;
+        }
+
+        .parallax-frame > .is-scroll-linked {
+            animation: parallax-shift linear both;
+            animation-timeline: --parallax-frame;
+            animation-range: exit 0% exit 100%;
+        }
+    }
+
+    @keyframes parallax-shift {
+        to {
+            transform: translate3d(0, var(--parallax-shift, 80%), 0);
+        }
     }
 
     .page-banner::after {
