@@ -889,6 +889,8 @@
         // Seitenhintergrund (Customizer "Parallax Background")
         const body = doc.body;
         const parallaxBg = body.classList.contains("parallax-background") && body.classList.contains("custom-background");
+        // Ein festes Bild liegt auf der Ebene .page-backdrop, ein mitlaufendes am body (frame.php)
+        const backdrop = doc.querySelector(".page-backdrop") || body;
 
         // Header-Bild (Customizer "Parallax Header")
         const images = Array.from(doc.querySelectorAll("img[data-parallax]"));
@@ -898,7 +900,7 @@
                 const y = window.scrollY;
                 // Wie bisher: das feste Hintergrundbild wandert ganz langsam mit (1/68 der Strecke).
                 // Inline, weil WordPress' Customizer-<style> sonst die Position vorgibt.
-                if (parallaxBg) body.style.backgroundPositionY = `${(y / 68).toFixed(1)}px`;
+                if (parallaxBg) backdrop.style.backgroundPositionY = `${(y / 68).toFixed(1)}px`;
                 // Bild bleibt um den Faktor hinter der Seite zurueck (0.8 = laeuft mit 20 % Tempo, wie
                 // parallax.js mit speed 0.2), sobald der Banner oben aus dem Bild laeuft.
                 images.forEach((img) => {

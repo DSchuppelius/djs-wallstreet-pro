@@ -166,6 +166,17 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
 			     . "background-attachment:{$attach};"
 			     . '}';
 
+			// Festes Bild: Es liegt auf der Ebene .page-backdrop statt am body (djs_background_is_fixed)
+			$fixed = djs_background_is_fixed();
+			if ($fixed) {
+				$css .= '.page-backdrop{'
+				     . "background-image:url('" . esc_url($url) . "');"
+				     . "background-size:{$size};"
+				     . "background-repeat:{$repeat};"
+				     . "background-position:{$pos_x} {$pos_y};"
+				     . '}';
+			}
+
 			// Telefone und kleine Tablets: dieselbe Datei in 1024 px Breite. Das Bild liegt als
 			// Flaeche hinter den Kacheln - der Unterschied ist dort nicht zu sehen, die Datei aber
 			// nur ein Bruchteil so gross. Der Browser laedt nur das Bild der Regel, die gilt.
@@ -174,7 +185,9 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
 				// Auch fuer den Hintergrund der Seite selbst: WordPress setzt ihn spaeter im <head> als
 				// body.custom-background - "html body" wiegt schwerer. Vorher lud ein Telefon die kleine
 				// Datei nur fuer die Ladeflaeche und dazu die grosse fuer die Seite.
-				$css .= "@media (max-width:782px){#page_fader,html body.custom-background{background-image:url('" . esc_url($small) . "');}}";
+				// Liegt das Bild auf der festen Ebene, gilt dasselbe fuer sie.
+				$page = $fixed ? '.page-backdrop' : 'html body.custom-background';
+				$css .= "@media (max-width:782px){#page_fader,{$page}{background-image:url('" . esc_url($small) . "');}}";
 			}
 		}
 
