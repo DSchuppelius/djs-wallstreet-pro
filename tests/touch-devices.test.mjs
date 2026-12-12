@@ -70,6 +70,15 @@ pruefe(!/backdrop\.style\.backgroundPosition/.test(lies("assets/js/theme.js")), 
 pruefe(/will-change:\s*transform/.test(ebene), "base.css: .page-backdrop braucht will-change: transform");
 pruefe(/animation-timeline:\s*scroll\(/.test(regel(lies("src/css/base.css"), ".page-backdrop--parallax")), "base.css: .page-backdrop--parallax muss an den Scrollweg gekoppelt sein (animation-timeline: scroll())");
 
+// 3b. Kopfbild ("Parallax Header"): an die Lage seines Rahmens im Fenster gekoppelt. Der Banner
+//     darf dafuer kein Scrollbereich sein (overflow: clip statt hidden), sonst steht das Bild still.
+const layout = lies("src/css/layout.css");
+pruefe(/view-timeline:\s*--parallax-frame/.test(regel(layout, ".parallax-frame")), "layout.css: .parallax-frame braucht view-timeline: --parallax-frame");
+pruefe(/view-timeline-inset:\s*0/.test(regel(layout, ".parallax-frame")), "layout.css: .parallax-frame braucht view-timeline-inset: 0 (sonst zaehlt scroll-padding des html)");
+pruefe(/animation-timeline:\s*--parallax-frame/.test(regel(layout, ".parallax-frame > .is-scroll-linked")), "layout.css: das Bild im .parallax-frame muss an --parallax-frame gekoppelt sein");
+pruefe(/overflow:\s*clip/.test(regel(layout, ".page-banner--parallax")), "layout.css: .page-banner--parallax braucht overflow: clip");
+pruefe(lies("assets/js/theme.js").includes('CSS.supports("animation-timeline: view()")'), "theme.js: Kopfbild nur ohne animation-timeline per Skript nachschieben");
+
 // 4. Portfolio-Kacheln ohne Zeiger: Text als Fuss unter dem Bild, nicht darauf
 const kachel = ohneZeiger(lies("src/css/glass.css"));
 pruefe(/position:\s*static/.test(regel(kachel, ".portfolio-card__overlay")), "glass.css: .portfolio-card__overlay muss in @media (hover: none) position: static sein");
