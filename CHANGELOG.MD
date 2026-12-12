@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.48.10:
+
+1. Statische Analyse des PHP-Codes in der CI: PHPStan (Stufe 5, geprueft gegen PHP 8.0 als aelteste unterstuetzte Version) liest das Theme zusammen mit den DJS-Plugins, auf denen es aufbaut - die CI checkt sie dafuer daneben aus, wie sie in einer WordPress-Installation liegen. Bisher pruefte die CI PHP nur auf Syntax und mit den eigenen Tests. Einrichtung: composer.json (nur Entwicklungswerkzeuge, das Theme braucht weiter kein Composer), phpstan.neon.dist, Aufruf "composer stan"
+2. Was die Analyse fand, ist behoben: Die Anhangseite benennt den aktuellen Beitrag ausdruecklich als globale Variable; die Projekt-Uebersicht ueberspringt Zuordnungen ohne Beitrag; die Farbwahl im Customizer nennt ihre Einstellung nicht mehr in einer Form, die WordPress so nicht beschreibt; Autoren-Links bekommen die Nummer des Autors als Zahl, Vorlagenteile ihren Namen als Text; toter Code in contains_page_templates(), im Kontextmenue-Modus und beim Zuruecksetzen des Menue-Zwischenspeichers ist entfernt. An der Ausgabe aendert sich nichts (31 Seiten auf Dev vor und nach der Aenderung verglichen)
+3. Die Shortcode-Hilfe im Backend wurde mit einem blossen Dateinamen eingebunden (functions/shortcodes/shortcodes.php) - gesucht wird der zuerst im Arbeitsverzeichnis. Jetzt mit __DIR__. Die Pruefung in tools/check.mjs uebersah die Stelle, weil der Aufruf hinter einem if in derselben Zeile stand; sie findet solche Aufrufe jetzt ueberall in der Zeile
+4. Neuer Filter djs_recaptcha_keep_pages: Seiten (ID oder Kurzname), auf denen reCAPTCHA auch ohne Kontaktformular geladen bleibt. Die Liste stand bisher leer und fest im Code
+5. "Tested up to" auf WordPress 7.2 gesetzt (Dev laeuft darauf)
+
 #### Version 3.48.9:
 
 1. Seitenschrift nach Zeichenbereichen geteilt: El Messiri bringt neben den lateinischen auch kyrillische und arabische Zeichen mit, jede der vier Staerken war deshalb 42 kB gross. Jede Staerke liegt jetzt in zwei Dateien (latin, ext), das Stylesheet nennt zu jeder ihren Bereich (unicode-range) - der Browser laedt nur, was auf der Seite vorkommt. Eine deutsche oder englische Seite holt je Staerke 20 statt 42 kB, bei vier Staerken 79 statt 171 kB; die vorab geladene Datei ist halb so gross. Kyrillischer oder arabischer Text laedt seine Datei wie bisher in derselben Schrift nach, es faellt kein Zeichen weg. Am Schriftbild aendert sich nichts (gleiche Zeichen, gleiche Laufweite - im Browser nachgemessen). Die ungeteilten Dateien bleiben im Theme

@@ -151,7 +151,8 @@ function djs_context_menu_mode(): string {
     if ($value === "images" || $value === "page") {
         return $value;
     }
-    return $value && $value !== "0" ? "on" : "page";
+    // "0" und "" (Checkbox aus) sind in PHP schon falsch
+    return $value ? "on" : "page";
 }
 
 /**

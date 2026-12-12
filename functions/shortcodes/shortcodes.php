@@ -9,7 +9,9 @@
  */
 defined("ABSPATH") || exit;
 
-if (defined("WP_ADMIN") && WP_ADMIN) require_once "shortcode_popup.php";
+if (is_admin()) {
+    require_once __DIR__ . "/shortcode_popup.php";
+}
 
 // parse_shortcode_content() entfernt: nirgends aufgerufen (Theme und alle drei Plugins
 // geprueft) und in sich wirkungslos - die beiden substr()-Vergleiche pruefen gegen einen

@@ -30,7 +30,7 @@ function djs_404_words(?string $uri = null): array {
     if ($home !== "" && $home !== "/" && strpos($path, $home) === 0) {
         $path = substr($path, strlen($home));
     }
-    $segments = array_values(array_filter(explode("/", mb_strtolower($path)), "strlen"));
+    $segments = array_values(array_filter(explode("/", mb_strtolower($path)), static fn(string $part): bool => $part !== ""));
     $segments = array_slice($segments, -6);
     // Abfragen von Robotern nach Dateien (/.env, /wp-login.php, /backup.zip): keine Vorschlaege
     if (!$segments || preg_match('~^\.|\.(?!html?$)[a-z0-9]{2,5}$~', (string) end($segments))) {
@@ -96,7 +96,7 @@ function djs_404_same_slug(string $url, array $words): bool {
     if (mb_strlen(implode("", $main)) < 6) {
         return false;
     }
-    $segments = array_values(array_filter(explode("/", (string) parse_url($url, PHP_URL_PATH)), "strlen"));
+    $segments = array_values(array_filter(explode("/", (string) parse_url($url, PHP_URL_PATH)), static fn(string $part): bool => $part !== ""));
     $target = array_keys(djs_404_words("/" . (string) end($segments) . "/"));
     if (!$target) {
         return false;

@@ -11,6 +11,10 @@
  */
 defined("ABSPATH") || exit;
 
+// Die Vorlage laeuft im globalen Geltungsbereich und setzt unten den verknuepften Beitrag als
+// aktuellen Beitrag (setup_postdata) - deshalb ausdruecklich die globale Variable.
+global $post;
+
 get_template_parts(["template-parts/index/index", "banner"], true);
 
 /* Wie bisher: das Bild steht in voller Breite (fullpost-thumb, eigenes Seitenverhaeltnis)

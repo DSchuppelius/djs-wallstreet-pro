@@ -12,7 +12,7 @@ defined("ABSPATH") || exit;
 add_action('widgets_init', 'Post_Format_Archives_init_Widget');
 
 function Post_Format_Archives_init_Widget() {
-    return register_widget('Post_Format_Archives_Widget');
+    register_widget('Post_Format_Archives_Widget');
 }
 
 class Post_Format_Archives_Widget extends WP_Widget {

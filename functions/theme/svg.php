@@ -184,6 +184,7 @@ function djs_svg_href_is_safe(string $element, string $value): bool {
  * gefaehrlichen Inhalt - deren Wegfall aendert an der Sicherheit nichts.
  *
  * @param string[]|null $removed
+ * @param-out string[] $removed
  * @return string|WP_Error bereinigtes SVG oder der Grund, warum die Datei nicht angenommen wird
  */
 function djs_svg_sanitize(string $svg, ?array &$removed = null) {

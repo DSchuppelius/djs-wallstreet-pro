@@ -62,7 +62,7 @@ const ersteAnweisung = (code) => {
 };
 const wache = /^(defined\(\s*(['"])ABSPATH\2\s*\)\s*(\|\||or)\s*(exit|die)\b|if\s*\(\s*!\s*defined\(\s*(['"])ABSPATH\5\s*\)\s*\)\s*\{?\s*(exit|die)\b)/;
 const nurKonsole = /^(PHP_SAPI\s*===\s*(['"])cli\2\s*\|\|\s*(exit|die)\b|if\s*\(\s*PHP_SAPI\s*!==\s*(['"])cli\4\s*\)\s*\{?\s*(exit|die)\b)/;
-const relativ = /^[ \t]*(?:require|include)(?:_once)?\b[ \t(]*(['"])(?!\/)([^'"]*)\1/gm;
+const relativ = /(?<![\w$>])(?:require|include)(?:_once)?\b[ \t(]*(['"])(?!\/)([^'"]*)\1/g;
 for (const datei of lauf("git", ["ls-files", "*.php"]).split("\n").filter(Boolean)) {
     if (!existsSync(datei)) continue;
     for (const treffer of lies(datei).matchAll(relativ)) {

@@ -303,8 +303,8 @@ if (! function_exists('_wp_render_title_tag')) {
 }
 
 add_action('wp_enqueue_scripts', function () {
-    // Seiten (ID oder Kurzname), auf denen reCAPTCHA in jedem Fall bleiben soll
-    $immer_laden = [];
+    // Seiten (ID oder Kurzname), auf denen reCAPTCHA in jedem Fall bleiben soll - Filter djs_recaptcha_keep_pages
+    $immer_laden = (array) apply_filters("djs_recaptcha_keep_pages", []);
 
     if ($immer_laden && is_page($immer_laden)) {
         return;

@@ -11,7 +11,7 @@ defined("ABSPATH") || exit;
 
 add_action("widgets_init", "wallstreet_latest_widget");
 function wallstreet_latest_widget() {
-    return register_widget("wallstreet_latest_widget");
+    register_widget("wallstreet_latest_widget");
 }
 
 /**

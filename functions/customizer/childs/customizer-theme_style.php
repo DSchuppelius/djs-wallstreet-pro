@@ -66,7 +66,6 @@ class theme_style_customizer extends DJS_Theme_Customizer {
             new WP_Customize_Color_Control($wp_customize, $this->theme_options_name . "[link_color]", [
                 "label" => esc_html__("Change skin color for light and dark background", "djs-wallstreet-pro"),
                 "section" => "theme_style",
-                "settings" => $this->theme_options_name . "[link_color]",
             ])
         );
 

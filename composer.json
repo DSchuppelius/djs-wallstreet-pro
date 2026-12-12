@@ -1,0 +1,21 @@
+{
+    "name": "dschuppelius/djs-wallstreet-pro",
+    "description": "Entwicklungswerkzeuge fuer das Theme DJS-Wallstreet-Pro (statische Analyse). Das Theme selbst braucht kein Composer.",
+    "type": "wordpress-theme",
+    "license": "GPL-3.0-or-later",
+    "require-dev": {
+        "php-stubs/woocommerce-stubs": "^10.0",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.1",
+        "szepeviktor/phpstan-wordpress": "^2.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "stan": "phpstan analyse --memory-limit=2G --no-progress"
+    }
+}
