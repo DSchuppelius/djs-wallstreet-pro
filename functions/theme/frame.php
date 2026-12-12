@@ -45,6 +45,21 @@ function djs_html_theme_attr(): void {
         printf(' data-theme="wallstreet-%s"', esc_attr($mode));
     }
     printf(' data-color-default="%s"', esc_attr($mode));
+    $domain = djs_prefs_cookie_domain();
+    if ($domain !== '') {
+        printf(' data-prefs-domain="%s"', esc_attr($domain));
+    }
+}
+
+/**
+ * Domain, unter der der Browser Schriftgroesse und Farbschema des Besuchers ablegt (Cookies
+ * djs-font-size und djs-color-mode). Leer = nur fuer die aufgerufene Adresse. Laeuft dieselbe
+ * Website unter mehreren Subdomains (Sprachfassungen wie en.example.org), nennt der Filter
+ * djs_prefs_cookie_domain die gemeinsame Domain - dann gilt eine Einstellung in allen Fassungen.
+ */
+function djs_prefs_cookie_domain(): string {
+    $domain = strtolower(trim((string) apply_filters('djs_prefs_cookie_domain', ''), ". \t\n\r"));
+    return preg_match('/^[a-z0-9-]+(\.[a-z0-9-]+)+$/', $domain) ? $domain : '';
 }
 
 /**
@@ -57,11 +72,18 @@ function djs_head_prefs_script(): void {
 <script>
 (function(d) {
     d.classList.add("js");
+    // Einstellung des Besuchers: Cookie (gilt fuer alle Sprachfassungen), sonst der fruehere
+    // Eintrag im Speicher der Adresse - theme.js uebertraegt ihn in das Cookie
+    var p = function(name, old) {
+        var c = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+        if (c) return decodeURIComponent(c[1]);
+        try { return localStorage.getItem(old); } catch (e) { return null; }
+    };
     try {
-        var f = parseFloat(localStorage.getItem("fontSize"));
+        var f = parseFloat(p("djs-font-size", "fontSize"));
         if (f >= 10 && f <= 30) d.style.fontSize = f + "px";
         <?php if ($color_toggle) { ?>
-        var m = localStorage.getItem("djs-color-mode");
+        var m = p("djs-color-mode", "djs-color-mode");
         if (m === "light" || m === "dark") d.setAttribute("data-theme", "wallstreet-" + m);
         else if (m === "auto") d.removeAttribute("data-theme");
         <?php } ?>

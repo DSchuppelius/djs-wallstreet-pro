@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.48.7:
+
+1. Schriftgroesse und Farbschema des Besuchers gelten fuer alle Sprachfassungen: Der Browser merkte sich beides im Speicher der Adresse (localStorage). Laeuft eine Sprache unter eigener Subdomain (en.example.org), hatte sie ihre eigene Einstellung - wer in einer Fassung die Schrift groesser oder kleiner gestellt hatte, sah dort einen breiteren oder schmaleren Inhaltsrahmen als in der anderen. Beides liegt jetzt in Cookies (djs-font-size, djs-color-mode, ein Jahr); die gemeinsame Domain nennt der Filter djs_prefs_cookie_domain (das Multilingual-Plugin ab 0.10.1), ohne ihn gilt die Einstellung wie bisher fuer die aufgerufene Adresse
+2. Fruehere Eintraege im Speicher ziehen beim naechsten Aufruf in das Cookie um. Nimmt der Browser keine Cookies an, bleibt es beim Speicher der Adresse
+3. tests/visitor-prefs.test.mjs laesst die Speicherung gegen einen nachgebauten Browser laufen: gemeinsame Einstellung zweier Subdomains, Umzug alter Eintraege, Zuruecksetzen, Browser ohne Cookies
+
 #### Version 3.48.6:
 
 1. Kopfbild der Unterseiten ("Parallax Header") ruckelte beim Scrollen, vor allem auf Telefonen: Das Skript schob das Bild erst nach jedem Scroll-Ereignis nach, es hing dem Scrollen ein Bild hinterher. Kann der Browser Animationen an die Lage eines Elements im Fenster koppeln (animation-timeline, Safari ab 26, Chrome, Edge), schiebt er das Bild jetzt selbst nach - im Takt des Scrollens und ohne Skript. Weg und Tempo sind unveraendert (das Bild laeuft mit 20 % des Tempos der Seite). Andere Browser schiebt theme.js wie bisher nach
