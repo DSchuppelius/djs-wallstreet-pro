@@ -941,10 +941,6 @@ msgstr ""
 msgid "More"
 msgstr ""
 
-#: functions/customizer/childs/customizer-template.php
-msgid "Most popular of our works"
-msgstr ""
-
 #: functions.php
 msgctxt "header image description"
 msgid "MyPic"
@@ -1014,16 +1010,8 @@ msgstr ""
 msgid "Open link in new tab"
 msgstr ""
 
-#: functions/customizer/childs/customizer-template.php
-msgid "Our great team"
-msgstr ""
-
 #: functions/customizer/childs/customizer-blog.php theme_setup_data.php
 msgid "Our latest blog post"
-msgstr ""
-
-#: functions/customizer/childs/customizer-template.php
-msgid "Our Portfolio"
 msgstr ""
 
 #: functions/breadcrumbs/breadcrumbs.php template-parts/content/content-about.php template-parts/content/content-complete.php template-parts/content/content-single.php
@@ -1570,10 +1558,6 @@ msgstr ""
 msgid "We are sorry, but the page you are looking for does not exist."
 msgstr ""
 
-#: functions/customizer/childs/customizer-template.php
-msgid "We offer great services to our clients"
-msgstr ""
-
 #: functions/customizer/childs/customizer-blog.php theme_setup_data.php
 msgid "We work with new customers and grow their businesses"
 msgstr ""
@@ -1584,10 +1568,6 @@ msgstr ""
 
 #: template-parts/index/index-slider.php
 msgid "Welcome to wallstreet"
-msgstr ""
-
-#: functions/customizer/childs/customizer-template.php
-msgid "Why choose us"
 msgstr ""
 
 #: functions/customizer/childs/customizer-typography.php

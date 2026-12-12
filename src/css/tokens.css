@@ -127,7 +127,6 @@
     --team-card-fill: transparent;
     --team-card-text: #d6d6d9;
     --team-card-social: #fff;
-    --team-role-hover: #ccc;
     --tool-tab-idle: rgb(0 0 0 / 0.3);
     --tool-tab-open: rgb(0 0 0 / 0.55);
     --tool-group-fill: rgb(0 0 0 / 0.12);
@@ -215,8 +214,7 @@
     --team-card-edge-hover: #00c2a9; /* ohne dicke Kante bisher mit tuerkisem Rand (light.css) */
     --team-card-fill: #fafafa;
     --team-card-text: #666666;
-    --team-card-social: #bdbec5;
-    --team-role-hover: #06443c;
+    --team-card-social: #87888f; /* bisher #bdbec5: 1,8:1 */
     --tool-tab-idle: rgb(0 0 0 / 0.05);
     --tool-tab-open: rgb(0 0 0 / 0.1);
     --tool-group-fill: rgb(0 0 0 / 0.03);
@@ -286,7 +284,6 @@
         --team-card-fill: transparent;
         --team-card-text: #d6d6d9;
         --team-card-social: #fff;
-        --team-role-hover: #ccc;
         --tool-tab-idle: rgb(0 0 0 / 0.3);
         --tool-tab-open: rgb(0 0 0 / 0.55);
         --tool-group-fill: rgb(0 0 0 / 0.12);

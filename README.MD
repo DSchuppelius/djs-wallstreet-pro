@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.48.1
+- **Version:** 3.48.2
 - **Requires at least:** 6.3
 - **Tested up to:** 7.0
 - **Requires PHP:** 8.0
@@ -29,6 +29,7 @@ npm run check    # script syntax, version numbers, assets/dist up to date, tests
 
 - `src/css/theme.css` – entry point: Tailwind, daisyUI themes (wallstreet-dark / wallstreet-light), imports
 - `src/css/tokens.css` – Customizer values (colors, radii, logo sizes) mapped to design tokens
+- `theme_setup_data.php` – the default of every theme option (`wallstreet_pro_options`). The Customizer brings no defaults of its own: `djs_customizer_setup_defaults()` (`functions/customizer/customizer.php`) fills them in from this setup and the setups of the DJS plugins, so it shows what the site uses while nothing is saved. Logo and fixed header theme mods: `djs_theme_mod_defaults()`. `tests/customizer-defaults.test.php` checks both
 - `src/css/layout.css`, `components.css`, `sections.css`, `content.css` – theme styles
 - `src/css/plugins.css` – styles for plugin markup (unlayered on purpose), `compat.css` – Bootstrap 3 classes in stored content
 - `src/css/blocks.css` – WordPress blocks since 6.9 (accordion, details, tabs, math, icon, playlist) and the Button block (the theme's glossy button from glass.css) in the theme's look, unlayered like plugins.css because the core block and layout CSS is unlayered

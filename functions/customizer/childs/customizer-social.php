@@ -47,21 +47,21 @@ class theme_social_customizer extends DJS_Theme_Customizer {
 
     public function customize_register_settings_and_controls($wp_customize) {
         //Show and hide Header Social Icons
-        $this->option($wp_customize, "header_social_media_enabled", true, [
+        $this->option($wp_customize, "header_social_media_enabled", [
             "label" => esc_html__("Enable social media links on header section", "djs-wallstreet-pro"),
             "section" => "social_icon",
             "type" => "checkbox",
         ]);
 
         //About enable/disable social icon
-        $this->option($wp_customize, "about_social_media_enabled", true, [
+        $this->option($wp_customize, "about_social_media_enabled", [
             "label" => esc_html__("Enable social media links on about us section", "djs-wallstreet-pro"),
             "section" => "social_icon",
             "type" => "checkbox",
         ]);
 
         //Footer enable/disable social icon
-        $this->option($wp_customize, "footer_social_media_enabled", true, [
+        $this->option($wp_customize, "footer_social_media_enabled", [
             "label" => esc_html__("Enable social media links on footer section", "djs-wallstreet-pro"),
             "section" => "social_icon",
             "type" => "checkbox",
@@ -69,14 +69,14 @@ class theme_social_customizer extends DJS_Theme_Customizer {
 
         //Ein Feld-Paar (URL + "in neuem Tab oeffnen") je Netzwerk aus der zentralen Registry
         foreach (djs_wallstreet_social_networks() as $network) {
-            $this->option($wp_customize, $network["link"], $network["default"] ?? "", [
+            $this->option($wp_customize, $network["link"], [
                 /* translators: %s: name of the social network, e.g. Mastodon */
                 "label" => sprintf(esc_html__("%s URL", "djs-wallstreet-pro"), $network["label"]),
                 "section" => "social_icon",
                 "type" => "text",
             ], ["sanitize_callback" => "sanitize_url"]);
 
-            $this->option($wp_customize, $network["tab"], false, [
+            $this->option($wp_customize, $network["tab"], [
                 "label" => esc_html__("Open link in new tab", "djs-wallstreet-pro"),
                 "section" => "social_icon",
                 "type" => "checkbox",
@@ -84,14 +84,14 @@ class theme_social_customizer extends DJS_Theme_Customizer {
         }
 
         //Prev Comment
-        $this->option($wp_customize, "before_comment", esc_html__("Your mail address will not be published, but your name will be. First name or a nickname is sufficient. Furthermore, comments on this site are moderated. Please be patient if your comment is not activated immediately.", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "before_comment", [
             "label" => esc_html__("First Text in Comment-Section", "djs-wallstreet-pro"),
             "section" => "comment_icon",
             "type" => "textarea",
         ]);
 
         //After Comment
-        $this->option($wp_customize, "after_comment", esc_html__("If you don't want to express yourself publicly, use the contact form or send me an email. Please don't forget to mention the article you are referring to.", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "after_comment", [
             "label" => esc_html__("Next Text in Comment-Section", "djs-wallstreet-pro"),
             "section" => "comment_icon",
             "type" => "textarea",

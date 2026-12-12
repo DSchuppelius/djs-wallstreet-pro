@@ -96,7 +96,7 @@ foreach ([
     "phone"   => ["contact_phone_settings", "contact_phone_icon", "contact_phone_title", ["contact_phone_number_one", "contact_phone_number_two"]],
     "email"   => ["contact_email_settings", "contact_email_icon", "contact_email_title", ["contact_email_number_one", "contact_email_number_two"]],
 ] as $type => [$on, $icon, $title, $lines]) {
-    if ($current_setup->get($on) != "on") {
+    if (!$current_setup->get($on)) {
         continue;
     }
     $cards[] = [
@@ -107,7 +107,7 @@ foreach ([
     ];
 }
 
-$map_on  = $current_setup->get("contact_google_map_enabled") == "on";
+$map_on  = (bool) $current_setup->get("contact_google_map_enabled");
 $map_src = html_entity_decode((string) $current_setup->get("contact_google_map_url")) . "&output=embed";
 
 get_template_parts(["template-parts/index/index", "banner"], true); ?>

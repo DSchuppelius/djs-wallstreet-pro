@@ -823,14 +823,6 @@ msgstr "Wert für runde Ecken"
 msgid "Enable team section"
 msgstr "Teamabschnitt aktivieren"
 
-#: functions/customizer/childs/customizer-template.php:177
-msgid "Our great team"
-msgstr "Unser tolles Team"
-
-#: functions/customizer/childs/customizer-template.php:190 functions/customizer/childs/customizer-template.php:289 functions/customizer/childs/customizer-template.php:468
-msgid "We offer great services to our clients"
-msgstr "Wir bieten großartige Dienstleistungen für unsere Kunden"
-
 #: functions/customizer/childs/customizer-template.php:210 functions/customizer/childs/customizer-template.php:270
 msgid "Enable Call-to-Action section"
 msgstr "Call-to-Action-Abschnitt aktivieren"
@@ -842,10 +834,6 @@ msgstr "Featureabschnitt aktivieren"
 #: functions/customizer/childs/customizer-template.php:254 functions/customizer/childs/customizer-template.php:322
 msgid "Enable client section"
 msgstr "Kundenabschnitt aktivieren"
-
-#: functions/customizer/childs/customizer-template.php:276
-msgid "Why choose us"
-msgstr "Warum wählen Sie uns"
 
 #: functions/customizer/childs/customizer-template.php:308
 msgid "Enable testimonial section"
@@ -867,17 +855,9 @@ msgstr "Vorgestelltes Portfolio"
 msgid "Most popular of our works."
 msgstr "Unsere beliebtesten Werke."
 
-#: functions/customizer/childs/customizer-template.php:394
-msgid "Our Portfolio"
-msgstr "Unser Portfolio"
-
 #: functions/customizer/childs/customizer-template.php:401
 msgid "Title For Portfolio Template"
 msgstr "Titel für Portfolio-Vorlage"
-
-#: functions/customizer/childs/customizer-template.php:408
-msgid "Most popular of our works"
-msgstr "Unsere beliebtesten Werke"
 
 #: functions/customizer/childs/customizer-template.php:415
 msgid "Description For Portfolio Template"

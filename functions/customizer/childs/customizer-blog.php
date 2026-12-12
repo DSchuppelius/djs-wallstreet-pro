@@ -40,27 +40,27 @@ class theme_blog_customizer extends DJS_Theme_Customizer {
 
     public function customize_register_settings_and_controls($wp_customize) {
         // hide meta content
-        $this->option($wp_customize, "home_meta_section_settings", "", [
+        $this->option($wp_customize, "home_meta_section_settings", [
             "label" => esc_html__("Hide blog meta from home page", "djs-wallstreet-pro"),
             "section" => "news_section_settings",
             "type" => "checkbox",
         ]);
 
         // add section to manage News
-        $this->option($wp_customize, "home_blog_heading", esc_html__("Our latest blog post", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "home_blog_heading", [
             "label" => esc_html__("Title", "djs-wallstreet-pro"),
             "section" => "news_section_settings",
             "type" => "text",
         ]);
 
-        $this->option($wp_customize, "home_blog_description", esc_html__("We work with new customers and grow their businesses", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "home_blog_description", [
             "label" => esc_html__("Description", "djs-wallstreet-pro"),
             "section" => "news_section_settings",
             "type" => "textarea",
         ]);
 
         // Blog Design layout
-        $this->option($wp_customize, "home_blog_design", 1, [
+        $this->option($wp_customize, "home_blog_design", [
             "type" => "select",
             "label" => esc_html__("Blog design style", "djs-wallstreet-pro"),
             "section" => "news_section_settings",
@@ -74,7 +74,7 @@ class theme_blog_customizer extends DJS_Theme_Customizer {
             ],
         ]);
 
-        $this->option($wp_customize, "home_blog_counts", 3, [
+        $this->option($wp_customize, "home_blog_counts", [
             "type" => "select",
             "label" => esc_html__("No of Post", "djs-wallstreet-pro"),
             "section" => "news_section_settings",
@@ -92,34 +92,34 @@ class theme_blog_customizer extends DJS_Theme_Customizer {
         ]);
 
         //View all posts Button Enable
-        $this->option($wp_customize, "view_all_posts_btn_enabled", true, [
+        $this->option($wp_customize, "view_all_posts_btn_enabled", [
             "label" => esc_html__("Enable view all posts button", "djs-wallstreet-pro"),
             "section" => "news_section_settings",
             "type" => "checkbox",
         ]);
 
         //View all posts Button text
-        $this->option($wp_customize, "view_all_posts_text", esc_html__("View All Posts", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "view_all_posts_text", [
             "label" => esc_html__("Button Text", "djs-wallstreet-pro"),
             "section" => "news_section_settings",
             "type" => "text",
         ]);
 
         //View all posts Button Link
-        $this->option($wp_customize, "all_posts_link", "#", [
+        $this->option($wp_customize, "all_posts_link", [
             "label" => esc_html__("Button Link", "djs-wallstreet-pro"),
             "section" => "news_section_settings",
             "type" => "text",
         ], ["sanitize_callback" => "sanitize_url"]);
 
         //View all portfolio Button Link
-        $this->option($wp_customize, "view_all_link_target", false, [
+        $this->option($wp_customize, "view_all_link_target", [
             "label" => esc_html__("Open link in new tab", "djs-wallstreet-pro"),
             "section" => "news_section_settings",
             "type" => "checkbox",
         ], ["description" => "Open link in a new window/tab"]);
 
-        $this->option($wp_customize, "max_archive_year", 5, [
+        $this->option($wp_customize, "max_archive_year", [
             "label" => esc_html__("Max items in year archive", "djs-wallstreet-pro"),
             "section" => "archive_section_settings",
             "type" => "number",
@@ -132,7 +132,7 @@ class theme_blog_customizer extends DJS_Theme_Customizer {
             "description" => esc_html__("0 for full archive", "djs-wallstreet-pro"),
         ]);
 
-        $this->option($wp_customize, "max_archive_month", 12, [
+        $this->option($wp_customize, "max_archive_month", [
             "label" => esc_html__("Max items in month archive", "djs-wallstreet-pro"),
             "section" => "archive_section_settings",
             "type" => "number",
@@ -145,7 +145,7 @@ class theme_blog_customizer extends DJS_Theme_Customizer {
             "description" => esc_html__("0 for full archive", "djs-wallstreet-pro"),
         ]);
 
-        $this->option($wp_customize, "max_archive_day", 7, [
+        $this->option($wp_customize, "max_archive_day", [
             "label" => esc_html__("Max items in day archive", "djs-wallstreet-pro"),
             "section" => "archive_section_settings",
             "type" => "number",
@@ -158,7 +158,7 @@ class theme_blog_customizer extends DJS_Theme_Customizer {
             "description" => esc_html__("0 for full archive", "djs-wallstreet-pro"),
         ]);
 
-        $this->option($wp_customize, "max_page_buttons", 11, [
+        $this->option($wp_customize, "max_page_buttons", [
             "label" => esc_html__("Max buttons for blog pagination (excl. 2 buttons for next or previous page)", "djs-wallstreet-pro"),
             "section" => "archive_section_settings",
             "type" => "number",

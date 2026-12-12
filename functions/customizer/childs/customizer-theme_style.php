@@ -23,10 +23,8 @@ class theme_style_customizer extends DJS_Theme_Customizer {
     public function customize_register_settings_and_controls($wp_customize) {
         $wp_customize->remove_control("header_textcolor");
 
-        // Voreinstellung wie im Theme-Setup (dunkel, Skin-Farbe aus link_color) - bisher stand hier
-        // die feste Skin "#00c2a9": der Customizer zeigte sie gewaehlt, die Website nutzte default.css
+        // Vorgaben wie bei option(): aus dem Setup (djs_customizer_setup_defaults())
         $wp_customize->add_setting($this->theme_options_name . "[stylesheet]", [
-            "default" => DJS_Wallstreet_Pro_Theme_Setup::instance()->get_default("stylesheet"),
             "capability" => "edit_theme_options",
             "sanitize_callback" => "sanitize_text_field",
             "type" => "option",
@@ -60,7 +58,6 @@ class theme_style_customizer extends DJS_Theme_Customizer {
 
         $wp_customize->add_setting($this->theme_options_name . "[link_color]", [
             "capability" => "edit_theme_options",
-            "default" => DJS_Wallstreet_Pro_Theme_Setup::instance()->get_default("link_color"),
             "sanitize_callback" => "djs_theme_sanitize_hex_color",
             "type" => "option",
         ]);
@@ -74,7 +71,7 @@ class theme_style_customizer extends DJS_Theme_Customizer {
         );
 
         // Farbmodus: wie oben gewaehlt oder automatisch nach Systemeinstellung
-        $this->option($wp_customize, "color_mode", "scheme", [
+        $this->option($wp_customize, "color_mode", [
             "label" => esc_html__("Color mode", "djs-wallstreet-pro"),
             "description" => esc_html__("Automatic follows the light/dark setting of the visitor's operating system.", "djs-wallstreet-pro"),
             "section" => "theme_style",
@@ -85,13 +82,13 @@ class theme_style_customizer extends DJS_Theme_Customizer {
             ],
         ], ["sanitize_callback" => static fn($value) => in_array($value, ["scheme", "auto"], true) ? $value : "scheme"]);
 
-        $this->option($wp_customize, "color_mode_toggle", false, [
+        $this->option($wp_customize, "color_mode_toggle", [
             "label" => esc_html__("Let visitors switch between light and dark", "djs-wallstreet-pro"),
             "section" => "theme_style",
             "type" => "checkbox",
         ], ["sanitize_callback" => "wp_validate_boolean"]);
 
-        $this->option($wp_customize, "font_size_controls_enabled", true, [
+        $this->option($wp_customize, "font_size_controls_enabled", [
             "label" => esc_html__("Show font size controls in the header", "djs-wallstreet-pro"),
             "section" => "theme_style",
             "type" => "checkbox",

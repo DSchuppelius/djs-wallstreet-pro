@@ -11,8 +11,9 @@
  * zusaetzlich der automatisch-dunkle Block. Der muss jeden hellen Wert mit dem Wert des dunklen
  * Grundblocks zuruecksetzen - sonst bleibt bei dunklem System ein heller Wert stehen. Ein Baustein,
  * der selbst nach [data-theme="wallstreet-light"] fragt, griffe im Modus "Automatisch" nie (und mit
- * :root:not([data-theme]) auch bei dunklem System). Aufruf: node tests/color-schemes.test.mjs
- * (laeuft auch in npm run check).
+ * :root:not([data-theme]) auch bei dunklem System). Dazu der Kontrast fester Schema-Farben auf
+ * deckendem Grund (Liste KONTRAST). Aufruf: node tests/color-schemes.test.mjs (laeuft auch in
+ * npm run check).
  */
 import { readFileSync, readdirSync } from "node:fs";
 
@@ -102,8 +103,49 @@ for (const datei of dateien) {
     });
 }
 
+// 3. Kontrast fester Schema-Farben auf deckendem Grund: Schrift 4,5:1, Symbole 3:1. Glas und
+//    Verlaeufe misst die Pixel-Pruefung (tools/a11y.mjs pixel) auf der Seite.
+const KONTRAST = [
+    ["hell", "--team-card-text", "--team-card-fill", 4.5],
+    ["hell", "--card-title", "--team-card-fill", 4.5],
+    ["hell", "--team-card-social", "--team-card-fill", 3],
+    ["hell", "--pager-idle-text", "--pager-idle-face", 4.5],
+    ["hell", "--tag-text", "--tag-fill", 4.5],
+    ["dunkel", "--tag-text", "--tag-fill", 4.5],
+    ["hell", "--search-field-text", "--search-field", 4.5],
+    ["dunkel", "--search-field-text", "--search-field", 4.5],
+    ["hell", "--table-text", "--table-row", 4.5],
+    ["hell", "--table-text", "--table-row-alt", 4.5],
+    ["dunkel", "--table-text", "--table-row", 4.5],
+    ["dunkel", "--table-text", "--table-row-alt", 4.5],
+];
+const schema = { dunkel: block("", DUNKEL), hell: new Map([...block("", DUNKEL), ...block("", HELL)]) };
+const farbe = (wert) => {
+    let m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(wert ?? "");
+    if (m) {
+        const h = m[1].length === 3 ? [...m[1]].map((z) => z + z).join("") : m[1];
+        return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+    }
+    m = /^rgb\((\d+)\s+(\d+)\s+(\d+)(?:\s*\/\s*([\d.]+))?\)$/.exec(wert ?? "");
+    return m && (m[4] === undefined || Number(m[4]) === 1) ? [m[1], m[2], m[3]].map(Number) : null;
+};
+const leuchtdichte = (rgb) => {
+    const [r, g, b] = rgb.map((k) => (k /= 255) <= 0.04045 ? k / 12.92 : ((k + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+for (const [name, vorn, grund, mindestens] of KONTRAST) {
+    const a = farbe(schema[name].get(vorn)), b = farbe(schema[name].get(grund));
+    if (!a || !b) {
+        fehler.push("Kontrast " + name + ": " + vorn + " (" + schema[name].get(vorn) + ") oder " + grund + " (" + schema[name].get(grund) + ") ist keine deckende Farbe");
+        continue;
+    }
+    const [hoch, tief] = [leuchtdichte(a), leuchtdichte(b)].sort((x, y) => y - x);
+    const wert = (hoch + 0.05) / (tief + 0.05);
+    pruefe(wert >= mindestens, "Kontrast " + name + ": " + vorn + " auf " + grund + " " + wert.toFixed(2) + ":1, noetig " + mindestens + ":1");
+}
+
 if (fehler.length) {
     console.error("color-schemes: " + fehler.length + " Fehler\n  " + fehler.join("\n  "));
     process.exit(1);
 }
-console.log("color-schemes: " + gezaehlt + " helle Werte und " + dateien.length + " Dateien geprueft");
+console.log("color-schemes: " + gezaehlt + " helle Werte, " + dateien.length + " Dateien und " + KONTRAST.length + " Kontraste geprueft");

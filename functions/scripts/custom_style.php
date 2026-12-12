@@ -22,6 +22,25 @@ function djs_font_weight($value): string {
     return ($weight >= 100 && $weight <= 900) ? (string) $weight : '400';
 }
 
+/**
+ * Vorgaben der Theme-Mods fuer Logo und verkleinerten Header - einmal hier fuer die Ausgabe unten,
+ * den Kopfbereich und den Customizer (customizer/single-blog-options.php).
+ */
+function djs_theme_mod_defaults(): array {
+    return [
+        'wallstreet_logo_length'             => 156,
+        'wallstreet_logo_position'           => 0,
+        'wallstreet_fixed_logo_length'       => 94,
+        'wallstreet_fixed_logo_position'     => 0,
+        'wallstreet_fixed_header_height'     => 60,
+        'wallstreet_fixed_header_own_height' => false,
+    ];
+}
+
+function djs_theme_mod(string $name) {
+    return get_theme_mod($name, djs_theme_mod_defaults()[$name] ?? false);
+}
+
 if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
 	/**
 	 * Baut den :root‑Block + optionalen #page_fader‑Selektor
@@ -69,11 +88,11 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
 			'--border-verysmallbase'            => absint($current_setup->get('border_verysmallbase'))  . 'px',
 
 			/* Logo */
-			'--logo-width'                      => absint(get_theme_mod('wallstreet_logo_length', 156)) . 'px',
-			'--logo-top'                        => intval(get_theme_mod('wallstreet_logo_position', 0)) . 'px',
-			'--fixed-logo-width'                => absint(get_theme_mod('wallstreet_fixed_logo_length', 94)) . 'px',
-			'--fixed-logo-top'                  => intval(get_theme_mod('wallstreet_fixed_logo_position', 0)) . 'px',
-			'--fixed-header-height'             => max(30, absint(get_theme_mod('wallstreet_fixed_header_height', 60))) . 'px',
+			'--logo-width'                      => absint(djs_theme_mod('wallstreet_logo_length')) . 'px',
+			'--logo-top'                        => intval(djs_theme_mod('wallstreet_logo_position')) . 'px',
+			'--fixed-logo-width'                => absint(djs_theme_mod('wallstreet_fixed_logo_length')) . 'px',
+			'--fixed-logo-top'                  => intval(djs_theme_mod('wallstreet_fixed_logo_position')) . 'px',
+			'--fixed-header-height'             => max(30, absint(djs_theme_mod('wallstreet_fixed_header_height'))) . 'px',
 		];
 
 		/* Slider‑Radien, falls Post‑Type‑Plugin fehlt */
@@ -201,7 +220,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	$current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 
 	// Header‑Top mobil ausblenden
-	if ('on' !== $current_setup->get('contact_header_settings' )) {
+	if (!$current_setup->get('contact_header_settings')) {
 		add_filter('body_class', static function($classes) {
 			$classes[] = 'hide-header-top';
 			return $classes;

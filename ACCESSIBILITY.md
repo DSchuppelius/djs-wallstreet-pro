@@ -81,6 +81,7 @@ Stand 2026-12-11, Version 3.45.0, auf einer lokalen Installation mit WordPress 7
 - **Mit 3.47.0 behoben:**
   - Text in Themefarbe im hellen Schema: Links, Rollen der Team-Karten und Kommentar-Links lagen mit #00c2a9 auf Glas bei 3,5 bis 4,1:1, Beitragstitel in Listen bei 2:1.
   - Brotkruemel im hellen Schema: weiss mit grauer Kontur auf 70 % Weiss, etwa 1,4:1.
+- **Mit 3.48.2 behoben:** Team-Karte "Ueber uns": Symbole im hellen Schema 1,8:1 (jetzt 3,4:1); beim Ueberfahren die Rolle unter 3:1 und bei sehr hellen Skin-Farben weisse Schrift auf heller Flaeche (jetzt die Schrift der Themefarbe, mindestens 4,5:1).
 - **Mit 3.48.1 behoben:** Im Farbmodus "Automatisch" bei hellem System sahen Team-Karte "Ueber uns" (weisse Schrift auf Weiss), Widget-Titel im Rahmen, Seitennavigation und Schlagwort-Wolke aus wie im dunklen Schema. Die Pixel-Pruefung lief dafuer auch im automatischen Modus mit hellem und dunklem System (2026-12-12) und findet dort dasselbe wie im festen Schema.
 
 ## Bekannte Grenzen

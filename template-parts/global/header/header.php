@@ -33,7 +33,7 @@ if ($sticky) {
     $classes[] = "is-sticky";
 }
 // Customizer "Fixed header: own height ...": der verkleinerte Header richtet sich nicht nach dem Logo
-if (get_theme_mod("wallstreet_fixed_header_own_height", false)) {
+if (djs_theme_mod("wallstreet_fixed_header_own_height")) {
     $classes[] = "site-header--own-height";
 }
 
