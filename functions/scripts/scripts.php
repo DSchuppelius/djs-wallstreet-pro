@@ -396,7 +396,7 @@ add_action('wp_head', function () {
         $srcs[$handle] = $styles->registered[$handle]->src ?? '';
     }
 
-    $cache_key = 'djs_ws_font_preload_v5_' . md5(implode('|', $srcs));
+    $cache_key = 'djs_ws_font_preload_v6_' . md5(implode('|', $srcs));
     $out = get_transient($cache_key);
 
     if ($out === false) {

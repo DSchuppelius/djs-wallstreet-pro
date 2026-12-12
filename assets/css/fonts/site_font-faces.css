@@ -1,38 +1,85 @@
 /*
  * Seitenschrift (el-messiri) - erzeugt aus den TTF-Dateien, WOFF2 zuerst.
  * "SiteFont" ist eine Familie mit echten Staerken; font-weight waehlt die Datei.
+ *
+ * Jede Staerke liegt in zwei Dateien nach Zeichenbereich (unicode-range): "latin" (lateinische
+ * Buchstaben, Ziffern, Satzzeichen) und "ext" (kyrillisch, arabisch). Der Browser laedt nur die
+ * Datei, deren Zeichen auf der Seite vorkommen - deutsche und englische Seiten also nur "latin"
+ * (20 statt 42 kB je Staerke). Bereiche und Dateien: tools/font-ranges.json, erzeugt mit
+ * tools/font-ranges.py. "latin" steht je Staerke vorn: Die erste Datei der normalen Staerke
+ * wird vorab geladen (functions/scripts/scripts.php).
  */
 
 @font-face {
     font-family: "SiteFont";
     font-style: normal;
     font-weight: 400;
-    src: url('el-messiri/ElMessiri-Regular.woff2') format('woff2'), url('el-messiri/ElMessiri-Regular.ttf') format('truetype');
+    src: url('el-messiri/ElMessiri-Regular-latin.woff2') format('woff2'), url('el-messiri/ElMessiri-Regular.ttf') format('truetype');
     font-display: swap;
+    unicode-range: U+0000-024F, U+02C6-02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2116, U+2122;
+}
+
+@font-face {
+    font-family: "SiteFont";
+    font-style: normal;
+    font-weight: 400;
+    src: url('el-messiri/ElMessiri-Regular-ext.woff2') format('woff2'), url('el-messiri/ElMessiri-Regular.ttf') format('truetype');
+    font-display: swap;
+    unicode-range: U+0400-052F, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+F406;
 }
 
 @font-face {
     font-family: "SiteFont";
     font-style: normal;
     font-weight: 500;
-    src: url('el-messiri/ElMessiri-Medium.woff2') format('woff2'), url('el-messiri/ElMessiri-Medium.ttf') format('truetype');
+    src: url('el-messiri/ElMessiri-Medium-latin.woff2') format('woff2'), url('el-messiri/ElMessiri-Medium.ttf') format('truetype');
     font-display: swap;
+    unicode-range: U+0000-024F, U+02C6-02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2116, U+2122;
+}
+
+@font-face {
+    font-family: "SiteFont";
+    font-style: normal;
+    font-weight: 500;
+    src: url('el-messiri/ElMessiri-Medium-ext.woff2') format('woff2'), url('el-messiri/ElMessiri-Medium.ttf') format('truetype');
+    font-display: swap;
+    unicode-range: U+0400-052F, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+F406;
 }
 
 @font-face {
     font-family: "SiteFont";
     font-style: normal;
     font-weight: 600;
-    src: url('el-messiri/ElMessiri-SemiBold.woff2') format('woff2'), url('el-messiri/ElMessiri-SemiBold.ttf') format('truetype');
+    src: url('el-messiri/ElMessiri-SemiBold-latin.woff2') format('woff2'), url('el-messiri/ElMessiri-SemiBold.ttf') format('truetype');
     font-display: swap;
+    unicode-range: U+0000-024F, U+02C6-02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2116, U+2122;
+}
+
+@font-face {
+    font-family: "SiteFont";
+    font-style: normal;
+    font-weight: 600;
+    src: url('el-messiri/ElMessiri-SemiBold-ext.woff2') format('woff2'), url('el-messiri/ElMessiri-SemiBold.ttf') format('truetype');
+    font-display: swap;
+    unicode-range: U+0400-052F, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+F406;
 }
 
 @font-face {
     font-family: "SiteFont";
     font-style: normal;
     font-weight: 700;
-    src: url('el-messiri/ElMessiri-Bold.woff2') format('woff2'), url('el-messiri/ElMessiri-Bold.ttf') format('truetype');
+    src: url('el-messiri/ElMessiri-Bold-latin.woff2') format('woff2'), url('el-messiri/ElMessiri-Bold.ttf') format('truetype');
     font-display: swap;
+    unicode-range: U+0000-024F, U+02C6-02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2116, U+2122;
+}
+
+@font-face {
+    font-family: "SiteFont";
+    font-style: normal;
+    font-weight: 700;
+    src: url('el-messiri/ElMessiri-Bold-ext.woff2') format('woff2'), url('el-messiri/ElMessiri-Bold.ttf') format('truetype');
+    font-display: swap;
+    unicode-range: U+0400-052F, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+F406;
 }
 
 
@@ -42,32 +89,72 @@
     font-family: "SiteFontLight";
     font-style: normal;
     font-weight: 400;
-    src: url('el-messiri/ElMessiri-Regular.woff2') format('woff2'), url('el-messiri/ElMessiri-Regular.ttf') format('truetype');
+    src: url('el-messiri/ElMessiri-Regular-latin.woff2') format('woff2'), url('el-messiri/ElMessiri-Regular.ttf') format('truetype');
     font-display: swap;
+    unicode-range: U+0000-024F, U+02C6-02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2116, U+2122;
+}
+
+@font-face {
+    font-family: "SiteFontLight";
+    font-style: normal;
+    font-weight: 400;
+    src: url('el-messiri/ElMessiri-Regular-ext.woff2') format('woff2'), url('el-messiri/ElMessiri-Regular.ttf') format('truetype');
+    font-display: swap;
+    unicode-range: U+0400-052F, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+F406;
 }
 
 @font-face {
     font-family: "SiteFontMedium";
     font-style: normal;
     font-weight: 400;
-    src: url('el-messiri/ElMessiri-Medium.woff2') format('woff2'), url('el-messiri/ElMessiri-Medium.ttf') format('truetype');
+    src: url('el-messiri/ElMessiri-Medium-latin.woff2') format('woff2'), url('el-messiri/ElMessiri-Medium.ttf') format('truetype');
     font-display: swap;
+    unicode-range: U+0000-024F, U+02C6-02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2116, U+2122;
+}
+
+@font-face {
+    font-family: "SiteFontMedium";
+    font-style: normal;
+    font-weight: 400;
+    src: url('el-messiri/ElMessiri-Medium-ext.woff2') format('woff2'), url('el-messiri/ElMessiri-Medium.ttf') format('truetype');
+    font-display: swap;
+    unicode-range: U+0400-052F, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+F406;
 }
 
 @font-face {
     font-family: "SiteFontSemi";
     font-style: normal;
     font-weight: 400;
-    src: url('el-messiri/ElMessiri-SemiBold.woff2') format('woff2'), url('el-messiri/ElMessiri-SemiBold.ttf') format('truetype');
+    src: url('el-messiri/ElMessiri-SemiBold-latin.woff2') format('woff2'), url('el-messiri/ElMessiri-SemiBold.ttf') format('truetype');
     font-display: swap;
+    unicode-range: U+0000-024F, U+02C6-02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2116, U+2122;
+}
+
+@font-face {
+    font-family: "SiteFontSemi";
+    font-style: normal;
+    font-weight: 400;
+    src: url('el-messiri/ElMessiri-SemiBold-ext.woff2') format('woff2'), url('el-messiri/ElMessiri-SemiBold.ttf') format('truetype');
+    font-display: swap;
+    unicode-range: U+0400-052F, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+F406;
 }
 
 @font-face {
     font-family: "SiteFontBold";
     font-style: normal;
     font-weight: 400;
-    src: url('el-messiri/ElMessiri-Bold.woff2') format('woff2'), url('el-messiri/ElMessiri-Bold.ttf') format('truetype');
+    src: url('el-messiri/ElMessiri-Bold-latin.woff2') format('woff2'), url('el-messiri/ElMessiri-Bold.ttf') format('truetype');
     font-display: swap;
+    unicode-range: U+0000-024F, U+02C6-02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2116, U+2122;
+}
+
+@font-face {
+    font-family: "SiteFontBold";
+    font-style: normal;
+    font-weight: 400;
+    src: url('el-messiri/ElMessiri-Bold-ext.woff2') format('woff2'), url('el-messiri/ElMessiri-Bold.ttf') format('truetype');
+    font-display: swap;
+    unicode-range: U+0400-052F, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+F406;
 }
 
 /*
