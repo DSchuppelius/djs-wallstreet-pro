@@ -12,8 +12,21 @@
     --color-primary: var(--link-color, #2793ff);
     --color-primary-content: var(--link-color-contrast, #ffffff);
     /* Themefarbe als TEXTfarbe (Links, Ueberschriften, Eckdaten): Flaechen und Buttons behalten
-       --color-primary, Text bekommt --primary-text - siehe unten, je Farbschema lesbar abgestimmt. */
+       --color-primary, Text bekommt --primary-text - siehe unten, je Farbschema lesbar abgestimmt.
+       --primary-text-on-dark/-on-light: dieselbe Grenze fuer einen Grund, der unabhaengig vom Schema
+       dunkel bzw. hell ist (Footer, Flaechen aus der Palette). */
     --primary-text: var(--color-primary);
+    --primary-text-on-dark: var(--color-primary);
+    --primary-text-on-light: var(--color-primary);
+    /* Themefarbe als FLAECHE unter Schrift oder Symbol in --color-primary-content: so weit
+       abgedunkelt, dass sie 4,5:1 erreicht (djs_theme_surface_color() in theme_colors.php).
+       --primary-surface-shine fuer Flaechen mit Glanzkante (obere Haelfte 15 % Weiss): dort
+       auch unter dem Glanz. Linien, Punkte, Fokusrahmen und Toenungen bleiben --color-primary. */
+    --primary-surface: var(--link-color-surface, var(--color-primary));
+    --primary-surface-shine: var(--link-color-surface-shine, var(--primary-surface));
+    /* Durchscheinend (Glas in Themefarbe, Bandueberlagerungen): scheint hoechstens 15 % durch,
+       haelt die Schrift auch ueber Weiss 4,5:1 - dieselbe Rechnung wie unter der Glanzkante */
+    --primary-surface-glass: color-mix(in oklab, var(--primary-surface-shine) 85%, transparent);
 
     /* Customizer "Theme corner": Basis-, kleiner und sehr kleiner Radius, Button-Radius */
     --radius-box: var(--border-base, 1rem);
@@ -122,7 +135,7 @@
     --fader-glint: color-mix(in oklab, var(--color-primary) 75%, #000);
     --meta-hover: #2a2c33;
     --meta-text: #545454;
-    --sidebar-text: #727272;
+    --sidebar-text: #666666; /* bisher #727272: auf dem Schleier ohne Rahmen nur 4,2:1 */
     --lcd-screen: #2f3540; /* LCD-Anzeige bleibt auch im hellen Schema ein dunkler Bildschirm */
     --glass-band: rgb(255 255 255 / 0.5);
     --glass-popover: rgb(255 255 255 / 0.96);
@@ -143,7 +156,7 @@
     --card-title: #2a2c33;
     /* Abschnittsueberschriften wie bisher light.css */
     --heading-title: #2a2c33;
-    --heading-text: #777;
+    --heading-text: #666666; /* bisher #777: auf Weiss 4,48:1 */
     --legacy-field-text: #727272;
     --legacy-field-edge: #cacaca;
     /* bisher ohne Verlauf (nur default.css hatte ihn) */
@@ -229,17 +242,19 @@
 @supports (color: oklch(from red l c h)) {
     :root,
     [data-theme] {
-        --primary-text: oklch(from var(--color-primary) max(l, 0.8) c h);
+        --primary-text-on-dark: oklch(from var(--color-primary) max(l, 0.8) c h);
+        --primary-text-on-light: oklch(from var(--color-primary) min(l, 0.55) c h);
+        --primary-text: var(--primary-text-on-dark);
     }
 
     [data-theme="wallstreet-light"],
     :root:not([data-theme]) {
-        --primary-text: oklch(from var(--color-primary) min(l, 0.55) c h);
+        --primary-text: var(--primary-text-on-light);
     }
 
     @media (prefers-color-scheme: dark) {
         :root:not([data-theme]) {
-            --primary-text: oklch(from var(--color-primary) max(l, 0.8) c h);
+            --primary-text: var(--primary-text-on-dark);
         }
     }
 }

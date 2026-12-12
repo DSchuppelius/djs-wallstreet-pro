@@ -418,7 +418,7 @@
 
     .page-links > span.current,
     .page-links > span:not(:first-child):not(a) {
-        background: var(--color-primary);
+        background: var(--primary-surface);
         color: var(--color-primary-content);
     }
 }

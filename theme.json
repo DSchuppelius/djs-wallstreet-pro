@@ -54,7 +54,7 @@
         "elements": {
             "button": {
                 "border": { "radius": "var(--radius-field)" },
-                "color": { "background": "var(--color-primary)", "text": "var(--color-primary-content)" },
+                "color": { "background": "var(--primary-surface)", "text": "var(--color-primary-content)" },
                 "spacing": { "padding": { "top": "0.625rem", "right": "1.5rem", "bottom": "0.625rem", "left": "1.5rem" } },
                 "typography": { "fontWeight": "600" }
             }

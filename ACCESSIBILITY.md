@@ -25,6 +25,8 @@ Diese Datei beschreibt nur das Theme. Fuer die Erklaerung zur Barrierefreiheit e
 ### Lesen und Sehen
 
 - Text in Themefarbe ist in der Helligkeit begrenzt, damit er sich vom Grund abhebt: im dunklen Schema mindestens 80 %, im hellen hoechstens 55 % (OKLCH). Die Farbe im Customizer kann dafuer beliebig sein.
+- Flaechen in Themefarbe mit Schrift darauf (Buttons, Reiter, Menuepunkt, Plaketten, Topbar) werden im selben Farbton so weit abgedunkelt, dass weisse Schrift 4,5:1 erreicht, auch unter der Glanzkante und als Glas ueber Fotos. Bei hellen Farben mit schwarzer Schrift wird entsprechend aufgehellt.
+- Hintergruende aus der Palette des Block-Editors bringen ohne eigene Schriftfarbe eine passende Schrift mit, Links darin eingeschlossen.
 - Anzeige-Einstellungen im Kopf:
   - Schrift verkleinern, vergroessern und zuruecksetzen; die ganze Seite waechst mit.
   - Auf Wunsch die Wahl zwischen hellem, dunklem und dem Farbschema des Systems.
@@ -52,6 +54,9 @@ Eine eigene Druckansicht zeigt den ganzen Inhalt. Akkordeon und Reiter stehen da
 | Regeln | WCAG 2.0 bis 2.2, Stufe A und AA, je Seite | axe-core |
 | Tastatur | Tab durch eine Seite: Reihenfolge, sichtbarer Fokus, nichts verdeckt | Browser, Schritt fuer Schritt |
 | Zoom 400 % | 320 x 256 CSS-Pixel: kein waagerechtes Scrollen | Browser |
+| Pixel | Kontrast jedes Textes gegen die Bildpunkte dahinter, auch auf Verlaeufen, Glanzkanten, Glas und Bildern | Browser, Bildschirmfoto ohne Schrift |
+
+axe misst Kontrast nur gegen einfarbige Flaechen und uebergeht alles auf Verlaeufen und Bildern - im Theme also Glanz-Buttons, Glas und alles auf dem Hintergrundbild. Das deckt der Modus `pixel` ab. Er laeuft nicht im Standard-Durchgang, weil er je Text ein Bildschirmfoto braucht: `node tools/a11y.mjs pixel`.
 
 Von Hand kommen dazu: der Kontrastmodus (Forced Colors), die Anzeige-Einstellungen sowie dunkles und helles Schema mit und ohne Rahmen.
 
@@ -62,24 +67,31 @@ Stand 2026-12-11, Version 3.45.0, auf einer lokalen Installation mit WordPress 7
 - **Tastatur:** In Ordnung. Alle Elemente sind erreichbar, die Reihenfolge ist logisch, der Fokus sichtbar und nirgends verdeckt.
 - **Zoom 400 %:** In Ordnung, auf keiner Seite waagerechtes Scrollen. Mit festem Kopf bleiben bei 256px Fensterhoehe 184px fuer den Inhalt.
 - **Kontrastmodus:** In Ordnung.
-- **Regeln (axe-core):** Gefunden wurde nur zu wenig Kontrast bei weisser Schrift auf der Themefarbe, siehe Grenzen.
+- **Regeln (axe-core):** Mit 3.45.0 gefunden wurde nur zu wenig Kontrast bei weisser Schrift auf der Themefarbe. Mit 3.46.0 (2026-12-12, dunkel und hell) bleibt nur eine Kombination, die die Beispielseite bewusst selbst waehlt ("Theme: Text on dark" auf "Theme: Accent", 1,8:1); dafuer warnt der Editor.
 - **Mit 3.45.0 behoben:** die zu kleinen Zielflaechen der Karussell-Punkte und eine zweite Hauptueberschrift auf der Startseite ohne Logo; der Seitenname im Kopf war dort ebenfalls eine `<h1>`.
 - **Mit 3.45.2 behoben:** Im hellen Schema ohne Rahmen stand dunkle Schrift direkt auf dem dunklen Hintergrundbild (axe meldet das nicht, weil es durch Hintergrundbilder nicht messen kann). Ohne Rahmen lag ausserdem die Datums-Plakette ueber dem Anfang von Titel und Text, und im automatischen Farbmodus machte "Transparenz reduzieren" die Flaechen ueber Fotos nicht deckender.
+- **Pixel (3.46.0):** Stand 2026-12-12, dieselben Seiten und eine Seite mit allen Palettenflaechen, dunkel mit Rahmen und hell mit und ohne Rahmen. Alle Flaechen in Themefarbe erreichen 4,5:1. Was bleibt, steht unter Grenzen.
+- **Mit 3.46.0 behoben:**
+  - Weisse Schrift auf der Themefarbe: mit #00c2a9 vorher 2,3:1 (siehe oben, Flaechen werden abgedunkelt).
+  - Im hellen Schema mit Rahmen stand auf der Startseite dunkle Schrift auf dem dunklen Hintergrundbild.
+  - Der Footer ist in beiden Schemata dunkel, seine Links hatten im hellen Schema aber die Themefarbe fuer hellen Grund (2,5:1).
+  - Palettenflaechen ohne Schriftfarbe: im hellen Schema dunkle Schrift auf "Theme: Surface dark" (1:1), Links in Themefarbe auf "Theme: Primary".
+  - Graue Schrift im hellen Schema: Untertitel der Abschnitte (#777, 4,48:1 auf Weiss), Seitenleiste und Schlagwortwolke (#727272); jetzt #666666.
+  - Das Testimonial-Band traegt jetzt die Schrift der Themefarbe, auch den Namen (vorher dunkel auf dunkler Themefarbe).
 
 ## Bekannte Grenzen
 
-### Weisse Schrift auf der Themefarbe
+### Text in Themefarbe im hellen Schema
 
-Folgende Elemente tragen weisse Schrift auf der Themefarbe:
+Die Grenze von 55 % Helligkeit reicht auf Weiss fuer 4,5:1, auf den hellen Glasflaechen und dem Schleier ueber dem Hintergrundbild aber nicht immer. Mit dem Customizer-Standard #00c2a9 liegen Links, Rollen der Team-Karten und Kommentar-Links bei 3,5 bis 4,1:1. Beitragstitel in Listen stehen im hellen Schema wie bisher in der Skin-Farbe selbst (`--list-title`), mit #00c2a9 bei 2:1. Eine Loesung ist noch nicht entschieden.
 
-- der aktive Menuepunkt,
-- offene Titel von Akkordeon und Details,
-- die Glanz-Buttons,
-- der Download-Knopf des Datei-Blocks.
+### Brotkruemel im hellen Schema
 
-Mit dem Standard-Blau #2793ff kommt das auf 3,1:1. Das erfuellt 3:1 fuer grosse Schrift und Bedienelemente, aber nicht 4,5:1 fuer normale Schrift. Hellere Farben aus dem Customizer liegen noch darunter, Tuerkis #00c2a9 etwa bei 2,3:1.
+Wie im bisherigen hellen Schema: weisse Schrift mit grauer Kontur auf hellem Glas, etwa 1,4:1. Das gehoert zum gewohnten Erscheinungsbild; eine Aenderung ist noch nicht entschieden.
 
-Weiss auf Themefarbe gehoert zum Erscheinungsbild des Themes. Eine Loesung ist noch nicht entschieden.
+### Schrift auf Fotos
+
+Texte im Slider und Titel auf Bannerbildern stehen direkt auf dem Bild. Ihr Kontrast haengt vom Bild ab.
 
 ### Inhalte
 

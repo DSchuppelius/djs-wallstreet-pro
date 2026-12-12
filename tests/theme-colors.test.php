@@ -11,6 +11,9 @@
  *   - djs_theme_hex_color(): gespeicherte Werte werden zu "#rrggbb" oder "".
  *   - djs_theme_sanitize_hex_color(): was der Customizer speichert, zuruecksetzt oder abweist.
  *   - get_theme_link_color(): leere oder kaputte Werte fallen auf die Voreinstellung zurueck, nie auf Schwarz.
+ *   - djs_theme_luminance(), djs_theme_contrast(), djs_theme_mix(): Rechnung nach WCAG 2 bzw. color-mix().
+ *   - djs_theme_surface_color(): Themefarbe als Flaeche erreicht 4,5:1 (auch unter dem Glanz), behaelt
+ *     den Farbton und wird nicht dunkler (bzw. heller) als noetig.
  */
 PHP_SAPI === "cli" || exit;
 
@@ -102,6 +105,56 @@ foreach ([
     $got = get_theme_link_color();
     check("get_theme_link_color(): $name", $got === $out, "erwartet " . var_export($out, true) . ", erhalten " . var_export($got, true));
 }
+
+// Rechnung nach WCAG 2
+$near = static fn(float $a, float $b, float $eps = 0.005): bool => abs($a - $b) < $eps;
+check("Leuchtdichte Weiss", $near(djs_theme_luminance("#ffffff"), 1.0));
+check("Leuchtdichte Schwarz", $near(djs_theme_luminance("#000000"), 0.0));
+check("Leuchtdichte #777777", $near(djs_theme_luminance("#777777"), 0.1845));
+check("Kontrast Weiss/Schwarz 21:1", $near(djs_theme_contrast("#ffffff", "#000000"), 21.0));
+check("Kontrast ist symmetrisch", $near(djs_theme_contrast("#00c2a9", "#ffffff"), djs_theme_contrast("#ffffff", "#00c2a9"), 1e-9));
+check("Kontrast #777777 auf Weiss 4,48:1", $near(djs_theme_contrast("#777777", "#ffffff"), 4.48));
+check("Mischung 0 %", djs_theme_mix("#00c2a9", "#000000", 0.0) === "#00c2a9");
+check("Mischung 100 %", djs_theme_mix("#00c2a9", "#000000", 1.0) === "#000000");
+check("Mischung 50 % zu Weiss", djs_theme_mix("#ff0000", "#ffffff", 0.5) === "#ff8080");
+
+// Themefarbe als Flaeche: Werte, die CHANGELOG und Doku nennen
+check("Flaeche #00c2a9", djs_theme_surface_color("#00c2a9") === "#008674", djs_theme_surface_color("#00c2a9"));
+check("Flaeche #00c2a9 unter dem Glanz", djs_theme_surface_color("#00c2a9", "#ffffff", 4.5, DJS_THEME_SHINE) === "#006e60", djs_theme_surface_color("#00c2a9", "#ffffff", 4.5, DJS_THEME_SHINE));
+
+// Fuer viele Farben: 4,5:1, gleicher Farbton, nicht weiter gemischt als noetig
+$rgb = static fn(string $hex): array => sscanf($hex, "#%02x%02x%02x");
+foreach (["#00c2a9", "#2793ff", "#ffc400", "#c1c1c1", "#ff0000", "#7fff00", "#ffffff", "#e91e63", "#1c1d22", "#5a5a5a"] as $color) {
+    foreach (["#ffffff", "#000000"] as $text) {
+        foreach ([0.0, DJS_THEME_SHINE] as $shine) {
+            $name    = "djs_theme_surface_color($color, $text" . ($shine ? ", Glanz" : "") . ")";
+            $surface = djs_theme_surface_color($color, $text, 4.5, $shine);
+            $light   = $text === "#ffffff";
+            // unguenstigster Teil der Flaeche: bei heller Schrift die aufgehellte Glanzkante
+            $worst   = $light && $shine ? djs_theme_mix($surface, "#ffffff", $shine) : $surface;
+            check("$name erreicht 4,5:1", djs_theme_contrast($text, $worst) >= 4.5, "$surface: " . round(djs_theme_contrast($text, $worst), 2) . ":1");
+            check("$name ist eine Hex-Farbe", preg_match('/^#[0-9a-f]{6}$/', $surface) === 1, $surface);
+            if ($surface === $color) {
+                continue; // reichte schon
+            }
+            // Farbton: Mischung zu Schwarz (helle Schrift) bzw. Weiss - ein Anteil t fuer alle Kanaele
+            $to = $light ? 0 : 255;
+            [$o, $s] = [$rgb($color), $rgb($surface)];
+            $k = array_search(max(array_map(static fn($a, $b) => abs($a - $b), $o, $s)), array_map(static fn($a, $b) => abs($a - $b), $o, $s), true);
+            $t = ($o[$k] - $s[$k]) / ($o[$k] - $to);
+            $same_hue = true;
+            foreach ([0, 1, 2] as $i) {
+                $same_hue = $same_hue && abs($o[$i] + ($to - $o[$i]) * $t - $s[$i]) <= 1;
+            }
+            check("$name behaelt den Farbton", $same_hue, "$color -> $surface");
+            // Etwas weniger gemischt reicht nicht mehr
+            $less       = djs_theme_mix($color, $light ? "#000000" : "#ffffff", max(0, $t - 0.02));
+            $less_worst = $light && $shine ? djs_theme_mix($less, "#ffffff", $shine) : $less;
+            check("$name nicht weiter als noetig", djs_theme_contrast($text, $less_worst) < 4.5, "$color -> $surface, mit 2 % weniger $less: " . round(djs_theme_contrast($text, $less_worst), 2) . ":1");
+        }
+    }
+}
+check("Flaeche, die schon reicht, bleibt", djs_theme_surface_color("#1c1d22") === "#1c1d22");
 
 echo $failed ? "\n$failed von " . ($failed + $passed) . " Pruefungen fehlgeschlagen.\n" : "Alle $passed Pruefungen bestanden.\n";
 exit($failed ? 1 : 0);

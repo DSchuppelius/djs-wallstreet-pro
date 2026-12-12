@@ -1353,7 +1353,7 @@
         width: 2.25rem;
         height: 2.25rem;
         border-radius: 4px;
-        background: var(--color-primary);
+        background: var(--primary-surface);
         box-shadow: inset 0 1.125rem 0 0 rgb(255 255 255 / 0.12);
         color: #fff;
     }
@@ -1633,7 +1633,7 @@
         width: 4.375rem;
         height: 2.5rem;
         border-radius: 0.25rem 0.25rem 0 0;
-        background-color: var(--link-color_reduced-70, color-mix(in oklab, var(--color-primary) 70%, #000));
+        background-color: var(--primary-surface-glass);
         color: #fff;
         font-size: 1.5rem;
         line-height: 1;
@@ -1655,7 +1655,7 @@
     }
 
     .page_scrollup:is(:hover, :focus-visible) {
-        background-color: var(--color-primary);
+        background-color: var(--primary-surface);
         color: #fff;
     }
 
