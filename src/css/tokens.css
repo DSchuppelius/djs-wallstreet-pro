@@ -109,6 +109,28 @@
     --table-row: rgb(42 44 51);
     --table-row-alt: rgb(61 63 71);
     --table-text: #e5e5e5;
+    /* Bausteine mit eigenem Aussehen je Schema (glass.css, sections.css). Im hellen Schema die Werte
+       des alten light.css. Die Seitennavigation legt --pager-idle-face ueber ihren Glanzverlauf:
+       dunkel durchsichtig, hell deckend. */
+    --pager-idle-face: transparent;
+    --pager-idle-edge: rgb(0 0 0 / 0.35);
+    --pager-idle-drop: inset 0 2.25rem 0 -1.2rem rgb(255 255 255 / 0.12), 0 6px 14px -8px rgb(0 0 0 / 0.8);
+    --pager-idle-text: #fff;
+    --pager-idle-text-shadow: 0 1px 1px #18191b;
+    --pager-gap-text: rgb(255 255 255 / 0.6);
+    --tag-fill: rgb(86 89 99);
+    --tag-text: #fff;
+    --team-media-border: 0.5em solid #2a2c33;
+    --team-media-ring: 0 0 0 3px #9da0aa;
+    --team-card-edge: #9da0aa;
+    --team-card-edge-hover: #e5e5e5;
+    --team-card-fill: transparent;
+    --team-card-text: #d6d6d9;
+    --team-card-social: #fff;
+    --team-role-hover: #ccc;
+    --tool-tab-idle: rgb(0 0 0 / 0.3);
+    --tool-tab-open: rgb(0 0 0 / 0.55);
+    --tool-group-fill: rgb(0 0 0 / 0.12);
     --bigborder: 16px;
     --radius-panel: var(--border-verysmallbase, 5px);
 
@@ -179,6 +201,25 @@
     --table-row: #fff;
     --table-row-alt: #f3f4f7;
     --table-text: #2a2c33;
+    --pager-idle-face: #fafafa;
+    --pager-idle-edge: #eaeaea;
+    --pager-idle-drop: 0 6px 14px -8px rgb(20 24 32 / 0.35);
+    --pager-idle-text: #545454;
+    --pager-idle-text-shadow: none;
+    --pager-gap-text: #545454;
+    --tag-fill: #e4e7ec;
+    --tag-text: #666666; /* bisher #727272: 3,9:1 */
+    --team-media-border: 3px solid #eaeaea;
+    --team-media-ring: 0 0 0 1px #d9d9d9;
+    --team-card-edge: #eaeaea;
+    --team-card-edge-hover: #00c2a9; /* ohne dicke Kante bisher mit tuerkisem Rand (light.css) */
+    --team-card-fill: #fafafa;
+    --team-card-text: #666666;
+    --team-card-social: #bdbec5;
+    --team-role-hover: #06443c;
+    --tool-tab-idle: rgb(0 0 0 / 0.05);
+    --tool-tab-open: rgb(0 0 0 / 0.1);
+    --tool-group-fill: rgb(0 0 0 / 0.03);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -230,6 +271,25 @@
         --table-row: rgb(42 44 51);
         --table-row-alt: rgb(61 63 71);
         --table-text: #e5e5e5;
+        --pager-idle-face: transparent;
+        --pager-idle-edge: rgb(0 0 0 / 0.35);
+        --pager-idle-drop: inset 0 2.25rem 0 -1.2rem rgb(255 255 255 / 0.12), 0 6px 14px -8px rgb(0 0 0 / 0.8);
+        --pager-idle-text: #fff;
+        --pager-idle-text-shadow: 0 1px 1px #18191b;
+        --pager-gap-text: rgb(255 255 255 / 0.6);
+        --tag-fill: rgb(86 89 99);
+        --tag-text: #fff;
+        --team-media-border: 0.5em solid #2a2c33;
+        --team-media-ring: 0 0 0 3px #9da0aa;
+        --team-card-edge: #9da0aa;
+        --team-card-edge-hover: #e5e5e5;
+        --team-card-fill: transparent;
+        --team-card-text: #d6d6d9;
+        --team-card-social: #fff;
+        --team-role-hover: #ccc;
+        --tool-tab-idle: rgb(0 0 0 / 0.3);
+        --tool-tab-open: rgb(0 0 0 / 0.55);
+        --tool-group-fill: rgb(0 0 0 / 0.12);
     }
 }
 

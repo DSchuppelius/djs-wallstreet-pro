@@ -35,7 +35,9 @@ Ein neues Element uebernimmt Aufbau, Masse und Animationszeiten des naechstliege
 
 **Schemata.** Es gibt ein dunkles (`wallstreet-dark`, der Standard-Look) und ein helles Schema (`wallstreet-light`). Der Customizer waehlt Dunkel, Hell oder Automatisch. Bei Dunkel und Hell steht `data-theme` am `<html>`; bei Automatisch fehlt es, und das Schema folgt der Einstellung des Betriebssystems.
 
-**Tokens statt Farbwerten.** Bausteine nehmen Farben aus Variablen, nie als festen Wert - jede Flaeche muss in beiden Schemata stimmen. Die Glas-Farben (`--glass-*`) und die uebrigen Schema-Farben stehen in `src/css/tokens.css`, je einmal fuer dunkel und hell. Die daisyUI-Farben der Schemata stehen in `src/css/theme.css`.
+**Tokens statt Farbwerten.** Bausteine nehmen Farben aus Variablen, nie als festen Wert - jede Flaeche muss in beiden Schemata stimmen. Die Glas-Farben (`--glass-*`) und die uebrigen Schema-Farben stehen in `src/css/tokens.css`: im dunklen Grundblock, im hellen Block und noch einmal im automatisch-dunklen Block, der bei Automatisch und dunklem System jeden hellen Wert auf den dunklen zuruecksetzt. Die daisyUI-Farben der Schemata stehen in `src/css/theme.css`.
+
+**Kein Baustein fragt nach dem Schema.** Sieht ein Baustein im hellen Schema anders aus (Seitennavigation, Schlagwort-Wolke, Team-Karte, Werkzeug-Uebersicht), bekommt er dafuer Tokens in allen drei Bloecken - keine Regel mit `[data-theme="wallstreet-light"]` davor. Die griffe bei Automatisch nie, weil `data-theme` dann fehlt, und mit `:root:not([data-theme])` auch bei dunklem System. `tests/color-schemes.test.mjs` prueft in `npm run check`, dass die drei Bloecke zusammenpassen (auch bei "Transparenz reduzieren") und dass ausser `tokens.css` und `theme.css` keine Datei nach `data-theme` oder `prefers-color-scheme` fragt.
 
 **Themefarbe.** Die Linkfarbe aus dem Customizer wird zu `--color-primary`. Dabei gilt:
 

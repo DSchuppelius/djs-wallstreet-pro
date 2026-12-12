@@ -995,14 +995,10 @@
         padding: 0;
         border: 0;
         background: none;
-        color: #fff;
+        color: var(--heading-title);
         font-size: var(--widget-font-size, 1.125rem);
         font-weight: var(--widget-font-weight, 600);
         line-height: 1.875rem;
-    }
-
-    [data-theme="wallstreet-light"] .has-frame .page-shell .sidebar-widget :is(.widget-title, .wp-block-search__label, :is(h2, h3).wp-block-heading) {
-        color: #2a2c33;
     }
 
     .has-frame .page-shell .sidebar-widget + .sidebar-widget {
@@ -1136,19 +1132,14 @@
         margin: 0 0.4375rem 0.625rem 0;
         padding: 0.4375rem 0.9375rem;
         border-radius: 0;
-        background: rgb(86 89 99);
-        color: #fff;
+        background: var(--tag-fill);
+        color: var(--tag-text);
         font-size: 0.8rem !important;
         line-height: 1.25rem;
     }
 
-    [data-theme="wallstreet-light"] .widget .tag-cloud-link {
-        background: #e4e7ec;
-        color: #666666; /* bisher #727272: 3,9:1 */
-    }
-
     /* wie bisher in beiden Schemata: beim Darueberfahren Themefarbe mit weisser Schrift */
-    [data-theme="wallstreet-light"] .widget .tag-cloud-link:is(:hover, :focus-visible) {
+    .widget .tag-cloud-link:is(:hover, :focus-visible) {
         background: var(--primary-surface);
         color: var(--color-primary-content);
     }
@@ -2611,6 +2602,7 @@
 
     .pagination .join > .join-item.btn {
         --page-edge: color-mix(in oklab, var(--primary-surface-shine) 80%, #000);
+        --page-gloss: linear-gradient(90deg, color-mix(in oklab, var(--page-edge) 45%, transparent), color-mix(in oklab, var(--primary-surface-shine) 55%, transparent) 55%, color-mix(in oklab, var(--page-edge) 50%, transparent));
         position: relative;
         min-width: 3.25rem;
         height: 2.5rem;
@@ -2619,7 +2611,7 @@
         border: 1px solid rgb(0 0 0 / 0.35);
         border-radius: var(--radius-field);
         background-color: var(--page-edge);
-        background-image: linear-gradient(90deg, color-mix(in oklab, var(--page-edge) 45%, transparent), color-mix(in oklab, var(--primary-surface-shine) 55%, transparent) 55%, color-mix(in oklab, var(--page-edge) 50%, transparent));
+        background-image: var(--page-gloss);
         background-size: auto;
         box-shadow:
             inset 0 2.25rem 0 -1.2rem rgb(255 255 255 / 0.12),
@@ -2651,19 +2643,15 @@
         font-weight: 600;
     }
 
-    /* Helles Schema wie bisher light.css: helle Kaestchen mit grauer Schrift, Themefarbe erst
-       beim Darueberfahren und fuer die aktuelle Seite */
-    [data-theme="wallstreet-light"] .pagination .join > a.join-item.btn:not(:hover, :focus-visible) {
-        border-color: #eaeaea;
-        background-color: #fafafa;
-        background-image: none;
-        box-shadow: 0 6px 14px -8px rgb(20 24 32 / 0.35);
-        color: #545454;
-        text-shadow: none;
-    }
-
-    [data-theme="wallstreet-light"] .pagination .join > .join-item.btn-disabled {
-        color: #545454;
+    /* Andere Seiten je Schema (--pager-idle-*, tokens.css): dunkel der Glanzknopf, hell wie bisher
+       light.css helle Kaestchen mit grauer Schrift - die Deckflaeche liegt dann ueber dem Verlauf.
+       Themefarbe in beiden beim Darueberfahren und fuer die aktuelle Seite. */
+    .pagination .join > a.join-item.btn:not(:hover, :focus-visible) {
+        border-color: var(--pager-idle-edge);
+        background-image: linear-gradient(var(--pager-idle-face), var(--pager-idle-face)), var(--page-gloss);
+        box-shadow: var(--pager-idle-drop);
+        color: var(--pager-idle-text);
+        text-shadow: var(--pager-idle-text-shadow);
     }
 
     .pagination .join > .join-item.btn-disabled {
@@ -2672,7 +2660,7 @@
         border-color: transparent;
         background: none;
         box-shadow: none;
-        color: rgb(255 255 255 / 0.6);
+        color: var(--pager-gap-text);
     }
 
     .pagination .join > .join-item.btn .material-icons {
@@ -3363,10 +3351,10 @@
         flex: none;
         width: 150px;
         height: 150px;
-        border: 0.5em solid #2a2c33;
+        border: var(--team-media-border);
         border-radius: 50%;
         background: var(--glass-tile);
-        box-shadow: 0 0 0 3px #9da0aa;
+        box-shadow: var(--team-media-ring);
         transition:
             transform 600ms ease-out,
             border 600ms ease-out,
@@ -3389,8 +3377,9 @@
         align-self: stretch;
         margin-top: -80px;
         padding: 127px 25px 15px;
-        border: 1px solid #9da0aa;
+        border: 1px solid var(--team-card-edge);
         border-radius: var(--radius-big);
+        background-color: var(--team-card-fill);
         box-shadow: rgb(0 0 0 / 0.35) 0 5px 15px;
         /* wie bisher eigenes Glas: die Karte hebt sich heller vom Rahmen ab (siehe unten: ohne
            Einblend-Animation, sonst sieht das Glas den Rahmen dahinter nicht) */
@@ -3401,7 +3390,7 @@
 
     /* Beim Ueberfahren wie bisher in Themefarbe (bisher dynamic.css, dunkel und hell) */
     .team-card--about:hover .team-card__body {
-        border-color: #e5e5e5;
+        border-color: var(--team-card-edge-hover);
         background-color: var(--primary-surface);
     }
 
@@ -3430,7 +3419,7 @@
         font-weight: 400;
         line-height: 25px;
         letter-spacing: normal;
-        color: #f5f5f5;
+        color: var(--card-title);
     }
 
     .team-card--about .team-card__role {
@@ -3448,7 +3437,7 @@
     }
 
     .team-card--about:hover .team-card__role {
-        color: #ccc;
+        color: var(--team-role-hover);
     }
 
     /* Trennlinie unter Name und Rolle (bisher desi-seperate, auch ohne Rolle) */
@@ -3465,10 +3454,11 @@
         margin: 0 0 10px;
         font-size: 0.9rem;
         line-height: 25px;
-        color: #d6d6d9;
+        color: var(--team-card-text);
     }
 
-    .team-card--about:hover .team-card__text {
+    /* Beim Ueberfahren steht die Karte in Themefarbe: Schrift und Symbole weiss */
+    .team-card--about:hover :is(.team-card__name, .team-card__text, .team-card__social .social-links__link) {
         color: #fff;
     }
 
@@ -3487,7 +3477,7 @@
         height: auto;
         padding: 1px;
         background: none;
-        color: #fff;
+        color: var(--team-card-social);
         line-height: 20px;
     }
 
@@ -3500,48 +3490,6 @@
     /* Symbole wie bisher 0.9em */
     .team-card--about .team-card__social .social-links__link > i {
         font-size: 0.9rem;
-    }
-
-    /* Helles Schema (bisher light.css): helle Karte, beim Ueberfahren in Themefarbe */
-    [data-theme="wallstreet-light"] .team-card--about .team-card__media {
-        border: 3px solid #eaeaea;
-        box-shadow: 0 0 0 1px #d9d9d9;
-    }
-
-    [data-theme="wallstreet-light"] .team-card--about:hover .team-card__media {
-        border-color: var(--color-primary);
-        box-shadow: 0 0 0 1px #e5e5e5;
-    }
-
-    [data-theme="wallstreet-light"] .team-card--about .team-card__body {
-        border: 1px solid #eaeaea;
-        background-color: #fafafa;
-    }
-
-    /* ohne dicke Kante bisher mit tuerkisem Rand (light.css) */
-    [data-theme="wallstreet-light"] .team-card--about:hover .team-card__body {
-        border-color: #00c2a9;
-        background-color: var(--primary-surface);
-    }
-
-    [data-theme="wallstreet-light"] .team-card--about .team-card__name {
-        color: #2a2c33;
-    }
-
-    [data-theme="wallstreet-light"] .team-card--about .team-card__text {
-        color: #666666;
-    }
-
-    [data-theme="wallstreet-light"] .team-card--about .team-card__social .social-links__link {
-        color: #bdbec5;
-    }
-
-    [data-theme="wallstreet-light"] .team-card--about:hover :is(.team-card__name, .team-card__text, .team-card__social .social-links__link) {
-        color: #fff;
-    }
-
-    [data-theme="wallstreet-light"] .team-card--about:hover .team-card__role {
-        color: #06443c;
     }
 
     /* Logos in Originalfarben */
