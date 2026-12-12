@@ -62,6 +62,14 @@ class theme_template_customizer extends DJS_Theme_Customizer {
                 "priority" => 100,
             ]);
         }
+        // Call-out-Bereich (About-Seite, Kundenstimmen, Leistungen): gehoert dem Theme, auch ohne
+        // das Post-Types-Plugin - es bot ihn bis 1.26.1 selbst an (functions.php: Theme-Support)
+        $wp_customize->add_section("callout_section", [
+            "title" => esc_html__("Call-to-Action area", "djs-wallstreet-pro"),
+            "panel" => "wallstreet_template",
+            "priority" => 110,
+        ]);
+
         //Blog template setting
         $wp_customize->add_section("blog_template_content_excerpt_setting", [
             "title" => esc_html__("Blog template data setting", "djs-wallstreet-pro"),
@@ -127,6 +135,8 @@ class theme_template_customizer extends DJS_Theme_Customizer {
             $this->customize_register_banner($wp_customize);
         }
 
+        $this->customize_register_callout($wp_customize);
+
         $this->customize_register_blog_template($wp_customize);
         $this->customize_register_blog_meta($wp_customize);
 
@@ -148,6 +158,44 @@ class theme_template_customizer extends DJS_Theme_Customizer {
                 "max" => "300",
             ],
             "priority" => 400,
+        ]);
+    }
+
+    private function customize_register_callout($wp_customize) {
+        $this->option($wp_customize, "call_out_area_enabled", [
+            "type" => "checkbox",
+            "label" => esc_html__("Enable Call-to-Action section", "djs-wallstreet-pro"),
+            "section" => "callout_section",
+        ]);
+
+        $this->option($wp_customize, "call_out_title", [
+            "type" => "text",
+            "label" => esc_html__("Title", "djs-wallstreet-pro"),
+            "section" => "callout_section",
+        ]);
+
+        $this->option($wp_customize, "call_out_text", [
+            "type" => "textarea",
+            "label" => esc_html__("Description", "djs-wallstreet-pro"),
+            "section" => "callout_section",
+        ]);
+
+        $this->option($wp_customize, "call_out_button_text", [
+            "type" => "text",
+            "label" => esc_html__("Button Text", "djs-wallstreet-pro"),
+            "section" => "callout_section",
+        ]);
+
+        $this->option($wp_customize, "call_out_button_link", [
+            "type" => "text",
+            "label" => esc_html__("Button Link", "djs-wallstreet-pro"),
+            "section" => "callout_section",
+        ], ["sanitize_callback" => "sanitize_url"]);
+
+        $this->option($wp_customize, "call_out_button_link_target", [
+            "type" => "checkbox",
+            "label" => esc_html__("Open link in new tab", "djs-wallstreet-pro"),
+            "section" => "callout_section",
         ]);
     }
 

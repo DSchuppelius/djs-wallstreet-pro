@@ -205,12 +205,16 @@ msgstr ""
 msgid "Button border-radius"
 msgstr ""
 
-#: functions/customizer/childs/customizer-blog.php
+#: functions/customizer/childs/customizer-blog.php functions/customizer/childs/customizer-template.php
 msgid "Button Link"
 msgstr ""
 
-#: functions/customizer/childs/customizer-blog.php
+#: functions/customizer/childs/customizer-blog.php functions/customizer/childs/customizer-template.php
 msgid "Button Text"
+msgstr ""
+
+#: functions/customizer/childs/customizer-template.php
+msgid "Call-to-Action area"
 msgstr ""
 
 #: functions/customizer/childs/customizer-typography.php
@@ -1006,7 +1010,7 @@ msgstr ""
 msgid "Oops! Page not found"
 msgstr ""
 
-#: functions/customizer/childs/customizer-blog.php functions/customizer/childs/customizer-social.php
+#: functions/customizer/childs/customizer-blog.php functions/customizer/childs/customizer-social.php functions/customizer/childs/customizer-template.php
 msgid "Open link in new tab"
 msgstr ""
 

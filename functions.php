@@ -175,6 +175,10 @@ function djs_wallstreet_setup() {
         'title-tag',
     ]);
 
+    // Den Call-out-Bereich bietet das Theme im Customizer selbst an (Template settings). Das
+    // Post-Types-Plugin meldet ihn ab 1.26.2 nur noch fuer Themes ohne diesen Support an.
+    add_theme_support('djs-wallstreet-pro-callout');
+
     add_theme_support('post-formats', [
         'aside',   // Kurzmitteilung
         'image',   // Bild

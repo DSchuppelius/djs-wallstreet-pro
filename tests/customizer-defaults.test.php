@@ -14,6 +14,8 @@
  *     nach djs_customizer_setup_defaults() ist es genau diese.
  *   - Schalter (checkbox) haben true/false als Vorgabe, Auswahlen (select, radio) eine ihrer Optionen.
  *   - Theme-Mods (Logo, verkleinerter Header) nehmen ihre Vorgabe aus djs_theme_mod_defaults().
+ *   - Den Call-out-Bereich meldet das Theme selbst an, auch ohne Post-Types-Plugin, und sagt es dem
+ *     Plugin per Theme-Support (sonst bietet das Plugin ihn an).
  *   - djs_customizer_apply_setup_defaults() mit den Setups der Plugins: Vorgabe des Setups, das den
  *     Schluessel fuehrt; gleiche Werte in zwei Setups; widerspruechliche Werte; ohne Setup.
  *   - Jede Typografie-Variable aus custom_style.php wird im CSS gelesen.
@@ -157,6 +159,15 @@ foreach ($wp_customize->settings as $id => $setting) {
 }
 check("Einstellungen des Themes gefunden", $optionen > 80, (string) $optionen);
 check("Theme-Mods angemeldet", count(array_intersect_key($wp_customize->settings, djs_theme_mod_defaults())) === count(djs_theme_mod_defaults()));
+
+// Call-out: Schluessel und Ausgabe gehoeren dem Theme - angemeldet auch ohne Post-Types-Plugin (das
+// dieser Test nicht laedt), im eigenen Abschnitt; der Theme-Support haelt das Plugin davon ab
+$callout = array_values(array_filter(array_keys($wp_customize->settings), static fn(string $id): bool => str_contains($id, "[call_out_")));
+check("Call-out vom Theme angemeldet", count($callout) === 6, implode(", ", $callout));
+foreach ($callout as $id) {
+    check("$id: im Abschnitt des Call-outs", ($wp_customize->controls[$id]["section"] ?? "") === "callout_section");
+}
+check("Theme-Support fuer den Call-out", str_contains(file_get_contents($wurzel . "/functions.php"), "add_theme_support('djs-wallstreet-pro-callout');"));
 
 // --- Setups der Plugins -----------------------------------------------------------------------
 class Fake_Setup {

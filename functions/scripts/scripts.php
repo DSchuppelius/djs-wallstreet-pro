@@ -211,7 +211,7 @@ function theme_scripts() {
     ]) . ";", "before");
 
     if (defined("DJS_POSTTYPE_PLUGIN")) {
-        require_once "custom_style_special.php";
+        require_once __DIR__ . "/custom_style_special.php";
     }
 }
 add_action("wp_enqueue_scripts", "theme_scripts");
