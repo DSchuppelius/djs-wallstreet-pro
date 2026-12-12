@@ -215,10 +215,12 @@ add_filter('djs_breadcrumb_trail', static function (array $trail): array {
             $label = esc_html(_x('New', 'newest tools', 'djs-wallstreet-pro')) . ' (' . esc_html(number_format_i18n(count(djs_tool_newest($kind)))) . ')';
             return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind)), 'url' => djs_tool_archive_url($kind)], ['label' => $label]];
         }
-        // Darstellung "hub", Startansicht: sie zeigt die Bereiche - Start > Toolbox > Bereiche (14) · Tools (882)
+        // Darstellung "hub", Startansicht: sie zeigt die Bereiche - Start > Toolbox > Bereiche (14) · Tools (882).
+        // Mit nur einem Bereich zeigt sie gleich dessen Tools - dann nur Start > Toolbox > Tools (12)
         if (djs_tool_style('overview') === 'hub') {
             $tools = djs_tools_of_kind(djs_tools_catalog(), $kind);
-            $label = esc_html__('Areas', 'djs-wallstreet-pro') . ' (' . esc_html(number_format_i18n(count(djs_tools_by_area($tools)))) . ') · '
+            $areas = count(djs_tools_by_area($tools));
+            $label = ($areas === 1 ? '' : esc_html__('Areas', 'djs-wallstreet-pro') . ' (' . esc_html(number_format_i18n($areas)) . ') · ')
                 . esc_html($kind === DJS_TOOL_KIND_DATA ? __('Tables', 'djs-wallstreet-pro') : __('Tools', 'djs-wallstreet-pro')) . ' (' . esc_html(number_format_i18n(count($tools))) . ')';
             return [$trail[0], ['label' => esc_html(djs_tool_overview_title($kind)), 'url' => djs_tool_archive_url($kind)], ['label' => $label]];
         }
