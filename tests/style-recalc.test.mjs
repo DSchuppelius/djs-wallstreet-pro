@@ -40,15 +40,18 @@ const pruefe = (bedingung, text) => bedingung || fehler.push(text);
 }
 
 // ---- 2. Gebautes Stylesheet: keine Selektoren, die die ganze Seite von fremden Klassen abhaengig machen ----
-// Geruest eines Selektors: :has(...) wird zur Marke, andere Klammerinhalte fallen weg
+// Geruest eines Selektors: :has(...) wird zur Marke - auch wenn es in :is() oder :where() steckt -,
+// andere Klammerinhalte fallen weg
 const geruest = (selektor) => {
     let text = selektor;
     for (let vorher = ""; vorher !== text; ) {
         vorher = text;
-        text = text.replace(/:has\([^()]*\)/g, ":HAS").replace(/\((?:[^()]*)\)/g, "");
+        text = text.replace(/:has\([^()]*\)/g, ":HAS").replace(/\(([^()]*)\)/g, (klammer, inhalt) => (inhalt.includes(":HAS") ? ":HAS" : ""));
     }
     return text;
 };
+const hinterHas = (selektor) => /:HAS.*(?:>|\s)\s*\*(?::{1,2}[\w-]+)*$/.test(geruest(selektor));
+pruefe(hinterHas(".menu>li:is(.active,:has(>a:focus-visible))>.row>*") && !hinterHas(".menu>li:is(.active,:has(>a:focus-visible))>.row>:where(a,button)") && !hinterHas(".a:has(.b)+*"), 'Pruefung auf "*" hinter :has() greift nicht');
 for (const datei of ["assets/dist/theme.css", "assets/dist/editor.css"]) {
     const css = lies(datei);
     const alle = [...css.matchAll(/([^{}@;]+)\{/g)].flatMap((treffer) => selektoren(treffer[1]));
@@ -60,7 +63,7 @@ for (const datei of ["assets/dist/theme.css", "assets/dist/editor.css"]) {
     const hasGeschwister = alle.filter((selektor) => /:has\(\s*[~+]\s*\[class/.test(selektor));
     pruefe(hasGeschwister.length === 0, datei + ': ":has(~ [class...])" kostet bei jedem Klassenwechsel: ' + hasGeschwister.join(" | ").slice(0, 300));
     // c) "*" als Ziel hinter einem :has(): jedes Element der Seite haengt an der Regel
-    const hasStern = alle.filter((selektor) => /:HAS.*(?:>|\s)\s*\*(?::{1,2}[\w-]+)*$/.test(geruest(selektor)));
+    const hasStern = alle.filter(hinterHas);
     pruefe(hasStern.length === 0, datei + ': "*" hinter :has() - Kinder beim Namen nennen: ' + hasStern.join(" | ").slice(0, 300));
 }
 pruefe(lies("assets/dist/theme.css").includes(".dropdown>.dropdown-content:focus{"), "theme.css: Ersatz fuer die Dropdown-Regel von daisyUI fehlt");
