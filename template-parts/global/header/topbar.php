@@ -13,7 +13,7 @@ defined("ABSPATH") || exit;
 
 $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
 $show_social   = (bool) $current_setup->get("header_social_media_enabled");
-$show_contact  = $current_setup->get("contact_header_settings") == "on";
+$show_contact  = (bool) $current_setup->get("contact_header_settings");
 
 if (!$show_social && !$show_contact) {
     return;

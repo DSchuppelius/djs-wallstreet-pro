@@ -3436,10 +3436,6 @@
         transition: color 0.4s ease;
     }
 
-    .team-card--about:hover .team-card__role {
-        color: var(--team-role-hover);
-    }
-
     /* Trennlinie unter Name und Rolle (bisher desi-seperate, auch ohne Rolle) */
     .team-card--about .team-card__body::before {
         content: "";
@@ -3457,9 +3453,10 @@
         color: var(--team-card-text);
     }
 
-    /* Beim Ueberfahren steht die Karte in Themefarbe: Schrift und Symbole weiss */
-    .team-card--about:hover :is(.team-card__name, .team-card__text, .team-card__social .social-links__link) {
-        color: #fff;
+    /* Beim Ueberfahren steht die Karte auf --primary-surface: Schrift und Symbole in der Schrift der
+       Themefarbe, die dort 4,5:1 erreicht (bisher fest weiss, die Rolle #ccc bzw. #06443c: unter 3:1) */
+    .team-card--about:hover :is(.team-card__name, .team-card__role, .team-card__text, .team-card__social .social-links__link) {
+        color: var(--color-primary-content);
     }
 
     /* Symbolabstand wie bisher (10px Rand plus Wortabstand), die Reihe aber mittig */

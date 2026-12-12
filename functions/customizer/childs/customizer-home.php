@@ -78,7 +78,7 @@ class theme_home_customizer extends DJS_Theme_Customizer {
         );
 
         // Meta-Beschreibung der Startseite (Kernbereich "Homepage-Einstellungen")
-        $this->option($wp_customize, "home_meta_description", "", [
+        $this->option($wp_customize, "home_meta_description", [
             "label" => esc_html__("Meta description of the home page", "djs-wallstreet-pro"),
             "description" => esc_html__("Shown by search engines below the title, up to 155 characters. Empty: site title and tagline.", "djs-wallstreet-pro"),
             "section" => "static_front_page",
@@ -86,7 +86,7 @@ class theme_home_customizer extends DJS_Theme_Customizer {
         ], ["sanitize_callback" => "sanitize_textarea_field"]);
 
         // Seite, deren Inhalt der Startseiten-Abschnitt "content" ausgibt (Reihenfolge: Layout-Manager)
-        $this->option($wp_customize, "home_content_page", 0, [
+        $this->option($wp_customize, "home_content_page", [
             "label" => esc_html__("Page for the content section", "djs-wallstreet-pro"),
             "description" => esc_html__("The content of this page is shown in the home page section named content. Enable and position the section in the theme layout manager.", "djs-wallstreet-pro"),
             "section" => "static_front_page",
@@ -94,7 +94,7 @@ class theme_home_customizer extends DJS_Theme_Customizer {
             "allow_addition" => true,
         ], ["sanitize_callback" => "absint"]);
 
-        $this->option($wp_customize, "home_blog_same_height", false, [
+        $this->option($wp_customize, "home_blog_same_height", [
             "label" => esc_html__("Same height for home blogview", "djs-wallstreet-pro"),
             "section" => "custom_css",
             "type" => "checkbox",
@@ -102,28 +102,28 @@ class theme_home_customizer extends DJS_Theme_Customizer {
         ]);
 
         //Text logo
-        $this->option($wp_customize, "contact_header_settings", true, [
+        $this->option($wp_customize, "contact_header_settings", [
             "type" => "checkbox",
             "label" => esc_html__("Enable/Disable contact header", "djs-wallstreet-pro"),
             "section" => "header_contact",
             "priority" => 500,
         ]);
 
-        $this->option($wp_customize, "contact_header_contact_settings", "+49-123-456-78-901", [
+        $this->option($wp_customize, "contact_header_contact_settings", [
             "type" => "text",
             "label" => esc_html__("Header contact info", "djs-wallstreet-pro"),
             "section" => "header_contact",
             "priority" => 500,
         ]);
 
-        $this->option($wp_customize, "contact_header_email_settings", "info@schuppelius.org", [
+        $this->option($wp_customize, "contact_header_email_settings", [
             "type" => "text",
             "label" => esc_html__("Header email info", "djs-wallstreet-pro"),
             "section" => "header_contact",
             "priority" => 500,
         ]);
 
-        $this->option($wp_customize, "header_presets_stlyle", 1, [
+        $this->option($wp_customize, "header_presets_stlyle", [
             "type" => "select",
             "label" => esc_html__("Select header preset style", "djs-wallstreet-pro"),
             "section" => "header_presets",
@@ -138,7 +138,7 @@ class theme_home_customizer extends DJS_Theme_Customizer {
         ]);
 
         //Search Enable Search button
-        $this->option($wp_customize, "enable_search_btn", true, [
+        $this->option($wp_customize, "enable_search_btn", [
             "type" => "checkbox",
             "label" => esc_html__("Enable/Disable Search Icon", "djs-wallstreet-pro"),
             "section" => "header_presets",
@@ -146,7 +146,7 @@ class theme_home_customizer extends DJS_Theme_Customizer {
         ]);
 
         //SEARCH EFFECT OR STYLES
-        $this->option($wp_customize, "search_effect_style_setting", "toogle", [
+        $this->option($wp_customize, "search_effect_style_setting", [
             "label" => esc_html__("Choose Position", "djs-wallstreet-pro"),
             "section" => "header_presets",
             "type" => "select",

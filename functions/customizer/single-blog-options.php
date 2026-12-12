@@ -15,13 +15,14 @@ function wallstreet_single_blog_customizer( $wp_customize ) {
     // esc_html__( $label, ... ) mit einer Variablen als Text-Argument - der
     // String-Extraktor findet solche Stellen nicht, die Labels landeten also nie
     // in der .pot-Datei und blieben in jeder Sprache englisch.
+    // Bezeichnung, kleinster und groesster Wert, Position; die Vorgaben stehen in djs_theme_mod_defaults()
     $controls = [
-        'wallstreet_logo_length'         => [ esc_html__( 'Logo Width', 'djs-wallstreet-pro' ),         156, 0, 500,  50 ],
-        'wallstreet_logo_position'       => [ esc_html__( 'Logo Position', 'djs-wallstreet-pro' ),       0, -100, 100, 51 ],
-        'wallstreet_fixed_logo_length'   => [ esc_html__( 'Fixed Logo Width', 'djs-wallstreet-pro' ),   94, 0, 500,  60 ],
-        'wallstreet_fixed_logo_position' => [ esc_html__( 'Fixed Logo Position', 'djs-wallstreet-pro' ), 0, -100, 100, 61 ],
+        'wallstreet_logo_length'         => [ esc_html__( 'Logo Width', 'djs-wallstreet-pro' ),          0, 500,  50 ],
+        'wallstreet_logo_position'       => [ esc_html__( 'Logo Position', 'djs-wallstreet-pro' ),       -100, 100, 51 ],
+        'wallstreet_fixed_logo_length'   => [ esc_html__( 'Fixed Logo Width', 'djs-wallstreet-pro' ),    0, 500,  60 ],
+        'wallstreet_fixed_logo_position' => [ esc_html__( 'Fixed Logo Position', 'djs-wallstreet-pro' ), -100, 100, 61 ],
         // Gilt nur mit dem Schalter darunter (wallstreet_fixed_header_own_height)
-        'wallstreet_fixed_header_height' => [ esc_html__( 'Fixed Header Height', 'djs-wallstreet-pro' ), 60, 30, 200, 63 ],
+        'wallstreet_fixed_header_height' => [ esc_html__( 'Fixed Header Height', 'djs-wallstreet-pro' ), 30, 200, 63 ],
     ];
 
     /*
@@ -32,7 +33,7 @@ function wallstreet_single_blog_customizer( $wp_customize ) {
     $wp_customize->add_setting(
         'wallstreet_fixed_header_own_height',
         [
-            'default'           => false,
+            'default'           => djs_theme_mod_defaults()['wallstreet_fixed_header_own_height'],
             'sanitize_callback' => static fn( $v ) => (bool) $v,
         ]
     );
@@ -48,12 +49,12 @@ function wallstreet_single_blog_customizer( $wp_customize ) {
     );
 
     foreach ( $controls as $id => $c ) {
-        [ $label, $default, $min, $max, $priority ] = $c;
+        [ $label, $min, $max, $priority ] = $c;
 
         $wp_customize->add_setting(
             $id,
             [
-                'default'   => $default,
+                'default'   => djs_theme_mod_defaults()[ $id ],
                 'transport' => 'postMessage',
                 'sanitize_callback' => function ( $v ) use ( $min, $max ) {
                     $v = intval( $v );

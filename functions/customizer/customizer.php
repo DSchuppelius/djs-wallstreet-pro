@@ -46,16 +46,16 @@ if (!class_exists('DJS_Theme_Customizer')) {
     abstract class DJS_Theme_Customizer extends Theme_Customizer {
         /**
          * Eine Theme-Option anmelden: Einstellung in wallstreet_pro_options[$key] plus ihr Bedienelement.
+         * Die Vorgabe steht nur im Setup (theme_setup_data.php) - djs_customizer_setup_defaults() unten
+         * traegt sie ein.
          *
-         * @param mixed $default Standardwert
          * @param array $control Argumente fuer add_control() (label, section, type ...)
          * @param array $setting Abweichungen von den Vorgaben der Einstellung (sanitize_callback, capability ...)
          */
-        protected function option($wp_customize, string $key, $default, array $control, array $setting = []): void {
+        protected function option($wp_customize, string $key, array $control, array $setting = []): void {
             $id = $this->theme_options_name . "[" . $key . "]";
 
             $wp_customize->add_setting($id, $setting + [
-                "default" => $default,
                 "capability" => "edit_theme_options",
                 "sanitize_callback" => "sanitize_text_field",
                 "type" => "option",
@@ -78,3 +78,65 @@ function djs_register_customizer(string $class): void {
     $registered[$class] = new $class();
     $registered[$class]->register();
 }
+
+/**
+ * Setups von Theme und DJS-Plugins, die Vorgaben fuer wallstreet_pro_options fuehren.
+ */
+function djs_customizer_setups(): array {
+    $setups = [];
+    foreach (["DJS_Wallstreet_Pro_Theme_Setup", "PostTypes_Plugin_Setup", "Extensions_Plugin_Setup", "AangularJS_Plugin_Setup"] as $class) {
+        if (class_exists($class)) {
+            $setups[$class] = $class::instance();
+        }
+    }
+    return $setups;
+}
+
+/**
+ * Traegt jeder Einstellung in wallstreet_pro_options die Vorgabe des Setups ein, das ihren Schluessel
+ * fuehrt - der Wert, den die Website zeigt, solange nichts gespeichert ist. Gilt auch fuer die
+ * Einstellungen der Plugins. Vorher brachte jede Anmeldung eine eigene Vorgabe mit, und der Customizer
+ * zeigte oft etwas anderes als die Website (13 statt 16px Schrift, eine feste Skin, eine
+ * E-Mail-Adresse als Vorgabe eines Schalters).
+ *
+ * Einstellungen ohne Setup-Schluessel (Hilfen nur fuer den Customizer) bleiben, wie sie sind. Fuehren
+ * mehrere Setups einen Schluessel mit verschiedenen Werten, bleibt er ebenfalls und kommt zurueck.
+ *
+ * @param WP_Customize_Manager $wp_customize
+ * @param object[] $setups Setups wie djs_customizer_setups(); die Vorgabe liefern __isset/__get (mit Uebersetzung)
+ * @return string[] Schluessel mit widerspruechlichen Vorgaben
+ */
+function djs_customizer_apply_setup_defaults($wp_customize, array $setups, string $option = "wallstreet_pro_options"): array {
+    $conflicts = [];
+    foreach ($wp_customize->settings() as $id => $setting) {
+        if (!preg_match('/^' . preg_quote($option, '/') . '\[([^\[\]]+)\]$/', $id, $match)) {
+            continue;
+        }
+        $key = $match[1];
+        $values = [];
+        foreach ($setups as $setup) {
+            if (isset($setup->$key)) {
+                $values[] = $setup->$key;
+            }
+        }
+        if (!$values) {
+            continue;
+        }
+        if (count(array_unique(array_map("serialize", $values))) > 1) {
+            $conflicts[] = $key;
+            continue;
+        }
+        $setting->default = $values[0];
+    }
+    return $conflicts;
+}
+
+/**
+ * Nach allen Anmeldungen von Theme und Plugins (die liegen auf Prioritaet 10).
+ */
+function djs_customizer_setup_defaults($wp_customize): void {
+    foreach (djs_customizer_apply_setup_defaults($wp_customize, djs_customizer_setups()) as $key) {
+        _doing_it_wrong(__FUNCTION__, esc_html(sprintf("wallstreet_pro_options[%s]: Setups mit verschiedenen Vorgaben", $key)), "3.48.2");
+    }
+}
+add_action("customize_register", "djs_customizer_setup_defaults", 1000);

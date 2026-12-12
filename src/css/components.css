@@ -1474,24 +1474,25 @@
     .callout__title {
         margin: 0;
         color: inherit;
-        font-size: var(--callout-title-size, clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem));
-        font-weight: var(--callout-title-weight, 700);
-        font-style: var(--callout-title-style, normal);
+        font-size: var(--callout-title-font-size, clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem));
+        font-weight: var(--callout-title-font-weight, 700);
+        font-style: var(--callout-title-font-style, normal);
     }
 
     .callout__desc {
         margin: 0.625rem 0 0;
-        font-size: var(--callout-desc-size, 1.0625rem);
-        font-weight: var(--callout-desc-weight, 400);
-        font-style: var(--callout-desc-style, normal);
+        font-size: var(--callout-desc-font-size, 1.0625rem);
+        font-weight: var(--callout-desc-font-weight, 400);
+        font-style: var(--callout-desc-font-style, normal);
         opacity: 0.9;
     }
 
     .callout__button {
         --btn-color: var(--color-primary-content);
         --btn-fg: var(--color-primary);
-        font-size: var(--callout-link-size, 1.0625rem);
-        font-weight: var(--callout-link-weight, 600);
+        font-size: var(--callout-link-font-size, 1.0625rem);
+        font-weight: var(--callout-link-font-weight, 600);
+        font-style: var(--callout-link-font-style, normal);
     }
 
     /* ---------------------------------------------------------------- */

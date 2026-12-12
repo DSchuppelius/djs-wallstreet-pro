@@ -19,7 +19,7 @@ $title  = (string) $current_setup->get("call_out_title");
 $text   = (string) $current_setup->get("call_out_text");
 $button = (string) $current_setup->get("call_out_button_text");
 $link   = (string) $current_setup->get("call_out_button_link");
-$newtab = $current_setup->get("call_out_button_link_target") == "on"; ?>
+$newtab = (bool) $current_setup->get("call_out_button_link_target"); ?>
 
 <section class="callout callout-section site-wrap reveal">
     <div class="callout__inner">

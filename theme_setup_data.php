@@ -116,31 +116,31 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             "call_out_text" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec eros elit, pretium et adipiscing vel, consectetur adipiscing elit.",
             "call_out_button_text" => "See All Features",
             "call_out_button_link" => "#",
-            "call_out_button_link_target" => "on",
+            "call_out_button_link_target" => true,
 
             "home_blog_same_height" => false,
 
             // Contact page settings
-            "contact_header_settings" => "on",
-            "contact_google_map_enabled" => "on",
+            "contact_header_settings" => true,
+            "contact_google_map_enabled" => true,
             "contact_google_map_title" => "Location map",
             "contact_google_map_url" => "https://maps.google.co.in/maps?f=q&amp;source=s_q&amp;hl=en&amp;geocode=&amp;q=Kota+Industrial+Area,+Kota,+Rajasthan&amp;aq=2&amp;oq=kota+&amp;sll=25.003049,76.117499&amp;sspn=0.020225,0.042014&amp;t=h&amp;ie=UTF8&amp;hq=&amp;hnear=Kota+Industrial+Area,+Kota,+Rajasthan&amp;z=13&amp;ll=25.142832,75.879538",
 
             "contact_header_contact_settings" => "+49-123-456-78-901",
             "contact_header_email_settings" => "info@schuppelius.org",
-            "contact_address_settings" => "on",
+            "contact_address_settings" => true,
             "contact_address_icon" => "fa-map-marker",
             "contact_address_title" => "Address",
             "contact_address_designation_one" => "Hoffman Parkway, P.O. Box 353",
             "contact_address_designation_two" => "Mountain View. USA",
 
-            "contact_phone_settings" => "on",
+            "contact_phone_settings" => true,
             "contact_phone_icon" => "fa-phone",
             "contact_phone_title" => "Phone",
             "contact_phone_number_one" => "1-800-123-789",
             "contact_phone_number_two" => "1-800-123-789",
 
-            "contact_email_settings" => "on",
+            "contact_email_settings" => true,
             "contact_email_icon" => "fa-inbox",
             "contact_email_title" => "Email",
             "contact_email_number_one" => "info@schuppelius.org",
@@ -185,51 +185,48 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
 
             // General typography
             "general_typography_fontsize" => "16",
-            "general_typography_fontfamily" => "SiteFontRegular",
-            "general_typography_fontstyle" => "",
+            "general_typography_fontfamily" => "400",
+            "general_typography_fontstyle" => "normal",
 
             // Menu title
             "menu_title_fontsize" => "16",
-            "menu_title_fontfamily" => "SiteFontRegular",
-            "menu_title_fontstyle" => "",
+            "menu_title_fontfamily" => "400",
+            "menu_title_fontstyle" => "normal",
 
             // Post title
             "post_title_fontsize" => "40",
-            "post_title_fontfamily" => "SiteFontLight",
-            "post_title_fontstyle" => "",
+            "post_title_fontfamily" => "300",
+            "post_title_fontstyle" => "normal",
 
             // Service  title
             "service_title_fontsize" => "24",
-            "service_title_fontfamily" => "SiteFontRegular",
-            "service_title_fontstyle" => "",
+            "service_title_fontfamily" => "400",
+            "service_title_fontstyle" => "normal",
 
             // Potfolio  title Widget Heading Title
             "portfolio_title_fontsize" => "18",
-            "portfolio_title_fontfamily" => "SiteFontMedium",
-            "portfolio_title_fontstyle" => "",
+            "portfolio_title_fontfamily" => "500",
+            "portfolio_title_fontstyle" => "normal",
 
             // Widget Heading Title
             "widget_title_fontsize" => "24",
-            "widget_title_fontfamily" => "SiteFontRegular",
-            "widget_title_fontstyle" => "",
+            "widget_title_fontfamily" => "400",
+            "widget_title_fontstyle" => "normal",
 
             // Call out area Title
             "calloutarea_title_fontsize" => "24",
-            "calloutarea_title_fontfamily" => "SiteFontLight",
-            "calloutarea_title_fontstyle" => "",
+            "calloutarea_title_fontfamily" => "300",
+            "calloutarea_title_fontstyle" => "normal",
 
             // Call out area descritpion
             "calloutarea_description_fontsize" => "15",
-            "calloutarea_description_fontfamily" => "SiteFontRegular",
-            "calloutarea_description_fontstyle" => "",
+            "calloutarea_description_fontfamily" => "400",
+            "calloutarea_description_fontstyle" => "normal",
 
             // Call out area purches button
             "calloutarea_purches_fontsize" => "18",
-            "calloutarea_purches_fontfamily" => "SiteFontRegular",
-            "calloutarea_purches_fontstyle" => "",
-
-            // Front page
-            "front_page_data" => "blog",
+            "calloutarea_purches_fontfamily" => "400",
+            "calloutarea_purches_fontstyle" => "normal",
 
             // Spenden-Abschnitt (functions/theme/support.php)
             "support_enabled" => false,

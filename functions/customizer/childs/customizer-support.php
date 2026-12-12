@@ -27,32 +27,32 @@ class theme_support_customizer extends DJS_Theme_Customizer {
     public function customize_register_settings_and_controls($wp_customize) {
         $section = "support_section_settings";
 
-        $this->option($wp_customize, "support_enabled", false, [
+        $this->option($wp_customize, "support_enabled", [
             "label" => esc_html__("Enable the support section", "djs-wallstreet-pro"),
             "section" => $section,
             "type" => "checkbox",
         ]);
 
-        $this->option($wp_customize, "support_on_tools", true, [
+        $this->option($wp_customize, "support_on_tools", [
             "label" => esc_html__("Show below every single tool", "djs-wallstreet-pro"),
             "section" => $section,
             "type" => "checkbox",
         ]);
 
-        $this->option($wp_customize, "support_on_posts", false, [
+        $this->option($wp_customize, "support_on_posts", [
             "label" => esc_html__("Show below every single post", "djs-wallstreet-pro"),
             "section" => $section,
             "type" => "checkbox",
         ]);
 
-        $this->option($wp_customize, "support_title", "", [
+        $this->option($wp_customize, "support_title", [
             "label" => esc_html__("Title", "djs-wallstreet-pro"),
             "description" => esc_html__("Empty: \"Support\".", "djs-wallstreet-pro"),
             "section" => $section,
             "type" => "text",
         ]);
 
-        $this->option($wp_customize, "support_text", "", [
+        $this->option($wp_customize, "support_text", [
             "label" => esc_html__("Text", "djs-wallstreet-pro"),
             "description" => esc_html__("Empty: a default sentence.", "djs-wallstreet-pro"),
             "section" => $section,
@@ -60,14 +60,14 @@ class theme_support_customizer extends DJS_Theme_Customizer {
         ], ["sanitize_callback" => "wp_kses_post"]);
 
         foreach ([1, 2, 3] as $n) {
-            $this->option($wp_customize, "support_link{$n}_label", "", [
+            $this->option($wp_customize, "support_link{$n}_label", [
                 /* translators: %d: number of the button (1-3) */
                 "label" => sprintf(esc_html__("Button %d: label", "djs-wallstreet-pro"), $n),
                 "section" => $section,
                 "type" => "text",
             ]);
 
-            $this->option($wp_customize, "support_link{$n}_url", "", [
+            $this->option($wp_customize, "support_link{$n}_url", [
                 /* translators: %d: number of the button (1-3) */
                 "label" => sprintf(esc_html__("Button %d: address", "djs-wallstreet-pro"), $n),
                 "description" => $n === 1 ? esc_html__("A plain link, e.g. https://www.paypal.com/donate/?hosted_button_id=... - no script of the payment provider is loaded.", "djs-wallstreet-pro") : "",

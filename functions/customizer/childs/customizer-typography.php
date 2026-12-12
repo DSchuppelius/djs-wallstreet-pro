@@ -136,8 +136,8 @@ class plugin_theme_typography_customizer extends DJS_Theme_Customizer {
     /**
      * Schriftgroesse, -schnitt und -stil eines Bereichs: Optionen <prefix>_fontsize / _fontfamily / _fontstyle.
      */
-    private function font_options($wp_customize, string $prefix, string $section, int $size, string $family = "SiteFontRegular"): void {
-        $this->option($wp_customize, $prefix . "_fontsize", $size, [
+    private function font_options($wp_customize, string $prefix, string $section): void {
+        $this->option($wp_customize, $prefix . "_fontsize", [
             "label" => esc_html__("Font size", "djs-wallstreet-pro"),
             "section" => $section,
             "type" => "select",
@@ -145,14 +145,14 @@ class plugin_theme_typography_customizer extends DJS_Theme_Customizer {
             "description" => esc_html__("Pixels", "djs-wallstreet-pro"),
         ]);
 
-        $this->option($wp_customize, $prefix . "_fontfamily", $family, [
+        $this->option($wp_customize, $prefix . "_fontfamily", [
             "label" => esc_html__("Font family", "djs-wallstreet-pro"),
             "section" => $section,
             "type" => "select",
             "choices" => $this->font_family,
         ]);
 
-        $this->option($wp_customize, $prefix . "_fontstyle", "", [
+        $this->option($wp_customize, $prefix . "_fontstyle", [
             "label" => esc_html__("Font style", "djs-wallstreet-pro"),
             "section" => $section,
             "type" => "select",
@@ -161,20 +161,20 @@ class plugin_theme_typography_customizer extends DJS_Theme_Customizer {
     }
 
     private function customize_register_normal($wp_customize) {
-        $this->option($wp_customize, "enable_custom_typography", false, [
+        $this->option($wp_customize, "enable_custom_typography", [
             "label" => esc_html__("Enable custom typography", "djs-wallstreet-pro"),
             "section" => "wallstreet_typography_section",
             "type" => "checkbox",
         ]);
 
-        $this->option($wp_customize, "google_font", "El Messiri", [
+        $this->option($wp_customize, "google_font", [
             "label" => esc_html__("Name of GoogleFont", "djs-wallstreet-pro"),
             "section" => "wallstreet_typography_section",
             "type" => "text",
             "priority" => 100,
         ]);
 
-        $this->option($wp_customize, "local_font_style", "roboto", [
+        $this->option($wp_customize, "local_font_style", [
             "label" => esc_html__("Font style", "djs-wallstreet-pro"),
             "section" => "wallstreet_localfont_section",
             "type" => "select",
@@ -191,24 +191,24 @@ class plugin_theme_typography_customizer extends DJS_Theme_Customizer {
             ],
         ]);
 
-        $this->option($wp_customize, "remove_googlefonts", false, [
+        $this->option($wp_customize, "remove_googlefonts", [
             "label" => esc_html__("Remove GoogleFonts (Works only, if custom typography is disabled)", "djs-wallstreet-pro"),
             "section" => "wallstreet_localfont_section",
             "type" => "checkbox",
         ]);
 
-        $this->font_options($wp_customize, "general_typography", "wallstreet_general_typography", 13, "Helvetica Neue,Helvetica,Arial,sans-serif");
-        $this->font_options($wp_customize, "menu_title", "wallstreet_menus_typography", 18);
-        $this->font_options($wp_customize, "post_title", "wallstreet_post_page_title_typography", 26);
-        $this->font_options($wp_customize, "widget_title", "wallstreet_widget_title_typography", 24);
-        $this->font_options($wp_customize, "calloutarea_title", "wallstreet_site_intro_typography", 34);
-        $this->font_options($wp_customize, "calloutarea_description", "wallstreet_callout_desc_typography", 15);
-        $this->font_options($wp_customize, "calloutarea_purches", "wallstreet_callout_button_typography", 16);
+        $this->font_options($wp_customize, "general_typography", "wallstreet_general_typography");
+        $this->font_options($wp_customize, "menu_title", "wallstreet_menus_typography");
+        $this->font_options($wp_customize, "post_title", "wallstreet_post_page_title_typography");
+        $this->font_options($wp_customize, "widget_title", "wallstreet_widget_title_typography");
+        $this->font_options($wp_customize, "calloutarea_title", "wallstreet_site_intro_typography");
+        $this->font_options($wp_customize, "calloutarea_description", "wallstreet_callout_desc_typography");
+        $this->font_options($wp_customize, "calloutarea_purches", "wallstreet_callout_button_typography");
     }
 
     private function customize_register_special($wp_customize) {
-        $this->font_options($wp_customize, "service_title", "service_typography", 26);
-        $this->font_options($wp_customize, "portfolio_title", "portfolio_typography", 20);
+        $this->font_options($wp_customize, "service_title", "service_typography");
+        $this->font_options($wp_customize, "portfolio_title", "portfolio_typography");
     }
 }
 

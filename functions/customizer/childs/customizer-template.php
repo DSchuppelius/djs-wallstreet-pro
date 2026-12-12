@@ -138,7 +138,7 @@ class theme_template_customizer extends DJS_Theme_Customizer {
     }
 
     private function customize_register_banner($wp_customize) {
-        $this->option($wp_customize, "slideroundcorner", 100, [
+        $this->option($wp_customize, "slideroundcorner", [
             "label" => esc_html__("Round Corner Value", "djs-wallstreet-pro"),
             "section" => "header_image",
             "type" => "number",
@@ -153,25 +153,25 @@ class theme_template_customizer extends DJS_Theme_Customizer {
 
     private function customize_register_heading($wp_customize) {
         // About us page Heading
-        $this->option($wp_customize, "about_team_section_show_hide", true, [
+        $this->option($wp_customize, "about_team_section_show_hide", [
             "type" => "checkbox",
             "label" => esc_html__("Enable team section", "djs-wallstreet-pro"),
             "section" => "section_heading",
         ]);
 
-        $this->option($wp_customize, "about_team_title", esc_html__("Our great team", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "about_team_title", [
             "type" => "text",
             "label" => esc_html__("Title", "djs-wallstreet-pro"),
             "section" => "section_heading",
         ]);
 
-        $this->option($wp_customize, "about_team_description", esc_html__("We offer great services to our clients", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "about_team_description", [
             "type" => "textarea",
             "label" => esc_html__("Description", "djs-wallstreet-pro"),
             "section" => "section_heading",
         ]);
 
-        $this->option($wp_customize, "about_callout_section_show_hide", true, [
+        $this->option($wp_customize, "about_callout_section_show_hide", [
             "type" => "checkbox",
             "label" => esc_html__("Enable Call-to-Action section", "djs-wallstreet-pro"),
             "section" => "section_heading",
@@ -180,21 +180,21 @@ class theme_template_customizer extends DJS_Theme_Customizer {
 
     private function customize_register_team($wp_customize) {
         // Enable Team section
-        $this->option($wp_customize, "team_template_team_section_show_hide", true, [
+        $this->option($wp_customize, "team_template_team_section_show_hide", [
             "type" => "checkbox",
             "label" => esc_html__("Enable team section", "djs-wallstreet-pro"),
             "section" => "team_page_template",
         ]);
 
         //Enable Feature section
-        $this->option($wp_customize, "team_template_feature_section_show_hide", true, [
+        $this->option($wp_customize, "team_template_feature_section_show_hide", [
             "type" => "checkbox",
             "label" => esc_html__("Enable feature section", "djs-wallstreet-pro"),
             "section" => "team_page_template",
         ]);
 
         //Enable Client Section
-        $this->option($wp_customize, "team_template_client_section_show_hide", true, [
+        $this->option($wp_customize, "team_template_client_section_show_hide", [
             "type" => "checkbox",
             "label" => esc_html__("Enable client section", "djs-wallstreet-pro"),
             "section" => "team_page_template",
@@ -203,31 +203,31 @@ class theme_template_customizer extends DJS_Theme_Customizer {
 
     private function customize_register_testimonial($wp_customize) {
         // Enable cta section
-        $this->option($wp_customize, "testimonial_template_cta_section_show_hide", true, [
+        $this->option($wp_customize, "testimonial_template_cta_section_show_hide", [
             "type" => "checkbox",
             "label" => esc_html__("Enable Call-to-Action section", "djs-wallstreet-pro"),
             "section" => "testi_page_template",
         ]);
 
-        $this->option($wp_customize, "testimonial_cta_title", esc_html__("Why choose us", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "testimonial_cta_title", [
             "type" => "text",
             "label" => esc_html__("Title", "djs-wallstreet-pro"),
             "section" => "testi_page_template",
         ]);
 
-        $this->option($wp_customize, "testimonial_cta_description", esc_html__("We offer great services to our clients", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "testimonial_cta_description", [
             "type" => "textarea",
             "label" => esc_html__("Description", "djs-wallstreet-pro"),
             "section" => "testi_page_template",
         ]);
-        $this->option($wp_customize, "testimonial_template_testimonial_section_show_hide", true, [
+        $this->option($wp_customize, "testimonial_template_testimonial_section_show_hide", [
             "type" => "checkbox",
             "label" => esc_html__("Enable testimonial section", "djs-wallstreet-pro"),
             "section" => "testi_page_template",
         ]);
 
         //Enable Client Section
-        $this->option($wp_customize, "testimonial_template_client_section_show_hide", true, [
+        $this->option($wp_customize, "testimonial_template_client_section_show_hide", [
             "type" => "checkbox",
             "label" => esc_html__("Enable client section", "djs-wallstreet-pro"),
             "section" => "testi_page_template",
@@ -250,7 +250,7 @@ class theme_template_customizer extends DJS_Theme_Customizer {
          */
 
         // Number of Portfolio Template
-        $this->option($wp_customize, "portfolio_numbers_for_templates_category", 8, [
+        $this->option($wp_customize, "portfolio_numbers_for_templates_category", [
             "type" => "number",
             "label" => esc_html__("Numbers of portfolio in portfolio category page", "djs-wallstreet-pro"),
             "section" => "portfolio_taxonomy",
@@ -265,21 +265,21 @@ class theme_template_customizer extends DJS_Theme_Customizer {
 
     private function customize_register_project_related($wp_customize) {
         //Project Template Title
-        $this->option($wp_customize, "two_thre_four_col_port_tem_title", esc_html__("Our Portfolio", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "two_thre_four_col_port_tem_title", [
             "type" => "text",
             "label" => esc_html__("Title For Portfolio Template", "djs-wallstreet-pro"),
             "section" => "project_realted",
         ]);
 
         //Project Template Description
-        $this->option($wp_customize, "two_thre_four_col_port_tem_desc", esc_html__("Most popular of our works", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "two_thre_four_col_port_tem_desc", [
             "type" => "textarea",
             "label" => esc_html__("Description For Portfolio Template", "djs-wallstreet-pro"),
             "section" => "project_realted",
         ]);
 
         // Number of Portfolio Template
-        $this->option($wp_customize, "portfolio_numbers_on_templates", 4, [
+        $this->option($wp_customize, "portfolio_numbers_on_templates", [
             "type" => "number",
             "label" => esc_html__("Number of portfolio on portfolio template", "djs-wallstreet-pro"),
             "section" => "project_realted",
@@ -291,20 +291,20 @@ class theme_template_customizer extends DJS_Theme_Customizer {
         ]);
 
         //Related project Title
-        $this->option($wp_customize, "related_portfolio_project_hide_show", true, [
+        $this->option($wp_customize, "related_portfolio_project_hide_show", [
             "label" => esc_html__("Enable Related Project Setting", "djs-wallstreet-pro"),
             "section" => "project_realted",
             "type" => "checkbox",
         ]);
 
-        $this->option($wp_customize, "related_portfolio_title", esc_html__("Related projects", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "related_portfolio_title", [
             "type" => "text",
             "label" => esc_html__("Title For Related projects", "djs-wallstreet-pro"),
             "section" => "project_realted",
         ]);
 
         //Related project Description
-        $this->option($wp_customize, "related_portfolio_description", esc_html__("We offer great services to our clients", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "related_portfolio_description", [
             "type" => "textarea",
             "label" => esc_html__("Description For Related projects", "djs-wallstreet-pro"),
             "section" => "project_realted",
@@ -312,7 +312,7 @@ class theme_template_customizer extends DJS_Theme_Customizer {
     }
 
     private function customize_register_blog_template($wp_customize) {
-        $this->option($wp_customize, "blog_template_content_excerpt_get_setting", "excerpt", [
+        $this->option($wp_customize, "blog_template_content_excerpt_get_setting", [
             "label" => esc_html__("From which format do you want to display data on Archive Pages?", "djs-wallstreet-pro"),
             "section" => "blog_template_content_excerpt_setting",
             "type" => "radio",
@@ -322,7 +322,7 @@ class theme_template_customizer extends DJS_Theme_Customizer {
             ],
         ]);
 
-        $this->option($wp_customize, "blog_template_content_excerpt_length", 275, [
+        $this->option($wp_customize, "blog_template_content_excerpt_length", [
             "label" => esc_html__("Excerpt length only for excerpt option", "djs-wallstreet-pro"),
             "section" => "blog_template_content_excerpt_setting",
             "type" => "number",
@@ -333,7 +333,7 @@ class theme_template_customizer extends DJS_Theme_Customizer {
             ],
         ]);
 
-        $this->option($wp_customize, "blog_template_read_more", esc_html__("Read More", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "blog_template_read_more", [
             "label" => esc_html__("Read more button text", "djs-wallstreet-pro"),
             "section" => "blog_template_content_excerpt_setting",
             "type" => "text",
@@ -341,19 +341,19 @@ class theme_template_customizer extends DJS_Theme_Customizer {
     }
 
     private function customize_register_blog_meta($wp_customize) {
-        $this->option($wp_customize, "blog_meta_section_settings", false, [
+        $this->option($wp_customize, "blog_meta_section_settings", [
             "label" => esc_html__("Hide post meta i.e. author name, date of submission, category, tags from posts page", "djs-wallstreet-pro"),
             "section" => "blog_template",
             "type" => "checkbox",
         ]);
 
-        $this->option($wp_customize, "page_meta_section_settings", false, [
+        $this->option($wp_customize, "page_meta_section_settings", [
             "label" => esc_html__("Hide post meta i.e. author name, date of submission, category, tags from page", "djs-wallstreet-pro"),
             "section" => "blog_template",
             "type" => "checkbox",
         ]);
 
-        $this->option($wp_customize, "archive_page_meta_section_settings", 0, [
+        $this->option($wp_customize, "archive_page_meta_section_settings", [
             "label" => esc_html__("Hide post meta i.e. author name, date of submission, category, tags from archive page", "djs-wallstreet-pro"),
             "section" => "blog_template",
             "type" => "checkbox",
@@ -362,34 +362,34 @@ class theme_template_customizer extends DJS_Theme_Customizer {
 
     private function customize_register_contact_page($wp_customize) {
         // Enable Contact Page Address Section:
-        $this->option($wp_customize, "contact_address_settings", true, [
+        $this->option($wp_customize, "contact_address_settings", [
             "type" => "checkbox",
             "label" => esc_html__("Enable contact page address section", "djs-wallstreet-pro"),
             "section" => "contact_section_page",
         ]);
 
         // Conatct icon
-        $this->option($wp_customize, "contact_address_icon", "fa-map-marker", [
+        $this->option($wp_customize, "contact_address_icon", [
             "type" => "text",
             "label" => esc_html__("Icon", "djs-wallstreet-pro"),
             "section" => "contact_section_page",
         ]);
 
         // Conatct address
-        $this->option($wp_customize, "contact_address_title", esc_html__("Address", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "contact_address_title", [
             "type" => "text",
             "label" => esc_html__("Title", "djs-wallstreet-pro"),
             "section" => "contact_section_page",
         ]);
 
         // Contact Aaddress Designation One:
-        $this->option($wp_customize, "contact_address_designation_one", "Hoffman Parkway, P.O. Box 353", [
+        $this->option($wp_customize, "contact_address_designation_one", [
             "type" => "text",
             "label" => esc_html__("Address one", "djs-wallstreet-pro"),
             "section" => "contact_section_page",
         ]);
 
-        $this->option($wp_customize, "contact_address_designation_two", "Mountain View. USA", [
+        $this->option($wp_customize, "contact_address_designation_two", [
             "type" => "text",
             "label" => esc_html__("Address two", "djs-wallstreet-pro"),
             "section" => "contact_section_page",
@@ -398,35 +398,35 @@ class theme_template_customizer extends DJS_Theme_Customizer {
 
     private function customize_register_contact_phone($wp_customize) {
         // Enable Contact Page phone Section:
-        $this->option($wp_customize, "contact_phone_settings", true, [
+        $this->option($wp_customize, "contact_phone_settings", [
             "type" => "checkbox",
             "label" => esc_html__("Enable contact page phone section", "djs-wallstreet-pro"),
             "section" => "contact_section_phone",
         ]);
 
         // Conatct phone icon
-        $this->option($wp_customize, "contact_phone_icon", "fa-phone", [
+        $this->option($wp_customize, "contact_phone_icon", [
             "type" => "text",
             "label" => esc_html__("Icon", "djs-wallstreet-pro"),
             "section" => "contact_section_phone",
         ]);
 
         // Contact Phone Title:
-        $this->option($wp_customize, "contact_phone_title", esc_html__("Phone", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "contact_phone_title", [
             "type" => "text",
             "label" => esc_html__("Title", "djs-wallstreet-pro"),
             "section" => "contact_section_phone",
         ]);
 
         // Contact Phone Number One:
-        $this->option($wp_customize, "contact_phone_number_one", "1-800-123-789", [
+        $this->option($wp_customize, "contact_phone_number_one", [
             "type" => "text",
             "label" => esc_html__("Phone number one", "djs-wallstreet-pro"),
             "section" => "contact_section_phone",
         ]);
 
         // Contact Phone Number Two:
-        $this->option($wp_customize, "contact_phone_number_two", "1-800-123-789", [
+        $this->option($wp_customize, "contact_phone_number_two", [
             "type" => "text",
             "label" => esc_html__("Phone number two", "djs-wallstreet-pro"),
             "section" => "contact_section_phone",
@@ -435,35 +435,35 @@ class theme_template_customizer extends DJS_Theme_Customizer {
 
     private function customize_register_contact_mail($wp_customize) {
         // Enable Contact Page Email Section:
-        $this->option($wp_customize, "contact_email_settings", true, [
+        $this->option($wp_customize, "contact_email_settings", [
             "type" => "checkbox",
             "label" => esc_html__("Enable contact page email section", "djs-wallstreet-pro"),
             "section" => "contact_section_mail",
         ]);
 
         // Conatct Email icon
-        $this->option($wp_customize, "contact_email_icon", "fa-inbox", [
+        $this->option($wp_customize, "contact_email_icon", [
             "type" => "text",
             "label" => esc_html__("Icon", "djs-wallstreet-pro"),
             "section" => "contact_section_mail",
         ]);
 
         // Contact Email Title:
-        $this->option($wp_customize, "contact_email_title", esc_html__("Email", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "contact_email_title", [
             "type" => "text",
             "label" => esc_html__("Title", "djs-wallstreet-pro"),
             "section" => "contact_section_mail",
         ]);
 
         // Contact Email One:
-        $this->option($wp_customize, "contact_email_number_one", "info@schuppelius.org", [
+        $this->option($wp_customize, "contact_email_number_one", [
             "type" => "text",
             "label" => esc_html__("Email one", "djs-wallstreet-pro"),
             "section" => "contact_section_mail",
         ]);
 
         // Contact Email Number Two:
-        $this->option($wp_customize, "contact_email_number_two", "www.webriti.com", [
+        $this->option($wp_customize, "contact_email_number_two", [
             "type" => "text",
             "label" => esc_html__("Email two", "djs-wallstreet-pro"),
             "section" => "contact_section_mail",
@@ -472,42 +472,37 @@ class theme_template_customizer extends DJS_Theme_Customizer {
 
     private function customize_register_contact_form($wp_customize) {
         // Contact Form title:
-        $this->option($wp_customize, "contact_form_title", esc_html__("Drop us a mail", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "contact_form_title", [
             "type" => "text",
             "label" => esc_html__("Title", "djs-wallstreet-pro"),
             "section" => "contact_section_form",
         ]);
 
         // Contact Form Description:
-        $this->option($wp_customize, "contact_form_description", esc_html__("Feel free to write us a message", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "contact_form_description", [
             "type" => "text",
             "label" => esc_html__("Description", "djs-wallstreet-pro"),
             "section" => "contact_section_form",
         ]);
     }
 
-    //HACK Theme Check - required to add theme in WordPress theme library (found no sanitizer)
-    private function hack_4_theme_check__contact_google_map_url(){
-        return esc_url("https://maps.google.co.in/maps?f=q&amp;source=s_q&amp;hl=en&amp;geocode=&amp;q=Kota+Industrial+Area,+Kota,+Rajasthan&amp;aq=2&amp;oq=kota+&amp;sll=25.003049,76.117499&amp;sspn=0.020225,0.042014&amp;t=h&amp;ie=UTF8&amp;hq=&amp;hnear=Kota+Industrial+Area,+Kota,+Rajasthan&amp;z=13&amp;ll=25.142832,75.879538");
-    }
-
     private function customize_register_contact_map($wp_customize) {
         // Google map:
-        $this->option($wp_customize, "contact_google_map_enabled", "info@schuppelius.org", [
+        $this->option($wp_customize, "contact_google_map_enabled", [
             "type" => "checkbox",
             "label" => esc_html__("Enable Google map in contact page", "djs-wallstreet-pro"),
             "section" => "contact_section_page_map",
         ]);
 
         //Google map  tilte
-        $this->option($wp_customize, "contact_google_map_title", esc_html__("Location map", "djs-wallstreet-pro"), [
+        $this->option($wp_customize, "contact_google_map_title", [
             "type" => "text",
             "label" => esc_html__("Title", "djs-wallstreet-pro"),
             "section" => "contact_section_page_map",
         ]);
 
         //Google map URL
-        $this->option($wp_customize, "contact_google_map_url", $this->hack_4_theme_check__contact_google_map_url(), [
+        $this->option($wp_customize, "contact_google_map_url", [
             "type" => "textarea",
             "label" => esc_html__("URL", "djs-wallstreet-pro"),
             "section" => "contact_section_page_map",

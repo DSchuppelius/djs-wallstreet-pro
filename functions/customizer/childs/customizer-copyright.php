@@ -32,34 +32,26 @@ class theme_copyright_customizer extends DJS_Theme_Customizer {
         ]);
     }
 
-    //HACK Theme Check - required to add theme in WordPress theme library (found no sanitizer)
-    private function hack_4_theme_check__footer_link(){
-        // Kein esc_html__(): der Standardwert enthaelt Links und wuerde sonst in der Customizer-Vorschau als Quelltext erscheinen.
-        return sanitize_link_field(__('&nbsp;<a href="/contact">Contact</a>&nbsp;|&nbsp;<a href="/impress">Impress</a>&nbsp;|&nbsp;<a href="/privacy">Privacy policy</a>&nbsp;|&nbsp;<a href="/terms">General Terms and Conditions</a>&nbsp;|&nbsp;<a href="/rights">Rights of withdrawal</a>&nbsp;|&nbsp;<a href="/shipping-costs">Shipping costs</a>&nbsp;', "djs-wallstreet-pro"));
-    }
-
     public function customize_register_settings_and_controls($wp_customize) {
-        $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
-
-        $this->option($wp_customize, "footer_link_enabled", true, [
+        $this->option($wp_customize, "footer_link_enabled", [
             "label" => esc_html__("Enable Footer Link-text", "djs-wallstreet-pro"),
             "section" => "copyright_section_one",
             "type" => "checkbox",
         ]);
 
-        $this->option($wp_customize, "footer_link", $this->hack_4_theme_check__footer_link(), [
+        $this->option($wp_customize, "footer_link", [
             "label" => esc_html__("Footer Link-text", "djs-wallstreet-pro"),
             "section" => "copyright_section_one",
             "type" => "textarea",
         ], ["sanitize_callback" => "sanitize_link_field"]);
 
-        $this->option($wp_customize, "footerbar_enabled", true, [
+        $this->option($wp_customize, "footerbar_enabled", [
             "label" => esc_html__("Enable Footer Copyright", "djs-wallstreet-pro"),
             "section" => "copyright_section_one",
             "type" => "checkbox",
         ]);
 
-        $this->option($wp_customize, "footer_copyright", esc_html__("Copyright @ 2022 - DJS-WallStreet-Pro. Designed by", "djs-wallstreet-pro") . " " . '<a href="https://schuppelius.org" rel="nofollow" target="_blank">' . esc_html__("Daniel Joerg Schuppelius", "djs-wallstreet-pro") . "</a>", [
+        $this->option($wp_customize, "footer_copyright", [
             "label" => esc_html__("Copyright text", "djs-wallstreet-pro"),
             "section" => "copyright_section_one",
             "type" => "textarea",
