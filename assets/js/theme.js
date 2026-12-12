@@ -51,6 +51,60 @@
         },
     };
 
+    /*
+     * Einstellungen des Besuchers (Schriftgroesse, Farbschema) als Cookie statt im Speicher der
+     * Adresse: Der Speicher gilt je Adresse, Sprachfassungen unter eigener Subdomain
+     * (en.example.org) haetten sonst jede ihre eigene Einstellung. Die gemeinsame Domain nennt
+     * data-prefs-domain am <html> (Filter djs_prefs_cookie_domain); ohne sie gilt das Cookie nur
+     * fuer die aufgerufene Adresse. Ein frueherer Eintrag im Speicher zieht beim ersten Lesen um.
+     * Nimmt der Browser kein Cookie an, bleibt es beim Speicher.
+     */
+    const prefs = (() => {
+        const LEGACY = { "djs-font-size": "fontSize", "djs-color-mode": "djs-color-mode" };
+        const host = window.location.hostname;
+        const shared = (root.dataset.prefsDomain || "").toLowerCase();
+        const domain = shared && (host === shared || host.endsWith(`.${shared}`)) ? `; domain=${shared}` : "";
+        const attrs = `; path=/; SameSite=Lax${domain}${window.location.protocol === "https:" ? "; Secure" : ""}`;
+
+        const read = (name) => {
+            const hit = doc.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+            return hit ? decodeURIComponent(hit[1]) : null;
+        };
+        // Ein Cookie nur fuer diese Adresse (aus der Zeit vor der gemeinsamen Domain) stuende neben dem
+        // gemeinsamen und koennte ihm widersprechen
+        const dropLocal = (name) => {
+            if (domain) doc.cookie = `${name}=; max-age=0; path=/`;
+        };
+        const write = (name, value) => {
+            dropLocal(name);
+            doc.cookie = `${name}=${encodeURIComponent(value)}; max-age=31536000${attrs}`;
+            return read(name) === value;
+        };
+
+        return {
+            get(name) {
+                const value = read(name);
+                if (value !== null) {
+                    // Das Cookie gilt - ein alter Eintrag dieser Adresse kaeme sonst nach dem Zuruecksetzen wieder
+                    storage.remove(LEGACY[name]);
+                    return value;
+                }
+                const old = storage.get(LEGACY[name]);
+                if (old !== null && write(name, old)) storage.remove(LEGACY[name]);
+                return old;
+            },
+            set(name, value) {
+                if (write(name, value)) storage.remove(LEGACY[name]);
+                else storage.set(LEGACY[name], value);
+            },
+            remove(name) {
+                dropLocal(name);
+                doc.cookie = `${name}=; max-age=0${attrs}`;
+                storage.remove(LEGACY[name]);
+            },
+        };
+    })();
+
     const rafThrottle = (fn) => {
         let queued = false;
         return (...args) => {
@@ -635,8 +689,11 @@
      * 5. Schriftgroesse und Farbschema
      * ---------------------------------------------------------------- */
     function initDisplaySettings() {
-        const FONT_KEY = "fontSize";
+        const FONT_KEY = "djs-font-size";
         const COLOR_KEY = "djs-color-mode";
+
+        // Einen frueheren Eintrag im Speicher dieser Adresse in das Cookie uebertragen
+        prefs.get(FONT_KEY);
 
         const baseSize = parseFloat(getComputedStyle(root).getPropertyValue("--general-font-size")) || 16;
         const minSize = baseSize - 2;
@@ -647,13 +704,13 @@
                 const step = parseInt(button.dataset.fontSize, 10);
                 if (step === 0) {
                     root.style.removeProperty("font-size");
-                    storage.remove(FONT_KEY);
+                    prefs.remove(FONT_KEY);
                     return;
                 }
                 const current = parseFloat(getComputedStyle(root).fontSize) || baseSize;
                 const next = Math.min(maxSize, Math.max(minSize, current + step));
                 root.style.fontSize = `${next}px`;
-                storage.set(FONT_KEY, String(next));
+                prefs.set(FONT_KEY, String(next));
             });
         });
 
@@ -662,7 +719,7 @@
 
         const serverDefault = root.dataset.colorDefault || "auto";
         const markActive = () => {
-            const active = storage.get(COLOR_KEY) || serverDefault;
+            const active = prefs.get(COLOR_KEY) || serverDefault;
             colorButtons.forEach((button) => {
                 const on = button.dataset.colorMode === active;
                 button.setAttribute("aria-checked", String(on));
@@ -693,7 +750,7 @@
                 } else {
                     root.setAttribute("data-theme", `wallstreet-${mode}`);
                 }
-                storage.set(COLOR_KEY, mode);
+                prefs.set(COLOR_KEY, mode);
                 markActive();
             });
         });
