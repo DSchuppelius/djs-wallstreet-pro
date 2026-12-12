@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.48.9:
+
+1. Seitenschrift nach Zeichenbereichen geteilt: El Messiri bringt neben den lateinischen auch kyrillische und arabische Zeichen mit, jede der vier Staerken war deshalb 42 kB gross. Jede Staerke liegt jetzt in zwei Dateien (latin, ext), das Stylesheet nennt zu jeder ihren Bereich (unicode-range) - der Browser laedt nur, was auf der Seite vorkommt. Eine deutsche oder englische Seite holt je Staerke 20 statt 42 kB, bei vier Staerken 79 statt 171 kB; die vorab geladene Datei ist halb so gross. Kyrillischer oder arabischer Text laedt seine Datei wie bisher in derselben Schrift nach, es faellt kein Zeichen weg. Am Schriftbild aendert sich nichts (gleiche Zeichen, gleiche Laufweite - im Browser nachgemessen). Die ungeteilten Dateien bleiben im Theme
+2. tools/font-ranges.json nennt Bereiche und Schriften, tools/font-ranges.py erzeugt daraus die Dateien (Python mit fonttools; nur noetig, wenn eine Schrift dazukommt) und bricht ab, wenn ein Zeichen der Schrift in keinem Bereich laege
+3. tests/font-faces.test.mjs prueft alle Stylesheets der Seitenschriften: jede genannte Datei liegt im Theme, die Bereiche ueberschneiden sich nicht, das Stylesheet nennt zu jeder geteilten Datei genau ihren Bereich, "latin" steht vorn (diese Datei wird vorab geladen)
+
 #### Version 3.48.8:
 
 1. Kleine Ruckler beim Scrollen: Aenderte sich waehrend des Scrollens irgendwo eine Klasse - der Header schrumpft, ein Karussell wechselt -, berechnete der Browser die Stile der ganzen Seite neu, und ein Bild fiel aus. Schuld waren drei Selektoren: eine Regel von daisyUI fuer das Typography-Plugin (.prose, vom Theme nicht genutzt; "[class~=not-prose] *" haengt jedes Element an die Klassenliste aller Vorfahren), eine fuer den Fokusrahmen von Dropdowns (":has(~ [class*=dropdown-content])") und eine eigene fuer die Reiter des Menues ("*" hinter einem :has()). Die beiden von daisyUI nimmt der Build heraus (neu: tools/dist-css.mjs, den Fokusrahmen regelt ".dropdown > .dropdown-content:focus"), die eigene nennt Link und Aufklapp-Knopf beim Namen. Gemessen in Chrome: Klassenwechsel am body 0,2 statt 13 ms, an anderen Elementen 0,1 statt 4 ms; lange Stilberechnungen waehrend eines Scrollwegs ueber die Startseite 1-2 statt 37. Am Aussehen aendert sich nichts

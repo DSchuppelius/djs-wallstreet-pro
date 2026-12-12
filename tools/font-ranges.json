@@ -1,0 +1,12 @@
+{
+    "ranges": {
+        "latin": "U+0000-024F, U+02C6-02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2116, U+2122",
+        "ext": "U+0400-052F, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+F406"
+    },
+    "fonts": [
+        "assets/css/fonts/el-messiri/ElMessiri-Regular.ttf",
+        "assets/css/fonts/el-messiri/ElMessiri-Medium.ttf",
+        "assets/css/fonts/el-messiri/ElMessiri-SemiBold.ttf",
+        "assets/css/fonts/el-messiri/ElMessiri-Bold.ttf"
+    ]
+}
