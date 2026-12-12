@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.48.11:
+
+1. Toolbox und Databox mit nur einem Bereich: Die Uebersicht zeigt ihn gleich so wie die Ansicht eines Bereichs - in den Darstellungen Liste, Kacheln und Reiter je Unterbereich ein Kasten, in der Darstellung "hub" die Tools als dichte Karten mit den Unterbereichen als Filter und dem Namen des Bereichs als Ueberschrift. Bisher stand dort ein einzelner Kasten bzw. eine einzelne Karte, hinter der die Tools erst nach einem Klick kamen. Titel, Adresse und strukturierte Daten bleiben die der ganzen Uebersicht, "Alle zeigen" entfaellt, die Ansicht "Neu" bleibt erreichbar. Der Pfad nennt in der Darstellung "hub" dann nur die Zahl der Tools, nicht "Bereiche (1)". Mit zwei und mehr Bereichen aendert sich nichts
+
 #### Version 3.48.10:
 
 1. Statische Analyse des PHP-Codes in der CI: PHPStan (Stufe 5, geprueft gegen PHP 8.0 als aelteste unterstuetzte Version) liest das Theme zusammen mit den DJS-Plugins, auf denen es aufbaut - die CI checkt sie dafuer daneben aus, wie sie in einer WordPress-Installation liegen. Bisher pruefte die CI PHP nur auf Syntax und mit den eigenen Tests. Einrichtung: composer.json (nur Entwicklungswerkzeuge, das Theme braucht weiter kein Composer), phpstan.neon.dist, Aufruf "composer stan"

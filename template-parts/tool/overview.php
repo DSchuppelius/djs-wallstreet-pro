@@ -20,6 +20,8 @@
  *                  "Beliebt", "Gemerkt" und "Zuletzt benutzt" und je Bereich einer Karte; die Tools
  *                  selbst stehen erst in der Ansicht eines Bereichs (focus), dort als dichte Karten
  *                  je Unterbereich, mit den Unterbereichen als Filter
+ *          Gibt es nur einen Bereich, zeigt jede Darstellung ihn gleich so wie mit "focus" - ohne
+ *          "Alle zeigen", mit Titel und Adresse der ganzen Uebersicht
  *   focus  Slug eines Bereichs: list/tiles/hub zeigen dann nur ihn (list/tiles: Unterbereiche als
  *          eigene Kaesten), tabs oeffnet seinen Reiter
  *   base   Adresse dieser Uebersicht ohne ?tab= (fuer "Alle zeigen" und die Reiter)
@@ -51,6 +53,9 @@ $tabs    = $style === "tabs" && count($areas) > 1 && !$only;
 $active  = $tabs ? ($focus !== "" ? $focus : (string) array_key_first($areas)) : "";
 $narrow  = !$tabs && $focus !== "";
 $intro   = $narrow && !$only ? "" : trim((string) ($args["intro"] ?? ""));
+// Nur ein Bereich: Die Gesamtansicht zeigt ihn wie die Ansicht eines Bereichs, also seine Tools nach
+// Unterbereichen - ein einzelner Kasten oder eine einzelne Karte staende sonst verloren da.
+$single  = !$narrow && count($areas) === 1;
 $other   = !empty($args["other"]) && djs_tools_of_kind($catalog, $other) ? $other : "";
 
 // Tools eines Bereichs nach Unterbereich: zuerst die ohne, dann je Unterbereich eine Gruppe.
@@ -68,8 +73,8 @@ $split = static function (array $area): array {
 
 // Kaesten: in der Gesamtansicht einer je Bereich, in der Ansicht eines Bereichs einer je Unterbereich.
 $boxes = [];
-if ($narrow) {
-    $area = $areas[$focus];
+if ($narrow || $single) {
+    $area = $areas[$single ? (string) array_key_first($areas) : $focus];
     foreach ($split($area) as $part) {
         $boxes[] = [
             "id"    => "bereich-" . $area["slug"] . ($part["slug"] !== "" ? "-" . $part["slug"] : ""),
@@ -102,7 +107,7 @@ $newest = $style === "hub" ? djs_tool_newest($kind) : [];
 $fresh  = $newest && !$narrow && ($_GET["view"] ?? "") === "new";
 if ($fresh) {
     $listed = $newest;
-} elseif ($style === "hub" && !$narrow) {
+} elseif ($style === "hub" && !$narrow && !$single) {
     $listed = array_map(static fn(array $area): array => ["title" => $area["name"], "url" => add_query_arg("tab", $area["slug"], $base)], array_values($areas));
 }
 djs_tool_overview_schema(
@@ -299,7 +304,7 @@ if ($style === "hub") {
                     <?php } ?>
                 </div>
             </section>
-        <?php } elseif (!$narrow) { /* Startansicht: je Bereich eine Karte mit seinen meistbenutzten Tools */ ?>
+        <?php } elseif (!$narrow && !$single) { /* Startansicht: je Bereich eine Karte mit seinen meistbenutzten Tools */ ?>
             <?php /* Ohne Ueberschrift: im Archiv nennen die Brotkruemel die Ansicht (Start > Toolbox > Bereiche) */ ?>
             <section class="tool-area surface-card" aria-label="<?php esc_attr_e("Areas", "djs-wallstreet-pro"); ?>">
                 <div class="card-grid card-grid--3 tool-area-grid">
@@ -313,7 +318,7 @@ if ($style === "hub") {
                 </div>
             </section>
         <?php } else { /* Ein Bereich: seine Tools als dichte Karten, nach Unterbereichen gruppiert; die Felder darueber zeigen nur einen davon */
-            $area  = $areas[$focus];
+            $area  = $areas[$single ? (string) array_key_first($areas) : $focus];
             $parts = $split($area);
             // Seite eines Unterbereichs (/netzwerk/ipv4/): das Skript waehlt dessen Feld vor
             $chosen = "";
@@ -329,8 +334,9 @@ if ($style === "hub") {
             <section class="tool-area surface-card" id="bereich-<?php echo esc_attr($area["slug"]); ?>" data-tool-group aria-label="<?php echo esc_attr($area["name"]); ?>">
                 <?php /* Im Archiv nennt das Seitenbanner den Bereich ("Toolbox – Netzwerk", djs_tool_overview_heading),
                          auf der Seite fuer einen festen Bereich der Seitentitel. Nur ein Seitentemplate mit ?tab=
-                         braucht die Ueberschrift hier (mittig, mit Trenner). Die Anzahlen stehen auf den Feldern darunter. */
-                if (!djs_is_tool_overview() && !$only) {
+                         braucht die Ueberschrift hier (mittig, mit Trenner) - und die Startansicht mit nur einem
+                         Bereich, dessen Name sonst nirgends staende. Die Anzahlen stehen auf den Feldern darunter. */
+                if ($single || (!djs_is_tool_overview() && !$only)) {
                     djs_section_heading(esc_html($area["name"]), esc_html((string) ($area["desc"] ?? "")));
                 } elseif (($area["desc"] ?? "") !== "") { ?>
                     <p class="tool-area__desc tool-hub__desc"><?php echo esc_html($area["desc"]); ?></p>
