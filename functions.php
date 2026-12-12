@@ -246,6 +246,7 @@ function djs_wallstreet_setup() {
         'default-position-x' => 'center',
         'default-position-y' => 'center',
         'default-attachment' => 'fixed',
+        'wp-head-callback'   => 'djs_custom_background_cb',
     ]);
 
     // WooCommerce

@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.48.4:
+
+1. Safari auf iPhone und iPad (Issue #191): Das feste Hintergrundbild der Seite war dort stark vergroessert und unscharf. Safari kennt background-attachment: fixed auf diesen Geraeten nicht - das Bild lief mit der Seite mit und wurde bei "cover" auf die ganze Seitenhoehe aufgezogen. Ein festes Bild liegt jetzt in jedem Browser auf einer eigenen festen Ebene (.page-backdrop) hinter der Seite statt am body; sie ist so hoch wie das Fenster mit eingefahrenen Leisten, das Bild aendert seine Groesse beim Scrollen nicht. Der langsame Versatz "Parallax Background" bewegt diese Ebene. Mit "Mit Seite scrollen" bleibt das Bild wie bisher am body
+2. Portfolio-Kacheln auf Geraeten ohne Zeiger (Telefon, Tablet): Titel, Text und Knoepfe lagen dauerhaft auf dem Bild - trug das Bild selbst Schrift (Logo), war beides nicht zu lesen. Das Bild bleibt jetzt frei, der Text steht als dunkler Fuss darunter (Startseite, Projektseite, verwandte Projekte); in einer Reihe sind die Kacheln gleich hoch. Mit Maus bleibt das Overlay beim Ueberfahren unveraendert
+3. tests/touch-devices.test.mjs prueft beides: kein background-attachment: fixed am body und keines ohne Ruecknahme fuer Geraete ohne Zeiger, die Ebene mit Element, Klasse und Bild, der Kacheltext als Fuss
+
 #### Version 3.48.3:
 
 1. Call-out-Bereich im Customizer auch ohne das Post-Types-Plugin: Titel, Text, Button und Link des Call-outs (About-Seite, Kundenstimmen, Leistungen) liegen jetzt unter "Template settings" > "Call-to-Action area". Bisher bot sie nur das Post-Types-Plugin an (Leistungen > Call-to-Action) - ohne das Plugin zeigte die About-Seite den Bereich, aber niemand konnte ihn einstellen. Schluessel und Vorgaben bleiben im Setup des Themes, gespeicherte Werte gelten weiter. Das Theme meldet das mit add_theme_support('djs-wallstreet-pro-callout'); das Post-Types-Plugin bietet die Einstellungen ab 1.26.2 nur noch fuer aeltere Fassungen des Themes an

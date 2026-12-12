@@ -584,6 +584,43 @@ function djs_meta_keywords(): string {
 }
 
 /* -------------------------------------------------------------------------
+ *  Festes Hintergrundbild als eigene Ebene
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Liegt ein Hintergrundbild fest hinter der Seite (Customizer > Hintergrundbild, ohne "Mit Seite
+ * scrollen")? Dann malt es die Ebene .page-backdrop statt des body. background-attachment: fixed
+ * kennt Safari auf iPhone und iPad nicht: Das Bild lief dort mit der Seite mit und wurde bei
+ * "cover" auf die ganze Seitenhoehe aufgezogen - zu sehen war ein unscharfer Ausschnitt.
+ * Eine feste Ebene verhaelt sich in jedem Browser gleich.
+ */
+function djs_background_is_fixed(): bool {
+    return (bool) get_background_image()
+        && get_theme_mod('background_attachment', get_theme_support('custom-background', 'default-attachment')) === 'fixed';
+}
+
+/**
+ * Hintergrund im <head> (wp-head-callback von custom-background). Mit festem Bild steht am body
+ * nur die Farbe - Bild, Groesse und Lage traegt die Ebene (djs_root_inline_css). Die Ausgabe
+ * bleibt die von WordPress, ihr wird fuer diesen Aufruf nur das Bild vorenthalten.
+ */
+function djs_custom_background_cb(): void {
+    if (!djs_background_is_fixed()) {
+        _custom_background_cb();
+        return;
+    }
+    add_filter('theme_mod_background_image', '__return_empty_string', PHP_INT_MAX);
+    _custom_background_cb();
+    remove_filter('theme_mod_background_image', '__return_empty_string', PHP_INT_MAX);
+}
+
+add_action('wp_body_open', static function (): void {
+    if (djs_background_is_fixed()) {
+        echo '<div class="page-backdrop" aria-hidden="true"></div>';
+    }
+}, 1);
+
+/* -------------------------------------------------------------------------
  *  Body-Klassen aus den Customizer-Schaltern
  * ---------------------------------------------------------------------- */
 
@@ -617,6 +654,9 @@ add_filter('body_class', static function (array $classes): array {
         $classes[] = 'custom-positions';
     }
     $classes = array_merge($classes, djs_option_classes());
+    if (djs_background_is_fixed()) {
+        $classes[] = 'fixed-background';
+    }
     if (function_exists('is_denied_specialtemplate') && is_denied_specialtemplate()) {
         $classes[] = 'denied_template_loaded';
     }

@@ -30,9 +30,27 @@
         overflow-wrap: break-word;
     }
 
-    /* WordPress-Hintergrund (Customizer > Hintergrundbild) liegt fest hinter der Seite. */
-    body.custom-background {
-        background-attachment: fixed;
+    /* WordPress-Hintergrund (Customizer > Hintergrundbild), fest hinter der Seite: Das Bild liegt
+       auf einer eigenen festen Ebene (frame.php: djs_background_is_fixed), nicht am body.
+       background-attachment: fixed kennt Safari auf iPhone und iPad nicht - das Bild lief dort mit
+       und wurde bei "cover" auf die ganze Seitenhoehe aufgezogen.
+       isolation: Der body malt so zuerst seine Farbe, dann die Ebene, dann den Inhalt (ohne
+       eigenen Stapelkontext laege die Ebene unter der Farbe des body, siehe components.css).
+       100lvh: die Flaeche bei eingefahrenen Browserleisten - das Bild aendert seine Groesse
+       nicht, wenn Safari die Leisten beim Scrollen ein- und ausfaehrt. */
+    body.fixed-background {
+        isolation: isolate;
+    }
+
+    .page-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100vh;
+        height: 100lvh;
+        pointer-events: none;
     }
 
     h1,

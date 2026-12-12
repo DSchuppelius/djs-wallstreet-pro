@@ -3727,6 +3727,58 @@
         }
     }
 
+    /* Ohne Zeiger (Telefon, Tablet) gibt es kein Ueberfahren. Titel, Text und Knoepfe lagen dort
+       dauerhaft auf dem Bild - traegt das Bild selbst Schrift (Logo), war beides nicht zu lesen.
+       Das Bild bleibt deshalb frei, der Text steht als dunkler Fuss darunter. Das Bild behaelt
+       sein Format je Ort: Startseite quadratisch, verwandte Projekte 493 x 300, Projektseite in
+       der Hoehe der Vorlage (--tile-h). Kacheln ohne Bild zeigen nur den Fuss in Themefarbe
+       (sections.css), in einer Reihe fuellt er die Hoehe der Nachbarn. */
+    @media (hover: none) {
+        .portfolio-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-card .portfolio-card__media {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            height: auto;
+            aspect-ratio: auto;
+        }
+
+        .portfolio-card__media > img {
+            flex: none;
+            height: auto;
+            aspect-ratio: 1;
+        }
+
+        .related-projects .portfolio-card__media > img {
+            aspect-ratio: 493 / 300;
+        }
+
+        :is(.portfolio-pane, .portfolio-page) .portfolio-card__media > img {
+            height: calc(var(--tile-h) - 2 * var(--tile-edge, 0px));
+            aspect-ratio: auto;
+        }
+
+        .portfolio-card__overlay {
+            position: static;
+            flex: 1;
+            justify-content: flex-start;
+            background: rgb(42 44 51 / 0.9);
+        }
+
+        .portfolio-card__text {
+            display: block;
+        }
+
+        /* Auf dem dunklen Fuss waere der dunkle Knopf kaum zu sehen */
+        .portfolio-card__actions .btn-circle {
+            --btn-color: rgb(255 255 255 / 0.16);
+        }
+    }
+
     .has-bigborder .logo-strip__item {
         border-radius: var(--radius-big);
     }

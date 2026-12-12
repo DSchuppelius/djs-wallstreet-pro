@@ -1029,7 +1029,8 @@
         -webkit-box-orient: vertical;
     }
 
-    /* Liegt das Overlay darueber (Hover bzw. dauerhaft auf Touch-Geraeten), stuende der Titel doppelt da */
+    /* Liegt das Overlay darueber (Hover) oder steht es als Fuss darunter (Touch-Geraete, glass.css),
+       stuende der Titel doppelt da */
     .portfolio-card:is(:hover, :focus-within) .portfolio-card__band {
         opacity: 0;
     }
