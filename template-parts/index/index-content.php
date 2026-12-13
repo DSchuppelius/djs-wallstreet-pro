@@ -8,7 +8,12 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Freier Inhaltsabschnitt der Startseite: gibt den Inhalt der im Customizer
- * gewaehlten Seite aus (Homepage-Einstellungen: "Seite fuer den Inhaltsabschnitt").
+ * gewaehlten Seite aus (Homepage-Einstellungen: "Seite fuer den Inhaltsabschnitt") - fuer Text
+ * ueber das Unternehmen oder die Person, mit allem, was der Editor kann.
+ * Aufbau wie die anderen Abschnitte: der Seitentitel als Abschnittsueberschrift (Filter
+ * djs_home_content_heading, false = ohne), darunter der Inhalt in einer Karte wie auf der Seite selbst.
+ * Steht in der Seite ein "Weiterlesen"-Block (<!--more-->), zeigt die Startseite nur den Teil davor
+ * und darunter den Knopf zur ganzen Seite.
  */
 defined("ABSPATH") || exit;
 
@@ -33,9 +38,16 @@ $post = $content_page;
 setup_postdata($post); ?>
 
 <section class="section content-section site-wrap" id="home-content-<?php echo (int) $page_id; ?>">
-    <div class="entry-content">
-        <?php the_content(); ?>
-    </div>
+    <?php if (apply_filters("djs_home_content_heading", true, $content_page)) {
+        djs_section_heading(esc_html(get_the_title($content_page)), "");
+    } ?>
+    <article class="entry entry--page surface-card">
+        <div class="entry__body">
+            <div class="entry-content">
+                <?php the_content(); ?>
+            </div>
+        </div>
+    </article>
 </section>
 
 <?php wp_reset_postdata();
