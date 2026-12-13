@@ -1622,5 +1622,29 @@ msgid "Contour lines (lines as on a topographic map)"
 msgstr "Højdekurver (linjer som på et topografisk kort)"
 
 #: functions/theme/accent_style.php
+msgid "Zone frame (letters and numbers along the edge, as on a drawing sheet)"
+msgstr "Zoneramme (bogstaver og tal langs kanten som på et tegningsark)"
+
+#: functions/theme/accent_style.php
+msgid "Constellation (each area gets its own constellation, computed from its name)"
+msgstr "Stjernebillede (hvert område får sit eget stjernebillede, beregnet ud fra navnet)"
+
+#: functions/theme/accent_style.php
+msgid "Monogram (the initial as a large outline in the background)"
+msgstr "Monogram (forbogstavet som et stort omrids i baggrunden)"
+
+#: functions/theme/accent_style.php
+msgid "Layers (a stack of sheets behind the card, thicker with more tools)"
+msgstr "Lag (en stak ark bag kortet, tykkere ved flere værktøjer)"
+
+#: functions/theme/accent_style.php
+msgid "Halftone (a dot screen fades out of the corner, as in newspaper print)"
+msgstr "Halvtone (et punktraster toner ud fra hjørnet som i avistryk)"
+
+#: functions/theme/accent_style.php
+msgid "Hatching (a hatched corner like a section in a technical drawing)"
+msgstr "Skravering (et skraveret hjørne som en snitflade i en teknisk tegning)"
+
+#: functions/theme/accent_style.php
 msgid "Sheet"
 msgstr "Ark"
