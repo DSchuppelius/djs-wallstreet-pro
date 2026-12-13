@@ -1600,3 +1600,27 @@ msgstr "Pasmærker (små kryds i hjørnerne, som trykmærker)"
 #: functions/theme/accent_style.php
 msgid "Cursor (title as an input line with a block cursor)"
 msgstr "Markør (titel som indtastningslinje med blokmarkør)"
+
+#: functions/theme/accent_style.php
+msgid "Title block (each card is a drawing sheet with a title block)"
+msgstr "Tegningshoved (hvert kort er et tegningsark med tegningshoved)"
+
+#: functions/theme/accent_style.php
+msgid "Binary counter (the number of tools lit up as a binary number)"
+msgstr "Binær tæller (antallet af værktøjer lyser som et binært tal)"
+
+#: functions/theme/accent_style.php
+msgid "Signature (each area gets its own sign, computed from its name)"
+msgstr "Signatur (hvert område får sit eget tegn, beregnet ud fra navnet)"
+
+#: functions/theme/accent_style.php
+msgid "Nameplate (riveted plate with an embossed title)"
+msgstr "Typeskilt (nittet plade med præget titel)"
+
+#: functions/theme/accent_style.php
+msgid "Contour lines (lines as on a topographic map)"
+msgstr "Højdekurver (linjer som på et topografisk kort)"
+
+#: functions/theme/accent_style.php
+msgid "Sheet"
+msgstr "Ark"

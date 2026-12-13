@@ -2603,6 +2603,27 @@
         color: #fff;
     }
 
+    /* Markup einzelner Akzentstile (accent.css, djs_accent_card_markup): das Zeichen eines Bereichs
+       statt des Icons; Schriftfeld und Binaerzaehler zeigt nur ihr Stil - eine Seite aus dem
+       Cache kann sie noch tragen, wenn der Stil schon gewechselt ist */
+    .tool-area-card__icon .icon-glyph {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .icon-glyph__on {
+        fill: currentColor;
+    }
+
+    .icon-glyph__off {
+        fill: color-mix(in oklab, currentColor 18%, transparent);
+    }
+
+    .card-plate,
+    .card-bits {
+        display: none;
+    }
+
     .tool-area-card__icon .material-icons {
         font-size: 1.5rem;
     }

@@ -3398,3 +3398,27 @@ msgstr "Passkreuze (kleine Kreuze in den Ecken, wie Druckmarken)"
 #: functions/theme/accent_style.php
 msgid "Cursor (title as an input line with a block cursor)"
 msgstr "Cursor (Titel als Eingabezeile mit Blockcursor)"
+
+#: functions/theme/accent_style.php
+msgid "Title block (each card is a drawing sheet with a title block)"
+msgstr "Schriftfeld (jede Karte ist ein Zeichnungsblatt mit Schriftfeld)"
+
+#: functions/theme/accent_style.php
+msgid "Binary counter (the number of tools lit up as a binary number)"
+msgstr "Binärzähler (die Anzahl der Tools leuchtet als Binärzahl)"
+
+#: functions/theme/accent_style.php
+msgid "Signature (each area gets its own sign, computed from its name)"
+msgstr "Signatur (jeder Bereich bekommt ein eigenes Zeichen, errechnet aus seinem Namen)"
+
+#: functions/theme/accent_style.php
+msgid "Nameplate (riveted plate with an embossed title)"
+msgstr "Typenschild (genietete Platte mit geprägtem Titel)"
+
+#: functions/theme/accent_style.php
+msgid "Contour lines (lines as on a topographic map)"
+msgstr "Höhenlinien (Linien wie auf einer topografischen Karte)"
+
+#: functions/theme/accent_style.php
+msgid "Sheet"
+msgstr "Blatt"

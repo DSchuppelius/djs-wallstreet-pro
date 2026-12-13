@@ -1609,3 +1609,27 @@ msgstr "Repères de calage (petites croix dans les coins, comme des repères d�
 #: functions/theme/accent_style.php
 msgid "Cursor (title as an input line with a block cursor)"
 msgstr "Curseur (titre en ligne de saisie avec curseur bloc)"
+
+#: functions/theme/accent_style.php
+msgid "Title block (each card is a drawing sheet with a title block)"
+msgstr "Cartouche (chaque carte est une feuille de plan avec cartouche)"
+
+#: functions/theme/accent_style.php
+msgid "Binary counter (the number of tools lit up as a binary number)"
+msgstr "Compteur binaire (le nombre d’outils s’allume en nombre binaire)"
+
+#: functions/theme/accent_style.php
+msgid "Signature (each area gets its own sign, computed from its name)"
+msgstr "Signature (chaque domaine reçoit son propre signe, calculé à partir de son nom)"
+
+#: functions/theme/accent_style.php
+msgid "Nameplate (riveted plate with an embossed title)"
+msgstr "Plaque signalétique (plaque rivetée au titre gaufré)"
+
+#: functions/theme/accent_style.php
+msgid "Contour lines (lines as on a topographic map)"
+msgstr "Courbes de niveau (lignes comme sur une carte topographique)"
+
+#: functions/theme/accent_style.php
+msgid "Sheet"
+msgstr "Feuille"

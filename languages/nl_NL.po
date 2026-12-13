@@ -1606,3 +1606,27 @@ msgstr "Paskruizen (kleine kruisjes in de hoeken, zoals drukmarkeringen)"
 #: functions/theme/accent_style.php
 msgid "Cursor (title as an input line with a block cursor)"
 msgstr "Cursor (titel als invoerregel met blokcursor)"
+
+#: functions/theme/accent_style.php
+msgid "Title block (each card is a drawing sheet with a title block)"
+msgstr "Titelblok (elke kaart is een tekenblad met titelblok)"
+
+#: functions/theme/accent_style.php
+msgid "Binary counter (the number of tools lit up as a binary number)"
+msgstr "Binaire teller (het aantal tools licht op als binair getal)"
+
+#: functions/theme/accent_style.php
+msgid "Signature (each area gets its own sign, computed from its name)"
+msgstr "Signatuur (elk gebied krijgt een eigen teken, berekend uit de naam)"
+
+#: functions/theme/accent_style.php
+msgid "Nameplate (riveted plate with an embossed title)"
+msgstr "Typeplaatje (geklonken plaat met ingeslagen titel)"
+
+#: functions/theme/accent_style.php
+msgid "Contour lines (lines as on a topographic map)"
+msgstr "Hoogtelijnen (lijnen zoals op een topografische kaart)"
+
+#: functions/theme/accent_style.php
+msgid "Sheet"
+msgstr "Blad"

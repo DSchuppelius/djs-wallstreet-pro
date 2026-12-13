@@ -1533,3 +1533,27 @@ msgstr "Çakıştırma işaretleri (köşelerde baskı işaretleri gibi küçük
 #: functions/theme/accent_style.php
 msgid "Cursor (title as an input line with a block cursor)"
 msgstr "İmleç (blok imleçli giriş satırı olarak başlık)"
+
+#: functions/theme/accent_style.php
+msgid "Title block (each card is a drawing sheet with a title block)"
+msgstr "Antet (her kart, antetli bir çizim paftasıdır)"
+
+#: functions/theme/accent_style.php
+msgid "Binary counter (the number of tools lit up as a binary number)"
+msgstr "İkili sayaç (araç sayısı ikili sayı olarak yanar)"
+
+#: functions/theme/accent_style.php
+msgid "Signature (each area gets its own sign, computed from its name)"
+msgstr "İmza (her alan, adından hesaplanan kendi işaretini alır)"
+
+#: functions/theme/accent_style.php
+msgid "Nameplate (riveted plate with an embossed title)"
+msgstr "Tip etiketi (kabartma başlıklı perçinli plaka)"
+
+#: functions/theme/accent_style.php
+msgid "Contour lines (lines as on a topographic map)"
+msgstr "Eş yükselti eğrileri (topografik haritadaki gibi çizgiler)"
+
+#: functions/theme/accent_style.php
+msgid "Sheet"
+msgstr "Pafta"
