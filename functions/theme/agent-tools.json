@@ -18,7 +18,8 @@
     },
     "fields": {
         "s": "Search terms, in the language of the website.",
-        "contact_note": "Leave empty. A filled field marks the message as spam."
+        "contact_note": "Leave empty. A filled field marks the message as spam.",
+        "comment_note": "Leave empty. A filled field marks the comment as spam."
     },
     "tools": {
         "find_content": {

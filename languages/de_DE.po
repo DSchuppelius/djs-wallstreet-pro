@@ -3296,3 +3296,27 @@ msgstr "KI-Agenten die Website erschließen"
 #: functions/customizer/childs/customizer-global.php
 msgid "Provides /llms.txt, an ARD manifest and WebMCP tools: search, comment and contact forms and the toolbox. Off on websites hidden from search engines."
 msgstr "Stellt /llms.txt, ein ARD-Manifest und WebMCP-Werkzeuge bereit: Suche, Kommentar- und Kontaktformular und die Toolbox. Aus auf Websites, die Suchmaschinen aussperren."
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Keep automated comments out"
+msgstr "Automatische Kommentare abweisen"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Rejects comments sent by programs before WordPress stores them: a hidden trap field and a key that only a browser with JavaScript fills in. No captcha, no cookie, no external service. Visitors without JavaScript cannot comment."
+msgstr "Weist Kommentare von Programmen ab, bevor WordPress sie speichert: ein verstecktes Lockfeld und ein Schlüssel, den nur ein Browser mit JavaScript einträgt. Kein Captcha, kein Cookie, kein fremder Dienst. Besucher ohne JavaScript können nicht kommentieren."
+
+#: functions/theme/comment_guard.php
+msgid "Leave this field empty"
+msgstr "Dieses Feld leer lassen"
+
+#: functions/theme/comment_guard.php
+msgid "Comments need JavaScript - it keeps automated spam out."
+msgstr "Kommentare brauchen JavaScript - es hält automatischen Spam fern."
+
+#: functions/theme/comment_guard.php
+msgid "Your comment could not be accepted. Please go back, reload the page and send it again - JavaScript has to be enabled."
+msgstr "Dein Kommentar konnte nicht angenommen werden. Bitte geh zurück, lade die Seite neu und sende ihn noch einmal - JavaScript muss eingeschaltet sein."
+
+#: functions/theme/comment_guard.php
+msgid "Comment not accepted"
+msgstr "Kommentar nicht angenommen"

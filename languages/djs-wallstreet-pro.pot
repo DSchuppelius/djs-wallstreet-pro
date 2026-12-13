@@ -2470,3 +2470,27 @@ msgstr ""
 #: functions/customizer/childs/customizer-global.php
 msgid "Provides /llms.txt, an ARD manifest and WebMCP tools: search, comment and contact forms and the toolbox. Off on websites hidden from search engines."
 msgstr ""
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Keep automated comments out"
+msgstr ""
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Rejects comments sent by programs before WordPress stores them: a hidden trap field and a key that only a browser with JavaScript fills in. No captcha, no cookie, no external service. Visitors without JavaScript cannot comment."
+msgstr ""
+
+#: functions/theme/comment_guard.php
+msgid "Leave this field empty"
+msgstr ""
+
+#: functions/theme/comment_guard.php
+msgid "Comments need JavaScript - it keeps automated spam out."
+msgstr ""
+
+#: functions/theme/comment_guard.php
+msgid "Your comment could not be accepted. Please go back, reload the page and send it again - JavaScript has to be enabled."
+msgstr ""
+
+#: functions/theme/comment_guard.php
+msgid "Comment not accepted"
+msgstr ""
