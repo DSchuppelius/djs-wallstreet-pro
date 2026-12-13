@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.51.0
+- **Version:** 3.52.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -160,7 +160,9 @@ depends on post and website, not on time - cached pages work. Only the comment f
 only for visitors who are not logged in; pingbacks, the REST API and other plugins' comments are
 left alone. Visitors without JavaScript cannot comment. Rules: `DJS_Comment_Guard`
 (`tests/comment-guard.test.php`). Filters `djs_comment_guard_enabled`, `djs_comment_guard_reject`,
-action `djs_comment_guard_rejected`.
+action `djs_comment_guard_rejected`. Rejected comments are counted (total, per reason, per day for
+the last 30 days; option `djs_comment_guard_stats`): the figure is shown above the list of comments
+in the backend and under "At a glance" on the dashboard.
 
 ### AI agents: llms.txt, ARD manifest, WebMCP
 

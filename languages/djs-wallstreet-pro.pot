@@ -2494,3 +2494,21 @@ msgstr ""
 #: functions/theme/comment_guard.php
 msgid "Comment not accepted"
 msgstr ""
+
+#. translators: 1: number of rejected comments, 2: date of the first one, 3: number in the last 30 days, 4: number caught by the trap field, 5: number without the key
+#: functions/theme/comment_guard.php
+#, php-format
+msgid "Comment spam protection: %1$s automated comments rejected since %2$s, %3$s of them in the last 30 days (trap field: %4$s, without key: %5$s)."
+msgstr ""
+
+#: functions/theme/comment_guard.php
+msgid "Comment spam protection: no automated comment rejected yet."
+msgstr ""
+
+#. translators: %s: number of rejected comments
+#: functions/theme/comment_guard.php
+#, php-format
+msgid "%s comment rejected"
+msgid_plural "%s comments rejected"
+msgstr[0] ""
+msgstr[1] ""

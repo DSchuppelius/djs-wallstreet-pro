@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.52.0:
+
+1. Spamschutz fuer Kommentare: Abgewiesene werden gezaehlt - gesamt, je Grund (Lockfeld ausgefuellt, Schluessel fehlt) und je Tag fuer die letzten 30 Tage. Die Zahl steht im Backend ueber der Liste der Kommentare ("... abgewiesen seit ..., davon ... in den letzten 30 Tagen") und im Dashboard unter "Auf einen Blick". Je Website eine Option (djs_comment_guard_stats, nicht automatisch geladen), ein Schreibzugriff je Abweisung. tests/comment-guard.test.php prueft den Zaehler mit
+
 #### Version 3.51.0:
 
 1. Spamschutz fuer Kommentare: Kommentare von Programmen werden abgewiesen, bevor WordPress sie anlegt - sie erreichen weder die Datenbank noch Akismet. Neuer Schalter im Customizer, Allgemeine Einstellungen > "Automatische Kommentare abweisen" (Vorgabe: an). Zwei Pruefungen, ohne Captcha, ohne Cookie, ohne fremden Dienst: ein Lockfeld, das Menschen nicht sehen, und ein Schluessel in einem versteckten Feld, den erst ein Skript im Browser eintraegt, sobald jemand das Formular benutzt. Programme, die wp-comments-post.php direkt ansprechen, haben ihn nicht. Der Schluessel haengt an Beitrag und Website, nicht an der Zeit - die Seite darf aus dem Seiten-Cache kommen
