@@ -1,0 +1,13 @@
+{
+    "_": "Arten des Profils der Website: Schluessel = Typ bei schema.org. kind: person (ein Mensch) oder organization (Unternehmen, Verein, Buero). Die Bezeichnungen fuer den Customizer stehen in functions/customizer/childs/customizer-profile.php (uebersetzbar); tests/site-profile.test.php prueft, dass jede Art dort eine hat.",
+    "types": {
+        "Person": { "kind": "person" },
+        "Organization": { "kind": "organization" },
+        "LocalBusiness": { "kind": "organization" },
+        "ProfessionalService": { "kind": "organization" },
+        "AccountingService": { "kind": "organization" },
+        "LegalService": { "kind": "organization" },
+        "MedicalBusiness": { "kind": "organization" },
+        "Store": { "kind": "organization" }
+    }
+}

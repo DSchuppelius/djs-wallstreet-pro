@@ -48,6 +48,10 @@ if ($data) {
                 //****** get index content (page content)  ********
                 get_template_part("template-parts/index/index", "content");
                 break;
+            case "profile":
+                //****** get index profile (company or person)  ********
+                get_template_part("template-parts/index/index", "profile");
+                break;
             case "tools":
                 //****** get index tools (Toolbox)  ********
                 get_template_part("template-parts/index/index", "tools");

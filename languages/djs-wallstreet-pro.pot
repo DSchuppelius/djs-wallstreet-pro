@@ -2306,3 +2306,159 @@ msgstr ""
 msgctxt "Block style name"
 msgid "Share"
 msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Person"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Organization (company, association)"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Local business"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Professional service (agency, consultancy, IT)"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Tax consultancy, accounting"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Law firm, notary"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Medical practice"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Shop"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profile (company or person)"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Who is behind this website. Search engines get these details as structured data on the home page. The home page section named profile shows them to visitors - enable and position it in the theme layout manager."
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Kind of profile"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Without a kind there is no profile: no structured data and no section."
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "No profile"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Name of the company or person. Empty: the site title."
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Other name or short name"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Job title"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Only for a person."
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Heading of the section"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Empty: the name."
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Text"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Shown in the section. Search engines get the beginning as description."
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Picture (portrait, office, team)"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Street and number"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Postal code"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "City"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Region or state"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Country"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Two letters, for example DE."
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Show address, phone and email in the section"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Search engines get them either way."
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Founded"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Year (2000) or date (2000-04-01). Only for a company."
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Founder"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Only for a company."
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profiles elsewhere"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "One address per line: social networks, business directories, Wikipedia. Tells search engines that these belong to the same company or person."
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Page with more"
+msgstr ""
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "The section gets a button to this page."
+msgstr ""
+
+#: template-parts/index/index-profile.php
+msgid "Learn more"
+msgstr ""

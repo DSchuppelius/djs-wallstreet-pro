@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.49.0:
+
+1. Profil der Website (Unternehmen oder Person): neuer Bereich im Customizer, "Profil (Unternehmen oder Person)". Die Angaben werden einmal gepflegt und zweimal gezeigt - Art (Person, Organisation, lokales Unternehmen, Dienstleister, Steuerberatung, Kanzlei, Arztpraxis, Ladengeschaeft), Name, weiterer Name, Berufsbezeichnung, Text, Bild, Telefon, E-Mail, Anschrift, Gruendung, Gruender, Profile an anderer Stelle. Ohne gewaehlte Art gibt es kein Profil, und nichts aendert sich
+2. Strukturierte Daten: Die Startseite traegt das Profil als JSON-LD im <head> (schema.org, Typ nach der gewaehlten Art, @id <Startseite>#profile). Hinein kommt nur, was angegeben ist; Gruendung und Gruender gehoeren zum Unternehmen, die Berufsbezeichnung zur Person; die Beschreibung ist der Anfang des Textes ohne HTML (hoechstens 300 Zeichen), das Logo das der Website. Bisher gab das Theme auf der Startseite nichts zum Betreiber aus. Filter: djs_site_profile (Angaben), djs_site_profile_schema (fertige Daten), djs_site_profile_schema_enabled (false = keine Ausgabe, etwa wenn ein SEO-Plugin dasselbe liefert)
+3. Neuer Abschnitt "profile" der Startseite: Ueberschrift (eigene oder der Name), Karte mit Bild, Text, auf Wunsch Anschrift, Telefon und E-Mail, und ein Knopf zu einer Seite mit mehr. Einschalten und anordnen im Layout-Manager (Post-Types-Plugin ab 1.27.2). Ohne Text und Bild bleibt er weg
+4. Der Text hat im Customizer den kleinen Editor von WordPress (fett, kursiv, Listen, Link) - neues Steuerelement DJS_Editor_Customize_Control. Ohne den Editor bleibt ein Textfeld, das HTML annimmt
+5. Die Arten stehen als Daten in functions/theme/site-profile-types.json, der Aufbau der strukturierten Daten in DJS_Site_Profile (ohne WordPress pruefbar). tests/site-profile.test.php: Arten und ihre Bezeichnungen, strukturierte Daten je Art, Eingaben (Adressen, Datum, Text), und dass jedes Feld eine Einstellung mit Vorgabe hat
+
 #### Version 3.48.13:
 
 1. Inhaltsabschnitt der Startseite (Abschnitt "content" im Layout-Manager, Seite unter Homepage-Einstellungen > "Seite fuer den Inhaltsabschnitt") im Aufbau der anderen Abschnitte: der Titel der gewaehlten Seite als Abschnittsueberschrift mit Trenner, darunter der Inhalt in einer Karte wie auf der Seite selbst. Bisher stand der Text ohne Ueberschrift und ohne Flaeche direkt auf dem Hintergrund. Gedacht fuer Text ueber das Unternehmen oder die Person. Filter djs_home_content_heading (false) laesst die Ueberschrift weg. Enthaelt die Seite einen "Weiterlesen"-Block, zeigt die Startseite wie bisher nur den Teil davor und den Knopf zur ganzen Seite
