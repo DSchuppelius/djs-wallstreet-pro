@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.49.0
+- **Version:** 3.50.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -149,6 +149,30 @@ Contact Page Tempalte: Create a page as you do in WordPress and select the page 
 ### Front Page Added with the theme
 
 It has header(logo + menus), Home Featured Image, services, recent comments widgets and footer.
+
+### AI agents: llms.txt, ARD manifest, WebMCP
+
+Customizer > General settings > "Help AI agents use the website" (default: on; always off on a
+website hidden from search engines). The theme then answers three addresses itself - per website of
+a network, without files and without rewrite rules - and marks its forms as tools:
+
+- `/llms.txt` - overview in Markdown ([llmstxt.org](https://llmstxt.org/)): title, summary, main
+  menu, latest posts, toolbox and databox areas, feed, sitemap
+- `/.well-known/ard.json` - manifest ([Agentic Resource Discovery](https://agenticresourcediscovery.org/spec/)
+  v0.91), linked as `rel="ard"`. Its one entry is the guide for agents at
+  `/.well-known/agent-skills/site-guide/SKILL.md`. The website runs no MCP server and no agent, so
+  none is listed
+- WebMCP, declarative: search, comment and contact form carry `toolname` and `tooldescription`.
+  Only the search may be submitted by an agent; comments and messages are sent by the visitor
+- WebMCP, imperative: `assets/js/agent.js` registers `find_content`, `find_tool` and
+  `get_site_overview` (read only). It is loaded only where the browser offers `document.modelContext`
+
+Names, descriptions and inputs of the tools are data (`functions/theme/agent-tools.json`; a tool
+there needs its function in `agent.js`), the documents are built by `DJS_Agent_Discovery`
+(`tests/agent-discovery.test.php`). Texts for agents are English and not translated. Filters:
+`djs_agent_discovery_enabled`, `djs_agent_sections`, `djs_agent_endpoints`, `djs_agent_tools`,
+`djs_agent_ard_entries`, `djs_agent_document`. WebMCP and ARD are proposals that still change -
+Chrome offers WebMCP as an origin trial; without it the attributes and the script do nothing.
 
 ### Profile: who is behind the website
 

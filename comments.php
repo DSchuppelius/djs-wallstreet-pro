@@ -126,6 +126,8 @@ if (!have_comments() && !comments_open()) {
             "url"    => '<p class="comment-form-url form-field"><label for="url">' . esc_html__("Website", "djs-wallstreet-pro") . '</label><input id="url" name="url" type="url" autocomplete="url" value="' . esc_attr(wp_get_current_commenter()["comment_author_url"]) . '"></p>',
         ];
 
+        // Das Formular gibt WordPress aus - als Werkzeug fuer Agenten wird es danach ausgewiesen
+        ob_start();
         comment_form([
             "class_container"      => "comment-respond comment-form-section surface-card",
             "fields"               => apply_filters("comment_form_default_fields", $fields),
@@ -142,5 +144,6 @@ if (!have_comments() && !comments_open()) {
             "label_submit"         => esc_html__("Send comment", "djs-wallstreet-pro"),
             "submit_button"        => '<button name="%1$s" type="submit" id="%2$s" class="%3$s">%4$s</button>',
         ]);
+        echo djs_agent_form_html((string) ob_get_clean(), "comment"); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
     } ?>
 </section>

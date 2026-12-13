@@ -98,6 +98,7 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             "scrollbar_always_enabled" => true,
 
             "a_mark_targets" => false,
+            "agent_discovery_enabled" => true,
             "a_underlined" => true,
 
             "max_archive_year" => 5,

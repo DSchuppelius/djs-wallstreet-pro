@@ -109,6 +109,14 @@ class theme_global_customizer extends DJS_Theme_Customizer {
             "priority" => 100,
         ], ["sanitize_callback" => "sanitize_boolean_field"]);
 
+        $this->option($wp_customize, "agent_discovery_enabled", [
+            "label" => esc_html__("Help AI agents use the website", "djs-wallstreet-pro"),
+            "description" => esc_html__("Provides /llms.txt, an ARD manifest and WebMCP tools: search, comment and contact forms and the toolbox. Off on websites hidden from search engines.", "djs-wallstreet-pro"),
+            "section" => "themeoptions_section_settings",
+            "type" => "checkbox",
+            "priority" => 100,
+        ], ["sanitize_callback" => "sanitize_boolean_field"]);
+
         $this->option($wp_customize, "scroll_to_top_enabled", [
             "label" => esc_html__("Enable Scroll To Top Setting", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
