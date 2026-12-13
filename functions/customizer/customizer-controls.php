@@ -97,4 +97,29 @@ jQuery(document).ready(function($) {
             }
         }
     }
+
+    if (!class_exists("DJS_Editor_Customize_Control")) {
+        /**
+         * Textfeld mit dem kleinen Editor von WordPress (fett, kursiv, Listen, Link). Der Editor
+         * haengt sich im Browser an das Textfeld (assets/customizer/editor/editor.js); ohne ihn
+         * bleibt ein Textfeld, das HTML annimmt. Die Einstellung braucht wp_kses_post.
+         */
+        class DJS_Editor_Customize_Control extends WP_Customize_Control {
+            public $type = "djs_editor";
+
+            public function enqueue() {
+                wp_enqueue_editor();
+                $file = get_template_directory() . "/assets/customizer/editor/editor.js";
+                wp_enqueue_script("djs-customizer-editor", THEME_ASSETS_PATH_URI . "/customizer/editor/editor.js", ["customize-controls", "editor"], (string) @filemtime($file), true);
+            }
+
+            public function render_content() { ?>
+                <label for="<?php echo esc_attr("djs-editor-" . md5((string) $this->id)); ?>" class="customize-control-title"><?php echo esc_html($this->label); ?></label>
+                <?php if ((string) $this->description !== "") { ?>
+                    <span class="description customize-control-description"><?php echo esc_html($this->description); ?></span>
+                <?php } ?>
+                <textarea class="djs-customize-editor" id="<?php echo esc_attr("djs-editor-" . md5((string) $this->id)); ?>" rows="8" <?php $this->link(); ?>><?php echo esc_textarea((string) $this->value()); ?></textarea>
+            <?php }
+        }
+    }
 }

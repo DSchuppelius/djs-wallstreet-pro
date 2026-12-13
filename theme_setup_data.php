@@ -162,6 +162,27 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             "home_meta_description" => "",
             "home_content_page" => 0,
 
+            // Profil der Website (Unternehmen oder Person): Abschnitt "profile" der Startseite und strukturierte Daten
+            "site_profile_type" => "",
+            "site_profile_name" => "",
+            "site_profile_alternate_name" => "",
+            "site_profile_job_title" => "",
+            "site_profile_heading" => "",
+            "site_profile_text" => "",
+            "site_profile_image" => "",
+            "site_profile_telephone" => "",
+            "site_profile_email" => "",
+            "site_profile_street" => "",
+            "site_profile_postal_code" => "",
+            "site_profile_city" => "",
+            "site_profile_region" => "",
+            "site_profile_country" => "",
+            "site_profile_show_contact" => true,
+            "site_profile_founding_date" => "",
+            "site_profile_founder" => "",
+            "site_profile_same_as" => "",
+            "site_profile_page" => 0,
+
             // Blog Meta
             "blog_template_content_excerpt_get_setting" => "excerpt",
             "blog_template_content_excerpt_length" => 275,

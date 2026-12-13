@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.48.13
+- **Version:** 3.49.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -149,6 +149,22 @@ Contact Page Tempalte: Create a page as you do in WordPress and select the page 
 ### Front Page Added with the theme
 
 It has header(logo + menus), Home Featured Image, services, recent comments widgets and footer.
+
+### Profile: who is behind the website
+
+Customizer > "Profile (company or person)". The details are entered once and shown twice:
+
+- as structured data (JSON-LD, schema.org) in the `<head>` of the home page - type by the chosen
+  kind, only what is filled in, `@id` `<home>#profile`
+- as the home page section `profile` (heading, picture, text, optionally address, phone and email,
+  a button to a page with more) - enable and position it in the theme layout manager
+  (Post-Types plugin 1.27.2 or newer)
+
+Without a kind there is no profile. The kinds are data (`functions/theme/site-profile-types.json`;
+each needs a label in `functions/customizer/childs/customizer-profile.php`), the structured data is
+built by `DJS_Site_Profile` (`tests/site-profile.test.php`). Filters: `djs_site_profile`,
+`djs_site_profile_schema`, `djs_site_profile_schema_enabled` - switch the output off with the last
+one if an SEO plugin already describes the same company or person, otherwise it is there twice.
 
 ### Site Title and Description
 

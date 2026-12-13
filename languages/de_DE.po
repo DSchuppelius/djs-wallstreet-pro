@@ -3132,3 +3132,159 @@ msgstr "Drucken"
 msgctxt "Block style name"
 msgid "Share"
 msgstr "Teilen"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Person"
+msgstr "Person"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Organization (company, association)"
+msgstr "Organisation (Unternehmen, Verein)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Local business"
+msgstr "Lokales Unternehmen"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Professional service (agency, consultancy, IT)"
+msgstr "Dienstleister (Agentur, Beratung, IT)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Tax consultancy, accounting"
+msgstr "Steuerberatung, Buchhaltung"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Law firm, notary"
+msgstr "Kanzlei, Notariat"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Medical practice"
+msgstr "Arztpraxis"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Shop"
+msgstr "Ladengeschäft"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profile (company or person)"
+msgstr "Profil (Unternehmen oder Person)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Who is behind this website. Search engines get these details as structured data on the home page. The home page section named profile shows them to visitors - enable and position it in the theme layout manager."
+msgstr "Wer hinter dieser Website steht. Suchmaschinen bekommen diese Angaben als strukturierte Daten auf der Startseite. Der Startseiten-Abschnitt „profile“ zeigt sie den Besuchern – im Layout-Manager des Themes einschalten und anordnen."
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Kind of profile"
+msgstr "Art des Profils"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Without a kind there is no profile: no structured data and no section."
+msgstr "Ohne Art gibt es kein Profil: keine strukturierten Daten und keinen Abschnitt."
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "No profile"
+msgstr "Kein Profil"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Name of the company or person. Empty: the site title."
+msgstr "Name des Unternehmens oder der Person. Leer: der Titel der Website."
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Other name or short name"
+msgstr "Weiterer Name oder Kurzname"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Job title"
+msgstr "Berufsbezeichnung"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Only for a person."
+msgstr "Nur bei einer Person."
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Heading of the section"
+msgstr "Überschrift des Abschnitts"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Empty: the name."
+msgstr "Leer: der Name."
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Text"
+msgstr "Text"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Shown in the section. Search engines get the beginning as description."
+msgstr "Steht im Abschnitt. Suchmaschinen bekommen den Anfang als Beschreibung."
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Picture (portrait, office, team)"
+msgstr "Bild (Porträt, Büro, Team)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Street and number"
+msgstr "Straße und Hausnummer"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Postal code"
+msgstr "Postleitzahl"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "City"
+msgstr "Ort"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Region or state"
+msgstr "Region oder Bundesland"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Country"
+msgstr "Land"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Two letters, for example DE."
+msgstr "Zwei Buchstaben, zum Beispiel DE."
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Show address, phone and email in the section"
+msgstr "Anschrift, Telefon und E-Mail im Abschnitt zeigen"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Search engines get them either way."
+msgstr "Suchmaschinen bekommen sie in jedem Fall."
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Founded"
+msgstr "Gegründet"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Year (2000) or date (2000-04-01). Only for a company."
+msgstr "Jahr (2000) oder Datum (2000-04-01). Nur bei einem Unternehmen."
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Founder"
+msgstr "Gründer"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Only for a company."
+msgstr "Nur bei einem Unternehmen."
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profiles elsewhere"
+msgstr "Profile an anderer Stelle"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "One address per line: social networks, business directories, Wikipedia. Tells search engines that these belong to the same company or person."
+msgstr "Eine Adresse je Zeile: soziale Netzwerke, Branchenverzeichnisse, Wikipedia. Sagt Suchmaschinen, dass sie zu demselben Unternehmen oder derselben Person gehören."
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Page with more"
+msgstr "Seite mit mehr"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "The section gets a button to this page."
+msgstr "Der Abschnitt bekommt einen Knopf zu dieser Seite."
+
+#: template-parts/index/index-profile.php
+msgid "Learn more"
+msgstr "Mehr erfahren"
