@@ -335,9 +335,9 @@ if ($style === "hub") {
             <section class="tool-area surface-card" id="bereich-<?php echo esc_attr($area["slug"]); ?>" data-tool-group aria-label="<?php echo esc_attr($area["name"]); ?>">
                 <?php /* Im Archiv nennt das Seitenbanner den Bereich ("Toolbox – Netzwerk", djs_tool_overview_heading),
                          auf der Seite fuer einen festen Bereich der Seitentitel. Nur ein Seitentemplate mit ?tab=
-                         braucht die Ueberschrift hier (mittig, mit Trenner) - und die Startansicht mit nur einem
-                         Bereich, dessen Name sonst nirgends staende. Die Anzahlen stehen auf den Feldern darunter. */
-                if ($single || (!djs_is_tool_overview() && !$only)) {
+                         braucht die Ueberschrift hier (mittig, mit Trenner). Die Anzahlen stehen auf den Feldern darunter.
+                         Gibt es nur diesen einen Bereich, steht er wie im Archiv ohne Ueberschrift da. */
+                if (!$single && !djs_is_tool_overview() && !$only) {
                     djs_section_heading(esc_html($area["name"]), esc_html((string) ($area["desc"] ?? "")));
                 } elseif (($area["desc"] ?? "") !== "") { ?>
                     <p class="tool-area__desc tool-hub__desc"><?php echo esc_html($area["desc"]); ?></p>
