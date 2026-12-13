@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.48.13:
+
+1. Inhaltsabschnitt der Startseite (Abschnitt "content" im Layout-Manager, Seite unter Homepage-Einstellungen > "Seite fuer den Inhaltsabschnitt") im Aufbau der anderen Abschnitte: der Titel der gewaehlten Seite als Abschnittsueberschrift mit Trenner, darunter der Inhalt in einer Karte wie auf der Seite selbst. Bisher stand der Text ohne Ueberschrift und ohne Flaeche direkt auf dem Hintergrund. Gedacht fuer Text ueber das Unternehmen oder die Person. Filter djs_home_content_heading (false) laesst die Ueberschrift weg. Enthaelt die Seite einen "Weiterlesen"-Block, zeigt die Startseite wie bisher nur den Teil davor und den Knopf zur ganzen Seite
+
 #### Version 3.48.12:
 
 1. Toolbox und Databox mit nur einem Bereich zeigen die Ansicht dieses Bereichs, wie man sie in der Darstellung "hub" nach der Wahl eines Bereichs sieht: die Tools als dichte Karten je Unterbereich, die Unterbereiche als Filter darueber, ohne eigene Ueberschrift. Das gilt jetzt in jeder eingestellten Darstellung - mit nur einem Bereich nimmt die Uebersicht immer "hub" (djs_tool_overview_style). 3.48.11 hatte in Liste, Kacheln und Reitern stattdessen je Unterbereich einen Kasten gezeigt; das war nicht gemeint. Seitenbanner, Pfad und die Ansicht "Neu" richten sich nach derselben Regel. Mit zwei und mehr Bereichen aendert sich nichts
