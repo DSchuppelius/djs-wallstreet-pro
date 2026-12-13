@@ -1555,5 +1555,29 @@ msgid "Contour lines (lines as on a topographic map)"
 msgstr "Eş yükselti eğrileri (topografik haritadaki gibi çizgiler)"
 
 #: functions/theme/accent_style.php
+msgid "Zone frame (letters and numbers along the edge, as on a drawing sheet)"
+msgstr "Bölge çerçevesi (çizim paftasındaki gibi kenar boyunca harfler ve rakamlar)"
+
+#: functions/theme/accent_style.php
+msgid "Constellation (each area gets its own constellation, computed from its name)"
+msgstr "Takımyıldız (her alan, adından hesaplanan kendi takımyıldızını alır)"
+
+#: functions/theme/accent_style.php
+msgid "Monogram (the initial as a large outline in the background)"
+msgstr "Monogram (baş harf, arka planda büyük bir kontur olarak)"
+
+#: functions/theme/accent_style.php
+msgid "Layers (a stack of sheets behind the card, thicker with more tools)"
+msgstr "Katmanlar (kartın arkasında bir yaprak yığını, araç sayısı arttıkça kalınlaşır)"
+
+#: functions/theme/accent_style.php
+msgid "Halftone (a dot screen fades out of the corner, as in newspaper print)"
+msgstr "Yarım ton (gazete baskısındaki gibi köşeden dağılan nokta taraması)"
+
+#: functions/theme/accent_style.php
+msgid "Hatching (a hatched corner like a section in a technical drawing)"
+msgstr "Tarama (teknik çizimdeki kesit gibi taranmış bir köşe)"
+
+#: functions/theme/accent_style.php
 msgid "Sheet"
 msgstr "Pafta"

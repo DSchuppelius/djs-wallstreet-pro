@@ -1631,5 +1631,29 @@ msgid "Contour lines (lines as on a topographic map)"
 msgstr "Curve di livello (linee come su una carta topografica)"
 
 #: functions/theme/accent_style.php
+msgid "Zone frame (letters and numbers along the edge, as on a drawing sheet)"
+msgstr "Cornice a zone (lettere e numeri lungo il bordo, come su una tavola tecnica)"
+
+#: functions/theme/accent_style.php
+msgid "Constellation (each area gets its own constellation, computed from its name)"
+msgstr "Costellazione (ogni area riceve la propria costellazione, calcolata dal nome)"
+
+#: functions/theme/accent_style.php
+msgid "Monogram (the initial as a large outline in the background)"
+msgstr "Monogramma (l’iniziale come grande contorno sullo sfondo)"
+
+#: functions/theme/accent_style.php
+msgid "Layers (a stack of sheets behind the card, thicker with more tools)"
+msgstr "Strati (una pila di fogli dietro la scheda, più spessa con più strumenti)"
+
+#: functions/theme/accent_style.php
+msgid "Halftone (a dot screen fades out of the corner, as in newspaper print)"
+msgstr "Mezzatinta (un retino di punti sfuma dall’angolo, come nella stampa dei giornali)"
+
+#: functions/theme/accent_style.php
+msgid "Hatching (a hatched corner like a section in a technical drawing)"
+msgstr "Tratteggio (un angolo tratteggiato come una sezione in un disegno tecnico)"
+
+#: functions/theme/accent_style.php
 msgid "Sheet"
 msgstr "Foglio"

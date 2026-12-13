@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.55.0:
+
+1. Akzentstil: sechs weitere Stile (Customizer, Theme-Stil > "Akzentstil"). Koordinatenrahmen: der Rand der Karte traegt Felder wie ein Planblatt, Buchstaben oben und Ziffern links; unter Abschnittsueberschriften eine Reihe Felder. Sternbild: jeder Bereich bekommt sein eigenes Sternbild, errechnet aus dem Namen; Abschnittsueberschriften das ihres Titels. Monogramm: der Anfangsbuchstabe steht gross und nur als Kontur im Hintergrund der Karte und hinter der Abschnittsueberschrift. Schichten: hinter der Karte liegen ein bis drei weitere Blaetter - mehr, je groesser der Bereich im Vergleich zum groessten ist. Halbton: ein Punktraster laeuft aus der Kartenecke aus. Schraffur: eine schraffierte Ecke unten rechts wie eine Schnittflaeche
+2. Koordinatenrahmen, Sternbild und Monogramm bringen eigenes Markup mit (djs_accent_card_markup(), djs_accent_heading_markup()), Schichten eine Klasse an der Karte (djs_accent_card_class(), neues Argument "max" der Bereichskarte: Anzahl des groessten Bereichs). Wie bisher nur beim gewaehlten Stil und fuer Vorleser verborgen
+3. tests/accent-style.test.php: Sternbild (Sterne von links nach rechts, alle auf der Flaeche, fuer denselben Namen immer gleich), Anfangsbuchstabe, Felder, Zahl der Blaetter, Klasse je Stil
+4. Uebersetzungen der neuen Texte in allen zwoelf Sprachen
+
 #### Version 3.54.0:
 
 1. Akzentstil: fuenf weitere Stile (Customizer, Theme-Stil > "Akzentstil"), die die ganze Karte anfassen. Schriftfeld: jede Bereichskarte ist ein Zeichnungsblatt mit Schriftfeld (Bereich, Anzahl, Blatt "07 / 19"), Abschnittsueberschriften tragen ihre laufende Blattnummer. Binaerzaehler: die Anzahl der Tools leuchtet als Binaerzahl (69 = 01000101, daneben 0x45), in Abschnittsueberschriften deren laufende Nummer. Signatur: jeder Bereich bekommt statt des Icons ein eigenes Zeichen aus 5 x 5 Feldern, errechnet aus seinem Namen; Abschnittsueberschriften das Zeichen ihres Titels. Typenschild: genietete Platte, gepraegter Titel, die Anzahl im gestanzten Feld. Hoehenlinien: Linien wie auf einer topografischen Karte ziehen aus der Kartenecke

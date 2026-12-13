@@ -310,11 +310,12 @@ if ($style === "hub") {
             <section class="tool-area surface-card" aria-label="<?php esc_attr_e("Areas", "djs-wallstreet-pro"); ?>">
                 <div class="card-grid card-grid--3 tool-area-grid">
                     <?php $n = 0;
+                    $most = $areas ? max(array_map(static fn(array $area): int => count($area["tools"]), $areas)) : 0;
                     foreach ($areas as $area) {
                         // Meistaufgerufene zuerst, dann die mit Haekchen "im Menue zeigen" (usort ist stabil)
                         $rank = static fn(array $tool): array => [$by_hits ? djs_tools_hits_of($tool) : 0, (int) !empty($tool["in_menu"])];
                         usort($area["tools"], static fn(array $a, array $b): int => $rank($b) <=> $rank($a));
-                        get_template_part("template-parts/tool/area-card", null, ["area" => $area, "index" => $n++, "total" => count($areas), "limit" => 4, "sorted" => true, "subs" => true, "url" => add_query_arg("tab", $area["slug"], $base)]);
+                        get_template_part("template-parts/tool/area-card", null, ["area" => $area, "index" => $n++, "total" => count($areas), "max" => $most, "limit" => 4, "sorted" => true, "subs" => true, "url" => add_query_arg("tab", $area["slug"], $base)]);
                     } ?>
                 </div>
             </section>

@@ -77,7 +77,7 @@ check("SVG: verborgen fuer Vorleser, 25 Felder", str_contains($svg, 'aria-hidden
 $facts = ["name" => "A & <b>", "count" => 69, "index" => 7, "total" => 19, "label" => "Tools"];
 foreach (array_keys(DJS_ACCENT_STYLES) as $style) {
     foreach (["icon", "head", "foot"] as $slot) {
-        $expected = [$style, $slot] === ["signature", "icon"] || [$style, $slot] === ["binary", "head"] || [$style, $slot] === ["titleblock", "foot"];
+        $expected = in_array([$style, $slot], [["signature", "icon"], ["binary", "head"], ["titleblock", "foot"], ["constellation", "head"], ["monogram", "foot"], ["zones", "foot"]], true);
         check("$style/$slot: " . ($expected ? "Markup" : "nichts"), (djs_accent_card_markup($style, $slot, $facts) !== "") === $expected);
     }
 }
@@ -92,9 +92,45 @@ check("Schriftfeld ohne Nummer: kein Feld Blatt", !str_contains($plate, "Sheet")
 $bits = djs_accent_card_markup("binary", "head", $facts);
 check("Binaerzaehler: Punkte und Hexzahl", substr_count($bits, "<i") === 8 && substr_count($bits, "is-on") === 3 && str_contains($bits, "0x45"), $bits);
 
+// --- Sternbild, Monogramm, Koordinatenrahmen, Schichten -----------------------------------------
+foreach (["Netzwerk", "3D-Drucker", "Ä", ""] as $name) {
+    foreach ([[150, 56, 6], [180, 34, 7]] as [$w, $h, $n]) {
+        $stars = djs_accent_stars($name, $w, $h, $n);
+        $ok    = count($stars["points"]) === $n && $stars["bright"] >= 0 && $stars["bright"] < $n;
+        $last  = -1;
+        foreach ($stars["points"] as [$x, $y]) {
+            $ok   = $ok && $x > $last && $x >= 4 && $x <= $w - 4 && $y >= 4 && $y <= $h - 4;
+            $last = $x;
+        }
+        check("Sternbild von \"$name\" ($w x $h): $n Sterne von links nach rechts, alle auf der Flaeche", $ok, json_encode($stars));
+    }
+}
+check("Sternbild: immer dasselbe, Schreibweise zaehlt nicht", djs_accent_stars("Netzwerk", 150, 56) === djs_accent_stars(" netzwerk ", 150, 56));
+check("Sternbild: verschiedene Namen, verschiedene Bilder", djs_accent_stars("Netzwerk", 150, 56) !== djs_accent_stars("Server", 150, 56));
+check("Sternbild: Zahl der Sterne bleibt zwischen 2 und 7", count(djs_accent_stars("x", 150, 56, 99)["points"]) === 7 && count(djs_accent_stars("x", 150, 56, 0)["points"]) === 2);
+$sky = djs_accent_card_markup("constellation", "head", $facts);
+check("Sternbild: SVG, verborgen, sechs Sterne, einer gross", str_contains($sky, 'aria-hidden="true"') && substr_count($sky, "<circle") === 6 && substr_count($sky, 'r="3.2"') === 1, $sky);
+check("Anfangsbuchstabe: gross, Zeichen davor zaehlen nicht", djs_accent_initial("netzwerk") === "N" && djs_accent_initial(" «3D-Drucker»") === "3" && djs_accent_initial("ärger") === "Ä");
+check("Anfangsbuchstabe: leer ohne Buchstaben", djs_accent_initial("") === "" && djs_accent_initial(" – ") === "");
+check("Monogramm: verborgen, kein span", djs_accent_card_markup("monogram", "foot", ["name" => "Netzwerk"] + $facts) === '<b class="card-monogram" aria-hidden="true">N</b>');
+check("Monogramm ohne Buchstaben: nichts", djs_accent_card_markup("monogram", "foot", ["name" => "&"] + $facts) === "");
+$zones = djs_accent_card_markup("zones", "foot", $facts);
+check("Koordinatenrahmen: verborgen, Felder oben und links", str_contains($zones, 'aria-hidden="true"') && substr_count($zones, "<i>") === count(DJS_ACCENT_ZONES["x"]) + count(DJS_ACCENT_ZONES["y"]), $zones);
+foreach ([[0, 0, 1], [5, 0, 1], [48, 338, 1], [112, 338, 1], [113, 338, 2], [225, 338, 2], [226, 338, 3], [338, 338, 3], [3, 3, 3]] as [$count, $max, $layers]) {
+    check("Schichten: $count von $max = $layers", djs_accent_layers($count, $max) === $layers, (string) djs_accent_layers($count, $max));
+}
+foreach (array_keys(DJS_ACCENT_STYLES) as $style) {
+    $class = djs_accent_card_class($style, ["count" => 338, "max" => 338]);
+    check("Klasse an der Karte, $style", $class === ($style === "layers" ? " card-layers-3" : ""), $class);
+}
+check("Schichten: ein Blatt braucht keine Klasse", djs_accent_card_class("layers", ["count" => 1, "max" => 338]) === "");
+
 // --- Abschnittsueberschrift ---------------------------------------------------------------------
 check("Ueberschrift, Binaerzaehler: Nummer 2", djs_accent_heading_markup("binary", "Titel", 2) === djs_accent_bits_markup(2));
 check("Ueberschrift, Signatur: Zeichen des Titels ohne HTML", djs_accent_heading_markup("signature", "<em>Blog</em>", 1) === djs_accent_glyph_svg("Blog"));
+check("Ueberschrift, Sternbild: Zeichen des Titels ohne HTML", djs_accent_heading_markup("constellation", "<em>Blog</em>", 1) === djs_accent_stars_svg("Blog", 180, 34, 7));
+check("Ueberschrift, Monogramm: Anfangsbuchstabe ohne HTML", djs_accent_heading_markup("monogram", "<em>blog</em>", 1) === djs_accent_monogram_markup("B"));
+check("Ueberschrift, Koordinatenrahmen: fuenf Felder", substr_count(djs_accent_heading_markup("zones", "Titel", 1), "<i>") === 5);
 check("Ueberschrift, andere Stile: nichts", djs_accent_heading_markup("light", "Titel", 1) === "" && djs_accent_heading_markup("classic", "Titel", 1) === "");
 
 echo $failed ? "$failed fehlgeschlagen, $passed bestanden\n" : "Alle $passed Pruefungen bestanden.\n";

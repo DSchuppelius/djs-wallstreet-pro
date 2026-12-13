@@ -1631,5 +1631,29 @@ msgid "Contour lines (lines as on a topographic map)"
 msgstr "Courbes de niveau (lignes comme sur une carte topographique)"
 
 #: functions/theme/accent_style.php
+msgid "Zone frame (letters and numbers along the edge, as on a drawing sheet)"
+msgstr "Cadre à repères (lettres et chiffres le long du bord, comme sur un plan)"
+
+#: functions/theme/accent_style.php
+msgid "Constellation (each area gets its own constellation, computed from its name)"
+msgstr "Constellation (chaque domaine reçoit sa propre constellation, calculée à partir de son nom)"
+
+#: functions/theme/accent_style.php
+msgid "Monogram (the initial as a large outline in the background)"
+msgstr "Monogramme (l’initiale en grand contour à l’arrière-plan)"
+
+#: functions/theme/accent_style.php
+msgid "Layers (a stack of sheets behind the card, thicker with more tools)"
+msgstr "Couches (une pile de feuilles derrière la carte, plus épaisse avec plus d’outils)"
+
+#: functions/theme/accent_style.php
+msgid "Halftone (a dot screen fades out of the corner, as in newspaper print)"
+msgstr "Demi-teinte (une trame de points s’estompe depuis le coin, comme dans la presse)"
+
+#: functions/theme/accent_style.php
+msgid "Hatching (a hatched corner like a section in a technical drawing)"
+msgstr "Hachures (un coin hachuré comme une coupe dans un dessin technique)"
+
+#: functions/theme/accent_style.php
 msgid "Sheet"
 msgstr "Feuille"

@@ -13,7 +13,7 @@
  *   .accent-frame    Familie "Fassung": der Stil fasst Karten und Titel selbst ein
  *   .accent-<name>   der Stil - Zeichen: light, scale, led, pulse, dimension, trace, morse, level;
  *                    Fassung: corners, cut, register, cursor, titleblock, binary, signature,
- *                    nameplate, contour
+ *                    nameplate, contour, zones, constellation, monogram, layers, halftone, hatch
  *
  * Jeder Selektor hier beginnt mit einer .accent-Klasse (tests/accent-style.test.mjs) - ohne sie
  * aendert diese Datei nichts. Formen aus Linienzuegen (Puls, Leiterbahn) sind Polygone um eine
@@ -883,6 +883,313 @@
         -webkit-mask: var(--contour-hill-fade);
         mask: var(--contour-hill-fade);
     }
+
+    /* ---- Koordinatenrahmen: Felder am Rand wie auf einem Planblatt - Buchstaben oben, Ziffern
+            links (.card-zones aus djs_accent_card_markup(), unter der Abschnittsueberschrift eine Reihe) */
+    .accent-zones {
+        --zone-line: 1px solid var(--color-primary);
+        --zone-x: 0.875rem;
+        --zone-y: 1.125rem;
+    }
+
+    .accent-zones .tool-box__group,
+    .accent-zones .tool-hub .tool-area-grid .tool-area-card--hub.surface-card,
+    .accent-zones .entry-content :where(blockquote, .wp-block-quote) {
+        border-radius: 4px;
+        box-shadow: inset 0 0 0 1px var(--color-primary);
+    }
+
+    .accent-zones .tool-box__group {
+        border-color: transparent;
+    }
+
+    .accent-zones .tool-hub .tool-area-grid .tool-area-card--hub.surface-card:has(> .card-zones) {
+        padding-top: calc(1.1rem + var(--zone-x));
+        padding-left: calc(1.1rem + var(--zone-y));
+    }
+
+    .accent-zones .card-zones {
+        display: block;
+    }
+
+    .accent-zones .card-zones > span {
+        position: absolute;
+        display: flex;
+        pointer-events: none;
+    }
+
+    .accent-zones .card-zones__x {
+        top: 0;
+        right: 0;
+        left: var(--zone-y);
+        height: var(--zone-x);
+        border-bottom: var(--zone-line);
+        border-left: var(--zone-line);
+    }
+
+    .accent-zones .card-zones__y {
+        top: var(--zone-x);
+        bottom: 0;
+        left: 0;
+        flex-direction: column;
+        width: var(--zone-y);
+        border-top: var(--zone-line);
+        border-right: var(--zone-line);
+    }
+
+    .accent-zones .card-zones i,
+    .accent-zones .section-heading__sep > i {
+        display: grid;
+        flex: 1 1 0;
+        place-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.5625rem;
+        font-style: normal;
+        line-height: 1;
+        opacity: 0.85;
+    }
+
+    .accent-zones .card-zones__x > i + i,
+    .accent-zones .section-heading__sep > i + i {
+        border-left: var(--zone-line);
+    }
+
+    .accent-zones .card-zones__y > i + i {
+        border-top: var(--zone-line);
+    }
+
+    .accent-zones .section-heading__sep {
+        display: flex;
+        width: min(15.625rem, 70%);
+        height: var(--zone-x);
+        margin-top: 1rem;
+        border: var(--zone-line);
+        border-radius: 0;
+    }
+
+    /* ---- Sternbild: jeder Bereich hat sein eigenes, errechnet aus dem Namen (.star-sign aus
+            djs_accent_stars_svg()) - in der Karte hinter dem Kopf, unter der Abschnittsueberschrift */
+    .accent-constellation .star-sign {
+        display: block;
+        overflow: visible;
+        color: var(--color-primary);
+    }
+
+    .accent-constellation .star-sign polyline {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1;
+        opacity: 0.6;
+    }
+
+    .accent-constellation .star-sign circle {
+        fill: currentColor;
+    }
+
+    .accent-constellation .tool-hub .tool-area-grid .tool-area-card--hub.surface-card {
+        isolation: isolate;
+    }
+
+    .accent-constellation .tool-area-card--hub > .star-sign {
+        position: absolute;
+        top: 0.6rem;
+        right: 3.2rem;
+        z-index: -1;
+        width: min(7rem, 40%);
+        height: auto;
+        pointer-events: none;
+    }
+
+    .accent-constellation .section-heading__sep {
+        display: flex;
+        justify-content: center;
+        width: auto;
+        height: auto;
+        margin-top: 0.6rem;
+    }
+
+    .accent-constellation .section-heading__sep > .star-sign {
+        max-width: 70%;
+        height: auto;
+    }
+
+    /* ---- Monogramm: der Anfangsbuchstabe gross und nur als Kontur im Hintergrund
+            (.card-monogram aus djs_accent_monogram_markup()) */
+    .accent-monogram {
+        --monogram-stroke: 1.5px color-mix(in oklab, var(--color-primary) 45%, transparent);
+    }
+
+    .accent-monogram .tool-hub .tool-area-grid .tool-area-card--hub.surface-card,
+    .accent-monogram .section-heading {
+        isolation: isolate;
+    }
+
+    .accent-monogram .section-heading {
+        position: relative;
+    }
+
+    .accent-monogram .card-monogram {
+        position: absolute;
+        z-index: -1;
+        display: flex;
+        color: transparent;
+        font-weight: 700;
+        line-height: 0.8;
+        pointer-events: none;
+        -webkit-text-stroke: var(--monogram-stroke);
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    .accent-monogram .tool-area-card--hub > .card-monogram {
+        inset: 0;
+        align-items: flex-end;
+        justify-content: flex-end;
+        overflow: hidden;
+        padding-right: 0.3rem;
+        border-radius: inherit;
+        font-size: 11rem;
+    }
+
+    /* Hinter dem Titel: das Monogramm richtet sich an der ganzen Ueberschrift aus */
+    .accent-monogram .section-heading__sep {
+        position: static;
+    }
+
+    .accent-monogram .section-heading__sep > .card-monogram {
+        display: flex;
+        top: 50%;
+        left: 50%;
+        font-size: 6.5rem;
+        translate: -50% -50%;
+    }
+
+    /* ---- Schichten: hinter der Karte liegen weitere Blaetter - je mehr Tools, desto mehr
+            (.card-layers-2 und -3 aus djs_accent_card_class()) */
+    .accent-layers {
+        --layer-fill: var(--color-base-200);
+        --layer-1: 5px 5px 0 -1px var(--layer-fill), 5px 5px 0 0 var(--color-primary);
+        --layer-2: 10px 10px 0 -1px var(--layer-fill), 10px 10px 0 0 color-mix(in oklab, var(--color-primary) 70%, transparent);
+        --layer-3: 15px 15px 0 -1px var(--layer-fill), 15px 15px 0 0 color-mix(in oklab, var(--color-primary) 45%, transparent);
+        --layer-lines:
+            linear-gradient(var(--color-primary), var(--color-primary)) center top / 100% 2px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 60%, transparent), color-mix(in oklab, var(--color-primary) 60%, transparent)) center / 76% 2px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 30%, transparent), color-mix(in oklab, var(--color-primary) 30%, transparent)) center bottom / 52% 2px no-repeat;
+    }
+
+    .accent-layers .tool-box__group,
+    .accent-layers .tool-hub .tool-area-grid .tool-area-card--hub.surface-card,
+    .accent-layers .entry-content :where(blockquote, .wp-block-quote) {
+        box-shadow: inset 0 1px 0 var(--glass-shine), var(--layer-1);
+    }
+
+    .accent-layers .tool-hub .tool-area-grid .tool-area-card--hub.surface-card.card-layers-2 {
+        box-shadow: inset 0 1px 0 var(--glass-shine), var(--layer-1), var(--layer-2);
+    }
+
+    .accent-layers .tool-hub .tool-area-grid .tool-area-card--hub.surface-card.card-layers-3 {
+        box-shadow: inset 0 1px 0 var(--glass-shine), var(--layer-1), var(--layer-2), var(--layer-3);
+    }
+
+    .accent-layers .section-heading__sep {
+        width: min(15.625rem, 70%);
+        height: 14px;
+        margin-top: 1rem;
+        border-radius: 0;
+        background: var(--layer-lines);
+    }
+
+    /* ---- Halbton: ein Druckraster aus Punkten laeuft aus der Kartenecke aus */
+    .accent-halftone {
+        --halftone-dots: radial-gradient(var(--color-primary) 1.3px, transparent 1.7px) 0 0 / 8px 8px;
+        --halftone-fade: radial-gradient(ellipse 100% 100% at 100% 0, #000 10%, transparent 70%);
+        --halftone-strip-fade: linear-gradient(90deg, transparent, #000, transparent);
+    }
+
+    .accent-halftone .tool-box__group,
+    .accent-halftone .tool-hub .tool-area-grid .tool-area-card--hub.surface-card,
+    .accent-halftone .entry-content :where(blockquote, .wp-block-quote) {
+        isolation: isolate;
+    }
+
+    .accent-halftone .tool-box__group::before,
+    .accent-halftone .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::before,
+    .accent-halftone .entry-content :where(blockquote, .wp-block-quote)::before {
+        content: "";
+        top: 0;
+        right: 0;
+        z-index: -1;
+        width: min(14rem, 80%);
+        height: min(9.5rem, 100%);
+        border-top-right-radius: inherit;
+        background: var(--halftone-dots);
+        opacity: 0.7;
+        -webkit-mask: var(--halftone-fade);
+        mask: var(--halftone-fade);
+    }
+
+    .accent-halftone .section-heading__sep {
+        width: min(15.625rem, 70%);
+        height: 16px;
+        margin-top: 0.9rem;
+        border-radius: 0;
+        background: var(--halftone-dots);
+        -webkit-mask: var(--halftone-strip-fade);
+        mask: var(--halftone-strip-fade);
+    }
+
+    /* ---- Schraffur: eine schraffierte Ecke unten rechts wie die Schnittflaeche in einer technischen Zeichnung */
+    .accent-hatch {
+        --hatch: repeating-linear-gradient(45deg, var(--color-primary) 0 1px, transparent 1px 7px);
+        --hatch-size: 4.5rem;
+        --hatch-corner: linear-gradient(to bottom right, transparent 50%, #000 50%);
+        --hatch-edge: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--color-primary) calc(50% - 1px), var(--color-primary) 50%, transparent 50%);
+    }
+
+    .accent-hatch .tool-box__group,
+    .accent-hatch .tool-hub .tool-area-grid .tool-area-card--hub.surface-card,
+    .accent-hatch .entry-content :where(blockquote, .wp-block-quote) {
+        isolation: isolate;
+    }
+
+    .accent-hatch .tool-box__group::before,
+    .accent-hatch .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::before,
+    .accent-hatch .entry-content :where(blockquote, .wp-block-quote)::before,
+    .accent-hatch .tool-box__group::after,
+    .accent-hatch .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::after,
+    .accent-hatch .entry-content :where(blockquote, .wp-block-quote)::after {
+        content: "";
+        right: 0;
+        bottom: 0;
+        z-index: -1;
+        width: var(--hatch-size);
+        height: var(--hatch-size);
+        border-bottom-right-radius: inherit;
+    }
+
+    .accent-hatch .tool-box__group::before,
+    .accent-hatch .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::before,
+    .accent-hatch .entry-content :where(blockquote, .wp-block-quote)::before {
+        background: var(--hatch);
+        opacity: 0.8;
+        -webkit-mask: var(--hatch-corner);
+        mask: var(--hatch-corner);
+    }
+
+    .accent-hatch .tool-box__group::after,
+    .accent-hatch .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::after,
+    .accent-hatch .entry-content :where(blockquote, .wp-block-quote)::after {
+        background: var(--hatch-edge);
+    }
+
+    .accent-hatch .section-heading__sep {
+        width: min(15.625rem, 70%);
+        height: 9px;
+        margin-top: 1rem;
+        border-block: 1px solid var(--color-primary);
+        border-radius: 0;
+        background: var(--hatch);
+    }
 }
 
 /* ==================================================================== */
@@ -1017,7 +1324,15 @@
 .accent-signature .entry-content .wp-block-heading.is-style-section::before,
 .accent-signature .entry-content .wp-block-heading.is-style-section::after,
 .accent-titleblock .entry-content .wp-block-heading.is-style-section::before,
-.accent-contour .entry-content .wp-block-heading.is-style-section::before {
+.accent-contour .entry-content .wp-block-heading.is-style-section::before,
+.accent-zones .entry-content .wp-block-heading.is-style-section::before,
+.accent-constellation .entry-content .wp-block-heading.is-style-section::before,
+.accent-constellation .entry-content .wp-block-heading.is-style-section::after,
+.accent-monogram .entry-content .wp-block-heading.is-style-section::before,
+.accent-monogram .entry-content .wp-block-heading.is-style-section::after,
+.accent-layers .entry-content .wp-block-heading.is-style-section::before,
+.accent-halftone .entry-content .wp-block-heading.is-style-section::before,
+.accent-hatch .entry-content .wp-block-heading.is-style-section::before {
     content: none;
 }
 
@@ -1074,5 +1389,67 @@
 }
 
 .accent-contour .entry-content .wp-block-heading.is-style-section.has-text-align-right::after {
+    margin-left: auto;
+}
+
+/* Koordinatenrahmen: eine Reihe Felder, die Buchstaben im Blocksatz in ihre Mitte gerueckt */
+.accent-zones .entry-content .wp-block-heading.is-style-section::after {
+    content: "A B C D E";
+    display: block;
+    box-sizing: border-box;
+    width: var(--sep-width);
+    height: var(--zone-x);
+    margin-top: 0.5rem;
+    padding-inline: calc(var(--sep-width) / 10 - 0.3em);
+    border: var(--zone-line);
+    background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--color-primary) calc(20% - 1px) 20%);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: calc(var(--zone-x) - 2px);
+    text-align: justify;
+    text-align-last: justify;
+    text-shadow: none;
+    text-transform: none;
+}
+
+.accent-layers .entry-content .wp-block-heading.is-style-section::after,
+.accent-halftone .entry-content .wp-block-heading.is-style-section::after,
+.accent-hatch .entry-content .wp-block-heading.is-style-section::after {
+    display: block;
+    width: var(--sep-width);
+    margin-top: 0.5rem;
+}
+
+.accent-layers .entry-content .wp-block-heading.is-style-section::after {
+    height: 14px;
+    background: var(--layer-lines);
+}
+
+.accent-halftone .entry-content .wp-block-heading.is-style-section::after {
+    height: 16px;
+    background: var(--halftone-dots);
+    -webkit-mask: var(--halftone-strip-fade);
+    mask: var(--halftone-strip-fade);
+}
+
+.accent-hatch .entry-content .wp-block-heading.is-style-section::after {
+    height: 9px;
+    border-block: 1px solid var(--color-primary);
+    background: var(--hatch);
+}
+
+.accent-zones .entry-content .wp-block-heading.is-style-section.has-text-align-center::after,
+.accent-layers .entry-content .wp-block-heading.is-style-section.has-text-align-center::after,
+.accent-halftone .entry-content .wp-block-heading.is-style-section.has-text-align-center::after,
+.accent-hatch .entry-content .wp-block-heading.is-style-section.has-text-align-center::after {
+    margin-inline: auto;
+}
+
+.accent-zones .entry-content .wp-block-heading.is-style-section.has-text-align-right::after,
+.accent-layers .entry-content .wp-block-heading.is-style-section.has-text-align-right::after,
+.accent-halftone .entry-content .wp-block-heading.is-style-section.has-text-align-right::after,
+.accent-hatch .entry-content .wp-block-heading.is-style-section.has-text-align-right::after {
     margin-left: auto;
 }
