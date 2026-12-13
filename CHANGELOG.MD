@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.48.12:
+
+1. Toolbox und Databox mit nur einem Bereich zeigen die Ansicht dieses Bereichs, wie man sie in der Darstellung "hub" nach der Wahl eines Bereichs sieht: die Tools als dichte Karten je Unterbereich, die Unterbereiche als Filter darueber, der Name des Bereichs als Ueberschrift. Das gilt jetzt in jeder eingestellten Darstellung - mit nur einem Bereich nimmt die Uebersicht immer "hub" (djs_tool_overview_style). 3.48.11 hatte in Liste, Kacheln und Reitern stattdessen je Unterbereich einen Kasten gezeigt; das war nicht gemeint. Seitenbanner, Pfad und die Ansicht "Neu" richten sich nach derselben Regel. Mit zwei und mehr Bereichen aendert sich nichts
+
 #### Version 3.48.11:
 
 1. Toolbox und Databox mit nur einem Bereich: Die Uebersicht zeigt ihn gleich so wie die Ansicht eines Bereichs - in den Darstellungen Liste, Kacheln und Reiter je Unterbereich ein Kasten, in der Darstellung "hub" die Tools als dichte Karten mit den Unterbereichen als Filter und dem Namen des Bereichs als Ueberschrift. Bisher stand dort ein einzelner Kasten bzw. eine einzelne Karte, hinter der die Tools erst nach einem Klick kamen. Titel, Adresse und strukturierte Daten bleiben die der ganzen Uebersicht, "Alle zeigen" entfaellt, die Ansicht "Neu" bleibt erreichbar. Der Pfad nennt in der Darstellung "hub" dann nur die Zahl der Tools, nicht "Bereiche (1)". Mit zwei und mehr Bereichen aendert sich nichts

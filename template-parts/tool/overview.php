@@ -20,8 +20,9 @@
  *                  "Beliebt", "Gemerkt" und "Zuletzt benutzt" und je Bereich einer Karte; die Tools
  *                  selbst stehen erst in der Ansicht eines Bereichs (focus), dort als dichte Karten
  *                  je Unterbereich, mit den Unterbereichen als Filter
- *          Gibt es nur einen Bereich, zeigt jede Darstellung ihn gleich so wie mit "focus" - ohne
- *          "Alle zeigen", mit Titel und Adresse der ganzen Uebersicht
+ *          Gibt es nur einen Bereich, gilt immer "hub" (djs_tool_overview_style), und die Startansicht
+ *          zeigt gleich die Ansicht dieses Bereichs - ohne "Alle zeigen", mit Titel und Adresse der
+ *          ganzen Uebersicht
  *   focus  Slug eines Bereichs: list/tiles/hub zeigen dann nur ihn (list/tiles: Unterbereiche als
  *          eigene Kaesten), tabs oeffnet seinen Reiter
  *   base   Adresse dieser Uebersicht ohne ?tab= (fuer "Alle zeigen" und die Reiter)
@@ -38,7 +39,7 @@
 defined("ABSPATH") || exit;
 
 $kind    = ($args["kind"] ?? "") === DJS_TOOL_KIND_DATA ? DJS_TOOL_KIND_DATA : DJS_TOOL_KIND_TOOL;
-$style   = djs_tool_style("overview", (string) ($args["style"] ?? ""));
+$style   = djs_tool_overview_style($kind, (string) ($args["style"] ?? ""));
 djs_use_script("tools");
 $base    = (string) ($args["base"] ?? djs_tool_archive_url($kind));
 $is_data = $kind === DJS_TOOL_KIND_DATA;
@@ -53,9 +54,9 @@ $tabs    = $style === "tabs" && count($areas) > 1 && !$only;
 $active  = $tabs ? ($focus !== "" ? $focus : (string) array_key_first($areas)) : "";
 $narrow  = !$tabs && $focus !== "";
 $intro   = $narrow && !$only ? "" : trim((string) ($args["intro"] ?? ""));
-// Nur ein Bereich: Die Gesamtansicht zeigt ihn wie die Ansicht eines Bereichs, also seine Tools nach
-// Unterbereichen - ein einzelner Kasten oder eine einzelne Karte staende sonst verloren da.
-$single  = !$narrow && count($areas) === 1;
+// Nur ein Bereich (dann gilt immer die Darstellung "hub", djs_tool_overview_style): Die Startansicht
+// zeigt gleich die Ansicht dieses Bereichs, nur ohne "Alle zeigen" und mit Titel und Adresse der Uebersicht.
+$single  = $style === "hub" && !$narrow && count($areas) === 1;
 $other   = !empty($args["other"]) && djs_tools_of_kind($catalog, $other) ? $other : "";
 
 // Tools eines Bereichs nach Unterbereich: zuerst die ohne, dann je Unterbereich eine Gruppe.
@@ -73,8 +74,8 @@ $split = static function (array $area): array {
 
 // Kaesten: in der Gesamtansicht einer je Bereich, in der Ansicht eines Bereichs einer je Unterbereich.
 $boxes = [];
-if ($narrow || $single) {
-    $area = $areas[$single ? (string) array_key_first($areas) : $focus];
+if ($narrow) {
+    $area = $areas[$focus];
     foreach ($split($area) as $part) {
         $boxes[] = [
             "id"    => "bereich-" . $area["slug"] . ($part["slug"] !== "" ? "-" . $part["slug"] : ""),
