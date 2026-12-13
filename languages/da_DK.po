@@ -1539,3 +1539,64 @@ msgstr "MyPic"
 #: 404.php
 msgid "Perhaps you were looking for this:"
 msgstr "Måske ledte du efter dette:"
+
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Accent style"
+msgstr "Accentstil"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "How boxes, cards and headings are marked in the theme color."
+msgstr "Hvordan bokse, kort og overskrifter markeres i temafarven."
+
+#: functions/theme/accent_style.php
+msgid "Classic (edge on the left, line with bar and diamond)"
+msgstr "Klassisk (kant til venstre, linje med bjælke og rombe)"
+
+#: functions/theme/accent_style.php
+msgid "Light line (fine line that fades out)"
+msgstr "Lyslinje (fin linje, der toner ud)"
+
+#: functions/theme/accent_style.php
+msgid "Measuring scale (tick marks like on a ruler)"
+msgstr "Måleskala (delestreger som på en lineal)"
+
+#: functions/theme/accent_style.php
+msgid "LED row (a row of dots, one of them lit)"
+msgstr "LED-række (en række prikker, én lyser)"
+
+#: functions/theme/accent_style.php
+msgid "Pulse (line with a spike like on an oscilloscope)"
+msgstr "Puls (linje med udslag som på et oscilloskop)"
+
+#: functions/theme/accent_style.php
+msgid "Dimension line (line with arrows as in a technical drawing)"
+msgstr "Målelinje (linje med pile som i en teknisk tegning)"
+
+#: functions/theme/accent_style.php
+msgid "Circuit trace (trace with two bends that ends in a solder pad)"
+msgstr "Printbane (bane med to knæk, der ender i en loddeø)"
+
+#: functions/theme/accent_style.php
+msgid "Morse code (dots and dashes spelling DJS)"
+msgstr "Morsetegn (prikker og streger for DJS)"
+
+#: functions/theme/accent_style.php
+msgid "Level meter (bars of different heights)"
+msgstr "Niveaumåler (søjler i forskellig højde)"
+
+#: functions/theme/accent_style.php
+msgid "Corner marks (two angles frame cards and titles)"
+msgstr "Hjørnevinkler (to vinkler indrammer kort og titler)"
+
+#: functions/theme/accent_style.php
+msgid "Cut corner (bevelled corner, titles between slashes)"
+msgstr "Skåret hjørne (affaset hjørne, titler mellem skråstreger)"
+
+#: functions/theme/accent_style.php
+msgid "Register marks (small crosses in the corners, like print marks)"
+msgstr "Pasmærker (små kryds i hjørnerne, som trykmærker)"
+
+#: functions/theme/accent_style.php
+msgid "Cursor (title as an input line with a block cursor)"
+msgstr "Markør (titel som indtastningslinje med blokmarkør)"

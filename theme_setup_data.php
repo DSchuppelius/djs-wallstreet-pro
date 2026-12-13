@@ -77,6 +77,8 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             "fixedheader_enabled" => false,
             "fixedfooter_enabled" => false,
             "bigborder" => false,
+            // Akzentstil: classic = Kante links und Trennlinie mit Balken und Raute, light = Lichtlinie (accent.css)
+            "accent_style" => "classic",
             "parallaxheader_enabled" => false,
             "parallaxbackground_enabled" => false,
             "breadcrumbposition" => 0,

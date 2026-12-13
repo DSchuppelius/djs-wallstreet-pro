@@ -1472,3 +1472,64 @@ msgstr "WBR : Son Yazılar"
 #: 404.php
 msgid "Perhaps you were looking for this:"
 msgstr "Belki bunu arıyordunuz:"
+
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Accent style"
+msgstr "Vurgu stili"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "How boxes, cards and headings are marked in the theme color."
+msgstr "Kutuların, kartların ve başlıkların tema renginde nasıl işaretleneceği."
+
+#: functions/theme/accent_style.php
+msgid "Classic (edge on the left, line with bar and diamond)"
+msgstr "Klasik (solda kenar, çubuklu ve baklavalı çizgi)"
+
+#: functions/theme/accent_style.php
+msgid "Light line (fine line that fades out)"
+msgstr "Işık çizgisi (giderek kaybolan ince çizgi)"
+
+#: functions/theme/accent_style.php
+msgid "Measuring scale (tick marks like on a ruler)"
+msgstr "Ölçü cetveli (cetveldeki gibi çizgiler)"
+
+#: functions/theme/accent_style.php
+msgid "LED row (a row of dots, one of them lit)"
+msgstr "LED sırası (bir sıra nokta, biri yanıyor)"
+
+#: functions/theme/accent_style.php
+msgid "Pulse (line with a spike like on an oscilloscope)"
+msgstr "Darbe (osiloskoptaki gibi sıçramalı çizgi)"
+
+#: functions/theme/accent_style.php
+msgid "Dimension line (line with arrows as in a technical drawing)"
+msgstr "Ölçü çizgisi (teknik resimdeki gibi oklu çizgi)"
+
+#: functions/theme/accent_style.php
+msgid "Circuit trace (trace with two bends that ends in a solder pad)"
+msgstr "Devre yolu (iki kıvrımlı, lehim pediyle biten yol)"
+
+#: functions/theme/accent_style.php
+msgid "Morse code (dots and dashes spelling DJS)"
+msgstr "Mors alfabesi (DJS için nokta ve çizgiler)"
+
+#: functions/theme/accent_style.php
+msgid "Level meter (bars of different heights)"
+msgstr "Seviye göstergesi (farklı yükseklikte çubuklar)"
+
+#: functions/theme/accent_style.php
+msgid "Corner marks (two angles frame cards and titles)"
+msgstr "Köşe işaretleri (iki açı kartları ve başlıkları çerçeveler)"
+
+#: functions/theme/accent_style.php
+msgid "Cut corner (bevelled corner, titles between slashes)"
+msgstr "Kesik köşe (pahlı köşe, eğik çizgiler arasında başlıklar)"
+
+#: functions/theme/accent_style.php
+msgid "Register marks (small crosses in the corners, like print marks)"
+msgstr "Çakıştırma işaretleri (köşelerde baskı işaretleri gibi küçük artılar)"
+
+#: functions/theme/accent_style.php
+msgid "Cursor (title as an input line with a block cursor)"
+msgstr "İmleç (blok imleçli giriş satırı olarak başlık)"

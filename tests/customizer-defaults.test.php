@@ -114,6 +114,7 @@ function check(string $name, bool $ok, string $detail = ""): void {
 require $wurzel . "/functions/theme/social_networks.php";
 require $wurzel . "/theme_setup_data.php";
 require $wurzel . "/functions/scripts/custom_style.php";
+require $wurzel . "/functions/theme/accent_style.php";
 preg_match_all("~'(customizer/[a-z0-9_/-]+)'~", file_get_contents($wurzel . "/functions.php"), $treffer);
 check("functions.php nennt die Customizer-Dateien", count($treffer[1]) > 5, implode(", ", $treffer[1]));
 foreach ($treffer[1] as $datei) {

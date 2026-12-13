@@ -88,6 +88,7 @@ $djs_dateien = [
     'base/get_content_title',
     'theme/theme_functions',
     'theme/theme_colors',
+    'theme/accent_style',
     'theme/frame',
     'theme/layout',
     'theme/posttypes',

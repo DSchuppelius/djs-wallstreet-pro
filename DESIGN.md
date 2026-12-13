@@ -16,7 +16,7 @@ Die Erkennungsmerkmale (Quelle: `src/css/glass.css`):
 - Brotkruemel als Glasbalken quer ueber das Banner (dunkel: weisse Schrift; hell: dunkle Schrift, Trenner und aktuelle Seite in Themefarbe)
 - Inhalt in einem Glasrahmen mit dunkler Kante (Customizer "Rahmen auf Seiten", "Grosser Rahmen"), darin Inhaltsflaechen und eine durchgehende Sidebar
 - Datums-Plakette und Format-LED an Beitraegen
-- Trennlinie mit Balken und Raute unter Abschnittsueberschriften
+- Trennlinie mit Balken und Raute unter Abschnittsueberschriften - im klassischen Akzentstil; die anderen Akzentstile setzen dort ihr eigenes Zeichen (siehe "Akzentstile")
 - Glanz-Buttons mit Icon-Feld
 - Kacheln mit dunkler Kante und asymmetrischer Rundung auf der Startseite
 - Glas-Footer mit dunkler Oberkante
@@ -124,6 +124,18 @@ Quelle: `glass.css`.
 
 - Titel in `--heading-title` mit Textkontur.
 - Darunter eine 2px-Linie, hoechstens 250px oder 70 % breit, mit einem Balken (100 x 6px) und einer Raute (12px, leuchtend) in Themefarbe.
+- Das gilt fuer den klassischen Akzentstil. In den anderen steht dort das Zeichen des Stils oder, in der Familie "Fassung", nichts - dann traegt der Titel die Fassung.
+
+### Akzentstile
+
+Quelle: `functions/theme/accent_style.php` (Liste, Klassen, Namen), `accent.css` (Aussehen). Customizer: Theme-Stil > "Akzentstil".
+
+- Der Akzentstil bestimmt, wie Kaesten, Karten und Ueberschriften in Themefarbe gezeichnet werden. "Klassisch" ist die Vorgabe: farbige Kante links (4px) an Kaesten, Karten und Ueberschriften, Linie mit Balken und Raute unter Abschnittsueberschriften.
+- Jeder andere Stil ersetzt beides. Eine farbige Kante links gibt es in keinem neuen Stil, und neue Bausteine bekommen keine.
+- **Familie "Zeichen"** (`.accent-mark`): ein Zeichen unter Abschnittsueberschriften (mittig), unter Kartenkoepfen und "Bereich" (linksbuendig) und an der Oberkante von Zitaten. Stile: Lichtlinie, Messskala, LED-Reihe, Puls, Bemassung, Leiterbahn, Morsezeichen, Pegel. Ein Stil liefert nur Werte: `--mark-h` und die Bilder `--mark-start`, `--mark-mid`, `--mark-end`, wahlweise Maske (`-mask`), Form (`-clip`) und Breiten.
+- **Familie "Fassung"** (`.accent-frame`): Karten und Titel werden eingefasst, unter der Abschnittsueberschrift steht nichts. Stile: Eckwinkel, Schnittkante, Passkreuze, Cursor. Der Kartenkopf ist durch eine feine Linie in `--accent-hairline` getrennt.
+- Ein neuer Baustein mit Kopf oder Titel haengt sich an diese Regeln (Selektor in `accent.css` ergaenzen), statt eine eigene Kante oder Linie in Themefarbe mitzubringen.
+- Ein neuer Stil: Eintrag in `DJS_ACCENT_STYLES` mit Familie, Name in `djs_accent_style_labels()`, Block `.accent-<name>` in `accent.css`. Der Test `tests/accent-style.test.mjs` gleicht die drei ab.
 
 ### Weitere Bausteine
 
