@@ -149,7 +149,7 @@ foreach (["searchform.php" => "search", "template-parts/global/header/search-ove
 check("comments.php weist das Formular aus", strpos($lies("comments.php"), 'djs_agent_form_html((string) ob_get_clean(), "comment")') !== false, true);
 foreach (array_keys($definitionen["fields"]) as $feld) {
     $gefunden = false;
-    foreach (["searchform.php", "template-parts/global/header/search-overlay.php", "template/contact-us.php"] as $datei) {
+    foreach (["searchform.php", "template-parts/global/header/search-overlay.php", "template/contact-us.php", "functions/theme/comment_guard.php"] as $datei) {
         $gefunden = $gefunden || strpos($lies($datei), 'djs_agent_field_attr("' . $feld . '")') !== false;
     }
     check("Feld $feld: Beschreibung steht in einem Formular", $gefunden, true);

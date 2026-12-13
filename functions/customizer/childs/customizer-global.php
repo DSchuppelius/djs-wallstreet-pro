@@ -117,6 +117,14 @@ class theme_global_customizer extends DJS_Theme_Customizer {
             "priority" => 100,
         ], ["sanitize_callback" => "sanitize_boolean_field"]);
 
+        $this->option($wp_customize, "comment_guard_enabled", [
+            "label" => esc_html__("Keep automated comments out", "djs-wallstreet-pro"),
+            "description" => esc_html__("Rejects comments sent by programs before WordPress stores them: a hidden trap field and a key that only a browser with JavaScript fills in. No captcha, no cookie, no external service. Visitors without JavaScript cannot comment.", "djs-wallstreet-pro"),
+            "section" => "themeoptions_section_settings",
+            "type" => "checkbox",
+            "priority" => 100,
+        ], ["sanitize_callback" => "sanitize_boolean_field"]);
+
         $this->option($wp_customize, "scroll_to_top_enabled", [
             "label" => esc_html__("Enable Scroll To Top Setting", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",

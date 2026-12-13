@@ -94,6 +94,7 @@ $djs_dateien = [
     'theme/tools',
     'theme/site_profile',
     'theme/agent_discovery',
+    'theme/comment_guard',
     'theme/not_found',
     'theme/search',
     'theme/svg',

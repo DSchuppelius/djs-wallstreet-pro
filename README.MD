@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.50.0
+- **Version:** 3.51.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -149,6 +149,18 @@ Contact Page Tempalte: Create a page as you do in WordPress and select the page 
 ### Front Page Added with the theme
 
 It has header(logo + menus), Home Featured Image, services, recent comments widgets and footer.
+
+### Comments: keeping automated spam out
+
+Customizer > General settings > "Keep automated comments out" (default: on). Comments sent by
+programs are rejected before WordPress stores them, so they reach neither the database nor a spam
+filter such as Akismet. Two checks, no captcha, no cookie, no external service: a trap field people
+do not see, and a key in a hidden field that a script fills in once somebody uses the form. The key
+depends on post and website, not on time - cached pages work. Only the comment form is checked and
+only for visitors who are not logged in; pingbacks, the REST API and other plugins' comments are
+left alone. Visitors without JavaScript cannot comment. Rules: `DJS_Comment_Guard`
+(`tests/comment-guard.test.php`). Filters `djs_comment_guard_enabled`, `djs_comment_guard_reject`,
+action `djs_comment_guard_rejected`.
 
 ### AI agents: llms.txt, ARD manifest, WebMCP
 

@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.51.0:
+
+1. Spamschutz fuer Kommentare: Kommentare von Programmen werden abgewiesen, bevor WordPress sie anlegt - sie erreichen weder die Datenbank noch Akismet. Neuer Schalter im Customizer, Allgemeine Einstellungen > "Automatische Kommentare abweisen" (Vorgabe: an). Zwei Pruefungen, ohne Captcha, ohne Cookie, ohne fremden Dienst: ein Lockfeld, das Menschen nicht sehen, und ein Schluessel in einem versteckten Feld, den erst ein Skript im Browser eintraegt, sobald jemand das Formular benutzt. Programme, die wp-comments-post.php direkt ansprechen, haben ihn nicht. Der Schluessel haengt an Beitrag und Website, nicht an der Zeit - die Seite darf aus dem Seiten-Cache kommen
+2. Geprueft wird nur das Kommentarformular und nur bei Besuchern, die nicht angemeldet sind. Pingbacks, die REST-Schnittstelle und Kommentare anderer Plugins (Jetpack Carousel) bleiben, wie sie sind. Wer abgewiesen wird, bekommt eine Seite mit dem Grund und einem Link zurueck (Status 403). Besucher ohne JavaScript koennen nicht mehr kommentieren; das Formular sagt es ihnen. Filter djs_comment_guard_enabled, djs_comment_guard_reject (Urteil aendern), Aktion djs_comment_guard_rejected (mitzaehlen)
+3. Regeln in DJS_Comment_Guard (ohne WordPress pruefbar), tests/comment-guard.test.php. Das Lockfeld sagt Agenten (WebMCP), dass es leer bleibt
+
 #### Version 3.50.0:
 
 1. Die Website fuer KI-Agenten: neuer Schalter im Customizer, Allgemeine Einstellungen > "KI-Agenten die Website erschliessen" (Vorgabe: an). Eine Website, die Suchmaschinen aussperrt (Einstellungen > Lesen), bietet auch Agenten nichts an. Filter djs_agent_discovery_enabled. Anlass sind die Pruefungen "Agentic Browsing" in Lighthouse (llms.txt, ARD-Manifest, WebMCP)
