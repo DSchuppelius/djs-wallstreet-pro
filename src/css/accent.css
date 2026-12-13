@@ -1,0 +1,732 @@
+/*
+ * Akzentstile (Customizer: Theme-Stil > Akzentstil; Liste und Klassen: functions/theme/accent_style.php).
+ *
+ * Der klassische Stil bleibt, wie er ist, und braucht keine Klasse: farbige Kante links an
+ * Kaesten, Karten und Ueberschriften, Trennlinie mit Balken und Raute unter Abschnittsueberschriften.
+ * Jeder andere Stil ersetzt beides. Am <body> (im Block-Editor am <html>) stehen dann drei Klassen:
+ *
+ *   .accent-new      alle neuen Stile: Kanten und Balken/Raute entfallen
+ *   .accent-mark     Familie "Zeichen": ein Zeichen unter Ueberschriften und Kartenkoepfen. Der
+ *                    Stil liefert nur Werte - --mark-h (Hoehe), --mark-start/-mid/-end (Bild
+ *                    linksbuendig, mittig, rechtsbuendig), dazu wahlweise -mask, -clip (Form),
+ *                    --mark-w (Breite linksbuendig), --mark-w-mid, --mark-glow
+ *   .accent-frame    Familie "Fassung": der Stil fasst Karten und Titel selbst ein
+ *   .accent-<name>   der Stil - Zeichen: light, scale, led, pulse, dimension, trace, morse, level;
+ *                    Fassung: corners, cut, register, cursor
+ *
+ * Jeder Selektor hier beginnt mit einer .accent-Klasse (tests/accent-style.test.mjs) - ohne sie
+ * aendert diese Datei nichts. Formen aus Linienzuegen (Puls, Leiterbahn) sind Polygone um eine
+ * 2px starke Linie mit Gehrung an den Knicken; die Punkte der Linie stehen am Stil.
+ */
+@layer utilities {
+    /* ================================================================ */
+    /*  Alle neuen Stile: Kanten links und Balken/Raute entfallen       */
+    /* ================================================================ */
+    .accent-new {
+        --accent-hairline: color-mix(in oklab, var(--color-base-content) 14%, transparent);
+    }
+
+    .accent-new .section-heading__sep::before,
+    .accent-new .section-heading__sep > span {
+        display: none;
+    }
+
+    .accent-new .entry-content :where(blockquote, .wp-block-quote) {
+        border-inline-start: 0;
+        border-radius: var(--radius-small);
+    }
+
+    /* Leistungen, Variante 3: die Linie laeuft nach unten aus */
+    .accent-new .service-card.service-card--v3 {
+        border-inline-start: 0;
+        background: linear-gradient(180deg, var(--color-primary), transparent) no-repeat left top / 2px 100%;
+    }
+
+    .accent-new .tool-box__group {
+        position: relative;
+        border-left: 1px solid var(--accent-hairline);
+    }
+
+    .accent-new .tool-hub .tool-area-grid .tool-area-card--hub.surface-card {
+        padding: 1.1rem;
+        box-shadow: inset 0 1px 0 var(--glass-shine);
+    }
+
+    .accent-new .tool-box .entry-content .tool-box__title,
+    .accent-new .tool-area-card--hub .tool-area-card__head {
+        padding-bottom: 0.6rem;
+        border-bottom: 1px solid var(--accent-hairline);
+    }
+
+    /* "Bereich" und "Mehr aus ...": ohne Kante; "Mehr aus ..." bleibt schlicht wie "Aehnliche Tools" */
+    .accent-new .tool-area__title,
+    .accent-new .tool-related__title {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    /* ================================================================ */
+    /*  Familie "Zeichen": ein Zeichen aus den Werten des Stils         */
+    /* ================================================================ */
+    .accent-mark {
+        --mark-h: 2px;
+        --mark-w: 100%;
+        --mark-w-mid: min(15.625rem, 70%);
+        --mark-mask: none;
+        --mark-start-mask: var(--mark-mask);
+        --mark-mid-mask: var(--mark-mask);
+        --mark-end-mask: var(--mark-mask);
+        --mark-start-clip: none;
+        --mark-mid-clip: none;
+        --mark-end-clip: none;
+        --mark-glow: none;
+        --mark-gap: 0.6rem;
+    }
+
+    /* linksbuendig: unter dem Kopf von Kaesten und Bereichskarten und unter "Bereich" */
+    .accent-mark .tool-box .entry-content .tool-box__title,
+    .accent-mark .tool-area-card--hub .tool-area-card__head,
+    .accent-mark .tool-area__title {
+        position: relative;
+        padding-bottom: calc(var(--mark-gap) + var(--mark-h));
+        border-bottom: 0;
+    }
+
+    .accent-mark .tool-area__title {
+        --mark-w: min(18rem, 100%);
+    }
+
+    .accent-mark .tool-box .entry-content .tool-box__title::after,
+    .accent-mark .tool-area-card--hub .tool-area-card__head::after,
+    .accent-mark .tool-area__title::after,
+    .accent-mark .entry-content :where(blockquote, .wp-block-quote)::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: var(--mark-w);
+        height: var(--mark-h);
+        background: var(--mark-start);
+        -webkit-mask: var(--mark-start-mask);
+        mask: var(--mark-start-mask);
+        clip-path: var(--mark-start-clip);
+        pointer-events: none;
+    }
+
+    /* Zitate: das Zeichen an der Oberkante, auf den Kopf gestellt (die Grundlinie liegt oben) */
+    .accent-mark .entry-content :where(blockquote, .wp-block-quote) {
+        padding-top: calc(1.25rem + var(--mark-h));
+    }
+
+    .accent-mark .entry-content :where(blockquote, .wp-block-quote)::before {
+        top: 0;
+        bottom: auto;
+        scale: 1 -1;
+    }
+
+    /* mittig: Abschnittsueberschrift (glass.css) */
+    .accent-mark .section-heading__sep {
+        width: var(--mark-w-mid);
+        height: var(--mark-h);
+        border-radius: 0;
+        background: var(--mark-mid);
+        -webkit-mask: var(--mark-mid-mask);
+        mask: var(--mark-mid-mask);
+        clip-path: var(--mark-mid-clip);
+        filter: var(--mark-glow);
+    }
+
+    /* ---- Lichtlinie: feine Linie, die auslaeuft --------------------- */
+    .accent-light {
+        --mark-start: linear-gradient(90deg, var(--color-primary), transparent);
+        --mark-mid: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+        --mark-end: linear-gradient(270deg, var(--color-primary), transparent);
+        --mark-glow: drop-shadow(0 0 6px color-mix(in oklab, var(--color-primary) 70%, transparent));
+    }
+
+    /* ---- Messskala: Grundlinie, feine Teilstriche alle 8px, lange in Themefarbe alle 40px */
+    .accent-scale {
+        --mark-h: 11px;
+        --mark-w-mid: min(15.125rem, 70%);
+        --mark-tick: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+        --mark-base: color-mix(in oklab, var(--color-base-content) 30%, transparent);
+        --mark-start:
+            repeating-linear-gradient(90deg, var(--color-primary) 0 2px, transparent 2px 40px) left bottom / 100% 100% no-repeat,
+            repeating-linear-gradient(90deg, var(--mark-tick) 0 1px, transparent 1px 8px) left bottom / 100% 5px no-repeat,
+            linear-gradient(var(--mark-base), var(--mark-base)) left bottom / 100% 1px no-repeat;
+        --mark-mid: var(--mark-start);
+        --mark-end:
+            repeating-linear-gradient(270deg, var(--color-primary) 0 2px, transparent 2px 40px) right bottom / 100% 100% no-repeat,
+            repeating-linear-gradient(270deg, var(--mark-tick) 0 1px, transparent 1px 8px) right bottom / 100% 5px no-repeat,
+            linear-gradient(var(--mark-base), var(--mark-base)) left bottom / 100% 1px no-repeat;
+        --mark-start-mask: linear-gradient(90deg, #000, transparent 85%);
+        --mark-mid-mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+        --mark-end-mask: linear-gradient(270deg, #000, transparent 85%);
+    }
+
+    /* ---- LED-Reihe: Leuchtpunkte, einer brennt ---------------------- */
+    .accent-led {
+        --mark-h: 8px;
+        --mark-w-mid: 6.5rem;
+        --mark-start:
+            radial-gradient(circle at 4px 50%, var(--color-primary) 3.5px, transparent 4px),
+            radial-gradient(circle at 19px 50%, color-mix(in oklab, var(--color-primary) 60%, transparent) 2.5px, transparent 3px),
+            radial-gradient(circle at 32px 50%, color-mix(in oklab, var(--color-primary) 40%, transparent) 2.5px, transparent 3px),
+            radial-gradient(circle at 45px 50%, color-mix(in oklab, var(--color-primary) 25%, transparent) 2.5px, transparent 3px),
+            radial-gradient(circle at 58px 50%, color-mix(in oklab, var(--color-primary) 12%, transparent) 2.5px, transparent 3px);
+        --mark-mid:
+            radial-gradient(circle at 50% 50%, var(--color-primary) 3.5px, transparent 4px),
+            radial-gradient(circle at calc(50% - 15px) 50%, color-mix(in oklab, var(--color-primary) 60%, transparent) 2.5px, transparent 3px),
+            radial-gradient(circle at calc(50% + 15px) 50%, color-mix(in oklab, var(--color-primary) 60%, transparent) 2.5px, transparent 3px),
+            radial-gradient(circle at calc(50% - 28px) 50%, color-mix(in oklab, var(--color-primary) 30%, transparent) 2.5px, transparent 3px),
+            radial-gradient(circle at calc(50% + 28px) 50%, color-mix(in oklab, var(--color-primary) 30%, transparent) 2.5px, transparent 3px),
+            radial-gradient(circle at calc(50% - 41px) 50%, color-mix(in oklab, var(--color-primary) 15%, transparent) 2.5px, transparent 3px),
+            radial-gradient(circle at calc(50% + 41px) 50%, color-mix(in oklab, var(--color-primary) 15%, transparent) 2.5px, transparent 3px);
+        --mark-end:
+            radial-gradient(circle at calc(100% - 4px) 50%, var(--color-primary) 3.5px, transparent 4px),
+            radial-gradient(circle at calc(100% - 19px) 50%, color-mix(in oklab, var(--color-primary) 60%, transparent) 2.5px, transparent 3px),
+            radial-gradient(circle at calc(100% - 32px) 50%, color-mix(in oklab, var(--color-primary) 40%, transparent) 2.5px, transparent 3px),
+            radial-gradient(circle at calc(100% - 45px) 50%, color-mix(in oklab, var(--color-primary) 25%, transparent) 2.5px, transparent 3px),
+            radial-gradient(circle at calc(100% - 58px) 50%, color-mix(in oklab, var(--color-primary) 12%, transparent) 2.5px, transparent 3px);
+        --mark-glow: drop-shadow(0 0 5px color-mix(in oklab, var(--color-primary) 80%, transparent));
+    }
+
+    /* ---- Puls: Linie mit einem Ausschlag. Linienzug (Hoehe 22, Grundlinie 11):
+            0,11 - 22,11 - 28,3 - 37,19 - 46,6 - 52,11 - Ende,11 */
+    .accent-pulse {
+        --mark-h: 22px;
+        --mark-w: min(17rem, 100%);
+        --mark-gap: 0.2rem;
+        --mark-start: linear-gradient(90deg, var(--color-primary), transparent);
+        --mark-mid: linear-gradient(90deg, transparent, var(--color-primary) 35%, var(--color-primary) 65%, transparent);
+        --mark-end: linear-gradient(270deg, var(--color-primary), transparent);
+        --mark-start-clip: polygon(0 12px, 22.5px 12px, 27.88px 4.83px, 36.91px 20.88px, 46.2px 7.47px, 51.64px 12px, 100% 12px, 100% 10px, 52.36px 10px, 45.8px 4.53px, 37.09px 17.12px, 28.12px 1.17px, 21.5px 10px, 0 10px);
+        --mark-mid-clip: polygon(0 12px, calc(50% - 14.5px) 12px, calc(50% - 9.12px) 4.83px, calc(50% - 0.09px) 20.88px, calc(50% + 9.2px) 7.47px, calc(50% + 14.64px) 12px, 100% 12px, 100% 10px, calc(50% + 15.36px) 10px, calc(50% + 8.8px) 4.53px, calc(50% + 0.09px) 17.12px, calc(50% - 8.88px) 1.17px, calc(50% - 15.5px) 10px, 0 10px);
+        --mark-end-clip: polygon(0 12px, calc(100% - 51.64px) 12px, calc(100% - 46.2px) 7.47px, calc(100% - 36.91px) 20.88px, calc(100% - 27.88px) 4.83px, calc(100% - 22.5px) 12px, 100% 12px, 100% 10px, calc(100% - 21.5px) 10px, calc(100% - 28.12px) 1.17px, calc(100% - 37.09px) 17.12px, calc(100% - 45.8px) 4.53px, calc(100% - 52.36px) 10px, 0 10px);
+    }
+
+    /* ---- Bemassung: Begrenzung, Pfeil und Masslinie wie in einer technischen Zeichnung */
+    .accent-dimension {
+        --mark-h: 14px;
+        --mark-w: min(17rem, 100%);
+        --mark-gap: 0.4rem;
+        --mark-start: linear-gradient(90deg, var(--color-primary) 3rem, transparent);
+        --mark-mid: var(--color-primary);
+        --mark-end: linear-gradient(270deg, var(--color-primary) 3rem, transparent);
+        --mark-start-clip: polygon(0 0, 2px 0, 2px 7px, 11px 3px, 11px 6.5px, 100% 6.5px, 100% 7.5px, 11px 7.5px, 11px 11px, 2px 7px, 2px 14px, 0 14px);
+        --mark-mid-clip: polygon(0 0, 2px 0, 2px 7px, 11px 3px, 11px 6.5px, calc(100% - 11px) 6.5px, calc(100% - 11px) 3px, calc(100% - 2px) 7px, calc(100% - 2px) 0, 100% 0, 100% 14px, calc(100% - 2px) 14px, calc(100% - 2px) 7px, calc(100% - 11px) 11px, calc(100% - 11px) 7.5px, 11px 7.5px, 11px 11px, 2px 7px, 2px 14px, 0 14px);
+        --mark-end-clip: polygon(0 6.5px, calc(100% - 11px) 6.5px, calc(100% - 11px) 3px, calc(100% - 2px) 7px, calc(100% - 2px) 0, 100% 0, 100% 14px, calc(100% - 2px) 14px, calc(100% - 2px) 7px, calc(100% - 11px) 11px, calc(100% - 11px) 7.5px, 0 7.5px);
+    }
+
+    /* ---- Leiterbahn: Bahn mit zwei 45-Grad-Knicken, die in einem Loetauge endet. Linienzug
+            (Hoehe 22): 0,15 - 44,15 - 52,7 - [70 vor Ende],7 - [62 vor Ende],15 - Loetauge */
+    .accent-trace {
+        --mark-h: 22px;
+        --mark-w: min(14.5rem, 100%);
+        --mark-w-mid: min(11rem, 70%);
+        --mark-gap: 0.2rem;
+        --mark-start:
+            radial-gradient(circle, transparent 2.5px, var(--color-primary) 3px, var(--color-primary) 4.5px, transparent 5px) right 10px / 10px 10px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) 0 0 / calc(100% - 10px) 100% no-repeat;
+        --mark-mid:
+            radial-gradient(circle, transparent 2.5px, var(--color-primary) 3px, var(--color-primary) 4.5px, transparent 5px) left 10px / 10px 10px no-repeat,
+            radial-gradient(circle, transparent 2.5px, var(--color-primary) 3px, var(--color-primary) 4.5px, transparent 5px) right 10px / 10px 10px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) 10px 0 / calc(100% - 20px) 100% no-repeat;
+        --mark-end:
+            radial-gradient(circle, transparent 2.5px, var(--color-primary) 3px, var(--color-primary) 4.5px, transparent 5px) left 10px / 10px 10px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) 10px 0 / calc(100% - 10px) 100% no-repeat;
+        --mark-start-clip: polygon(0 16px, 44.41px 16px, 52.41px 8px, calc(100% - 70.41px) 8px, calc(100% - 62.41px) 16px, calc(100% - 9px) 16px, calc(100% - 9px) 14px, calc(100% - 61.59px) 14px, calc(100% - 69.59px) 6px, 51.59px 6px, 43.59px 14px, 0 14px, 0 16px, calc(100% - 10px) 10px, 100% 10px, 100% 20px, calc(100% - 10px) 20px, calc(100% - 10px) 10px, 0 16px);
+        --mark-mid-clip: polygon(9px 16px, calc(50% - 29.59px) 16px, calc(50% - 21.59px) 8px, calc(50% + 21.59px) 8px, calc(50% + 29.59px) 16px, calc(100% - 9px) 16px, calc(100% - 9px) 14px, calc(50% + 30.41px) 14px, calc(50% + 22.41px) 6px, calc(50% - 22.41px) 6px, calc(50% - 30.41px) 14px, 9px 14px, 9px 16px, 0 10px, 10px 10px, 10px 20px, 0 20px, 0 10px, 9px 16px, 9px 16px, calc(100% - 10px) 10px, 100% 10px, 100% 20px, calc(100% - 10px) 20px, calc(100% - 10px) 10px, 9px 16px);
+        --mark-end-clip: polygon(9px 16px, 62.41px 16px, 70.41px 8px, calc(100% - 52.41px) 8px, calc(100% - 44.41px) 16px, 100% 16px, 100% 14px, calc(100% - 43.59px) 14px, calc(100% - 51.59px) 6px, 69.59px 6px, 61.59px 14px, 9px 14px, 9px 16px, 0 10px, 10px 10px, 10px 20px, 0 20px, 0 10px, 9px 16px);
+    }
+
+    /* ---- Morse: "DJS" (-.. .--- ...), Punkt 4px, Strich 16px -------- */
+    .accent-morse {
+        --mark-h: 4px;
+        --mark-w-mid: 140px;
+        --mark-gap: 0.7rem;
+        --mark-start:
+            linear-gradient(var(--color-primary), var(--color-primary)) 0px 0 / 16px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) 20px 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) 28px 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) 44px 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) 52px 0 / 16px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) 72px 0 / 16px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) 92px 0 / 16px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) 120px 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) 128px 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) 136px 0 / 4px 100% no-repeat;
+        --mark-mid:
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 70px) 0 / 16px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 50px) 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 42px) 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 26px) 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 18px) 0 / 16px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% + 2px) 0 / 16px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% + 22px) 0 / 16px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% + 50px) 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% + 58px) 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% + 66px) 0 / 4px 100% no-repeat;
+        --mark-end:
+            linear-gradient(var(--color-primary), var(--color-primary)) right 124px top 0 / 16px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) right 116px top 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) right 108px top 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) right 92px top 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) right 72px top 0 / 16px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) right 52px top 0 / 16px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) right 32px top 0 / 16px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) right 16px top 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) right 8px top 0 / 4px 100% no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) right 0px top 0 / 4px 100% no-repeat;
+    }
+
+    /* ---- Pegel: Balken unterschiedlicher Hoehe ---------------------- */
+    .accent-level {
+        --mark-h: 18px;
+        --mark-w-mid: 87px;
+        --mark-gap: 0.4rem;
+        --mark-start:
+            linear-gradient(color-mix(in oklab, var(--color-primary) 100%, transparent), color-mix(in oklab, var(--color-primary) 100%, transparent)) left 0px bottom 0 / 3px 18px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 94%, transparent), color-mix(in oklab, var(--color-primary) 94%, transparent)) left 6px bottom 0 / 3px 12px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 88%, transparent), color-mix(in oklab, var(--color-primary) 88%, transparent)) left 12px bottom 0 / 3px 16px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 82%, transparent), color-mix(in oklab, var(--color-primary) 82%, transparent)) left 18px bottom 0 / 3px 9px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 75%, transparent), color-mix(in oklab, var(--color-primary) 75%, transparent)) left 24px bottom 0 / 3px 13px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 69%, transparent), color-mix(in oklab, var(--color-primary) 69%, transparent)) left 30px bottom 0 / 3px 7px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 63%, transparent), color-mix(in oklab, var(--color-primary) 63%, transparent)) left 36px bottom 0 / 3px 10px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 57%, transparent), color-mix(in oklab, var(--color-primary) 57%, transparent)) left 42px bottom 0 / 3px 5px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 51%, transparent), color-mix(in oklab, var(--color-primary) 51%, transparent)) left 48px bottom 0 / 3px 8px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 45%, transparent), color-mix(in oklab, var(--color-primary) 45%, transparent)) left 54px bottom 0 / 3px 4px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 38%, transparent), color-mix(in oklab, var(--color-primary) 38%, transparent)) left 60px bottom 0 / 3px 6px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 32%, transparent), color-mix(in oklab, var(--color-primary) 32%, transparent)) left 66px bottom 0 / 3px 3px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 26%, transparent), color-mix(in oklab, var(--color-primary) 26%, transparent)) left 72px bottom 0 / 3px 4px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 20%, transparent), color-mix(in oklab, var(--color-primary) 20%, transparent)) left 78px bottom 0 / 3px 3px no-repeat;
+        --mark-mid:
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 43.5px) 100% / 3px 3px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 37.5px) 100% / 3px 5px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 31.5px) 100% / 3px 8px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 25.5px) 100% / 3px 12px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 19.5px) 100% / 3px 9px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 13.5px) 100% / 3px 16px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 7.5px) 100% / 3px 11px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% - 1.5px) 100% / 3px 18px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% + 4.5px) 100% / 3px 11px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% + 10.5px) 100% / 3px 16px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% + 16.5px) 100% / 3px 9px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% + 22.5px) 100% / 3px 12px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% + 28.5px) 100% / 3px 8px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% + 34.5px) 100% / 3px 5px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) calc(50% + 40.5px) 100% / 3px 3px no-repeat;
+        --mark-end:
+            linear-gradient(color-mix(in oklab, var(--color-primary) 100%, transparent), color-mix(in oklab, var(--color-primary) 100%, transparent)) right 0px bottom 0 / 3px 18px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 94%, transparent), color-mix(in oklab, var(--color-primary) 94%, transparent)) right 6px bottom 0 / 3px 12px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 88%, transparent), color-mix(in oklab, var(--color-primary) 88%, transparent)) right 12px bottom 0 / 3px 16px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 82%, transparent), color-mix(in oklab, var(--color-primary) 82%, transparent)) right 18px bottom 0 / 3px 9px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 75%, transparent), color-mix(in oklab, var(--color-primary) 75%, transparent)) right 24px bottom 0 / 3px 13px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 69%, transparent), color-mix(in oklab, var(--color-primary) 69%, transparent)) right 30px bottom 0 / 3px 7px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 63%, transparent), color-mix(in oklab, var(--color-primary) 63%, transparent)) right 36px bottom 0 / 3px 10px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 57%, transparent), color-mix(in oklab, var(--color-primary) 57%, transparent)) right 42px bottom 0 / 3px 5px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 51%, transparent), color-mix(in oklab, var(--color-primary) 51%, transparent)) right 48px bottom 0 / 3px 8px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 45%, transparent), color-mix(in oklab, var(--color-primary) 45%, transparent)) right 54px bottom 0 / 3px 4px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 38%, transparent), color-mix(in oklab, var(--color-primary) 38%, transparent)) right 60px bottom 0 / 3px 6px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 32%, transparent), color-mix(in oklab, var(--color-primary) 32%, transparent)) right 66px bottom 0 / 3px 3px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 26%, transparent), color-mix(in oklab, var(--color-primary) 26%, transparent)) right 72px bottom 0 / 3px 4px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 20%, transparent), color-mix(in oklab, var(--color-primary) 20%, transparent)) right 78px bottom 0 / 3px 3px no-repeat;
+    }
+
+    .accent-pulse .section-heading__sep,
+    .accent-trace .section-heading__sep,
+    .accent-level .section-heading__sep,
+    .accent-dimension .section-heading__sep {
+        margin-top: 0.8rem;
+    }
+
+    /* ================================================================ */
+    /*  Familie "Fassung": Karten und Titel werden eingefasst           */
+    /* ================================================================ */
+    /* Unter der Abschnittsueberschrift steht nichts mehr - der Abstand zum Text bleibt */
+    .accent-frame .section-heading__sep {
+        height: 0;
+        margin-top: 0;
+        background: none;
+    }
+
+    .accent-frame .section-heading__title::before,
+    .accent-frame .section-heading__title::after,
+    .accent-frame .tool-area__title::before {
+        content: "";
+        display: inline-block;
+        flex: none;
+    }
+
+    .accent-frame .tool-box__group::before,
+    .accent-frame .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::before,
+    .accent-frame .entry-content :where(blockquote, .wp-block-quote)::before,
+    .accent-frame .tool-box__group::after,
+    .accent-frame .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::after,
+    .accent-frame .entry-content :where(blockquote, .wp-block-quote)::after {
+        position: absolute;
+        pointer-events: none;
+    }
+
+    /* ---- Eckwinkel: zwei Winkel wie Passermarken -------------------- */
+    .accent-corners {
+        --corner: 1.4rem;
+        --corner-line: 2px solid var(--color-primary);
+    }
+
+    .accent-corners .tool-box__group::before,
+    .accent-corners .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::before,
+    .accent-corners .entry-content :where(blockquote, .wp-block-quote)::before {
+        content: "";
+        top: 0;
+        left: 0;
+        width: var(--corner);
+        height: var(--corner);
+        border-top: var(--corner-line);
+        border-left: var(--corner-line);
+        border-top-left-radius: inherit;
+    }
+
+    .accent-corners .tool-box__group::after,
+    .accent-corners .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::after,
+    .accent-corners .entry-content :where(blockquote, .wp-block-quote)::after {
+        content: "";
+        right: 0;
+        bottom: 0;
+        width: var(--corner);
+        height: var(--corner);
+        border-right: var(--corner-line);
+        border-bottom: var(--corner-line);
+        border-bottom-right-radius: inherit;
+    }
+
+    /* Der Kasten der Liste hat eine eigene 1px-Kante: die Winkel liegen darauf */
+    .accent-corners .tool-box__group::before {
+        top: -1px;
+        left: -1px;
+    }
+
+    .accent-corners .tool-box__group::after {
+        right: -1px;
+        bottom: -1px;
+    }
+
+    .accent-corners .section-heading__title::before,
+    .accent-corners .tool-area__title::before {
+        width: 0.5em;
+        height: 0.5em;
+        margin-right: 0.45em;
+        border-top: var(--corner-line);
+        border-left: var(--corner-line);
+        vertical-align: top;
+    }
+
+    .accent-corners .tool-area__title::before {
+        align-self: flex-start;
+        margin-right: -0.3rem;
+    }
+
+    .accent-corners .section-heading__title::after {
+        width: 0.5em;
+        height: 0.5em;
+        margin-left: 0.45em;
+        border-right: var(--corner-line);
+        border-bottom: var(--corner-line);
+        vertical-align: baseline;
+    }
+
+    /* ---- Schnittkante: abgeschraegte Ecke mit Lichtkante, Titel zwischen Schraegstrichen */
+    .accent-cut {
+        --cut: 1.4rem;
+        --cut-shape: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+        --cut-edge: linear-gradient(to top right, transparent calc(50% - 3px), var(--color-primary) calc(50% - 3px), var(--color-primary) 50%, transparent 50%);
+        --slashes: linear-gradient(90deg, color-mix(in oklab, var(--color-primary) 45%, transparent) 0 3px, transparent 3px 8px, var(--color-primary) 8px 11px);
+        --slashes-end: linear-gradient(270deg, color-mix(in oklab, var(--color-primary) 45%, transparent) 0 3px, transparent 3px 8px, var(--color-primary) 8px 11px);
+    }
+
+    .accent-cut .tool-box__group,
+    .accent-cut .tool-hub .tool-area-grid .tool-area-card--hub.surface-card,
+    .accent-cut .entry-content :where(blockquote, .wp-block-quote) {
+        clip-path: var(--cut-shape);
+    }
+
+    .accent-cut .tool-box__group::after,
+    .accent-cut .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::after,
+    .accent-cut .entry-content :where(blockquote, .wp-block-quote)::after {
+        content: "";
+        top: 0;
+        right: 0;
+        width: var(--cut);
+        height: var(--cut);
+        background: var(--cut-edge);
+    }
+
+    .accent-cut .tool-box__group::after {
+        top: -1px;
+        right: -1px;
+    }
+
+    .accent-cut .section-heading__title::before,
+    .accent-cut .section-heading__title::after,
+    .accent-cut .tool-area__title::before {
+        width: 11px;
+        height: 0.8em;
+        margin-right: 0.5em;
+        background: var(--slashes);
+        transform: skewX(-20deg);
+        vertical-align: -0.05em;
+    }
+
+    .accent-cut .section-heading__title::after {
+        margin-right: 0;
+        margin-left: 0.5em;
+        background: var(--slashes-end);
+    }
+
+    .accent-cut .tool-area__title::before {
+        align-self: center;
+        margin-right: -0.25rem;
+    }
+
+    /* ---- Passkreuze: kleine Kreuze in den Kartenecken, ein Passkreuz unter dem Titel */
+    .accent-register {
+        --plus: linear-gradient(var(--color-primary), var(--color-primary)) center / 100% 2px no-repeat, linear-gradient(var(--color-primary), var(--color-primary)) center / 2px 100% no-repeat;
+    }
+
+    .accent-register .tool-box__group::before,
+    .accent-register .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::before,
+    .accent-register .entry-content :where(blockquote, .wp-block-quote)::before,
+    .accent-register .tool-box__group::after,
+    .accent-register .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::after,
+    .accent-register .entry-content :where(blockquote, .wp-block-quote)::after {
+        content: "";
+        width: 0.7rem;
+        height: 0.7rem;
+        background: var(--plus);
+    }
+
+    .accent-register .tool-box__group::before,
+    .accent-register .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::before,
+    .accent-register .entry-content :where(blockquote, .wp-block-quote)::before {
+        top: 0.3rem;
+        left: 0.3rem;
+    }
+
+    .accent-register .tool-box__group::after,
+    .accent-register .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::after,
+    .accent-register .entry-content :where(blockquote, .wp-block-quote)::after {
+        right: 0.3rem;
+        bottom: 0.3rem;
+    }
+
+    /* Passkreuz: Ring mit Fadenkreuz, links und rechts eine kurze Linie */
+    .accent-register .section-heading__sep {
+        width: 8rem;
+        height: 24px;
+        margin-top: 0.8rem;
+        background:
+            radial-gradient(circle, transparent 5px, var(--color-primary) 5.5px, var(--color-primary) 6.5px, transparent 7px) center / 14px 14px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) center / 24px 1.5px no-repeat,
+            linear-gradient(var(--color-primary), var(--color-primary)) center / 1.5px 24px no-repeat,
+            linear-gradient(90deg, var(--accent-hairline) 2.8rem, transparent 2.8rem, transparent calc(100% - 2.8rem), var(--accent-hairline) calc(100% - 2.8rem)) center / 100% 1px no-repeat;
+    }
+
+    .accent-register .section-heading__title::before,
+    .accent-register .section-heading__title::after {
+        content: none;
+    }
+
+    .accent-register .tool-area__title::before {
+        align-self: center;
+        width: 0.6em;
+        height: 0.6em;
+        margin-right: -0.25rem;
+        background: var(--plus);
+    }
+
+    /* ---- Cursor: Titel wie eine Eingabezeile ------------------------ */
+    .accent-cursor {
+        --cursor-w: 0.5em;
+        --cursor-h: 0.95em;
+    }
+
+    .accent-cursor .section-heading__title::before,
+    .accent-cursor .tool-area__title::before {
+        content: "\203A";
+        margin-right: 0.3em;
+        color: var(--primary-text);
+        text-shadow: none;
+    }
+
+    .accent-cursor .tool-area__title::before {
+        margin-right: -0.4rem;
+    }
+
+    .accent-cursor .section-heading__title::after,
+    .accent-cursor .tool-area-card--hub .tool-area-card__title::after,
+    .accent-cursor .tool-box .entry-content .tool-box__title::after {
+        content: "";
+        display: inline-block;
+        flex: none;
+        width: var(--cursor-w);
+        height: var(--cursor-h);
+        margin-left: 0.2em;
+        background: var(--color-primary);
+        vertical-align: -0.1em;
+    }
+
+    /* Kasten der Liste: Titel, Cursor, dann die Anzahl am rechten Rand */
+    .accent-cursor .tool-box .entry-content .tool-box__title {
+        justify-content: flex-start;
+        gap: 0;
+    }
+
+    .accent-cursor .tool-box .entry-content .tool-box__title::after {
+        align-self: center;
+    }
+
+    .accent-cursor .tool-box .entry-content .tool-box__title > .tool-box__count {
+        order: 1;
+        margin-left: auto;
+    }
+
+    /* Der Cursor blinkt, solange die Karte bedient wird */
+    @media (prefers-reduced-motion: no-preference) {
+        .accent-cursor .tool-area-card--hub:is(:hover, :focus-within) .tool-area-card__title::after,
+        .accent-cursor .tool-box__group:is(:hover, :focus-within) .tool-box__title::after {
+            animation: accent-cursor-blink 1.1s steps(1) infinite;
+        }
+    }
+
+    @keyframes accent-cursor-blink {
+        50% {
+            opacity: 0;
+        }
+    }
+}
+
+/* ==================================================================== */
+/*  Blockstil "Abschnittsueberschrift" (blocks.css, dort ohne Ebene -   */
+/*  hier ebenso). Linie, Balken und Raute entfallen.                    */
+/* ==================================================================== */
+.accent-new .entry-content .wp-block-heading.is-style-section {
+    background: none;
+}
+
+.accent-new .entry-content .wp-block-heading.is-style-section::before,
+.accent-new .entry-content .wp-block-heading.is-style-section::after {
+    content: none;
+}
+
+/* Zeichen: folgt der Textausrichtung (--sep-at 0 links, 0.5 mittig, 1 rechts) */
+.accent-mark .entry-content .wp-block-heading.is-style-section {
+    --mark-w: var(--sep-width);
+    --mark-img: var(--mark-start);
+    --mark-img-mask: var(--mark-start-mask);
+    --mark-img-clip: var(--mark-start-clip);
+    padding-bottom: calc(0.9rem + var(--mark-h));
+}
+
+.accent-mark .entry-content .wp-block-heading.is-style-section.has-text-align-center {
+    --mark-w: var(--mark-w-mid);
+    --mark-img: var(--mark-mid);
+    --mark-img-mask: var(--mark-mid-mask);
+    --mark-img-clip: var(--mark-mid-clip);
+}
+
+.accent-mark .entry-content .wp-block-heading.is-style-section.has-text-align-right {
+    --mark-img: var(--mark-end);
+    --mark-img-mask: var(--mark-end-mask);
+    --mark-img-clip: var(--mark-end-clip);
+}
+
+.accent-mark .entry-content .wp-block-heading.is-style-section::after {
+    content: "";
+    bottom: 0;
+    left: calc((100% - var(--mark-w)) * var(--sep-at));
+    translate: none;
+    width: var(--mark-w);
+    height: var(--mark-h);
+    border-radius: 0;
+    background: var(--mark-img);
+    -webkit-mask: var(--mark-img-mask);
+    mask: var(--mark-img-mask);
+    clip-path: var(--mark-img-clip);
+}
+
+/* Fassung: Winkel, Schraegstriche, Kreuz oder Cursor am Titel, im Textfluss */
+.accent-frame .entry-content .wp-block-heading.is-style-section {
+    padding-bottom: 0;
+}
+
+.accent-frame .entry-content .wp-block-heading.is-style-section::before,
+.accent-frame .entry-content .wp-block-heading.is-style-section::after {
+    content: "";
+    position: static;
+    display: inline-block;
+    translate: none;
+    rotate: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.accent-corners .entry-content .wp-block-heading.is-style-section::before {
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.45em;
+    border-top: var(--corner-line);
+    border-left: var(--corner-line);
+    vertical-align: top;
+}
+
+.accent-corners .entry-content .wp-block-heading.is-style-section::after {
+    width: 0.5em;
+    height: 0.5em;
+    margin-left: 0.45em;
+    border-right: var(--corner-line);
+    border-bottom: var(--corner-line);
+    vertical-align: baseline;
+}
+
+.accent-cut .entry-content .wp-block-heading.is-style-section::before,
+.accent-cut .entry-content .wp-block-heading.is-style-section::after {
+    width: 11px;
+    height: 0.8em;
+    margin-right: 0.5em;
+    background: var(--slashes);
+    transform: skewX(-20deg);
+    vertical-align: -0.05em;
+}
+
+.accent-cut .entry-content .wp-block-heading.is-style-section::after {
+    margin-right: 0;
+    margin-left: 0.5em;
+    background: var(--slashes-end);
+}
+
+.accent-register .entry-content .wp-block-heading.is-style-section::before {
+    width: 0.6em;
+    height: 0.6em;
+    margin-right: 0.4em;
+    background: var(--plus);
+}
+
+.accent-register .entry-content .wp-block-heading.is-style-section::after {
+    content: none;
+}
+
+.accent-cursor .entry-content .wp-block-heading.is-style-section::before {
+    content: "\203A";
+    margin-right: 0.3em;
+    color: var(--primary-text);
+    text-shadow: none;
+}
+
+.accent-cursor .entry-content .wp-block-heading.is-style-section::after {
+    width: var(--cursor-w);
+    height: var(--cursor-h);
+    margin-left: 0.2em;
+    background: var(--color-primary);
+    vertical-align: -0.1em;
+}

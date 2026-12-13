@@ -87,6 +87,14 @@ class theme_style_customizer extends DJS_Theme_Customizer {
             "type" => "checkbox",
         ], ["sanitize_callback" => "wp_validate_boolean"]);
 
+        $this->option($wp_customize, "accent_style", [
+            "label" => esc_html__("Accent style", "djs-wallstreet-pro"),
+            "description" => esc_html__("How boxes, cards and headings are marked in the theme color.", "djs-wallstreet-pro"),
+            "section" => "theme_style",
+            "type" => "select",
+            "choices" => djs_accent_style_labels(),
+        ], ["sanitize_callback" => static fn($value) => isset(DJS_ACCENT_STYLES[(string) $value]) ? (string) $value : (string) array_key_first(DJS_ACCENT_STYLES)]);
+
         $this->option($wp_customize, "font_size_controls_enabled", [
             "label" => esc_html__("Show font size controls in the header", "djs-wallstreet-pro"),
             "section" => "theme_style",

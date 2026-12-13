@@ -1545,3 +1545,64 @@ msgstr "MyPic"
 #: 404.php
 msgid "Perhaps you were looking for this:"
 msgstr "Misschien zocht je dit:"
+
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Accent style"
+msgstr "Accentstijl"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "How boxes, cards and headings are marked in the theme color."
+msgstr "Hoe vakken, kaarten en koppen in de themakleur worden gemarkeerd."
+
+#: functions/theme/accent_style.php
+msgid "Classic (edge on the left, line with bar and diamond)"
+msgstr "Klassiek (rand links, lijn met balk en ruit)"
+
+#: functions/theme/accent_style.php
+msgid "Light line (fine line that fades out)"
+msgstr "Lichtlijn (fijne lijn die uitloopt)"
+
+#: functions/theme/accent_style.php
+msgid "Measuring scale (tick marks like on a ruler)"
+msgstr "Meetschaal (maatstreepjes zoals op een liniaal)"
+
+#: functions/theme/accent_style.php
+msgid "LED row (a row of dots, one of them lit)"
+msgstr "Led-rij (een rij punten, één brandt)"
+
+#: functions/theme/accent_style.php
+msgid "Pulse (line with a spike like on an oscilloscope)"
+msgstr "Puls (lijn met een uitslag zoals op een oscilloscoop)"
+
+#: functions/theme/accent_style.php
+msgid "Dimension line (line with arrows as in a technical drawing)"
+msgstr "Maatlijn (lijn met pijlen zoals in een technische tekening)"
+
+#: functions/theme/accent_style.php
+msgid "Circuit trace (trace with two bends that ends in a solder pad)"
+msgstr "Printspoor (spoor met twee knikken dat eindigt in een soldeereiland)"
+
+#: functions/theme/accent_style.php
+msgid "Morse code (dots and dashes spelling DJS)"
+msgstr "Morsecode (punten en strepen voor DJS)"
+
+#: functions/theme/accent_style.php
+msgid "Level meter (bars of different heights)"
+msgstr "Niveaumeter (balken van verschillende hoogte)"
+
+#: functions/theme/accent_style.php
+msgid "Corner marks (two angles frame cards and titles)"
+msgstr "Hoekmarkeringen (twee hoeken omlijsten kaarten en titels)"
+
+#: functions/theme/accent_style.php
+msgid "Cut corner (bevelled corner, titles between slashes)"
+msgstr "Afgesneden hoek (afgeschuinde hoek, titels tussen schuine strepen)"
+
+#: functions/theme/accent_style.php
+msgid "Register marks (small crosses in the corners, like print marks)"
+msgstr "Paskruizen (kleine kruisjes in de hoeken, zoals drukmarkeringen)"
+
+#: functions/theme/accent_style.php
+msgid "Cursor (title as an input line with a block cursor)"
+msgstr "Cursor (titel als invoerregel met blokcursor)"

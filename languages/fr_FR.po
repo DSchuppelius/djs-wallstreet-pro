@@ -1548,3 +1548,64 @@ msgstr "MyPic"
 #: 404.php
 msgid "Perhaps you were looking for this:"
 msgstr "Vous cherchiez peut-être ceci :"
+
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Accent style"
+msgstr "Style d’accent"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "How boxes, cards and headings are marked in the theme color."
+msgstr "Comment les encadrés, cartes et titres sont marqués dans la couleur du thème."
+
+#: functions/theme/accent_style.php
+msgid "Classic (edge on the left, line with bar and diamond)"
+msgstr "Classique (bord à gauche, ligne avec barre et losange)"
+
+#: functions/theme/accent_style.php
+msgid "Light line (fine line that fades out)"
+msgstr "Ligne lumineuse (ligne fine qui s’estompe)"
+
+#: functions/theme/accent_style.php
+msgid "Measuring scale (tick marks like on a ruler)"
+msgstr "Échelle de mesure (graduations comme sur une règle)"
+
+#: functions/theme/accent_style.php
+msgid "LED row (a row of dots, one of them lit)"
+msgstr "Rangée de LED (une rangée de points, dont un allumé)"
+
+#: functions/theme/accent_style.php
+msgid "Pulse (line with a spike like on an oscilloscope)"
+msgstr "Impulsion (ligne avec un pic comme sur un oscilloscope)"
+
+#: functions/theme/accent_style.php
+msgid "Dimension line (line with arrows as in a technical drawing)"
+msgstr "Ligne de cote (ligne avec flèches comme sur un dessin technique)"
+
+#: functions/theme/accent_style.php
+msgid "Circuit trace (trace with two bends that ends in a solder pad)"
+msgstr "Piste de circuit (piste à deux coudes qui se termine par une pastille)"
+
+#: functions/theme/accent_style.php
+msgid "Morse code (dots and dashes spelling DJS)"
+msgstr "Code morse (points et traits pour DJS)"
+
+#: functions/theme/accent_style.php
+msgid "Level meter (bars of different heights)"
+msgstr "Indicateur de niveau (barres de hauteurs différentes)"
+
+#: functions/theme/accent_style.php
+msgid "Corner marks (two angles frame cards and titles)"
+msgstr "Repères d’angle (deux angles encadrent cartes et titres)"
+
+#: functions/theme/accent_style.php
+msgid "Cut corner (bevelled corner, titles between slashes)"
+msgstr "Coin coupé (coin biseauté, titres entre barres obliques)"
+
+#: functions/theme/accent_style.php
+msgid "Register marks (small crosses in the corners, like print marks)"
+msgstr "Repères de calage (petites croix dans les coins, comme des repères d’impression)"
+
+#: functions/theme/accent_style.php
+msgid "Cursor (title as an input line with a block cursor)"
+msgstr "Curseur (titre en ligne de saisie avec curseur bloc)"

@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.53.0:
+
+1. Akzentstil: neue Auswahl im Customizer, Theme-Stil > "Akzentstil". Sie bestimmt, wie Kaesten, Karten und Ueberschriften in Themefarbe gezeichnet werden. Vorgabe ist "Klassisch" - der bisherige Stil mit farbiger Kante links und Trennlinie mit Balken und Raute; ohne Umstellung aendert sich nichts
+2. Zwoelf neue Stile ersetzen Kante und Balken/Raute. Familie "Zeichen" setzt ein Zeichen unter Abschnittsueberschriften, Kartenkoepfe und an Zitate: Lichtlinie, Messskala, LED-Reihe, Puls, Bemassung, Leiterbahn, Morsezeichen (DJS), Pegel. Familie "Fassung" fasst Karten und Titel ein: Eckwinkel, Schnittkante, Passkreuze, Cursor. Alle zeichnen in der Themefarbe und folgen dem hellen und dunklen Schema
+3. Betroffen sind die Abschnittsueberschrift (Startseite, Team, Blockstil "Abschnittsueberschrift" in allen drei Ausrichtungen), Zitate, die Leistungskarte Variante 3 und die Toolbox (Bereichskarten der Darstellung "hub", Kaesten der Liste, Ueberschrift eines Bereichs). "Mehr aus ..." steht in den neuen Stilen ohne Kante und ohne Linie, wie "Aehnliche Tools". Die Fuehrungslinien an Kommentar-Antworten und Untermenues bleiben
+4. Aufbau: Stile als Daten in functions/theme/accent_style.php (Name => Familie, Namen fuer den Customizer), Aussehen in src/css/accent.css. Am body (im Block-Editor am html) stehen accent-new, accent-<Familie> und accent-<Name>; ein Stil der Familie "Zeichen" liefert nur Werte (--mark-h, --mark-start/-mid/-end, wahlweise Maske und Form). tests/accent-style.test.mjs: jeder Selektor beginnt mit einer .accent-Klasse, PHP und CSS kennen dieselben Stile, jeder Stil hat einen Namen
+5. Uebersetzungen der neuen Texte in allen zwoelf Sprachen
+
 #### Version 3.52.0:
 
 1. Spamschutz fuer Kommentare: Abgewiesene werden gezaehlt - gesamt, je Grund (Lockfeld ausgefuellt, Schluessel fehlt) und je Tag fuer die letzten 30 Tage. Die Zahl steht im Backend ueber der Liste der Kommentare ("... abgewiesen seit ..., davon ... in den letzten 30 Tagen") und im Dashboard unter "Auf einen Blick". Je Website eine Option (djs_comment_guard_stats, nicht automatisch geladen), ein Schreibzugriff je Abweisung. tests/comment-guard.test.php prueft den Zaehler mit

@@ -664,7 +664,10 @@ function djs_option_classes(): array {
         'bigborder'                  => 'has-bigborder',
     ];
 
-    return array_values(array_filter($options, static fn(string $option): bool => (bool) $current_setup->get($option), ARRAY_FILTER_USE_KEY));
+    $classes = array_values(array_filter($options, static fn(string $option): bool => (bool) $current_setup->get($option), ARRAY_FILTER_USE_KEY));
+
+    // Akzentstil: eine Auswahl, kein Schalter
+    return array_merge($classes, djs_accent_classes(djs_accent_style()));
 }
 
 add_filter('body_class', static function (array $classes): array {
