@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.55.3:
+
+1. Akzentstil "Cursor": die Titel stehen wieder in der gewaehlten Schrift (die Festbreitenschrift aus 3.55.2 entfaellt, das Bereitzeichen ist wieder der schmale Winkel). Die eckige Anzahl und das Bereitzeichen an den Kaesten der Liste bleiben
+2. Der Cursor selbst ist neu: in Ruhe ein leuchtender Unterstrich; wo der Besucher gerade ist (Karte, Kasten, Abschnitt unter der Ueberschrift), waechst er zum Block mit Bildzeilen und blinkt wie auf einem Roehrenbildschirm - hart an, weich nachleuchtend aus, nie ganz dunkel. Bei "weniger Bewegung" wird er zum Block, ohne zu blinken
+
 #### Version 3.55.2:
 
 1. Akzentstil "Cursor" sieht mehr nach Konsole aus: Titel von Abschnitten, Bereichen, Karten und Kaesten in Festbreitenschrift, davor das Bereitzeichen ">" (auch an den Kaesten der Liste), der Blockcursor etwas groesser, die Anzahl eckig und in Festbreitenschrift
