@@ -12,7 +12,8 @@
  * djs_tools_by_area), index (gestaffeltes Einblenden), limit (Anzahl der Links, Standard 4).
  * Fuer die Uebersicht in der Darstellung "hub": url (Adresse des Bereichs, wenn sie nicht die des
  * Archivs ist), sorted (die Tools stehen schon in der gewuenschten Reihenfolge), subs (Zeile mit
- * den Unterbereichen).
+ * den Unterbereichen), total (Anzahl der Bereiche - fuer die Blattnummer im Akzentstil "Schriftfeld").
+ * Akzentstile mit eigenem Markup (Signatur statt Icon, Binaerzaehler, Schriftfeld): djs_accent_card_markup().
  */
 defined("ABSPATH") || exit;
 
@@ -45,14 +46,19 @@ if (empty($args["sorted"])) {
 }
 $subs  = !empty($args["subs"]) ? array_values((array) ($area["subs"] ?? [])) : [];
 $count = count($tools);
-$shown = array_slice($tools, 0, $limit); ?>
+$shown = array_slice($tools, 0, $limit);
+$accent = djs_accent_style();
+$facts  = ["name" => (string) $area["name"], "count" => $count, "index" => $index + 1, "total" => (int) ($args["total"] ?? 0),
+    "label" => $kind === DJS_TOOL_KIND_DATA ? __("Tables", "djs-wallstreet-pro") : __("Tools", "djs-wallstreet-pro")];
+$glyph  = djs_accent_card_markup($accent, "icon", $facts); ?>
 
 <article class="tool-area-card<?php echo !empty($args["subs"]) ? " tool-area-card--hub" : ""; ?> surface-card reveal" style="--i: <?php echo $index % 8; ?>">
     <header class="tool-area-card__head">
-        <span class="tool-area-card__icon" aria-hidden="true"><span class="material-icons"><?php echo esc_html($icon); ?></span></span>
+        <span class="tool-area-card__icon" aria-hidden="true"><?php if ($glyph !== "") { echo $glyph; /* SVG aus festen Teilen */ } else { ?><span class="material-icons"><?php echo esc_html($icon); ?></span><?php } ?></span>
         <h3 class="tool-area-card__title"><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($area["name"]); ?></a></h3>
         <span class="tool-box__count"><?php echo (int) $count; ?></span>
     </header>
+    <?php echo djs_accent_card_markup($accent, "head", $facts); // Texte darin sind maskiert ?>
     <?php if (($area["desc"] ?? "") !== "") { ?>
         <p class="tool-area-card__desc"><?php echo esc_html($area["desc"]); ?></p>
     <?php } ?>
@@ -71,4 +77,5 @@ $shown = array_slice($tools, 0, $limit); ?>
             /* translators: %s: name of a tool area, e.g. "Netzwerk" */
             echo esc_html(sprintf(__("All in %s", "djs-wallstreet-pro"), $area["name"])); ?><span class="material-icons" aria-hidden="true">arrow_forward</span></a>
     <?php } ?>
+    <?php echo djs_accent_card_markup($accent, "foot", $facts); // Texte darin sind maskiert ?>
 </article>

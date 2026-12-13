@@ -1870,3 +1870,27 @@ msgstr "Register marks (small crosses in the corners, like print marks)"
 #: functions/theme/accent_style.php
 msgid "Cursor (title as an input line with a block cursor)"
 msgstr "Cursor (title as an input line with a block cursor)"
+
+#: functions/theme/accent_style.php
+msgid "Title block (each card is a drawing sheet with a title block)"
+msgstr "Title block (each card is a drawing sheet with a title block)"
+
+#: functions/theme/accent_style.php
+msgid "Binary counter (the number of tools lit up as a binary number)"
+msgstr "Binary counter (the number of tools lit up as a binary number)"
+
+#: functions/theme/accent_style.php
+msgid "Signature (each area gets its own sign, computed from its name)"
+msgstr "Signature (each area gets its own sign, computed from its name)"
+
+#: functions/theme/accent_style.php
+msgid "Nameplate (riveted plate with an embossed title)"
+msgstr "Nameplate (riveted plate with an embossed title)"
+
+#: functions/theme/accent_style.php
+msgid "Contour lines (lines as on a topographic map)"
+msgstr "Contour lines (lines as on a topographic map)"
+
+#: functions/theme/accent_style.php
+msgid "Sheet"
+msgstr "Sheet"

@@ -2273,3 +2273,27 @@ msgstr "Marcas de registro (pequeñas cruces en las esquinas, como marcas de imp
 #: functions/theme/accent_style.php
 msgid "Cursor (title as an input line with a block cursor)"
 msgstr "Cursor (título como línea de entrada con cursor de bloque)"
+
+#: functions/theme/accent_style.php
+msgid "Title block (each card is a drawing sheet with a title block)"
+msgstr "Cajetín (cada tarjeta es una hoja de plano con cajetín)"
+
+#: functions/theme/accent_style.php
+msgid "Binary counter (the number of tools lit up as a binary number)"
+msgstr "Contador binario (el número de herramientas se ilumina como número binario)"
+
+#: functions/theme/accent_style.php
+msgid "Signature (each area gets its own sign, computed from its name)"
+msgstr "Firma (cada área recibe su propio signo, calculado a partir de su nombre)"
+
+#: functions/theme/accent_style.php
+msgid "Nameplate (riveted plate with an embossed title)"
+msgstr "Placa de características (placa remachada con título en relieve)"
+
+#: functions/theme/accent_style.php
+msgid "Contour lines (lines as on a topographic map)"
+msgstr "Curvas de nivel (líneas como en un mapa topográfico)"
+
+#: functions/theme/accent_style.php
+msgid "Sheet"
+msgstr "Hoja"

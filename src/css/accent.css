@@ -12,7 +12,8 @@
  *                    --mark-w (Breite linksbuendig), --mark-w-mid, --mark-glow
  *   .accent-frame    Familie "Fassung": der Stil fasst Karten und Titel selbst ein
  *   .accent-<name>   der Stil - Zeichen: light, scale, led, pulse, dimension, trace, morse, level;
- *                    Fassung: corners, cut, register, cursor
+ *                    Fassung: corners, cut, register, cursor, titleblock, binary, signature,
+ *                    nameplate, contour
  *
  * Jeder Selektor hier beginnt mit einer .accent-Klasse (tests/accent-style.test.mjs) - ohne sie
  * aendert diese Datei nichts. Formen aus Linienzuegen (Puls, Leiterbahn) sind Polygone um eine
@@ -350,10 +351,10 @@
         background: none;
     }
 
+    /* Zeichen am Titel: Form und Inhalt (content) setzt der Stil */
     .accent-frame .section-heading__title::before,
     .accent-frame .section-heading__title::after,
     .accent-frame .tool-area__title::before {
-        content: "";
         display: inline-block;
         flex: none;
     }
@@ -413,6 +414,7 @@
 
     .accent-corners .section-heading__title::before,
     .accent-corners .tool-area__title::before {
+        content: "";
         width: 0.5em;
         height: 0.5em;
         margin-right: 0.45em;
@@ -427,6 +429,7 @@
     }
 
     .accent-corners .section-heading__title::after {
+        content: "";
         width: 0.5em;
         height: 0.5em;
         margin-left: 0.45em;
@@ -469,6 +472,7 @@
     .accent-cut .section-heading__title::before,
     .accent-cut .section-heading__title::after,
     .accent-cut .tool-area__title::before {
+        content: "";
         width: 11px;
         height: 0.8em;
         margin-right: 0.5em;
@@ -531,12 +535,8 @@
             linear-gradient(90deg, var(--accent-hairline) 2.8rem, transparent 2.8rem, transparent calc(100% - 2.8rem), var(--accent-hairline) calc(100% - 2.8rem)) center / 100% 1px no-repeat;
     }
 
-    .accent-register .section-heading__title::before,
-    .accent-register .section-heading__title::after {
-        content: none;
-    }
-
     .accent-register .tool-area__title::before {
+        content: "";
         align-self: center;
         width: 0.6em;
         height: 0.6em;
@@ -602,6 +602,286 @@
         50% {
             opacity: 0;
         }
+    }
+
+    /* ---- Schriftfeld: jede Karte ein Zeichnungsblatt. Das Schriftfeld (.card-plate) kommt aus
+            djs_accent_card_markup(); Abschnittsueberschriften tragen ihre laufende Blattnummer */
+    .accent-titleblock {
+        counter-reset: accent-sheet;
+        --plate-line: 1px solid var(--color-primary);
+    }
+
+    .accent-titleblock .tool-box__group,
+    .accent-titleblock .tool-hub .tool-area-grid .tool-area-card--hub.surface-card {
+        border-radius: 4px;
+        box-shadow: inset 0 0 0 1px var(--accent-hairline);
+    }
+
+    .accent-titleblock .card-plate {
+        display: flex;
+        margin: auto -1.1rem -1.1rem;
+        border-top: var(--plate-line);
+        font-family: var(--font-mono);
+        line-height: 1.3;
+    }
+
+    .accent-titleblock .tool-area-card--hub:has(> .tool-area-card__more) .card-plate {
+        margin-top: 0.4rem;
+    }
+
+    .accent-titleblock .card-plate > span {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0.25rem 0.55rem 0.3rem;
+    }
+
+    .accent-titleblock .card-plate > span:first-child {
+        flex-grow: 2.4;
+    }
+
+    .accent-titleblock .card-plate > span + span {
+        border-left: var(--plate-line);
+    }
+
+    .accent-titleblock .card-plate small,
+    .accent-titleblock .card-plate b {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .accent-titleblock .card-plate small {
+        font-size: 0.625rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.8;
+    }
+
+    .accent-titleblock .card-plate b {
+        color: var(--heading-title);
+        font-size: 0.8125rem;
+        font-weight: 400;
+    }
+
+    .accent-titleblock .section-heading {
+        counter-increment: accent-sheet;
+    }
+
+    /* Linie, dahinter die Blattnummer im Kasten */
+    .accent-titleblock .section-heading__sep {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        width: min(16rem, 70%);
+        height: auto;
+        margin-top: 0.9rem;
+    }
+
+    .accent-titleblock .section-heading__sep::before {
+        display: block;
+        position: static;
+        flex: 1;
+        width: auto;
+        height: 1px;
+        translate: none;
+        border-radius: 0;
+    }
+
+    .accent-titleblock .section-heading__sep::after {
+        content: counter(accent-sheet, decimal-leading-zero);
+        padding: 0.05rem 0.5rem;
+        border: var(--plate-line);
+        color: var(--heading-title);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        line-height: 1.4;
+    }
+
+    /* ---- Binaerzaehler: die Anzahl als Leuchtpunkte (.card-bits aus djs_accent_card_markup(),
+            in der Abschnittsueberschrift deren laufende Nummer) ----------- */
+    .accent-binary {
+        --bit: 0.55rem;
+    }
+
+    .accent-binary .tool-area-card--hub .tool-area-card__head {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+    .accent-binary .card-bits,
+    .accent-binary .section-heading__sep {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .accent-binary .section-heading__sep {
+        justify-content: center;
+        width: auto;
+        height: auto;
+        margin-top: 1rem;
+    }
+
+    .accent-binary .card-bits > i,
+    .accent-binary .section-heading__sep > i {
+        box-sizing: border-box;
+        width: var(--bit);
+        height: var(--bit);
+        border: 1.5px solid color-mix(in oklab, var(--color-base-content) 40%, transparent);
+        border-radius: 50%;
+    }
+
+    .accent-binary .card-bits > i.is-on,
+    .accent-binary .section-heading__sep > i.is-on {
+        border: 0;
+        background: var(--color-primary);
+        box-shadow: 0 0 8px var(--color-primary);
+    }
+
+    .accent-binary .card-bits > span {
+        margin-left: 0.3rem;
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        opacity: 0.8;
+    }
+
+    /* ---- Signatur: jeder Bereich hat ein eigenes Zeichen aus seinem Namen (.icon-glyph aus
+            djs_accent_glyph_svg()) - statt des Icons und unter der Abschnittsueberschrift */
+    .accent-signature .tool-area-card__icon .icon-glyph {
+        width: 1.6rem;
+        height: 1.6rem;
+    }
+
+    .accent-signature .section-heading__sep {
+        display: flex;
+        justify-content: center;
+        width: auto;
+        height: auto;
+        margin-top: 0.9rem;
+        color: var(--color-primary);
+    }
+
+    .accent-signature .section-heading__sep .icon-glyph {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .accent-signature .section-heading__sep .icon-glyph__off {
+        fill: color-mix(in oklab, var(--color-base-content) 14%, transparent);
+    }
+
+    /* ---- Typenschild: genietete Platte, gepraegter Titel, die Anzahl im gestanzten Feld */
+    .accent-nameplate {
+        --rivet-light: #e2e4e9;
+        --rivet-mid: #7b7f89;
+        --rivet-dark: #2b2d33;
+        --rivet: radial-gradient(circle closest-side, var(--rivet-light) 0 15%, var(--rivet-mid) 55%, var(--rivet-dark) 92%, transparent 100%);
+        --rivet-at: 0.4rem;
+    }
+
+    .accent-nameplate .tool-box__group,
+    .accent-nameplate .tool-hub .tool-area-grid .tool-area-card--hub.surface-card,
+    .accent-nameplate .entry-content :where(blockquote, .wp-block-quote) {
+        border-radius: 0.4rem;
+        background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet);
+        background-position:
+            left var(--rivet-at) top var(--rivet-at),
+            right var(--rivet-at) top var(--rivet-at),
+            left var(--rivet-at) bottom var(--rivet-at),
+            right var(--rivet-at) bottom var(--rivet-at);
+        background-size: 0.5rem 0.5rem;
+        background-repeat: no-repeat;
+        outline: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+        outline-offset: -0.2rem;
+    }
+
+    .accent-nameplate .tool-area-card--hub .tool-area-card__title,
+    .accent-nameplate .tool-box .entry-content .tool-box__title,
+    .accent-nameplate .section-heading__title,
+    .accent-nameplate .tool-area__title {
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+    }
+
+    .accent-nameplate .tool-area-card--hub .tool-box__count,
+    .accent-nameplate .tool-box__title > .tool-box__count {
+        border: 1px solid var(--color-primary);
+        border-radius: 2px;
+        background: color-mix(in oklab, var(--color-base-content) 8%, transparent);
+        font-family: var(--font-mono);
+        letter-spacing: 0;
+    }
+
+    .accent-nameplate .section-heading__title::before,
+    .accent-nameplate .section-heading__title::after,
+    .accent-nameplate .tool-area__title::before {
+        content: "";
+        width: 0.3em;
+        height: 0.3em;
+        margin-inline: 0 0.5em;
+        border-radius: 50%;
+        background: var(--rivet);
+        vertical-align: 0.2em;
+    }
+
+    .accent-nameplate .section-heading__title::after {
+        margin-inline: 0.5em 0;
+    }
+
+    .accent-nameplate .tool-area__title::before {
+        align-self: center;
+        width: 0.5rem;
+        height: 0.5rem;
+        margin-right: -0.25rem;
+    }
+
+    /* Doppellinie unter der Abschnittsueberschrift */
+    .accent-nameplate .section-heading__sep {
+        width: min(15.625rem, 70%);
+        height: 5px;
+        margin-top: 1rem;
+        border-block: 1px solid var(--color-primary);
+    }
+
+    /* ---- Hoehenlinien: Linien wie auf einer topografischen Karte ziehen aus der Kartenecke */
+    .accent-contour {
+        --contour-rings: repeating-radial-gradient(ellipse 130% 100% at 100% 0, transparent 0 9px, var(--color-primary) 9px 10px);
+        --contour-fade: radial-gradient(ellipse 100% 100% at 100% 0, #000 20%, transparent 72%);
+        --contour-hill: repeating-radial-gradient(ellipse 100% 55% at 50% 125%, transparent 0 7px, var(--color-primary) 7px 8px);
+        --contour-hill-fade: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+    }
+
+    .accent-contour .tool-box__group,
+    .accent-contour .tool-hub .tool-area-grid .tool-area-card--hub.surface-card,
+    .accent-contour .entry-content :where(blockquote, .wp-block-quote) {
+        isolation: isolate;
+    }
+
+    .accent-contour .tool-box__group::before,
+    .accent-contour .tool-hub .tool-area-grid .tool-area-card--hub.surface-card::before,
+    .accent-contour .entry-content :where(blockquote, .wp-block-quote)::before {
+        content: "";
+        top: 0;
+        right: 0;
+        z-index: -1;
+        width: min(13rem, 75%);
+        height: min(8.5rem, 100%);
+        border-top-right-radius: inherit;
+        background: var(--contour-rings);
+        opacity: 0.45;
+        -webkit-mask: var(--contour-fade);
+        mask: var(--contour-fade);
+    }
+
+    .accent-contour .section-heading__sep {
+        width: min(15.625rem, 70%);
+        height: 26px;
+        margin-top: 0.8rem;
+        background: var(--contour-hill);
+        -webkit-mask: var(--contour-hill-fade);
+        mask: var(--contour-hill-fade);
     }
 }
 
@@ -729,4 +1009,70 @@
     margin-left: 0.2em;
     background: var(--color-primary);
     vertical-align: -0.1em;
+}
+
+/* Stile, die am Titel im Textfluss nichts zeigen */
+.accent-binary .entry-content .wp-block-heading.is-style-section::before,
+.accent-binary .entry-content .wp-block-heading.is-style-section::after,
+.accent-signature .entry-content .wp-block-heading.is-style-section::before,
+.accent-signature .entry-content .wp-block-heading.is-style-section::after,
+.accent-titleblock .entry-content .wp-block-heading.is-style-section::before,
+.accent-contour .entry-content .wp-block-heading.is-style-section::before {
+    content: none;
+}
+
+.accent-titleblock .entry-content .wp-block-heading.is-style-section {
+    counter-increment: accent-sheet;
+}
+
+.accent-titleblock .entry-content .wp-block-heading.is-style-section::after {
+    content: counter(accent-sheet, decimal-leading-zero);
+    width: auto;
+    height: auto;
+    margin-left: 0.7em;
+    padding: 0.1em 0.6em;
+    border: var(--plate-line);
+    font-family: var(--font-mono);
+    font-size: 0.4em;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-shadow: none;
+    vertical-align: 0.35em;
+}
+
+.accent-nameplate .entry-content .wp-block-heading.is-style-section {
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.accent-nameplate .entry-content .wp-block-heading.is-style-section::before,
+.accent-nameplate .entry-content .wp-block-heading.is-style-section::after {
+    width: 0.3em;
+    height: 0.3em;
+    margin-inline: 0 0.5em;
+    border-radius: 50%;
+    background: var(--rivet);
+    vertical-align: 0.2em;
+}
+
+.accent-nameplate .entry-content .wp-block-heading.is-style-section::after {
+    margin-inline: 0.5em 0;
+}
+
+.accent-contour .entry-content .wp-block-heading.is-style-section::after {
+    display: block;
+    width: var(--sep-width);
+    height: 22px;
+    margin-top: 0.3rem;
+    background: var(--contour-hill);
+    -webkit-mask: var(--contour-hill-fade);
+    mask: var(--contour-hill-fade);
+}
+
+.accent-contour .entry-content .wp-block-heading.is-style-section.has-text-align-center::after {
+    margin-inline: auto;
+}
+
+.accent-contour .entry-content .wp-block-heading.is-style-section.has-text-align-right::after {
+    margin-left: auto;
 }

@@ -1598,3 +1598,27 @@ msgstr "Passkryss (små kryss i hörnen, som tryckmärken)"
 #: functions/theme/accent_style.php
 msgid "Cursor (title as an input line with a block cursor)"
 msgstr "Markör (rubrik som inmatningsrad med blockmarkör)"
+
+#: functions/theme/accent_style.php
+msgid "Title block (each card is a drawing sheet with a title block)"
+msgstr "Namnruta (varje kort är ett ritningsblad med namnruta)"
+
+#: functions/theme/accent_style.php
+msgid "Binary counter (the number of tools lit up as a binary number)"
+msgstr "Binär räknare (antalet verktyg lyser som ett binärt tal)"
+
+#: functions/theme/accent_style.php
+msgid "Signature (each area gets its own sign, computed from its name)"
+msgstr "Signatur (varje område får ett eget tecken, beräknat från namnet)"
+
+#: functions/theme/accent_style.php
+msgid "Nameplate (riveted plate with an embossed title)"
+msgstr "Typskylt (nitad plåt med präglad rubrik)"
+
+#: functions/theme/accent_style.php
+msgid "Contour lines (lines as on a topographic map)"
+msgstr "Höjdkurvor (linjer som på en topografisk karta)"
+
+#: functions/theme/accent_style.php
+msgid "Sheet"
+msgstr "Blad"

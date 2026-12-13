@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.54.0:
+
+1. Akzentstil: fuenf weitere Stile (Customizer, Theme-Stil > "Akzentstil"), die die ganze Karte anfassen. Schriftfeld: jede Bereichskarte ist ein Zeichnungsblatt mit Schriftfeld (Bereich, Anzahl, Blatt "07 / 19"), Abschnittsueberschriften tragen ihre laufende Blattnummer. Binaerzaehler: die Anzahl der Tools leuchtet als Binaerzahl (69 = 01000101, daneben 0x45), in Abschnittsueberschriften deren laufende Nummer. Signatur: jeder Bereich bekommt statt des Icons ein eigenes Zeichen aus 5 x 5 Feldern, errechnet aus seinem Namen; Abschnittsueberschriften das Zeichen ihres Titels. Typenschild: genietete Platte, gepraegter Titel, die Anzahl im gestanzten Feld. Hoehenlinien: Linien wie auf einer topografischen Karte ziehen aus der Kartenecke
+2. Schriftfeld, Binaerzaehler und Signatur zeigen Werte des Bereichs und bringen eigenes Markup mit - nur, wenn der Stil gewaehlt ist, und fuer Vorleser verborgen (die Werte stehen schon in der Karte): djs_accent_card_markup() in der Bereichskarte (template-parts/tool/area-card.php, neues Argument "total"), djs_accent_heading_markup() in djs_section_heading(). Blattnummern an Ueberschriften zaehlt das CSS (counter)
+3. tests/accent-style.test.php: Klassen je Stil, Binaerziffern, Zeichen (spiegelbildlich, fuer denselben Namen immer gleich), Markup je Stil und Stelle, maskierte Namen
+4. Uebersetzungen der neuen Texte in allen zwoelf Sprachen
+
 #### Version 3.53.0:
 
 1. Akzentstil: neue Auswahl im Customizer, Theme-Stil > "Akzentstil". Sie bestimmt, wie Kaesten, Karten und Ueberschriften in Themefarbe gezeichnet werden. Vorgabe ist "Klassisch" - der bisherige Stil mit farbiger Kante links und Trennlinie mit Balken und Raute; ohne Umstellung aendert sich nichts

@@ -1609,3 +1609,27 @@ msgstr "Crocini di registro (piccole croci negli angoli, come segni di stampa)"
 #: functions/theme/accent_style.php
 msgid "Cursor (title as an input line with a block cursor)"
 msgstr "Cursore (titolo come riga di immissione con cursore a blocco)"
+
+#: functions/theme/accent_style.php
+msgid "Title block (each card is a drawing sheet with a title block)"
+msgstr "Cartiglio (ogni scheda è un foglio di disegno con cartiglio)"
+
+#: functions/theme/accent_style.php
+msgid "Binary counter (the number of tools lit up as a binary number)"
+msgstr "Contatore binario (il numero di strumenti si accende come numero binario)"
+
+#: functions/theme/accent_style.php
+msgid "Signature (each area gets its own sign, computed from its name)"
+msgstr "Firma (ogni area riceve un proprio segno, calcolato dal suo nome)"
+
+#: functions/theme/accent_style.php
+msgid "Nameplate (riveted plate with an embossed title)"
+msgstr "Targhetta (piastra rivettata con titolo in rilievo)"
+
+#: functions/theme/accent_style.php
+msgid "Contour lines (lines as on a topographic map)"
+msgstr "Curve di livello (linee come su una carta topografica)"
+
+#: functions/theme/accent_style.php
+msgid "Sheet"
+msgstr "Foglio"

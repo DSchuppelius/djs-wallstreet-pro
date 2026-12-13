@@ -1533,3 +1533,27 @@ msgstr "Приводочные кресты (маленькие кресты в 
 #: functions/theme/accent_style.php
 msgid "Cursor (title as an input line with a block cursor)"
 msgstr "Курсор (заголовок как строка ввода с блочным курсором)"
+
+#: functions/theme/accent_style.php
+msgid "Title block (each card is a drawing sheet with a title block)"
+msgstr "Основная надпись (каждая карточка — лист чертежа с основной надписью)"
+
+#: functions/theme/accent_style.php
+msgid "Binary counter (the number of tools lit up as a binary number)"
+msgstr "Двоичный счётчик (число инструментов светится двоичным числом)"
+
+#: functions/theme/accent_style.php
+msgid "Signature (each area gets its own sign, computed from its name)"
+msgstr "Сигнатура (у каждого раздела свой знак, вычисленный из названия)"
+
+#: functions/theme/accent_style.php
+msgid "Nameplate (riveted plate with an embossed title)"
+msgstr "Шильдик (клёпаная табличка с тиснёным заголовком)"
+
+#: functions/theme/accent_style.php
+msgid "Contour lines (lines as on a topographic map)"
+msgstr "Горизонтали (линии, как на топографической карте)"
+
+#: functions/theme/accent_style.php
+msgid "Sheet"
+msgstr "Лист"

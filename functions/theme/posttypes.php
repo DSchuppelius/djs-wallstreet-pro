@@ -21,11 +21,14 @@ function djs_section_heading(?string $title, ?string $description = '', string $
     if ($title === '' && $description === '') {
         return;
     }
-    $tag = in_array($tag, ['h1', 'h2', 'h3'], true) ? $tag : 'h2'; ?>
+    $tag = in_array($tag, ['h1', 'h2', 'h3'], true) ? $tag : 'h2';
+    // Laufende Nummer der Ueberschrift auf der Seite (Akzentstil "Binaerzaehler")
+    static $number = 0;
+    $number++; ?>
     <header class="section-heading section_heading_title">
         <?php if ($title !== '') { ?>
             <<?php echo $tag; ?> class="section-heading__title"><?php echo wp_kses_post($title); ?></<?php echo $tag; ?>>
-            <span class="section-heading__sep pagetitle-separator" aria-hidden="true"><span></span></span>
+            <span class="section-heading__sep pagetitle-separator" aria-hidden="true"><span></span><?php echo djs_accent_heading_markup(djs_accent_style(), $title, $number); // Markup aus festen Teilen ?></span>
         <?php } ?>
         <?php if ($description !== '') { ?>
             <p class="section-heading__text"><?php echo wp_kses_post($description); ?></p>
