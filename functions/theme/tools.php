@@ -75,7 +75,7 @@ function djs_tool_hub_area(): ?array {
         $area = false;
         return null;
     }
-    if (djs_is_tool_overview() && djs_tool_style('overview') === 'hub') {
+    if (djs_is_tool_overview() && djs_tool_overview_style(djs_tool_view_kind()) === 'hub') {
         $tab   = djs_tool_requested_tab();
         $areas = $tab !== '' ? djs_tools_by_area(djs_tools_of_kind(djs_tools_catalog(), djs_tool_view_kind())) : [];
         if (isset($areas[$tab])) {
@@ -117,7 +117,7 @@ function djs_tool_hub_view(): string {
     }
     $view = '';
     if (djs_tools_available() && is_post_type_archive(TOOL_POST_TYPE) && ($_GET['view'] ?? '') === 'new'
-        && djs_tool_style('overview') === 'hub' && !djs_tool_hub_area() && djs_tool_newest(djs_tool_view_kind())) {
+        && djs_tool_overview_style(djs_tool_view_kind()) === 'hub' && !djs_tool_hub_area() && djs_tool_newest(djs_tool_view_kind())) {
         $view = 'new';
     }
     return $view;
@@ -217,7 +217,7 @@ add_filter('djs_breadcrumb_trail', static function (array $trail): array {
         }
         // Darstellung "hub", Startansicht: sie zeigt die Bereiche - Start > Toolbox > Bereiche (14) · Tools (882).
         // Mit nur einem Bereich zeigt sie gleich dessen Tools - dann nur Start > Toolbox > Tools (12)
-        if (djs_tool_style('overview') === 'hub') {
+        if (djs_tool_overview_style(djs_tool_view_kind()) === 'hub') {
             $tools = djs_tools_of_kind(djs_tools_catalog(), $kind);
             $areas = count(djs_tools_by_area($tools));
             $label = ($areas === 1 ? '' : esc_html__('Areas', 'djs-wallstreet-pro') . ' (' . esc_html(number_format_i18n($areas)) . ') · ')
@@ -261,6 +261,22 @@ function djs_tool_style(string $what, string $forced = ''): string {
     $value = $forced !== '' ? $forced : (string) djs_pt()?->get($option);
     $value = (string) apply_filters('djs_tool_style', $value, $what);
     return in_array($value, $allowed, true) ? $value : $allowed[0];
+}
+
+/**
+ * Darstellung der Uebersicht einer Art (Toolbox oder Databox). Gibt es dort nur einen Bereich, gilt
+ * immer "hub": Dessen Startansicht zeigt dann gleich die Ansicht dieses Bereichs - seine Tools als
+ * dichte Karten, die Unterbereiche als Filter. Ein einzelner Kasten (Liste, Kacheln) oder eine
+ * einzelne Karte staende verloren da.
+ */
+function djs_tool_overview_style(string $kind, string $forced = ''): string {
+    static $single = [];
+    $style = djs_tool_style('overview', $forced);
+    if ($style === 'hub' || !djs_tools_available()) {
+        return $style;
+    }
+    $single[$kind] ??= count(djs_tools_by_area(djs_tools_of_kind(djs_tools_catalog(), $kind))) === 1;
+    return $single[$kind] ? 'hub' : $style;
 }
 
 /* -------------------------------------------------------------------------
