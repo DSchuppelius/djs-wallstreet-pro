@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.55.1:
+
+1. Akzentstil "Cursor": der Cursor an Abschnittsueberschriften (auch am Blockstil "Abschnittsueberschrift") blinkt jetzt immer, an Karten und Kaesten weiter nur, solange sie bedient werden. Wer im System weniger Bewegung eingestellt hat, sieht kein Blinken
+2. Toolbox und Databox, Darstellung als Liste: der Knopf "App & offline" klebte an den Kaesten der Bereiche - er haelt jetzt 1rem Abstand, wenn ihm etwas folgt
+
 #### Version 3.55.0:
 
 1. Akzentstil: sechs weitere Stile (Customizer, Theme-Stil > "Akzentstil"). Koordinatenrahmen: der Rand der Karte traegt Felder wie ein Planblatt, Buchstaben oben und Ziffern links; unter Abschnittsueberschriften eine Reihe Felder. Sternbild: jeder Bereich bekommt sein eigenes Sternbild, errechnet aus dem Namen; Abschnittsueberschriften das ihres Titels. Monogramm: der Anfangsbuchstabe steht gross und nur als Kontur im Hintergrund der Karte und hinter der Abschnittsueberschrift. Schichten: hinter der Karte liegen ein bis drei weitere Blaetter - mehr, je groesser der Bereich im Vergleich zum groessten ist. Halbton: ein Punktraster laeuft aus der Kartenecke aus. Schraffur: eine schraffierte Ecke unten rechts wie eine Schnittflaeche

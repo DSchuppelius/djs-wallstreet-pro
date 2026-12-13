@@ -1916,6 +1916,11 @@
         margin-top: 1rem;
     }
 
+    /* Folgt noch etwas (Liste: die Kaesten der Bereiche), haelt der Knopf denselben Abstand dazu */
+    .tool-app-row:not(:last-child) {
+        margin-bottom: 1rem;
+    }
+
     .tool-app-row[hidden],
     .tool-app-btn[hidden] {
         display: none;

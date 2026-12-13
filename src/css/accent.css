@@ -590,8 +590,10 @@
         margin-left: auto;
     }
 
-    /* Der Cursor blinkt, solange die Karte bedient wird */
+    /* Der Cursor blinkt: an Ueberschriften immer, an Karten und Kaesten, solange sie bedient werden -
+       ein Dutzend Karten, die gleichzeitig blinken, lenkt vom Inhalt ab */
     @media (prefers-reduced-motion: no-preference) {
+        .accent-cursor .section-heading__title::after,
         .accent-cursor .tool-area-card--hub:is(:hover, :focus-within) .tool-area-card__title::after,
         .accent-cursor .tool-box__group:is(:hover, :focus-within) .tool-box__title::after {
             animation: accent-cursor-blink 1.1s steps(1) infinite;
@@ -1316,6 +1318,12 @@
     margin-left: 0.2em;
     background: var(--color-primary);
     vertical-align: -0.1em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .accent-cursor .entry-content .wp-block-heading.is-style-section::after {
+        animation: accent-cursor-blink 1.1s steps(1) infinite;
+    }
 }
 
 /* Stile, die am Titel im Textfluss nichts zeigen */
