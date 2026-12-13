@@ -1,0 +1,54 @@
+{
+    "forms": {
+        "search": {
+            "name": "search_site",
+            "description": "Search the posts and pages of %s. Opens the list of results.",
+            "autosubmit": true
+        },
+        "comment": {
+            "name": "write_comment",
+            "description": "Fill in a public comment on this post of %s. The visitor reviews the text and sends it.",
+            "autosubmit": false
+        },
+        "contact": {
+            "name": "write_message",
+            "description": "Fill in a message to the operator of %s. The visitor reviews the text and sends it.",
+            "autosubmit": false
+        }
+    },
+    "fields": {
+        "s": "Search terms, in the language of the website.",
+        "contact_note": "Leave empty. A filled field marks the message as spam."
+    },
+    "tools": {
+        "find_content": {
+            "needs": "search",
+            "description": "Find posts and pages of %s by search terms. Returns titles and addresses without leaving the current page.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "query": { "type": "string", "description": "Search terms, in the language of the website." },
+                    "limit": { "type": "integer", "minimum": 1, "maximum": 20, "description": "How many results, 10 if omitted." }
+                },
+                "required": ["query"]
+            }
+        },
+        "find_tool": {
+            "needs": "tools",
+            "description": "Find calculators and reference tables in the toolbox of %s by search terms. Returns title, description, area and address of each match.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "query": { "type": "string", "description": "What the tool should do, in the language of the website." },
+                    "limit": { "type": "integer", "minimum": 1, "maximum": 20, "description": "How many results, 10 if omitted." }
+                },
+                "required": ["query"]
+            }
+        },
+        "get_site_overview": {
+            "needs": "llms",
+            "description": "Get the overview of %s as Markdown: what the website is about, its main pages, latest posts and tool areas.",
+            "inputSchema": { "type": "object", "properties": {} }
+        }
+    }
+}

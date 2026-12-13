@@ -3288,3 +3288,11 @@ msgstr "Der Abschnitt bekommt einen Knopf zu dieser Seite."
 #: template-parts/index/index-profile.php
 msgid "Learn more"
 msgstr "Mehr erfahren"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Help AI agents use the website"
+msgstr "KI-Agenten die Website erschließen"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Provides /llms.txt, an ARD manifest and WebMCP tools: search, comment and contact forms and the toolbox. Off on websites hidden from search engines."
+msgstr "Stellt /llms.txt, ein ARD-Manifest und WebMCP-Werkzeuge bereit: Suche, Kommentar- und Kontaktformular und die Toolbox. Aus auf Websites, die Suchmaschinen aussperren."

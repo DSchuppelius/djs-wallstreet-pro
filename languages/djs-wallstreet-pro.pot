@@ -2462,3 +2462,11 @@ msgstr ""
 #: template-parts/index/index-profile.php
 msgid "Learn more"
 msgstr ""
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Help AI agents use the website"
+msgstr ""
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Provides /llms.txt, an ARD manifest and WebMCP tools: search, comment and contact forms and the toolbox. Off on websites hidden from search engines."
+msgstr ""

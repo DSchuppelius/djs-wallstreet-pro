@@ -173,12 +173,12 @@ get_template_parts(["template-parts/index/index", "banner"], true); ?>
                     <span><?php echo esc_html($errors["nonce"] ?? $errors["send"]); ?></span>
                 </div>
             <?php } ?>
-            <form class="contact-form" method="post" action="#myformdata" novalidate>
+            <form class="contact-form" method="post" action="#myformdata" novalidate<?php echo djs_agent_form_attrs("contact"); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
                 <?php wp_nonce_field("wallstreet_name_nonce_check", "wallstreet_name_nonce_field"); ?>
                 <input type="hidden" name="contact_ts" value="<?php echo esc_attr(time() . "|" . $stamp_sign((string) time())); ?>">
                 <?php /* Lockfeld fuer Bots - nicht ausfuellen */ ?>
                 <div class="contact-form__trap" aria-hidden="true">
-                    <input type="text" name="contact_note" value="" tabindex="-1" autocomplete="off">
+                    <input type="text" name="contact_note" value="" tabindex="-1" autocomplete="off"<?php echo djs_agent_field_attr("contact_note"); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
                 </div>
                 <div class="contact-form__grid">
                     <label class="form-field">

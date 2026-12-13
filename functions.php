@@ -93,6 +93,7 @@ $djs_dateien = [
     'theme/posttypes',
     'theme/tools',
     'theme/site_profile',
+    'theme/agent_discovery',
     'theme/not_found',
     'theme/search',
     'theme/svg',
