@@ -14,6 +14,7 @@
  *     Formular benutzt. Programme, die wp-comments-post.php direkt ansprechen, haben ihn nicht.
  * Der Schluessel haengt nur an Beitrag und Website, nicht an der Zeit - die Seite darf also aus
  * dem Seiten-Cache kommen, so alt sie will.
+ * Dazu der Zaehler der Abgewiesenen: gesamt, je Grund und je Tag fuer die letzten 30 Tage.
  */
 defined("ABSPATH") || exit;
 
@@ -44,6 +45,71 @@ final class DJS_Comment_Guard {
             return self::KEY;
         }
         return self::PASSED;
+    }
+
+    /** So viele Tage behaelt der Zaehler einzeln. */
+    public const DAYS = 30;
+
+    /**
+     * Der Zaehler nach einem weiteren abgewiesenen Kommentar.
+     *
+     * @param mixed $stats bisheriger Stand (alles andere als ein Feld gilt als leer)
+     * @param string $today Datum als Y-m-d
+     * @return array{since: string, total: int, trap: int, key: int, days: array<string, int>}
+     */
+    public static function count($stats, string $verdict, string $today): array {
+        $stats = self::stats($stats);
+        if ($stats["since"] === "") {
+            $stats["since"] = $today;
+        }
+        $stats["total"]++;
+        if ($verdict === self::TRAP || $verdict === self::KEY) {
+            $stats[$verdict]++;
+        }
+        $stats["days"][$today] = ($stats["days"][$today] ?? 0) + 1;
+        ksort($stats["days"]);
+        $stats["days"] = array_slice($stats["days"], -self::DAYS, null, true);
+        return $stats;
+    }
+
+    /**
+     * Der Zaehler in fester Form, was auch immer gespeichert war.
+     *
+     * @param mixed $stats
+     * @return array{since: string, total: int, trap: int, key: int, days: array<string, int>}
+     */
+    public static function stats($stats): array {
+        $stats = is_array($stats) ? $stats : [];
+        $days = [];
+        foreach ((array) ($stats["days"] ?? []) as $day => $number) {
+            if (preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $day) && (int) $number > 0) {
+                $days[(string) $day] = (int) $number;
+            }
+        }
+        $since = (string) ($stats["since"] ?? "");
+        return [
+            "since" => preg_match('/^\d{4}-\d{2}-\d{2}$/', $since) ? $since : "",
+            "total" => max(0, (int) ($stats["total"] ?? 0)),
+            "trap" => max(0, (int) ($stats["trap"] ?? 0)),
+            "key" => max(0, (int) ($stats["key"] ?? 0)),
+            "days" => $days,
+        ];
+    }
+
+    /**
+     * Abgewiesene in den letzten $days Tagen bis einschliesslich $today.
+     *
+     * @param mixed $stats
+     */
+    public static function recent($stats, string $today, int $days = self::DAYS): int {
+        $from = date("Y-m-d", (int) strtotime($today . " -" . max(0, $days - 1) . " days"));
+        $sum = 0;
+        foreach (self::stats($stats)["days"] as $day => $number) {
+            if ($day >= $from && $day <= $today) {
+                $sum += $number;
+            }
+        }
+        return $sum;
     }
 
     /**

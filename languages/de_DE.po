@@ -3320,3 +3320,21 @@ msgstr "Dein Kommentar konnte nicht angenommen werden. Bitte geh zurück, lade d
 #: functions/theme/comment_guard.php
 msgid "Comment not accepted"
 msgstr "Kommentar nicht angenommen"
+
+#. translators: 1: number of rejected comments, 2: date of the first one, 3: number in the last 30 days, 4: number caught by the trap field, 5: number without the key
+#: functions/theme/comment_guard.php
+#, php-format
+msgid "Comment spam protection: %1$s automated comments rejected since %2$s, %3$s of them in the last 30 days (trap field: %4$s, without key: %5$s)."
+msgstr "Spamschutz für Kommentare: %1$s automatische Kommentare abgewiesen seit %2$s, davon %3$s in den letzten 30 Tagen (Lockfeld: %4$s, ohne Schlüssel: %5$s)."
+
+#: functions/theme/comment_guard.php
+msgid "Comment spam protection: no automated comment rejected yet."
+msgstr "Spamschutz für Kommentare: noch kein automatischer Kommentar abgewiesen."
+
+#. translators: %s: number of rejected comments
+#: functions/theme/comment_guard.php
+#, php-format
+msgid "%s comment rejected"
+msgid_plural "%s comments rejected"
+msgstr[0] "%s Kommentar abgewiesen"
+msgstr[1] "%s Kommentare abgewiesen"
