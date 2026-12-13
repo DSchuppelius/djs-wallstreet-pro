@@ -544,18 +544,38 @@
         background: var(--plus);
     }
 
-    /* ---- Cursor: Titel wie eine Eingabezeile ------------------------ */
+    /* ---- Cursor: Titel wie die Eingabezeile einer Konsole - Festbreitenschrift, davor das
+            Bereitzeichen ">", dahinter der Blockcursor ------------------- */
     .accent-cursor {
-        --cursor-w: 0.5em;
-        --cursor-h: 0.95em;
+        --cursor-w: 0.6em;
+        --cursor-h: 1.05em;
+    }
+
+    .accent-cursor .section-heading__title,
+    .accent-cursor .tool-area__title,
+    .accent-cursor .tool-area-card--hub .tool-area-card__title,
+    .accent-cursor .tool-box .entry-content .tool-box__title {
+        font-family: var(--font-mono);
+        letter-spacing: -0.02em;
     }
 
     .accent-cursor .section-heading__title::before,
-    .accent-cursor .tool-area__title::before {
-        content: "\203A";
-        margin-right: 0.3em;
+    .accent-cursor .tool-area__title::before,
+    .accent-cursor .tool-box .entry-content .tool-box__title::before {
+        content: ">";
+        flex: none;
+        margin-right: 0.5ch;
         color: var(--primary-text);
         text-shadow: none;
+    }
+
+    /* Die Anzahl: eckig und in Festbreitenschrift wie ein Wert in der Statuszeile */
+    .accent-cursor .tool-area-card--hub .tool-box__count,
+    .accent-cursor .tool-box__title > .tool-box__count {
+        border-radius: 2px;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0;
     }
 
     .accent-cursor .tool-area__title::before {
@@ -590,10 +610,10 @@
         margin-left: auto;
     }
 
-    /* Der Cursor blinkt: an Ueberschriften immer, an Karten und Kaesten, solange sie bedient werden -
-       ein Dutzend Karten, die gleichzeitig blinken, lenkt vom Inhalt ab */
+    /* Der Cursor blinkt nur dort, wo der Besucher gerade ist: in der Karte, im Kasten, im Abschnitt
+       unter der Ueberschrift (dem Element, das die Abschnittsueberschrift enthaelt) */
     @media (prefers-reduced-motion: no-preference) {
-        .accent-cursor .section-heading__title::after,
+        .accent-cursor :has(> .section-heading):is(:hover, :focus-within) .section-heading__title::after,
         .accent-cursor .tool-area-card--hub:is(:hover, :focus-within) .tool-area-card__title::after,
         .accent-cursor .tool-box__group:is(:hover, :focus-within) .tool-box__title::after {
             animation: accent-cursor-blink 1.1s steps(1) infinite;
@@ -1305,9 +1325,14 @@
     content: none;
 }
 
+.accent-cursor .entry-content .wp-block-heading.is-style-section {
+    font-family: var(--font-mono);
+    letter-spacing: -0.02em;
+}
+
 .accent-cursor .entry-content .wp-block-heading.is-style-section::before {
-    content: "\203A";
-    margin-right: 0.3em;
+    content: ">";
+    margin-right: 0.5ch;
     color: var(--primary-text);
     text-shadow: none;
 }
@@ -1321,7 +1346,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .accent-cursor .entry-content .wp-block-heading.is-style-section::after {
+    .accent-cursor .entry-content .wp-block-heading.is-style-section:hover::after {
         animation: accent-cursor-blink 1.1s steps(1) infinite;
     }
 }
