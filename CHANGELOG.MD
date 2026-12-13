@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.55.2:
+
+1. Akzentstil "Cursor" sieht mehr nach Konsole aus: Titel von Abschnitten, Bereichen, Karten und Kaesten in Festbreitenschrift, davor das Bereitzeichen ">" (auch an den Kaesten der Liste), der Blockcursor etwas groesser, die Anzahl eckig und in Festbreitenschrift
+2. Der Cursor blinkt nur noch dort, wo der Besucher gerade ist: in der Karte, im Kasten oder im Abschnitt unter der Ueberschrift (Maus darueber oder Fokus darin), am Blockstil "Abschnittsueberschrift" ueber der Ueberschrift selbst. Das dauerhafte Blinken an Abschnittsueberschriften aus 3.55.1 entfaellt
+
 #### Version 3.55.1:
 
 1. Akzentstil "Cursor": der Cursor an Abschnittsueberschriften (auch am Blockstil "Abschnittsueberschrift") blinkt jetzt immer, an Karten und Kaesten weiter nur, solange sie bedient werden. Wer im System weniger Bewegung eingestellt hat, sieht kein Blinken
