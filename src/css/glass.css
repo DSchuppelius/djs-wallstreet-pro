@@ -167,7 +167,7 @@
     }
 
     /* ---------------------------------------------------------------- */
-    /*  Menue-Reiter (Header-Stile 1, 3, 4, 6)                          */
+    /*  Menue-Reiter (Header-Stile 1, 2, 4, 5, 6)                       */
     /* ---------------------------------------------------------------- */
     /* Flach in Themefarbe und buendig mit der Leistenkante: beim verkleinerten Header geht
        der Reiter nahtlos in die Linie ueber. */
@@ -239,11 +239,23 @@
             transition: background-color 0.2s ease;
         }
 
+        /* Die Zeile mit den Reitern ist die Bezugsgroesse fuer ihren Abstand (100cqi, gleich darunter).
+           Beide Zeilen haben eine feste Breite aus der Seitenbreite, nie aus ihrem Inhalt. */
+        .site-header--tab.site-header--inline .site-header__inner,
+        .site-header--tab .site-header__menubar > .site-wrap {
+            container-type: inline-size;
+        }
+
         /* Menuetext wie bisher: dunkles Schema reinweiss, helles Schema #32343c */
         .site-header--tab .site-menu > li > .site-menu__link,
         .site-header--tab .site-menu > li > .site-menu__row > .site-menu__link {
             color: var(--menu-link);
-            padding-inline: clamp(0.75rem, 1.2vw, 1.1875rem);
+            /* Abstand nach der Breite der Zeile, nicht des Fensters: wie bisher 19px, sobald sie voll
+               breit ist (Seitenbreite ohne die 15px vor dem Logo), je 25px schmaler 1px weniger, bis
+               12px. Waechst die Zeile nicht mehr (ab gut 1230px), waechst auch das Menue nicht mehr -
+               was bei einer Breite passt, passt bei jeder groesseren und klappt dort nicht ein. Das
+               gilt bis 12 Reiter: Zusammen wachsen sie um 2 * 12 / 25 < 1px je Pixel Zeile. */
+            padding-inline: clamp(0.75rem, 1.1875rem - (var(--container-site) - 0.9375rem - 100cqi) / 25, 1.1875rem);
             border-radius: 0;
             background: none;
             white-space: nowrap;

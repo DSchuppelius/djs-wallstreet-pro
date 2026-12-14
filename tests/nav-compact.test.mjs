@@ -9,7 +9,8 @@
  * Test fuer das Einklappen des Menues, wenn es auf breitem Bildschirm nicht neben Logo und Werkzeuge
  * passt: der Nachlauf tools/nav-compact.mjs an einem Beispiel (Ebenen, @supports, html/:root,
  * Selektorlisten, Keyframes, Abbruch bei unbekannten Bedingungen), das gebaute Stylesheet, das
- * Inline-Skript assets/js/nav-fit.js und sein Zusammenspiel mit header.php und theme.js.
+ * Inline-Skript assets/js/nav-fit.js und sein Zusammenspiel mit header.php und theme.js, dazu den
+ * Reiterabstand, der an der Breite der Kopfzeile haengt.
  * Aufruf: node tests/nav-compact.test.mjs (laeuft auch in npm run check).
  */
 import { existsSync, readFileSync } from "node:fs";
@@ -132,7 +133,25 @@ pruefe(/window\.djsFitNav\(fresh\)/.test(theme), "theme.js: djsFitNav(fresh)");
 pruefe(/!root\.classList\.contains\("nav-compact"\)|classList\.contains\("nav-compact"\)/.test(theme), "theme.js: mqNav beachtet nav-compact");
 pruefe(/if \(!scrolled\) measure\(\);/.test(theme), "theme.js: --header-h nach dem Zurueckscrollen neu messen");
 
-// 7. Build: Nachlauf und Minifizierung haengen im npm-Skript
+// 7. Reiterabstand nach der Zeile, nicht nach dem Fenster (glass.css): Waechst die Zeile nicht mehr,
+//    waechst auch das Menue nicht - sonst klappte ein knappes Menue bei 1440px ein, bei 1366px nicht
+const glas = lies("src/css/glass.css");
+const reiter = glas.match(/\.site-header--tab \.site-menu > li > \.site-menu__row > \.site-menu__link \{([^}]*)\}/);
+const abstand = reiter && reiter[1].match(/padding-inline: clamp\(([\d.]+)rem, ([\d.]+)rem - \(var\(--container-site\) - ([\d.]+)rem - 100cqi\) \/ (\d+), ([\d.]+)rem\);/);
+pruefe(abstand, "glass.css: Reiterabstand nicht als clamp(min, max - (Seitenbreite - Einzug - 100cqi) / n, max)");
+pruefe(reiter && !/\dvw\b/.test(reiter[1]), "glass.css: Reiterabstand haengt am Fenster (vw)");
+if (abstand) {
+    const [, min, max, einzug, teiler, max2] = abstand.map(Number);
+    pruefe(max === 1.1875 && max2 === max && min === 0.75, "glass.css: Reiterabstand 19px bei voller Zeile wie bisher, mindestens 12px");
+    pruefe((2 * 12) / teiler < 1, "glass.css: Reiter wachsen schneller als ihre Zeile (bis 12 Reiter muss 2 * 12 / " + teiler + " < 1 sein)");
+    const innen = glas.match(/\n {4}\.site-header__inner \{\s*padding-inline-start: ([\d.]+)rem;/);
+    pruefe(innen && Number(innen[1]) === einzug, "glass.css: Einzug im Reiterabstand (" + einzug + "rem) passt nicht zu .site-header__inner");
+}
+pruefe(dist.includes(AUS + " .site-header--tab.site-header--inline .site-header__inner," + AUS + " .site-header--tab .site-header__menubar>.site-wrap{container-type:inline-size}"), "theme.css: Zeilen mit Reitern sind keine Container (100cqi)");
+const reiterDist = dist.match(new RegExp(AUS.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " \\.site-header--tab \\.site-menu>li>\\.site-menu__link,[^{]*\\{([^}]*)\\}"));
+pruefe(reiterDist && /padding-inline:clamp\([^;]*100cqi[^;]*\)/.test(reiterDist[1]), "theme.css: Reiterabstand ohne 100cqi");
+
+// 8. Build: Nachlauf und Minifizierung haengen im npm-Skript
 const pakete = JSON.parse(lies("package.json"));
 pruefe(/node \.\/tools\/nav-compact\.mjs assets\/dist\/theme\.css/.test(pakete.scripts["build:css"]), "package.json: build:css ohne nav-compact.mjs");
 pruefe(/assets\/js\/nav-fit\.js -c -m -o assets\/dist\/nav-fit\.min\.js/.test(pakete.scripts["build:js"]), "package.json: build:js ohne nav-fit.js");
