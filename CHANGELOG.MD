@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.55.4:
+
+1. Toolbox und Databox, Darstellung "hub": die Karten der Bereiche stehen zwischen 48rem und 64rem (768 bis 1023 px) in zwei statt drei Spalten. Neben Icon und Anzahl blieb dem Titel dort zu wenig Platz, laengere Namen wie "Suchmaschinen", "Generatoren" oder "Unterwegs" brachen mitten im Wort um
+
 #### Version 3.55.3:
 
 1. Akzentstil "Cursor": die Titel stehen wieder in der gewaehlten Schrift (die Festbreitenschrift aus 3.55.2 entfaellt, das Bereitzeichen ist wieder der schmale Winkel). Die eckige Anzahl und das Bereitzeichen an den Kaesten der Liste bleiben
