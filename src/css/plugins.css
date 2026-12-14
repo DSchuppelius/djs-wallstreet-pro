@@ -1164,6 +1164,24 @@ form.cookies .btn {
 
     .site-header__bar {
         position: relative;
+        /* Platz eines Kaestchens am Rand: 5px Abstand, 46px Kaestchen (30px Knopf, 8px Innenabstand),
+           dazu die Luecke zwischen den Header-Teilen */
+        --header-side: calc(5px + 46px + 0.75rem);
+        /* Rand neben der Kopfzeile: sie ist 100% - 2 * --frame-gutter breit, hoechstens
+           --container-site (glass.css) - 100% ist hier die Breite der Leiste */
+        --header-margin: max(var(--frame-gutter), (100% - var(--container-site)) / 2);
+    }
+
+    /* Wo der Rand schmaler ist als ein Kaestchen (von 70rem bis gut 1270px), ruecken Werkzeuge und
+       Logo ein, statt darunter zu liegen - und das Einklappen des Menues (nav-fit.js) rechnet damit */
+    .site-header__inner:has(.site-a11y) {
+        padding-inline-end: max(0px, var(--header-side) - var(--header-margin));
+    }
+
+    /* Auch solange der Cookie-Knopf noch unten links steht (theme.js setzt ihn erst in die Leiste,
+       wenn das Menue ausgeklappt ist): Sonst saehe das Messen mehr Platz, als ausgeklappt bleibt */
+    :is(body:has(> .cookie-control), .site-header__bar:has(> .cookie-control)) .site-header__inner {
+        padding-inline-start: max(0.9375rem, var(--header-side) - var(--header-margin));
     }
 
     .site-header__bar > .cookie-control {

@@ -3,7 +3,8 @@
  * Seitenverhalten ohne jQuery/Bootstrap. Ersetzt menu.js, page.js, page_fader.js,
  * parallax/enabled.js, parallax.min.js und djs.js.
  *
- *  1. Hauptnavigation (mobil: Panel + Akkordeon, Desktop: Hover/Fokus/Klick)
+ *  1. Hauptnavigation (mobil: Panel + Akkordeon, Desktop: Hover/Fokus/Klick), eingeklappt,
+ *     wenn das Menue nicht neben das Logo passt
  *  2. Fester Header (Customizer "Fixed header")
  *  3. Pop-overs im Header (Suche, Darstellung)
  *  4. Vollbild-Suche (<dialog>), Tastenkuerzel und Vorschlaege aus der Toolbox
@@ -22,7 +23,31 @@
 
     const doc = document;
     const root = doc.documentElement;
-    const mqNav = window.matchMedia("(min-width: 70rem)");
+    const mqWide = window.matchMedia("(min-width: 70rem)");
+    /*
+     * Menue waagerecht? Breit genug (70rem) und nicht eingeklappt: Passt das Menue nicht neben Logo
+     * und Werkzeuge, setzt nav-fit.js (inline hinter dem Header) nav-compact an <html>, und es gilt
+     * der Aufbau schmaler Bildschirme. Gleiche Schnittstelle wie matchMedia (matches, "change").
+     */
+    const mqNav = (() => {
+        const events = new EventTarget();
+        const now = () => mqWide.matches && !root.classList.contains("nav-compact");
+        let last = now();
+        const state = {
+            get matches() {
+                return now();
+            },
+            addEventListener: (type, listener) => events.addEventListener(type, listener),
+            /** Nach einer neuen Messung: "change" melden, wenn sich der Zustand geaendert hat. */
+            update() {
+                if (now() === last) return;
+                last = now();
+                events.dispatchEvent(new Event("change"));
+            },
+        };
+        mqWide.addEventListener("change", () => state.update());
+        return state;
+    })();
     const mqHover = window.matchMedia("(hover: hover) and (pointer: fine)");
     const mqReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const PASSIVE = { passive: true };
@@ -362,6 +387,47 @@
         mqNav.addEventListener("change", () => setNavOpen(false));
     }
 
+    /*
+     * Menue einklappen, wenn es nicht passt (assets/js/nav-fit.js): Die erste Messung lief schon vor
+     * dem Zeichnen - mit Ersatzschrift und noch ohne den Cookie-Knopf, der erst im Footer kommt.
+     * Neu gemessen wird, wenn sich die Breite des Headers aendert (Fenster, Scrollbalken), und
+     * frisch, also ohne die Schwelle gegen Hin-und-her-Kippen, wenn sich der Inhalt aendert: jetzt
+     * (Cookie-Knopf da), wenn Schriften und Logo geladen sind und wenn der Customizer Menue oder
+     * Logo austauscht. Sonst hielte die Schwelle einen Zustand fest, den nur die Ersatzschrift
+     * verlangt hatte.
+     */
+    function initNavFit() {
+        const header = doc.querySelector("[data-site-header]");
+        if (!header || typeof window.djsFitNav !== "function") return;
+        let fresh = false;
+        const run = rafThrottle(() => {
+            window.djsFitNav(fresh);
+            fresh = false;
+            mqNav.update();
+        });
+        const remeasure = () => {
+            fresh = true;
+            run();
+        };
+        let width = header.clientWidth;
+        if ("ResizeObserver" in window) {
+            new ResizeObserver(() => {
+                if (header.clientWidth === width) return;
+                width = header.clientWidth;
+                run();
+            }).observe(header);
+        } else {
+            window.addEventListener("resize", () => run(), PASSIVE);
+        }
+        mqWide.addEventListener("change", () => run());
+        doc.fonts?.ready.then(remeasure);
+        header.querySelectorAll(".site-header__brand img").forEach((img) => {
+            if (!img.complete) img.addEventListener("load", remeasure, { once: true });
+        });
+        window.wp?.customize?.selectiveRefresh?.bind("partial-content-rendered", remeasure);
+        remeasure();
+    }
+
     /* ------------------------------------------------------------------
      * 2. Fester Header
      * ---------------------------------------------------------------- */
@@ -448,6 +514,10 @@
             header.classList.toggle("is-scrolled", scrolled);
             doc.body.classList.toggle("body-fixed-top", scrolled);
             keepFlow();
+            // Zurueck im Ausgangszustand: --header-h neu messen. Wurde das Fenster gescrollt schmaler
+            // (Menue eingeklappt, schmaler Bildschirm), ist der Header oben oft genauso hoch wie
+            // verkleinert - dann meldet der ResizeObserver nichts, und der alte Wert bliebe stehen.
+            if (!scrolled) measure();
         });
 
         measure();
@@ -1458,6 +1528,7 @@
         initTagCanvasScheme();
         initRevSliderFlow();
         initNavigation();
+        initNavFit();
         initStickyHeader();
         initPopovers();
         initSearchDialog();

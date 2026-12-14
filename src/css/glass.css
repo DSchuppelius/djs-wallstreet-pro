@@ -201,7 +201,8 @@
             margin-inline-end: 1rem;
         }
 
-        /* Gilt fuer alle einzeiligen Header: Menue in einer Zeile, das Logo gibt nach */
+        /* Gilt fuer alle einzeiligen Header: Menue in einer Zeile, das Logo gibt nach - bis auf 60 %
+           seiner Breite; passt es dann noch nicht, klappt das Menue ein (assets/js/nav-fit.js) */
         .site-header--inline .site-nav {
             flex: none;
         }
@@ -448,7 +449,7 @@
     .site-header__inner,
     .site-header__menubar > .site-wrap,
     .page-banner .site-wrap {
-        width: calc(100% - 2 * clamp(0.5rem, 2.5vw, 2rem));
+        width: calc(100% - 2 * var(--frame-gutter));
         padding-inline: 0;
     }
 
@@ -798,7 +799,7 @@
     .has-frame .page-shell {
         position: relative;
         z-index: 2;
-        width: calc(100% - 2 * clamp(0.5rem, 2.5vw, 2rem));
+        width: calc(100% - 2 * var(--frame-gutter));
         margin-top: calc(0px - var(--content-offset, 0px));
         margin-bottom: 0;
         /* wie bisher: 10px Innenabstand und 10px zwischen Inhalt und Seitenleiste */
@@ -3310,7 +3311,7 @@
 
     /* Rahmen so breit wie der Inhaltsrahmen */
     .has-frame .about-team {
-        width: calc(100% - 2 * clamp(0.5rem, 2.5vw, 2rem));
+        width: calc(100% - 2 * var(--frame-gutter));
         padding-inline: 0;
     }
 

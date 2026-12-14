@@ -88,6 +88,7 @@ Alle Rundungen kommen aus dem Customizer ("Theme corner") ueber `tokens.css`:
 - **Zwischen Bloecken im Inhalt:** `--flow` (1.25em, `content.css`).
 - **Innenabstand von Beitraegen und Seiten:** `--post-pad` (`clamp(1.25rem, 2.5vw, 1.875rem)`).
 - **Seitenbreite:** `--container-site`, 73.125rem; ab 120rem 98.125rem.
+- **Rand des Inhaltsrahmens:** `--frame-gutter` (`clamp(0.5rem, 2.5vw, 2rem)`), ebenso fuer Topbar, Kopfzeile und Bannertext.
 - **Abstaende im Block-Editor** (`theme.json`):
 
   | Stufe | Wert | Bedeutung |
@@ -100,7 +101,7 @@ Alle Rundungen kommen aus dem Customizer ("Theme corner") ueber `tokens.css`:
   | XL (70) | `clamp(2.25rem, 5vw, 3.5rem)` | |
   | 2XL (80) | `clamp(3rem, 7vw, 5rem)` | |
 
-- **Umbrueche:** 40rem, 48rem, 62rem, 70rem (ab hier volle Navigation, `--breakpoint-nav`), 75rem, 120rem. Neue Regeln nutzen diese Stufen; neue Stufen nur mit gutem Grund.
+- **Umbrueche:** 40rem, 48rem, 62rem, 70rem (ab hier volle Navigation, wenn sie passt - siehe "Menue im Header"; `--breakpoint-nav`), 75rem, 120rem. Neue Regeln nutzen diese Stufen; neue Stufen nur mit gutem Grund.
 
 ## Bausteine
 
@@ -146,6 +147,8 @@ Quelle: `functions/theme/accent_style.php` (Liste, Klassen, Namen), `accent.css`
 - **Datums-Plakette und Format-LED** an Beitraegen: `glass.css`, Abschnitt Beitraege.
 - **Reiter:** Glanz-Buttons. Nicht gewaehlte sind ueber die Saettigung gedaempft (weniger Deckkraft machte auch die Schrift blasser), der gewaehlte leuchtet in Themefarbe.
 - **Akkordeon:** feine Kante, getoente Flaeche, Titelzeile mit Hover-Flaeche, offen in Themefarbe, der Pfeil dreht sich beim Oeffnen.
+- **Menue im Header:** Ab 70rem steht es waagerecht in einer Zeile; wird es eng, gibt das Logo nach, bis auf 60 % seiner Breite. Passt es dann nicht, oder laeuft die Reiterleiste eines gestapelten Headers ueber, klappt es hinter den Menue-Button wie auf schmalen Bildschirmen. `assets/js/nav-fit.js` misst das vor dem ersten Zeichnen und setzt `nav-compact` an `<html>`; `tools/nav-compact.mjs` stellt beim Bau jede Regel aus `@media (width >= 70rem)` unter `:not(.nav-compact)` und wiederholt die Regeln aus `@media (width < 70rem)` fuer `.nav-compact`. Regeln am Umbruch des Menues stehen deshalb in genau diesen beiden Schreibweisen und nie verschachtelt, sonst bricht der Bau ab (`tests/nav-compact.test.mjs`).
+- **Kaestchen am Rand der Kopfleiste:** Cookie-Knopf links, Barrierefreiheit rechts, je 5px vom Rand. Wo der Rand neben der Kopfzeile schmaler ist als sie (von 70rem bis gut 1270px), ruecken Logo und Werkzeuge ein (`--header-side`, `plugins.css`); das Einklappen des Menues rechnet mit diesem Platz.
 
 ### Blockstile
 

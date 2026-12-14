@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.57.0:
+
+1. Das Menue im Header klappt ein, wenn es nicht passt. Ab 70rem (1120 px) steht es in einer Zeile neben Logo und Werkzeugen, und wird es eng, gibt das Logo nach - bisher ohne Grenze: Bei einem langen Menue schrumpfte das Logo bis zur Unkenntlichkeit, ein Seitentitel wurde zur Buchstabensaeule, im gestapelten Header lief die Reiterleiste ueber den Rand. Jetzt gibt das Logo hoechstens bis auf 60 % seiner Breite nach; passt das Menue dann nicht, steht es hinter dem Menue-Button wie auf schmalen Bildschirmen (Header-Stile 1, 2 und 5, bei 4 und 6 die Reiterleiste; das Textmenue von Stil 3 bricht weiter in eine zweite Zeile um)
+2. Gemessen wird vor dem ersten Zeichnen, der Header springt beim Laden also nicht, und neu, wenn sich die Breite aendert, Schriften oder Logo geladen sind oder der Customizer Menue oder Logo austauscht. Eine Schwelle verhindert, dass der Scrollbalken, der mit der anderen Header-Hoehe kommen oder gehen kann, den Zustand hin und her kippt
+3. Cookie-Knopf und Barrierefreiheit am Rand der Kopfleiste lagen zwischen 70rem und gut 1270 px ueber dem Logo bzw. den Werkzeugen (Suche, Sprachwahl): Der Rand neben der Kopfzeile war dort schmaler als die Kaestchen. Logo und Werkzeuge ruecken jetzt so weit ein, wie die Kaestchen Platz brauchen
+4. Fester Header: Wurde das Fenster im gescrollten Zustand schmaler gezogen (Menue eingeklappt oder schmaler Bildschirm) und dann nach oben gescrollt, blieb die gemerkte Header-Hoehe auf dem alten Wert, Banner und Slider lagen dann zu tief. Sie wird beim Zurueckscrollen neu gemessen
+5. Technik: tools/nav-compact.mjs ergaenzt beim Bau die Regeln fuer den eingeklappten Zustand aus den vorhandenen Regeln fuer schmale Bildschirme, assets/js/nav-fit.js laeuft inline hinter dem Header, der Rand des Inhaltsrahmens ist das Token --frame-gutter; tests/nav-compact.test.mjs
+
 #### Version 3.56.1:
 
 1. Toolbox und Databox, Darstellung "hub": die Karten der Bereiche stehen zwischen 48rem und 64rem (768 bis 1023 px) in zwei statt drei Spalten. Neben Icon und Anzahl blieb dem Titel dort zu wenig Platz, laengere Namen wie "Suchmaschinen", "Generatoren" oder "Unterwegs" brachen mitten im Wort um

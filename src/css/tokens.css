@@ -149,6 +149,9 @@
     --bigborder: 16px;
     --radius-panel: var(--border-verysmallbase, 5px);
 
+    /* Abstand von Inhaltsrahmen, Topbar, Kopfzeile und Bannertext zum Fensterrand (glass.css) */
+    --frame-gutter: clamp(0.5rem, 2.5vw, 2rem);
+
     /* Kopfbereich */
     --header-height: 4.5rem;
 

@@ -23,6 +23,20 @@ function djs_asset_uri(string $relative_path): string {
 }
 
 /**
+ * Gebautes Skript aus assets/dist fuer ein Inline-<script> (header.php: nav-fit, laeuft vor dem
+ * ersten Zeichnen - eine eigene Datei kaeme zu spaet). Nur eigene, gebaute Dateien; "</" wird
+ * entschaerft, damit nichts den Skript-Block vorzeitig schliesst.
+ */
+function djs_inline_script(string $name): string {
+    static $cache = [];
+    if (!isset($cache[$name])) {
+        $file         = THEME_ASSETS_PATH . "/dist/" . basename($name) . ".min.js";
+        $cache[$name] = is_readable($file) ? str_replace("</", "<\\/", (string) file_get_contents($file)) : "";
+    }
+    return $cache[$name];
+}
+
+/**
  * Stylesheet des Themes mit Versionsstempel anmelden. Ohne eigene Version haengt WordPress
  * seine an, und die entfernt functions/basic/generator.php wieder - die Datei haette dann gar
  * keinen Stempel und Browser behielten nach einem Update die alte Kopie.
