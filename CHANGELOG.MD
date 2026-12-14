@@ -1,5 +1,9 @@
 ### Versionhistory
 
+#### Version 3.56.1:
+
+1. Toolbox und Databox, Darstellung "hub": die Karten der Bereiche stehen zwischen 48rem und 64rem (768 bis 1023 px) in zwei statt drei Spalten. Neben Icon und Anzahl blieb dem Titel dort zu wenig Platz, laengere Namen wie "Suchmaschinen", "Generatoren" oder "Unterwegs" brachen mitten im Wort um
+
 #### Version 3.56.0:
 
 1. Einstellungen je Farbschema: Logo (Website-Informationen), Hintergrundbild und Schleier ueber dem Hintergrund (Hintergrundbild) sowie Hintergrundfarbe (Farben) lassen sich fuer das helle und das dunkle Schema eigen setzen. Leer gilt die gemeinsame Einstellung von WordPress. Lage, Groesse und Wiederholung gelten fuer jedes Bild
