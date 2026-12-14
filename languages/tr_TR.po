@@ -1581,3 +1581,81 @@ msgstr "Tarama (teknik çizimdeki kesit gibi taranmış bir köşe)"
 #: functions/theme/accent_style.php
 msgid "Sheet"
 msgstr "Pafta"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Logo, background image, background color and veil can be set for each color scheme (Site Identity, Background Image, Colors)."
+msgstr "Logo, arka plan görseli, arka plan rengi ve perde her renk şeması için ayrı ayarlanabilir (Site kimliği, Arka plan görseli, Renkler)."
+
+#: functions/customizer/childs/customizer-home.php
+msgid "Pop up in the color scheme of the page"
+msgstr "Sayfanın renk şemasında açılır pencere"
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the dark color scheme"
+msgstr "Koyu renk şemasında logo"
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the light color scheme"
+msgstr "Açık renk şemasında logo"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the logo above does not suit this color scheme."
+msgstr "Yalnızca yukarıdaki logo bu renk şemasına uymuyorsa gereklidir."
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the dark color scheme"
+msgstr "Koyu renk şemasında arka plan görseli"
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the light color scheme"
+msgstr "Açık renk şemasında arka plan görseli"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background image above does not suit this color scheme. Position, size and repeat apply to every image."
+msgstr "Yalnızca yukarıdaki arka plan görseli bu renk şemasına uymuyorsa gereklidir. Konum, boyut ve yineleme her görsel için geçerlidir."
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the dark color scheme (%)"
+msgstr "Koyu renk şemasında arka plan üzerindeki perde (%)"
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the light color scheme (%)"
+msgstr "Açık renk şemasında arka plan üzerindeki perde (%)"
+
+#: functions/customizer/scheme-options.php
+msgid "Covers the background where content without a frame lies directly on it, so that text stays readable. 0 = no veil."
+msgstr "Çerçevesiz içeriğin doğrudan üzerinde durduğu yerlerde arka planı örter, böylece metin okunaklı kalır. 0 = perde yok."
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the dark color scheme"
+msgstr "Koyu renk şemasında arka plan rengi"
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the light color scheme"
+msgstr "Açık renk şemasında arka plan rengi"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background color above does not suit this color scheme."
+msgstr "Yalnızca yukarıdaki arka plan rengi bu renk şemasına uymuyorsa gereklidir."
+
+#: functions/customizer/scheme-options.php
+msgid "Preview in the color scheme"
+msgstr "Renk şemasında önizleme"
+
+#: functions/customizer/scheme-options.php
+msgid "Shows the preview light or dark, also without the switch for visitors. Changing a setting of one color scheme switches the preview to it. Visitors are not affected."
+msgstr "Önizlemeyi, ziyaretçiler için olan anahtar olmadan da açık veya koyu gösterir. Bir renk şemasının ayarını değiştirmek önizlemeyi o şemaya geçirir. Ziyaretçiler bundan etkilenmez."
+
+#: functions/customizer/scheme-options.php
+msgid "As set"
+msgstr "Ayarlandığı gibi"
+
+#: template-parts/global/header/navbar-button.php
+#: functions/customizer/scheme-options.php
+msgid "Light"
+msgstr "Açık"
+
+#: template-parts/global/header/navbar-button.php
+#: functions/customizer/scheme-options.php
+msgid "Dark"
+msgstr "Koyu"

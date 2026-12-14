@@ -1327,6 +1327,71 @@
         });
     }
 
+    /** Wechsel des Farbschemas: Umschalter des Besuchers, Vorschau im Customizer (data-theme am
+     *  <html>) und im Modus "Automatisch" die Systemeinstellung. */
+    const onSchemeChange = (callback) => {
+        new MutationObserver(callback).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", callback);
+    };
+
+    /** Farbe als [r, g, b] in sRGB (auch oklch und benannte Farben), null wenn ungueltig. */
+    const colourRgb = (() => {
+        let ctx = null;
+        return (colour) => {
+            colour = String(colour || "").trim();
+            if (!colour || !window.CSS || !CSS.supports("color", colour)) return null;
+            ctx = ctx || doc.createElement("canvas").getContext("2d", { willReadFrequently: true });
+            if (!ctx) return null;
+            ctx.clearRect(0, 0, 1, 1);
+            ctx.fillStyle = colour;
+            ctx.fillRect(0, 0, 1, 1);
+            const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+            return a ? [r, g, b] : null;
+        };
+    })();
+
+    /** Kontrast zweier Farben nach WCAG 2 (1 bis 21). */
+    const contrastRatio = (one, two) => {
+        const lum = (rgb) =>
+            rgb
+                .map((c) => c / 255)
+                .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+                .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+        const [hi, lo] = [lum(one), lum(two)].sort((a, b) => b - a);
+        return (hi + 0.05) / (lo + 0.05);
+    };
+
+    /** 3D-Tag-Cloud je Farbschema: Das Plugin zeichnet die Woerter in einer festen Farbe (meist hell,
+     *  #e5e5e5) - im hellen Schema verschwinden sie auf der hellen Seitenleiste. Erreicht diese Farbe
+     *  zur Grundfarbe des Schemas (--color-base-100) nicht 3:1, zeichnet die Wolke in der Schrift der
+     *  Seitenleiste (--sidebar-text). Nach einem Wechsel des Schemas startet sie mit der passenden
+     *  Farbe neu. Dazu laeuft TagCanvas.Start hier durch: Das Plugin startet die Wolke erst in
+     *  jQuery(document).ready, also nach diesem Skript. */
+    function initTagCanvasScheme() {
+        const tagCanvas = window.TagCanvas;
+        if (!tagCanvas || typeof tagCanvas.Start !== "function" || tagCanvas.djsScheme) return;
+        tagCanvas.djsScheme = true;
+
+        const started = new Map(); // id der Zeichenflaeche => [Liste, Optionen des Plugins]
+        const start = tagCanvas.Start;
+        const textColour = (canvas, own) => {
+            const style = getComputedStyle(canvas);
+            const ground = colourRgb(style.getPropertyValue("--color-base-100"));
+            const text = colourRgb(own);
+            if (!ground || !text || contrastRatio(text, ground) >= 3) return own;
+            return style.getPropertyValue("--sidebar-text").trim() || own;
+        };
+        tagCanvas.Start = function (id, list, options) {
+            started.set(id, [list, options]);
+            const canvas = doc.getElementById(id);
+            // null bzw. "" = Farbe der Links: folgt dem Schema schon selbst
+            const own = options && "textColour" in options ? options.textColour : tagCanvas.textColour;
+            const adjusted = canvas && own ? { ...options, textColour: textColour(canvas, own) } : options;
+            return start.call(this, id, list, adjusted);
+        };
+        onSchemeChange(() => started.forEach(([list, options], id) => tagCanvas.tc[id] && tagCanvas.Start(id, list, options)));
+    }
+
     /** Slider Revolution auf schmalen Bildschirmen: Unter 768px setzt glass.css die Ebenen einer
      *  Slide mittig untereinander (statt fest positioniert, einzeilig und ueber den Rand hinaus).
      *  Die Reihenfolge im Quelltext ist dabei beliebig - massgeblich ist, wie hoch der Slider die
@@ -1390,6 +1455,7 @@
 
     const init = () => {
         fitTagCanvas();
+        initTagCanvasScheme();
         initRevSliderFlow();
         initNavigation();
         initStickyHeader();

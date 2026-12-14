@@ -154,6 +154,7 @@ class theme_home_customizer extends DJS_Theme_Customizer {
                 "toogle" => esc_html__("Toogle", "djs-wallstreet-pro"),
                 "popup_light" => esc_html__("Pop up light", "djs-wallstreet-pro"),
                 "popup_dark" => esc_html__("Pop up dark", "djs-wallstreet-pro"),
+                "popup" => esc_html__("Pop up in the color scheme of the page", "djs-wallstreet-pro"),
             ],
         ]);
     }

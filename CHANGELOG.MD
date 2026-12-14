@@ -1,8 +1,20 @@
 ### Versionhistory
 
-#### Version 3.55.4:
+#### Version 3.56.1:
 
 1. Toolbox und Databox, Darstellung "hub": die Karten der Bereiche stehen zwischen 48rem und 64rem (768 bis 1023 px) in zwei statt drei Spalten. Neben Icon und Anzahl blieb dem Titel dort zu wenig Platz, laengere Namen wie "Suchmaschinen", "Generatoren" oder "Unterwegs" brachen mitten im Wort um
+
+#### Version 3.56.0:
+
+1. Einstellungen je Farbschema: Logo (Website-Informationen), Hintergrundbild und Schleier ueber dem Hintergrund (Hintergrundbild) sowie Hintergrundfarbe (Farben) lassen sich fuer das helle und das dunkle Schema eigen setzen. Leer gilt die gemeinsame Einstellung von WordPress. Lage, Groesse und Wiederholung gelten fuer jedes Bild
+2. Die Seite bringt die Werte aller Schemata mit, die ein Besucher sehen kann (Automatisch, Umschalter), und waehlt per CSS - auch hinter einem Seiten-Cache. Das Logo und das Hintergrundbild des anderen Schemas laedt der Browser erst, wenn umgeschaltet wird; auf schmalen Bildschirmen nimmt jedes Schema sein kleines Bild. Die Ladeblende zeigt Bild und Farbe des Schemas
+3. Schleier: im hellen Schema wie bisher 94 %, im dunklen von Haus aus keiner; beide einstellbar (0 bis 100 %). Er deckt jetzt per Deckkraft statt per Farbmischung, damit der eingestellte Wert auch in Browsern ohne color-mix() gilt (dort war er bisher ganz deckend)
+4. Customizer: Knoepfe "Vorschau im Farbschema" (Theme-Stil) zeigen die Vorschau hell oder dunkel, auch ohne Umschalter fuer Besucher; wer eine Einstellung eines Schemas aendert, sieht die Vorschau in diesem Schema. Besucher merken davon nichts
+5. Suche im Kopf: neue Wahl "Pop-up im Farbschema der Seite" neben hell und dunkel. Die deutsche Uebersetzung von "Pop up light/dark" war falsch ("Helle/Dunkle vordefinierte Farbeinstellungen") und heisst jetzt "Pop-up hell/dunkel"
+6. Schlagwort-Wolke: behaelt ihre Schriftfarbe, solange sie auf der Grundfarbe des Schemas 3:1 erreicht, sonst nimmt sie die Schriftfarbe der Seitenleiste; beim Umschalten baut sie sich neu auf
+7. Profil der Website (strukturierte Daten): ohne gemeinsames Logo gilt das des eingestellten Schemas
+8. tests/scheme-variants.test.php: Schemata je Modus, Rueckfall und Pruefung der Werte, Variablen fuer Hintergrund und kleine Bilder, feste Ebene, Ausgabe am body, Logos (eines oder zwei, sofort oder bei Bedarf), Schleier, Vorgaben = Rueckfaelle in tokens.css, Einstellungen der Vorschau
+9. Uebersetzungen der neuen Texte in allen zwoelf Sprachen, "Light" und "Dark" (auch am Umschalter fuer Besucher) jetzt in allen
 
 #### Version 3.55.3:
 

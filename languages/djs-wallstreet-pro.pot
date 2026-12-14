@@ -2620,3 +2620,71 @@ msgstr ""
 #: functions/theme/accent_style.php
 msgid "Sheet"
 msgstr ""
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Logo, background image, background color and veil can be set for each color scheme (Site Identity, Background Image, Colors)."
+msgstr ""
+
+#: functions/customizer/childs/customizer-home.php
+msgid "Pop up in the color scheme of the page"
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the dark color scheme"
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the light color scheme"
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the logo above does not suit this color scheme."
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the dark color scheme"
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the light color scheme"
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background image above does not suit this color scheme. Position, size and repeat apply to every image."
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the dark color scheme (%)"
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the light color scheme (%)"
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Covers the background where content without a frame lies directly on it, so that text stays readable. 0 = no veil."
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the dark color scheme"
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the light color scheme"
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background color above does not suit this color scheme."
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Preview in the color scheme"
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Shows the preview light or dark, also without the switch for visitors. Changing a setting of one color scheme switches the preview to it. Visitors are not affected."
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "As set"
+msgstr ""

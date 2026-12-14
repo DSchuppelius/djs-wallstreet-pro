@@ -47,6 +47,7 @@ function esc_url($url) { return $url; }
 function wp_kses_post($text) { return $text; }
 function _doing_it_wrong($function, $message, $version) { $GLOBALS["falsch"][] = $message; }
 function get_theme_mod($name, $default = false) { return $default; }
+function get_theme_support($feature, ...$args) { return $feature === "custom-logo" ? [["width" => 300, "height" => 50, "flex-width" => true, "flex-height" => true]] : false; }
 
 // Setup-Basis aus dem Core-Plugin, verkleinert: Vorgaben samt Uebersetzung ueber __isset/__get
 abstract class DJS_Setup {
@@ -73,6 +74,7 @@ class WP_Customize_Control {
 }
 class WP_Customize_Color_Control extends WP_Customize_Control {}
 class WP_Customize_Image_Control extends WP_Customize_Control {}
+class WP_Customize_Cropped_Image_Control extends WP_Customize_Image_Control {}
 
 // Nimmt auf, was angemeldet wird
 class Customizer_Recorder {
@@ -115,6 +117,7 @@ require $wurzel . "/functions/theme/social_networks.php";
 require $wurzel . "/theme_setup_data.php";
 require $wurzel . "/functions/scripts/custom_style.php";
 require $wurzel . "/functions/theme/accent_style.php";
+require $wurzel . "/functions/theme/color_schemes.php";
 preg_match_all("~'(customizer/[a-z0-9_/-]+)'~", file_get_contents($wurzel . "/functions.php"), $treffer);
 check("functions.php nennt die Customizer-Dateien", count($treffer[1]) > 5, implode(", ", $treffer[1]));
 foreach ($treffer[1] as $datei) {

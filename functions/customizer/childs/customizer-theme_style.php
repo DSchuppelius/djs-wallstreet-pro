@@ -83,6 +83,8 @@ class theme_style_customizer extends DJS_Theme_Customizer {
 
         $this->option($wp_customize, "color_mode_toggle", [
             "label" => esc_html__("Let visitors switch between light and dark", "djs-wallstreet-pro"),
+            // Einstellungen je Farbschema: functions/customizer/scheme-options.php
+            "description" => esc_html__("Logo, background image, background color and veil can be set for each color scheme (Site Identity, Background Image, Colors).", "djs-wallstreet-pro"),
             "section" => "theme_style",
             "type" => "checkbox",
         ], ["sanitize_callback" => "wp_validate_boolean"]);

@@ -1581,3 +1581,81 @@ msgstr "Штриховка (заштрихованный угол, как сеч
 #: functions/theme/accent_style.php
 msgid "Sheet"
 msgstr "Лист"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Logo, background image, background color and veil can be set for each color scheme (Site Identity, Background Image, Colors)."
+msgstr "Логотип, фоновое изображение, цвет фона и вуаль можно задать для каждой цветовой схемы (Свойства сайта, Фоновое изображение, Цвета)."
+
+#: functions/customizer/childs/customizer-home.php
+msgid "Pop up in the color scheme of the page"
+msgstr "Всплывающее окно в цветовой схеме страницы"
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the dark color scheme"
+msgstr "Логотип в тёмной цветовой схеме"
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the light color scheme"
+msgstr "Логотип в светлой цветовой схеме"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the logo above does not suit this color scheme."
+msgstr "Нужен, только если логотип выше не подходит к этой цветовой схеме."
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the dark color scheme"
+msgstr "Фоновое изображение в тёмной цветовой схеме"
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the light color scheme"
+msgstr "Фоновое изображение в светлой цветовой схеме"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background image above does not suit this color scheme. Position, size and repeat apply to every image."
+msgstr "Нужно, только если фоновое изображение выше не подходит к этой цветовой схеме. Положение, размер и повторение действуют для каждого изображения."
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the dark color scheme (%)"
+msgstr "Вуаль над фоном в тёмной цветовой схеме (%)"
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the light color scheme (%)"
+msgstr "Вуаль над фоном в светлой цветовой схеме (%)"
+
+#: functions/customizer/scheme-options.php
+msgid "Covers the background where content without a frame lies directly on it, so that text stays readable. 0 = no veil."
+msgstr "Закрывает фон там, где содержимое без рамки лежит прямо на нём, чтобы текст оставался читаемым. 0 = без вуали."
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the dark color scheme"
+msgstr "Цвет фона в тёмной цветовой схеме"
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the light color scheme"
+msgstr "Цвет фона в светлой цветовой схеме"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background color above does not suit this color scheme."
+msgstr "Нужен, только если цвет фона выше не подходит к этой цветовой схеме."
+
+#: functions/customizer/scheme-options.php
+msgid "Preview in the color scheme"
+msgstr "Предпросмотр в цветовой схеме"
+
+#: functions/customizer/scheme-options.php
+msgid "Shows the preview light or dark, also without the switch for visitors. Changing a setting of one color scheme switches the preview to it. Visitors are not affected."
+msgstr "Показывает предпросмотр в светлом или тёмном виде, даже без переключателя для посетителей. При изменении настройки цветовой схемы предпросмотр переключается на неё. На посетителей это не влияет."
+
+#: functions/customizer/scheme-options.php
+msgid "As set"
+msgstr "Как настроено"
+
+#: template-parts/global/header/navbar-button.php
+#: functions/customizer/scheme-options.php
+msgid "Light"
+msgstr "Светлый"
+
+#: template-parts/global/header/navbar-button.php
+#: functions/customizer/scheme-options.php
+msgid "Dark"
+msgstr "Тёмный"

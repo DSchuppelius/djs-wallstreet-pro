@@ -21,8 +21,9 @@
     }
 
     /* Im hellen Schema stuende dunkle Schrift so auf dem dunklen Hintergrundbild: darueber liegt
-       ein Schleier in der Grundfarbe, so deckend wie Flaechen ueber Fotos (--page-veil aus
-       --surface-alpha), das Bild bleibt als Struktur zu ahnen. Die Ladeblende zeigt dasselbe Bild.
+       ein Schleier in der Grundfarbe, von Haus aus so deckend wie Flaechen ueber Fotos, das Bild
+       bleibt als Struktur zu ahnen. Die Deckkraft (--page-veil-alpha) ist je Schema einstellbar
+       (Customizer > Hintergrundbild, color_schemes.php). Die Ladeblende zeigt dasselbe Bild.
        isolation: html hat einen eigenen Hintergrund, der des body wird deshalb wie ein normaler
        Block gemalt - ueber allem mit negativem z-index. Erst als eigener Stapelkontext malt der
        body seinen Hintergrund zuerst, dann den Schleier, dann den Inhalt.
@@ -39,7 +40,8 @@
         position: fixed;
         inset: 0;
         z-index: -1;
-        background-color: var(--page-veil);
+        background-color: var(--color-base-100);
+        opacity: var(--page-veil-alpha);
         pointer-events: none;
     }
 

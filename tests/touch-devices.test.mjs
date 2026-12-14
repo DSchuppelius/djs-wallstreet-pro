@@ -58,11 +58,13 @@ pruefe(/isolation:\s*isolate/.test(regel(lies("src/css/base.css"), "body.fixed-b
 
 // 3. PHP: WordPress gibt das feste Bild nicht am body aus, die Ebene bekommt Element, Klasse und Bild
 pruefe(/'wp-head-callback'\s*=>\s*'djs_custom_background_cb'/.test(lies("functions.php")), "functions.php: custom-background braucht den wp-head-callback djs_custom_background_cb");
-const rahmen = lies("functions/theme/frame.php");
-for (const teil of ["function djs_background_is_fixed(", "function djs_custom_background_cb(", 'class="page-backdrop"', "'fixed-background'"]) {
-    pruefe(rahmen.includes(teil), "frame.php: " + teil + " fehlt");
+// Der Hintergrund kann je Farbschema ein anderes Bild haben, darum baut color_schemes.php die Ebene.
+const schemata = lies("functions/theme/color_schemes.php");
+for (const teil of ["function djs_background_is_fixed(", "function djs_custom_background_cb(", 'class="page-backdrop"', '".page-backdrop{']) {
+    pruefe(schemata.includes(teil), "color_schemes.php: " + teil + " fehlt");
 }
-pruefe(lies("functions/scripts/custom_style.php").includes("'.page-backdrop{'"), "custom_style.php: Regel fuer .page-backdrop fehlt");
+pruefe(lies("functions/theme/frame.php").includes("'fixed-background'"), "frame.php: Klasse fixed-background fehlt");
+pruefe(lies("functions/scripts/custom_style.php").includes("djs_page_background_css()"), "custom_style.php: djs_page_background_css() fehlt, die Regel fuer .page-backdrop");
 pruefe(lies("assets/js/theme.js").includes('doc.querySelector(".page-backdrop")'), "theme.js: der Parallax-Versatz muss die Ebene .page-backdrop bewegen");
 // Der Versatz verschiebt die Ebene (transform), er aendert nicht die Bildposition: Das liesse den
 // Browser die fenstergrosse Flaeche bei jedem Scroll-Ereignis neu malen, das Scrollen ruckelte.
