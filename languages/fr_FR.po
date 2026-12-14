@@ -1735,3 +1735,11 @@ msgstr "Clair"
 #: functions/customizer/scheme-options.php
 msgid "Dark"
 msgstr "Sombre"
+
+#: template-parts/global/social-media.php
+msgid "Social networks"
+msgstr "Réseaux sociaux"
+
+#: template-parts/global/header/topbar.php
+msgid "Contact and social networks"
+msgstr "Contact et réseaux sociaux"

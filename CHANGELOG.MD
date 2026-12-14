@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.58.0:
+
+1. Die Symbole der externen Dienste in der Topbar (Social Media, RSS, Musik und andere) klappen ein, wenn sie nicht neben die Kontaktdaten in eine Zeile passen. Bisher brachen sie in eine zweite Zeile um, die Topbar wurde doppelt so hoch, und Telefon und E-Mail rutschten untereinander (auf daniel-schuppelius.de mit acht Diensten auf dem Handy und um 768 px). Jetzt steht dort ein Knopf im selben Kaestchen, der die Dienste als Pop-over zeigt, je Zeile Symbol und Name; er schliesst wie Suche und Sprachwahl per Klick daneben oder Escape. Passen sie, sieht die Topbar aus wie bisher
+2. Gemessen wird wie beim Menue vor dem ersten Zeichnen und neu, wenn sich die Breite aendert oder die Schriften geladen sind, mit derselben Schwelle gegen Hin-und-her-Kippen. Das Skript dafuer heisst jetzt assets/js/header-fit.js (bisher nav-fit.js) und passt Menue und Topbar ein
+3. Uebersetzungen: "Soziale Netzwerke" fuer den Knopf in allen zwoelf Sprachen; die Beschriftung der Topbar fuer Screenreader ("Kontakt und soziale Netzwerke") gab es bisher nur auf Deutsch
+4. tests/topbar-compact.test.mjs: Template (Knopf und Namen nur in der Topbar), Messung, Regeln im Stylesheet, Uebersetzungen
+
 #### Version 3.57.1:
 
 1. Der Abstand der Menue-Reiter (Header-Stile 1, 2, 4, 5 und 6) richtet sich nach der Breite der Kopfzeile statt nach der des Fensters. Bisher wuchs er bis 1583 px mit dem Fenster, die Kopfzeile aber nur bis gut 1230 px: Ein Menue, das gerade so passte, war bei 1366 px offen und klappte bei 1440 px wieder ein (bis 1920 px, wo die Seite breiter wird). Jetzt waechst das Menue nicht weiter, wenn die Kopfzeile stehen bleibt - was bei einer Breite passt, klappt bei keiner groesseren ein

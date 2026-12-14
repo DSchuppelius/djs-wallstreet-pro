@@ -82,6 +82,13 @@
         justify-content: center;
     }
 
+    /* Einklappbare Symbole (social-media.php mit "collapse"): Der Knopf erscheint erst eingeklappt,
+       die Namen erst im Pop-over (assets/js/header-fit.js setzt site-topbar--compact) */
+    .social-links__more,
+    .social-links__name {
+        display: none;
+    }
+
     /* ---------------------------------------------------------------- */
     /*  Topbar                                                          */
     /* ---------------------------------------------------------------- */
@@ -98,6 +105,32 @@
         gap: 0.5rem 1.5rem;
         min-height: 2.5rem;
         padding-block: 0.25rem;
+    }
+
+    .site-topbar__social {
+        position: relative;
+    }
+
+    /* Symbole eingeklappt: ein Knopf, die Symbole als Pop-over darunter - Aufbau und Masse des
+       Sprachumschalters (.site-popover__panel--lang, siehe dort), je Zeile Symbol und Name */
+    .site-topbar--compact .social-links__more {
+        display: block;
+    }
+
+    .site-topbar--compact .social-links--head {
+        display: none;
+    }
+
+    .site-topbar--compact .social-links__more[open] + .social-links--head {
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline-start: 0;
+        display: grid;
+        gap: 0;
+    }
+
+    .site-topbar--compact .social-links__name {
+        display: inline;
     }
 
     .site-topbar__contact {
@@ -871,7 +904,8 @@
         display: none;
     }
 
-    .site-popover__panel {
+    .site-popover__panel,
+    .site-topbar--compact .social-links--head {
         z-index: 60;
         margin-top: 0.5rem;
         width: min(20rem, calc(100vw - 2rem));
@@ -889,7 +923,8 @@
 
     /* Sprachumschalter (Plugin DJS-Wallstreet-Pro Multilingual): Aufbau und Masse der Aufklappmenues
        (.site-menu .sub-menu) - Zeilen aus Text, rechts das Kuerzel der Sprache */
-    .site-popover__panel--lang {
+    .site-popover__panel--lang,
+    .site-topbar--compact .social-links--head {
         width: max-content;
         min-width: 12rem;
         max-width: min(22rem, calc(100vw - 2rem));

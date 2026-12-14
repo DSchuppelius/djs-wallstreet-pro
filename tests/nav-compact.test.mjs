@@ -9,7 +9,7 @@
  * Test fuer das Einklappen des Menues, wenn es auf breitem Bildschirm nicht neben Logo und Werkzeuge
  * passt: der Nachlauf tools/nav-compact.mjs an einem Beispiel (Ebenen, @supports, html/:root,
  * Selektorlisten, Keyframes, Abbruch bei unbekannten Bedingungen), das gebaute Stylesheet, das
- * Inline-Skript assets/js/nav-fit.js und sein Zusammenspiel mit header.php und theme.js, dazu den
+ * Inline-Skript assets/js/header-fit.js und sein Zusammenspiel mit header.php und theme.js, dazu den
  * Reiterabstand, der an der Breite der Kopfzeile haengt.
  * Aufruf: node tests/nav-compact.test.mjs (laeuft auch in npm run check).
  */
@@ -112,24 +112,25 @@ pruefe(/--frame-gutter:\s*clamp\(0\.5rem, 2\.5vw, 2rem\)/.test(lies("src/css/tok
 pruefe(!lies("src/css/glass.css").includes("clamp(0.5rem, 2.5vw, 2rem)"), "glass.css: Rand als Zahl statt var(--frame-gutter)");
 
 // 5. Inline-Skript: gebaut, ohne </script, vor dem Messen der Header-Hoehe ausgegeben
-pruefe(existsSync(new URL("../assets/dist/nav-fit.min.js", import.meta.url)), "assets/dist/nav-fit.min.js fehlt (npm run build:js)");
-const fitMin = existsSync(new URL("../assets/dist/nav-fit.min.js", import.meta.url)) ? lies("assets/dist/nav-fit.min.js") : "";
-pruefe(fitMin.includes("djsFitNav") && fitMin.includes("nav-compact") && !/<\/script/i.test(fitMin), "nav-fit.min.js: unvollstaendig oder mit </script");
+pruefe(existsSync(new URL("../assets/dist/header-fit.min.js", import.meta.url)), "assets/dist/header-fit.min.js fehlt (npm run build:js)");
+const fitMin = existsSync(new URL("../assets/dist/header-fit.min.js", import.meta.url)) ? lies("assets/dist/header-fit.min.js") : "";
+pruefe(fitMin.includes("djsFitHeader") && fitMin.includes("nav-compact") && !/<\/script/i.test(fitMin), "header-fit.min.js: unvollstaendig oder mit </script");
+pruefe(!existsSync(new URL("../assets/dist/nav-fit.min.js", import.meta.url)), "assets/dist/nav-fit.min.js: Ueberbleibsel, heisst jetzt header-fit.min.js");
 const kopf = lies("template-parts/global/header/header.php");
-const inline = kopf.indexOf('djs_inline_script("nav-fit")');
-pruefe(inline > kopf.indexOf("</header>") && inline < kopf.indexOf("--header-h"), "header.php: nav-fit hinter </header> und vor dem Messen der Header-Hoehe");
+const inline = kopf.indexOf('djs_inline_script("header-fit")');
+pruefe(inline > kopf.indexOf("</header>") && inline < kopf.indexOf("--header-h"), "header.php: header-fit hinter </header> und vor dem Messen der Header-Hoehe");
 pruefe(/function djs_inline_script\(string \$name\): string[\s\S]*?str_replace\("<\/", "<\\\\\/"/.test(lies("functions/scripts/scripts.php")), "scripts.php: djs_inline_script() muss </ entschaerfen");
 
 // 6. Skripte: dieselbe Grenze, frische Messung nach neuem Inhalt, Schwelle nur bei neuer Breite
-const fit = lies("assets/js/nav-fit.js");
+const fit = lies("assets/js/header-fit.js");
 const theme = lies("assets/js/theme.js");
-pruefe(fit.includes('matchMedia("(min-width: 70rem)")') && theme.includes('matchMedia("(min-width: 70rem)")'), "nav-fit.js/theme.js: Grenze 70rem wie im Stylesheet");
-pruefe(/var FLOOR = 0\.6;/.test(fit), "nav-fit.js: Logo gibt bis 60 % nach");
-pruefe(/if \(was && !fresh\) \{\s*set\(header, "max-width"/.test(fit), "nav-fit.js: Schwelle nur ohne fresh, als schmalerer Header");
-pruefe(!/scrollWidth/.test(fit.replace(/\/\/.*$/gm, "")), "nav-fit.js: scrollWidth zaehlt versteckte Untermenues mit und nicht den Innenabstand");
-pruefe(/querySelectorAll\("\.site-menu > li"\)/.test(fit), "nav-fit.js: Menuepunkte einzeln pruefen");
+pruefe(fit.includes('matchMedia("(min-width: 70rem)")') && theme.includes('matchMedia("(min-width: 70rem)")'), "header-fit.js/theme.js: Grenze 70rem wie im Stylesheet");
+pruefe(/var FLOOR = 0\.6;/.test(fit), "header-fit.js: Logo gibt bis 60 % nach");
+pruefe(/if \(was && !fresh\) \{\s*set\(header, "max-width"/.test(fit), "header-fit.js: Schwelle nur ohne fresh, als schmalerer Header");
+pruefe(!/scrollWidth/.test(fit.replace(/\/\/.*$/gm, "")), "header-fit.js: scrollWidth zaehlt versteckte Untermenues mit und nicht den Innenabstand");
+pruefe(/overflows\(row, "\.site-menu > li"\)/.test(fit), "header-fit.js: Menuepunkte einzeln pruefen");
 pruefe(/doc\.fonts\?\.ready\.then\(remeasure\)/.test(theme) && /bind\("partial-content-rendered", remeasure\)/.test(theme), "theme.js: nach Schriften und Customizer frisch messen");
-pruefe(/window\.djsFitNav\(fresh\)/.test(theme), "theme.js: djsFitNav(fresh)");
+pruefe(/window\.djsFitHeader\(fresh\)/.test(theme), "theme.js: djsFitHeader(fresh)");
 pruefe(/!root\.classList\.contains\("nav-compact"\)|classList\.contains\("nav-compact"\)/.test(theme), "theme.js: mqNav beachtet nav-compact");
 pruefe(/if \(!scrolled\) measure\(\);/.test(theme), "theme.js: --header-h nach dem Zurueckscrollen neu messen");
 
@@ -154,7 +155,7 @@ pruefe(reiterDist && /padding-inline:clamp\([^;]*100cqi[^;]*\)/.test(reiterDist[
 // 8. Build: Nachlauf und Minifizierung haengen im npm-Skript
 const pakete = JSON.parse(lies("package.json"));
 pruefe(/node \.\/tools\/nav-compact\.mjs assets\/dist\/theme\.css/.test(pakete.scripts["build:css"]), "package.json: build:css ohne nav-compact.mjs");
-pruefe(/assets\/js\/nav-fit\.js -c -m -o assets\/dist\/nav-fit\.min\.js/.test(pakete.scripts["build:js"]), "package.json: build:js ohne nav-fit.js");
+pruefe(/assets\/js\/header-fit\.js -c -m -o assets\/dist\/header-fit\.min\.js/.test(pakete.scripts["build:js"]), "package.json: build:js ohne header-fit.js");
 
 if (fehler.length) {
     console.error("nav-compact.test.mjs:\n  " + fehler.join("\n  "));

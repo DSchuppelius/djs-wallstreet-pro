@@ -3,7 +3,7 @@
  *
  * Ab 70rem steht das Menue waagerecht in einer Zeile (@media (width >= 70rem)), darunter hinter dem
  * Menue-Button (@media (width < 70rem)). Passt es auch auf breitem Bildschirm nicht neben Logo und
- * Werkzeuge, setzt assets/js/nav-fit.js die Klasse nav-compact an <html> - dann gilt der Aufbau
+ * Werkzeuge, setzt assets/js/header-fit.js die Klasse nav-compact an <html> - dann gilt der Aufbau
  * schmaler Bildschirme. Damit keine Regel doppelt im Quelltext steht, ergaenzt dieser Nachlauf:
  *   - Regeln im Block fuer breite Bildschirme gelten nur ohne nav-compact (davor steht
  *     :where(html:not(.nav-compact)); :where() aendert die Spezifitaet nicht),

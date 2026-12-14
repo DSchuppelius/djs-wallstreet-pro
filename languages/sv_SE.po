@@ -1724,3 +1724,11 @@ msgstr "Ljus"
 #: functions/customizer/scheme-options.php
 msgid "Dark"
 msgstr "Mörk"
+
+#: template-parts/global/social-media.php
+msgid "Social networks"
+msgstr "Sociala nätverk"
+
+#: template-parts/global/header/topbar.php
+msgid "Contact and social networks"
+msgstr "Kontakt och sociala nätverk"

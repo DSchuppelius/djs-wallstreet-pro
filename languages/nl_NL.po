@@ -1732,3 +1732,11 @@ msgstr "Licht"
 #: functions/customizer/scheme-options.php
 msgid "Dark"
 msgstr "Donker"
+
+#: template-parts/global/social-media.php
+msgid "Social networks"
+msgstr "Sociale netwerken"
+
+#: template-parts/global/header/topbar.php
+msgid "Contact and social networks"
+msgstr "Contact en sociale netwerken"

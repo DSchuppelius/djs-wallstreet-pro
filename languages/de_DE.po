@@ -3514,3 +3514,7 @@ msgstr "Zeigt die Vorschau hell oder dunkel, auch ohne den Umschalter für Besuc
 #: functions/customizer/scheme-options.php
 msgid "As set"
 msgstr "Wie eingestellt"
+
+#: template-parts/global/social-media.php
+msgid "Social networks"
+msgstr "Soziale Netzwerke"

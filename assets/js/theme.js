@@ -26,7 +26,7 @@
     const mqWide = window.matchMedia("(min-width: 70rem)");
     /*
      * Menue waagerecht? Breit genug (70rem) und nicht eingeklappt: Passt das Menue nicht neben Logo
-     * und Werkzeuge, setzt nav-fit.js (inline hinter dem Header) nav-compact an <html>, und es gilt
+     * und Werkzeuge, setzt header-fit.js (inline hinter dem Header) nav-compact an <html>, und es gilt
      * der Aufbau schmaler Bildschirme. Gleiche Schnittstelle wie matchMedia (matches, "change").
      */
     const mqNav = (() => {
@@ -388,20 +388,20 @@
     }
 
     /*
-     * Menue einklappen, wenn es nicht passt (assets/js/nav-fit.js): Die erste Messung lief schon vor
-     * dem Zeichnen - mit Ersatzschrift und noch ohne den Cookie-Knopf, der erst im Footer kommt.
-     * Neu gemessen wird, wenn sich die Breite des Headers aendert (Fenster, Scrollbalken), und
-     * frisch, also ohne die Schwelle gegen Hin-und-her-Kippen, wenn sich der Inhalt aendert: jetzt
-     * (Cookie-Knopf da), wenn Schriften und Logo geladen sind und wenn der Customizer Menue oder
-     * Logo austauscht. Sonst hielte die Schwelle einen Zustand fest, den nur die Ersatzschrift
-     * verlangt hatte.
+     * Menue und Symbole der Topbar einklappen, wenn sie nicht passen (assets/js/header-fit.js): Die
+     * erste Messung lief schon vor dem Zeichnen - mit Ersatzschrift und noch ohne den Cookie-Knopf,
+     * der erst im Footer kommt. Neu gemessen wird, wenn sich die Breite des Headers aendert (Fenster,
+     * Scrollbalken; die Topbar ist so breit wie er), und frisch, also ohne die Schwelle gegen
+     * Hin-und-her-Kippen, wenn sich der Inhalt aendert: jetzt (Cookie-Knopf da), wenn Schriften und
+     * Logo geladen sind und wenn der Customizer Menue, Logo oder Topbar austauscht. Sonst hielte die
+     * Schwelle einen Zustand fest, den nur die Ersatzschrift verlangt hatte.
      */
-    function initNavFit() {
+    function initHeaderFit() {
         const header = doc.querySelector("[data-site-header]");
-        if (!header || typeof window.djsFitNav !== "function") return;
+        if (!header || typeof window.djsFitHeader !== "function") return;
         let fresh = false;
         const run = rafThrottle(() => {
-            window.djsFitNav(fresh);
+            window.djsFitHeader(fresh);
             fresh = false;
             mqNav.update();
         });
@@ -1528,7 +1528,7 @@
         initTagCanvasScheme();
         initRevSliderFlow();
         initNavigation();
-        initNavFit();
+        initHeaderFit();
         initStickyHeader();
         initPopovers();
         initSearchDialog();

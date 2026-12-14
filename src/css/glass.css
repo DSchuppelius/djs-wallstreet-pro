@@ -80,7 +80,9 @@
         gap: 0;
     }
 
-    .site-topbar .social-links__link {
+    /* Kaestchen; eingeklappt eines als Knopf (assets/js/header-fit.js) */
+    .site-topbar:not(.site-topbar--compact) .social-links__link,
+    .site-topbar .social-links__more > summary {
         width: 2.875rem;
         height: 3rem;
         border-radius: 0;
@@ -89,15 +91,52 @@
         transition: background-color 0.2s ease;
     }
 
-    .site-topbar .social-links > li:last-child .social-links__link {
+    .site-topbar:not(.site-topbar--compact) .social-links > li:last-child .social-links__link,
+    .site-topbar .social-links__more > summary {
         border-inline-end: 1px solid rgb(255 255 255 / 0.5);
     }
 
-    /* Wie bisher: beim Ueberfahren weisses Feld mit Symbol in Themefarbe */
-    .site-topbar .social-links__link:hover,
-    .site-topbar .social-links__link:focus-visible {
+    .site-topbar .social-links__more > summary {
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+    }
+
+    /* Wie bisher: beim Ueberfahren weisses Feld mit Symbol in Themefarbe - der Knopf auch, solange
+       sein Pop-over offen ist */
+    .site-topbar:not(.site-topbar--compact) .social-links__link:hover,
+    .site-topbar:not(.site-topbar--compact) .social-links__link:focus-visible,
+    .site-topbar .social-links__more > summary:hover,
+    .site-topbar .social-links__more > summary:focus-visible,
+    .site-topbar .social-links__more[open] > summary {
         background-color: #fff;
         color: var(--color-primary);
+        transform: none;
+    }
+
+    /* Im Pop-over: Zeilen aus Symbol und Name wie die Eintraege des Sprachumschalters */
+    .site-topbar--compact .social-links__link {
+        display: flex;
+        gap: 0.75rem;
+        width: auto;
+        height: auto;
+        padding: 0.5rem 0.75rem;
+        border-radius: calc(min(var(--radius-box), 1rem) - 0.25rem);
+        color: var(--color-base-content);
+        font-size: 0.9375rem;
+        white-space: nowrap;
+    }
+
+    .site-topbar--compact .social-links__link > i {
+        width: 1.25em;
+        text-align: center;
+        color: var(--primary-text);
+    }
+
+    .site-topbar--compact .social-links__link:hover,
+    .site-topbar--compact .social-links__link:focus-visible {
+        background-color: color-mix(in oklab, var(--color-primary) 12%, transparent);
+        color: var(--color-base-content);
         transform: none;
     }
 
@@ -144,7 +183,8 @@
 
     /* Aufklappmenues und Panels: dunkles bzw. helles Glas */
     .site-menu .sub-menu,
-    .site-popover__panel {
+    .site-popover__panel,
+    .site-topbar--compact .social-links--head {
         background: var(--glass-popover);
         border-color: var(--glass-shine);
     }

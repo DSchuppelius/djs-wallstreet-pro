@@ -1659,3 +1659,11 @@ msgstr "Açık"
 #: functions/customizer/scheme-options.php
 msgid "Dark"
 msgstr "Koyu"
+
+#: template-parts/global/social-media.php
+msgid "Social networks"
+msgstr "Sosyal ağlar"
+
+#: template-parts/global/header/topbar.php
+msgid "Contact and social networks"
+msgstr "İletişim ve sosyal ağlar"

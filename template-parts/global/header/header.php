@@ -66,7 +66,7 @@ $nav_label = esc_attr__("Main Navigation", "djs-wallstreet-pro"); ?>
         </div>
     <?php } ?>
 </header>
-<?php /* Menue einklappen, wenn es neben Logo und Werkzeugen nicht in eine Zeile passt (assets/js/nav-fit.js) - vor dem Messen der Hoehe, die davon abhaengt */ ?>
-<script><?php echo djs_inline_script("nav-fit"); ?></script>
+<?php /* Einklappen, was nicht in seine Zeile passt: Menue neben Logo und Werkzeugen, Symbole der Topbar neben den Kontaktdaten (assets/js/header-fit.js) - vor dem Messen der Hoehe, die davon abhaengt */ ?>
+<script><?php echo djs_inline_script("header-fit"); ?></script>
 <?php /* Header-Hoehe sofort messen: Banner/Slider liegen unter dem Glas-Header und sollen beim Laden nicht springen. theme.js aktualisiert den Wert. */ ?>
 <script>(function(h){if(h){var m=parseFloat(getComputedStyle(h).marginTop)||0;document.documentElement.style.setProperty("--header-h",Math.round(h.offsetHeight+m)+"px");}})(document.querySelector("[data-site-header]"));</script>

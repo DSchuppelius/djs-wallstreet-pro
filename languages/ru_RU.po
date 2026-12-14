@@ -1659,3 +1659,11 @@ msgstr "Светлый"
 #: functions/customizer/scheme-options.php
 msgid "Dark"
 msgstr "Тёмный"
+
+#: template-parts/global/social-media.php
+msgid "Social networks"
+msgstr "Социальные сети"
+
+#: template-parts/global/header/topbar.php
+msgid "Contact and social networks"
+msgstr "Контакты и социальные сети"

@@ -27,7 +27,7 @@ $email = trim((string) $current_setup->get("contact_header_email_settings")); ?>
     <div class="site-wrap site-topbar__inner">
         <div class="site-topbar__social">
             <?php if ($show_social) {
-                get_template_part("template-parts/global/social-media", null, ["context" => "head"]);
+                get_template_part("template-parts/global/social-media", null, ["context" => "head", "collapse" => true]);
             } ?>
         </div>
 
