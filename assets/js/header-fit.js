@@ -1,0 +1,168 @@
+/*
+ * Created on   : Mon Dec 14 2026
+ * Author       : Daniel Jörg Schuppelius
+ * Author Uri   : https://schuppelius.org
+ * Filename     : header-fit.js
+ * License      : GNU General Public License v3 or later
+ * License Uri  : http://www.gnu.org/licenses/gpl.html
+ *
+ * Kopfbereich einpassen: Was nicht in seine Zeile passt, klappt ein.
+ *
+ * Menue: Ab 70rem steht es waagerecht in einer Zeile, und wird es eng, gibt das Logo nach. Bei einem
+ * langen Menue ohne Grenze: Das Logo schrumpfte bis zur Unkenntlichkeit, ein Seitentitel wurde zur
+ * Buchstabensaeule, im gestapelten Header lief die Reiterleiste ueber den Rand. Passt das Menue
+ * nicht in seine Zeile, solange das Logo (mit Titel) wenigstens 60 % seiner Breite behaelt, bekommt
+ * <html> die Klasse nav-compact - dann gilt der Aufbau schmaler Bildschirme mit dem Menue-Button
+ * (tools/nav-compact.mjs ergaenzt dafuer die Regeln im gebauten Stylesheet).
+ *
+ * Symbole der Topbar (Social Media und andere externe Dienste): Passen sie nicht neben die
+ * Kontaktdaten in eine Zeile, bekommt die Topbar die Klasse site-topbar--compact - dann stehen sie
+ * hinter einem Knopf im Aufbau der Kaestchen, der sie als Pop-over mit Namen zeigt
+ * (template-parts/global/social-media.php mit "collapse"). Bisher brachen sie in eine zweite Zeile
+ * um, und die Topbar wurde doppelt so hoch.
+ *
+ * Laeuft inline direkt hinter dem Header (header.php), vor dem ersten Zeichnen: sonst saehe man den
+ * gequetschten Header oder die zweizeilige Topbar kurz, und die Hoehe des Headers (--header-h)
+ * stimmte nicht. Danach ruft theme.js window.djsFitHeader() auf, wenn sich die Breite aendert und
+ * wenn Schriften oder Logo geladen sind.
+ */
+(function (doc) {
+    "use strict";
+
+    // Bis auf diesen Anteil seiner Breite darf das Logo (mit Titel) nachgeben, das Menue nie
+    var FLOOR = 0.6;
+    // Zum Ausklappen muss der Inhalt auch in einem um so viel schmaleren Bereich passen: Sonst
+    // koennte der Scrollbalken, der mit der anderen Hoehe kommt oder geht, den Zustand hin und her
+    // kippen. Gemessen wie mit Scrollbalken - der Bereich wird schmaler, vw-Masse bleiben, und eine
+    // Zeile an ihrer Hoechstbreite verliert nichts. Nur fuer Aenderungen der Breite: Nach neuem
+    // Inhalt (Schrift, Logo) misst theme.js frisch, ohne Rest.
+    var SLACK = 20;
+    var root = doc.documentElement;
+    var wide = window.matchMedia("(min-width: 70rem)");
+
+    function set(el, prop, value) {
+        el.style.setProperty(prop, value, "important");
+    }
+
+    function px(style, prop) {
+        return parseFloat(style.getPropertyValue(prop)) || 0;
+    }
+
+    function list(nodes) {
+        return Array.prototype.slice.call(nodes);
+    }
+
+    // Ragt ein Teil der Zeile - ihre Kinder und die Teile darin (selector: Menuepunkte, Symbole) -
+    // ueber ihre Inhaltsflaeche? Nicht scrollWidth: Das zaehlt nur, was ueber den Rahmen hinausragt,
+    // nicht was im Innenabstand liegt (dort haelt plugins.css Platz fuer die Kaestchen am Rand frei)
+    // - und es zaehlt die versteckten Untermenues mit, die am letzten Menuepunkt ueber den Rand reichen.
+    function overflows(row, selector) {
+        var style = getComputedStyle(row);
+        var box = row.getBoundingClientRect();
+        var start = box.left + px(style, "border-left-width") + px(style, "padding-left");
+        var end = box.right - px(style, "border-right-width") - px(style, "padding-right");
+        var parts = list(row.children).concat(list(row.querySelectorAll(selector)));
+        return parts.some(function (part) {
+            var rect = part.getBoundingClientRect();
+            return rect.width > 0 && !/^(absolute|fixed)$/.test(getComputedStyle(part).position) && (rect.left < start - 1 || rect.right > end + 1);
+        });
+    }
+
+    /**
+     * Menue: Klasse nav-compact setzen oder nehmen; Rueckgabe: eingeklappt?
+     * fresh: ohne die Schwelle SLACK messen, wie beim ersten Mal
+     */
+    function fitNav(fresh) {
+        var header = doc.querySelector("[data-site-header]");
+        var was = root.classList.contains("nav-compact");
+        var compact = false;
+        if (header && wide.matches && header.querySelector(".site-nav")) {
+            var brand = header.querySelector(".site-header__brand");
+            var rows = [header.querySelector(".site-header__inner"), header.querySelector(".site-header__menubar .site-wrap")].filter(Boolean);
+            var logos = brand ? list(brand.querySelectorAll("img")) : [];
+            var calm = rows.concat(logos, brand ? [brand] : []);
+            // Gemessen im Aufbau breiter Bildschirme, ohne Uebergaenge und mit dem Logo in
+            // Ausgangsgroesse - auch wenn der Header gerade verkleinert ist
+            root.classList.remove("nav-compact");
+            calm.forEach(function (el) {
+                set(el, "transition", "none");
+            });
+            logos.forEach(function (img) {
+                set(img, "width", "var(--logo-w)");
+            });
+            if (brand) {
+                set(brand, "flex", "none");
+                set(brand, "width", brand.getBoundingClientRect().width * FLOOR + "px");
+            }
+            if (was && !fresh) {
+                set(header, "max-width", "calc(100% - " + SLACK + "px)");
+            }
+            compact = rows.some(function (row) {
+                return overflows(row, ".site-menu > li");
+            });
+            // Aufraeumen: erst die Masse, dann - nachdem der Browser sie ohne Uebergang uebernommen
+            // hat - die Uebergaenge, sonst liefe das Logo von der Messgroesse zurueck
+            header.style.removeProperty("max-width");
+            logos.forEach(function (img) {
+                img.style.removeProperty("width");
+            });
+            if (brand) {
+                brand.style.removeProperty("flex");
+                brand.style.removeProperty("width");
+            }
+            root.classList.toggle("nav-compact", compact);
+            void header.offsetWidth;
+            calm.forEach(function (el) {
+                el.style.removeProperty("transition");
+            });
+        } else {
+            root.classList.remove("nav-compact");
+        }
+        return compact;
+    }
+
+    /**
+     * Topbar: Klasse site-topbar--compact setzen oder nehmen; Rueckgabe: eingeklappt?
+     * Bei jeder Breite - auch schmal stehen Symbole und Kontaktdaten in einer Zeile.
+     */
+    function fitTopbar(fresh) {
+        var bar = doc.querySelector(".site-topbar");
+        var more = bar && bar.querySelector(".social-links__more");
+        if (!more) {
+            return false;
+        }
+        var row = bar.querySelector(".site-topbar__inner");
+        var was = bar.classList.contains("site-topbar--compact");
+        // Gemessen mit allen Symbolen und allen Kontaktdaten in je einer Zeile, auch der Text darin
+        // (eine Telefonnummer bricht sonst an ihren Bindestrichen): Was dann ueber den Rand ragt,
+        // braeche sonst um
+        var lines = list(row.querySelectorAll(".social-links, .site-topbar__contact"));
+        bar.classList.remove("site-topbar--compact");
+        lines.forEach(function (line) {
+            set(line, "flex-wrap", "nowrap");
+            set(line, "white-space", "nowrap");
+        });
+        if (was && !fresh) {
+            set(bar, "max-width", "calc(100% - " + SLACK + "px)");
+        }
+        var compact = overflows(row, ".social-links > li, .site-topbar__contact > li");
+        bar.style.removeProperty("max-width");
+        lines.forEach(function (line) {
+            line.style.removeProperty("flex-wrap");
+            line.style.removeProperty("white-space");
+        });
+        bar.classList.toggle("site-topbar--compact", compact);
+        // Mit dem Aufbau schliesst das Pop-over - sonst stuende es beim naechsten Einklappen offen
+        if (compact !== was) {
+            more.open = false;
+        }
+        return compact;
+    }
+
+    // Rueckgabe: Menue eingeklappt?
+    window.djsFitHeader = function (fresh) {
+        fitTopbar(fresh);
+        return fitNav(fresh);
+    };
+    window.djsFitHeader();
+})(document);

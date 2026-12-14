@@ -23,7 +23,7 @@ function djs_asset_uri(string $relative_path): string {
 }
 
 /**
- * Gebautes Skript aus assets/dist fuer ein Inline-<script> (header.php: nav-fit, laeuft vor dem
+ * Gebautes Skript aus assets/dist fuer ein Inline-<script> (header.php: header-fit, laeuft vor dem
  * ersten Zeichnen - eine eigene Datei kaeme zu spaet). Nur eigene, gebaute Dateien; "</" wird
  * entschaerft, damit nichts den Skript-Block vorzeitig schliesst.
  */

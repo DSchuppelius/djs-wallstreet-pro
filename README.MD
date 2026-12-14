@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.57.1
+- **Version:** 3.58.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -43,7 +43,7 @@ composer stan    # phpstan.neon.dist (also runs in CI)
 - `src/css/accent.css` – accent styles (Customizer: Theme style > Accent style): twelve alternatives to the classic left edge and the line with bar and diamond; every rule starts with an `.accent-` class, the list of styles is in `functions/theme/accent_style.php`
 - `theme.json` – what the block editor offers: the theme palette ("Theme: Primary" follows the Customizer link color, `functions/theme/theme_colors.php`), font sizes and spacing on the theme's scale, the shadows Glass and Tile, the outline style of the Button block and the flat buttons of other blocks (e.g. file download). WordPress's own presets are switched off; their classes are still printed for stored content. `tests/theme-json.test.mjs` checks it
 - `assets/js/theme.js` – navigation, sticky header, search, display settings, page fader, parallax, tabs
-- `assets/js/nav-fit.js` – collapses the header menu behind the menu button when it does not fit next to the logo (at 60 % of its width) and the tools; printed inline right after the header, before the first paint. `tools/nav-compact.mjs` (part of `build:css`) puts every rule of `@media (width >= 70rem)` under `html:not(.nav-compact)` and repeats the rules of `@media (width < 70rem)` for `html.nav-compact`, so the collapsed header uses the narrow-screen rules without a second copy in the sources
+- `assets/js/header-fit.js` – collapses what does not fit into its row: the header menu behind the menu button when it does not fit next to the logo (at 60 % of its width) and the tools, and the symbols of external services in the top bar behind one button (a pop-over with their names) when they do not fit next to the contact details; printed inline right after the header, before the first paint. `tools/nav-compact.mjs` (part of `build:css`) puts every rule of `@media (width >= 70rem)` under `html:not(.nav-compact)` and repeats the rules of `@media (width < 70rem)` for `html.nav-compact`, so the collapsed header uses the narrow-screen rules without a second copy in the sources
 - `assets/js/tools.js` (toolbox: filter, favourites, hub, table tools), `assets/js/carousel.js`, `assets/js/lightbox.js` – loaded only where needed
 - `src/css/print.css` – print view, built to its own file (`assets/dist/print.css`) and linked with `media="print"`
 - `src/css/editor.css` – the block editor shows posts like the website: the same sources as theme.css plus the editor canvas, built to `assets/dist/editor.css`; `tools/editor-css.mjs` then moves every rule for `.entry-content` to the editor's content (`.is-root-container`). `functions/scripts/editor.php` adds it to the post editor's settings (after WordPress's base styles, as on the website) and sets color scheme and content options on the editor frame

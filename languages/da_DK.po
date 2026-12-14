@@ -1726,3 +1726,11 @@ msgstr "Lys"
 #: functions/customizer/scheme-options.php
 msgid "Dark"
 msgstr "Mørk"
+
+#: template-parts/global/social-media.php
+msgid "Social networks"
+msgstr "Sociale netværk"
+
+#: template-parts/global/header/topbar.php
+msgid "Contact and social networks"
+msgstr "Kontakt og sociale netværk"

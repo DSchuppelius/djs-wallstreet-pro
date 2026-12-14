@@ -1996,3 +1996,11 @@ msgstr "Light"
 #: functions/customizer/scheme-options.php
 msgid "Dark"
 msgstr "Dark"
+
+#: template-parts/global/social-media.php
+msgid "Social networks"
+msgstr "Social networks"
+
+#: template-parts/global/header/topbar.php
+msgid "Contact and social networks"
+msgstr "Contact and social networks"

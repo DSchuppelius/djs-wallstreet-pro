@@ -2688,3 +2688,7 @@ msgstr ""
 #: functions/customizer/scheme-options.php
 msgid "As set"
 msgstr ""
+
+#: template-parts/global/social-media.php
+msgid "Social networks"
+msgstr ""
