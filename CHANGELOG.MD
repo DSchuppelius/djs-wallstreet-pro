@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.57.1:
+
+1. Der Abstand der Menue-Reiter (Header-Stile 1, 2, 4, 5 und 6) richtet sich nach der Breite der Kopfzeile statt nach der des Fensters. Bisher wuchs er bis 1583 px mit dem Fenster, die Kopfzeile aber nur bis gut 1230 px: Ein Menue, das gerade so passte, war bei 1366 px offen und klappte bei 1440 px wieder ein (bis 1920 px, wo die Seite breiter wird). Jetzt waechst das Menue nicht weiter, wenn die Kopfzeile stehen bleibt - was bei einer Breite passt, klappt bei keiner groesseren ein
+2. Die Reiter stehen dadurch wie im alten Theme mit 19 px Abstand, sobald die Kopfzeile voll breit ist (ab gut 1300 px, gestapelt ab gut 1230 px; bisher erst ab 1583 px). Darunter wird es je 25 px schmalerer Zeile 1 px weniger, bis 12 px; an der Grenze von 70rem (1120 px) bleibt es wie bisher bei etwa 13 px. Ein knappes Menue klappt deshalb erst etwas spaeter aus, bleibt dann aber offen; das Logo gibt wie bisher bis auf 60 % nach
+3. tests/nav-compact.test.mjs prueft den Verlauf: 19 px bei voller Zeile, mindestens 12 px, flach genug fuer 12 Reiter, Bezug auf die Zeile statt auf das Fenster. Im Stylesheet nannte die Ueberschrift der Reiter die Header-Stile 1, 3, 4 und 6; es sind 1, 2, 4, 5 und 6
+
 #### Version 3.57.0:
 
 1. Das Menue im Header klappt ein, wenn es nicht passt. Ab 70rem (1120 px) steht es in einer Zeile neben Logo und Werkzeugen, und wird es eng, gibt das Logo nach - bisher ohne Grenze: Bei einem langen Menue schrumpfte das Logo bis zur Unkenntlichkeit, ein Seitentitel wurde zur Buchstabensaeule, im gestapelten Header lief die Reiterleiste ueber den Rand. Jetzt gibt das Logo hoechstens bis auf 60 % seiner Breite nach; passt das Menue dann nicht, steht es hinter dem Menue-Button wie auf schmalen Bildschirmen (Header-Stile 1, 2 und 5, bei 4 und 6 die Reiterleiste; das Textmenue von Stil 3 bricht weiter in eine zweite Zeile um)
