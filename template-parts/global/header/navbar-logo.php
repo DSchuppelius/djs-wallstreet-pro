@@ -9,7 +9,8 @@
  */
 defined("ABSPATH") || exit;
 
-$has_logo  = has_custom_logo();
+// Logo je Farbschema (color_schemes.php): eines fuer alle oder je Schema ein eigenes
+$has_logo  = djs_has_logo();
 $show_text = display_header_text();
 $home_url  = esc_url(home_url("/"));
 // Der Seitenname ist nie die Hauptueberschrift: Jede Startseite bringt ihre eigene <h1> mit (Slider,
@@ -17,18 +18,9 @@ $home_url  = esc_url(home_url("/"));
 $title_tag = "p"; ?>
 
 <div class="site-logo-area <?php echo $has_logo ? "with-Logo" : "no-Logo"; ?> <?php echo $show_text ? "with-Text" : "no-Text"; ?>">
-    <?php if ($has_logo) {
-        $logo_id = get_theme_mod("custom_logo");
-        $logo    = wp_get_attachment_image($logo_id, "full", false, [
-            "class"         => "custom-logo",
-            "alt"           => get_bloginfo("name", "display"),
-            "loading"       => "eager",
-            // "auto": sonst vergibt WordPress dem ersten Bild der Seite von sich aus "high" - das gehoert dem Banner
-            "fetchpriority" => "auto",
-            "decoding"      => "async",
-        ]); ?>
+    <?php if ($has_logo) { ?>
         <a class="site-logo" href="<?php echo $home_url; ?>" rel="home">
-            <?php echo $logo; ?>
+            <?php echo djs_logo_markup(); ?>
         </a>
     <?php } ?>
 

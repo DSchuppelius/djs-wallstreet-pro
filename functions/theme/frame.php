@@ -86,6 +86,10 @@ function djs_head_prefs_script(): void {
         var m = p("djs-color-mode", "djs-color-mode");
         if (m === "light" || m === "dark") d.setAttribute("data-theme", "wallstreet-" + m);
         else if (m === "auto") d.removeAttribute("data-theme");
+        <?php }
+        if (is_customize_preview()) { // Vorschau im Customizer: "Vorschau im Farbschema" (scheme-options.php) ?>
+        var s = sessionStorage.getItem("djs-preview-scheme");
+        if (s === "light" || s === "dark") d.setAttribute("data-theme", "wallstreet-" + s);
         <?php } ?>
     } catch (e) {}
 })(document.documentElement);
@@ -605,43 +609,6 @@ function djs_meta_keywords(): string {
     }
     return implode(', ', $keywords);
 }
-
-/* -------------------------------------------------------------------------
- *  Festes Hintergrundbild als eigene Ebene
- * ---------------------------------------------------------------------- */
-
-/**
- * Liegt ein Hintergrundbild fest hinter der Seite (Customizer > Hintergrundbild, ohne "Mit Seite
- * scrollen")? Dann malt es die Ebene .page-backdrop statt des body. background-attachment: fixed
- * kennt Safari auf iPhone und iPad nicht: Das Bild lief dort mit der Seite mit und wurde bei
- * "cover" auf die ganze Seitenhoehe aufgezogen - zu sehen war ein unscharfer Ausschnitt.
- * Eine feste Ebene verhaelt sich in jedem Browser gleich.
- */
-function djs_background_is_fixed(): bool {
-    return (bool) get_background_image()
-        && get_theme_mod('background_attachment', get_theme_support('custom-background', 'default-attachment')) === 'fixed';
-}
-
-/**
- * Hintergrund im <head> (wp-head-callback von custom-background). Mit festem Bild steht am body
- * nur die Farbe - Bild, Groesse und Lage traegt die Ebene (djs_root_inline_css). Die Ausgabe
- * bleibt die von WordPress, ihr wird fuer diesen Aufruf nur das Bild vorenthalten.
- */
-function djs_custom_background_cb(): void {
-    if (!djs_background_is_fixed()) {
-        _custom_background_cb();
-        return;
-    }
-    add_filter('theme_mod_background_image', '__return_empty_string', PHP_INT_MAX);
-    _custom_background_cb();
-    remove_filter('theme_mod_background_image', '__return_empty_string', PHP_INT_MAX);
-}
-
-add_action('wp_body_open', static function (): void {
-    if (djs_background_is_fixed()) {
-        echo '<div class="page-backdrop" aria-hidden="true"></div>';
-    }
-}, 1);
 
 /* -------------------------------------------------------------------------
  *  Body-Klassen aus den Customizer-Schaltern

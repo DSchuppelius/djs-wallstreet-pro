@@ -1,6 +1,6 @@
 /*
  * Pruefung vor dem Commit und in der CI (npm run check):
- *   1. Skripte in assets/js sind syntaktisch gueltig
+ *   1. Skripte in assets/js und assets/customizer sind syntaktisch gueltig
  *   2. Versionsnummer stimmt in style.css, package.json, package-lock.json, README und CHANGELOG ueberein
  *   3. assets/dist passt zum Quellstand: Build laufen lassen, danach darf Git dort keine Aenderung sehen
  *   4. Jede PHP-Datei bricht ab, wenn sie direkt aufgerufen wird: erste Anweisung ist
@@ -19,11 +19,12 @@ const lies = (datei) => readFileSync(datei, "utf8");
 const lauf = (cmd, args) => execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
 
 // 1. Syntax
-for (const datei of readdirSync("assets/js").filter((d) => d.endsWith(".js"))) {
+const skripte = [...readdirSync("assets/js").map((d) => "assets/js/" + d), ...readdirSync("assets/customizer", { recursive: true }).map((d) => "assets/customizer/" + String(d).replaceAll("\\", "/"))];
+for (const datei of skripte.filter((d) => d.endsWith(".js"))) {
     try {
-        lauf(process.execPath, ["--check", "assets/js/" + datei]);
+        lauf(process.execPath, ["--check", datei]);
     } catch {
-        fehler.push("Syntaxfehler in assets/js/" + datei);
+        fehler.push("Syntaxfehler in " + datei);
     }
 }
 

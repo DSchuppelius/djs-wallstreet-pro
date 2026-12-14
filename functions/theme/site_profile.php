@@ -55,7 +55,8 @@ function djs_site_profile(): array {
         $data["name"] = wp_specialchars_decode((string) get_bloginfo("name"), ENT_QUOTES);
     }
     $data["url"] = home_url("/");
-    $logo = (int) get_theme_mod("custom_logo");
+    // Das gemeinsame Logo; gibt es nur Logos je Farbschema, das des eingestellten Schemas
+    $logo = absint(get_theme_mod("custom_logo")) ?: (int) djs_scheme_value("custom_logo", djs_color_scheme());
     $data["logo"] = $logo ? (string) wp_get_attachment_image_url($logo, "full") : "";
 
     $filtered = apply_filters("djs_site_profile", $data);

@@ -1657,3 +1657,81 @@ msgstr "Hachures (un coin hachuré comme une coupe dans un dessin technique)"
 #: functions/theme/accent_style.php
 msgid "Sheet"
 msgstr "Feuille"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Logo, background image, background color and veil can be set for each color scheme (Site Identity, Background Image, Colors)."
+msgstr "Le logo, l’image d’arrière-plan, la couleur d’arrière-plan et le voile peuvent être réglés pour chaque jeu de couleurs (Identité du site, Image d’arrière-plan, Couleurs)."
+
+#: functions/customizer/childs/customizer-home.php
+msgid "Pop up in the color scheme of the page"
+msgstr "Fenêtre surgissante dans le jeu de couleurs de la page"
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the dark color scheme"
+msgstr "Logo dans le jeu de couleurs sombre"
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the light color scheme"
+msgstr "Logo dans le jeu de couleurs clair"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the logo above does not suit this color scheme."
+msgstr "Nécessaire uniquement si le logo ci-dessus ne convient pas à ce jeu de couleurs."
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the dark color scheme"
+msgstr "Image d’arrière-plan dans le jeu de couleurs sombre"
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the light color scheme"
+msgstr "Image d’arrière-plan dans le jeu de couleurs clair"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background image above does not suit this color scheme. Position, size and repeat apply to every image."
+msgstr "Nécessaire uniquement si l’image d’arrière-plan ci-dessus ne convient pas à ce jeu de couleurs. La position, la taille et la répétition s’appliquent à chaque image."
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the dark color scheme (%)"
+msgstr "Voile sur l’arrière-plan dans le jeu de couleurs sombre (%)"
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the light color scheme (%)"
+msgstr "Voile sur l’arrière-plan dans le jeu de couleurs clair (%)"
+
+#: functions/customizer/scheme-options.php
+msgid "Covers the background where content without a frame lies directly on it, so that text stays readable. 0 = no veil."
+msgstr "Couvre l’arrière-plan là où le contenu sans cadre repose directement dessus, afin que le texte reste lisible. 0 = pas de voile."
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the dark color scheme"
+msgstr "Couleur d’arrière-plan dans le jeu de couleurs sombre"
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the light color scheme"
+msgstr "Couleur d’arrière-plan dans le jeu de couleurs clair"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background color above does not suit this color scheme."
+msgstr "Nécessaire uniquement si la couleur d’arrière-plan ci-dessus ne convient pas à ce jeu de couleurs."
+
+#: functions/customizer/scheme-options.php
+msgid "Preview in the color scheme"
+msgstr "Aperçu dans le jeu de couleurs"
+
+#: functions/customizer/scheme-options.php
+msgid "Shows the preview light or dark, also without the switch for visitors. Changing a setting of one color scheme switches the preview to it. Visitors are not affected."
+msgstr "Affiche l’aperçu en clair ou en sombre, même sans le sélecteur pour les visiteurs. Modifier un réglage d’un jeu de couleurs y bascule l’aperçu. Les visiteurs ne sont pas concernés."
+
+#: functions/customizer/scheme-options.php
+msgid "As set"
+msgstr "Comme réglé"
+
+#: template-parts/global/header/navbar-button.php
+#: functions/customizer/scheme-options.php
+msgid "Light"
+msgstr "Clair"
+
+#: template-parts/global/header/navbar-button.php
+#: functions/customizer/scheme-options.php
+msgid "Dark"
+msgstr "Sombre"

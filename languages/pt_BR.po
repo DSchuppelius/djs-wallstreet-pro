@@ -1654,3 +1654,81 @@ msgstr "Hachura (um canto hachurado como um corte em um desenho técnico)"
 #: functions/theme/accent_style.php
 msgid "Sheet"
 msgstr "Folha"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Logo, background image, background color and veil can be set for each color scheme (Site Identity, Background Image, Colors)."
+msgstr "Logo, imagem de fundo, cor de fundo e véu podem ser definidos para cada esquema de cores (Identidade do site, Imagem de fundo, Cores)."
+
+#: functions/customizer/childs/customizer-home.php
+msgid "Pop up in the color scheme of the page"
+msgstr "Pop-up no esquema de cores da página"
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the dark color scheme"
+msgstr "Logo no esquema de cores escuro"
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the light color scheme"
+msgstr "Logo no esquema de cores claro"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the logo above does not suit this color scheme."
+msgstr "Só é necessário se o logo acima não combinar com este esquema de cores."
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the dark color scheme"
+msgstr "Imagem de fundo no esquema de cores escuro"
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the light color scheme"
+msgstr "Imagem de fundo no esquema de cores claro"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background image above does not suit this color scheme. Position, size and repeat apply to every image."
+msgstr "Só é necessária se a imagem de fundo acima não combinar com este esquema de cores. Posição, tamanho e repetição valem para todas as imagens."
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the dark color scheme (%)"
+msgstr "Véu sobre o fundo no esquema de cores escuro (%)"
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the light color scheme (%)"
+msgstr "Véu sobre o fundo no esquema de cores claro (%)"
+
+#: functions/customizer/scheme-options.php
+msgid "Covers the background where content without a frame lies directly on it, so that text stays readable. 0 = no veil."
+msgstr "Cobre o fundo onde o conteúdo sem moldura fica diretamente sobre ele, para que o texto continue legível. 0 = sem véu."
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the dark color scheme"
+msgstr "Cor de fundo no esquema de cores escuro"
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the light color scheme"
+msgstr "Cor de fundo no esquema de cores claro"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background color above does not suit this color scheme."
+msgstr "Só é necessária se a cor de fundo acima não combinar com este esquema de cores."
+
+#: functions/customizer/scheme-options.php
+msgid "Preview in the color scheme"
+msgstr "Visualização no esquema de cores"
+
+#: functions/customizer/scheme-options.php
+msgid "Shows the preview light or dark, also without the switch for visitors. Changing a setting of one color scheme switches the preview to it. Visitors are not affected."
+msgstr "Mostra a visualização clara ou escura, também sem o seletor para visitantes. Alterar uma configuração de um esquema de cores muda a visualização para ele. Os visitantes não são afetados."
+
+#: functions/customizer/scheme-options.php
+msgid "As set"
+msgstr "Como definido"
+
+#: template-parts/global/header/navbar-button.php
+#: functions/customizer/scheme-options.php
+msgid "Light"
+msgstr "Claro"
+
+#: template-parts/global/header/navbar-button.php
+#: functions/customizer/scheme-options.php
+msgid "Dark"
+msgstr "Escuro"
