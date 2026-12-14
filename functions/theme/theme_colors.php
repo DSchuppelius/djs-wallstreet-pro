@@ -172,24 +172,10 @@ add_filter("wp_theme_json_data_theme", static function ($theme_json) {
     return $theme_json->update_with(["version" => 3, "settings" => ["color" => ["palette" => $palette]]]);
 });
 
-function get_theme_bg_color(): string {
-    $current_setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
-    $backgroundHex = get_background_color();
-    $defaultHex    = get_theme_support( 'custom-background', 'default-color' );
-
-    if ( empty( $backgroundHex ) || ! $defaultHex || $backgroundHex === $defaultHex ) {
-        return match ( get_custom_stylesheet( $current_setup ) ) {
-            'default.css' => '#2a2c33',
-            'light.css'   => '#ffffff',
-            default       => '#000000',
-        };
-    }
-    return '#' . ltrim( $backgroundHex, '#' );
-}
-
 // the_theme_link_color() und the_theme_bg_color() entfernt: beide wurden weder im Theme
-// noch in einem der drei DJS-Plugins aufgerufen. Die get_-Varianten bleiben - sie sind
-// in custom_style.php in Gebrauch.
+// noch in einem der drei DJS-Plugins aufgerufen. get_theme_bg_color() ebenso (3.56.0): Die
+// Grundfarbe haengt jetzt am Farbschema des Besuchers und steht als --theme-background-color
+// in tokens.css (Hintergrundfarbe je Schema: color_schemes.php).
 
 /* -------------------------------------------------------------------------
  *  Stylesheet‑Ermittlung je nach Option

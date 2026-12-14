@@ -261,6 +261,16 @@
         transform: translateY(var(--logo-y-fixed));
     }
 
+    /* Logo je Farbschema (Customizer > Website-Informationen): Haben die Schemata verschiedene
+       Logos, stehen beide da und das Schema zeigt seines (tokens.css). Das versteckte laedt nicht. */
+    .site-logo .custom-logo--dark {
+        display: var(--logo-dark-display);
+    }
+
+    .site-logo .custom-logo--light {
+        display: var(--logo-light-display);
+    }
+
     .site-branding-text {
         min-width: 0;
     }

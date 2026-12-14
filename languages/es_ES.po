@@ -2321,3 +2321,81 @@ msgstr "Rayado (una esquina rayada como una sección en un dibujo técnico)"
 #: functions/theme/accent_style.php
 msgid "Sheet"
 msgstr "Hoja"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Logo, background image, background color and veil can be set for each color scheme (Site Identity, Background Image, Colors)."
+msgstr "El logotipo, la imagen de fondo, el color de fondo y el velo se pueden ajustar para cada esquema de color (Identidad del sitio, Imagen de fondo, Colores)."
+
+#: functions/customizer/childs/customizer-home.php
+msgid "Pop up in the color scheme of the page"
+msgstr "Ventana emergente en el esquema de color de la página"
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the dark color scheme"
+msgstr "Logotipo en el esquema de color oscuro"
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the light color scheme"
+msgstr "Logotipo en el esquema de color claro"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the logo above does not suit this color scheme."
+msgstr "Solo es necesario si el logotipo de arriba no encaja con este esquema de color."
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the dark color scheme"
+msgstr "Imagen de fondo en el esquema de color oscuro"
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the light color scheme"
+msgstr "Imagen de fondo en el esquema de color claro"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background image above does not suit this color scheme. Position, size and repeat apply to every image."
+msgstr "Solo es necesaria si la imagen de fondo de arriba no encaja con este esquema de color. La posición, el tamaño y la repetición se aplican a todas las imágenes."
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the dark color scheme (%)"
+msgstr "Velo sobre el fondo en el esquema de color oscuro (%)"
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the light color scheme (%)"
+msgstr "Velo sobre el fondo en el esquema de color claro (%)"
+
+#: functions/customizer/scheme-options.php
+msgid "Covers the background where content without a frame lies directly on it, so that text stays readable. 0 = no veil."
+msgstr "Cubre el fondo donde el contenido sin marco se apoya directamente sobre él, para que el texto siga siendo legible. 0 = sin velo."
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the dark color scheme"
+msgstr "Color de fondo en el esquema de color oscuro"
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the light color scheme"
+msgstr "Color de fondo en el esquema de color claro"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background color above does not suit this color scheme."
+msgstr "Solo es necesario si el color de fondo de arriba no encaja con este esquema de color."
+
+#: functions/customizer/scheme-options.php
+msgid "Preview in the color scheme"
+msgstr "Vista previa en el esquema de color"
+
+#: functions/customizer/scheme-options.php
+msgid "Shows the preview light or dark, also without the switch for visitors. Changing a setting of one color scheme switches the preview to it. Visitors are not affected."
+msgstr "Muestra la vista previa clara u oscura, también sin el selector para los visitantes. Al cambiar un ajuste de un esquema de color, la vista previa pasa a ese esquema. Los visitantes no se ven afectados."
+
+#: functions/customizer/scheme-options.php
+msgid "As set"
+msgstr "Según lo ajustado"
+
+#: template-parts/global/header/navbar-button.php
+#: functions/customizer/scheme-options.php
+msgid "Light"
+msgstr "Claro"
+
+#: template-parts/global/header/navbar-button.php
+#: functions/customizer/scheme-options.php
+msgid "Dark"
+msgstr "Oscuro"

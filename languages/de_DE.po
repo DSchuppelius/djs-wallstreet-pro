@@ -681,11 +681,11 @@ msgstr "Toogle"
 
 #: functions/customizer/childs/customizer-home.php:192
 msgid "Pop up light"
-msgstr "Helle vordefinierte Farbeinstellungen"
+msgstr "Pop-up hell"
 
 #: functions/customizer/childs/customizer-home.php:193
 msgid "Pop up dark"
-msgstr "Dunkle vordefinierte Farbeinstellungen"
+msgstr "Pop-up dunkel"
 
 #: functions/customizer/childs/customizer-social.php:27
 msgid "Social-Media settings"
@@ -3446,3 +3446,71 @@ msgstr "Schraffur (eine schraffierte Ecke wie eine Schnittfläche in einer techn
 #: functions/theme/accent_style.php
 msgid "Sheet"
 msgstr "Blatt"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Logo, background image, background color and veil can be set for each color scheme (Site Identity, Background Image, Colors)."
+msgstr "Logo, Hintergrundbild, Hintergrundfarbe und Schleier lassen sich je Farbschema einstellen (Website-Informationen, Hintergrundbild, Farben)."
+
+#: functions/customizer/childs/customizer-home.php
+msgid "Pop up in the color scheme of the page"
+msgstr "Pop-up im Farbschema der Seite"
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the dark color scheme"
+msgstr "Logo im dunklen Farbschema"
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the light color scheme"
+msgstr "Logo im hellen Farbschema"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the logo above does not suit this color scheme."
+msgstr "Nur nötig, wenn das Logo oben nicht zu diesem Farbschema passt."
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the dark color scheme"
+msgstr "Hintergrundbild im dunklen Farbschema"
+
+#: functions/customizer/scheme-options.php
+msgid "Background image in the light color scheme"
+msgstr "Hintergrundbild im hellen Farbschema"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background image above does not suit this color scheme. Position, size and repeat apply to every image."
+msgstr "Nur nötig, wenn das Hintergrundbild oben nicht zu diesem Farbschema passt. Position, Größe und Wiederholung gelten für jedes Bild."
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the dark color scheme (%)"
+msgstr "Schleier über dem Hintergrund im dunklen Farbschema (%)"
+
+#: functions/customizer/scheme-options.php
+msgid "Veil over the background in the light color scheme (%)"
+msgstr "Schleier über dem Hintergrund im hellen Farbschema (%)"
+
+#: functions/customizer/scheme-options.php
+msgid "Covers the background where content without a frame lies directly on it, so that text stays readable. 0 = no veil."
+msgstr "Deckt den Hintergrund ab, wo Inhalt ohne Rahmen direkt darauf liegt, damit Text lesbar bleibt. 0 = kein Schleier."
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the dark color scheme"
+msgstr "Hintergrundfarbe im dunklen Farbschema"
+
+#: functions/customizer/scheme-options.php
+msgid "Background color in the light color scheme"
+msgstr "Hintergrundfarbe im hellen Farbschema"
+
+#: functions/customizer/scheme-options.php
+msgid "Only needed if the background color above does not suit this color scheme."
+msgstr "Nur nötig, wenn die Hintergrundfarbe oben nicht zu diesem Farbschema passt."
+
+#: functions/customizer/scheme-options.php
+msgid "Preview in the color scheme"
+msgstr "Vorschau im Farbschema"
+
+#: functions/customizer/scheme-options.php
+msgid "Shows the preview light or dark, also without the switch for visitors. Changing a setting of one color scheme switches the preview to it. Visitors are not affected."
+msgstr "Zeigt die Vorschau hell oder dunkel, auch ohne den Umschalter für Besucher. Wer eine Einstellung eines Farbschemas ändert, schaltet die Vorschau darauf um. Besucher bemerken davon nichts."
+
+#: functions/customizer/scheme-options.php
+msgid "As set"
+msgstr "Wie eingestellt"

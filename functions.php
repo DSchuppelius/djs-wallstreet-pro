@@ -90,6 +90,7 @@ $djs_dateien = [
     'theme/theme_colors',
     'theme/accent_style',
     'theme/frame',
+    'theme/color_schemes',
     'theme/layout',
     'theme/posttypes',
     'theme/tools',
@@ -139,7 +140,8 @@ if (is_admin() || is_customize_preview()) {
         'customizer/childs/customizer-support',
         'customizer/childs/customizer-typography',
         'customizer/childs/customizer-theme_style',
-        'customizer/single-blog-options'
+        'customizer/single-blog-options',
+        'customizer/scheme-options'
     );
 }
 

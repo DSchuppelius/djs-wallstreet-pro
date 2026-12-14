@@ -23,8 +23,9 @@ function djs_font_weight($value): string {
 }
 
 /**
- * Vorgaben der Theme-Mods fuer Logo und verkleinerten Header - einmal hier fuer die Ausgabe unten,
- * den Kopfbereich und den Customizer (customizer/single-blog-options.php).
+ * Vorgaben der Theme-Mods fuer Logo, verkleinerten Header und den Schleier je Farbschema - einmal hier
+ * fuer die Ausgabe unten, den Kopfbereich und den Customizer (customizer/single-blog-options.php,
+ * customizer/scheme-options.php).
  */
 function djs_theme_mod_defaults(): array {
     return [
@@ -34,6 +35,17 @@ function djs_theme_mod_defaults(): array {
         'wallstreet_fixed_logo_position'     => 0,
         'wallstreet_fixed_header_height'     => 60,
         'wallstreet_fixed_header_own_height' => false,
+        // Einstellungen je Farbschema (color_schemes.php). Leer gilt der gemeinsame Wert von WordPress.
+        'custom_logo_dark'                   => 0,
+        'custom_logo_light'                  => 0,
+        'background_image_dark'              => '',
+        'background_image_light'             => '',
+        'background_color_dark'              => '',
+        'background_color_light'             => '',
+        // Schleier ueber dem Hintergrund in Prozent: dunkel keiner, hell so deckend wie Flaechen
+        // ueber Fotos - tokens.css faellt auf dieselben Werte zurueck
+        'background_veil_dark'               => 0,
+        'background_veil_light'              => 94,
     ];
 }
 
@@ -55,9 +67,8 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
         $link     = esc_attr(get_theme_link_color());
         $contrast = is_dark_color($link, 0.9) ? '#ffffff' : '#000000';
 		$vars = [
-			/* Farben */
-            '--theme-background-color'          => esc_attr(get_theme_bg_color()),
-            '--theme-color'                     => esc_attr(get_theme_link_color()),
+			/* Farben (--theme-background-color je Farbschema in tokens.css, aus djs_page_background_css) */
+            '--theme-color'                   => esc_attr(get_theme_link_color()),
 
             '--link-color'                      => $link,                                      // Volle Farbe
             '--link-color-contrast'             => $contrast,
@@ -148,48 +159,10 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
 		$css .= '}';
 
 		/* --------------------------------------------------
-		 * 3. Page‑Fader (wenn Bild vorhanden)
+		 * 3. Hintergrund je Farbschema: Variablen fuer tokens.css, feste Ebene, Ladeblende
+		 *    und kleine Bilder fuer schmale Bildschirme (color_schemes.php)
 		 * ------------------------------------------------*/
-		if ( $url = set_url_scheme(get_background_image())) {
-			$size   = esc_html(get_theme_mod('background_size',       get_theme_support('custom-background', 'default-size')));
-			$repeat = esc_html(get_theme_mod('background_repeat',     get_theme_support('custom-background', 'default-repeat')));
-			$pos_x  = esc_html(get_theme_mod('background_position_x', get_theme_support('custom-background', 'default-position-x')));
-			$pos_y  = esc_html(get_theme_mod('background_position_y', get_theme_support('custom-background', 'default-position-y')));
-			$attach = esc_html(get_theme_mod('background_attachment', get_theme_support('custom-background', 'default-attachment')));
-
-			$css .= '#page_fader{'
-			     . "background-image:url('" . esc_url($url) . "');"
-			     . "background-size:{$size};"
-                 . "background-color:{$vars['--theme-background-color']};"
-			     . "background-repeat:{$repeat};"
-			     . "background-position:{$pos_x} {$pos_y};"
-			     . "background-attachment:{$attach};"
-			     . '}';
-
-			// Festes Bild: Es liegt auf der Ebene .page-backdrop statt am body (djs_background_is_fixed)
-			$fixed = djs_background_is_fixed();
-			if ($fixed) {
-				$css .= '.page-backdrop{'
-				     . "background-image:url('" . esc_url($url) . "');"
-				     . "background-size:{$size};"
-				     . "background-repeat:{$repeat};"
-				     . "background-position:{$pos_x} {$pos_y};"
-				     . '}';
-			}
-
-			// Telefone und kleine Tablets: dieselbe Datei in 1024 px Breite. Das Bild liegt als
-			// Flaeche hinter den Kacheln - der Unterschied ist dort nicht zu sehen, die Datei aber
-			// nur ein Bruchteil so gross. Der Browser laedt nur das Bild der Regel, die gilt.
-			$small = djs_background_image_small($url);
-			if ($small !== '') {
-				// Auch fuer den Hintergrund der Seite selbst: WordPress setzt ihn spaeter im <head> als
-				// body.custom-background - "html body" wiegt schwerer. Vorher lud ein Telefon die kleine
-				// Datei nur fuer die Ladeflaeche und dazu die grosse fuer die Seite.
-				// Liegt das Bild auf der festen Ebene, gilt dasselbe fuer sie.
-				$page = $fixed ? '.page-backdrop' : 'html body.custom-background';
-				$css .= "@media (max-width:782px){#page_fader,{$page}{background-image:url('" . esc_url($small) . "');}}";
-			}
-		}
+		$css .= djs_page_background_css();
 
 		return $css;
 	}

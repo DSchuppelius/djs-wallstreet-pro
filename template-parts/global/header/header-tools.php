@@ -22,13 +22,14 @@ $search_mode   = djs_header_search_mode(); ?>
             <span class="screen-reader-text"><?php esc_html_e("Search", "djs-wallstreet-pro"); ?></span>
         </button>
     <?php } elseif ($search_mode === "dropdown") {
-        $panel_theme = $current_setup->get("search_effect_style_setting") === "popup_light" ? "wallstreet-light" : "wallstreet-dark"; ?>
+        // Pop-up hell oder dunkel: fest in diesem Schema; "popup": wie das Schema der Seite (ohne eigenes data-theme)
+        $panel_theme = ["popup_light" => "wallstreet-light", "popup_dark" => "wallstreet-dark"][$current_setup->get("search_effect_style_setting")] ?? ""; ?>
         <details class="dropdown dropdown-end site-popover" data-popover>
             <summary class="btn btn-ghost btn-circle">
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                 <span class="screen-reader-text"><?php esc_html_e("Search", "djs-wallstreet-pro"); ?></span>
             </summary>
-            <div class="dropdown-content site-popover__panel site-popover__panel--search" data-theme="<?php echo esc_attr($panel_theme); ?>">
+            <div class="dropdown-content site-popover__panel site-popover__panel--search"<?php echo $panel_theme !== "" ? ' data-theme="' . esc_attr($panel_theme) . '"' : ""; ?>>
                 <?php get_search_form(["aria_label" => __("Search the website", "djs-wallstreet-pro")]); ?>
                 <?php get_template_part("template-parts/global/header/search", "suggest"); ?>
             </div>
