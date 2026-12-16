@@ -1738,8 +1738,8 @@ msgid "Tile style"
 msgstr "Rutstil"
 
 #: functions/customizer/childs/customizer-theme_style.php
-msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
-msgstr "Hur korten i Toolbox och Databox är uppbyggda. Gäller visningen ”Hub” (Toolbox > Inställningar) och kan kombineras med alla accentstilar."
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
+msgstr "Hur korten i Toolbox och Databox är uppbyggda. Gäller visningen ”Hub” (Toolbox > Inställningar) och kan kombineras med alla accentstilar. Från och med ”Verktygstavla” har korten en egen form: accentstilen syns då vid sidans rubriker."
 
 #: functions/theme/tile_style.php
 msgid "Classic (icon, name and number on top, the tools below)"
@@ -1780,3 +1780,39 @@ msgstr "Grundämnen (som det periodiska systemet, ju fler verktyg, desto kraftig
 #: functions/theme/tile_style.php
 msgid "Mosaic (the more tools, the larger the card)"
 msgstr "Mosaik (ju fler verktyg, desto större kort)"
+
+#: functions/theme/tile_style.php
+msgid "Pegboard (each area is a tool on a hook, with a label below)"
+msgstr "Verktygstavla (varje område är ett verktyg på en krok, med en etikett under)"
+
+#: functions/theme/tile_style.php
+msgid "Departure board (one line of split flaps per area)"
+msgstr "Avgångstavla (en rad med klaffar per område)"
+
+#: functions/theme/tile_style.php
+msgid "Floppy disk (the tools are written on the label)"
+msgstr "Diskett (verktygen står på etiketten)"
+
+#: functions/theme/tile_style.php
+msgid "Line map (each area is a line, each tool a station)"
+msgstr "Linjekarta (varje område är en linje, varje verktyg en station)"
+
+#: functions/theme/tile_style.php
+msgid "Server rack (one unit per area, the more tools the more lights)"
+msgstr "Serverskåp (en enhet per område, ju fler verktyg, desto fler lampor)"
+
+#: functions/theme/tile_style.php
+msgid "Gauge (the pointer shows the number of tools)"
+msgstr "Mätare (visaren står på antalet verktyg)"
+
+#: functions/theme/tile_style.php
+msgid "Binders (a shelf of folders, the more tools the wider the spine)"
+msgstr "Pärmar (en hylla med pärmar, ju fler verktyg, desto bredare rygg)"
+
+#: functions/theme/tile_style.php
+msgid "Honeycomb (the cells fill up with the number of tools)"
+msgstr "Bikaka (cellerna fylls med antalet verktyg)"
+
+#: functions/theme/tile_style.php
+msgid "Table of contents (from A to Z, without boxes)"
+msgstr "Innehållsförteckning (från A till Ö, utan rutor)"

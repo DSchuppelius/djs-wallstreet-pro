@@ -20,7 +20,8 @@ defined("ABSPATH") || exit;
  * mit Unterbereichen, "list" Tools, "text" Kurztext der Tools, "more" Weg zur ganzen Liste). Der
  * erste ist die Vorgabe und der bisherige Aufbau - er braucht keine Klasse. Die Namen im
  * Customizer: djs_tile_style_labels().
- * "mosaic" zeigt je nach Groesse der Karte mehr: djs_tile_parts().
+ * "mosaic" zeigt je nach Groesse der Karte mehr: djs_tile_parts(). Bei "disk", "line" und "tree"
+ * steht der Weg zur ganzen Liste als letzte Zeile darin: DJS_TILE_REST_LINE.
  */
 const DJS_TILE_STYLES = [
     'classic' => [],
@@ -33,10 +34,53 @@ const DJS_TILE_STYLES = [
     'drawer'  => ['subs'],
     'element' => ['desc', 'subs', 'list', 'more'],
     'mosaic'  => ['desc', 'list', 'text', 'more'],
+    'peg'     => ['desc', 'subs', 'list', 'text', 'more'],
+    'board'   => ['desc', 'list', 'text', 'more'],
+    'disk'    => ['desc', 'subs', 'text', 'more'],
+    'line'    => ['desc', 'subs', 'text', 'more'],
+    'rack'    => ['desc', 'subs', 'text', 'more'],
+    'gauge'   => ['desc', 'subs', 'list', 'text', 'more'],
+    'binder'  => ['desc', 'subs', 'list', 'text', 'more'],
+    'comb'    => ['desc', 'subs', 'list', 'text', 'more'],
+    'toc'     => ['desc', 'subs', 'text', 'more'],
 ];
 
 /** Teile einer Bereichskarte, die ein Kachelstil weglassen kann. */
 const DJS_TILE_PARTS = ['desc', 'subs', 'list', 'text', 'more'];
+
+/**
+ * Stile, deren Karte selbst eine Form hat (Werkzeug am Haken, Zeile einer Tafel, Diskette, Wabe ...)
+ * oder gar keinen Kasten: Ein Akzent, der Kaesten fasst, faende dort keinen. Sie tragen die Klasse
+ * .is-form, und tiles.css schaltet ihn an der Karte ab - an den Ueberschriften der Seite gilt er weiter.
+ */
+const DJS_TILE_FORMS = ['peg', 'board', 'disk', 'line', 'rack', 'gauge', 'binder', 'comb', 'toc'];
+
+/** Stile, deren Liste mit "48 weitere Tools" endet. */
+const DJS_TILE_REST_LINE = ['tree', 'disk', 'line'];
+
+/** Stile mit weniger Tools je Karte, als die Uebersicht vorgibt. */
+const DJS_TILE_LIMITS = ['rack' => 3, 'toc' => 3];
+
+/**
+ * Stile mit Flaechen, die in beiden Farbschemata gleich bleiben - das dunkle Gehaeuse eines Chips, die
+ * Fallblatttafel, das Papier eines Etiketts: [Karte des Bereichs, Karte eines Tools]. Alles darin
+ * nimmt die Werte dieses Schemas.
+ */
+const DJS_TILE_SCHEMES = [
+    'pins'   => ['wallstreet-dark', 'wallstreet-dark'],
+    'board'  => ['wallstreet-dark', 'wallstreet-dark'],
+    'disk'   => ['wallstreet-light', 'wallstreet-light'],
+    'binder' => ['wallstreet-light', ''],
+];
+
+/** Anzeigetafel: so viele Fallblaetter hat eine Zeile hoechstens; laengere Namen brauchen mehrere Zeilen. */
+const DJS_TILE_FLAPS = 22;
+
+/** Aktenordner: Nach so vielen Zeichen endet ein Name auf dem Ruecken mit Auslassungspunkten. */
+const DJS_TILE_CHARS = 30;
+
+/** Serverschrank: Laempchen je Einschub. */
+const DJS_TILE_LAMPS = 10;
 
 /** Mosaik: Felder der groessten Karte (zwei Spalten, drei Zeilen) und Spalten des Rasters. */
 const DJS_TILE_LEAD_CELLS = 6;
@@ -51,7 +95,11 @@ function djs_tile_style(): string {
 
 /** Klassen eines Kachelstils an der Uebersicht, mit Leerzeichen davor; der bisherige Aufbau hat keine. */
 function djs_tile_class(string $style): string {
-    return isset(DJS_TILE_STYLES[$style]) && $style !== array_key_first(DJS_TILE_STYLES) ? ' tool-tiles tool-tiles--' . $style : '';
+    if (!isset(DJS_TILE_STYLES[$style]) || $style === array_key_first(DJS_TILE_STYLES)) {
+        return '';
+    }
+
+    return ' tool-tiles tool-tiles--' . $style . (in_array($style, DJS_TILE_FORMS, true) ? ' is-form' : '');
 }
 
 /**
@@ -82,6 +130,15 @@ function djs_tile_style_labels(): array {
         'drawer'  => __('Drawers (a tool cabinet, a click pulls a drawer open)', 'djs-wallstreet-pro'),
         'element' => __('Elements (like the periodic table, the more tools the stronger the color)', 'djs-wallstreet-pro'),
         'mosaic'  => __('Mosaic (the more tools, the larger the card)', 'djs-wallstreet-pro'),
+        'peg'     => __('Pegboard (each area is a tool on a hook, with a label below)', 'djs-wallstreet-pro'),
+        'board'   => __('Departure board (one line of split flaps per area)', 'djs-wallstreet-pro'),
+        'disk'    => __('Floppy disk (the tools are written on the label)', 'djs-wallstreet-pro'),
+        'line'    => __('Line map (each area is a line, each tool a station)', 'djs-wallstreet-pro'),
+        'rack'    => __('Server rack (one unit per area, the more tools the more lights)', 'djs-wallstreet-pro'),
+        'gauge'   => __('Gauge (the pointer shows the number of tools)', 'djs-wallstreet-pro'),
+        'binder'  => __('Binders (a shelf of folders, the more tools the wider the spine)', 'djs-wallstreet-pro'),
+        'comb'    => __('Honeycomb (the cells fill up with the number of tools)', 'djs-wallstreet-pro'),
+        'toc'     => __('Table of contents (from A to Z, without boxes)', 'djs-wallstreet-pro'),
     ];
 
     return array_intersect_key(array_merge(DJS_TILE_STYLES, $labels), DJS_TILE_STYLES);
@@ -139,6 +196,14 @@ function djs_tile_spans(array $counts): array {
 }
 
 /**
+ * Ein Name so, wie er auf der Seite steht: WordPress speichert "&" in den Namen von Bereichen als
+ * "&amp;" - fuer alles, was Zeichen zaehlt, trennt oder auswaehlt, sind das fuenf zu viel.
+ */
+function djs_tile_plain(string $name): string {
+    return html_entity_decode($name, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+}
+
+/**
  * Element: Kuerzel aus zwei Zeichen je Name, jedes nur einmal - der Anfangsbuchstabe und der
  * naechste Buchstabe, der noch frei ist ("Handwerk" Ha, "Haushalt" Hu), sonst eine Ziffer. Beginnt
  * der Name mit einer Ziffer, zaehlen seine ersten beiden Zeichen ("3D-Drucker" 3D). Rueckgabe:
@@ -149,7 +214,7 @@ function djs_tile_symbols(array $names): array {
     $lower   = static fn(string $text): string => function_exists('mb_strtolower') ? mb_strtolower($text) : strtolower($text);
     $symbols = [];
     foreach ($names as $key => $name) {
-        $chars = preg_split('//u', (string) preg_replace('/[^\p{L}\p{N}]+/u', '', (string) $name), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $chars = preg_split('//u', (string) preg_replace('/[^\p{L}\p{N}]+/u', '', djs_tile_plain((string) $name)), -1, PREG_SPLIT_NO_EMPTY) ?: [];
         if (!$chars) {
             $symbols[$key] = '';
             continue;
@@ -171,17 +236,204 @@ function djs_tile_symbols(array $names): array {
 
 /** Verzeichnis: ein Name als Pfad ("Geld, Büro und Zeit" -> "geld-büro-und-zeit/"); leer ohne Buchstaben und Ziffern. */
 function djs_tile_path(string $name): string {
-    $path = trim((string) preg_replace('/[^\p{L}\p{N}]+/u', '-', $name), '-');
+    $path = trim((string) preg_replace('/[^\p{L}\p{N}]+/u', '-', djs_tile_plain($name)), '-');
 
     return $path === '' ? '' : (function_exists('mb_strtolower') ? mb_strtolower($path) : strtolower($path)) . '/';
 }
 
 /**
- * Element: Anteil der Themefarbe an der Flaeche in Prozent, 14 bis 100. Aus der Wurzel des Anteils
- * am groessten Bereich - sonst saehen alle kleinen gleich aus, sobald einer sehr gross ist.
+ * Wie voll ein Bereich gegen den groessten ist, 0 bis 1. Aus der Wurzel des Anteils - sonst saehen
+ * alle kleinen gleich aus, sobald einer sehr gross ist.
  */
+function djs_tile_level(int $count, int $max): float {
+    return $max > 0 ? round(sqrt(min(1, max(0, $count) / $max)), 3) : 0.0;
+}
+
+/** Element: Anteil der Themefarbe an der Flaeche in Prozent, 14 bis 100 (djs_tile_level()). */
 function djs_tile_share(int $count, int $max): int {
-    return $max > 0 ? (int) round(14 + 86 * sqrt(min(1, max(0, $count) / $max))) : 14;
+    return (int) round(14 + 86 * djs_tile_level($count, $max));
+}
+
+/**
+ * Messgeraet: Ende der Skala zu einer Anzahl - die naechste runde Zahl (4, 8, 20, 40, 60, 80, 100,
+ * 200 ...), deren Viertel auch eine ganze ist: Die Skala geht nach der Wurzel, in ihrer Mitte steht
+ * deshalb ein Viertel des Endwerts.
+ */
+function djs_tile_scale(int $max): int {
+    for ($unit = 1; ; $unit *= 10) {
+        foreach ([1, 2, 4, 6, 8] as $step) {
+            if ($step * $unit >= $max && $step * $unit % 4 === 0) {
+                return $step * $unit;
+            }
+        }
+    }
+}
+
+/**
+ * Werte einer Bereichskarte als CSS-Variablen ("; --part: 0.43"), leer, wenn der Stil keine braucht:
+ * --share (Element, Prozent), --part (Anteil 0 bis 1: Breite eines Ordners, Fuellung einer Wabe,
+ * Ausschlag eines Zeigers), --side (Messgeraet: auf welcher Seite des Zeigers die Anzahl steht),
+ * --lamps (Serverschrank: so viele leuchten, mindestens eines).
+ */
+function djs_tile_vars(string $style, int $count, int $max): string {
+    if ($style === 'element') {
+        return '; --share: ' . djs_tile_share($count, $max) . '%';
+    }
+    if ($style === 'binder' || $style === 'comb') {
+        return '; --part: ' . djs_tile_level($count, $max);
+    }
+    if ($style === 'gauge') {
+        $part = djs_tile_level($count, djs_tile_scale($max));
+
+        return '; --part: ' . $part . '; --side: ' . ($part > 0.5 ? -1 : 1);
+    }
+    if ($style === 'rack') {
+        return '; --lamps: ' . max(1, (int) round(DJS_TILE_LAMPS * djs_tile_level($count, $max)));
+    }
+
+    return '';
+}
+
+/**
+ * Inhalt: die Schluessel der Namen von A bis Z, Ziffern zuerst. Umlaute und Akzente zaehlen wie der
+ * Buchstabe darunter (remove_accents() von WordPress).
+ */
+function djs_tile_alphabet(array $names): array {
+    $keys = array_map(static fn($name): string => strtolower(remove_accents(trim(djs_tile_plain((string) $name)))), $names);
+    uasort($keys, 'strnatcmp');
+
+    return array_keys($keys);
+}
+
+/**
+ * Inhalt: zu jedem Namen sein Anfangsbuchstabe, wenn er ein neuer ist, sonst leer. $names stehen
+ * schon von A bis Z (djs_tile_alphabet()). Rueckgabe: dieselben Schluessel.
+ */
+function djs_tile_initials(array $names): array {
+    $last = '';
+
+    return array_map(static function ($name) use (&$last): string {
+        $initial = djs_accent_initial(remove_accents(djs_tile_plain((string) $name)));
+        $new     = $initial !== $last ? $initial : '';
+        $last    = $initial;
+
+        return $new;
+    }, $names);
+}
+
+/** Zeichen eines Texts - auch ohne mbstring. */
+function djs_tile_length(string $text): int {
+    return (int) preg_match_all('/./us', $text);
+}
+
+/** Zeichen des laengsten Namens, hoechstens $limit und mindestens eines. */
+function djs_tile_longest(array $names, int $limit): int {
+    return max(1, min($limit, max([0, ...array_map(static fn($name): int => djs_tile_length(trim(djs_tile_plain((string) $name))), array_values($names))])));
+}
+
+/**
+ * Anzeigetafel: ein Text auf Fallblaettern, je Zeichen eines, in Zeilen zu hoechstens $columns
+ * Zeichen - umbrochen wird an Leerzeichen, ein laengeres Wort wird geteilt. Der Text selbst steht
+ * lesbar dahinter: fuer Vorleser, fuer den Druck und solange das Stylesheet fehlt.
+ */
+function djs_tile_flaps_markup(string $text, int $columns): string {
+    $text  = djs_tile_plain($text);
+    $lines = [];
+    $line  = '';
+    foreach (preg_split('/\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $word) {
+        if ($line !== '' && djs_tile_length($line . ' ' . $word) > $columns) {
+            $lines[] = $line;
+            $line    = '';
+        }
+        $line = $line === '' ? $word : $line . ' ' . $word;
+        while (djs_tile_length($line) > $columns) {
+            preg_match('/^.{' . $columns . '}/us', $line, $head);
+            $lines[] = $head[0];
+            $line    = substr($line, strlen($head[0]));
+        }
+    }
+    $lines[] = $line;
+    $upper   = static fn(string $part): string => function_exists('mb_strtoupper') ? mb_strtoupper(str_replace('ß', 'ẞ', $part)) : strtoupper($part);
+    $flaps   = static fn(string $part): string => '<span><i>' . implode('</i><i>', array_map('esc_html', preg_split('//u', $upper($part), -1, PREG_SPLIT_NO_EMPTY) ?: [''])) . '</i></span>';
+
+    return '<span class="tool-flaps" aria-hidden="true">' . implode('', array_map($flaps, $lines)) . '</span><span class="tool-flaps__text">' . esc_html($text) . '</span>';
+}
+
+/** Anzeigetafel: Was die erste Spalte zaehlt. */
+function djs_tile_board_label(string $kind): string {
+    return $kind === DJS_TOOL_KIND_DATA ? __('Tables', 'djs-wallstreet-pro') : __('Tools', 'djs-wallstreet-pro');
+}
+
+/**
+ * Anzeigetafel: die Kopfzeile ueber den Bereichen. Nur zu sehen - jede Zeile nennt ihre Werte selbst.
+ * Leer in allen anderen Stilen.
+ */
+function djs_tile_grid_head(string $style, string $kind): string {
+    if ($style !== 'board') {
+        return '';
+    }
+    $names = [djs_tile_board_label($kind), __('Area', 'djs-wallstreet-pro'), __('Sub-areas', 'djs-wallstreet-pro')];
+
+    return '<p class="tool-board__head" aria-hidden="true"><span>' . implode('</span><span>', array_map('esc_html', $names)) . '</span></p>';
+}
+
+/**
+ * Werte des ganzen Rasters als style-Attribut, mit Leerzeichen davor (leer, wenn der Stil keine
+ * braucht). Anzeigetafel: Fallblaetter fuer Name und Anzahl, daraus rechnet tiles.css ihre Breite -
+ * fuer die Anzahl mindestens eines je drei Zeichen der Ueberschrift, damit sie darueber passt.
+ * Aktenordner: Zeichen des laengsten Namens, danach richtet sich die Hoehe eines Fachs.
+ */
+function djs_tile_grid_style(string $style, array $names, int $max, string $kind): string {
+    if ($style === 'board') {
+        $digits = max(strlen((string) max(0, $max)), (int) ceil(djs_tile_length(djs_tile_board_label($kind)) / 3));
+
+        return ' style="--flaps: ' . djs_tile_longest($names, DJS_TILE_FLAPS) . '; --digits: ' . $digits . '"';
+    }
+
+    return $style === 'binder' ? ' style="--chars: ' . djs_tile_longest($names, DJS_TILE_CHARS) . '"' : '';
+}
+
+/**
+ * Titel einer Bereichskarte, maskiert: im Verzeichnis als Pfad, auf der Anzeigetafel auf
+ * Fallblaettern ($columns je Zeile), sonst der Name.
+ */
+function djs_tile_title_markup(string $style, string $name, int $columns = DJS_TILE_FLAPS): string {
+    if ($style === 'board') {
+        return djs_tile_flaps_markup($name, $columns);
+    }
+    $path = $style === 'tree' ? djs_tile_path($name) : '';
+
+    return $path === '' ? esc_html($name) : '<span aria-hidden="true">' . esc_html($path) . '</span><span class="screen-reader-text">' . esc_html($name) . '</span>';
+}
+
+/** Anzahl einer Bereichskarte: auf der Anzeigetafel auf Fallblaettern, sonst die Zahl mit ihrer Einheit. */
+function djs_tile_count_markup(string $style, int $count, string $kind): string {
+    return $style === 'board' ? djs_tile_flaps_markup((string) $count, DJS_TILE_FLAPS) : $count . djs_tile_unit_markup($style, $count, $kind);
+}
+
+/**
+ * Figur eines Kachelstils im Kopf der Bereichskarte, fuer Vorleser verborgen: der Umriss hinter dem
+ * Werkzeug (Lochwand), der Schieber (Diskette), die Laempchen (Serverschrank), Skala und Zeiger
+ * (Messgeraet). $icon ist das fertige Markup des Icons, $max die Anzahl des groessten Bereichs.
+ * Leer, wenn der Stil keine hat.
+ */
+function djs_tile_figure_markup(string $style, string $icon, int $max): string {
+    $inner = null;
+    if ($style === 'peg') {
+        $inner = $icon;
+    } elseif ($style === 'disk' || $style === 'rack') {
+        $inner = '';
+    } elseif ($style === 'gauge') {
+        // Bogen von -52 bis 52 Grad um (60, 78), als 100 Einheiten lang gezaehlt: Skala, Teilstriche und
+        // Ausschlag sind derselbe Bogen mit anderer Strichelung (tiles.css)
+        $arc   = '<path class="%s" pathLength="100" d="M18.2 45.4A53 53 0 0 1 101.8 45.4"/>';
+        $end   = djs_tile_scale($max);
+        $inner = '<svg viewBox="0 0 120 84" focusable="false">' . sprintf($arc, 'gauge-scale') . sprintf($arc, 'gauge-value') . sprintf($arc, 'gauge-ticks')
+            . '<text x="14" y="59">0</text><text x="60" y="16">' . esc_html(number_format_i18n($end / 4)) . '</text><text x="104" y="59">' . esc_html(number_format_i18n($end)) . '</text>'
+            . '<path class="gauge-needle" d="M58.6 78 60 25 61.4 78z"/><circle class="gauge-hub" cx="60" cy="78" r="6"/></svg>';
+    }
+
+    return $inner === null ? '' : '<span class="tool-area-card__figure" aria-hidden="true">' . $inner . '</span>';
 }
 
 /** Zusatz zur Anzahl ("52 Tools") in Kachelstilen, die sie ausschreiben; sonst leer. $kind wie im Katalog. */
@@ -206,7 +458,7 @@ function djs_tile_unit_markup(string $style, int $count, string $kind): string {
  */
 function djs_tile_tool_markup(string $style, array $data): string {
     $inner = '';
-    if (in_array($style, ['stage', 'key', 'wide'], true)) {
+    if (in_array($style, ['stage', 'key', 'wide', 'gauge', 'comb'], true)) {
         $inner = '<span class="material-icons">' . esc_html((string) ($data['icon'] ?? '')) . '</span>';
     } elseif ($style === 'tab') {
         $inner = esc_html((string) ($data['place'] ?? ''));
@@ -220,9 +472,11 @@ function djs_tile_tool_markup(string $style, array $data): string {
 }
 
 /**
- * Attribut einer Karte, deren Flaeche in beiden Farbschemata dunkel ist (Pinbelegung: das Gehaeuse
- * eines Chips): Alles darin nimmt die Werte des dunklen Schemas. Mit Leerzeichen davor, sonst leer.
+ * Attribut einer Karte, deren Flaeche in beiden Farbschemata gleich bleibt (DJS_TILE_SCHEMES). $tool:
+ * die Karte eines Tools statt der eines Bereichs. Mit Leerzeichen davor, sonst leer.
  */
-function djs_tile_scheme(string $style): string {
-    return $style === 'pins' ? ' data-theme="wallstreet-dark"' : '';
+function djs_tile_scheme(string $style, bool $tool = false): string {
+    $scheme = DJS_TILE_SCHEMES[$style][$tool ? 1 : 0] ?? '';
+
+    return $scheme === '' ? '' : ' data-theme="' . $scheme . '"';
 }

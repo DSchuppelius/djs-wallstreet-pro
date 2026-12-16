@@ -1746,8 +1746,8 @@ msgid "Tile style"
 msgstr "Tegelstijl"
 
 #: functions/customizer/childs/customizer-theme_style.php
-msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
-msgstr "Hoe de kaarten van Toolbox en Databox zijn opgebouwd. Geldt voor de weergave ‘Hub’ (Toolbox > Instellingen) en is met elke accentstijl te combineren."
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
+msgstr "Hoe de kaarten van Toolbox en Databox zijn opgebouwd. Geldt voor de weergave ‘Hub’ (Toolbox > Instellingen) en is met elke accentstijl te combineren. Vanaf ‘Gereedschapsbord’ hebben de kaarten een eigen vorm: de accentstijl is dan te zien bij de koppen van de pagina."
 
 #: functions/theme/tile_style.php
 msgid "Classic (icon, name and number on top, the tools below)"
@@ -1788,3 +1788,39 @@ msgstr "Elementen (zoals het periodiek systeem, hoe meer tools, hoe krachtiger d
 #: functions/theme/tile_style.php
 msgid "Mosaic (the more tools, the larger the card)"
 msgstr "Mozaïek (hoe meer tools, hoe groter de kaart)"
+
+#: functions/theme/tile_style.php
+msgid "Pegboard (each area is a tool on a hook, with a label below)"
+msgstr "Gereedschapsbord (elk gebied is een gereedschap aan een haak, met een label eronder)"
+
+#: functions/theme/tile_style.php
+msgid "Departure board (one line of split flaps per area)"
+msgstr "Vertrekbord (per gebied één regel met klapplaatjes)"
+
+#: functions/theme/tile_style.php
+msgid "Floppy disk (the tools are written on the label)"
+msgstr "Diskette (de tools staan op het etiket)"
+
+#: functions/theme/tile_style.php
+msgid "Line map (each area is a line, each tool a station)"
+msgstr "Lijnennet (elk gebied is een lijn, elke tool een station)"
+
+#: functions/theme/tile_style.php
+msgid "Server rack (one unit per area, the more tools the more lights)"
+msgstr "Serverkast (per gebied een module, hoe meer tools, hoe meer lampjes)"
+
+#: functions/theme/tile_style.php
+msgid "Gauge (the pointer shows the number of tools)"
+msgstr "Meter (de wijzer staat op het aantal tools)"
+
+#: functions/theme/tile_style.php
+msgid "Binders (a shelf of folders, the more tools the wider the spine)"
+msgstr "Ordners (een plank met ordners, hoe meer tools, hoe breder de rug)"
+
+#: functions/theme/tile_style.php
+msgid "Honeycomb (the cells fill up with the number of tools)"
+msgstr "Honingraat (de cellen vullen zich met het aantal tools)"
+
+#: functions/theme/tile_style.php
+msgid "Table of contents (from A to Z, without boxes)"
+msgstr "Inhoudsopgave (van A tot Z, zonder kaders)"

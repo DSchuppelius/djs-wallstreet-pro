@@ -15,6 +15,10 @@
  *     bekommen die groessten Karten.
  *   - Element: Kuerzel sind eindeutig, der Anteil der Themefarbe waechst mit der Anzahl.
  *   - Verzeichnis: Name als Pfad. Markup der Tool-Karten: maskiert und fuer Vorleser verborgen.
+ *   - Anzeigetafel: Jedes Zeichen steht auf einem Fallblatt, keine Zeile ist laenger als die Tafel,
+ *     der Name steht dahinter lesbar. Messgeraet: Die Skala reicht fuer jede Anzahl und hat eine ganze
+ *     Zahl in der Mitte. Inhalt: von A bis Z, jeder Anfangsbuchstabe nur einmal.
+ *   - "&" in einem Namen zaehlt als ein Zeichen, auch wenn WordPress es als "&amp;" speichert.
  */
 PHP_SAPI === "cli" || exit;
 
@@ -22,7 +26,10 @@ define("ABSPATH", __DIR__ . "/");
 const DJS_TOOL_KIND_TOOL = "tool";
 const DJS_TOOL_KIND_DATA = "data";
 function __($text, $domain = "") { return $text; }
-function esc_html($text) { return htmlspecialchars((string) $text, ENT_QUOTES); }
+// Wie in WordPress: vorhandene Entities bleiben, wie sie sind
+function esc_html($text) { return htmlspecialchars((string) $text, ENT_QUOTES, "UTF-8", false); }
+function number_format_i18n($number) { return number_format((float) $number, 0, ",", "."); }
+function remove_accents($text) { return strtr((string) $text, ["Ä" => "A", "Ö" => "O", "Ü" => "U", "ä" => "a", "ö" => "o", "ü" => "u", "ß" => "ss", "É" => "E", "é" => "e"]); }
 function djs_asset_uri($file) { return "https://example.test/assets/" . $file; }
 function djs_asset_version($file) { return "1"; }
 $styles = [];
@@ -34,6 +41,7 @@ final class DJS_Wallstreet_Pro_Theme_Setup {
     public function get(string $name) { return $name === "tile_style" ? self::$tile : null; }
 }
 
+require dirname(__DIR__) . "/functions/theme/accent_style.php";
 require dirname(__DIR__) . "/functions/theme/tile_style.php";
 
 $failed = 0;
@@ -62,7 +70,7 @@ foreach (["classic", "gibt-es-nicht", ""] as $value) {
 foreach (array_slice(array_keys(DJS_TILE_STYLES), 1) as $style) {
     DJS_Wallstreet_Pro_Theme_Setup::$tile = $style;
     check("$style ist waehlbar", djs_tile_style() === $style);
-    check("$style: Klassen", djs_tile_class($style) === " tool-tiles tool-tiles--" . $style);
+    check("$style: Klassen", djs_tile_class($style) === " tool-tiles tool-tiles--" . $style . (in_array($style, DJS_TILE_FORMS, true) ? " is-form" : ""));
     check("$style: Stylesheet nur fuer den Bildschirm", $sheet($style) === '<link href="https://example.test/assets/dist/tiles.css" media="screen">', $sheet($style));
 }
 check("Stylesheet laedt nach dem des Themes", ($styles["djs-wallstreet-pro-tiles"][1] ?? []) === ["djs-wallstreet-pro"]);
@@ -76,6 +84,12 @@ foreach (DJS_TILE_STYLES as $style => $hidden) {
 $shown = static fn(string $style, int $cells = 1): array => array_keys(array_filter(djs_tile_parts($style, $cells)));
 check("bisheriger Aufbau zeigt alles", $shown("classic") === DJS_TILE_PARTS);
 check("unbekannter Stil zeigt alles", $shown("gibt-es-nicht") === DJS_TILE_PARTS);
+foreach (["DJS_TILE_FORMS" => DJS_TILE_FORMS, "DJS_TILE_REST_LINE" => DJS_TILE_REST_LINE, "DJS_TILE_LIMITS" => array_keys(DJS_TILE_LIMITS), "DJS_TILE_SCHEMES" => array_keys(DJS_TILE_SCHEMES)] as $list => $names) {
+    check("$list nennt nur bekannte Stile", array_diff($names, array_slice(array_keys(DJS_TILE_STYLES), 1)) === []);
+}
+foreach (DJS_TILE_REST_LINE as $style) {
+    check("$style: Der Weg zur ganzen Liste steht genau einmal da, in der Liste", djs_tile_parts($style)["list"] && !djs_tile_parts($style)["more"]);
+}
 check("Element zeigt weder Liste noch Unterbereiche", array_intersect($shown("element"), ["list", "subs", "more"]) === []);
 check("Mosaik: gross mit Tools, mittel mit Unterbereichen, klein ohne beides", $shown("mosaic", 6) === ["list"] && $shown("mosaic", 2) === ["subs"] && $shown("mosaic", 1) === []);
 
@@ -114,12 +128,82 @@ check("gleiche Namen bekommen verschiedene Kuerzel", count(array_unique($many)) 
 check("kein Bereich, kein Kuerzel", djs_tile_symbols([]) === []);
 check("Anteil: 14 bis 100", djs_tile_share(0, 558) === 14 && djs_tile_share(558, 558) === 100 && djs_tile_share(900, 558) === 100 && djs_tile_share(-3, 558) === 14);
 check("Anteil ohne groessten Bereich", djs_tile_share(5, 0) === 14);
+check("Fuellung: 0 bis 1, waechst mit der Anzahl", djs_tile_level(0, 558) === 0.0 && djs_tile_level(558, 558) === 1.0 && djs_tile_level(900, 558) === 1.0 && djs_tile_level(5, 0) === 0.0 && djs_tile_level(6, 558) < djs_tile_level(52, 558));
 check("Anteil waechst mit der Anzahl", djs_tile_share(6, 558) < djs_tile_share(52, 558) && djs_tile_share(52, 558) < djs_tile_share(207, 558));
 
 // --- Verzeichnis ----------------------------------------------------------------------------------
-foreach (["Geld, Büro und Zeit" => "geld-büro-und-zeit/", "3D-Drucker" => "3d-drucker/", " Übungen & mehr! " => "übungen-mehr/", "!?" => "", "" => ""] as $name => $path) {
+foreach (["Geld, Büro und Zeit" => "geld-büro-und-zeit/", "3D-Drucker" => "3d-drucker/", " Übungen & mehr! " => "übungen-mehr/", "Ein &amp; Aus" => "ein-aus/", "!?" => "", "" => ""] as $name => $path) {
     check("Pfad von \"$name\"", djs_tile_path((string) $name) === $path, djs_tile_path((string) $name));
 }
+
+// --- Anzeigetafel ---------------------------------------------------------------------------------
+$flaps = static function (string $text, int $columns): array {
+    $markup = djs_tile_flaps_markup($text, $columns);
+    preg_match('~^<span class="tool-flaps" aria-hidden="true">(.*)</span><span class="tool-flaps__text">(.*)</span>$~su', $markup, $hit);
+    preg_match_all('~<span>(.*?)</span>~su', $hit[1] ?? "", $lines);
+    $rows = array_map(static function (string $line): array {
+        preg_match_all('~<i>(.*?)</i>~su', $line, $cells);
+        return array_map(static fn(string $cell): string => html_entity_decode($cell, ENT_QUOTES), $cells[1]);
+    }, $lines[1]);
+    return ["rows" => array_map("implode", $rows), "cells" => array_map("count", $rows), "text" => $hit[2] ?? null];
+};
+foreach ([
+    ["3D-Drucker", 22, ["3D-DRUCKER"], "3D-Drucker"],
+    ["Geld, Büro und Zeit", 10, ["GELD, BÜRO", "UND ZEIT"], "Geld, Büro und Zeit"],
+    ["Suchmaschinenoptimierung und mehr", 22, ["SUCHMASCHINENOPTIMIERU", "NG UND MEHR"], "Suchmaschinenoptimierung und mehr"],
+    ["Straße", 22, ["STRAẞE"], "Straße"],
+    ["Ein &amp; Aus", 22, ["EIN & AUS"], "Ein &amp; Aus"],
+    ["<b> & \"x\"", 22, ["<B> & \"X\""], "&lt;b&gt; &amp; &quot;x&quot;"],
+    ["52", 22, ["52"], "52"],
+    ["", 22, [""], ""],
+] as [$text, $columns, $rows, $plain]) {
+    $board = $flaps($text, $columns);
+    check("Fallblaetter \"$text\"", $board["rows"] === $rows, implode(" | ", $board["rows"]));
+    check("Fallblaetter \"$text\": der Text steht lesbar dahinter", $board["text"] === $plain, (string) $board["text"]);
+}
+foreach (["Elektromagnetische Verträglichkeitsprüfungen im Haushalt", "Geschwindigkeitsbegrenzungsüberwachung", "a b c d e f g h i j k l m n o p"] as $text) {
+    foreach ([1, 2, 5, 13, 22] as $columns) {
+        $board = $flaps($text, $columns);
+        check("Fallblaetter: hoechstens $columns je Zeile, kein Zeichen verloren", max($board["cells"]) <= $columns && str_replace(" ", "", implode("", $board["rows"])) === str_replace(" ", "", mb_strtoupper($text)), implode(" | ", $board["rows"]));
+    }
+}
+check("Zeichen des laengsten Namens", djs_tile_longest(["IT", "Büro", ""], 22) === 4 && djs_tile_longest([str_repeat("x", 40)], 22) === 22 && djs_tile_longest([], 22) === 1 && djs_tile_longest(["A &amp; B"], 22) === 5);
+check("Tafel: Platz fuer Namen, Anzahl und Ueberschrift", djs_tile_grid_style("board", ["Handwerk", "IT"], 558, DJS_TOOL_KIND_TOOL) === ' style="--flaps: 8; --digits: 3"' && djs_tile_grid_style("board", ["IT"], 5, DJS_TOOL_KIND_TOOL) === ' style="--flaps: 2; --digits: 2"', djs_tile_grid_style("board", ["IT"], 5, DJS_TOOL_KIND_TOOL));
+check("Ordner: Zeichen des laengsten Namens", djs_tile_grid_style("binder", ["Handwerk", str_repeat("x", 99)], 558, DJS_TOOL_KIND_TOOL) === ' style="--chars: ' . DJS_TILE_CHARS . '"');
+check("Kopfzeile nur auf der Tafel, fuer Vorleser verborgen", djs_tile_grid_head("classic", DJS_TOOL_KIND_TOOL) === "" && str_contains(djs_tile_grid_head("board", DJS_TOOL_KIND_TOOL), 'aria-hidden="true"') && str_contains(djs_tile_grid_head("board", DJS_TOOL_KIND_DATA), "<span>Tables</span>"));
+check("Titel: Tafel, Verzeichnis, sonst der Name", str_contains(djs_tile_title_markup("board", "IT"), "tool-flaps") && str_contains(djs_tile_title_markup("tree", "IT"), ">it/<") && djs_tile_title_markup("peg", "A <b> &amp; B") === "A &lt;b&gt; &amp; B");
+check("Anzahl: Tafel auf Fallblaettern, sonst die Zahl", str_contains(djs_tile_count_markup("board", 52, DJS_TOOL_KIND_TOOL), '<i>5</i><i>2</i>') && djs_tile_count_markup("peg", 52, DJS_TOOL_KIND_TOOL) === "52");
+
+// --- Messgeraet, Werte der Karten -----------------------------------------------------------------
+foreach ([0 => 4, 1 => 4, 4 => 4, 5 => 8, 8 => 8, 9 => 20, 21 => 40, 100 => 100, 558 => 600, 601 => 800, 801 => 1000, 1001 => 2000] as $max => $end) {
+    check("Skala bis $max", djs_tile_scale($max) === $end, (string) djs_tile_scale($max));
+}
+for ($max = 0; $max <= 3000; $max++) {
+    $end = djs_tile_scale($max);
+    if ($end < $max || $end % 4 !== 0 || ($max > 4 && $end > 2.5 * $max)) {
+        check("Skala reicht fuer $max, mit ganzer Zahl in der Mitte und nicht viel zu weit", false, (string) $end);
+    }
+}
+check("Werte: Anteil, Fuellung, Laempchen", djs_tile_vars("element", 558, 558) === "; --share: 100%" && djs_tile_vars("comb", 558, 558) === "; --part: 1" && djs_tile_vars("binder", 0, 558) === "; --part: 0" && djs_tile_vars("rack", 558, 558) === "; --lamps: " . DJS_TILE_LAMPS);
+check("Serverschrank: mindestens ein Laempchen", djs_tile_vars("rack", 1, 9000) === "; --lamps: 1");
+check("Messgeraet: Die Anzahl steht neben dem Zeiger", str_ends_with(djs_tile_vars("gauge", 6, 558), "--side: 1") && str_ends_with(djs_tile_vars("gauge", 558, 558), "--side: -1"));
+check("Messgeraet: Mitte der Skala ist ein Viertel", str_starts_with(djs_tile_vars("gauge", 150, 558), "; --part: 0.5;"), djs_tile_vars("gauge", 150, 558));
+foreach (array_diff(array_keys(DJS_TILE_STYLES), ["element", "binder", "comb", "gauge", "rack"]) as $style) {
+    check("$style: keine Werte an der Karte", djs_tile_vars($style, 52, 558) === "");
+}
+foreach (array_keys(DJS_TILE_STYLES) as $style) {
+    $figure = djs_tile_figure_markup($style, "<span>bolt</span>", 558);
+    check("$style: Figur " . (in_array($style, ["peg", "disk", "rack", "gauge"], true) ? "fuer Vorleser verborgen" : "gibt es keine"), in_array($style, ["peg", "disk", "rack", "gauge"], true) ? str_starts_with($figure, '<span class="tool-area-card__figure" aria-hidden="true">') : $figure === "", $figure);
+}
+check("Messgeraet: Skala beschriftet", str_contains(djs_tile_figure_markup("gauge", "", 558), ">150</text>") && str_contains(djs_tile_figure_markup("gauge", "", 3000), ">4.000</text>"));
+
+// --- Inhalt ---------------------------------------------------------------------------------------
+$names = ["w" => "Webseite", "oe" => "Ökologie", "o" => "Optik", "z" => "Zeit", "d" => "3D-Drucker", "a" => "Auto", "ue" => "Übungen", "e" => "elektro", "er" => "Erde"];
+$order = djs_tile_alphabet($names);
+check("Inhalt: Ziffern zuerst, dann von A bis Z, Umlaute beim Grundbuchstaben", $order === ["d", "a", "e", "er", "oe", "o", "ue", "w", "z"], implode(" ", $order));
+$initials = djs_tile_initials(array_replace(array_fill_keys($order, null), $names));
+check("Inhalt: jeder Anfangsbuchstabe einmal", $initials === ["d" => "3", "a" => "A", "e" => "E", "er" => "", "oe" => "O", "o" => "", "ue" => "U", "w" => "W", "z" => "Z"], json_encode($initials));
+check("Inhalt ohne Bereiche", djs_tile_alphabet([]) === [] && djs_tile_initials([]) === []);
 
 // --- Anzahl mit Einheit ---------------------------------------------------------------------------
 check("Einheit: Mehrzahl, Einzahl, Tabellen", str_contains(djs_tile_unit_markup("stage", 52, DJS_TOOL_KIND_TOOL), ">Tools<") && str_contains(djs_tile_unit_markup("stage", 1, DJS_TOOL_KIND_TOOL), ">Tool<")
@@ -130,7 +214,7 @@ check("Einheit: nicht im bisherigen Aufbau", djs_tile_unit_markup("classic", 52,
 $data = ["icon" => "bolt<b>", "place" => "Strom & <i>", "symbol" => "S<", "number" => 7];
 foreach (array_keys(DJS_TILE_STYLES) as $style) {
     $markup   = djs_tile_tool_markup($style, $data);
-    $expected = in_array($style, ["stage", "tab", "key", "tree", "wide", "element"], true);
+    $expected = in_array($style, ["stage", "tab", "key", "tree", "wide", "element", "gauge", "comb"], true);
     check("$style: " . ($expected ? "Markup" : "nichts") . " an der Tool-Karte", ($markup !== "") === $expected, $markup);
     if ($expected) {
         check("$style: fuer Vorleser verborgen und maskiert", str_contains($markup, 'aria-hidden="true"') && !preg_match("~<(?:b|i|<)~", $markup), $markup);
@@ -139,9 +223,13 @@ foreach (array_keys(DJS_TILE_STYLES) as $style) {
 check("Element ohne Kuerzel: nichts", djs_tile_tool_markup("element", ["symbol" => ""] + $data) === "");
 check("Reiter ohne Ort: nichts", djs_tile_tool_markup("tab", []) === "" && djs_tile_tool_markup("tree", []) === "");
 
-// --- Dunkle Karten ----------------------------------------------------------------------------------
+// --- Karten mit festem Farbschema -------------------------------------------------------------------
+$schemes = ["pins" => ["dark", "dark"], "board" => ["dark", "dark"], "disk" => ["light", "light"], "binder" => ["light", ""]];
 foreach (array_keys(DJS_TILE_STYLES) as $style) {
-    check("$style: dunkles Schema nur fuer das Gehaeuse eines Chips", djs_tile_scheme($style) === ($style === "pins" ? ' data-theme="wallstreet-dark"' : ""));
+    foreach ([false, true] as $tool) {
+        $scheme = $schemes[$style][(int) $tool] ?? "";
+        check("$style: Farbschema der Karte eines " . ($tool ? "Tools" : "Bereichs"), djs_tile_scheme($style, $tool) === ($scheme === "" ? "" : ' data-theme="wallstreet-' . $scheme . '"'));
+    }
 }
 
 echo $failed ? "$failed fehlgeschlagen, $passed bestanden\n" : "Alle $passed Pruefungen bestanden.\n";

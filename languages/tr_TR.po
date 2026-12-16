@@ -1673,8 +1673,8 @@ msgid "Tile style"
 msgstr "Kutu stili"
 
 #: functions/customizer/childs/customizer-theme_style.php
-msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
-msgstr "Toolbox ve Databox kartlarının nasıl kurulduğu. “Hub” görünümü için geçerlidir (Toolbox > Ayarlar) ve her vurgu stiliyle birleştirilebilir."
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
+msgstr "Toolbox ve Databox kartlarının nasıl kurulduğu. “Hub” görünümü için geçerlidir (Toolbox > Ayarlar) ve her vurgu stiliyle birleştirilebilir. “Delikli pano”dan itibaren kartların kendi biçimi vardır: vurgu stili o zaman sayfanın başlıklarında görünür."
 
 #: functions/theme/tile_style.php
 msgid "Classic (icon, name and number on top, the tools below)"
@@ -1715,3 +1715,39 @@ msgstr "Elementler (periyodik tablo gibi, araç sayısı arttıkça renk güçle
 #: functions/theme/tile_style.php
 msgid "Mosaic (the more tools, the larger the card)"
 msgstr "Mozaik (araç sayısı arttıkça kart büyür)"
+
+#: functions/theme/tile_style.php
+msgid "Pegboard (each area is a tool on a hook, with a label below)"
+msgstr "Delikli pano (her alan kancada bir alet, altında bir etiket)"
+
+#: functions/theme/tile_style.php
+msgid "Departure board (one line of split flaps per area)"
+msgstr "Kalkış panosu (alan başına bir satır çevirmeli yaprak)"
+
+#: functions/theme/tile_style.php
+msgid "Floppy disk (the tools are written on the label)"
+msgstr "Disket (araçlar etikette yazılı)"
+
+#: functions/theme/tile_style.php
+msgid "Line map (each area is a line, each tool a station)"
+msgstr "Hat haritası (her alan bir hat, her araç bir istasyon)"
+
+#: functions/theme/tile_style.php
+msgid "Server rack (one unit per area, the more tools the more lights)"
+msgstr "Sunucu dolabı (alan başına bir modül, araç sayısı arttıkça ışık sayısı artar)"
+
+#: functions/theme/tile_style.php
+msgid "Gauge (the pointer shows the number of tools)"
+msgstr "Gösterge (ibre araç sayısını gösterir)"
+
+#: functions/theme/tile_style.php
+msgid "Binders (a shelf of folders, the more tools the wider the spine)"
+msgstr "Klasörler (bir raf dolusu klasör, araç sayısı arttıkça sırt genişler)"
+
+#: functions/theme/tile_style.php
+msgid "Honeycomb (the cells fill up with the number of tools)"
+msgstr "Petek (hücreler araç sayısına göre dolar)"
+
+#: functions/theme/tile_style.php
+msgid "Table of contents (from A to Z, without boxes)"
+msgstr "İçindekiler (A'dan Z'ye, kutusuz)"

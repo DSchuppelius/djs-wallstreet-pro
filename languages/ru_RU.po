@@ -1673,8 +1673,8 @@ msgid "Tile style"
 msgstr "Стиль плиток"
 
 #: functions/customizer/childs/customizer-theme_style.php
-msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
-msgstr "Как устроены карточки Toolbox и Databox. Действует для вида «Hub» (Toolbox > Настройки) и сочетается с любым стилем акцента."
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
+msgstr "Как устроены карточки Toolbox и Databox. Действует для вида «Hub» (Toolbox > Настройки) и сочетается с любым стилем акцента. Начиная с «Перфорированной панели» карточки имеют собственную форму: акцентный стиль тогда виден у заголовков страницы."
 
 #: functions/theme/tile_style.php
 msgid "Classic (icon, name and number on top, the tools below)"
@@ -1715,3 +1715,39 @@ msgstr "Элементы (как в периодической таблице: �
 #: functions/theme/tile_style.php
 msgid "Mosaic (the more tools, the larger the card)"
 msgstr "Мозаика (чем больше инструментов, тем крупнее карточка)"
+
+#: functions/theme/tile_style.php
+msgid "Pegboard (each area is a tool on a hook, with a label below)"
+msgstr "Перфорированная панель (каждый раздел — инструмент на крючке, под ним этикетка)"
+
+#: functions/theme/tile_style.php
+msgid "Departure board (one line of split flaps per area)"
+msgstr "Табло (по одной строке из перекидных пластин на раздел)"
+
+#: functions/theme/tile_style.php
+msgid "Floppy disk (the tools are written on the label)"
+msgstr "Дискета (инструменты написаны на этикетке)"
+
+#: functions/theme/tile_style.php
+msgid "Line map (each area is a line, each tool a station)"
+msgstr "Схема линий (каждый раздел — линия, каждый инструмент — станция)"
+
+#: functions/theme/tile_style.php
+msgid "Server rack (one unit per area, the more tools the more lights)"
+msgstr "Серверная стойка (по одному блоку на раздел, чем больше инструментов, тем больше огоньков)"
+
+#: functions/theme/tile_style.php
+msgid "Gauge (the pointer shows the number of tools)"
+msgstr "Прибор (стрелка показывает количество инструментов)"
+
+#: functions/theme/tile_style.php
+msgid "Binders (a shelf of folders, the more tools the wider the spine)"
+msgstr "Папки (полка с папками, чем больше инструментов, тем шире корешок)"
+
+#: functions/theme/tile_style.php
+msgid "Honeycomb (the cells fill up with the number of tools)"
+msgstr "Соты (ячейки заполняются по количеству инструментов)"
+
+#: functions/theme/tile_style.php
+msgid "Table of contents (from A to Z, without boxes)"
+msgstr "Оглавление (от А до Я, без рамок)"

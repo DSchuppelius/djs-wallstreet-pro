@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.59.1
+- **Version:** 3.60.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -41,7 +41,7 @@ composer stan    # phpstan.neon.dist (also runs in CI)
 - `src/css/plugins.css` – styles for plugin markup (unlayered on purpose), `compat.css` – Bootstrap 3 classes in stored content
 - `src/css/blocks.css` – WordPress blocks since 6.9 (accordion, details, tabs, math, icon, playlist) and the Button block (the theme's glossy button from glass.css) in the theme's look, unlayered like plugins.css because the core block and layout CSS is unlayered
 - `src/css/accent.css` – accent styles (Customizer: Theme style > Accent style): alternatives to the classic left edge and the line with bar and diamond; every rule starts with an `.accent-` class, the list of styles is in `functions/theme/accent_style.php`
-- `src/css/tiles.css` – tile styles (Customizer: Theme style > Tile style): how the cards of the toolbox and databox are built in the layout "Hub"; built to its own file (`assets/dist/tiles.css`), which only an overview with a tile style other than "Classic" links. Every rule contains `.tool-tiles`; the list of styles and what they calculate (mosaic sizes, symbols) is in `functions/theme/tile_style.php`
+- `src/css/tiles.css` – tile styles (Customizer: Theme style > Tile style): how the cards of the toolbox and databox are built in the layout "Hub"; built to its own file (`assets/dist/tiles.css`), which only an overview with a tile style other than "Classic" links. Every rule contains `.tool-tiles`; the list of styles and what they calculate (mosaic sizes, symbols, the figures of the styles with a shape of their own) is in `functions/theme/tile_style.php`
 - `theme.json` – what the block editor offers: the theme palette ("Theme: Primary" follows the Customizer link color, `functions/theme/theme_colors.php`), font sizes and spacing on the theme's scale, the shadows Glass and Tile, the outline style of the Button block and the flat buttons of other blocks (e.g. file download). WordPress's own presets are switched off; their classes are still printed for stored content. `tests/theme-json.test.mjs` checks it
 - `assets/js/theme.js` – navigation, sticky header, search, display settings, page fader, parallax, tabs
 - `assets/js/header-fit.js` – collapses what does not fit into its row: the header menu behind the menu button when it does not fit next to the logo (at 60 % of its width) and the tools, and the symbols of external services in the top bar behind one button (a pop-over with their names) when they do not fit next to the contact details; printed inline right after the header, before the first paint. `tools/nav-compact.mjs` (part of `build:css`) puts every rule of `@media (width >= 70rem)` under `html:not(.nav-compact)` and repeats the rules of `@media (width < 70rem)` for `html.nav-compact`, so the collapsed header uses the narrow-screen rules without a second copy in the sources

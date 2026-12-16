@@ -2652,7 +2652,10 @@
     /* Teile der Kachelstile (tile_style.php): tiles.css zeigt sie, auf Papier bleiben sie weg */
     .tool-hub__mark,
     .tool-area-card__symbol,
-    .tool-area-card__grip {
+    .tool-area-card__grip,
+    .tool-area-card__figure,
+    .tool-flaps,
+    .tool-board__head {
         display: none;
     }
 
