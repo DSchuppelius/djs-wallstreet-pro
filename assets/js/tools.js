@@ -465,6 +465,18 @@
         });
     }
 
+    /* Kachelstil "Schublade" (functions/theme/tile_style.php): Es ist immer nur eine offen. Klappt
+       dabei eine darueber zu, rueckt die gerade geoeffnete nach oben aus dem Bild - Browser mit
+       Scroll-Anker halten sie selbst, fuer die anderen holt sie das hier zurueck. */
+    function initToolDrawers() {
+        doc.querySelectorAll(".tool-area-card__drawer").forEach((drawer) => {
+            const head = drawer.querySelector("summary");
+            head?.addEventListener("click", () => {
+                drawer.addEventListener("toggle", () => drawer.open && head.scrollIntoView({ block: "nearest" }), { once: true });
+            });
+        });
+    }
+
     /* ------------------------------------------------------------------
      * 10d. Tabellen der Databox: ein Suchfeld fuer alle Tabellen der Seite, Sortieren per Klick
      *      auf eine Spalte (auf - ab - urspruengliche Reihenfolge) und Speichern als CSV.
@@ -754,6 +766,7 @@
         initToolFavorites();
         initToolHub();
         initCountNudge();
+        initToolDrawers();
         initTableTools();
         initToolApp();
     };

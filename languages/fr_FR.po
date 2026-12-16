@@ -1743,3 +1743,51 @@ msgstr "Réseaux sociaux"
 #: template-parts/global/header/topbar.php
 msgid "Contact and social networks"
 msgstr "Contact et réseaux sociaux"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Tile style"
+msgstr "Style des tuiles"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
+msgstr "Comment les cartes de la Toolbox et de la Databox sont construites. S’applique à la présentation « Hub » (Toolbox > Réglages) et se combine avec n’importe quel style d’accent."
+
+#: functions/theme/tile_style.php
+msgid "Classic (icon, name and number on top, the tools below)"
+msgstr "Classique (icône, nom et nombre en haut, les outils en dessous)"
+
+#: functions/theme/tile_style.php
+msgid "Stage (a large color field with the icon as a picture)"
+msgstr "Scène (un grand champ de couleur avec l’icône en image)"
+
+#: functions/theme/tile_style.php
+msgid "Index cards (cards with staggered tabs)"
+msgstr "Fichier (fiches à onglets décalés)"
+
+#: functions/theme/tile_style.php
+msgid "Button (the head is a theme button with an icon field)"
+msgstr "Bouton (l’en-tête est un bouton du thème avec un champ d’icône)"
+
+#: functions/theme/tile_style.php
+msgid "Pinout (each card is a chip, each tool has its own pin)"
+msgstr "Brochage (chaque carte est une puce, chaque outil a sa broche)"
+
+#: functions/theme/tile_style.php
+msgid "Directory (sub-areas as folders, tools as entries)"
+msgstr "Répertoire (sous-domaines en dossiers, outils en entrées)"
+
+#: functions/theme/tile_style.php
+msgid "Landscape (two wide cards per row, color field on the left)"
+msgstr "Paysage (deux cartes larges par ligne, champ de couleur à gauche)"
+
+#: functions/theme/tile_style.php
+msgid "Drawers (a tool cabinet, a click pulls a drawer open)"
+msgstr "Tiroirs (une armoire à outils, un clic ouvre un tiroir)"
+
+#: functions/theme/tile_style.php
+msgid "Elements (like the periodic table, the more tools the stronger the color)"
+msgstr "Éléments (comme le tableau périodique, plus il y a d’outils, plus la couleur est intense)"
+
+#: functions/theme/tile_style.php
+msgid "Mosaic (the more tools, the larger the card)"
+msgstr "Mosaïque (plus il y a d’outils, plus la carte est grande)"

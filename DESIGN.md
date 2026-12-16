@@ -142,6 +142,19 @@ Quelle: `functions/theme/accent_style.php` (Liste, Klassen, Namen), `accent.css`
 - Ein neuer Baustein mit Kopf oder Titel haengt sich an diese Regeln (Selektor in `accent.css` ergaenzen), statt eine eigene Kante oder Linie in Themefarbe mitzubringen.
 - Ein neuer Stil: Eintrag in `DJS_ACCENT_STYLES` mit Familie, Name in `djs_accent_style_labels()`, Block `.accent-<name>` in `accent.css`. Der Test `tests/accent-style.test.mjs` gleicht die drei ab.
 
+### Kachelstile
+
+Quelle: `functions/theme/tile_style.php` (Liste, Teile der Karte, Rechnungen, Namen), `tiles.css` (Aussehen), `template-parts/tool/overview.php` und `area-card.php` (Markup). Customizer: Theme-Stil > "Kachelstil".
+
+- Der Akzentstil verziert eine Karte, der Kachelstil ordnet ihren Inhalt. Er gilt fuer Toolbox und Databox in der Darstellung "Hub": fuer die Karten der Bereiche und fuer die der Tools darin. "Klassisch" ist die Vorgabe und der bisherige Aufbau; nur die anderen setzen Klassen (`.tool-tiles`, `.tool-tiles--<name>`). Beide Stile sind frei kombinierbar.
+- **Aufteilung:** `::before`, `::after`, `box-shadow` und `clip-path` der Bereichskarte und `::after` ihres Kopfs gehoeren dem Akzent. Ein Kachelstil zeichnet seine Flaechen am Kopf (`::before`), am Iconfeld oder als Hintergrund der Karte. Flaechen liegen auf `z-index: -2`, Muster und Zeichen des Akzents auf -1, Schrift auf 0; die Karte ist ein eigener Stapelkontext. Auf einem Farbfeld nimmt der Akzent `--on-field` statt der Themefarbe.
+- **Farbfelder** tragen immer weisse Schrift, in beiden Schemata: `--tool-field` (Verlauf) und `--field-shine`, aus `--link-color-field` gerechnet (4,5:1 mit jeder Themefarbe).
+- **Kartenflaeche:** `--tool-card-face`. Im Rahmen liegt die Karte auf Glas; hell ist sie dort getoent, sonst stuende Weiss auf Weiss. Ohne Rahmen liegt sie auf dem Grund der Seite und nimmt `--glass-panel`.
+- **Klickflaeche:** Was wie eine Taste aussieht, ist auch eine - der Link des Titels reicht dann ueber den ganzen Kopf, bei Karten ohne Liste ueber die ganze Karte. Das Ziel bleibt ein einziger Link.
+- **Karten der Tools** (`.tool-hub__cards > li`) bekommen kein `display`: Der Filter blendet sie mit `[hidden]` aus.
+- **Eigenes Stylesheet:** `assets/dist/tiles.css`, `media="screen"`, ausgegeben von `djs_tile_stylesheet()` vor der Uebersicht. Gedruckt wird immer der bisherige Aufbau, er muss also mit dem Markup jedes Stils funktionieren.
+- Ein neuer Stil: Eintrag in `DJS_TILE_STYLES` mit den Teilen, die er weglaesst, Name in `djs_tile_style_labels()`, Block `.tool-tiles--<name>` in `tiles.css`, falls noetig ein Zweig in `djs_tile_tool_markup()`. `tests/tile-style.test.mjs` und `tests/tile-style.test.php` gleichen sie ab. Danach alle Akzentstile darauf ansehen, hell und dunkel, mit und ohne Rahmen.
+
 ### Weitere Bausteine
 
 - **Datums-Plakette und Format-LED** an Beitraegen: `glass.css`, Abschnitt Beitraege.

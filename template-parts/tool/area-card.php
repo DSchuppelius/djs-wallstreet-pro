@@ -16,6 +16,8 @@
  * max (Anzahl des groessten Bereichs - fuer den Stapel im Akzentstil "Schichten").
  * Akzentstile mit eigenem Markup (Signatur statt Icon, Binaerzaehler, Schriftfeld, Sternbild ...):
  * djs_accent_card_markup(), mit eigener Klasse (Schichten): djs_accent_card_class().
+ * Kachelstil (tile_style.php), nur in der Uebersicht: tile (Name des Stils), cells (Felder im Mosaik),
+ * symbol (Kuerzel im Stil "Element"). Er bestimmt, welche Teile die Karte zeigt (djs_tile_parts()).
  */
 defined("ABSPATH") || exit;
 
@@ -52,32 +54,65 @@ $shown = array_slice($tools, 0, $limit);
 $accent = djs_accent_style();
 $facts  = ["name" => (string) $area["name"], "count" => $count, "index" => $index + 1, "total" => (int) ($args["total"] ?? 0), "max" => (int) ($args["max"] ?? 0),
     "label" => $kind === DJS_TOOL_KIND_DATA ? __("Tables", "djs-wallstreet-pro") : __("Tools", "djs-wallstreet-pro")];
-$glyph  = djs_accent_card_markup($accent, "icon", $facts); ?>
+$glyph  = djs_accent_card_markup($accent, "icon", $facts);
+$tile   = (string) ($args["tile"] ?? "");
+$cells  = max(1, (int) ($args["cells"] ?? 1));
+$part   = djs_tile_parts($tile, $cells);
+$symbol = $tile === "element" ? (string) ($args["symbol"] ?? "") : "";
+$rest   = $count - count($shown);
+// Schublade: Die Karte klappt auf, der Kopf ist ihr Griff - der Weg zum Bereich steht deshalb immer darin
+$drawer = $tile === "drawer";
+$class  = "tool-area-card" . (!empty($args["subs"]) ? " tool-area-card--hub" : "") . ($cells > 1 ? " tool-area-card--x" . $cells : "") . djs_accent_card_class($accent, $facts);
+$css    = "--i: " . $index % 8 . ($tile === "element" ? "; --share: " . djs_tile_share($count, $facts["max"]) . "%" : "");
+$title  = esc_html($area["name"]);
+if ($tile === "tree" && ($path = djs_tile_path((string) $area["name"])) !== "") {
+    $title = '<span aria-hidden="true">' . esc_html($path) . '</span><span class="screen-reader-text">' . $title . "</span>";
+} ?>
 
-<article class="tool-area-card<?php echo !empty($args["subs"]) ? " tool-area-card--hub" : ""; echo esc_attr(djs_accent_card_class($accent, $facts)); ?> surface-card reveal" style="--i: <?php echo $index % 8; ?>">
-    <header class="tool-area-card__head">
+<article class="<?php echo esc_attr($class); ?> surface-card reveal" style="<?php echo esc_attr($css); ?>"<?php echo djs_tile_scheme($tile); ?>>
+    <?php if ($drawer) { ?><details class="tool-area-card__drawer" name="tool-drawers"<?php echo $index === 0 ? " open" : ""; ?>><?php } ?>
+    <<?php echo $drawer ? "summary" : "header"; ?> class="tool-area-card__head">
         <span class="tool-area-card__icon" aria-hidden="true"><?php if ($glyph !== "") { echo $glyph; /* SVG aus festen Teilen */ } else { ?><span class="material-icons"><?php echo esc_html($icon); ?></span><?php } ?></span>
-        <h3 class="tool-area-card__title"><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($area["name"]); ?></a></h3>
-        <span class="tool-box__count"><?php echo (int) $count; ?></span>
-    </header>
+        <h3 class="tool-area-card__title"><?php if ($drawer) { echo $title; } else { ?><a href="<?php echo esc_url($url); ?>"><?php echo $title; // oben maskiert ?></a><?php } ?></h3>
+        <span class="tool-box__count"><?php echo (int) $count . djs_tile_unit_markup($tile, $count, $kind); ?></span>
+        <?php if ($symbol !== "") { ?><b class="tool-area-card__symbol" aria-hidden="true"><?php echo esc_html($symbol); ?></b><?php } ?>
+        <?php if ($drawer) { ?><span class="tool-area-card__grip" aria-hidden="true"></span><?php } ?>
+    </<?php echo $drawer ? "summary" : "header"; ?>>
     <?php echo djs_accent_card_markup($accent, "head", $facts); // Texte darin sind maskiert ?>
-    <?php if (($area["desc"] ?? "") !== "") { ?>
+    <?php if ($part["desc"] && ($area["desc"] ?? "") !== "") { ?>
         <p class="tool-area-card__desc"><?php echo esc_html($area["desc"]); ?></p>
     <?php } ?>
-    <?php if ($subs) { ?>
+    <?php if ($part["subs"] && $subs) { ?>
         <p class="tool-area-card__subs"><?php echo esc_html(implode(" · ", array_slice($subs, 0, 4)) . (count($subs) > 4 ? " …" : "")); ?></p>
     <?php } ?>
-    <ul class="tool-area-card__list">
-        <?php foreach ($shown as $tool) { ?>
-            <li><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a><?php
-                // Uebersicht "hub": darunter eine Zeile aus dem Kurztext des Tools (der ganze Text steht im title des Links)
-                if (!empty($args["subs"]) && $tool["text"] !== "") { ?><span class="tool-area-card__text"><?php echo esc_html($tool["text"]); ?></span><?php } ?></li>
-        <?php } ?>
-    </ul>
-    <?php if ($count > count($shown)) { ?>
+    <?php if ($part["list"]) { ?>
+        <ul class="tool-area-card__list">
+            <?php if ($tile === "tree") { // Unterbereiche als Ordner ueber den Tools
+                foreach (array_slice($subs, 0, 3) as $sub) { ?>
+                    <li class="tool-area-card__folder"><span class="material-icons" aria-hidden="true">folder</span><?php echo esc_html($sub); ?></li>
+                <?php }
+            }
+            foreach ($shown as $tool) { ?>
+                <li><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a><?php
+                    // Uebersicht "hub": darunter eine Zeile aus dem Kurztext des Tools (der ganze Text steht im title des Links)
+                    if ($part["text"] && !empty($args["subs"]) && $tool["text"] !== "") { ?><span class="tool-area-card__text"><?php echo esc_html($tool["text"]); ?></span><?php } ?></li>
+            <?php }
+            if ($tile === "tree" && $rest > 0) { ?>
+                <li><a class="tool-area-card__rest" href="<?php echo esc_url($url); ?>"><?php
+                    $more = $kind === DJS_TOOL_KIND_DATA
+                        /* translators: %s: number of further tables of an area */
+                        ? _n("%s more table", "%s more tables", $rest, "djs-wallstreet-pro")
+                        /* translators: %s: number of further tools of an area */
+                        : _n("%s more tool", "%s more tools", $rest, "djs-wallstreet-pro");
+                    echo esc_html(sprintf($more, number_format_i18n($rest))); ?></a></li>
+            <?php } ?>
+        </ul>
+    <?php } ?>
+    <?php if ($part["more"] && ($rest > 0 || $drawer)) { ?>
         <a class="tool-area-card__more" href="<?php echo esc_url($url); ?>"><?php
             /* translators: %s: name of a tool area, e.g. "Netzwerk" */
             echo esc_html(sprintf(__("All in %s", "djs-wallstreet-pro"), $area["name"])); ?><span class="material-icons" aria-hidden="true">arrow_forward</span></a>
     <?php } ?>
     <?php echo djs_accent_card_markup($accent, "foot", $facts); // Texte darin sind maskiert ?>
+    <?php if ($drawer) { ?></details><?php } ?>
 </article>

@@ -21,6 +21,7 @@
  *   accent.css      Akzentstile (Customizer) - loesen Kanten links und Trennlinie mit Balken und Raute ab
  *   compat.css      Alt-Klassen aus gespeichertem Content (Bootstrap 3)
  *   print.css       Druckansicht - eigene Datei (assets/dist/print.css), hier nicht importiert
+ *   tiles.css       Kachelstile der Toolbox (Customizer) - eigene Datei (assets/dist/tiles.css), hier nicht importiert
  */
 
 @import "tailwindcss" source(none);

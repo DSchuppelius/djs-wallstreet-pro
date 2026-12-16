@@ -1740,3 +1740,51 @@ msgstr "Sociale netwerken"
 #: template-parts/global/header/topbar.php
 msgid "Contact and social networks"
 msgstr "Contact en sociale netwerken"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Tile style"
+msgstr "Tegelstijl"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
+msgstr "Hoe de kaarten van Toolbox en Databox zijn opgebouwd. Geldt voor de weergave ‘Hub’ (Toolbox > Instellingen) en is met elke accentstijl te combineren."
+
+#: functions/theme/tile_style.php
+msgid "Classic (icon, name and number on top, the tools below)"
+msgstr "Klassiek (boven icoon, naam en aantal, daaronder de tools)"
+
+#: functions/theme/tile_style.php
+msgid "Stage (a large color field with the icon as a picture)"
+msgstr "Podium (een groot kleurvlak met het icoon als afbeelding)"
+
+#: functions/theme/tile_style.php
+msgid "Index cards (cards with staggered tabs)"
+msgstr "Kaartenbak (kaarten met verspringende tabs)"
+
+#: functions/theme/tile_style.php
+msgid "Button (the head is a theme button with an icon field)"
+msgstr "Knop (de kop is een knop van het thema met icoonvlak)"
+
+#: functions/theme/tile_style.php
+msgid "Pinout (each card is a chip, each tool has its own pin)"
+msgstr "Pinbezetting (elke kaart is een chip, elke tool heeft zijn eigen pin)"
+
+#: functions/theme/tile_style.php
+msgid "Directory (sub-areas as folders, tools as entries)"
+msgstr "Map (deelgebieden als mappen, tools als items)"
+
+#: functions/theme/tile_style.php
+msgid "Landscape (two wide cards per row, color field on the left)"
+msgstr "Liggend (twee brede kaarten per rij, kleurvlak links)"
+
+#: functions/theme/tile_style.php
+msgid "Drawers (a tool cabinet, a click pulls a drawer open)"
+msgstr "Laden (een gereedschapskast, een klik trekt een lade open)"
+
+#: functions/theme/tile_style.php
+msgid "Elements (like the periodic table, the more tools the stronger the color)"
+msgstr "Elementen (zoals het periodiek systeem, hoe meer tools, hoe krachtiger de kleur)"
+
+#: functions/theme/tile_style.php
+msgid "Mosaic (the more tools, the larger the card)"
+msgstr "Mozaïek (hoe meer tools, hoe groter de kaart)"

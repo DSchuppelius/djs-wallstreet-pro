@@ -89,6 +89,7 @@ $djs_dateien = [
     'theme/theme_functions',
     'theme/theme_colors',
     'theme/accent_style',
+    'theme/tile_style',
     'theme/frame',
     'theme/color_schemes',
     'theme/layout',
