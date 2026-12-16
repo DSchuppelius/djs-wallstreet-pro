@@ -15,7 +15,8 @@
  *   - djs_theme_surface_color(): Themefarbe als Flaeche erreicht 4,5:1 (auch unter dem Glanz), behaelt
  *     den Farbton und wird nicht dunkler (bzw. heller) als noetig.
  *   - djs_theme_text_color(): Themefarbe als Text erreicht 4,5:1 auf der unguenstigsten hellen bzw.
- *     dunklen Flaeche, und diese Flaechen passen zu den Glas-Tokens in tokens.css.
+ *     dunklen Flaeche (auch auf einer Kachel darauf), und diese Flaechen passen zu den Glas-Tokens
+ *     in tokens.css.
  *   - Feste Farben in tokens.css (--action-*) haben die Flaechen, die djs_theme_surface_color() rechnet,
  *     und keine Regel setzt --color-primary lokal ohne die Flaechen (sie sind am :root aufgeloest).
  */
@@ -162,7 +163,7 @@ check("Flaeche, die schon reicht, bleibt", djs_theme_surface_color("#1c1d22") ==
 
 // Themefarbe als Text: 4,5:1 auf dem unguenstigsten Grund, nicht weiter gemischt als noetig
 foreach (["#00c2a9", "#2793ff", "#ffc400", "#c1c1c1", "#e91e63", "#7fff00", "#1c1d22", "#ffffff"] as $color) {
-    foreach (["hell" => DJS_THEME_LIGHT_GROUND, "dunkel" => DJS_THEME_DARK_GROUND] as $schema => $ground) {
+    foreach (["hell" => DJS_THEME_LIGHT_GROUND, "dunkel" => DJS_THEME_DARK_GROUND, "dunkle Kachel" => DJS_THEME_DARK_TILE] as $schema => $ground) {
         $text = djs_theme_text_color($color, $ground);
         check("Textfarbe $color ($schema) erreicht 4,5:1", djs_theme_contrast($text, $ground) >= 4.5, "$text: " . round(djs_theme_contrast($text, $ground), 2) . ":1");
         if ($text !== $color) {
@@ -195,6 +196,23 @@ if ($hell && $dunkel) {
     $deckend      = vsprintf("#%02x%02x%02x", array_slice($dunkel, 0, 3));
     check("DJS_THEME_LIGHT_GROUND = --glass-tile hell ueber Schwarz", DJS_THEME_LIGHT_GROUND === $ueberSchwarz, "steht " . DJS_THEME_LIGHT_GROUND . ", aus tokens.css $ueberSchwarz");
     check("DJS_THEME_DARK_GROUND = --glass-panel dunkel deckend", DJS_THEME_DARK_GROUND === $deckend, "steht " . DJS_THEME_DARK_GROUND . ", aus tokens.css $deckend");
+
+    // Kachel ueber der deckenden Inhaltsflaeche; mit weniger Transparenz (eigene Werte) nicht heller
+    $kacheln = array_map(static fn(array $k): string => vsprintf("#%02x%02x%02x", array_map(static fn($c, $d) => (int) round($c * $k[3] + $d * (1 - $k[3])), array_slice($k, 0, 3), array_slice($dunkel, 0, 3))), array_values(array_filter(
+        array_map(static fn(string $wert): array => array_map("floatval", preg_split('/[\s\/]+/', $wert)), preg_match_all('/--glass-tile:\s*rgb\(([^)]+)\)/', $tokens, $m) ? $m[1] : []),
+        static fn(array $k): bool => $k[0] < 128
+    )));
+    check("tokens.css: dunkle --glass-tile gefunden", count($kacheln) >= 2, implode(", ", $kacheln));
+    check("DJS_THEME_DARK_TILE = --glass-tile dunkel ueber der Inhaltsflaeche", ($kacheln[0] ?? "") === DJS_THEME_DARK_TILE, "steht " . DJS_THEME_DARK_TILE . ", aus tokens.css " . ($kacheln[0] ?? "-"));
+    foreach ($kacheln as $kachel) {
+        check("dunkle Kachel $kachel ist nicht heller als DJS_THEME_DARK_TILE", djs_theme_luminance($kachel) <= djs_theme_luminance(DJS_THEME_DARK_TILE) + 0.0001);
+    }
+}
+
+// Kacheln der Toolbox auf der Inhaltsflaeche tragen Links: Sie nehmen die Textfarbe fuer Kacheln
+$sections = file_get_contents("$css/sections.css");
+foreach ([".tool-box__group", ".entry-content .tool-favs__list li"] as $selektor) {
+    check("$selektor nimmt --primary-text-on-tile", preg_match('/^\s*' . preg_quote($selektor, "/") . '\s*\{[^}]*background:\s*var\(--glass-tile\);[^}]*--primary-text:\s*var\(--primary-text-on-tile\)/m', $sections) === 1);
 }
 
 // Feste Farben in tokens.css: Flaechen wie gerechnet

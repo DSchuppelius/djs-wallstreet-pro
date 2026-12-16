@@ -74,11 +74,14 @@ const DJS_THEME_SHINE = 0.15;
  * Dunkelste helle Flaeche, auf der im hellen Schema Text in Themefarbe steht: die Kachel
  * (--glass-tile, rgb(250 250 250 / 0.9)) ueber einem schwarzen Hintergrundbild.
  * Hellste dunkle Flaeche im dunklen Schema: die Inhaltsflaeche (--glass-panel, rgb(80 82 90))
- * deckend - ueber einem dunklen Bild wird sie nur dunkler. tests/theme-colors.test.php rechnet
- * beide aus tokens.css nach.
+ * deckend - ueber einem dunklen Bild wird sie nur dunkler. Auf ihr liegen teils noch Kacheln
+ * (--glass-tile, rgb(100 100 100 / 0.4)), die heller sind: DJS_THEME_DARK_TILE, nur fuer Text darauf,
+ * sonst wuerden alle Links im dunklen Schema blasser. tests/theme-colors.test.php rechnet die
+ * Werte aus tokens.css nach.
  */
 const DJS_THEME_LIGHT_GROUND = '#e1e1e1';
 const DJS_THEME_DARK_GROUND  = '#50525a';
+const DJS_THEME_DARK_TILE    = '#58595e';
 
 /**
  * $hex im selben Farbton so weit zu Schwarz hin gemischt (wenn $against hell ist, sonst zu Weiss
@@ -127,7 +130,8 @@ function djs_theme_surface_color( string $hex, string $text = '#ffffff', float $
 
 /**
  * Themefarbe als Text auf $ground (--primary-text-on-light, --primary-text-on-dark): 4,5:1 auf der
- * unguenstigsten Flaeche des Schemas, DJS_THEME_LIGHT_GROUND bzw. DJS_THEME_DARK_GROUND.
+ * unguenstigsten Flaeche des Schemas, DJS_THEME_LIGHT_GROUND bzw. DJS_THEME_DARK_GROUND; auf einer
+ * Kachel ueber der dunklen Inhaltsflaeche (--primary-text-on-tile) DJS_THEME_DARK_TILE.
  */
 function djs_theme_text_color( string $hex, string $ground ): string {
     return djs_theme_readable_color( $hex, $ground );

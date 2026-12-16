@@ -15,10 +15,13 @@
        selben Farbton so weit abgedunkelt bzw. aufgehellt, dass sie auf der unguenstigsten hellen bzw.
        dunklen Flaeche 4,5:1 erreicht (djs_theme_text_color() in theme_colors.php); die Skin-Farbe
        selbst kommt auf den Glasflaechen oft nur auf 2 bis 3:1. --primary-text-on-dark/-on-light
-       fuer einen Grund, der unabhaengig vom Schema dunkel bzw. hell ist (Footer, Palette). */
+       fuer einen Grund, der unabhaengig vom Schema dunkel bzw. hell ist (Footer, Palette).
+       --primary-text-on-tile fuer Kacheln (--glass-tile) auf einer Inhaltsflaeche: Im dunklen Schema
+       sind sie heller als sie. So eine Kachel setzt --primary-text auf diesen Wert. */
     --primary-text-on-dark: var(--link-color-text-dark, var(--color-primary));
     --primary-text-on-light: var(--link-color-text-light, var(--color-primary));
     --primary-text: var(--primary-text-on-dark);
+    --primary-text-on-tile: var(--link-color-text-tile, var(--primary-text-on-dark));
     /* Themefarbe als FLAECHE unter Schrift oder Symbol in --color-primary-content: so weit
        abgedunkelt, dass sie 4,5:1 erreicht (djs_theme_surface_color() in theme_colors.php).
        --primary-surface-shine fuer Flaechen mit Glanzkante (obere Haelfte 15 % Weiss): dort
@@ -212,6 +215,7 @@
     --section-edge: rgb(0 0 0 / 0.22);
     --text-outline: 1px 1px 1px rgb(255 255 255 / 0.6), 1px -1px 1px rgb(255 255 255 / 0.6), -1px 1px 1px rgb(255 255 255 / 0.6), -1px -1px 1px rgb(255 255 255 / 0.6);
     --primary-text: var(--primary-text-on-light);
+    --primary-text-on-tile: var(--primary-text-on-light);
     /* Brotkruemel: dunkle Schrift, Trenner und aktuelle Seite in Themefarbe. Bisher (light.css)
        weiss mit grauer Kontur auf 70 % Weiss, rund 1,4:1; die Leiste deckt jetzt wie die Kacheln. */
     --crumb-bg: rgb(255 255 255 / 0.9);
@@ -257,6 +261,7 @@
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
         --primary-text: var(--primary-text-on-dark);
+        --primary-text-on-tile: var(--link-color-text-tile, var(--primary-text-on-dark));
         --surface-alpha: 90%;
         --page-bg-image: var(--page-bg-image-dark, none);
         --page-bg-color: var(--page-bg-color-dark, var(--color-base-200));
@@ -358,7 +363,7 @@
         --glass-panel: rgb(80 82 90 / 0.97);
         --glass-panel-alt: rgb(70 72 80 / 0.97);
         --glass-panel-deep: rgb(60 62 70 / 0.97);
-        --glass-tile: rgb(92 94 102 / 0.95);
+        --glass-tile: rgb(88 89 94 / 0.95);
         --glass-tile-hover: rgb(104 106 114 / 0.98);
         --glass-band: rgb(55 57 65 / 0.94);
     }
@@ -390,7 +395,7 @@
         --glass-panel: rgb(80 82 90 / 0.97);
         --glass-panel-alt: rgb(70 72 80 / 0.97);
         --glass-panel-deep: rgb(60 62 70 / 0.97);
-        --glass-tile: rgb(92 94 102 / 0.95);
+        --glass-tile: rgb(88 89 94 / 0.95);
         --glass-tile-hover: rgb(104 106 114 / 0.98);
         --glass-band: rgb(55 57 65 / 0.94);
     }
