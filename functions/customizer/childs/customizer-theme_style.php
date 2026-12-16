@@ -97,6 +97,14 @@ class theme_style_customizer extends DJS_Theme_Customizer {
             "choices" => djs_accent_style_labels(),
         ], ["sanitize_callback" => static fn($value) => isset(DJS_ACCENT_STYLES[(string) $value]) ? (string) $value : (string) array_key_first(DJS_ACCENT_STYLES)]);
 
+        $this->option($wp_customize, "tile_style", [
+            "label" => esc_html__("Tile style", "djs-wallstreet-pro"),
+            "description" => esc_html__("How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style.", "djs-wallstreet-pro"),
+            "section" => "theme_style",
+            "type" => "select",
+            "choices" => djs_tile_style_labels(),
+        ], ["sanitize_callback" => static fn($value) => isset(DJS_TILE_STYLES[(string) $value]) ? (string) $value : (string) array_key_first(DJS_TILE_STYLES)]);
+
         $this->option($wp_customize, "font_size_controls_enabled", [
             "label" => esc_html__("Show font size controls in the header", "djs-wallstreet-pro"),
             "section" => "theme_style",

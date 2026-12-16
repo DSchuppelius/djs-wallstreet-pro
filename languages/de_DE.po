@@ -3518,3 +3518,75 @@ msgstr "Wie eingestellt"
 #: template-parts/global/social-media.php
 msgid "Social networks"
 msgstr "Soziale Netzwerke"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Tile style"
+msgstr "Kachelstil"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
+msgstr "Wie die Karten von Toolbox und Databox aufgebaut sind. Gilt für die Darstellung „Hub“ (Toolbox > Einstellungen) und lässt sich mit jedem Akzentstil kombinieren."
+
+#: functions/theme/tile_style.php
+msgid "Classic (icon, name and number on top, the tools below)"
+msgstr "Klassisch (oben Icon, Name und Anzahl, darunter die Tools)"
+
+#: functions/theme/tile_style.php
+msgid "Stage (a large color field with the icon as a picture)"
+msgstr "Bühne (großes Farbfeld mit dem Icon als Bild)"
+
+#: functions/theme/tile_style.php
+msgid "Index cards (cards with staggered tabs)"
+msgstr "Register (Karteikarten mit versetzten Reitern)"
+
+#: functions/theme/tile_style.php
+msgid "Button (the head is a theme button with an icon field)"
+msgstr "Taste (der Kopf ist eine Taste des Themes mit Iconfeld)"
+
+#: functions/theme/tile_style.php
+msgid "Pinout (each card is a chip, each tool has its own pin)"
+msgstr "Pinbelegung (jede Karte ist ein Chip, jedes Tool hat seinen Pin)"
+
+#: functions/theme/tile_style.php
+msgid "Directory (sub-areas as folders, tools as entries)"
+msgstr "Verzeichnis (Unterbereiche als Ordner, Tools als Einträge)"
+
+#: functions/theme/tile_style.php
+msgid "Landscape (two wide cards per row, color field on the left)"
+msgstr "Quer (zwei breite Karten je Zeile, links ein Farbfeld)"
+
+#: functions/theme/tile_style.php
+msgid "Drawers (a tool cabinet, a click pulls a drawer open)"
+msgstr "Schublade (ein Werkzeugschrank, ein Klick zieht eine Schublade auf)"
+
+#: functions/theme/tile_style.php
+msgid "Elements (like the periodic table, the more tools the stronger the color)"
+msgstr "Element (wie im Periodensystem, je mehr Tools, desto kräftiger die Farbe)"
+
+#: functions/theme/tile_style.php
+msgid "Mosaic (the more tools, the larger the card)"
+msgstr "Mosaik (je mehr Tools, desto größer die Karte)"
+
+#: functions/theme/tile_style.php
+msgid "Tool"
+msgstr "Tool"
+
+#: functions/theme/tile_style.php
+msgid "Table"
+msgstr "Tabelle"
+
+#. translators: %s: number of further tables of an area
+#: template-parts/tool/area-card.php
+#, php-format
+msgid "%s more table"
+msgid_plural "%s more tables"
+msgstr[0] "%s weitere Tabelle"
+msgstr[1] "%s weitere Tabellen"
+
+#. translators: %s: number of further tools of an area
+#: template-parts/tool/area-card.php
+#, php-format
+msgid "%s more tool"
+msgid_plural "%s more tools"
+msgstr[0] "%s weiteres Tool"
+msgstr[1] "%s weitere Tools"

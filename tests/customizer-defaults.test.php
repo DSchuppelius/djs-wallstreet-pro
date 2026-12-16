@@ -117,6 +117,7 @@ require $wurzel . "/functions/theme/social_networks.php";
 require $wurzel . "/theme_setup_data.php";
 require $wurzel . "/functions/scripts/custom_style.php";
 require $wurzel . "/functions/theme/accent_style.php";
+require $wurzel . "/functions/theme/tile_style.php";
 require $wurzel . "/functions/theme/color_schemes.php";
 preg_match_all("~'(customizer/[a-z0-9_/-]+)'~", file_get_contents($wurzel . "/functions.php"), $treffer);
 check("functions.php nennt die Customizer-Dateien", count($treffer[1]) > 5, implode(", ", $treffer[1]));

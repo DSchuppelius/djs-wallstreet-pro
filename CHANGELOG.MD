@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.59.0:
+
+1. Kachelstile fuer Toolbox und Databox (Customizer: Theme-Stil > "Kachelstil", unter dem Akzentstil): neun neue Aufbauten fuer die Karten der Darstellung "Hub" - Buehne (grosses Farbfeld, das Icon als Bild), Register (Karteikarten mit versetzten Reitern), Taste (der Kopf ist eine Taste des Themes), Pinbelegung (jede Karte ein Chip, jedes Tool ein Pin), Verzeichnis (Unterbereiche als Ordner), Quer (zwei breite Karten je Zeile), Schublade (Werkzeugschrank, ein Klick zieht eine auf), Element (wie im Periodensystem, mehr Tools = kraeftigere Farbe) und Mosaik (mehr Tools = groessere Karte). Vorgabe ist "Klassisch", der bisherige Aufbau. Jeder Stil gibt auch den Karten der Tools im Bereich ein passendes Aussehen und laesst sich mit jedem der 24 Akzentstile kombinieren
+2. Schrift auf Farbfeldern ist immer weiss und erreicht mit jeder Themefarbe 4,5:1, auch mit Gelb oder Weiss (neue Variable --link-color-field). Bei Buehne, Register, Taste und Verzeichnis ist der ganze Kopf der Link zum Bereich, bei Element und den kleinen Karten des Mosaiks die ganze Karte
+3. Die Stile stehen in einem eigenen Stylesheet (assets/dist/tiles.css), das nur eine Uebersicht mit gewaehltem Stil laedt; alle anderen Seiten laden nichts mehr als bisher. Gedruckt wird immer der bisherige Aufbau, bei "Schublade" mit allen Schubladen offen
+4. Behoben: Im hellen Schema mit Rahmen standen die Karten der Bereiche weiss auf weiss, ihre Icons auf einem blassen Feld. Die Karten sind jetzt leicht getoent, die Iconfelder dunkel wie im dunklen Schema
+5. Druck: Karten, die nur aus ihrer Ueberschrift bestehen, schieben nicht mehr das ganze Raster auf die naechste Seite
+6. Uebersetzungen: die Namen der Stile in allen zwoelf Sprachen
+7. tests/tile-style.test.mjs und tests/tile-style.test.php: Stile in PHP, CSS und Customizer stimmen ueberein, der Akzent behaelt seine Pseudo-Elemente, das Raster des Mosaiks geht bei jeder Anzahl von Bereichen auf, Kuerzel sind eindeutig, Werte sind maskiert
+
 #### Version 3.58.0:
 
 1. Die Symbole der externen Dienste in der Topbar (Social Media, RSS, Musik und andere) klappen ein, wenn sie nicht neben die Kontaktdaten in eine Zeile passen. Bisher brachen sie in eine zweite Zeile um, die Topbar wurde doppelt so hoch, und Telefon und E-Mail rutschten untereinander (auf daniel-schuppelius.de mit acht Diensten auf dem Handy und um 768 px). Jetzt steht dort ein Knopf im selben Kaestchen, der die Dienste als Pop-over zeigt, je Zeile Symbol und Name; er schliesst wie Suche und Sprachwahl per Klick daneben oder Escape. Passen sie, sieht die Topbar aus wie bisher

@@ -1732,3 +1732,51 @@ msgstr "Sociala nätverk"
 #: template-parts/global/header/topbar.php
 msgid "Contact and social networks"
 msgstr "Kontakt och sociala nätverk"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Tile style"
+msgstr "Rutstil"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
+msgstr "Hur korten i Toolbox och Databox är uppbyggda. Gäller visningen ”Hub” (Toolbox > Inställningar) och kan kombineras med alla accentstilar."
+
+#: functions/theme/tile_style.php
+msgid "Classic (icon, name and number on top, the tools below)"
+msgstr "Klassisk (ikon, namn och antal överst, verktygen nedanför)"
+
+#: functions/theme/tile_style.php
+msgid "Stage (a large color field with the icon as a picture)"
+msgstr "Scen (ett stort färgfält med ikonen som bild)"
+
+#: functions/theme/tile_style.php
+msgid "Index cards (cards with staggered tabs)"
+msgstr "Kortregister (kort med förskjutna flikar)"
+
+#: functions/theme/tile_style.php
+msgid "Button (the head is a theme button with an icon field)"
+msgstr "Knapp (huvudet är en av temats knappar med ikonfält)"
+
+#: functions/theme/tile_style.php
+msgid "Pinout (each card is a chip, each tool has its own pin)"
+msgstr "Stiftkonfiguration (varje kort är ett chip, varje verktyg har sitt eget stift)"
+
+#: functions/theme/tile_style.php
+msgid "Directory (sub-areas as folders, tools as entries)"
+msgstr "Katalog (underområden som mappar, verktyg som poster)"
+
+#: functions/theme/tile_style.php
+msgid "Landscape (two wide cards per row, color field on the left)"
+msgstr "Liggande (två breda kort per rad, färgfält till vänster)"
+
+#: functions/theme/tile_style.php
+msgid "Drawers (a tool cabinet, a click pulls a drawer open)"
+msgstr "Lådor (ett verktygsskåp, ett klick drar ut en låda)"
+
+#: functions/theme/tile_style.php
+msgid "Elements (like the periodic table, the more tools the stronger the color)"
+msgstr "Grundämnen (som det periodiska systemet, ju fler verktyg, desto kraftigare färg)"
+
+#: functions/theme/tile_style.php
+msgid "Mosaic (the more tools, the larger the card)"
+msgstr "Mosaik (ju fler verktyg, desto större kort)"

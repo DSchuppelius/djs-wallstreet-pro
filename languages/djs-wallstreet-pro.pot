@@ -2692,3 +2692,75 @@ msgstr ""
 #: template-parts/global/social-media.php
 msgid "Social networks"
 msgstr ""
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Tile style"
+msgstr ""
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
+msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Classic (icon, name and number on top, the tools below)"
+msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Stage (a large color field with the icon as a picture)"
+msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Index cards (cards with staggered tabs)"
+msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Button (the head is a theme button with an icon field)"
+msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Pinout (each card is a chip, each tool has its own pin)"
+msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Directory (sub-areas as folders, tools as entries)"
+msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Landscape (two wide cards per row, color field on the left)"
+msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Drawers (a tool cabinet, a click pulls a drawer open)"
+msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Elements (like the periodic table, the more tools the stronger the color)"
+msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Mosaic (the more tools, the larger the card)"
+msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Tool"
+msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Table"
+msgstr ""
+
+#. translators: %s: number of further tables of an area
+#: template-parts/tool/area-card.php
+#, php-format
+msgid "%s more table"
+msgid_plural "%s more tables"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of further tools of an area
+#: template-parts/tool/area-card.php
+#, php-format
+msgid "%s more tool"
+msgid_plural "%s more tools"
+msgstr[0] ""
+msgstr[1] ""

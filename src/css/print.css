@@ -739,6 +739,13 @@
         break-after: avoid;
     }
 
+    /* Bereichskarten, die nur aus ihrem Kopf bestehen (Kachelstile "Element" und "Mosaik"): Auf die
+       Ueberschrift folgt nichts, was sie halten muesste. Sonst hinge Karte an Karte, und das ganze
+       Raster rueckte auf die naechste Seite. */
+    .tool-area-card:not(:has(.tool-area-card__list, .tool-area-card__subs, .tool-area-card__desc)) .tool-area-card__title {
+        break-after: auto !important;
+    }
+
     .tool-box__list {
         columns: 3;
         column-gap: 1.25rem;

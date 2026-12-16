@@ -146,6 +146,14 @@
     --tool-tab-idle: rgb(0 0 0 / 0.3);
     --tool-tab-open: rgb(0 0 0 / 0.55);
     --tool-group-fill: rgb(0 0 0 / 0.12);
+    /* Toolbox: Grund der Farbfelder hinter den Icons - dunkel in beiden Schemata, das Zeichen darauf
+       ist weiss. --tool-field ist das Feld der Kachelstile (tiles.css) und traegt auch Schrift:
+       --field-shine haelt mit Weiss 4,5:1 (djs_theme_surface_color()), der Rest des Verlaufs ist dunkler. */
+    --field-ground: #141519;
+    --field-shine: var(--link-color-field, var(--primary-surface));
+    --tool-field: radial-gradient(120% 120% at 15% 0%, var(--field-shine), transparent 72%), color-mix(in oklab, var(--field-shine) 35%, var(--field-ground));
+    /* Flaeche der Karten eines Bereichs: im hellen Schema getoent - sie liegen auf weissem Glas */
+    --tool-card-face: var(--glass-panel);
     --bigborder: 16px;
     --radius-panel: var(--border-verysmallbase, 5px);
 
@@ -243,6 +251,7 @@
     --tool-tab-idle: rgb(0 0 0 / 0.05);
     --tool-tab-open: rgb(0 0 0 / 0.1);
     --tool-group-fill: rgb(0 0 0 / 0.03);
+    --tool-card-face: rgb(240 244 249 / 0.95);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -317,6 +326,7 @@
         --tool-tab-idle: rgb(0 0 0 / 0.3);
         --tool-tab-open: rgb(0 0 0 / 0.55);
         --tool-group-fill: rgb(0 0 0 / 0.12);
+        --tool-card-face: var(--glass-panel);
     }
 }
 

@@ -75,6 +75,8 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
             // Als Flaeche unter Schrift in --link-color-contrast: 4,5:1, flach und unter der Glanzkante
             '--link-color-surface'              => djs_theme_surface_color($link, $contrast),
             '--link-color-surface-shine'        => djs_theme_surface_color($link, $contrast, 4.5, DJS_THEME_SHINE),
+            // Farbfelder der Toolbox: darauf steht immer Weiss, auch bei einer hellen Themefarbe (tokens.css, --field-shine)
+            '--link-color-field'                => djs_theme_surface_color($link),
             // Als Text: 4,5:1 auf der unguenstigsten hellen bzw. dunklen Flaeche
             '--link-color-text-light'           => djs_theme_text_color($link, DJS_THEME_LIGHT_GROUND),
             '--link-color-text-dark'            => djs_theme_text_color($link, DJS_THEME_DARK_GROUND),

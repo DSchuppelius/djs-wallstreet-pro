@@ -19,7 +19,8 @@
  *          hub   = Startansicht mit Suche ueber den ganzen Katalog (tools.js, initToolHub), den Listen
  *                  "Beliebt", "Gemerkt" und "Zuletzt benutzt" und je Bereich einer Karte; die Tools
  *                  selbst stehen erst in der Ansicht eines Bereichs (focus), dort als dichte Karten
- *                  je Unterbereich, mit den Unterbereichen als Filter
+ *                  je Unterbereich, mit den Unterbereichen als Filter. Wie ihre Karten aufgebaut
+ *                  sind, bestimmt der Kachelstil (Customizer, functions/theme/tile_style.php)
  *          Gibt es nur einen Bereich, gilt immer "hub" (djs_tool_overview_style), und die Startansicht
  *          zeigt gleich die Ansicht dieses Bereichs - ohne "Alle zeigen", mit Titel und Adresse der
  *          ganzen Uebersicht
@@ -193,8 +194,44 @@ if ($style === "hub") {
     // Das Suchfeld durchsucht den ganzen Katalog - sein Platzhalter nennt, wie viele Tools das sind
     $all     = count(djs_tools_of_kind($catalog, $kind));
     /* translators: %s: number of tools or tables */
-    $find    = sprintf($is_data ? _n("Search %s table …", "Search %s tables …", $all, "djs-wallstreet-pro") : _n("Search %s tool …", "Search %s tools …", $all, "djs-wallstreet-pro"), number_format_i18n($all)); ?>
-    <div class="tool-shelf tool-hub" data-tool-overview data-tool-hub<?php echo djs_tool_fav_labels(); ?> data-kind="<?php echo $is_data ? 1 : 0; ?>"
+    $find    = sprintf($is_data ? _n("Search %s table …", "Search %s tables …", $all, "djs-wallstreet-pro") : _n("Search %s tool …", "Search %s tools …", $all, "djs-wallstreet-pro"), number_format_i18n($all));
+    $tile    = djs_tile_style();
+    $symbols = $tile === "element" ? djs_tile_symbols(array_column($areas, "name", "slug")) : [];
+    $number  = 0;
+
+    // Eine Gruppe dichter Karten: je Tool Titel, Kurztext und eine Zeile Herkunft ($meta), dazu das
+    // Feld des Kachelstils. Im Mosaik ist die Karte des meistaufgerufenen Tools der Gruppe breiter.
+    $cards = static function (array $tools, callable $meta) use ($tile, $areas, $symbols, $by_hits, $is_data, &$number): void {
+        $lead = -1;
+        if ($tile === "mosaic") {
+            $hits = array_map(static fn(array $tool): int => $by_hits ? djs_tools_hits_of($tool) : 0, array_values($tools));
+            $lead = (int) array_search(max($hits ?: [0]), $hits, true);
+        } ?>
+        <ul class="tool-hub__cards">
+            <?php foreach (array_values($tools) as $i => $tool) {
+                $line = (string) $meta($tool);
+                $slug = (string) ($tool["area"]["slug"] ?? "");
+                $mark = djs_tile_tool_markup($tile, [
+                    "icon"   => $tool["icon"] ?: ((string) ($areas[$slug]["icon"] ?? "") ?: ($is_data ? "table_chart" : "calculate")),
+                    "place"  => (string) ($tool["sub"]["name"] ?? $tool["area"]["name"] ?? ""),
+                    "symbol" => $symbols[$slug] ?? "",
+                    "number" => ++$number,
+                ]); ?>
+                <li data-tool-item<?php echo $i === $lead ? ' class="is-lead"' : ""; echo djs_tile_scheme($tile); ?>>
+                    <?php echo $mark; // Texte darin sind maskiert ?>
+                    <a href="<?php echo esc_url($tool["url"]); ?>"><?php echo esc_html($tool["title"]); ?></a>
+                    <?php if ($tool["text"] !== "") { ?>
+                        <span class="tool-hub__text"><?php echo esc_html($tool["text"]); ?></span>
+                    <?php }
+                    if ($line !== "") { ?>
+                        <span class="tool-hub__meta"><?php echo esc_html($line); ?></span>
+                    <?php } ?>
+                </li>
+            <?php } ?>
+        </ul>
+    <?php };
+    djs_tile_stylesheet($tile); ?>
+    <div class="tool-shelf tool-hub<?php echo esc_attr(djs_tile_class($tile)); ?>" data-tool-overview data-tool-hub<?php echo djs_tool_fav_labels(); ?> data-kind="<?php echo $is_data ? 1 : 0; ?>"
         data-suggest="<?php echo esc_url(djs_tool_suggest_url()); ?>"<?php echo $recent ? " data-recent" : ""; ?>>
         <article class="entry entry--page surface-card tool-box tool-shelf__head">
             <div class="entry__body">
@@ -287,20 +324,7 @@ if ($style === "hub") {
                     <?php foreach ($months as $month => $tools) { ?>
                         <fieldset class="tool-hub__group" data-hub-group="<?php echo esc_attr($month); ?>">
                             <legend class="tool-hub__legend"><h3 class="tool-hub__sub"><?php echo esc_html(wp_date("F Y", (int) $tools[0]["date"])); ?><span class="tool-box__count"><?php echo count($tools); ?></span></h3></legend>
-                            <ul class="tool-hub__cards">
-                                <?php foreach ($tools as $tool) {
-                                    $meta = implode(" · ", array_filter([(string) ($tool["area"]["name"] ?? ""), djs_tool_link_host((string) $tool["url"])])); ?>
-                                    <li data-tool-item>
-                                        <a href="<?php echo esc_url($tool["url"]); ?>"><?php echo esc_html($tool["title"]); ?></a>
-                                        <?php if ($tool["text"] !== "") { ?>
-                                            <span class="tool-hub__text"><?php echo esc_html($tool["text"]); ?></span>
-                                        <?php }
-                                        if ($meta !== "") { ?>
-                                            <span class="tool-hub__meta"><?php echo esc_html($meta); ?></span>
-                                        <?php } ?>
-                                    </li>
-                                <?php } ?>
-                            </ul>
+                            <?php $cards($tools, static fn(array $tool): string => implode(" · ", array_filter([(string) ($tool["area"]["name"] ?? ""), djs_tool_link_host((string) $tool["url"])]))); ?>
                         </fieldset>
                     <?php } ?>
                 </div>
@@ -310,12 +334,18 @@ if ($style === "hub") {
             <section class="tool-area surface-card" aria-label="<?php esc_attr_e("Areas", "djs-wallstreet-pro"); ?>">
                 <div class="card-grid card-grid--3 tool-area-grid">
                     <?php $n = 0;
-                    $most = $areas ? max(array_map(static fn(array $area): int => count($area["tools"]), $areas)) : 0;
-                    foreach ($areas as $area) {
+                    $sizes = array_map(static fn(array $area): int => count($area["tools"]), $areas);
+                    $most  = $sizes ? max($sizes) : 0;
+                    $cells = $tile === "mosaic" ? djs_tile_spans($sizes) : [];
+                    // Mosaik: die groesste Karte zuerst - daneben und darunter fuellen die anderen das Raster ohne Luecke
+                    $order = array_keys($areas);
+                    usort($order, static fn($a, $b): int => (int) (($cells[$b] ?? 1) === DJS_TILE_LEAD_CELLS) <=> (int) (($cells[$a] ?? 1) === DJS_TILE_LEAD_CELLS));
+                    foreach ($order as $key) {
+                        $area = $areas[$key];
                         // Meistaufgerufene zuerst, dann die mit Haekchen "im Menue zeigen" (usort ist stabil)
                         $rank = static fn(array $tool): array => [$by_hits ? djs_tools_hits_of($tool) : 0, (int) !empty($tool["in_menu"])];
                         usort($area["tools"], static fn(array $a, array $b): int => $rank($b) <=> $rank($a));
-                        get_template_part("template-parts/tool/area-card", null, ["area" => $area, "index" => $n++, "total" => count($areas), "max" => $most, "limit" => 4, "sorted" => true, "subs" => true, "url" => add_query_arg("tab", $area["slug"], $base)]);
+                        get_template_part("template-parts/tool/area-card", null, ["area" => $area, "index" => $n++, "total" => count($areas), "max" => $most, "limit" => 4, "sorted" => true, "subs" => true, "url" => add_query_arg("tab", $area["slug"], $base), "tile" => $tile, "cells" => $cells[$key] ?? 1, "symbol" => $symbols[$area["slug"]] ?? ""]);
                     } ?>
                 </div>
             </section>
@@ -358,20 +388,7 @@ if ($style === "hub") {
                             <?php if (count($parts) > 1) { ?>
                                 <legend class="tool-hub__legend"><h3 class="tool-hub__sub"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?><span class="tool-box__count"><?php echo count($part["tools"]); ?></span></h3></legend>
                             <?php } ?>
-                            <ul class="tool-hub__cards">
-                                <?php foreach ($part["tools"] as $tool) {
-                                    $host = djs_tool_link_host((string) $tool["url"]); ?>
-                                    <li data-tool-item>
-                                        <a href="<?php echo esc_url($tool["url"]); ?>"><?php echo esc_html($tool["title"]); ?></a>
-                                        <?php if ($tool["text"] !== "") { ?>
-                                            <span class="tool-hub__text"><?php echo esc_html($tool["text"]); ?></span>
-                                        <?php }
-                                        if ($host !== "") { ?>
-                                            <span class="tool-hub__meta"><?php echo esc_html($host); ?></span>
-                                        <?php } ?>
-                                    </li>
-                                <?php } ?>
-                            </ul>
+                            <?php $cards($part["tools"], static fn(array $tool): string => djs_tool_link_host((string) $tool["url"])); ?>
                         </fieldset>
                     <?php } ?>
                 </div>

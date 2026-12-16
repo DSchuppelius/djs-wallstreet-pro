@@ -1667,3 +1667,51 @@ msgstr "Социальные сети"
 #: template-parts/global/header/topbar.php
 msgid "Contact and social networks"
 msgstr "Контакты и социальные сети"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Tile style"
+msgstr "Стиль плиток"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
+msgstr "Как устроены карточки Toolbox и Databox. Действует для вида «Hub» (Toolbox > Настройки) и сочетается с любым стилем акцента."
+
+#: functions/theme/tile_style.php
+msgid "Classic (icon, name and number on top, the tools below)"
+msgstr "Классический (сверху значок, название и число, ниже инструменты)"
+
+#: functions/theme/tile_style.php
+msgid "Stage (a large color field with the icon as a picture)"
+msgstr "Сцена (большое цветное поле со значком в виде картинки)"
+
+#: functions/theme/tile_style.php
+msgid "Index cards (cards with staggered tabs)"
+msgstr "Картотека (карточки со смещёнными ярлыками)"
+
+#: functions/theme/tile_style.php
+msgid "Button (the head is a theme button with an icon field)"
+msgstr "Кнопка (заголовок — кнопка темы с полем для значка)"
+
+#: functions/theme/tile_style.php
+msgid "Pinout (each card is a chip, each tool has its own pin)"
+msgstr "Распиновка (каждая карточка — микросхема, у каждого инструмента свой вывод)"
+
+#: functions/theme/tile_style.php
+msgid "Directory (sub-areas as folders, tools as entries)"
+msgstr "Каталог (подразделы как папки, инструменты как записи)"
+
+#: functions/theme/tile_style.php
+msgid "Landscape (two wide cards per row, color field on the left)"
+msgstr "Горизонтальный (две широкие карточки в ряд, цветное поле слева)"
+
+#: functions/theme/tile_style.php
+msgid "Drawers (a tool cabinet, a click pulls a drawer open)"
+msgstr "Ящики (шкаф для инструментов, щелчок выдвигает ящик)"
+
+#: functions/theme/tile_style.php
+msgid "Elements (like the periodic table, the more tools the stronger the color)"
+msgstr "Элементы (как в периодической таблице: чем больше инструментов, тем насыщеннее цвет)"
+
+#: functions/theme/tile_style.php
+msgid "Mosaic (the more tools, the larger the card)"
+msgstr "Мозаика (чем больше инструментов, тем крупнее карточка)"

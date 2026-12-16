@@ -2004,3 +2004,51 @@ msgstr "Social networks"
 #: template-parts/global/header/topbar.php
 msgid "Contact and social networks"
 msgstr "Contact and social networks"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Tile style"
+msgstr "Tile style"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
+msgstr "How the cards of the toolbox and databox are built. Applies to the layout “Hub” (Toolbox > Settings) and can be combined with any accent style."
+
+#: functions/theme/tile_style.php
+msgid "Classic (icon, name and number on top, the tools below)"
+msgstr "Classic (icon, name and number on top, the tools below)"
+
+#: functions/theme/tile_style.php
+msgid "Stage (a large color field with the icon as a picture)"
+msgstr "Stage (a large colour field with the icon as a picture)"
+
+#: functions/theme/tile_style.php
+msgid "Index cards (cards with staggered tabs)"
+msgstr "Index cards (cards with staggered tabs)"
+
+#: functions/theme/tile_style.php
+msgid "Button (the head is a theme button with an icon field)"
+msgstr "Button (the head is a theme button with an icon field)"
+
+#: functions/theme/tile_style.php
+msgid "Pinout (each card is a chip, each tool has its own pin)"
+msgstr "Pinout (each card is a chip, each tool has its own pin)"
+
+#: functions/theme/tile_style.php
+msgid "Directory (sub-areas as folders, tools as entries)"
+msgstr "Directory (sub-areas as folders, tools as entries)"
+
+#: functions/theme/tile_style.php
+msgid "Landscape (two wide cards per row, color field on the left)"
+msgstr "Landscape (two wide cards per row, colour field on the left)"
+
+#: functions/theme/tile_style.php
+msgid "Drawers (a tool cabinet, a click pulls a drawer open)"
+msgstr "Drawers (a tool cabinet, a click pulls a drawer open)"
+
+#: functions/theme/tile_style.php
+msgid "Elements (like the periodic table, the more tools the stronger the color)"
+msgstr "Elements (like the periodic table, the more tools the stronger the colour)"
+
+#: functions/theme/tile_style.php
+msgid "Mosaic (the more tools, the larger the card)"
+msgstr "Mosaic (the more tools, the larger the card)"

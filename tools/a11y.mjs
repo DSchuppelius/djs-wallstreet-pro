@@ -131,11 +131,22 @@ if (MODI.includes("pixel")) {
                 }
                 // Text ins Bild holen, dann neu vermessen (Kopf und Inhalte koennen sich verschieben)
                 const rahmen = () => {
+                    // Gekuerzte Zeilen (text-overflow) sind in ganzer Laenge gesetzt: nur der sichtbare Teil zaehlt
+                    const rand = { left: -Infinity, top: -Infinity, right: Infinity, bottom: Infinity };
+                    for (let x = e; x && x !== document.body; x = x.parentElement) {
+                        if (getComputedStyle(x).overflow !== "visible") {
+                            const q = x.getBoundingClientRect();
+                            rand.left = Math.max(rand.left, q.left);
+                            rand.top = Math.max(rand.top, q.top);
+                            rand.right = Math.min(rand.right, q.right);
+                            rand.bottom = Math.min(rand.bottom, q.bottom);
+                        }
+                    }
                     const r = [...e.childNodes].filter((t) => t.nodeType === 3 && t.textContent.trim()).flatMap((t) => {
                         const b = document.createRange();
                         b.selectNodeContents(t);
-                        return [...b.getClientRects()];
-                    }).filter((q) => q.width > 2 && q.height > 4);
+                        return [...b.getClientRects()].map((q) => ({ left: Math.max(q.left, rand.left), top: Math.max(q.top, rand.top), right: Math.min(q.right, rand.right), bottom: Math.min(q.bottom, rand.bottom) }));
+                    }).filter((q) => q.right - q.left > 2 && q.bottom - q.top > 4);
                     return r.length ? { x: Math.min(...r.map((q) => q.left)), y: Math.min(...r.map((q) => q.top)), r: Math.max(...r.map((q) => q.right)), u: Math.max(...r.map((q) => q.bottom)) } : null;
                 };
                 const vorher = rahmen();

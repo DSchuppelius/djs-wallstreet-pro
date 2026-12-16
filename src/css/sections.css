@@ -2468,6 +2468,12 @@
             inset 0 1px 0 var(--glass-shine);
     }
 
+    /* Im Rahmen liegt die Karte auf Glas in derselben Farbe. Im dunklen Schema hellen sich die beiden
+       Lagen gegenseitig auf, im hellen blieb Weiss auf Weiss - dort ist die Karte getoent (tokens.css) */
+    .has-frame .tool-hub .tool-area-grid .tool-area-card--hub.surface-card {
+        background-color: var(--tool-card-face);
+    }
+
     .tool-area-card--hub .tool-area-card__head {
         padding-bottom: 0.6rem;
         border-bottom: 1px solid color-mix(in oklab, var(--color-primary) 55%, transparent);
@@ -2613,7 +2619,7 @@
         border-radius: var(--radius-small, 0.6rem);
         background:
             radial-gradient(120% 120% at 15% 0%, color-mix(in oklab, var(--color-primary) 55%, transparent), transparent 70%),
-            color-mix(in oklab, var(--color-primary) 22%, var(--color-base-300, #1d232a));
+            color-mix(in oklab, var(--color-primary) 22%, var(--field-ground));
         color: #fff;
     }
 
@@ -2638,6 +2644,13 @@
     .card-zones,
     .card-monogram,
     .star-sign {
+        display: none;
+    }
+
+    /* Teile der Kachelstile (tile_style.php): tiles.css zeigt sie, auf Papier bleiben sie weg */
+    .tool-hub__mark,
+    .tool-area-card__symbol,
+    .tool-area-card__grip {
         display: none;
     }
 
@@ -2821,7 +2834,7 @@
         overflow: hidden;
         background:
             radial-gradient(120% 120% at 15% 0%, color-mix(in oklab, var(--color-primary) 55%, transparent), transparent 70%),
-            color-mix(in oklab, var(--color-primary) 22%, var(--color-base-300, #1d232a));
+            color-mix(in oklab, var(--color-primary) 22%, var(--field-ground));
         color: #fff;
     }
 
