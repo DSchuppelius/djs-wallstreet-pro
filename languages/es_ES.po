@@ -2413,8 +2413,8 @@ msgid "Tile style"
 msgstr "Estilo de las fichas"
 
 #: functions/customizer/childs/customizer-theme_style.php
-msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
-msgstr "Cómo están construidas las tarjetas de Toolbox y Databox. Se aplica a la presentación «Hub» (Toolbox > Ajustes) y se puede combinar con cualquier estilo de acento."
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
+msgstr "Cómo están construidas las tarjetas de Toolbox y Databox. Se aplica a la presentación «Hub» (Toolbox > Ajustes) y se puede combinar con cualquier estilo de acento. A partir de «Panel perforado», las tarjetas tienen su propia forma: el estilo de acento se ve entonces en los títulos de la página."
 
 #: functions/theme/tile_style.php
 msgid "Classic (icon, name and number on top, the tools below)"
@@ -2455,3 +2455,39 @@ msgstr "Elementos (como la tabla periódica, cuantas más herramientas, más int
 #: functions/theme/tile_style.php
 msgid "Mosaic (the more tools, the larger the card)"
 msgstr "Mosaico (cuantas más herramientas, más grande la tarjeta)"
+
+#: functions/theme/tile_style.php
+msgid "Pegboard (each area is a tool on a hook, with a label below)"
+msgstr "Panel perforado (cada área es una herramienta en un gancho, con una etiqueta debajo)"
+
+#: functions/theme/tile_style.php
+msgid "Departure board (one line of split flaps per area)"
+msgstr "Panel de salidas (una línea de paletas por área)"
+
+#: functions/theme/tile_style.php
+msgid "Floppy disk (the tools are written on the label)"
+msgstr "Disquete (las herramientas figuran en la etiqueta)"
+
+#: functions/theme/tile_style.php
+msgid "Line map (each area is a line, each tool a station)"
+msgstr "Plano de líneas (cada área es una línea, cada herramienta una estación)"
+
+#: functions/theme/tile_style.php
+msgid "Server rack (one unit per area, the more tools the more lights)"
+msgstr "Armario de servidores (una unidad por área, cuantas más herramientas, más luces)"
+
+#: functions/theme/tile_style.php
+msgid "Gauge (the pointer shows the number of tools)"
+msgstr "Indicador (la aguja marca el número de herramientas)"
+
+#: functions/theme/tile_style.php
+msgid "Binders (a shelf of folders, the more tools the wider the spine)"
+msgstr "Archivadores (un estante de archivadores, cuantas más herramientas, más ancho el lomo)"
+
+#: functions/theme/tile_style.php
+msgid "Honeycomb (the cells fill up with the number of tools)"
+msgstr "Panal (las celdas se llenan con el número de herramientas)"
+
+#: functions/theme/tile_style.php
+msgid "Table of contents (from A to Z, without boxes)"
+msgstr "Índice (de la A a la Z, sin recuadros)"

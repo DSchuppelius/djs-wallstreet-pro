@@ -1749,8 +1749,8 @@ msgid "Tile style"
 msgstr "Style des tuiles"
 
 #: functions/customizer/childs/customizer-theme_style.php
-msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style."
-msgstr "Comment les cartes de la Toolbox et de la Databox sont construites. S’applique à la présentation « Hub » (Toolbox > Réglages) et se combine avec n’importe quel style d’accent."
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
+msgstr "Comment les cartes de la Toolbox et de la Databox sont construites. S’applique à la présentation « Hub » (Toolbox > Réglages) et se combine avec n’importe quel style d’accent. À partir de « Panneau perforé », les cartes ont leur propre forme : le style d’accent se voit alors sur les titres de la page."
 
 #: functions/theme/tile_style.php
 msgid "Classic (icon, name and number on top, the tools below)"
@@ -1791,3 +1791,39 @@ msgstr "Éléments (comme le tableau périodique, plus il y a d’outils, plus l
 #: functions/theme/tile_style.php
 msgid "Mosaic (the more tools, the larger the card)"
 msgstr "Mosaïque (plus il y a d’outils, plus la carte est grande)"
+
+#: functions/theme/tile_style.php
+msgid "Pegboard (each area is a tool on a hook, with a label below)"
+msgstr "Panneau perforé (chaque domaine est un outil sur un crochet, avec une étiquette en dessous)"
+
+#: functions/theme/tile_style.php
+msgid "Departure board (one line of split flaps per area)"
+msgstr "Tableau des départs (une ligne de volets par domaine)"
+
+#: functions/theme/tile_style.php
+msgid "Floppy disk (the tools are written on the label)"
+msgstr "Disquette (les outils figurent sur l’étiquette)"
+
+#: functions/theme/tile_style.php
+msgid "Line map (each area is a line, each tool a station)"
+msgstr "Plan de lignes (chaque domaine est une ligne, chaque outil une station)"
+
+#: functions/theme/tile_style.php
+msgid "Server rack (one unit per area, the more tools the more lights)"
+msgstr "Baie de serveurs (une unité par domaine, plus il y a d’outils, plus il y a de voyants)"
+
+#: functions/theme/tile_style.php
+msgid "Gauge (the pointer shows the number of tools)"
+msgstr "Cadran (l’aiguille indique le nombre d’outils)"
+
+#: functions/theme/tile_style.php
+msgid "Binders (a shelf of folders, the more tools the wider the spine)"
+msgstr "Classeurs (une étagère de classeurs, plus il y a d’outils, plus le dos est large)"
+
+#: functions/theme/tile_style.php
+msgid "Honeycomb (the cells fill up with the number of tools)"
+msgstr "Nid d’abeilles (les alvéoles se remplissent avec le nombre d’outils)"
+
+#: functions/theme/tile_style.php
+msgid "Table of contents (from A to Z, without boxes)"
+msgstr "Sommaire (de A à Z, sans cadres)"

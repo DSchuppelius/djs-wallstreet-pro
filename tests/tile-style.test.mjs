@@ -13,7 +13,10 @@
  *     die Vorgabe im Setup ist der erste.
  *   - ::before und ::after der Bereichskarte gehoeren dem Akzentstil: Nur Regeln mit .accent- fassen
  *     sie an, sonst waeren Kachelstil und Akzent nicht frei kombinierbar.
+ *   - Stile mit eigener Form (DJS_TILE_FORMS) schalten den Akzent an der Karte ab.
+ *   - Reicht der Link ueber den Kopf oder die ganze Karte, faengt die Anzahl ihm keinen Klick weg.
  *   - Die Karten der Tools bekommen kein display: Der Filter blendet sie mit [hidden] aus.
+ *   - Teile, die nur ein Kachelstil zeigt, sind in sections.css aus: Papier zeigt den bisherigen Aufbau.
  *   - tiles.css ist ein eigenes Stylesheet, theme.css traegt davon nichts.
  */
 import { readFileSync } from "node:fs";
@@ -108,6 +111,28 @@ for (const name of imCss) {
 }
 for (const stil of stile.slice(1)) {
     pruefe(`Stil ${stil} steht im CSS`, imCss.has(stil));
+}
+
+// --- Stile mit eigener Form ----------------------------------------------------------------------
+const formen = [...(php.match(/const DJS_TILE_FORMS = \[([^\]]*)\]/)?.[1] ?? "").matchAll(/'([a-z]+)'/g)].map((t) => t[1]);
+pruefe("DJS_TILE_FORMS nennt Stile der Liste", formen.length > 0 && formen.every((stil) => stile.slice(1).includes(stil)), formen.join(" "));
+const selektoren = regeln.flatMap((regel) => regel.selektoren.map((selektor) => ({ selektor, rumpf: regel.rumpf })));
+for (const teil of ["before", "after"]) {
+    pruefe(
+        `::${teil} des Akzents ist an einer Form aus`,
+        selektoren.some(({ selektor, rumpf }) => selektor === `.accent-new .tool-tiles.is-form .tool-area-card--hub::${teil}` && /content:\s*none/.test(rumpf)),
+    );
+}
+pruefe("Die Grundregel der Formen nimmt Rahmen, Schatten und Schnitt weg", selektoren.some(({ selektor, rumpf }) => selektor === ".tool-tiles:where(.is-form) .tool-area-card--hub" && ["border: 0", "box-shadow: none", "clip-path: none", "outline: 0"].every((wert) => rumpf.includes(wert))));
+
+// --- Die Anzahl steht im Markup nach dem Link: Sie darf dem Klick darauf nicht im Weg liegen --------
+pruefe("Klick auf die Anzahl trifft den Link der Karte", selektoren.some(({ selektor, rumpf }) => selektor === ".tool-tiles .tool-area-card--hub .tool-box__count" && /pointer-events:\s*none/.test(rumpf)));
+pruefe("Kein Stil hebt das wieder auf", !selektoren.some(({ selektor, rumpf }) => selektor.includes(".tool-box__count") && /pointer-events:(?!\s*none)/.test(rumpf)));
+
+// --- Teile, die nur ein Kachelstil zeigt ---------------------------------------------------------
+const aus = lies("src/css/sections.css").match(/((?:\s*\.[a-z_-]+,?)+)\s*\{\s*display: none;\s*\}/g)?.find((regel) => regel.includes(".tool-hub__mark")) ?? "";
+for (const teil of [".tool-hub__mark", ".tool-area-card__symbol", ".tool-area-card__grip", ".tool-area-card__figure", ".tool-flaps", ".tool-board__head"]) {
+    pruefe(`${teil} ist ohne tiles.css ausgeblendet`, new RegExp(teil.replace(".", "\\.") + "[,\\s]").test(aus));
 }
 
 // Farbfelder tragen immer weisse Schrift: ihre Farbe rechnet PHP aus der Themefarbe (4,5:1)

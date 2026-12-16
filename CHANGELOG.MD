@@ -1,5 +1,16 @@
 ### Versionhistory
 
+#### Version 3.60.0:
+
+1. Neun weitere Kachelstile fuer Toolbox und Databox (Customizer: Theme-Stil > "Kachelstil"): Lochwand (jeder Bereich ein Werkzeug am Haken), Anzeigetafel (Zeilen aus Fallblaettern), Diskette (die Tools auf dem Etikett), Liniennetz (Bereiche als Linien, Tools als Stationen), Serverschrank (Einschuebe mit Laempchen), Messgeraet (der Zeiger steht auf der Anzahl), Aktenordner (je mehr Tools, desto breiter der Ruecken), Wabe (je mehr Tools, desto voller) und Inhalt (von A bis Z, ohne Kaesten). Auch die Karten der Tools im Bereich haben je Stil ein eigenes Aussehen. Vorgabe bleibt "Klassisch"
+2. Die Uebersicht wird mit den meisten davon viel kuerzer: alle Bereiche als Lochwand, Messgeraet, Aktenordner oder Wabe passen am Desktop auf einen Bildschirm. Diese vier zeigen Name und Anzahl, die Tools stehen im Bereich; bei ihnen und der Anzeigetafel ist die ganze Karte der Link
+3. Die neuen Karten haben eine eigene Form, der Akzentstil zeigt sich deshalb an den Ueberschriften der Seite statt an der Karte; bei Diskette und Inhalt steht sein Zeichen auch unter dem Namen
+4. Bewegung beim Zeigen (Werkzeug hebt ab, Blaetter klappen, Schieber oeffnet, Zeiger schlaegt aus, Ordner rueckt vor) nur, wenn im System nicht "weniger Bewegung" eingestellt ist. Gedruckt wird wie bisher der klassische Aufbau
+5. Behoben: Ein "&" im Namen eines Bereichs stand im Stil "Verzeichnis" als "amp" im Pfad ("ein-amp-aus/") und zaehlte im Stil "Element" beim Kuerzel mit
+6. Behoben: Im Stil "Buehne" ging ein Klick genau auf die Anzahl der Tools ins Leere, obwohl der ganze Kopf der Karte der Link ist
+7. Uebersetzungen: die Namen der neuen Stile und die ergaenzte Beschreibung im Customizer in allen zwoelf Sprachen
+8. tests/tile-style.test.mjs und tests/tile-style.test.php: Fallblaetter verlieren kein Zeichen und halten die Breite ein, die Skala reicht fuer jede Anzahl, das Verzeichnis von A bis Z sortiert Umlaute richtig, Formen schalten den Akzent ab, die Anzahl liegt keinem Klick im Weg, festes Farbschema je Stil
+
 #### Version 3.59.1:
 
 1. Links in Themefarbe auf Kacheln der Toolbox sind im dunklen Schema gut lesbar: in den Kaesten der Darstellung "Liste" (bisher 4,2:1) und in den Feldern unter dem Suchfeld, "Beliebt", "Neu", "Gemerkt" und "Zuletzt benutzt" (bisher 4,4:1), jetzt mindestens 4,5:1. Die Kacheln sind heller als die Flaeche, fuer die das Theme die Textfarbe rechnet; sie bekommen eine eigene (--primary-text-on-tile). Alle anderen Links behalten ihre Farbe

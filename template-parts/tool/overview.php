@@ -217,7 +217,7 @@ if ($style === "hub") {
                     "symbol" => $symbols[$slug] ?? "",
                     "number" => ++$number,
                 ]); ?>
-                <li data-tool-item<?php echo $i === $lead ? ' class="is-lead"' : ""; echo djs_tile_scheme($tile); ?>>
+                <li data-tool-item<?php echo $i === $lead ? ' class="is-lead"' : ""; echo djs_tile_scheme($tile, true); ?>>
                     <?php echo $mark; // Texte darin sind maskiert ?>
                     <a href="<?php echo esc_url($tool["url"]); ?>"><?php echo esc_html($tool["title"]); ?></a>
                     <?php if ($tool["text"] !== "") { ?>
@@ -332,20 +332,28 @@ if ($style === "hub") {
         <?php } elseif (!$narrow && !$single) { /* Startansicht: je Bereich eine Karte mit seinen meistbenutzten Tools */ ?>
             <?php /* Ohne Ueberschrift: im Archiv nennen die Brotkruemel die Ansicht (Start > Toolbox > Bereiche) */ ?>
             <section class="tool-area surface-card" aria-label="<?php esc_attr_e("Areas", "djs-wallstreet-pro"); ?>">
-                <div class="card-grid card-grid--3 tool-area-grid">
-                    <?php $n = 0;
-                    $sizes = array_map(static fn(array $area): int => count($area["tools"]), $areas);
-                    $most  = $sizes ? max($sizes) : 0;
+                <?php $n = 0;
+                $sizes = array_map(static fn(array $area): int => count($area["tools"]), $areas);
+                $most  = $sizes ? max($sizes) : 0;
+                $names = array_column($areas, "name", "slug"); ?>
+                <div class="card-grid card-grid--3 tool-area-grid"<?php echo djs_tile_grid_style($tile, $names, $most, $kind); ?>>
+                    <?php echo djs_tile_grid_head($tile, $kind); // Texte darin sind maskiert
                     $cells = $tile === "mosaic" ? djs_tile_spans($sizes) : [];
                     // Mosaik: die groesste Karte zuerst - daneben und darunter fuellen die anderen das Raster ohne Luecke
                     $order = array_keys($areas);
                     usort($order, static fn($a, $b): int => (int) (($cells[$b] ?? 1) === DJS_TILE_LEAD_CELLS) <=> (int) (($cells[$a] ?? 1) === DJS_TILE_LEAD_CELLS));
+                    // Inhalt: von A bis Z, der Anfangsbuchstabe steht nur vor dem ersten seiner Bereiche
+                    if ($tile === "toc") {
+                        $order   = djs_tile_alphabet(array_map(static fn(array $area): string => (string) $area["name"], $areas));
+                        $names   = array_column(array_replace(array_fill_keys($order, null), $areas), "name", "slug");
+                        $symbols = djs_tile_initials($names);
+                    }
                     foreach ($order as $key) {
                         $area = $areas[$key];
                         // Meistaufgerufene zuerst, dann die mit Haekchen "im Menue zeigen" (usort ist stabil)
                         $rank = static fn(array $tool): array => [$by_hits ? djs_tools_hits_of($tool) : 0, (int) !empty($tool["in_menu"])];
                         usort($area["tools"], static fn(array $a, array $b): int => $rank($b) <=> $rank($a));
-                        get_template_part("template-parts/tool/area-card", null, ["area" => $area, "index" => $n++, "total" => count($areas), "max" => $most, "limit" => 4, "sorted" => true, "subs" => true, "url" => add_query_arg("tab", $area["slug"], $base), "tile" => $tile, "cells" => $cells[$key] ?? 1, "symbol" => $symbols[$area["slug"]] ?? ""]);
+                        get_template_part("template-parts/tool/area-card", null, ["area" => $area, "index" => $n++, "total" => count($areas), "max" => $most, "limit" => 4, "sorted" => true, "subs" => true, "url" => add_query_arg("tab", $area["slug"], $base), "tile" => $tile, "cells" => $cells[$key] ?? 1, "symbol" => $symbols[$area["slug"]] ?? "", "flaps" => djs_tile_longest($names, DJS_TILE_FLAPS)]);
                     } ?>
                 </div>
             </section>
