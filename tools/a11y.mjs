@@ -114,7 +114,9 @@ if (MODI.includes("pixel")) {
         const verstecken = (nr, an) =>
             seite.evaluate(([nr, an]) => {
                 const e = document.querySelector(`[data-a11y-pixel="${nr}"]`);
-                for (const x of [e, ...e.querySelectorAll("*")]) {
+                // Der Link um den Text gehoert dazu: Seine Unterstreichung laeuft darunter durch
+                const link = e.parentElement?.closest("a");
+                for (const x of [...(link ? [link] : []), e, ...e.querySelectorAll("*")]) {
                     if (an) {
                         x.dataset.a11yStil = x.getAttribute("style") ?? "\u0000";
                         for (const k of ["color", "-webkit-text-fill-color", "text-decoration-color"]) {

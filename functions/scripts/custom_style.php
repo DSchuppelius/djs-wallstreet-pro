@@ -80,6 +80,7 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
             // Als Text: 4,5:1 auf der unguenstigsten hellen bzw. dunklen Flaeche
             '--link-color-text-light'           => djs_theme_text_color($link, DJS_THEME_LIGHT_GROUND),
             '--link-color-text-dark'            => djs_theme_text_color($link, DJS_THEME_DARK_GROUND),
+            '--link-color-text-tile'            => djs_theme_text_color($link, DJS_THEME_DARK_TILE), // dunkle Kachel auf der Inhaltsflaeche
 
             // «reduced» = abgedunkelte Variante (je nach Bedarf Farbe #303030 anpassen)
             '--link-color_reduced-100'          => get_rgba_color($link, 1.00, '#303030'),  // 100 %

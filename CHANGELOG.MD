@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.59.1:
+
+1. Links in Themefarbe auf Kacheln der Toolbox sind im dunklen Schema gut lesbar: in den Kaesten der Darstellung "Liste" (bisher 4,2:1) und in den Feldern unter dem Suchfeld, "Beliebt", "Neu", "Gemerkt" und "Zuletzt benutzt" (bisher 4,4:1), jetzt mindestens 4,5:1. Die Kacheln sind heller als die Flaeche, fuer die das Theme die Textfarbe rechnet; sie bekommen eine eigene (--primary-text-on-tile). Alle anderen Links behalten ihre Farbe
+2. tools/a11y.mjs pixel: Die Unterstreichung eines Links zaehlt nicht mehr als Grund, wenn sein Text in einem eigenen Element steht (Fehlalarm im Brotkrumenpfad)
+3. tests/theme-colors.test.php rechnet die Kachel aus tokens.css nach
+
 #### Version 3.59.0:
 
 1. Kachelstile fuer Toolbox und Databox (Customizer: Theme-Stil > "Kachelstil", unter dem Akzentstil): neun neue Aufbauten fuer die Karten der Darstellung "Hub" - Buehne (grosses Farbfeld, das Icon als Bild), Register (Karteikarten mit versetzten Reitern), Taste (der Kopf ist eine Taste des Themes), Pinbelegung (jede Karte ein Chip, jedes Tool ein Pin), Verzeichnis (Unterbereiche als Ordner), Quer (zwei breite Karten je Zeile), Schublade (Werkzeugschrank, ein Klick zieht eine auf), Element (wie im Periodensystem, mehr Tools = kraeftigere Farbe) und Mosaik (mehr Tools = groessere Karte). Vorgabe ist "Klassisch", der bisherige Aufbau. Jeder Stil gibt auch den Karten der Tools im Bereich ein passendes Aussehen und laesst sich mit jedem der 24 Akzentstile kombinieren
