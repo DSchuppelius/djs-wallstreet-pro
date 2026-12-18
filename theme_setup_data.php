@@ -104,6 +104,9 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             "a_mark_targets" => false,
             "agent_discovery_enabled" => true,
             "comment_guard_enabled" => true,
+            // security.txt: an, Kontakt leer = E-Mail des Profils, sonst Kontaktseite
+            "security_txt_enabled" => true,
+            "security_txt_contact" => "",
             "a_underlined" => true,
 
             "max_archive_year" => 5,

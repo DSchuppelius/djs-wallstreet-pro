@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.63.0:
+
+1. security.txt (RFC 9116): Wer eine Sicherheitsluecke findet, liest unter /.well-known/security.txt, wohin er sie meldet - bisher gab es die Adresse auf keiner Website des Netzwerks (404). Das Theme beantwortet sie jetzt je Website mit deren Angaben, ohne Datei und ohne Rewrite-Regeln wie /llms.txt; /security.txt leitet dorthin weiter (301). Inhalt: Kontakt, Ablaufdatum (180 Tage, rueckt mit dem Tag weiter), bevorzugte Sprachen (die der Website und Englisch), Canonical nur bei https
+2. Customizer > Theme-Einstellungen: "security.txt veroeffentlichen" (Vorgabe: an) und "Kontakt fuer Sicherheitsmeldungen" (E-Mail, https-Adresse oder tel:, auch mehrere). Ist das Feld leer, gilt die E-Mail-Adresse aus Customizer > Profil, sonst die Kontaktseite (Vorlage "Contact Us", nur bei https). Ohne Kontakt gibt es keine Datei statt einer ungueltigen; die Adresse des Administrators nimmt das Theme nie von selbst. Filter: djs_security_txt_enabled, djs_security_txt_contacts, djs_security_txt
+3. tests/security-txt.test.php: Adressen (nur an der Wurzel des Hosts), Kontakte (kein http, keine Anmeldedaten, nichts Eingeschleustes), Sprachen, Ablaufdatum, Canonical, Text ohne Zeilenumbrueche in Werten, Einbindung im Theme
+4. Uebersetzungen: die neuen Texte des Customizers in allen zwoelf Sprachen
+
 #### Version 3.62.0:
 
 1. Tools einbetten: Unter jedem Tool steht neben "App & offline" und "Merken" der Knopf "Einbetten". Sein Fenster zeigt den Code fuer einen Rahmen (iframe), der das Tool auf einer anderen Website zeigt - Farbschema waehlbar (System, Hell, Dunkel), Knoepfe "Vorschau" und "Code kopieren". Dazu gehoert ein kleines Skript: Der Rahmen waechst mit dem Tool, auch wenn Ergebnisse erscheinen oder die Breite sich aendert (ohne Skript bleibt er 640 px hoch und scrollt)

@@ -100,6 +100,7 @@ $djs_dateien = [
     'theme/share_image',
     'theme/tool_embed',
     'theme/agent_discovery',
+    'theme/security_txt',
     'theme/comment_guard',
     'theme/not_found',
     'theme/search',
