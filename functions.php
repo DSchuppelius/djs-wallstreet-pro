@@ -111,6 +111,7 @@ $djs_dateien = [
     'theme/block_styles',
     'theme/maintenance',
     'theme/support',
+    'scripts/inline_script',
     'scripts/scripts',
     'scripts/load_on_ready',
     'scripts/editor',
