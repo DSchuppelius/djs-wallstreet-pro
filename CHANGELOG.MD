@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.62.0:
+
+1. Tools einbetten: Unter jedem Tool steht neben "App & offline" und "Merken" der Knopf "Einbetten". Sein Fenster zeigt den Code fuer einen Rahmen (iframe), der das Tool auf einer anderen Website zeigt - Farbschema waehlbar (System, Hell, Dunkel), Knoepfe "Vorschau" und "Code kopieren". Dazu gehoert ein kleines Skript: Der Rahmen waechst mit dem Tool, auch wenn Ergebnisse erscheinen oder die Breite sich aendert (ohne Skript bleibt er 640 px hoch und scrollt)
+2. Die Einbettung (<Tool>/embed/) zeigte bisher die Karte von WordPress mit Titel und Auszug. Fuer Tools zeigt sie jetzt das Tool selbst in Rahmen und Flaeche wie auf der Seite: Titel, Rechner oder Tabelle, Hinweis "ohne Gewaehr" und "Ein Tool von <Website>" - Titel und diese Zeile fuehren zur Seite des Tools, Links oeffnen ein neues Fenster. Ohne Kopf, Menue, Einwilligung und Statistik: Geladen werden nur Dateien von WordPress, des Themes und der Plugins Post-Types und AngularJS (Rechner, Tabellen, Diagramme); das Skript des Themes, die Web-App und die Teilen-Leiste der Rechner bleiben draussen. Die Seite ist fuer Suchmaschinen gesperrt und nennt die Seite des Tools als Canonical
+3. WordPress-Seiten, die nur die Adresse eines Tools einfuegen (oEmbed), bekommen dieselbe Einbettung; sie beginnt 640 px hoch statt 16:9 der Breite und meldet ihre Hoehe so, wie wp-embed.js es erwartet. In deren Rahmen ohne eigene Rechte (sandbox) oeffnet ein Link die Seite darueber
+4. Ob ein Browser die Einbettung auf einer fremden Seite zeigt, legt der Server fest (X-Frame-Options, Content-Security-Policy frame-ancestors). Das Fenster fragt ihn beim Oeffnen und sagt dazu, wenn es nur auf bestimmten Websites, nur auf der eigenen oder gar nicht geht
+5. tests/tool-embed.test.php: Farbschema, Adresse, Hoehe und welche Dateien in die Einbettung duerfen (auch relative Adressen, ohne Tricks mit "..", kodierten Punkten oder aehnlich benannten Ordnern); tests/tool-embed.test.mjs: Auswertung der Kopfzeilen, Code zum Einbetten und sein Skript, Hoehe und Links der Einbettung
+6. Uebersetzungen: die neuen Texte in allen zwoelf Sprachen
+
 #### Version 3.61.0:
 
 1. Vorschaubilder fuer soziale Netzwerke: Seiten ohne eigenes grosses Bild - Tools, Toolbox und Databox, die Startseite, Archive, Beitraege ohne Beitragsbild - zeigten beim Teilen nur das 128-Pixel-Symbol der Website, Netzwerke machten daraus eine kleine Karte (live 11 von 12 Tools). Sie bekommen jetzt ein Bild mit 1200 x 630 Pixeln im Aussehen des Themes: Hintergrund, Schleier und Farben des Farbschemas, Rahmen mit Flaeche, oben der Bereich mit seinem Symbol (Tools) oder die Kategorie (Beitraege), der Titel in der Seitenschrift, unten Symbol, Name und Domain der Website. X zeigt dazu die grosse Karte (summary_large_image)

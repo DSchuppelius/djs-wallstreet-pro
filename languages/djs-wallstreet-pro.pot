@@ -2804,3 +2804,51 @@ msgstr ""
 #: functions/customizer/childs/customizer-profile.php
 msgid "Profiles from the social media bar are added automatically."
 msgstr ""
+
+#: functions/theme/tool_embed.php
+msgid "Embed"
+msgstr ""
+
+#: template-parts/tool/embed-dialog.php
+msgid "Embed on your website"
+msgstr ""
+
+#: template-parts/tool/embed-dialog.php
+msgid "Copy this code into the HTML of your page. The tool appears in a frame that grows with its content and links back here."
+msgstr ""
+
+#: template-parts/tool/embed-dialog.php
+msgid "HTML code"
+msgstr ""
+
+#: template-parts/tool/embed-dialog.php
+msgid "This website does not allow embedding its pages at the moment."
+msgstr ""
+
+#: template-parts/tool/embed-dialog.php
+msgid "At the moment, this website only allows embedding on its own pages."
+msgstr ""
+
+#: template-parts/tool/embed-dialog.php
+msgid "At the moment, embedding only works on these websites: %s"
+msgstr ""
+
+#: template-parts/tool/embed-dialog.php
+msgid "Preview"
+msgstr ""
+
+#: template-parts/tool/embed-dialog.php
+msgid "Copy code"
+msgstr ""
+
+#: template-parts/tool/embed-dialog.php
+msgid "Code copied"
+msgstr ""
+
+#: template-parts/tool/embed.php
+msgid "A tool by %s"
+msgstr ""
+
+#: template-parts/tool/embed.php
+msgid "A table by %s"
+msgstr ""

@@ -1820,3 +1820,51 @@ msgstr "Innehållsförteckning (från A till Ö, utan rutor)"
 #: functions/customizer/childs/customizer-profile.php
 msgid "Profiles from the social media bar are added automatically."
 msgstr "Profiler från fältet för sociala medier läggs till automatiskt."
+
+#: functions/theme/tool_embed.php
+msgid "Embed"
+msgstr "Bädda in"
+
+#: template-parts/tool/embed-dialog.php
+msgid "Embed on your website"
+msgstr "Bädda in på din webbplats"
+
+#: template-parts/tool/embed-dialog.php
+msgid "Copy this code into the HTML of your page. The tool appears in a frame that grows with its content and links back here."
+msgstr "Kopiera koden till HTML-koden på din sida. Verktyget visas i en ram som växer med innehållet och länkar tillbaka hit."
+
+#: template-parts/tool/embed-dialog.php
+msgid "HTML code"
+msgstr "HTML-kod"
+
+#: template-parts/tool/embed-dialog.php
+msgid "This website does not allow embedding its pages at the moment."
+msgstr "Den här webbplatsen tillåter för närvarande inte att dess sidor bäddas in."
+
+#: template-parts/tool/embed-dialog.php
+msgid "At the moment, this website only allows embedding on its own pages."
+msgstr "För närvarande tillåter den här webbplatsen inbäddning endast på sina egna sidor."
+
+#: template-parts/tool/embed-dialog.php
+msgid "At the moment, embedding only works on these websites: %s"
+msgstr "För närvarande fungerar inbäddning endast på dessa webbplatser: %s"
+
+#: template-parts/tool/embed-dialog.php
+msgid "Preview"
+msgstr "Förhandsgranska"
+
+#: template-parts/tool/embed-dialog.php
+msgid "Copy code"
+msgstr "Kopiera kod"
+
+#: template-parts/tool/embed-dialog.php
+msgid "Code copied"
+msgstr "Koden kopierad"
+
+#: template-parts/tool/embed.php
+msgid "A tool by %s"
+msgstr "Ett verktyg från %s"
+
+#: template-parts/tool/embed.php
+msgid "A table by %s"
+msgstr "En tabell från %s"

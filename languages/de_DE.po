@@ -3630,3 +3630,51 @@ msgstr "Inhalt (von A bis Z, ohne Kästen)"
 #: functions/customizer/childs/customizer-profile.php
 msgid "Profiles from the social media bar are added automatically."
 msgstr "Die Profile aus der Social-Media-Leiste kommen automatisch dazu."
+
+#: functions/theme/tool_embed.php
+msgid "Embed"
+msgstr "Einbetten"
+
+#: template-parts/tool/embed-dialog.php
+msgid "Embed on your website"
+msgstr "Auf Ihrer Website einbetten"
+
+#: template-parts/tool/embed-dialog.php
+msgid "Copy this code into the HTML of your page. The tool appears in a frame that grows with its content and links back here."
+msgstr "Fügen Sie diesen Code in das HTML Ihrer Seite ein. Das Tool erscheint in einem Rahmen, der mit seinem Inhalt mitwächst und hierher verlinkt."
+
+#: template-parts/tool/embed-dialog.php
+msgid "HTML code"
+msgstr "HTML-Code"
+
+#: template-parts/tool/embed-dialog.php
+msgid "This website does not allow embedding its pages at the moment."
+msgstr "Diese Website erlaubt derzeit nicht, ihre Seiten einzubetten."
+
+#: template-parts/tool/embed-dialog.php
+msgid "At the moment, this website only allows embedding on its own pages."
+msgstr "Derzeit erlaubt diese Website das Einbetten nur auf ihren eigenen Seiten."
+
+#: template-parts/tool/embed-dialog.php
+msgid "At the moment, embedding only works on these websites: %s"
+msgstr "Derzeit funktioniert das Einbetten nur auf diesen Websites: %s"
+
+#: template-parts/tool/embed-dialog.php
+msgid "Preview"
+msgstr "Vorschau"
+
+#: template-parts/tool/embed-dialog.php
+msgid "Copy code"
+msgstr "Code kopieren"
+
+#: template-parts/tool/embed-dialog.php
+msgid "Code copied"
+msgstr "Code kopiert"
+
+#: template-parts/tool/embed.php
+msgid "A tool by %s"
+msgstr "Ein Tool von %s"
+
+#: template-parts/tool/embed.php
+msgid "A table by %s"
+msgstr "Eine Tabelle von %s"
