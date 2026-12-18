@@ -13,54 +13,23 @@ $current_setup_posttypes = defined("DJS_POSTTYPE_PLUGIN") ? PostTypes_Plugin_Set
 
 $data = is_array($current_setup_posttypes->get("front_page_data")) ? $current_setup_posttypes->get("front_page_data") : explode(",", $current_setup_posttypes->get("front_page_data"));
 
-if ($data) {
-    foreach ($data as $key => $value) {
-        switch ($value) {
-            case "service":
-                //****** get index service  ********
-                get_template_part("template-parts/index/index", "service");
-                break;
-            case "portfolio":
-                //****** get index project  ********
-                get_template_part("template-parts/index/index", "portfolio");
-                break;
-            case "team":
-                //****** get index project  ********
-                get_template_part("template-parts/index/index", "team");
-                break;
-            case "testimonials":
-                //****** get index testimonials  ********
-                get_template_part("template-parts/index/index", "testimonials");
-                break;
-            case "blog":
-                //****** get index recent blog  ********
-                get_template_part("template-parts/index/index", "blog");
-                break;
-            case "features":
-                //****** get index Features Section  ********
-                get_template_part("template-parts/index/index", "features");
-                break;
-            case "client":
-                //****** get index  client  ********
-                get_template_part("template-parts/index/index", "client");
-                break;
-            case "content":
-                //****** get index content (page content)  ********
-                get_template_part("template-parts/index/index", "content");
-                break;
-            case "profile":
-                //****** get index profile (company or person)  ********
-                get_template_part("template-parts/index/index", "profile");
-                break;
-            case "tools":
-                //****** get index tools (Toolbox)  ********
-                get_template_part("template-parts/index/index", "tools");
-                break;
-            case "partner":
-                //****** get index  client  ********
-                get_template_part("template-parts/index/index", "partner");
-                break;
-        }
+// Abschnitte der Startseite: Name in front_page_data = template-parts/index/index-<name>.php
+$sections = ["service", "portfolio", "team", "testimonials", "blog", "features", "client", "content", "profile", "tools", "partner"];
+
+// Die Bilder des ersten Abschnitts, der etwas zeigt, laden sofort - er steht unter dem Slider im
+// ersten Bildschirm (functions/theme/image_priority.php). Ein abgeschalteter Abschnitt gibt nichts
+// aus und zaehlt nicht; nach dem ersten sichtbaren laden alle weiteren Bilder lazy.
+djs_eager_images((int) wp_omit_loading_attr_threshold());
+foreach ((array) $data as $value) {
+    if (!in_array($value, $sections, true)) {
+        continue;
+    }
+    ob_start();
+    get_template_part("template-parts/index/index", $value);
+    $html = (string) ob_get_clean();
+    echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- Ausgabe der Abschnittsvorlage
+    if (trim($html) !== "") {
+        djs_eager_images(0);
     }
 }
-?>
+djs_eager_images(0);

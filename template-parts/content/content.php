@@ -36,10 +36,9 @@ if ($first) {
     <?php if ($has_thumb) { ?>
         <a class="post-card__media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
             <?php the_post_thumbnail($variant === "compact" ? "index-thumb" : "blog-thumb", [
-                "class"   => "post-card__img",
-                "loading" => $first ? "eager" : "lazy",
-                "alt"     => "",
-            ]); ?>
+                "class" => "post-card__img",
+                "alt"   => "",
+            ] + ($first ? ["loading" => "eager", "fetchpriority" => djs_lead_priority()] : djs_card_image_loading())); ?>
         </a>
     <?php } ?>
 

@@ -185,14 +185,6 @@ function djs_head_meta(): void {
 }
 
 /**
- * fetchpriority fuer das grosse Bild eines Inhalts (Beitragsbild oben): "high" nur, wenn kein
- * Bannerbild darueber steht - mehrere Bilder mit "high" heben den Hinweis gegenseitig auf.
- */
-function djs_lead_priority(): string {
-    return DJS_Context::get("banner_image") ? "auto" : "high";
-}
-
-/**
  * Wert aus der Adresse (?name=...) als Text. Ein Feld (?name[]=...) gibt "" - die
  * Bereinigungsfunktionen von WordPress werfen bei einem Array einen Fehler (HTTP 500).
  */

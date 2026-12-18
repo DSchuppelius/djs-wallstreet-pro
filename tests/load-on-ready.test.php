@@ -79,6 +79,8 @@ function djs_pt(): PT { return new PT(); }
 
 require $wurzel . "/functions/scripts/load_on_ready.php";
 require $wurzel . "/functions/theme/section_background.php";
+require $wurzel . "/functions/base/context.php";
+require $wurzel . "/functions/theme/image_priority.php"; // Ladeattribute der Bilder (ohne Kontingent: lazy)
 
 /* ---------- Skripte mit DOMContentLoaded ---------- */
 check("Hook: spaet in wp_enqueue_scripts (nach dem Plugin, Prioritaet 10)", $GLOBALS["aktionen"], [["wp_enqueue_scripts", "theme_scripts_on_ready", 100]]);
@@ -153,6 +155,19 @@ $GLOBALS["pt"]["theme_feature_image"] = "https://cdn.example.net/fremd.png";
 preg_match('~<img [^>]*class="features__img[^"]*"[^>]*>~', $vorlage(), $img);
 check("fremde Adresse: Bild wie bisher", $img[0] ?? "", '<img class="features__img features-img" src="https://cdn.example.net/fremd.png" alt="" loading="lazy">');
 check("fremde Adresse: auch das Nichtfinden gemerkt", $GLOBALS["transients"]["djs_ws_feature_" . md5("https://cdn.example.net/fremd.png")] ?? null, 0);
+
+/* ---------- Features-Abschnitt als erster Abschnitt der Startseite: Bild sofort ---------- */
+// Kontingent der Startseite (template/homepage.php, functions/theme/image_priority.php)
+djs_eager_images(3);
+preg_match('~<img [^>]*class="features__img[^"]*"[^>]*>~', $vorlage(), $img);
+check("Erster Abschnitt, fremde Adresse: sofort, mit high", $img[0] ?? "", '<img class="features__img features-img" src="https://cdn.example.net/fremd.png" alt="" loading="eager" fetchpriority="high">');
+$GLOBALS["pt"]["theme_feature_image"] = "https://example.org/wp-content/uploads/uhr.png";
+preg_match('~<img [^>]*class="features__img[^"]*"[^>]*>~', $vorlage(), $img);
+check("Zweites Bild, Mediathek: sofort, high schon vergeben", str_contains($img[0] ?? "", 'loading="eager"') && str_contains($img[0] ?? "", 'fetchpriority="auto"'), true);
+djs_eager_images(0);
+preg_match('~<img [^>]*class="features__img[^"]*"[^>]*>~', $vorlage(), $img);
+check("Nach den Abschnitten: wieder lazy", str_contains($img[0] ?? "", 'loading="lazy"') && !str_contains($img[0] ?? "", "fetchpriority"), true);
+$GLOBALS["pt"]["theme_feature_image"] = "https://cdn.example.net/fremd.png";
 
 /* ---------- Features-Abschnitt: Hintergrund erst kurz vor dem Fenster ---------- */
 preg_match('~<section [^>]*>~', $vorlage(), $band);

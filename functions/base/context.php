@@ -22,7 +22,9 @@
  *
  * Verwendete Schluessel: layout (djs_layout_start/_end), meta_context (djs_blog_loop,
  * Blog-Abschnitt der Startseite), tabgroup ([tabgroup]/[tabs]), banner (Seitenbanner wurde
- * ausgegeben), home_h1 (der Slider hat die Hauptueberschrift der Startseite gestellt).
+ * ausgegeben), banner_image (es hat ein Bild mit fetchpriority="high"), home_h1 (der Slider hat
+ * die Hauptueberschrift der Startseite gestellt), lead_image und eager_images (Ladereihenfolge der
+ * Bilder, functions/theme/image_priority.php).
  *
  * Was WordPress selbst global fuehrt, bleibt dessen Sache; wo das Theme es braucht, holt es
  * die Werte ueber die beiden Funktionen am Ende dieser Datei.

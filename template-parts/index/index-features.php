@@ -50,11 +50,11 @@ foreach (["first", "second", "third"] as $n) {
                         $image_id = (int) attachment_url_to_postid($image);
                         set_transient($cache_key, $image_id, DAY_IN_SECONDS);
                     }
-                    $image_tag = $image_id ? wp_get_attachment_image((int) $image_id, "full", false, ["class" => "features__img features-img", "alt" => $image_alt, "loading" => "lazy"]) : "";
+                    $image_tag = $image_id ? wp_get_attachment_image((int) $image_id, "full", false, ["class" => "features__img features-img", "alt" => $image_alt] + djs_card_image_loading()) : "";
                     if ($image_tag !== "") {
                         echo $image_tag; // phpcs:ignore WordPress.Security.EscapeOutput -- von WordPress gebaut und entschaerft
                     } else { ?>
-                        <img class="features__img features-img" src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy">
+                        <img class="features__img features-img" src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($image_alt); ?>"<?php echo djs_image_loading_attrs(djs_card_image_loading()); ?>>
                     <?php } ?>
                     <?php if ($link) { ?></a><?php } ?>
                 </div>
