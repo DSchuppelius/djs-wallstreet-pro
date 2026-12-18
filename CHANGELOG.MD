@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.63.8:
+
+1. Schrift "El Messiri" unter ihrem Google-Namen (local-families.css, genutzt vom Slider und ueber den Customizer) nennt dieselben nach Zeichenbereichen geteilten Dateien wie die Seitenschrift (seit 3.48.9). Bisher lud sie zusaetzlich die ungeteilten Dateien Regular und Bold - live auf der Startseite 2 x 41 kB, die erst nach 3,5 s kamen, weil der Slidertext darauf wartete (PageSpeed Desktop: Kette bis zum groessten Element). Jetzt nimmt der Slider die schon geladenen latin-Dateien, ext nur bei kyrillischen oder arabischen Zeichen. Staerken wie bisher 400 und 700, das Schriftbild bleibt pixelgleich (verglichen mit Umlauten, Sonderzeichen, Arabisch, Kyrillisch)
+2. tests/font-faces.test.mjs prueft auch local-families.css: Eine geteilte Schrift darf dort nicht mehr mit der ungeteilten Datei stehen, jede Datei mit ihrem Bereich, latin vorn
+
 #### Version 3.63.7:
 
 1. Start ohne erzwungene Neuberechnungen der ganzen Seite (PageSpeed: "Erzwungener dynamischer Umbruch"): Der feste Header mass und schrieb abwechselnd (--page-w, --header-h, --sticky-offset am <html>), jede neue Variable machte die Stile aller Elemente ungueltig, jede Messung danach rechnete sie sofort neu - vier volle Durchgaenge mitten im Start, auf der Startseite live rund 200 ms. Jetzt misst header-fit.js den Header (window.djsHeaderMetrics) und setzt die Variablen schon beim Parsen, solange die Seite klein ist; theme.js misst mit derselben Funktion, erst alles, dann geschrieben - gleiche Werte kosten nichts. Der eigene Einzeiler fuer --header-h in header.php entfaellt. Live gemessen (Desktop, je 5 Laeufe): erzwungene Berechnungen des Themes 155-233 -> 58-94 ms je Aufruf; Lighthouse Desktop: der lange Task von theme.min.js (68-79 ms) ist weg, TBT 23 -> 0 ms, FCP und LCP unveraendert

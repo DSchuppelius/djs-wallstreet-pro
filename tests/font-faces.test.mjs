@@ -6,7 +6,7 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Test fuer die Stylesheets der Seitenschriften (assets/css/fonts/site_font-faces*.css):
+ * Test fuer die Stylesheets der Schriften (assets/css/fonts/site_font-faces*.css, local-families.css):
  * Jede genannte Schriftdatei liegt im Theme. Fuer die nach Zeichenbereichen geteilten Schriften
  * (tools/font-ranges.json) gilt ausserdem: Die Bereiche ueberschneiden sich nicht, zu jeder
  * Schrift und jedem Bereich gibt es die Datei, das Stylesheet nennt zu ihr genau diesen Bereich,
@@ -38,7 +38,9 @@ const regeln = (datei) =>
     });
 
 // 1. Jede Schriftdatei, die ein Stylesheet nennt, liegt im Theme
-const stylesheets = readdirSync(new URL(ordner, wurzel)).filter((d) => /^site_font-faces.*\.css$/.test(d));
+// local-families.css: die Schriften unter ihrem Google-Namen (Customizer, Plugins wie der Slider) -
+// eine geteilte Schrift muss dort dieselben Dateien nennen, sonst laedt sie zweimal
+const stylesheets = readdirSync(new URL(ordner, wurzel)).filter((d) => /^(site_font-faces.*|local-families)\.css$/.test(d));
 pruefe(stylesheets.length > 0, "Keine Stylesheets site_font-faces*.css gefunden");
 for (const datei of stylesheets) {
     for (const regel of regeln(ordner + datei)) {
