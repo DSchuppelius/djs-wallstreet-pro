@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.61.0
+- **Version:** 3.62.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -233,6 +233,46 @@ Drawing: `DJS_Share_Image` (`tests/share-image.test.php`). The symbols are drawn
 `MaterialIcons-Regular.codepoints` lists name and character, written from the font by
 `node tools/material-icons.mjs` (`tests/material-icons.test.mjs` checks list, WOFF2, WOFF and TTF).
 Filters: `djs_share_image_enabled`, `djs_share_image_context`, `djs_share_image_https_hosts`.
+
+### Embedding tools on other websites
+
+Below every tool, "Embed" opens a window with the code for a frame (iframe) that shows the tool on
+another website: colour scheme to choose (system, light, dark), a preview and "Copy code". A small
+script in the code lets the frame grow with the tool; without it, the frame stays 640 pixels high
+and scrolls.
+
+The frame shows `<tool>/embed/` (`template-parts/tool/embed.php`): instead of WordPress' card with
+title and excerpt, the tool itself in the theme's frame and panel - title, calculator or table,
+the "no warranty" notice and "A tool by <site>", both linking back to the tool. No header, menu,
+consent or statistics: only files from WordPress, the theme and the Post-Types and AngularJS
+plugins are printed, the theme script, the web app and the calculators' share bar stay out.
+`assets/js/tool-embed.js` reports the height to the page around the frame in the format of
+WordPress' `wp-embed.js` - WordPress sites that paste the tool's address (oEmbed) get the same
+embed and start at 640 pixels.
+
+Whether a browser shows the frame on another website is decided by the server's
+`X-Frame-Options` and `Content-Security-Policy: frame-ancestors` headers. The window asks the server
+and says so when embedding only works on certain websites, only on the site itself or not at all.
+To allow it everywhere, drop `X-Frame-Options` for `/embed/` addresses and open `frame-ancestors`
+there; every other page keeps its protection. With Apache, after the lines that set the headers
+(server configuration or `.htaccess`):
+
+```apache
+<If "%{THE_REQUEST} =~ m#^[A-Z]+ /[^?\s]*/embed/?(\?\S*)? HTTP/#">
+    Header unset X-Frame-Options
+    Header always unset X-Frame-Options
+    Header edit Content-Security-Policy "frame-ancestors [^;,]*" "frame-ancestors *"
+    Header always edit Content-Security-Policy "frame-ancestors [^;,]*" "frame-ancestors *"
+</If>
+```
+
+`THE_REQUEST` is the original request line: WordPress' rewrite to `index.php` makes
+`REQUEST_URI` and variables from `SetEnvIf` useless here. Both header tables (with and without
+`always`) are covered, and the other directives of the policy stay.
+
+Rules: `DJS_Tool_Embed` (`tests/tool-embed.test.php`), the window in `assets/js/tools.js`
+(`tests/tool-embed.test.mjs`). Filters: `djs_tool_embed_enabled`, `djs_tool_embed_asset_prefixes`,
+`djs_tool_embed_dequeue`.
 
 ### Site Title and Description
 

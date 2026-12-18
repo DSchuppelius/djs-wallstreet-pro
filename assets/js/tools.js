@@ -10,6 +10,7 @@
  *  4. Uebersicht "hub": Suche im Katalog, Reiter, zuletzt benutzt
  *  5. Tabellen der Databox: suchen, sortieren, CSV
  *  6. Web-App: installieren und offline speichern (Post-Types-Plugin, window.djsApp)
+ *  7. Tool einbetten: Code fuer einen Rahmen auf einer anderen Website
  */
 (() => {
     "use strict";
@@ -763,6 +764,176 @@
         if (app.state.offline) pinFavorites().then(refresh, refresh);
     }
 
+    /* ------------------------------------------------------------------
+     * 10g. Tool einbetten (functions/theme/tool_embed.php): das Fenster "Einbetten"
+     *      (template-parts/tool/embed-dialog.php). Es zeigt den Code fuer einen Rahmen mit dem
+     *      Tool - Farbschema waehlbar - und fragt beim Oeffnen den Server, wo er Einbettungen
+     *      zulaesst: Das legen die Kopfzeilen X-Frame-Options und Content-Security-Policy
+     *      (frame-ancestors) fest, die der Server der Website setzt, nicht WordPress.
+     * ---------------------------------------------------------------- */
+
+    /** Bausteine ohne Seite (Tests: tests/tool-embed.test.mjs) */
+    const embedKit = (() => {
+        // Grenzen der Hoehe wie DJS_Tool_Embed::MIN_HEIGHT / MAX_HEIGHT
+        const MIN = 200;
+        const MAX = 5000;
+        const CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+        /** Kennung des Rahmens aus Zufallszahlen (crypto.getRandomValues), nur Buchstaben und Ziffern wie bei WordPress */
+        const secret = (bytes) => Array.from(bytes, (byte) => CHARS[byte % CHARS.length]).join("");
+
+        const attr = (text) => String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+        /**
+         * Code zum Einbetten: der Rahmen und ein Skript, das ihn so hoch macht, wie die Einbettung
+         * meldet (assets/js/tool-embed.js). Es nimmt nur Nachrichten aus genau diesem Rahmen mit
+         * genau diesem secret an. Ohne Skript (manche Baukaesten entfernen es) bleibt der Rahmen
+         * bei der Anfangshoehe und scrollt. radius: Rundung der Ecken in Pixeln wie die Rahmen der Seite.
+         */
+        const snippet = ({ url, title, height, secret: key, radius }) => {
+            const style = "display:block;width:100%;max-width:100%;height:" + Math.round(height) + "px;border:0" + (radius > 0 ? ";border-radius:" + Math.round(radius) + "px;overflow:hidden" : "");
+            const frame = '<iframe src="' + attr(url + "#?secret=" + key) + '" title="' + attr(title) + '" style="' + style + '" loading="lazy" allow="clipboard-write" data-djs-embed="' + key + '"></iframe>';
+            const script =
+                "<script>(function(f){window.addEventListener(\"message\",function(e){var d=e.data;" +
+                "if(!f||e.source!==f.contentWindow||!d||d.secret!==\"" + key + "\"||d.message!==\"height\")return;" +
+                "var h=parseInt(d.value,10);if(h>0)f.style.height=Math.min(Math.max(h," + MIN + ")," + MAX + ")+\"px\"})})" +
+                "(document.querySelector('iframe[data-djs-embed=\"" + key + "\"]'));</" + "script>";
+            return frame + "\n" + script;
+        };
+
+        // Quelle aus frame-ancestors als Host (ohne Schema, Port und Pfad); "*" und reine Schemata erlauben alles
+        const source = (value, host) => {
+            const text = value.toLowerCase();
+            if (text === "'self'") return host;
+            if (text === "*" || /^[a-z][a-z0-9+.-]*:$/.test(text)) return "*";
+            if (text.startsWith("'")) return "";
+            return text.replace(/^[a-z][a-z0-9+.-]*:\/\//, "").replace(/[/?#].*$/, "").replace(/:(\d+|\*)$/, "");
+        };
+
+        /**
+         * Wo zeigt ein Browser die Einbettung? Aus den Kopfzeilen der Antwort:
+         *   { mode: "any" }                  ueberall
+         *   { mode: "self" }                 nur auf Seiten dieser Website
+         *   { mode: "list", hosts: [...] }   nur auf diesen Websites
+         *   { mode: "none" }                 nirgends
+         * frame-ancestors geht vor X-Frame-Options. Mehrere Richtlinien muessen alle zustimmen
+         * (Schnittmenge). X-Frame-Options wie im HTML-Standard: mehrere verschiedene Werte mit
+         * DENY, SAMEORIGIN oder ALLOWALL sperren, unbekannte Werte allein sperren nichts.
+         */
+        const frameRule = (csp, xfo, host) => {
+            host = String(host || "").toLowerCase().replace(/:\d+$/, "");
+            const policies = String(csp || "")
+                .split(",")
+                .map((policy) => {
+                    const directive = policy
+                        .split(";")
+                        .map((part) => part.trim().split(/\s+/))
+                        .find((parts) => parts[0].toLowerCase() === "frame-ancestors");
+                    return directive ? directive.slice(1) : null;
+                })
+                .filter(Boolean);
+            if (!policies.length) {
+                const values = [...new Set(String(xfo || "").split(",").map((value) => value.trim().toLowerCase()).filter(Boolean))];
+                if (values.length > 1) return values.some((value) => ["deny", "sameorigin", "allowall"].includes(value)) ? { mode: "none" } : { mode: "any" };
+                if (values[0] === "deny") return { mode: "none" };
+                if (values[0] === "sameorigin") return { mode: "self" };
+                return { mode: "any" };
+            }
+            let hosts = null;
+            for (const sources of policies) {
+                const list = [...new Set(sources.map((value) => source(value, host)).filter(Boolean))];
+                if (list.includes("*")) continue;
+                hosts = hosts === null ? list : hosts.filter((entry) => list.includes(entry));
+            }
+            if (hosts === null) return { mode: "any" };
+            if (!hosts.length) return { mode: "none" };
+            if (hosts.length === 1 && hosts[0] === host) return { mode: "self" };
+            return { mode: "list", hosts };
+        };
+
+        return { snippet, frameRule, secret };
+    })();
+
+    function initToolEmbed() {
+        const dialog = doc.getElementById("tool-embed-dialog");
+        const code = dialog?.querySelector("[data-embed-code]");
+        const base = dialog?.dataset.embedUrl || "";
+        if (!dialog || !code || !base) return;
+        const schemes = Array.from(dialog.querySelectorAll("[data-embed-scheme]"));
+        const preview = dialog.querySelector("[data-embed-preview]");
+        const copy = dialog.querySelector("[data-embed-copy]");
+        const note = dialog.querySelector("[data-embed-note]");
+        let key = "";
+
+        const scheme = () => (schemes.find((button) => button.getAttribute("aria-pressed") === "true") || schemes[0])?.dataset.embedScheme || "auto";
+        const url = () => base + (base.includes("?") ? "&" : "?") + "scheme=" + scheme();
+        // Rundung der Rahmen dieser Seite (--radius-box) in Pixeln - der Rahmen auf der fremden Seite sieht dann aus wie hier
+        const radius = () => {
+            const probe = doc.createElement("div");
+            probe.style.cssText = "position:absolute;visibility:hidden;border-radius:var(--radius-box,0)";
+            doc.body.appendChild(probe);
+            const value = parseFloat(getComputedStyle(probe).borderTopLeftRadius) || 0;
+            probe.remove();
+            return value;
+        };
+        const render = () => {
+            code.value = embedKit.snippet({ url: url(), title: dialog.dataset.embedTitle || "", height: Number(dialog.dataset.embedHeight) || 640, secret: key, radius: radius() });
+            if (preview) preview.href = url();
+        };
+
+        // Beim ersten Oeffnen: Wo laesst der Server Einbettungen zu? Gefragt wird die Adresse der Einbettung selbst.
+        let asked = false;
+        const ask = () => {
+            if (asked || !note || typeof fetch !== "function") return;
+            asked = true;
+            fetch(base, { method: "HEAD", credentials: "same-origin", cache: "no-store" })
+                .then((response) => {
+                    const rule = embedKit.frameRule(response.headers.get("content-security-policy"), response.headers.get("x-frame-options"), window.location.host);
+                    const text = note.querySelector("[data-embed-note-text]");
+                    if (rule.mode === "any" || !text) return;
+                    text.textContent = rule.mode === "list" ? (note.dataset.list || "").replace("%s", rule.hosts.join(", ")) : note.dataset[rule.mode] || "";
+                    note.hidden = false;
+                })
+                .catch(() => {
+                    asked = false;
+                });
+        };
+
+        const open = () => {
+            key = embedKit.secret(window.crypto.getRandomValues(new Uint8Array(10)));
+            render();
+            ask();
+        };
+        doc.querySelectorAll('[data-dialog-open="tool-embed-dialog"]').forEach((button) => button.addEventListener("click", open));
+
+        schemes.forEach((button) =>
+            button.addEventListener("click", () => {
+                schemes.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+                render();
+            }),
+        );
+
+        // Kopieren: Zwischenablage, sonst markieren - dann kopiert der Besucher selbst
+        let reset = 0;
+        copy?.addEventListener("click", () => {
+            const label = copy.querySelector("[data-embed-label]");
+            const done = () => {
+                if (!label) return;
+                label.dataset.text = label.dataset.text || label.textContent;
+                label.textContent = copy.dataset.copied || label.dataset.text;
+                clearTimeout(reset);
+                reset = setTimeout(() => (label.textContent = label.dataset.text), 2500);
+            };
+            const select = () => {
+                code.focus();
+                code.select();
+            };
+            if (navigator.clipboard?.writeText) navigator.clipboard.writeText(code.value).then(done, select);
+            else select();
+        });
+        code.addEventListener("focus", () => code.select());
+    }
+
     const init = () => {
         initToolFilter();
         initToolFavorites();
@@ -771,6 +942,7 @@
         initToolDrawers();
         initTableTools();
         initToolApp();
+        initToolEmbed();
     };
 
     if (doc.readyState === "loading") {
