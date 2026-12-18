@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.63.6:
+
+1. Hintergrundbilder der Baender (Features, Testimonials) laden erst kurz vor dem Fenster: Ein CSS-Hintergrund kennt kein loading="lazy", der Browser holte das Bild des Features-Bands (live 181 KiB) gleich beim ersten Zeichnen - am Telefon nach 1,6 s, noch vor dem ersten Bild des Sliders, obwohl das Band elf Bildschirme tiefer liegt. Jetzt gibt theme.js (initLazyBackgrounds) es 1250 px vorher frei, wie Chrome bei loading="lazy"; live gemessen: ohne Scrollen gar nicht, sonst rund 1200 px vor dem Band, im Bild wie bisher. Ohne Skript laedt es sofort wie bisher (die Regel gilt nur mit der Klasse .js aus dem Kopfskript), ohne IntersectionObserver ebenfalls
+2. Beide Vorlagen geben das Bild ueber einen Helfer aus (djs_section_background_attributes, functions/theme/section_background.php) statt jede fuer sich
+3. tests/section-background.test.mjs (Vorlagen, Regel in Quelle und Build, der Baustein aus theme.js gegen ein nachgebautes Fenster: Vorlauf, Freigabe nur in der Naehe, neu gerenderte Teile im Customizer, ohne IntersectionObserver) und tests/section-background.test.php (Helfer, Entschaerfen); tests/load-on-ready.test.php prueft das Features-Band mit und ohne Bild
+
 #### Version 3.63.5:
 
 1. Cookie-Kaestchen: Das Leuchten, solange noch nichts entschieden ist, laeuft auf der Grafikkarte. Es animierte box-shadow (bis 26 px Unschaerfe), das malt der Browser in jedem Bild neu - zehn Sekunden lang, mitten im Laden der Seite (PageSpeed: "Nicht unterstuetzte CSS-Property: box-shadow"). Jetzt liegt der staerkere Schein auf einer eigenen Ebene (::after), die nur ihre Deckkraft aendert; im Bild wie bisher

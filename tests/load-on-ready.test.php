@@ -13,7 +13,8 @@
  *     des GDPR Framework - einmal, auch wenn der Hook zweimal laeuft; nicht ohne das Plugin, nicht
  *     ohne Build, abschaltbar per Filter
  *   - Features-Abschnitt (template-parts/index/index-features.php): Bild aus der Mediathek mit
- *     Breite und Hoehe, die Zuordnung Adresse -> Mediathek gemerkt; fremde Adresse wie bisher
+ *     Breite und Hoehe, die Zuordnung Adresse -> Mediathek gemerkt; fremde Adresse wie bisher;
+ *     Hintergrund mit data-bg-lazy (functions/theme/section_background.php)
  */
 PHP_SAPI === "cli" || exit;
 
@@ -73,6 +74,7 @@ class PT { public function get(string $key) { return $GLOBALS["pt"][$key] ?? "";
 function djs_pt(): PT { return new PT(); }
 
 require $wurzel . "/functions/scripts/load_on_ready.php";
+require $wurzel . "/functions/theme/section_background.php";
 
 /* ---------- Skripte mit DOMContentLoaded ---------- */
 check("Hook: spaet in wp_enqueue_scripts (nach dem Plugin, Prioritaet 10)", $GLOBALS["aktionen"], [["wp_enqueue_scripts", "theme_scripts_on_ready", 100]]);
@@ -144,6 +146,14 @@ $GLOBALS["pt"]["theme_feature_image"] = "https://cdn.example.net/fremd.png";
 preg_match('~<img [^>]*class="features__img[^"]*"[^>]*>~', $vorlage(), $img);
 check("fremde Adresse: Bild wie bisher", $img[0] ?? "", '<img class="features__img features-img" src="https://cdn.example.net/fremd.png" alt="" loading="lazy">');
 check("fremde Adresse: auch das Nichtfinden gemerkt", $GLOBALS["transients"]["djs_ws_feature_" . md5("https://cdn.example.net/fremd.png")] ?? null, 0);
+
+/* ---------- Features-Abschnitt: Hintergrund erst kurz vor dem Fenster ---------- */
+preg_match('~<section [^>]*>~', $vorlage(), $band);
+check("ohne Hintergrund: kein Stil, kein data-bg-lazy", $band[0] ?? "", '<section class="section section--bleed features-section">');
+$GLOBALS["pt"]["theme_feature_background"] = "https://example.org/wp-content/uploads/2022/09/hintergrund-scaled.jpg";
+$GLOBALS["pt"]["theme_feature_background_fixed"] = true;
+preg_match('~<section [^>]*>~', $vorlage(), $band);
+check("Hintergrund: Bild mit data-bg-lazy", $band[0] ?? "", '<section class="section section--bleed features-section section--fixed-bg" style="--section-bg: url(\'https://example.org/wp-content/uploads/2022/09/hintergrund-scaled.jpg\')" data-bg-lazy>');
 
 echo "load-on-ready.test.php: $passed bestanden, $failed fehlgeschlagen\n";
 exit($failed ? 1 : 0);

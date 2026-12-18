@@ -1413,6 +1413,30 @@
         cards.forEach((card) => observer.observe(card));
     }
 
+    /** Hintergrundbilder der Baender (Features, Testimonials) erst kurz vor dem Fenster: Bis dahin
+     *  haelt sections.css sie ueber data-bg-lazy zurueck (functions/theme/section_background.php).
+     *  1250px Vorlauf wie bei loading="lazy" in Chrome - das Bild ist da, bevor das Band ins Bild
+     *  kommt. Ohne IntersectionObserver alle sofort. Neu gerenderte Teile im Customizer auch. */
+    function initLazyBackgrounds() {
+        const release = (band) => band.removeAttribute("data-bg-lazy");
+        let observer = null;
+        if ("IntersectionObserver" in window) {
+            observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        release(entry.target);
+                        observer.unobserve(entry.target);
+                    });
+                },
+                { rootMargin: "1250px 0px" },
+            );
+        }
+        const scan = () => doc.querySelectorAll("[data-bg-lazy]").forEach((band) => (observer ? observer.observe(band) : release(band)));
+        scan();
+        window.wp?.customize?.selectiveRefresh?.bind("partial-content-rendered", scan);
+    }
+
     function markEmptyEmbeds() {
         doc.querySelectorAll(".wp-block-embed__wrapper").forEach((wrapper) => {
             if (wrapper.children.length === 0) wrapper.classList.add("no-element");
@@ -1564,6 +1588,7 @@
         fitTagCanvas();
         initTagCanvasScheme();
         initRevSliderFlow();
+        initLazyBackgrounds();
         initNavigation();
         initHeaderFit();
         initStickyHeader();
