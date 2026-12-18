@@ -100,7 +100,7 @@ $effect = $pt->get("animation") === "fade" ? "fade" : "slide"; ?>
                                  gezeigten Slide. Ohne JavaScript greift das <noscript>-Bild. */
                         $img = "";
                         if (!empty($slide["image"])) {
-                            djs_hero_ensure_sizes((int) $slide["image"]);
+                            djs_ensure_image_sizes((int) $slide["image"], "bigbanner-thumb");
                             /* sizes: Das Bild fuellt die Slide (object-fit: cover) und ist dadurch breiter als der
                                Bildschirm - ab ca. 835px rund 2010px (Slide 750px hoch, Bild 2144:800). Auf Telefonen
                                reicht die 1608er Fassung (immer noch ueber 1,3-fache Pixeldichte). "auto" (setzt

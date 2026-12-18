@@ -3690,6 +3690,8 @@
        (inklusive der dunklen Kante) */
     :is(.portfolio-pane, .portfolio-page) .portfolio-card {
         --tile-h: 240px;
+        /* Hoehe der Bildflaeche: die Kachel ohne die dunkle Kante oben und unten */
+        --tile-img: calc(var(--tile-h) - 2 * var(--tile-edge, 0px));
     }
 
     :is(.portfolio-pane, .portfolio-page) .card-grid--3 > .portfolio-card {
@@ -3717,7 +3719,18 @@
 
     :is(.portfolio-pane, .portfolio-page) .portfolio-card__media {
         aspect-ratio: auto;
-        height: calc(var(--tile-h) - 2 * var(--tile-edge, 0px));
+        height: var(--tile-img);
+    }
+
+    /* Das Bild ist quadratisch, die Flaeche nicht. object-fit: cover zeigt es als Quadrat mit der
+       laengeren Seite der Flaeche - in einer hohen, schmalen Kachel also so breit, wie sie hoch ist.
+       Das Element ist deshalb mindestens so breit wie hoch, mittig, die Kachel schneidet den Rest
+       ab: dasselbe Bild, aber der Browser waehlt die Datei nach der Breite des Elements (sizes="auto")
+       und nahm bisher in hohen Kacheln eine zu kleine Fassung (Vorlage "2 Spalten": 600 px hoch). */
+    :is(.portfolio-pane, .portfolio-page) .portfolio-card__media > img {
+        width: max(100%, var(--tile-img));
+        max-width: none;
+        margin-inline: calc((100% - max(100%, var(--tile-img))) / 2);
     }
 
     /* Inhaltsfenster der Projektseite: etwas mehr Luft wie bisher */
@@ -3823,7 +3836,7 @@
         }
 
         :is(.portfolio-pane, .portfolio-page) .portfolio-card__media > img {
-            height: calc(var(--tile-h) - 2 * var(--tile-edge, 0px));
+            height: var(--tile-img);
             aspect-ratio: auto;
         }
 
