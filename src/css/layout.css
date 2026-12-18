@@ -1807,21 +1807,25 @@
         display: none;
     }
 
+    /* Ein- und Ausblenden nur ueber die Deckkraft: Dann laeuft es auf der Grafikkarte weiter, auch
+       wenn die Seite gerade rechnet (Slider, Diagramme). Eine weitere Eigenschaft in derselben
+       Animation (frueher visibility) oder eine zweite Animation der Deckkraft (frueher die Freigabe
+       nach 8 s) holt jede Ein- und Ausblendung in den Hauptthread - dort stockte sie, und die Blende
+       verschwand nach einer Pause hart. Fuer Tastatur und Vorleser ist sie ueber inert unerreichbar
+       (page-fader.php), auch solange sie noch durchsichtig auf ihren Auftritt wartet. */
     @keyframes page-fader-in {
         from {
             opacity: 0;
-            visibility: hidden;
         }
 
         to {
             opacity: 1;
-            visibility: visible;
         }
     }
 
+    /* Freigabe ohne Skript: nur visibility - die Deckkraft gehoert dem Ein- und Ausblenden */
     @keyframes page-fader-release {
         to {
-            opacity: 0;
             visibility: hidden;
         }
     }

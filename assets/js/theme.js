@@ -931,29 +931,70 @@
         if (!fader) return;
 
         const setProgress = (value) => fader.style.setProperty("--p", String(Math.round(Math.min(100, Math.max(0, value)))));
+        const opacityNow = () => parseFloat(getComputedStyle(fader).opacity) || 0;
         let leaveTimer = 0;
+        // Laufendes Ausblenden (Animation) - solange es laeuft, setzt ein zweiter Aufruf nicht neu an
+        let hiding = null;
+
+        // Die Deckkraft uebernimmt ab jetzt eine eigene Animation: Ein- und Ausblenden des CSS
+        // (layout.css) enden dort, wo sie gerade stehen. Liefe die Einblendung weiter, stiege die
+        // Blende unter der neuen Animation weiter an; als zweite Animation der Deckkraft hielte sie
+        // die neue ausserdem im Hauptthread fest. Die Freigabe nach 8 s (nur visibility) bleibt.
+        const takeOver = (keyframes, options) => {
+            fader.getAnimations().forEach((animation) => {
+                if (animation.animationName !== "page-fader-release") animation.cancel();
+            });
+            return fader.animate(keyframes, { easing: "ease", fill: "both", ...options });
+        };
+
+        const finishHide = () => {
+            hiding = null;
+            fader.classList.add("is-hidden");
+            root.classList.remove("fader-continue");
+            root.style.removeProperty("--fader-from");
+            fader.getAnimations().forEach((animation) => animation.cancel());
+        };
 
         const hide = (instant = false) => {
             window.clearTimeout(leaveTimer);
             if (fader.classList.contains("is-hidden")) return;
+            // Schon im Ausblenden (die Freigabe nach 2,5 s kam vor dem load-Ereignis): so lassen.
+            // Frueher setzte der zweite Aufruf mit der halben Deckkraft neu an, die Blende sprang hoch.
+            if (hiding && !instant) return;
             setProgress(100);
-            const opacity = parseFloat(getComputedStyle(fader).opacity) || 0;
+            const opacity = opacityNow();
             if (instant || opacity < 0.05 || mqReducedMotion.matches || typeof fader.animate !== "function") {
-                fader.classList.add("is-hidden");
-                root.classList.remove("fader-continue");
-                root.style.removeProperty("--fader-from");
+                finishHide();
                 return;
             }
-            // Schon sichtbar: den vollen Rahmen kurz zeigen, dann weich ausblenden
-            fader
-                .animate([{ opacity }, { opacity: 0 }], { duration: 350, delay: 200, easing: "ease", fill: "forwards" })
-                .finished.then(() => {
-                    fader.classList.add("is-hidden");
-                    root.classList.remove("fader-continue");
-                    root.style.removeProperty("--fader-from");
-                    fader.getAnimations().forEach((animation) => animation.cancel());
+            // Ab der Deckkraft von jetzt, ohne Sprung (fill "both" haelt sie auch in der Wartezeit).
+            // Ganz sichtbar: den vollen Rahmen kurz zeigen, dann weich ausblenden. Noch beim
+            // Einblenden (die Seite kam schnell): gleich zurueck, so schnell, wie sie kam.
+            const full = opacity > 0.99;
+            const animation = takeOver([{ opacity }, { opacity: 0 }], { duration: full ? 350 : Math.max(120, Math.round(350 * opacity)), delay: full ? 200 : 0 });
+            hiding = animation;
+            animation.finished
+                .then(() => {
+                    if (hiding === animation) finishHide();
                 })
                 .catch(() => {});
+        };
+
+        // Seitenwechsel: Ist die Blende weg, startet sie neu (CSS: 0,3 s warten, dann einblenden).
+        // Blendet sie gerade aus, kehrt sie von dort aus um, statt erst zu verschwinden oder auf
+        // volle Deckkraft zu springen. Steht sie noch vom Laden dieser Seite, bleibt sie stehen.
+        const show = () => {
+            window.clearTimeout(leaveTimer);
+            setProgress(0);
+            if (fader.classList.contains("is-hidden")) {
+                fader.classList.remove("is-hidden");
+            } else if (hiding) {
+                const opacity = opacityNow();
+                hiding = null;
+                takeOver([{ opacity }, { opacity: 1 }], { duration: Math.max(120, Math.round(250 * (1 - opacity))) });
+            }
+            // Kein Seitenwechsel gefolgt (Download, 204 ...): wieder freigeben
+            leaveTimer = window.setTimeout(() => hide(), 8000);
         };
 
         // Seitenwechsel mit schon sichtbarer Blende: die naechste Seite uebernimmt sie nahtlos
@@ -962,9 +1003,10 @@
         // Cache), ist die Blende beim Wechsel erst halb eingeblendet - frueher zaehlte das nicht,
         // sie verschwand und erschien auf der neuen Seite ein zweites Mal. Die Deckkraft geht mit,
         // damit sie dort von derselben Stelle aus weiter einblendet.
+        // Beim Ausblenden geht sie nicht mit: Sie war auf dem Weg nach draussen, nicht beim Laden.
         window.addEventListener("pagehide", () => {
-            if (fader.classList.contains("is-hidden")) return;
-            const opacity = parseFloat(getComputedStyle(fader).opacity) || 0;
+            if (fader.classList.contains("is-hidden") || hiding) return;
+            const opacity = opacityNow();
             if (opacity < 0.03) return;
             try {
                 sessionStorage.setItem("djsFader", Date.now() + ":" + opacity.toFixed(2));
@@ -1020,12 +1062,7 @@
             // erst, wenn die naechste Seite auf sich warten laesst. Faengt ein spaeteres Skript den
             // Klick doch noch ab, bleibt sie aus.
             window.setTimeout(() => {
-                if (event.defaultPrevented) return;
-                fader.getAnimations().forEach((animation) => animation.cancel());
-                setProgress(0);
-                fader.classList.remove("is-hidden");
-                // Kein Seitenwechsel gefolgt (Download, 204 ...): wieder freigeben
-                leaveTimer = window.setTimeout(() => hide(), 8000);
+                if (!event.defaultPrevented) show();
             }, 0);
         });
 
