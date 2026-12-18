@@ -67,6 +67,10 @@ function djs_team_member(?int $post_id = null): array {
         }
     }
 
+    if (has_post_thumbnail($post_id)) {
+        djs_ensure_image_sizes((int) get_post_thumbnail_id($post_id), 'port-thumb');
+    }
+
     return [
         'name'        => get_the_title($post_id),
         'designation' => $meta('designation_meta_save'),
@@ -220,6 +224,9 @@ function djs_portfolio_item(?int $post_id = null, string $size = 'port-thumb', i
     $project   = (string) get_post_meta($post_id, 'meta_project_link', true);
     $button    = (string) get_post_meta($post_id, 'meta_button_link', true);
     $thumb_id  = get_post_thumbnail_id($post_id);
+    if ($thumb_id) {
+        djs_ensure_image_sizes((int) $thumb_id, $size); // kleinere Fassungen fuer die Kachel (theme_functions.php)
+    }
     // Alt-Text aus der Mediathek, sonst der Projekttitel: die Kachel besteht sichtbar nur aus dem Bild
     $alt       = $thumb_id ? (trim((string) get_post_meta($thumb_id, '_wp_attachment_image_alt', true)) ?: djs_plain_title(get_the_title($post_id))) : '';
 
