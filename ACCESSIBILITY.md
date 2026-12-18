@@ -14,6 +14,8 @@ Diese Datei beschreibt nur das Theme. Fuer die Erklaerung zur Barrierefreiheit e
   - Die Suche im Kopf heisst "Website durchsuchen".
   - Ein Suchblock heisst wie seine Beschriftung, in einem Widget-Bereich mit dessen Namen dahinter, z. B. "Suchen – Seitenleiste".
 - Jede Seite hat genau eine Hauptueberschrift; die Titel der Widgets sind Ueberschriften der zweiten Ebene.
+- Wiederholte Links auf Karten (Projekte, Leistungen, Team, Kommentarzahl) nennen dem Bildschirmleser, wozu sie gehoeren, z. B. "GitHub – PHP E-Rechnung Toolkit" oder "2 Kommentare – Titel des Beitrags". Der sichtbare Text steht vorn, so findet ihn auch die Sprachsteuerung.
+- Symbole werden nicht vorgelesen, auch die aus dem Stylesheet: der Pfeil im Button, das Zeichen zum Aufklappen, die Pfeile der Beitragsnavigation.
 
 ### Tastatur und Fokus
 
@@ -55,6 +57,7 @@ Eine eigene Druckansicht zeigt den ganzen Inhalt. Akkordeon und Reiter stehen da
 | Tastatur | Tab durch eine Seite: Reihenfolge, sichtbarer Fokus, nichts verdeckt | Browser, Schritt fuer Schritt |
 | Zoom 400 % | 320 x 256 CSS-Pixel: kein waagerechtes Scrollen | Browser |
 | Pixel | Kontrast jedes Textes gegen die Bildpunkte dahinter, auch auf Verlaeufen, Glanzkanten, Glas und Bildern | Browser, Bildschirmfoto ohne Schrift |
+| Namen | Kein Symbolname im Namen von Links und Buttons; gleiche Namen mit verschiedenen Zielen werden zum Pruefen gelistet (WCAG 2.4.9, AAA) | Barrierefreiheitsbaum von Chrome |
 
 axe misst Kontrast nur gegen einfarbige Flaechen und uebergeht alles auf Verlaeufen und Bildern - im Theme also Glanz-Buttons, Glas und alles auf dem Hintergrundbild. Das deckt der Modus `pixel` ab. Er laeuft nicht im Standard-Durchgang, weil er je Text ein Bildschirmfoto braucht: `node tools/a11y.mjs pixel`.
 

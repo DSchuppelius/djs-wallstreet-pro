@@ -2307,6 +2307,12 @@
         -webkit-font-feature-settings: "liga";
         font-feature-settings: "liga";
         transition: width 0.5s ease;
+
+        /* Ohne Vorlesetext, wo der Browser es kann. Mit var() nur hinter @supports: Ein Browser ohne
+           die Schreibweise verwuerfe den Wert erst beim Berechnen und zeigte gar kein Zeichen */
+        @supports (content: "" / "") {
+            content: var(--btn-glyph) / "";
+        }
     }
 
     .entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]):is(:hover, :focus-visible),
@@ -2542,6 +2548,8 @@
 
     .entry-content .btn[symbol-name]:not(.not, .swiper-pagination-bullet, [class*="btn-"])::before {
         content: attr(symbol-name);
+        /* Ohne Vorlesetext, wo der Browser es kann */
+        content: attr(symbol-name) / "";
     }
 
     .entry-content .btn.big:not(.not, [class*="btn-"]) {

@@ -591,6 +591,12 @@
         -webkit-font-feature-settings: "liga";
         font-feature-settings: "liga";
         transition: width 0.5s ease;
+
+        /* Ohne Vorlesetext, wo der Browser es kann. Mit var() nur hinter @supports: Ein Browser ohne
+           die Schreibweise verwuerfe den Wert erst beim Berechnen und zeigte gar kein Zeichen */
+        @supports (content: "" / "") {
+            content: var(--nav-glyph) / "";
+        }
     }
 
     .post-nav .nav-next a::before {
@@ -923,6 +929,8 @@
 
     .comment-respond.is-folded .comment-reply-title::after {
         content: "expand_more";
+        /* Ohne Vorlesetext, wo der Browser es kann */
+        content: "expand_more" / "";
         margin-inline-start: auto;
         font-family: "Material Icons";
         font-size: 1.5rem;
@@ -1219,6 +1227,8 @@
 
     .comment-form .akismet_comment_form_privacy_notice::before {
         content: "verified_user";
+        /* Ohne Vorlesetext, wo der Browser es kann */
+        content: "verified_user" / "";
         position: absolute;
         top: 1rem;
         left: 0;

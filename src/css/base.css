@@ -314,6 +314,8 @@
    (gleiche Bereiche wie das Unterstreichen; Buttons, Bilder und Symbole ausgenommen) */
 .a_mark_targets :where(.entry-content, .comment-content, .comment-respond, .widget, .footer-copyright) a[target="_blank"]:not(.btn, .wp-block-button__link, .sd-button, .tag-cloud-link, .lcd a, .cookies a, :has(img, svg, iframe))::after {
     content: "\f35d";
+    /* Ohne Vorlesetext, wo der Browser es kann */
+    content: "\f35d" / "";
     font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "FontAwesome";
     font-weight: 900;
     font-size: 0.7em;

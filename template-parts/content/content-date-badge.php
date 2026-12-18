@@ -28,7 +28,7 @@ $label         = sprintf(
         <span class="post-date-badge__month"><?php echo esc_html(get_the_date("M")); ?></span>
     </time>
     <?php if ($linked) { ?>
-        <a class="post-date-badge__comments comment" href="<?php comments_link(); ?>" aria-label="<?php echo esc_attr($label); ?>">
+        <a class="post-date-badge__comments comment" href="<?php comments_link(); ?>" aria-label="<?php echo esc_attr($label . djs_link_context(get_the_title())); ?>">
             <i class="fa-regular fa-comment" aria-hidden="true"></i><?php echo esc_html(number_format_i18n($count)); ?>
         </a>
     <?php } else { ?>

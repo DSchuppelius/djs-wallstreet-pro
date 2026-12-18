@@ -46,7 +46,7 @@ if ($format_label === "" && !$show_date && !$show_comments && !is_sticky()) {
         <a class="post-meta__comments" href="<?php comments_link(); ?>">
             <span class="material-icons" aria-hidden="true">chat_bubble_outline</span><?php
             /* translators: %s: number of comments */
-            echo esc_html(sprintf(_n("%s comment", "%s comments", get_comments_number(), "djs-wallstreet-pro"), number_format_i18n(get_comments_number()))); ?>
+            echo esc_html(sprintf(_n("%s comment", "%s comments", get_comments_number(), "djs-wallstreet-pro"), number_format_i18n(get_comments_number()))) . djs_link_context_html(get_the_title()); ?>
         </a>
     <?php } ?>
 </div>

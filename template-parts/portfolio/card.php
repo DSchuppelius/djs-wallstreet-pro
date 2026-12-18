@@ -10,6 +10,7 @@
  * Portfolio-Kachel mit Hover-Overlay. $args: item (djs_portfolio_item), button (Text oder ""),
  * shape ("", "block" oder "clover").
  * Ohne Beitragsbild zeigt die Kachel statt einer Grafik den Titel auf einem Band in Themefarbe.
+ * Die Knoepfe nennen Screenreadern den Projekttitel mit (djs_link_context, link_names.php).
  */
 defined("ABSPATH") || exit;
 
@@ -38,14 +39,14 @@ $target = $item["new_tab"] ? ' target="_blank" rel="noopener"' : ""; ?>
             <div class="portfolio-card__actions">
                 <?php if ($item["show_image"] && $item["full"]) { ?>
                     <a class="btn btn-circle btn-sm" href="<?php echo esc_url($item["full"]); ?>" data-lightbox="portfolio" data-title="<?php echo esc_attr($item["title"]); ?>">
-                        <span class="material-icons" aria-hidden="true">zoom_in</span><span class="screen-reader-text"><?php esc_html_e("Enlarge image", "djs-wallstreet-pro"); ?></span>
+                        <span class="material-icons" aria-hidden="true">zoom_in</span><span class="screen-reader-text"><?php echo esc_html(__("Enlarge image", "djs-wallstreet-pro") . djs_link_context($item["title"])); ?></span>
                     </a>
                 <?php } ?>
                 <a class="btn btn-circle btn-sm" href="<?php echo esc_url($item["url"]); ?>"<?php echo $target; ?> title="<?php echo esc_attr($item["summary"]); ?>">
-                    <span class="material-icons" aria-hidden="true">link</span><span class="screen-reader-text"><?php echo esc_html($item["summary"]); ?></span>
+                    <span class="material-icons" aria-hidden="true">link</span><span class="screen-reader-text"><?php echo esc_html($item["summary"] . djs_link_context($item["title"])); ?></span>
                 </a>
                 <?php if ($button !== "") { ?>
-                    <a class="btn btn-sm btn-primary" href="<?php echo esc_url($item["button_url"]); ?>"<?php echo $item["button_tab"] ? ' target="_blank" rel="noopener"' : ""; ?>><?php echo esc_html($button); ?></a>
+                    <a class="btn btn-sm btn-primary" href="<?php echo esc_url($item["button_url"]); ?>"<?php echo $item["button_tab"] ? ' target="_blank" rel="noopener"' : ""; ?>><?php echo esc_html($button) . djs_link_context_html($item["title"]); ?></a>
                 <?php } ?>
             </div>
         </div>

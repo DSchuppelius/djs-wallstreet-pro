@@ -25,7 +25,7 @@ if (!empty($member["links"]) || $social_band || $social_in_body) { ?>
         <?php foreach ($member["links"] as $link) { ?>
             <li>
                 <a class="social-links__link" href="<?php echo esc_url($link["url"]); ?>" <?php blank_target($link["new_tab"]); ?><?php echo $link["new_tab"] ? ' rel="noopener"' : ""; ?>
-                    aria-label="<?php echo esc_attr($link["label"] . " – " . $member["name"]); ?>">
+                    aria-label="<?php echo esc_attr($link["label"] . djs_link_context($member["name"])); ?>">
                     <i class="<?php echo esc_attr($link["icon"]); ?>" aria-hidden="true"></i>
                 </a>
             </li>
