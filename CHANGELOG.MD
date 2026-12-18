@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.63.5:
+
+1. Cookie-Kaestchen: Das Leuchten, solange noch nichts entschieden ist, laeuft auf der Grafikkarte. Es animierte box-shadow (bis 26 px Unschaerfe), das malt der Browser in jedem Bild neu - zehn Sekunden lang, mitten im Laden der Seite (PageSpeed: "Nicht unterstuetzte CSS-Property: box-shadow"). Jetzt liegt der staerkere Schein auf einer eigenen Ebene (::after), die nur ihre Deckkraft aendert; im Bild wie bisher
+2. tests/animations.test.mjs: jede Animation im gebauten Stylesheet aendert nur Deckkraft und Lage (opacity, transform, translate, rotate, scale, filter) oder steht mit Grund in einer Liste von Ausnahmen (Ladeblenden-Glanz, Darueberfahren, Roehrenbild ...). Eine neue Animation im Hauptthread faellt dort auf, eine Ausnahme, die es nicht mehr gibt, ebenfalls
+
 #### Version 3.63.4:
 
 1. Cookie-Hinweis (Plugin GDPR Framework) erscheint, sobald die Seite gelesen ist (DOMContentLoaded), statt erst nach allen Bildern, Schriften und dem Slider (window.load). Er war das letzte Element im Bild und fuer PageSpeed mobil das groesste (LCP 10,2 s auf daniel-schuppelius.de). Das Theme lenkt dafuer nur den load-Hoerer um, den das Skript des Plugins beim Ausfuehren anmeldet (assets/js/load-on-ready.js als Inline-Skript davor, danach wieder das gewohnte addEventListener) - ein Eingriff um fremden Code herum, eng gefasst; Filter djs_ready_script_handles
