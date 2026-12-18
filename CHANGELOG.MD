@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.63.12:
+
+1. ARD-Manifest (/.well-known/ard.json) mit "specVersion": "0.91" (DJS_Agent_Discovery::ARD_SPEC_VERSION). Ein Manifest unter /.well-known/ SOLL die Fassung seines Formats nennen (ARD 5.1); Lighthouse 13.9 meldet sonst "ARD-Manifest ist gueltig" mit Warnung (Agentisches Browsing 98 statt 100), und ein Katalog, der das Feld verlangt, nimmt das Manifest nicht an. PageSpeed laeuft noch mit Lighthouse 13.8 und prueft das nicht. Mit dem Pruefer von Lighthouse 13.9 (ARD 0.91) gegen das Live-Manifest und die Ausgabe auf Dev geprueft: gueltig, ohne Warnung
+2. tests/agent-discovery.test.php: Manifest mit Fassung, Form Major.Minor
+
 #### Version 3.63.11:
 
 1. Gedaempfte Schrift mit 4,5:1 auch im dunklen Schema auf hellerem Glas: Datum, Meta-Zeilen, Bildunterschriften, Kurztexte und Hinweise nehmen 92 % der Grundschrift (neues Token --text-muted-share), als Farbe (color-mix mit der Grundschrift des Elements - Footer und Kachelschemata setzen ihre eigene) oder als Deckkraft, wo die Schrift eine eigene Farbe hat (Weiss auf Bildern, Callout, Statusschirm). Vorher 55 bis 88 % bzw. opacity 0,6 bis 0,88; live gemessen u. a. Datum und Kontext der aehnlichen Beitraege 3,3 bis 3,5:1 (Jetpack setzt selbst opacity 0,6 - jetzt zurueckgesetzt), Datum der Kommentare 3,5:1, Bildunterschriften 3,9 bis 4,1:1, CSV-Knopf 3,9:1, Kommentarzahl 4,4:1, Kurztexte der Tool-Karten 4,3:1, Auszug der Beitragskarten 4,45:1. Titel-Link der aehnlichen Beitraege in der Themefarbe fuer Kacheln (4,4:1), "Wird geladen ..." der Jetpack-Likes (1:1). Sichtbar: diese Texte sind etwas heller bzw. kraeftiger

@@ -37,6 +37,14 @@ final class DJS_Agent_Discovery {
     /** Medientyp des ARD-Eintrags: eine Anleitung fuer Agenten in Markdown (ARD v0.91, 3.3). */
     public const SKILL_TYPE = "application/agent-skills+md";
 
+    /**
+     * Fassung des Manifest-Formats (ARD 5.1, "specVersion", Major.Minor). Ein Manifest unter
+     * /.well-known/ SOLL sie tragen; ohne sie meldet die Pruefung (Lighthouse ab 13.9, "ARD-Manifest
+     * ist gueltig") eine Warnung, und ein Katalog, der sie verlangt, nimmt das Manifest nicht an.
+     * Mit dem Format des Manifests anheben.
+     */
+    public const ARD_SPEC_VERSION = "0.91";
+
     /** @var array{forms: array<string, array{name: string, description: string, autosubmit: bool}>, fields: array<string, string>, tools: array<string, array{needs: string, description: string, inputSchema: array<string, mixed>}>}|null */
     private static ?array $definitions = null;
 
@@ -250,7 +258,7 @@ final class DJS_Agent_Discovery {
      * Manifest (ohne Eintraege) bleibt gueltig.
      *
      * @param list<array{name?: string, title?: string, type?: string, url?: string, description?: string, queries?: list<string>, capabilities?: list<string>}> $entries
-     * @return array{entries: list<array<string, mixed>>}
+     * @return array{specVersion: string, entries: list<array<string, mixed>>}
      */
     public static function ard(string $host, array $entries): array {
         $out = [];
@@ -278,7 +286,7 @@ final class DJS_Agent_Discovery {
             }
             $out[$id] = $node;
         }
-        return ["entries" => array_values($out)];
+        return ["specVersion" => self::ARD_SPEC_VERSION, "entries" => array_values($out)];
     }
 
     /**

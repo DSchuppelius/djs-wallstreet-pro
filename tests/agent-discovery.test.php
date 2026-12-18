@@ -91,8 +91,9 @@ check("Kennung: ohne Domain", DJS_Agent_Discovery::identifier("localhost", "site
 check("Kennung: IP-Adresse", DJS_Agent_Discovery::identifier("192.168.1.2", "site-guide"), "");
 check("Kennung: ohne Name", DJS_Agent_Discovery::identifier("example.org", " "), "");
 $gut = ["name" => "site-guide", "title" => "Guide", "type" => DJS_Agent_Discovery::SKILL_TYPE, "url" => "https://example.org/SKILL.md"];
-check("Manifest: leer bleibt gueltig", DJS_Agent_Discovery::ard("example.org", []), ["entries" => []]);
-check("Manifest: Pflichtfelder", DJS_Agent_Discovery::ard("example.org", [$gut]), ["entries" => [[
+check("Manifest: leer bleibt gueltig", DJS_Agent_Discovery::ard("example.org", []), ["specVersion" => "0.91", "entries" => []]);
+check("Manifest: Fassung des Formats als Major.Minor (ARD 5.1)", (bool) preg_match('~^\d+\.\d+$~', DJS_Agent_Discovery::ard("example.org", [])["specVersion"]), true);
+check("Manifest: Pflichtfelder", DJS_Agent_Discovery::ard("example.org", [$gut]), ["specVersion" => "0.91", "entries" => [[
     "identifier" => "urn:air:example.org:site-guide", "displayName" => "Guide", "type" => "application/agent-skills+md", "url" => "https://example.org/SKILL.md",
 ]]]);
 $voll = DJS_Agent_Discovery::ard("example.org", [$gut + ["description" => "Text", "queries" => ["a", "b", "b", "", "c", "d", "e", "f"], "capabilities" => ["x", "x", "y"]]])["entries"][0];
@@ -103,7 +104,7 @@ check("Manifest: nie url und data zugleich", isset($voll["data"]), false);
 check("Manifest: unvollstaendige und doppelte Eintraege entfallen", count(DJS_Agent_Discovery::ard("example.org", [
     $gut, $gut, ["title" => ""] + $gut, ["type" => "kein medientyp"] + $gut, ["url" => "http://example.org/x"] + $gut, ["url" => ""] + $gut, ["name" => ""] + $gut,
 ])["entries"]), 1);
-check("Manifest: ohne Domain keine Eintraege", DJS_Agent_Discovery::ard("localhost", [$gut]), ["entries" => []]);
+check("Manifest: ohne Domain keine Eintraege", DJS_Agent_Discovery::ard("localhost", [$gut]), ["specVersion" => "0.91", "entries" => []]);
 
 /* ---------- Werkzeuge ---------- */
 
