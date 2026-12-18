@@ -1895,3 +1895,7 @@ msgstr "Contact pour les signalements de sécurité"
 #: functions/customizer/childs/customizer-global.php:139
 msgid "E-mail address, https:// address or tel: number, several separated by spaces."
 msgstr "Adresse e-mail, adresse https:// ou numéro tel:, plusieurs séparées par des espaces."
+
+#: functions/customizer/childs/customizer-global.php:132
+msgid "In a network, a website without its own contact uses the one of the main site."
+msgstr "Dans un réseau, un site sans contact propre utilise celui du site principal."

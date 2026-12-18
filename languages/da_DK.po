@@ -1886,3 +1886,7 @@ msgstr "Kontakt for sikkerhedsmeldinger"
 #: functions/customizer/childs/customizer-global.php:139
 msgid "E-mail address, https:// address or tel: number, several separated by spaces."
 msgstr "E-mailadresse, https://-adresse eller tel:-nummer, flere adskilt af mellemrum."
+
+#: functions/customizer/childs/customizer-global.php:132
+msgid "In a network, a website without its own contact uses the one of the main site."
+msgstr "I et netværk bruger et websted uden egen kontakt hovedwebstedets."

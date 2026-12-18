@@ -3694,3 +3694,7 @@ msgstr "Kontakt für Sicherheitsmeldungen"
 #: functions/customizer/childs/customizer-global.php:139
 msgid "E-mail address, https:// address or tel: number, several separated by spaces."
 msgstr "E-Mail-Adresse, https://-Adresse oder tel:-Nummer, mehrere durch Leerzeichen getrennt."
+
+#: functions/customizer/childs/customizer-global.php:132
+msgid "In a network, a website without its own contact uses the one of the main site."
+msgstr "Im Netzwerk nimmt eine Website ohne eigenen Kontakt den der Hauptseite."

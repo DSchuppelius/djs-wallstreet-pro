@@ -43,6 +43,16 @@ final class DJS_Security_Txt {
     }
 
     /**
+     * Gehoert die Adresse zu den festen Orten nach RFC 8615 (/.well-known/...) oder ist sie der alte Ort
+     * der Datei? Dort leitet WordPress eine 404 nicht auf einen aehnlich benannten Beitrag weiter - wer
+     * /.well-known/security.txt abruft, will die Datei oder eine 404, nie den Beitrag
+     * "security.txt-Generator".
+     */
+    public static function reserved(string $request_path): bool {
+        return $request_path === self::LEGACY_PATH || $request_path === "/.well-known" || str_starts_with($request_path, "/.well-known/");
+    }
+
+    /**
      * Ein Kontakt als URI fuer "Contact:": E-Mail (mit oder ohne mailto:), https-Adresse oder
      * Telefonnummer (tel:). null, wenn es keins davon ist - http-Adressen auch nicht, RFC 9116
      * verlangt https.

@@ -47,6 +47,8 @@ function esc_url($url) { return $url; }
 function wp_kses_post($text) { return $text; }
 function _doing_it_wrong($function, $message, $version) { $GLOBALS["falsch"][] = $message; }
 function get_theme_mod($name, $default = false) { return $default; }
+// Im Netzwerk: auch die Texte, die nur dort erscheinen (security.txt), laufen mit
+function is_multisite(): bool { return true; }
 function get_theme_support($feature, ...$args) { return $feature === "custom-logo" ? [["width" => 300, "height" => 50, "flex-width" => true, "flex-height" => true]] : false; }
 
 // Setup-Basis aus dem Core-Plugin, verkleinert: Vorgaben samt Uebersetzung ueber __isset/__get

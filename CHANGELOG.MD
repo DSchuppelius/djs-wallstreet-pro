@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.63.2:
+
+1. security.txt im Netzwerk: Eine Website ohne eigenen Kontakt (Feld im Customizer, E-Mail des Profils, Kontaktseite) nimmt den der Hauptseite des Netzwerks, auf demselben Weg ermittelt. Live hatte nur schuppelius.org eine Datei, die neun anderen Domains antworteten mit 404
+2. Keine Weiterleitung auf aehnlich benannte Beitraege mehr unter /.well-known/ (RFC 8615) und an /security.txt: WordPress riet bei einer 404 einen Beitrag und leitete dorthin - live fuehrte deinwebfachmann.de/.well-known/security.txt so auf das Tool "security.txt-Generator". Andere Adressen raet WordPress weiter
+3. tests/security-txt.test.php mit nachgebildetem WordPress: Kontaktkette je Website, Rueckfall auf die Hauptseite (danach wieder die eigene Website, auch nach einem Fehler), Weiterleitung
+4. Uebersetzungen: der Hinweis auf das Netzwerk im Customizer in allen zwoelf Sprachen
+
 #### Version 3.63.1:
 
 1. Symbole wieder mittig: In Buttons mit Symbolfeld ("App & offline", "Einbetten", "Merken", "Vorschau", "Code kopieren" und alle anderen primaeren Buttons mit eigenem Symbol) stand das Symbol seit 3.60.1 oben im Feld statt in der Mitte, in der Barrierefreiheits-Leiste 5 px neben der Mitte. Ursache war die feste Box von 1em, die 3.60.1 allen Symbolen gab, damit beim Laden der Schrift nichts springt: Sie hob auf, was Bausteine selbst vorgeben (Feld ueber die volle Hoehe, Raster). Jetzt zaehlt nur die Breite des Inhalts nicht (contain: inline-size, mindestens 1em) - in der Zeile sind das weiter 1em, gegen das Springen wirkt es genauso (Toolbox mobil bei verzoegerter Schrift: Layout-Verschiebung 0, ohne Schutz 0,1). Alle Symbole stehen wieder wie vor 3.60.1, gemessen live auf zwoelf Seitenansichten (auch deinpcfachmann.de, my-velo.net, mobil) in Chromium, Firefox und WebKit
