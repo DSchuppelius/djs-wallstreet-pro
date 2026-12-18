@@ -31,7 +31,7 @@ if ($carousel) {
 // Customizer "Slidertyp": scroll = schieben, fade / crossfade / cover-fade = ueberblenden (wie bisher carouFredSel)
 $effect   = in_array($pt->get("testimonial_slide_type"), ["fade", "crossfade", "cover-fade", "cover", "uncover"], true) ? "fade" : "slide"; ?>
 
-<section class="section section--bleed testimonial-section testimonial-section--v<?php echo $style; ?>"<?php echo $bg ? ' style="--section-bg: url(\'' . esc_url($bg) . '\')"' : ""; ?>>
+<section class="section section--bleed testimonial-section testimonial-section--v<?php echo $style; ?>"<?php echo djs_section_background_attributes($bg); // phpcs:ignore WordPress.Security.EscapeOutput -- Adresse mit esc_url entschaerft ?>>
     <div class="section--bleed__overlay">
         <div class="site-wrap">
             <?php if ($carousel) { ?>

@@ -93,6 +93,7 @@ $djs_dateien = [
     'theme/frame',
     'theme/color_schemes',
     'theme/layout',
+    'theme/section_background',
     'theme/posttypes',
     'theme/tools',
     'theme/site_profile',

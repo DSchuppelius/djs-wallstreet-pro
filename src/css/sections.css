@@ -23,6 +23,14 @@
         }
     }
 
+    /* Hintergrundbild erst kurz vor dem Fenster: data-bg-lazy (functions/theme/section_background.php)
+       nimmt theme.js (initLazyBackgrounds) weg. Nur mit Skript - die Klasse .js setzt das
+       Inline-Skript im <head> vor dem ersten Zeichnen, ohne sie laedt das Bild sofort.
+       !important, weil das Bild als Inline-Stil am Band steht. */
+    :root.js .section--bleed[data-bg-lazy] {
+        --section-bg: none !important;
+    }
+
     .section--bleed__overlay {
         padding-block: clamp(3rem, 8vw, 6rem);
         background: linear-gradient(135deg, rgb(8 10 14 / 0.86), color-mix(in oklab, var(--color-primary) 30%, rgb(8 10 14 / 0.72)));

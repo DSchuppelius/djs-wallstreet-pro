@@ -31,7 +31,7 @@ foreach (["first", "second", "third"] as $n) {
     }
 } ?>
 
-<section class="section section--bleed features-section<?php echo $pt->get("theme_feature_background_fixed") ? " section--fixed-bg" : ""; ?>"<?php echo $bg ? ' style="--section-bg: url(\'' . esc_url($bg) . '\')"' : ""; ?>>
+<section class="section section--bleed features-section<?php echo $pt->get("theme_feature_background_fixed") ? " section--fixed-bg" : ""; ?>"<?php echo djs_section_background_attributes($bg); // phpcs:ignore WordPress.Security.EscapeOutput -- Adresse mit esc_url entschaerft ?>>
     <div class="section--bleed__overlay">
         <div class="site-wrap features<?php echo $image ? " features--with-image" : ""; ?>">
             <?php if ($image) { ?>
