@@ -244,17 +244,21 @@
 
     /* Material Icons (lokal ausgeliefert, siehe icon_font-faces.css). Die Klassennamen
        der Symbols-/Outlined-Varianten zeigen alle auf dieselbe Schrift.
-       Feste Box von 1em: Jedes Zeichen der Schrift ist 1em breit, bis sie geladen ist, steht dort
-       aber das Wort ("home_work") in einer Ersatzschrift - breiter, und mit dem Wechsel rueckte alles
-       daneben nach (Layout-Verschiebung, z. B. Brotkruemel 60px, Symbole der Bereichskacheln).
-       clip statt hidden: kein Scroll-Container, die Grundlinie bleibt die der Schrift.
-       Bausteine mit eigener Breite (Feld im Button) setzen sie weiter selbst. */
+       Jedes Zeichen der Schrift ist 1em breit. Bis sie geladen ist, steht dort aber das Wort
+       ("home_work") in einer Ersatzschrift - breiter, und mit dem Wechsel rueckte alles daneben nach
+       (Layout-Verschiebung, z. B. Brotkruemel 60px, Symbole der Bereichskacheln). Deshalb zaehlt die
+       Breite des Inhalts nicht (contain: inline-size), das Symbol ist mindestens 1em breit: In der
+       Zeile sind das 1em, mit Ersatzschrift wie mit Symbol. Wo ein Baustein die Groesse selbst
+       vorgibt - Feld im Button (inset), Raster, feste Breite -, gilt seine; eine feste Breite oder
+       Hoehe hier hob das auf (3.60.1 bis 3.63.0: Symbole im Button-Feld oben, in der
+       Barrierefreiheits-Leiste aus der Mitte). Die Hoehe ergibt line-height 1.
+       clip statt hidden: kein Scroll-Container, die Grundlinie bleibt die der Schrift. */
     .material-symbols-outlined,
     .material-icons,
     .material-icons-outlined {
         display: inline-block;
-        width: 1em;
-        height: 1em;
+        min-width: 1em;
+        contain: inline-size;
         overflow: clip;
         font-family: "Material Icons";
         font-weight: normal;

@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.63.1:
+
+1. Symbole wieder mittig: In Buttons mit Symbolfeld ("App & offline", "Einbetten", "Merken", "Vorschau", "Code kopieren" und alle anderen primaeren Buttons mit eigenem Symbol) stand das Symbol seit 3.60.1 oben im Feld statt in der Mitte, in der Barrierefreiheits-Leiste 5 px neben der Mitte. Ursache war die feste Box von 1em, die 3.60.1 allen Symbolen gab, damit beim Laden der Schrift nichts springt: Sie hob auf, was Bausteine selbst vorgeben (Feld ueber die volle Hoehe, Raster). Jetzt zaehlt nur die Breite des Inhalts nicht (contain: inline-size, mindestens 1em) - in der Zeile sind das weiter 1em, gegen das Springen wirkt es genauso (Toolbox mobil bei verzoegerter Schrift: Layout-Verschiebung 0, ohne Schutz 0,1). Alle Symbole stehen wieder wie vor 3.60.1, gemessen live auf zwoelf Seitenansichten (auch deinpcfachmann.de, my-velo.net, mobil) in Chromium, Firefox und WebKit
+2. tests/icon-box.test.mjs: Die Grundregel der Symbole setzt keine feste Breite oder Hoehe, das Feld der Buttons streckt und zentriert sein Symbol
+
 #### Version 3.63.0:
 
 1. security.txt (RFC 9116): Wer eine Sicherheitsluecke findet, liest unter /.well-known/security.txt, wohin er sie meldet - bisher gab es die Adresse auf keiner Website des Netzwerks (404). Das Theme beantwortet sie jetzt je Website mit deren Angaben, ohne Datei und ohne Rewrite-Regeln wie /llms.txt; /security.txt leitet dorthin weiter (301). Inhalt: Kontakt, Ablaufdatum (180 Tage, rueckt mit dem Tag weiter), bevorzugte Sprachen (die der Website und Englisch), Canonical nur bei https
