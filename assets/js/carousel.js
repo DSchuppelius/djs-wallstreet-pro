@@ -58,15 +58,22 @@
 
             this.bind();
             this.buildDots();
-            this.go(0, false);
+            this.go(0, false, true);
             if (this.deferred && document.readyState !== "complete") window.addEventListener("load", () => this.loadAround(), { once: true });
             this.syncAutoplay();
         }
 
+        /* Kacheln je Ansicht (CSS: --per-view, je nach Fensterbreite). Gemerkt bis zur naechsten
+           Groessenaenderung: getComputedStyle rechnet nach jedem Umschalten (is-active, Punkte) die
+           Stile sofort neu - beim Start mehrmals je Karussell. Den Wert rechnet der Browser selbst
+           aus (@property --per-view, <integer>); unregistriert kaeme "min(2, 3)" an, also 1. */
         perView() {
             if (this.effect === "fade" || this.vertical) return 1;
-            const value = parseFloat(getComputedStyle(this.root).getPropertyValue("--per-view"));
-            return Number.isFinite(value) && value > 0 ? Math.round(value) : 1;
+            if (this.perViewCache === undefined) {
+                const value = parseFloat(getComputedStyle(this.root).getPropertyValue("--per-view"));
+                this.perViewCache = Number.isFinite(value) && value > 0 ? Math.round(value) : 1;
+            }
+            return this.perViewCache;
         }
 
         positions() {
@@ -92,7 +99,9 @@
             this.deferred = this.track.querySelector("img[data-src]") !== null;
         }
 
-        go(index, smooth = true) {
+        /* start: erster Aufruf aus dem Konstruktor - die Spur einer frischen Seite steht schon am
+           Anfang. Gemessen und gescrollt haette das nur eine volle Stilberechnung erzwungen. */
+        go(index, smooth = true, start = false) {
             const max = this.positions();
             this.index = ((index % max) + max) % max;
             this.loadAround();
@@ -111,7 +120,7 @@
                 this.slides.forEach((slide, i) => {
                     if (slide.inert !== (i !== this.index)) slide.inert = i !== this.index;
                 });
-            } else {
+            } else if (!start) {
                 const target = this.slides[this.index];
                 const left = target.offsetLeft - this.slides[0].offsetLeft;
                 this.viewport.scrollTo({ left, behavior: smooth && !reduceMotion.matches ? "smooth" : "auto" });
@@ -260,6 +269,7 @@
                 window.addEventListener(
                     "resize",
                     () => {
+                        this.perViewCache = undefined;
                         const perView = this.perView();
                         if (perView !== lastPerView) {
                             lastPerView = perView;
