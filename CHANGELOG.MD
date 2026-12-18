@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.61.0:
+
+1. Vorschaubilder fuer soziale Netzwerke: Seiten ohne eigenes grosses Bild - Tools, Toolbox und Databox, die Startseite, Archive, Beitraege ohne Beitragsbild - zeigten beim Teilen nur das 128-Pixel-Symbol der Website, Netzwerke machten daraus eine kleine Karte (live 11 von 12 Tools). Sie bekommen jetzt ein Bild mit 1200 x 630 Pixeln im Aussehen des Themes: Hintergrund, Schleier und Farben des Farbschemas, Rahmen mit Flaeche, oben der Bereich mit seinem Symbol (Tools) oder die Kategorie (Beitraege), der Titel in der Seitenschrift, unten Symbol, Name und Domain der Website. X zeigt dazu die grosse Karte (summary_large_image)
+2. Ersetzt wird nur ein schwaches Bild des OG-Plugins ("OG" von iworks oder Jetpack): keins, das Website-Symbol, der Platzhalter von Jetpack oder schmaler als 600 Pixel. Beitragsbilder und Vorschaubilder von Videos bleiben; Suche, Datums- und Autorenarchive behalten das Bild des Plugins
+3. Gezeichnet wird erst, wenn ein Netzwerk das Bild abholt, nicht fuer jede Seite, die eine Suchmaschine aufruft: Die Seite nennt das Bild (/djs-share/<Seite>.<Sprache>.<Pruefsumme>.jpg) und legt fuer 90 Tage ab, was es zeigt; der erste Abruf zeichnet es (GD, etwa 0,3 s) nach uploads/djs-share/, spaetere Seiten verweisen direkt auf die Datei. Gezeichnet wird nur, was eine Seite selbst beschrieben hat - ueber die Adresse laesst sich kein Text einschleusen. Aendern sich Text, Farben oder Hintergrund, entsteht ein neues Bild, das alte derselben Seite und Sprache wird geloescht; ebenso, wenn die Seite geloescht wird
+4. Bildadressen mit http von Hosts, die auch https koennen, werden https - live die Vorschaubilder von YouTube (http://img.youtube.com), dazu Gravatar und die eigene Website
+5. Die Symbolschrift Material Icons als TTF war von 2020 und kannte 641 der 2193 Symbole nicht, die die Seiten zeigen (dort steht ein leeres Kaestchen). Sie ist jetzt dieselbe Fassung wie WOFF2 und WOFF; alle bisherigen Symbole sind dabei. Neu daneben: MaterialIcons-Regular.codepoints (Name und Zeichen je Symbol), geschrieben von tools/material-icons.mjs aus der Schrift
+6. Standard-Symbol der Art: Das Theme nimmt ueberall djs_tool_default_icon() des Post-Types-Plugins. Behoben: Tabellen unter den Vorschlaegen der Fehlerseite (404) trugen das Rechner-Symbol statt des Tabellen-Symbols
+7. tests/share-image.test.php: Bewertung der Plugin-Bilder, https nur fuer bekannte Hosts, Umbruch und Kuerzen, Symbole, Schriften jeder Seitenschrift, Dateiname, Zeichnen in beiden Schemata; tests/material-icons.test.mjs: Codepoint-Liste, WOFF2, WOFF und TTF passen zusammen
+
 #### Version 3.60.1:
 
 1. Strukturierte Daten: Die Startseite mit den neuesten Beitraegen gab sich als Video aus. Das Plugin "Schema & Structured Data for WP" beschreibt ein Video, wenn eines im Beitrag steht - und las dafuer auf Uebersichten den ersten Beitrag der Liste (live die Coca-Cola-Doku). Auf Uebersichten ist das jetzt aus (functions/theme/structured_data.php, Filter djs_schema_plugin_overrides; die Berichtigung der Toolbox nutzt denselben Weg)

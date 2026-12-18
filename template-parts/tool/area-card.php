@@ -37,7 +37,7 @@ $url   = (string) ($args["url"] ?? "") ?: djs_tool_archive_url($kind, (string) $
 // das eines hat, sonst das Standard-Icon der Art. Die Namen hat der Katalog schon auf die Schrift gebracht.
 $icon  = (string) ($area["icon"] ?? "");
 if ($icon === "") {
-    $icon = $kind === DJS_TOOL_KIND_DATA ? "table_chart" : "calculate";
+    $icon = djs_tool_default_icon($kind);
     foreach ($tools as $tool) {
         if ($tool["icon"] !== "") {
             $icon = $tool["icon"];

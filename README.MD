@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.60.1
+- **Version:** 3.61.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -206,6 +206,33 @@ each needs a label in `functions/customizer/childs/customizer-profile.php`), the
 built by `DJS_Site_Profile` (`tests/site-profile.test.php`). Filters: `djs_site_profile`,
 `djs_site_profile_schema`, `djs_site_profile_schema_enabled` - switch the output off with the last
 one if an SEO plugin already describes the same company or person, otherwise it is there twice.
+
+### Share images: previews for social networks
+
+Pages without a large picture of their own - tools, toolbox and databox, the home page, archives,
+posts without a featured image - showed only the 128-pixel site icon when shared, and networks drew
+a small card. The theme now gives them a 1200 x 630 picture in its own look: background, veil and
+colours of the colour scheme, the frame with its panel, the area with its symbol (tools) or the
+category (posts), the title in the site font, site icon, name and domain.
+
+It replaces only a weak picture chosen by the Open Graph plugin ("OG" by iworks, or Jetpack): none,
+the site icon, Jetpack's placeholder or narrower than 600 pixels. Featured images and video
+thumbnails stay. Search, date and author archives keep the plugin's picture.
+
+A picture is drawn only when a network fetches it, not for every page a search engine visits: the
+page names it (`/djs-share/<page>.<language>.<checksum>.jpg`) and stores what it shows as a
+transient for 90 days; the first fetch draws it with GD into `uploads/djs-share/`, later pages link
+the file directly. Only descriptions stored by a page are drawn - no text can be injected through
+the address. New text, colours or background give a new name; the old file of that page and
+language is removed. Needs GD with FreeType and JPEG; without it nothing changes.
+
+Image addresses on `http://` from hosts that also serve `https://` (YouTube thumbnails, Gravatar,
+the website itself) are switched to `https://`.
+
+Drawing: `DJS_Share_Image` (`tests/share-image.test.php`). The symbols are drawn without ligatures:
+`MaterialIcons-Regular.codepoints` lists name and character, written from the font by
+`node tools/material-icons.mjs` (`tests/material-icons.test.mjs` checks list, WOFF2, WOFF and TTF).
+Filters: `djs_share_image_enabled`, `djs_share_image_context`, `djs_share_image_https_hosts`.
 
 ### Site Title and Description
 

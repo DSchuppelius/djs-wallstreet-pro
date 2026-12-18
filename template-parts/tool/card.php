@@ -35,7 +35,7 @@ $img_w   = (int) ($tool["image_w"] ?? 0);
 $img_h   = (int) ($tool["image_h"] ?? 0);
 $srcset  = (string) ($tool["image_srcset"] ?? "");
 $sizes   = (string) ($args["sizes"] ?? "(min-width: 62rem) 18rem, (min-width: 36rem) 50vw, 100vw");
-$icon    = $tool["icon"] !== "" ? $tool["icon"] : ($tool["kind"] === DJS_TOOL_KIND_DATA ? "table_chart" : "calculate");
+$icon    = $tool["icon"] !== "" ? $tool["icon"] : djs_tool_default_icon((string) $tool["kind"]);
 $host    = djs_tool_link_host((string) $tool["url"]);
 if ($row) {
     $area = implode(" · ", array_filter([djs_tool_overview_title((string) $tool["kind"]), (string) ($tool["area"]["name"] ?? "")]));

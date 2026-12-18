@@ -167,7 +167,7 @@ function djs_404_suggestions_find(int $limit = 5, ?string $uri = null): array {
                     "title" => (string) $tool["title"],
                     "url" => $url,
                     "site" => $host !== $own_host ? $host : "",
-                    "icon" => (string) ($tool["icon"] ?? "") ?: "calculate",
+                    "icon" => (string) ($tool["icon"] ?? "") ?: djs_tool_default_icon((string) ($tool["kind"] ?? "")),
                     "score" => $score + 1, // bei Gleichstand vor Beitraegen
                     "exact" => djs_404_same_slug($url, $path_words),
                 ];
