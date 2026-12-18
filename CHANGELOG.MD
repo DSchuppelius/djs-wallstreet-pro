@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.63.3:
+
+1. Ladeblende flackert nicht mehr: Kam die Seite, waehrend die Blende noch einblendete, merkte sich das Skript die Deckkraft, wartete 200 ms - in denen das CSS weiter einblendete - und sprang dann auf den alten Wert zurueck (live gemessen: 0,78 -> 1 -> 0,78 -> weg). Seit HTTP/2 kommen Seiten oft genau in diesem Fenster. Jetzt blendet sie von der Deckkraft aus, auf der sie steht, sofort zurueck; nur ganz sichtbar zeigt sie den vollen Rahmen noch kurz
+2. Ein- und Ausblenden laufen auf der Grafikkarte: Die Freigabe nach 8 s animierte ebenfalls die Deckkraft und das Einblenden dazu visibility - damit musste Chrome jede Ein- und Ausblendung im Hauptthread rechnen (Lighthouse: "Ziel hat eine andere Animation, die nicht kompatibel ist"). Rechnete die Seite gerade (Slider, Diagramme), stand die Blende still und verschwand nach einer Pause hart. Die Freigabe setzt jetzt nur visibility, das Einblenden nur die Deckkraft; den Logo-Link in der Blende haelt inert von Tastatur und Vorlesern fern
+3. Freigabe nach 2,5 s und load-Ereignis setzen nicht mehr zweimal an (der zweite Aufruf liess die Blende mitten im Ausblenden wieder aufleuchten). Ein Klick auf einen Link, waehrend sie ausblendet, kehrt sie von dort aus um, statt sie auf volle Deckkraft springen zu lassen; eine ausblendende Blende geht nicht mehr auf die naechste Seite mit
+4. tests/page-fader.test.mjs: der Baustein aus theme.js gegen einen nachgebauten Browser (Ausblenden mitten im Einblenden, bei Uebernahme vom Seitenwechsel, Freigabe und load, Klick beim Ausblenden, Verlassen der Seite) und die Keyframes im gebauten Stylesheet
+
 #### Version 3.63.2:
 
 1. security.txt im Netzwerk: Eine Website ohne eigenen Kontakt (Feld im Customizer, E-Mail des Profils, Kontaktseite) nimmt den der Hauptseite des Netzwerks, auf demselben Weg ermittelt. Live hatte nur schuppelius.org eine Datei, die neun anderen Domains antworteten mit 404

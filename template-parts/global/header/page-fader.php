@@ -10,6 +10,9 @@
  * Ladeblende (Customizer "Fader beim Seitenwechsel"). Ohne JavaScript bleibt sie
  * unsichtbar (Klasse .js wird erst per Skript gesetzt), statt die Seite zu verdecken.
  * Der leuchtende Rahmen (SVG) zeigt den Ladefortschritt, theme.js setzt --p.
+ * inert: Der Logo-Link in der Blende ist nie per Tastatur erreichbar und fuer Vorleser nicht da -
+ * auch nicht, solange die Blende noch durchsichtig auf ihren Auftritt wartet (layout.css blendet
+ * nur ueber die Deckkraft ein, damit das auf der Grafikkarte laeuft).
  */
 defined("ABSPATH") || exit;
 
@@ -19,7 +22,7 @@ defined("ABSPATH") || exit;
          blendet von dieser Deckkraft aus weiter ein. Sonst blitzte die neue Seite auf und die
          Blende erschiene ein zweites Mal. */ ?>
 <script>(function (r) { var c = r.classList; c.add("js", "has-page-fader"); try { var v = String(sessionStorage.getItem("djsFader") || "").split(":"), t = +v[0], o = parseFloat(v[1]); sessionStorage.removeItem("djsFader"); if (t && Date.now() - t < 10000) { c.add("fader-continue"); if (o > 0 && o < 1) r.style.setProperty("--fader-from", String(o)); } } catch (e) {} })(document.documentElement);</script>
-<div id="page_fader" class="page-fader" aria-hidden="true">
+<div id="page_fader" class="page-fader" aria-hidden="true" inert>
     <div class="page-fader__card <?php row_frame_border(""); ?>">
         <svg class="page-fader__frame" focusable="false">
             <rect class="page-fader__track" width="100%" height="100%" rx="8" pathLength="100" />
