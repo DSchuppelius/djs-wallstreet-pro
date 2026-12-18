@@ -121,7 +121,8 @@ const inline = kopf.indexOf('djs_inline_script("header-fit")');
 pruefe(inline > kopf.indexOf("</header>"), "header.php: header-fit hinter </header>");
 // Die Header-Hoehe misst header-fit.js selbst, nach dem Einpassen (tests/forced-reflow.test.mjs)
 pruefe(!/setProperty\("--header-h"/.test(kopf), "header.php: misst die Header-Hoehe selbst - das macht header-fit.js nach dem Einpassen");
-pruefe(/function djs_inline_script\(string \$name\): string[\s\S]*?str_replace\("<\/", "<\\\\\/"/.test(lies("functions/scripts/scripts.php")), "scripts.php: djs_inline_script() muss </ entschaerfen");
+// Ausgabe genau wie gebaut, nur "<script"/"</script" entschaerft: tests/inline-script.test.php/.mjs
+pruefe(/const DJS_INLINE_SCRIPTS = \[[^\]]*"header-fit"/.test(lies("functions/scripts/inline_script.php")), "inline_script.php: header-fit fehlt in DJS_INLINE_SCRIPTS (djs_inline_script liefert sonst nichts)");
 
 // 6. Skripte: dieselbe Grenze, frische Messung nach neuem Inhalt, Schwelle nur bei neuer Breite
 const fit = lies("assets/js/header-fit.js");

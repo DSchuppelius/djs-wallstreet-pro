@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.63.13:
+
+1. Cookie-Hinweis lief live ohne das Skript aus 3.63.11 (PageSpeed mobil: "Es wurden Browserfehler in der Konsole protokolliert", Best Practices 96): djs_inline_script ersetzte beim Einbetten jedes "</" durch "<\/". Das ist nur in Zeichenketten bedeutungsgleich - aus dem regulaeren Ausdruck /</g wurde /<\/g,... und das ganze Skript brach mit "SyntaxError: Invalid regular expression" ab. Der Hinweis kam damit wieder mit Links statt Knoepfen (per Tastatur nicht bedienbar), englischen Namen und dem Einblenden, das ihn spaet als sichtbar zaehlen liess. Jetzt werden nur "<script" und "</script" vor Leerraum, "/" oder ">" entschaerft (das "s" wird zu \u0073, in Zeichenketten, regulaeren Ausdruecken und Kommentaren gleichbedeutend) - so wie WordPress selbst seit 7.0; der Build enthaelt solche Stellen ohnehin nicht, die Skripte gehen also genau so in die Seite, wie sie gebaut sind
+2. Inline-Skripte stehen als Liste in functions/scripts/inline_script.php (DJS_INLINE_SCRIPTS: header-fit, tool-embed, load-on-ready, cookie-notice-instant); djs_inline_script liefert nur diese. Tests: tests/inline-script.test.php (Ausgabe gleich Build, Entschaerfen an Grenzfaellen, Liste passt zu den Aufrufern), tests/inline-script.test.mjs (jedes Skript der Liste ist gueltiges JavaScript ohne Zeichenfolge, die den Block beendet; Gegenprobe mit dem alten Ersetzen). Live gegengeprueft: aktuelle Startseite mit dem Fehler, dieselbe Seite mit dem Block aus der neuen Ausgabe ohne Fehler, Knoepfe "Ablehnen", "Akzeptieren", "Schliessen", Fenster "Cookie-Hinweis"
+
 #### Version 3.63.12:
 
 1. ARD-Manifest (/.well-known/ard.json) mit "specVersion": "0.91" (DJS_Agent_Discovery::ARD_SPEC_VERSION). Ein Manifest unter /.well-known/ SOLL die Fassung seines Formats nennen (ARD 5.1); Lighthouse 13.9 meldet sonst "ARD-Manifest ist gueltig" mit Warnung (Agentisches Browsing 98 statt 100), und ein Katalog, der das Feld verlangt, nimmt das Manifest nicht an. PageSpeed laeuft noch mit Lighthouse 13.8 und prueft das nicht. Mit dem Pruefer von Lighthouse 13.9 (ARD 0.91) gegen das Live-Manifest und die Ausgabe auf Dev geprueft: gueltig, ohne Warnung
