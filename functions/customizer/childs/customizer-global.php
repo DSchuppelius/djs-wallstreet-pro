@@ -125,6 +125,23 @@ class theme_global_customizer extends DJS_Theme_Customizer {
             "priority" => 100,
         ], ["sanitize_callback" => "sanitize_boolean_field"]);
 
+        // security.txt (functions/theme/security_txt.php)
+        $this->option($wp_customize, "security_txt_enabled", [
+            "label" => esc_html__("Publish security.txt", "djs-wallstreet-pro"),
+            "description" => esc_html__("Tells people who find a security problem where to report it (/.well-known/security.txt). Needs a contact: the field below, otherwise the e-mail address of the profile, otherwise the contact page.", "djs-wallstreet-pro"),
+            "section" => "themeoptions_section_settings",
+            "type" => "checkbox",
+            "priority" => 100,
+        ], ["sanitize_callback" => "sanitize_boolean_field"]);
+
+        $this->option($wp_customize, "security_txt_contact", [
+            "label" => esc_html__("Contact for security reports", "djs-wallstreet-pro"),
+            "description" => esc_html__("E-mail address, https:// address or tel: number, several separated by spaces.", "djs-wallstreet-pro"),
+            "section" => "themeoptions_section_settings",
+            "type" => "text",
+            "priority" => 100,
+        ]);
+
         $this->option($wp_customize, "scroll_to_top_enabled", [
             "label" => esc_html__("Enable Scroll To Top Setting", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",

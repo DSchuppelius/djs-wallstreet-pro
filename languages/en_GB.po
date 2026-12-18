@@ -2140,3 +2140,19 @@ msgstr "A tool by %s"
 #: template-parts/tool/embed.php
 msgid "A table by %s"
 msgstr "A table by %s"
+
+#: functions/customizer/childs/customizer-global.php:130
+msgid "Publish security.txt"
+msgstr "Publish security.txt"
+
+#: functions/customizer/childs/customizer-global.php:131
+msgid "Tells people who find a security problem where to report it (/.well-known/security.txt). Needs a contact: the field below, otherwise the e-mail address of the profile, otherwise the contact page."
+msgstr "Tells people who find a security problem where to report it (/.well-known/security.txt). Needs a contact: the field below, otherwise the e-mail address of the profile, otherwise the contact page."
+
+#: functions/customizer/childs/customizer-global.php:138
+msgid "Contact for security reports"
+msgstr "Contact for security reports"
+
+#: functions/customizer/childs/customizer-global.php:139
+msgid "E-mail address, https:// address or tel: number, several separated by spaces."
+msgstr "E-mail address, https:// address or tel: number, several separated by spaces."

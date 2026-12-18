@@ -1803,3 +1803,19 @@ msgstr "%s tarafından bir araç"
 #: template-parts/tool/embed.php
 msgid "A table by %s"
 msgstr "%s tarafından bir tablo"
+
+#: functions/customizer/childs/customizer-global.php:130
+msgid "Publish security.txt"
+msgstr "security.txt yayımla"
+
+#: functions/customizer/childs/customizer-global.php:131
+msgid "Tells people who find a security problem where to report it (/.well-known/security.txt). Needs a contact: the field below, otherwise the e-mail address of the profile, otherwise the contact page."
+msgstr "Bir güvenlik sorunu bulanlara bunu nereye bildireceklerini söyler (/.well-known/security.txt). Bir iletişim bilgisi gerekir: aşağıdaki alan, yoksa profildeki e-posta adresi, yoksa iletişim sayfası."
+
+#: functions/customizer/childs/customizer-global.php:138
+msgid "Contact for security reports"
+msgstr "Güvenlik bildirimleri için iletişim"
+
+#: functions/customizer/childs/customizer-global.php:139
+msgid "E-mail address, https:// address or tel: number, several separated by spaces."
+msgstr "E-posta adresi, https:// adresi veya tel: numarası, birden fazlası boşlukla ayrılır."

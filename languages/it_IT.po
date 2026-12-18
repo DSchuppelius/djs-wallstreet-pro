@@ -1879,3 +1879,19 @@ msgstr "Uno strumento di %s"
 #: template-parts/tool/embed.php
 msgid "A table by %s"
 msgstr "Una tabella di %s"
+
+#: functions/customizer/childs/customizer-global.php:130
+msgid "Publish security.txt"
+msgstr "Pubblica security.txt"
+
+#: functions/customizer/childs/customizer-global.php:131
+msgid "Tells people who find a security problem where to report it (/.well-known/security.txt). Needs a contact: the field below, otherwise the e-mail address of the profile, otherwise the contact page."
+msgstr "Indica a chi trova un problema di sicurezza dove segnalarlo (/.well-known/security.txt). Serve un contatto: il campo qui sotto, altrimenti l’indirizzo e-mail del profilo, altrimenti la pagina dei contatti."
+
+#: functions/customizer/childs/customizer-global.php:138
+msgid "Contact for security reports"
+msgstr "Contatto per le segnalazioni di sicurezza"
+
+#: functions/customizer/childs/customizer-global.php:139
+msgid "E-mail address, https:// address or tel: number, several separated by spaces."
+msgstr "Indirizzo e-mail, indirizzo https:// o numero tel:, più voci separate da spazi."

@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.62.0
+- **Version:** 3.63.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -190,6 +190,27 @@ there needs its function in `agent.js`), the documents are built by `DJS_Agent_D
 `djs_agent_discovery_enabled`, `djs_agent_sections`, `djs_agent_endpoints`, `djs_agent_tools`,
 `djs_agent_ard_entries`, `djs_agent_document`. WebMCP and ARD are proposals that still change -
 Chrome offers WebMCP as an origin trial; without it the attributes and the script do nothing.
+
+### security.txt: where to report security problems
+
+Customizer > General settings > "Publish security.txt" (default: on). The theme answers
+`/.well-known/security.txt` ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116)) itself - per
+website of a network, with its own details, without files and without rewrite rules. `/security.txt`
+redirects there (301). The file needs a contact, taken in this order:
+
+1. "Contact for security reports" in the same section: e-mail address, `https://` address or
+   `tel:` number, several separated by spaces
+2. otherwise the e-mail address of Customizer > "Profile (company or person)"
+3. otherwise the first published page with the template "Contact Us", if the website runs on https
+
+Without a contact there is no file (404) rather than an invalid one. The administrator's address
+is never used by itself - it is not public. `Expires` is 180 days ahead and moves with the day,
+`Preferred-Languages` lists the languages of the website (DJS-Wallstreet-Pro Multilingual) and
+English, `Canonical` is only written on https. Only the website at the root of a host has the file:
+a website in a subfolder of a network leaves the address to the main site. A real file in the
+document root is served by the web server first and wins. Rules: `DJS_Security_Txt`
+(`tests/security-txt.test.php`). Filters: `djs_security_txt_enabled`, `djs_security_txt_contacts`,
+`djs_security_txt` (all fields, also `policy`, `acknowledgments`, `hiring`, `encryption`).
 
 ### Profile: who is behind the website
 
