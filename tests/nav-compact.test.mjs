@@ -111,14 +111,16 @@ pruefe(/body:has\(> \.cookie-control\), \.site-header__bar:has\(> \.cookie-contr
 pruefe(/--frame-gutter:\s*clamp\(0\.5rem, 2\.5vw, 2rem\)/.test(lies("src/css/tokens.css")), "tokens.css: --frame-gutter fehlt");
 pruefe(!lies("src/css/glass.css").includes("clamp(0.5rem, 2.5vw, 2rem)"), "glass.css: Rand als Zahl statt var(--frame-gutter)");
 
-// 5. Inline-Skript: gebaut, ohne </script, vor dem Messen der Header-Hoehe ausgegeben
+// 5. Inline-Skript: gebaut, ohne </script, hinter dem Header ausgegeben
 pruefe(existsSync(new URL("../assets/dist/header-fit.min.js", import.meta.url)), "assets/dist/header-fit.min.js fehlt (npm run build:js)");
 const fitMin = existsSync(new URL("../assets/dist/header-fit.min.js", import.meta.url)) ? lies("assets/dist/header-fit.min.js") : "";
 pruefe(fitMin.includes("djsFitHeader") && fitMin.includes("nav-compact") && !/<\/script/i.test(fitMin), "header-fit.min.js: unvollstaendig oder mit </script");
 pruefe(!existsSync(new URL("../assets/dist/nav-fit.min.js", import.meta.url)), "assets/dist/nav-fit.min.js: Ueberbleibsel, heisst jetzt header-fit.min.js");
 const kopf = lies("template-parts/global/header/header.php");
 const inline = kopf.indexOf('djs_inline_script("header-fit")');
-pruefe(inline > kopf.indexOf("</header>") && inline < kopf.indexOf("--header-h"), "header.php: header-fit hinter </header> und vor dem Messen der Header-Hoehe");
+pruefe(inline > kopf.indexOf("</header>"), "header.php: header-fit hinter </header>");
+// Die Header-Hoehe misst header-fit.js selbst, nach dem Einpassen (tests/forced-reflow.test.mjs)
+pruefe(!/setProperty\("--header-h"/.test(kopf), "header.php: misst die Header-Hoehe selbst - das macht header-fit.js nach dem Einpassen");
 pruefe(/function djs_inline_script\(string \$name\): string[\s\S]*?str_replace\("<\/", "<\\\\\/"/.test(lies("functions/scripts/scripts.php")), "scripts.php: djs_inline_script() muss </ entschaerfen");
 
 // 6. Skripte: dieselbe Grenze, frische Messung nach neuem Inhalt, Schwelle nur bei neuer Breite

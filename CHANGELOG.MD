@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.63.7:
+
+1. Start ohne erzwungene Neuberechnungen der ganzen Seite (PageSpeed: "Erzwungener dynamischer Umbruch"): Der feste Header mass und schrieb abwechselnd (--page-w, --header-h, --sticky-offset am <html>), jede neue Variable machte die Stile aller Elemente ungueltig, jede Messung danach rechnete sie sofort neu - vier volle Durchgaenge mitten im Start, auf der Startseite live rund 200 ms. Jetzt misst header-fit.js den Header (window.djsHeaderMetrics) und setzt die Variablen schon beim Parsen, solange die Seite klein ist; theme.js misst mit derselben Funktion, erst alles, dann geschrieben - gleiche Werte kosten nichts. Der eigene Einzeiler fuer --header-h in header.php entfaellt. Live gemessen (Desktop, je 5 Laeufe): erzwungene Berechnungen des Themes 155-233 -> 58-94 ms je Aufruf; Lighthouse Desktop: der lange Task von theme.min.js (68-79 ms) ist weg, TBT 23 -> 0 ms, FCP und LCP unveraendert
+2. Ladeblende: beendet ihre Animationen, bevor sie Klasse und Variable am <html> aendert - getAnimations() danach rechnete die ganze Seite neu
+3. Karussell: Kacheln je Ansicht (--per-view) bleiben bis zur naechsten Groessenaenderung gemerkt, statt nach jedem Umschalten neu erfragt; der Start misst und scrollt die Spur nicht mehr, die ohnehin am Anfang steht
+4. Karussell auf Tablets (48-62rem): --per-view ist als ganze Zahl registriert (@property). Unregistriert lieferte getComputedStyle "min(2, 4)", und das Skript rechnete mit einer Kachel, wo zwei standen - ein Punkt zu viel (bei den Tools auf der Startseite 12 statt 11), das Bild der zweiten Kachel kam erst nach dem load-Ereignis
+5. tests/forced-reflow.test.mjs: header-fit.js im nachgebauten Browser (Variablen beim Parsen, gestapelter, fester, schmaler Header, ohne Header), theme.js misst nach dem ersten Schreiben nichts mehr und schreibt dieselben Variablen, Ladeblende, Karussell (gemerkter Wert, Start ohne Messung, @property im Build); tests/nav-compact.test.mjs angepasst
+
 #### Version 3.63.6:
 
 1. Hintergrundbilder der Baender (Features, Testimonials) laden erst kurz vor dem Fenster: Ein CSS-Hintergrund kennt kein loading="lazy", der Browser holte das Bild des Features-Bands (live 181 KiB) gleich beim ersten Zeichnen - am Telefon nach 1,6 s, noch vor dem ersten Bild des Sliders, obwohl das Band elf Bildschirme tiefer liegt. Jetzt gibt theme.js (initLazyBackgrounds) es 1250 px vorher frei, wie Chrome bei loading="lazy"; live gemessen: ohne Scrollen gar nicht, sonst rund 1200 px vor dem Band, im Bild wie bisher. Ohne Skript laedt es sofort wie bisher (die Regel gilt nur mit der Klasse .js aus dem Kopfskript), ohne IntersectionObserver ebenfalls

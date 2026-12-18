@@ -2,6 +2,15 @@
  * Startseiten-Sektionen und Post-Types: Slider/Karussell, Blog-Teaser, Services,
  * Features, Testimonials, Team, Portfolio, Kunden/Partner, Lightbox.
  */
+/* Kacheln je Ansicht im Karussell als ganze Zahl: carousel.js liest den Wert. Unregistriert gaebe
+   getComputedStyle "min(2, 3)" zurueck (zwischen 48 und 62rem), das Skript rechnete mit einer
+   Kachel, wo zwei standen - ein Punkt zu viel, das Bild der zweiten Kachel kam erst nach load. */
+@property --per-view {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 1;
+}
+
 @layer utilities {
     /* ---------------------------------------------------------------- */
     /*  Sektionen ueber die volle Breite mit Hintergrundbild            */

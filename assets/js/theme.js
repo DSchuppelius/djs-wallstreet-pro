@@ -437,8 +437,6 @@
 
         const sticky = header.classList.contains("is-sticky");
         const topbar = doc.querySelector(".site-topbar");
-        const bar = header.querySelector(".site-header__bar");
-        const stacked = header.classList.contains("site-header--stacked");
 
         // Eine Variable am <html> erbt jedes Element: Jeder neue Wert laesst den Browser die Stile
         // der ganzen Seite neu berechnen. Geschrieben wird deshalb nur ein Wert, der sich geaendert hat.
@@ -457,31 +455,37 @@
         let stickyTimer = 0;
         let stickyWidth = -1;
         const writeSticky = () => {
-            const hide = stacked && mqNav.matches && bar ? bar.offsetHeight : 0;
-            setVar(root, "--sticky-offset", `${header.offsetHeight - hide}px`);
+            const m = window.djsHeaderMetrics?.();
+            if (m) setVar(root, "--sticky-offset", `${m.height - m.hide}px`);
         };
 
+        // Gemessen wird mit window.djsHeaderMetrics (header-fit.js, inline hinter dem Header) - erst
+        // alles, dann geschrieben: Jeder neue Wert am <html> macht die Stile der ganzen Seite
+        // ungueltig, und die naechste Messung rechnet sie sofort neu. Abwechselnd gemessen und
+        // geschrieben waren das beim Start vier volle Durchgaenge (PageSpeed: "Erzwungener
+        // dynamischer Umbruch", live rund 200 ms). Beim Start stehen die Werte schon vom Parsen da,
+        // gleiche Werte kosten nichts. Die Variablen aendern die Hoehe des Headers nicht.
+        // Gibt die Hoehe des Headers zurueck (keepFlow beim Start braucht sie).
         const measure = () => {
-            const width = root.clientWidth;
+            const m = window.djsHeaderMetrics?.();
+            if (!m) return header.offsetHeight;
+            const scrolledNow = header.classList.contains("is-scrolled");
             // Seitenbreite ohne Scrollbalken (CSS: --page-w, z. B. fuer die Bannerhoehe)
-            setVar(root, "--page-w", `${width}px`);
+            setVar(root, "--page-w", `${m.width}px`);
             // Glas-Header: Banner und Slider liegen darunter (CSS: --header-h). Gemessen wird nur
             // im Ausgangszustand, der verkleinerte Header soll den Seitenkopf nicht verschieben.
-            if (!header.classList.contains("is-scrolled")) {
-                const margin = parseFloat(getComputedStyle(header).marginTop) || 0;
-                setVar(root, "--header-h", `${Math.round(header.offsetHeight + margin)}px`);
-            }
-            if (!sticky) return;
+            if (!scrolledNow) setVar(root, "--header-h", `${m.top}px`);
+            if (!sticky) return m.height;
             // Gestapelte Header: die Logo-Zeile scrollt weg, die Menueleiste bleibt stehen.
-            const hide = stacked && mqNav.matches && bar ? bar.offsetHeight : 0;
-            setVar(header, "--header-hide", `${hide}px`);
+            setVar(header, "--header-hide", `${m.hide}px`);
             window.clearTimeout(stickyTimer);
-            if (width !== stickyWidth) {
-                stickyWidth = width;
-                writeSticky();
-            } else if (header.classList.contains("is-scrolled")) {
+            if (m.width !== stickyWidth) {
+                stickyWidth = m.width;
+                setVar(root, "--sticky-offset", `${m.height - m.hide}px`);
+            } else if (scrolledNow) {
                 stickyTimer = window.setTimeout(writeSticky, 400);
             }
+            return m.height;
         };
 
         // Fester Platz im Seitenfluss: Der Header ist sticky (liegt im Fluss). Verkleinert er sich,
@@ -489,13 +493,13 @@
         // deshalb als Aussenabstand unten ausgeglichen - der Inhalt bleibt stehen wie beim bisherigen
         // fixierten Header. Laeuft auch waehrend der Uebergaenge (ResizeObserver, vor dem Zeichnen).
         let baseHeight = 0;
-        const keepFlow = () => {
+        const keepFlow = (height = header.offsetHeight) => {
             if (!header.classList.contains("is-scrolled")) {
                 header.style.marginBottom = "";
-                baseHeight = header.offsetHeight;
+                baseHeight = height;
                 return;
             }
-            const diff = baseHeight - header.offsetHeight;
+            const diff = baseHeight - height;
             header.style.marginBottom = diff !== 0 ? `${diff}px` : "";
         };
 
@@ -520,8 +524,7 @@
             if (!scrolled) measure();
         });
 
-        measure();
-        keepFlow();
+        keepFlow(measure());
         if (sticky) {
             update();
             window.addEventListener("scroll", update, PASSIVE);
@@ -947,12 +950,16 @@
             return fader.animate(keyframes, { easing: "ease", fill: "both", ...options });
         };
 
+        // Zuerst die Animationen beenden (die eigene haelt mit fill "both" die Deckkraft fest), dann
+        // Klasse und Variable am <html> aendern: getAnimations() braucht aktuelle Stile - danach
+        // gefragt, rechnete der Browser sofort die ganze Seite neu. Die CSS-Animationen beendet
+        // display: none (is-hidden) ohnehin; die Rueckkehr startet sie neu.
         const finishHide = () => {
             hiding = null;
+            fader.getAnimations().forEach((animation) => animation.cancel());
             fader.classList.add("is-hidden");
             root.classList.remove("fader-continue");
             root.style.removeProperty("--fader-from");
-            fader.getAnimations().forEach((animation) => animation.cancel());
         };
 
         const hide = (instant = false) => {

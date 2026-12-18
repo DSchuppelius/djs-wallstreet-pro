@@ -21,6 +21,9 @@
  * (template-parts/global/social-media.php mit "collapse"). Bisher brachen sie in eine zweite Zeile
  * um, und die Topbar wurde doppelt so hoch.
  *
+ * Danach misst es den Header und setzt die Variablen, die das Stylesheet von ihm braucht (--page-w,
+ * --header-h, beim festen Header --header-hide und --sticky-offset; window.djsHeaderMetrics).
+ *
  * Laeuft inline direkt hinter dem Header (header.php), vor dem ersten Zeichnen: sonst saehe man den
  * gequetschten Header oder die zweizeilige Topbar kurz, und die Hoehe des Headers (--header-h)
  * stimmte nicht. Zeichnet der Browser trotzdem frueher (das Menue ist noch nicht ganz da), bleiben
@@ -171,4 +174,41 @@
         return compact;
     };
     window.djsFitHeader();
+
+    /**
+     * Masse des Headers, nur gelesen: Seitenbreite ohne Scrollbalken (width), Hoehe samt Abstand
+     * oben (top - darunter liegen Banner und Slider des Glas-Headers), Hoehe (height) und im
+     * gestapelten Header bei waagerechtem Menue die Logo-Zeile, die wegscrollt (hide). theme.js
+     * (initStickyHeader) misst damit bei jeder neuen Breite - eine Messung, eine Stelle.
+     */
+    window.djsHeaderMetrics = function () {
+        var header = doc.querySelector("[data-site-header]");
+        if (!header) {
+            return null;
+        }
+        var bar = header.querySelector(".site-header__bar");
+        var stacked = header.classList.contains("site-header--stacked");
+        var height = header.offsetHeight;
+        return {
+            width: root.clientWidth,
+            top: Math.round(height + px(getComputedStyle(header), "margin-top")),
+            height: height,
+            hide: stacked && wide.matches && !root.classList.contains("nav-compact") && bar ? bar.offsetHeight : 0,
+        };
+    };
+
+    // Die Variablen gleich setzen, solange die Seite noch klein ist - mit den Werten, die theme.js
+    // beim Start schreibt: Gleiche Werte kosten dort nichts. Erst dort neu gesetzt, rechnete der
+    // Browser die Stile der ganzen Seite neu (live 40-90 ms mitten im Start). Banner und Slider
+    // stehen so schon beim ersten Zeichnen richtig unter dem Header.
+    var metrics = window.djsHeaderMetrics();
+    if (metrics) {
+        root.style.setProperty("--page-w", metrics.width + "px");
+        root.style.setProperty("--header-h", metrics.top + "px");
+        var header = doc.querySelector("[data-site-header]");
+        if (header.classList.contains("is-sticky")) {
+            header.style.setProperty("--header-hide", metrics.hide + "px");
+            root.style.setProperty("--sticky-offset", metrics.height - metrics.hide + "px");
+        }
+    }
 })(document);
