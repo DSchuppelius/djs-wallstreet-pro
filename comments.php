@@ -144,6 +144,7 @@ if (!have_comments() && !comments_open()) {
             "label_submit"         => esc_html__("Send comment", "djs-wallstreet-pro"),
             "submit_button"        => '<button name="%1$s" type="submit" id="%2$s" class="%3$s">%4$s</button>',
         ]);
-        echo djs_agent_form_html((string) ob_get_clean(), "comment"); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        // (vorher bekommt die Zustimmung des GDPR Framework ihr Label, form_names.php)
+        echo djs_agent_form_html(djs_gdpr_terms_label((string) ob_get_clean()), "comment"); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
     } ?>
 </section>

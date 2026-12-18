@@ -3698,3 +3698,7 @@ msgstr "E-Mail-Adresse, https://-Adresse oder tel:-Nummer, mehrere durch Leerzei
 #: functions/customizer/childs/customizer-global.php:132
 msgid "In a network, a website without its own contact uses the one of the main site."
 msgstr "Im Netzwerk nimmt eine Website ohne eigenen Kontakt den der Hauptseite."
+
+#: functions/scripts/load_on_ready.php:40
+msgid "Cookie notice"
+msgstr "Cookie-Hinweis"

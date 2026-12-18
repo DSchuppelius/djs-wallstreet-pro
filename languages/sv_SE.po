@@ -1888,3 +1888,7 @@ msgstr "E-postadress, https://-adress eller tel:-nummer, flera åtskilda med mel
 #: functions/customizer/childs/customizer-global.php:132
 msgid "In a network, a website without its own contact uses the one of the main site."
 msgstr "I ett nätverk använder en webbplats utan egen kontakt huvudwebbplatsens."
+
+#: functions/scripts/load_on_ready.php:40
+msgid "Cookie notice"
+msgstr "Cookiemeddelande"

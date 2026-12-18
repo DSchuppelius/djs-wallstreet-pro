@@ -1896,3 +1896,7 @@ msgstr "Endereço de e-mail, endereço https:// ou número tel:, vários separad
 #: functions/customizer/childs/customizer-global.php:132
 msgid "In a network, a website without its own contact uses the one of the main site."
 msgstr "Em uma rede, um site sem contato próprio usa o do site principal."
+
+#: functions/scripts/load_on_ready.php:40
+msgid "Cookie notice"
+msgstr "Aviso de cookies"

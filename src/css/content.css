@@ -88,7 +88,7 @@
         margin-top: 0.75em;
         font-size: 0.875em;
         font-style: normal;
-        color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
     }
 
     .entry-content .wp-block-pullquote {
@@ -146,7 +146,7 @@
         font-size: 0.8125rem;
         line-height: 1.5;
         text-align: center;
-        color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
     }
 
     /* ---- Bilder & Medien ----------------------------------------- */

@@ -11,7 +11,9 @@
  * Cookie-Hinweis des GDPR Framework entstand erst bei window.load und war fuer Lighthouse das
  * groesste Element (LCP 10,2 s mobil auf daniel-schuppelius.de).
  * Der Test fuehrt das gebaute Skript (so, wie es inline ausgeliefert wird), ein Plugin-Skript und
- * den Abschluss dahinter in einem nachgebauten Browser aus.
+ * den Abschluss dahinter in einem nachgebauten Browser aus. Dazu der Cookie-Hinweis (assets/js/
+ * cookie-notice-instant.js): ohne Einblenden, echte Knoepfe statt <a role=button> (per Tastatur
+ * nicht bedienbar), Namen in der Sprache der Seite statt englischer aria-label.
  * Aufruf: node tests/load-on-ready.test.mjs (laeuft auch in npm run check).
  */
 import { readFileSync } from "node:fs";
@@ -127,6 +129,70 @@ const browser = (readyState) => {
         ok = false;
     }
     pruefe(ok, "f) ohne Bibliothek bricht das Skript ab");
+}
+
+// g) Cookie-Hinweis mit echten Knoepfen: die Vorlagen, die das Plugin der Bibliothek uebergibt
+//    (Layouts wie in GDPR Framework 2.5.4, assets/ajax-cookieconsent.js), kommen umgebaut an
+const layoutsDesPlugins = () => ({
+    "gdpr-cool-layout": '{{header}}{{message}}{{link}}{{compliance}}<span aria-label="dismiss cookie message" role="button" tabindex="0" class="gdpr-close"><span class="emoji gdpr-close-popup  cc-close">&#10005;</span></span>',
+    "gdpr-cool-layout-wlink": '{{header}}{{message}}{{compliance}}<span aria-label="dismiss cookie message" role="button" tabindex="0" class="gdpr-close"><span class="emoji gdpr-close-popup cc-close">&#10005;</span></span>',
+});
+const starte = (texte, optionen) => {
+    const b = browser("loading");
+    if (texte) {
+        b.window.djsCookieNotice = texte;
+    }
+    b.fuehreAus(sofort);
+    let angekommen = null;
+    b.window.cookieconsent = { hasTransition: true, initialise(o) { angekommen = o; return this === b.window.cookieconsent; } };
+    b.feuere("document", "DOMContentLoaded");
+    const rueckgabe = b.window.cookieconsent.initialise(optionen);
+    return { b, angekommen, rueckgabe };
+};
+{
+    const optionen = { layout: "gdpr-cool-layout", layouts: layoutsDesPlugins(), elements: { eigenes: "<i>x</i>" }, content: { allow: "Akzeptieren" } };
+    const { b, angekommen, rueckgabe } = starte({ close: "Schließen", label: "Cookie-Hinweis" }, optionen);
+    pruefe(angekommen === optionen && rueckgabe === true, "g) die Bibliothek bekommt nicht dieselben Optionen bzw. nicht sich selbst als this");
+    const el = angekommen.elements || {};
+    pruefe(el.allow === '<button type="button" class="cc-btn cc-allow">{{allow}}</button>', "g) Akzeptieren ist kein <button> mit der Beschriftung als Namen: " + el.allow);
+    pruefe(el.deny === '<button type="button" class="cc-btn cc-deny">{{deny}}</button>', "g) Ablehnen ist kein <button> mit der Beschriftung als Namen: " + el.deny);
+    pruefe(el.dismiss === '<button type="button" class="cc-btn cc-dismiss">{{dismiss}}</button>', "g) Verstanden ist kein <button>: " + el.dismiss);
+    pruefe(el.close === '<button type="button" class="cc-close" aria-label="Schließen">{{close}}</button>', "g) das Kreuz der Bibliothek ist kein <button> mit Namen: " + el.close);
+    pruefe(el.link === '<a class="cc-link" href="{{href}}" rel="noopener noreferrer nofollow" target="{{target}}">{{link}}</a>', "g) der Link zur Datenschutzerklaerung ist kein schlichter Link: " + el.link);
+    pruefe(el.messagelink?.includes('class="cc-message"') && el.messagelink.includes(el.link), "g) messagelink ohne den schlichten Link");
+    pruefe(el.eigenes === "<i>x</i>", "g) eigene Vorlagen des Plugins gehen verloren");
+    const alles = JSON.stringify(angekommen);
+    pruefe(!/role=\\?"?button|tabindex|deny cookies|allow cookies|learn more|dismiss cookie/.test(alles), "g) noch role=button, tabindex oder englische Namen in den Vorlagen: " + alles);
+    pruefe(angekommen.layouts["gdpr-cool-layout"] === '{{header}}{{message}}{{link}}{{compliance}}<span class="gdpr-close"><button type="button" class="emoji gdpr-close-popup  cc-close" aria-label="Schließen">&#10005;</button></span>', "g) Kreuz im Layout des Plugins: " + angekommen.layouts["gdpr-cool-layout"]);
+    pruefe(angekommen.layouts?.["gdpr-cool-layout-wlink"]?.endsWith('<span class="gdpr-close"><button type="button" class="emoji gdpr-close-popup cc-close" aria-label="Schließen">&#10005;</button></span>'), "g) Kreuz im zweiten Layout des Plugins");
+    pruefe(/^<div role="dialog" aria-live="polite" aria-label="Cookie-Hinweis" aria-describedby="cookieconsent:desc" class="cc-window \{\{classes\}\}">.*\{\{children\}\}.*<\/div>$/.test(angekommen.window), "g) der Hinweis heisst nicht Cookie-Hinweis: " + angekommen.window);
+    pruefe(angekommen.revokeBtn === '<button type="button" class="cc-revoke {{classes}}">{{policy}}</button>', "g) Widerrufen ist kein <button>: " + angekommen.revokeBtn);
+    pruefe(b.window.cookieconsent.hasTransition === false, "g) hasTransition ist wieder an");
+}
+{
+    // Texte maskiert (in Attributen), ohne Texte englisch; ohne Optionen kein Abbruch
+    const { angekommen } = starte({ close: 'Sch"ließen <b>', label: "A & B" }, { layouts: layoutsDesPlugins() });
+    pruefe(angekommen.elements?.close?.includes('aria-label="Sch&quot;ließen &lt;b>"') && angekommen.layouts["gdpr-cool-layout"].includes('aria-label="Sch&quot;ließen &lt;b>"'), "g) Name des Kreuzes nicht maskiert");
+    pruefe(angekommen.window?.includes('aria-label="A &amp; B"'), "g) Name des Hinweises nicht maskiert");
+    const ohne = starte(null, {});
+    pruefe(ohne.angekommen.elements?.close?.includes('aria-label="Close"') && ohne.angekommen.window?.includes('aria-label="Cookie notice"'), "g) ohne Texte nicht die englischen Namen");
+    let ok = true;
+    try {
+        starte(null, undefined);
+    } catch {
+        ok = false;
+    }
+    pruefe(ok, "g) ohne Optionen bricht das Skript ab");
+}
+{
+    // Zweimal ausgefuehrt (Skript doppelt eingebunden): die Bibliothek wird nur einmal umhuellt
+    const b = browser("interactive");
+    let aufrufe = 0;
+    b.window.cookieconsent = { initialise() { aufrufe++; } };
+    b.fuehreAus(sofort);
+    b.fuehreAus(sofort);
+    b.window.cookieconsent.initialise({ layouts: layoutsDesPlugins() });
+    pruefe(aufrufe === 1, "g) doppelt umhuellt: " + aufrufe + " Aufrufe");
 }
 
 if (fehler.length) {

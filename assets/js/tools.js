@@ -507,20 +507,29 @@
             return value.includes(",") ? parseFloat(value.replace(/[.\s]/g, "").replace(",", ".")) : parseFloat(value);
         };
 
+        // Welche Tabellen Werkzeuge bekommen. Der Sortierknopf umschliesst den Inhalt der Kopfzelle: Ein
+        // Knopf oder Link darin waere ein Bedienelement im Bedienelement (axe nested-interactive), also
+        // bleiben Tabellen mit eigenen Bedienelementen, wie sie sind. Ergebnistabellen der Rechner ruestet
+        // das Post-Types-Plugin aus (djs-tool-tables.js, Merker djsTools) - wer zuerst kommt, ruestet aus,
+        // der andere laesst die Tabelle; sonst gab es Knopf im Knopf und zwei CSV-Leisten.
+        const tableUsable = (table) => {
+            const head = table.tHead?.rows;
+            const body = table.tBodies[0];
+            return Boolean(
+                head?.length === 1 &&
+                body &&
+                body.rows.length >= 3 &&
+                !table.djsTools &&
+                !table.classList.contains("no-tools") &&
+                !table.querySelector("[colspan], [rowspan], table, input, select, textarea, button, thead a[href], thead [tabindex]") &&
+                !table.closest("[ng-app], [ng-controller], [data-ng-app], .ng-scope, .no-tools")
+            );
+        };
+
         const tables = Array.from(content.querySelectorAll("table"))
-            .filter((table) => {
-                const head = table.tHead?.rows;
-                const body = table.tBodies[0];
-                return (
-                    head?.length === 1 &&
-                    body &&
-                    body.rows.length >= 3 &&
-                    !table.classList.contains("no-tools") &&
-                    !table.querySelector("[colspan], [rowspan], table, input, select, textarea") &&
-                    !table.closest("[ng-app], [ng-controller], [data-ng-app], .ng-scope, .no-tools")
-                );
-            })
+            .filter(tableUsable)
             .map((table) => {
+                table.djsTools = true;
                 const rows = Array.from(table.tBodies[0].rows);
                 return { table, body: table.tBodies[0], rows, wrap: table.closest("figure.wp-block-table") || table, texts: rows.map((row) => row.textContent.toLowerCase()) };
             });

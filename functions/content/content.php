@@ -108,14 +108,19 @@ add_filter("wp_content_img_tag", static function ($html, $context) {
 
 // Jetpack "Aehnliche Beitraege": Ist in Jetpack keine Ueberschrift eingeschaltet, steht der Block
 // ohne jeden Hinweis im Inhalt. Dann bekommt er hier eine - bei Tools "Aehnliche Tools".
+// Ebene 2 statt Jetpacks h3: Der Block ist ein Abschnitt der Seite wie "Mehr aus ..." und die
+// Kommentare. Als h3 hing er unter der letzten Zwischenueberschrift des Beitrags, und ohne eine
+// solche fehlte in der Gliederung eine Ebene (h1 -> h3). Jetpacks eigene Ueberschrift wird ebenso
+// h2; was ein anderer Filter daraus gemacht hat, bleibt. Aussehen: plugins.css (nach der Klasse).
 add_filter("jetpack_relatedposts_filter_headline", static function ($headline) {
-    if (trim((string) $headline) !== "") {
-        return $headline;
+    $headline = (string) $headline;
+    if (trim($headline) !== "") {
+        return (string) preg_replace('~^(\s*)<h3(\s[^>]*\bclass="jp-relatedposts-headline"[^>]*>(?:(?!</?h3\b).)*)</h3>(\s*)$~s', '$1<h2$2</h2>$3', $headline);
     }
     $text = function_exists("djs_is_tool_single") && djs_is_tool_single()
         ? __("Similar tools", "djs-wallstreet-pro")
         : __("Similar posts", "djs-wallstreet-pro");
-    return '<h3 class="jp-relatedposts-headline"><em>' . esc_html($text) . "</em></h3>";
+    return '<h2 class="jp-relatedposts-headline"><em>' . esc_html($text) . "</em></h2>";
 });
 
 // Jetpack "Aehnliche Beitraege": Ohne Beitragsbild nimmt Jetpack irgendein Bild aus dem Inhalt -

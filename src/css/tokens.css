@@ -41,6 +41,18 @@
     --action-danger-surface: #d42a2a;
     --action-danger-surface-shine: #c72727;
 
+    /* Gedaempfte Schrift (Datum, Bildunterschrift, Meta-Zeilen, Hinweise): die Grundschrift mit
+       diesem Anteil, der Rest des Grunds scheint durch. Weniger hielt auf den helleren Glasflaechen
+       des dunklen Schemas (Kacheln, Kommentare, Beitragskarten ueber hellen Stellen des
+       Hintergrundbilds) die 4,5:1 nicht - live gemessen im Dezember 2026: 60 % 3,4:1, 88 % 4,45:1.
+       Ein Anteil statt einer fertigen Farbe: color-mix(in oklab, var(--color-base-content)
+       var(--text-muted-share), transparent) rechnet so mit der Grundschrift des Elements selbst
+       (Footer, Kachelschemata setzen ihre eigene). Wo die Schrift eine eigene Farbe hat (Weiss auf
+       Bildern, Callout, Statusschirm), dient derselbe Anteil als Deckkraft: opacity bzw. Alpha
+       var(--text-muted-share). tests/muted-text.test.mjs haelt jede gedaempfte Schrift daran;
+       Symbole, Zierde und deaktivierte Felder stehen dort mit Grund in einer Liste. */
+    --text-muted-share: 92%;
+
     /* Customizer "Theme corner": Basis-, kleiner und sehr kleiner Radius, Button-Radius */
     --radius-box: var(--border-base, 1rem);
     --radius-field: var(--input-base, 0.5rem);

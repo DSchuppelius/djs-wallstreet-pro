@@ -305,7 +305,7 @@
     .post-card__content {
         font-size: 1rem;
         line-height: 1.7;
-        color: color-mix(in oklab, var(--color-base-content) 88%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
     }
 
     .post-card__content > p:last-of-type {
@@ -373,7 +373,7 @@
         right: 1rem;
         bottom: 0.5rem;
         font-size: 0.75rem;
-        opacity: 0.7;
+        opacity: var(--text-muted-share);
     }
 
     /* ---------------------------------------------------------------- */
@@ -385,7 +385,7 @@
         align-items: center;
         gap: 0.5rem 1rem;
         font-size: 0.8125rem;
-        color: color-mix(in oklab, var(--color-base-content) 68%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
     }
 
     .post-meta a {
@@ -493,7 +493,7 @@
     .entry__media figcaption {
         padding: 0.625rem 1.25rem;
         font-size: 0.8125rem;
-        color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
     }
 
     .entry__body {
@@ -673,7 +673,7 @@
 
     .author-box__bio {
         margin: 0 0 0.75rem;
-        color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
     }
 
     /* Anhangseite: Querformat vollstaendig wie bisher, sehr hohe Bilder passen auf den Bildschirm */
@@ -785,7 +785,7 @@
     }
 
     .sidebar-widget a {
-        color: color-mix(in oklab, var(--color-base-content) 88%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
         text-decoration: none;
     }
 
@@ -909,7 +909,7 @@
         padding-top: 1rem;
         border-top: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
         font-size: 0.875rem;
-        color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
     }
 
     .comments-closed .material-icons {
@@ -1094,7 +1094,7 @@
 
     .comment-card__date {
         font-size: 0.75rem;
-        color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
         text-decoration: none;
     }
 
@@ -1160,7 +1160,7 @@
     /* Haekchen-Zeilen (Datenschutz, Benachrichtigungen - teils aus Plugins mit eigenen Inline-Stilen):
        einheitlich grosse Kaestchen in Themefarbe, Text daneben auf einer Linie */
     .comment-form > :is(.gdpr-terms-container, .comment-subscription-form, .comment-form-cookies-consent),
-    .comment-form .gdpr-terms-container > span {
+    .comment-form .gdpr-terms-container > :is(label, span) {
         display: flex;
         align-items: flex-start;
         gap: 0.625rem;
@@ -1169,12 +1169,13 @@
         line-height: 1.4;
     }
 
-    .comment-form .gdpr-terms-container > span {
+    /* label: vom Theme berichtigt (form_names.php), span: wie das Plugin es ausgibt */
+    .comment-form .gdpr-terms-container > :is(label, span) {
         flex-wrap: wrap;
         gap: 0 0.3em;
     }
 
-    .comment-form .gdpr-terms-container > span > input {
+    .comment-form .gdpr-terms-container > :is(label, span) > input {
         margin-inline-end: 0.325rem;
     }
 
@@ -1199,7 +1200,7 @@
     .comment-notes {
         margin: 0;
         font-size: 0.875rem;
-        color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
     }
 
     .comment-form-cookies-consent {
@@ -1222,7 +1223,7 @@
         border-top: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
         font-size: 0.8125rem;
         line-height: 1.5;
-        color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
     }
 
     .comment-form .akismet_comment_form_privacy_notice::before {
@@ -1302,7 +1303,7 @@
     .empty-state p {
         max-width: 36rem;
         margin: 0;
-        color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
     }
 
     .empty-state__search {
@@ -1497,7 +1498,7 @@
         font-size: var(--callout-desc-font-size, 1.0625rem);
         font-weight: var(--callout-desc-font-weight, 400);
         font-style: var(--callout-desc-font-style, normal);
-        opacity: 0.9;
+        opacity: var(--text-muted-share);
     }
 
     .callout__button {
@@ -1587,7 +1588,7 @@
     .team-card__text {
         margin: 0.75rem 0 0;
         font-size: 0.9375rem;
-        color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
     }
 
     /* Leerer Weiterlesen-Abstand in Listen ohne Bild */
@@ -1654,6 +1655,6 @@
 
     .mini-post__meta {
         font-size: 0.75rem;
-        color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+        color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
     }
 }

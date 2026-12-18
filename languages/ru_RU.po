@@ -1823,3 +1823,7 @@ msgstr "Адрес электронной почты, адрес https:// или
 #: functions/customizer/childs/customizer-global.php:132
 msgid "In a network, a website without its own contact uses the one of the main site."
 msgstr "В сети сайт без собственного контакта использует контакт главного сайта."
+
+#: functions/scripts/load_on_ready.php:40
+msgid "Cookie notice"
+msgstr "Уведомление о файлах cookie"

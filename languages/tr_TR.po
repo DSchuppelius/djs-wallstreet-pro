@@ -1823,3 +1823,7 @@ msgstr "E-posta adresi, https:// adresi veya tel: numarası, birden fazlası bo�
 #: functions/customizer/childs/customizer-global.php:132
 msgid "In a network, a website without its own contact uses the one of the main site."
 msgstr "Bir ağda kendi iletişim bilgisi olmayan bir site, ana sitenin bilgisini kullanır."
+
+#: functions/scripts/load_on_ready.php:40
+msgid "Cookie notice"
+msgstr "Çerez bildirimi"

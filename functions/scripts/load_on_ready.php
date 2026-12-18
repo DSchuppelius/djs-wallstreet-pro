@@ -18,7 +18,8 @@
  *   groesste Element (LCP 10,2 s mobil auf daniel-schuppelius.de, Dezember 2026). Seine
  *   Bibliothek laeuft per defer vor DOMContentLoaded (theme_defer_plugin_scripts in scripts.php).
  *   Dazu erscheint er ohne Einblenden (assets/js/cookie-notice-instant.js): unsichtbar
- *   angelegt, zaehlte er fuer Chrome erst Sekunden spaeter als sichtbar.
+ *   angelegt, zaehlte er fuer Chrome erst Sekunden spaeter als sichtbar. Dasselbe Skript gibt
+ *   ihm echte Knoepfe mit Namen in der Sprache der Seite (djs_ready_script_data).
  * Liste anpassen: Filter djs_ready_script_handles (leeres Array schaltet es ab).
  */
 defined("ABSPATH") || exit;
@@ -29,6 +30,17 @@ const DJS_LOAD_ON_READY_END = "window.djsLoadOnReadyEnd&&window.djsLoadOnReadyEn
 const DJS_LOAD_ON_READY_EXTRAS = [
     "gdpr-framework-cookieconsent-js" => ["cookie-notice-instant"],
 ];
+
+/**
+ * Texte fuer ein Inline-Skript, das welche braucht - als Zuweisung davor (Uebersetzungen aus PHP).
+ */
+function djs_ready_script_data(string $name): string {
+    $data = [
+        // Name des Schliessen-Kreuzes und des Hinweises selbst (die Bibliothek: englisch)
+        "cookie-notice-instant" => ["djsCookieNotice", ["close" => __("Close", "djs-wallstreet-pro"), "label" => __("Cookie notice", "djs-wallstreet-pro")]],
+    ][$name] ?? null;
+    return $data ? "window." . $data[0] . "=" . wp_json_encode($data[1], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ";" : "";
+}
 
 function theme_scripts_on_ready(): void {
     static $done = [];
@@ -46,7 +58,10 @@ function theme_scripts_on_ready(): void {
         $done[$handle] = true;
         $before        = $code;
         foreach (DJS_LOAD_ON_READY_EXTRAS[$handle] ?? [] as $extra) {
-            $before .= "\n" . djs_inline_script($extra);
+            $extra_code = djs_inline_script($extra);
+            if ($extra_code !== "") {
+                $before .= "\n" . djs_ready_script_data($extra) . $extra_code;
+            }
         }
         wp_add_inline_script($handle, $before, "before");
         wp_add_inline_script($handle, DJS_LOAD_ON_READY_END, "after");

@@ -146,7 +146,8 @@ check("agent.js ist im Build", strpos($lies("package.json"), "assets/js/agent.js
 foreach (["searchform.php" => "search", "template-parts/global/header/search-overlay.php" => "search", "template/contact-us.php" => "contact"] as $datei => $form) {
     check("$datei weist das Formular aus", strpos($lies($datei), 'djs_agent_form_attrs("' . $form . '")') !== false, true);
 }
-check("comments.php weist das Formular aus", strpos($lies("comments.php"), 'djs_agent_form_html((string) ob_get_clean(), "comment")') !== false, true);
+// Der Puffer darf vorher berichtigt werden (djs_gdpr_terms_label, form_names.php)
+check("comments.php weist das Formular aus", (bool) preg_match('~djs_agent_form_html\((?:\w+\()*\(string\) ob_get_clean\(\)\)*, "comment"\)~', $lies("comments.php")), true);
 foreach (array_keys($definitionen["fields"]) as $feld) {
     $gefunden = false;
     foreach (["searchform.php", "template-parts/global/header/search-overlay.php", "template/contact-us.php", "functions/theme/comment_guard.php"] as $datei) {

@@ -64,14 +64,20 @@ if (MODI.includes("axe")) {
 
 if (MODI.includes("pixel")) {
     // Je Element mit eigenem Text: die Schrift unsichtbar machen, den Grund darunter fotografieren und
-    // gegen den unguenstigsten Bildpunkt rechnen (helle Schrift: hellster, dunkle: dunkelster - ohne
-    // die aeussersten 2 % fuer Kantenglaettung). 3:1 fuer grosse Schrift und Symbole, sonst 4,5:1.
+    // je Bildpunkt den Kontrast rechnen; es zaehlt der unguenstigste ohne die aeussersten 2 % fuer
+    // Kantenglaettung. 3:1 fuer grosse Schrift und Symbole, sonst 4,5:1. Halbdurchsichtige Schrift
+    // (color-mix(... 60%, transparent), opacity am Element oder darueber) wird vorher mit dem
+    // Bildpunkt gemischt, wie der Browser sie zeichnet - als volle Farbe gerechnet waere sie zu gut.
     const FENSTER = { width: 1280, height: 900 };
     const seite = await (await browser.newContext({ viewport: FENSTER, colorScheme: process.env.SCHEME || "light", reducedMotion: "reduce" })).newPage();
+    // Ausgewertet wird in einer leeren Seite: Die Content-Security-Policy der geprueften Seite
+    // (connect-src) verbietet dort oft das Laden des Bildschirmfotos als data:-Adresse
+    const rechner = await seite.context().newPage();
     for (const pfad of PAGES) {
         await seite.goto(adresse(pfad), { waitUntil: "networkidle" });
         // ohne Uebergaenge, eingeblendete Inhalte gleich sichtbar
-        await seite.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; } .reveal { opacity: 1 !important; transform: none !important; }" });
+        // Initialen und erste Zeilen haben eigene Farben, die der Inline-Stil nicht erreicht: beim Verstecken mit weg
+        await seite.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; } .reveal { opacity: 1 !important; transform: none !important; } [data-a11y-stil]::first-letter, [data-a11y-stil]::first-line { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; }" });
         const kandidaten = await seite.evaluate(() => {
             const liste = [];
             // jede CSS-Farbe (auch oklch(), color-mix()) als sRGB mit Deckkraft 0 bis 255
@@ -106,6 +112,7 @@ if (MODI.includes("pixel")) {
                 liste.push({
                     nr,
                     farbe: farbe.slice(0, 3),
+                    deckung: (farbe[3] / 255) * deckkraft,
                     gross: symbol || groesse >= 24 || (groesse >= 18.66 && +cs.fontWeight >= 700),
                     was: e.tagName.toLowerCase() + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : "") + ' "' + texte.map((t) => t.textContent.trim()).join(" ").slice(0, 30) + '"',
                 });
@@ -135,11 +142,15 @@ if (MODI.includes("pixel")) {
                     return null;
                 }
                 // Text ins Bild holen, dann neu vermessen (Kopf und Inhalte koennen sich verschieben)
+                // Gemessen wird je Zeile: Das Rechteck um alle Zeilen enthielte neben kurzen Zeilen
+                // fremde Bildpunkte (ein umflossenes Bild, den Link davor in derselben Zeile)
                 const rahmen = () => {
-                    // Gekuerzte Zeilen (text-overflow) sind in ganzer Laenge gesetzt: nur der sichtbare Teil zaehlt
+                    // Gekuerzte Zeilen (text-overflow) sind in ganzer Laenge gesetzt: nur der sichtbare Teil zaehlt.
+                    // Die Flaeche der Glyphen ragt bei grosser Schrift in knapper Zeilenhoehe ueber das
+                    // Element hinaus (Tag der Datums-Plakette) - dort liegt nicht der Grund der Schrift
                     const rand = { left: -Infinity, top: -Infinity, right: Infinity, bottom: Infinity };
                     for (let x = e; x && x !== document.body; x = x.parentElement) {
-                        if (getComputedStyle(x).overflow !== "visible") {
+                        if (x === e ? getComputedStyle(x).display !== "contents" : getComputedStyle(x).overflow !== "visible") {
                             const q = x.getBoundingClientRect();
                             rand.left = Math.max(rand.left, q.left);
                             rand.top = Math.max(rand.top, q.top);
@@ -152,7 +163,7 @@ if (MODI.includes("pixel")) {
                         b.selectNodeContents(t);
                         return [...b.getClientRects()].map((q) => ({ left: Math.max(q.left, rand.left), top: Math.max(q.top, rand.top), right: Math.min(q.right, rand.right), bottom: Math.min(q.bottom, rand.bottom) }));
                     }).filter((q) => q.right - q.left > 2 && q.bottom - q.top > 4);
-                    return r.length ? { x: Math.min(...r.map((q) => q.left)), y: Math.min(...r.map((q) => q.top)), r: Math.max(...r.map((q) => q.right)), u: Math.max(...r.map((q) => q.bottom)) } : null;
+                    return r.length ? { x: Math.min(...r.map((q) => q.left)), y: Math.min(...r.map((q) => q.top)), r: Math.max(...r.map((q) => q.right)), u: Math.max(...r.map((q) => q.bottom)), zeilen: r } : null;
                 };
                 const vorher = rahmen();
                 if (!vorher) {
@@ -161,7 +172,9 @@ if (MODI.includes("pixel")) {
                 scrollTo({ top: scrollY + vorher.y - 300, behavior: "instant" });
                 const r = rahmen();
                 // nur, was obenauf liegt (nicht unter einem Popover, einem anderen Reiter ...)
-                const oben = document.elementFromPoint((r.x + r.r) / 2, (r.y + r.u) / 2);
+                // (in der ersten Zeile: Die Mitte aller Zeilen laege bei umflossenem Text auf dem Bild)
+                const z = r.zeilen[0];
+                const oben = document.elementFromPoint((z.left + z.right) / 2, (z.top + z.bottom) / 2);
                 return oben && (oben === e || e.contains(oben)) ? r : null;
             }, [nr, an]);
         const zuSchwach = [];
@@ -175,8 +188,10 @@ if (MODI.includes("pixel")) {
                 continue;
             }
             gemessen++;
-            const kontrast = await seite.evaluate(
-                async ([png, farbe]) => {
+            // die Zeilen im Ausschnitt
+            const zeilen = r.zeilen.map((q) => [Math.floor(q.left - ausschnitt.x), Math.floor(q.top - ausschnitt.y), Math.ceil(q.right - ausschnitt.x), Math.ceil(q.bottom - ausschnitt.y)]);
+            const kontrast = await rechner.evaluate(
+                async ([png, farbe, deckung, zeilen]) => {
                     const lin = (c) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
                     const leucht = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
                     const b = await createImageBitmap(await (await fetch("data:image/png;base64," + png)).blob());
@@ -185,14 +200,20 @@ if (MODI.includes("pixel")) {
                     const d = leinwand.getImageData(0, 0, b.width, b.height).data;
                     const werte = [];
                     for (let i = 0; i < d.length; i += 4) {
-                        werte.push(leucht(d[i], d[i + 1], d[i + 2]));
+                        const x = (i / 4) % b.width;
+                        const y = Math.floor(i / 4 / b.width);
+                        if (!zeilen.some(([l, o, re, u]) => x >= l && x < re && y >= o && y < u)) {
+                            continue;
+                        }
+                        // Schrift wie gezeichnet: ueber diesem Bildpunkt gemischt (im sRGB-Raum wie der Browser)
+                        const grund = leucht(d[i], d[i + 1], d[i + 2]);
+                        const schrift = leucht(...farbe.map((c, k) => deckung * c + (1 - deckung) * d[i + k]));
+                        werte.push((Math.max(schrift, grund) + 0.05) / (Math.min(schrift, grund) + 0.05));
                     }
                     werte.sort((x, y) => x - y);
-                    const schrift = leucht(...farbe);
-                    const grund = schrift > 0.4 ? werte[Math.floor(werte.length * 0.98)] : werte[Math.floor(werte.length * 0.02)];
-                    return (Math.max(schrift, grund) + 0.05) / (Math.min(schrift, grund) + 0.05);
+                    return werte.length ? werte[Math.floor(werte.length * 0.02)] : Infinity;
                 },
-                [bild.toString("base64"), k.farbe],
+                [bild.toString("base64"), k.farbe, k.deckung, zeilen],
             );
             const noetig = k.gross ? 3 : 4.5;
             if (kontrast < noetig) {
