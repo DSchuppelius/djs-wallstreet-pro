@@ -319,21 +319,25 @@ if ($style === "hub") {
                 $months[wp_date("Y-m", (int) $tool["date"])][] = $tool;
             } ?>
             <section class="tool-area surface-card" id="neu" data-tool-group aria-label="<?php echo esc_attr_x("New", "newest tools", "djs-wallstreet-pro"); ?>">
-                <?php /* Im Archiv nennt das Seitenbanner die Ansicht ("Toolbox – Neu"); ein Seitentemplate braucht die Ueberschrift hier */
+                <?php /* Im Archiv nennt das Seitenbanner die Ansicht ("Toolbox – Neu"); ein Seitentemplate braucht die Ueberschrift hier.
+                         Ohne sie stehen die Monate eine Ebene hoeher, direkt unter dem Seitentitel. */
+                $sub_level = 2;
                 if (!djs_is_tool_overview()) {
                     djs_section_heading(esc_html_x("New", "newest tools", "djs-wallstreet-pro"), "");
+                    $sub_level = 3;
                 } ?>
                 <div class="tool-hub__groups" data-hub-cards>
                     <?php foreach ($months as $month => $tools) { ?>
                         <fieldset class="tool-hub__group" data-hub-group="<?php echo esc_attr($month); ?>">
-                            <legend class="tool-hub__legend"><h3 class="tool-hub__sub"><?php echo esc_html(wp_date("F Y", (int) $tools[0]["date"])); ?><span class="tool-box__count"><?php echo count($tools); ?></span></h3></legend>
+                            <legend class="tool-hub__legend"><h<?php echo $sub_level; ?> class="tool-hub__sub"><?php echo esc_html(wp_date("F Y", (int) $tools[0]["date"])); ?><span class="tool-box__count"><?php echo count($tools); ?></span></h<?php echo $sub_level; ?>></legend>
                             <?php $cards($tools, static fn(array $tool): string => implode(" · ", array_filter([(string) ($tool["area"]["name"] ?? ""), djs_tool_link_host((string) $tool["url"])]))); ?>
                         </fieldset>
                     <?php } ?>
                 </div>
             </section>
         <?php } elseif (!$narrow && !$single) { /* Startansicht: je Bereich eine Karte mit seinen meistbenutzten Tools */ ?>
-            <?php /* Ohne Ueberschrift: im Archiv nennen die Brotkruemel die Ansicht (Start > Toolbox > Bereiche) */ ?>
+            <?php /* Ohne Ueberschrift: im Archiv nennen die Brotkruemel die Ansicht (Start > Toolbox > Bereiche).
+                     Die Bereiche stehen deshalb direkt unter dem Seitentitel: ihre Titel sind <h2>. */ ?>
             <section class="tool-area surface-card" aria-label="<?php esc_attr_e("Areas", "djs-wallstreet-pro"); ?>">
                 <?php $n = 0;
                 $sizes = array_map(static fn(array $area): int => count($area["tools"]), $areas);
@@ -356,7 +360,7 @@ if ($style === "hub") {
                         // Meistaufgerufene zuerst, dann die mit Haekchen "im Menue zeigen" (usort ist stabil)
                         $rank = static fn(array $tool): array => [$by_hits ? djs_tools_hits_of($tool) : 0, (int) !empty($tool["in_menu"])];
                         usort($area["tools"], static fn(array $a, array $b): int => $rank($b) <=> $rank($a));
-                        get_template_part("template-parts/tool/area-card", null, ["area" => $area, "index" => $n++, "total" => count($areas), "max" => $most, "limit" => 4, "sorted" => true, "subs" => true, "url" => add_query_arg("tab", $area["slug"], $base), "tile" => $tile, "cells" => $cells[$key] ?? 1, "symbol" => $symbols[$area["slug"]] ?? "", "flaps" => djs_tile_longest($names, DJS_TILE_FLAPS)]);
+                        get_template_part("template-parts/tool/area-card", null, ["area" => $area, "index" => $n++, "total" => count($areas), "max" => $most, "limit" => 4, "sorted" => true, "subs" => true, "url" => add_query_arg("tab", $area["slug"], $base), "tile" => $tile, "cells" => $cells[$key] ?? 1, "symbol" => $symbols[$area["slug"]] ?? "", "flaps" => djs_tile_longest($names, DJS_TILE_FLAPS), "level" => 2]);
                     } ?>
                 </div>
             </section>
@@ -379,8 +383,10 @@ if ($style === "hub") {
                          auf der Seite fuer einen festen Bereich der Seitentitel. Nur ein Seitentemplate mit ?tab=
                          braucht die Ueberschrift hier (mittig, mit Trenner). Die Anzahlen stehen auf den Feldern darunter.
                          Gibt es nur diesen einen Bereich, steht er wie im Archiv ohne Ueberschrift da. */
+                $sub_level = 2; // ohne Abschnittsueberschrift stehen die Unterbereiche direkt unter dem Seitentitel
                 if (!$single && !djs_is_tool_overview() && !$only) {
                     djs_section_heading(esc_html($area["name"]), esc_html((string) ($area["desc"] ?? "")));
+                    $sub_level = 3;
                 } elseif (($area["desc"] ?? "") !== "") { ?>
                     <p class="tool-area__desc tool-hub__desc"><?php echo esc_html($area["desc"]); ?></p>
                 <?php }
@@ -397,7 +403,7 @@ if ($style === "hub") {
                     <?php foreach ($parts as $part) { ?>
                         <fieldset class="tool-hub__group" data-hub-group="<?php echo esc_attr($part["slug"]); ?>">
                             <?php if (count($parts) > 1) { ?>
-                                <legend class="tool-hub__legend"><h3 class="tool-hub__sub"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?><span class="tool-box__count"><?php echo count($part["tools"]); ?></span></h3></legend>
+                                <legend class="tool-hub__legend"><h<?php echo $sub_level; ?> class="tool-hub__sub"><?php echo esc_html($part["name"] !== "" ? $part["name"] : __("General", "djs-wallstreet-pro")); ?><span class="tool-box__count"><?php echo count($part["tools"]); ?></span></h<?php echo $sub_level; ?>></legend>
                             <?php } ?>
                             <?php $cards($part["tools"], static fn(array $tool): string => djs_tool_link_host((string) $tool["url"])); ?>
                         </fieldset>

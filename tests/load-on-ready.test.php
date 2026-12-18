@@ -9,9 +9,10 @@
  *
  * Tests ohne WordPress: php tests/load-on-ready.test.php
  *   - theme_scripts_on_ready (functions/scripts/load_on_ready.php): Das Inline-Skript (und fuer
- *     den Cookie-Hinweis die Anzeige ohne Einblenden) steht vor, der Abschluss hinter dem Skript
- *     des GDPR Framework - einmal, auch wenn der Hook zweimal laeuft; nicht ohne das Plugin, nicht
- *     ohne Build, abschaltbar per Filter
+ *     den Cookie-Hinweis die Anzeige ohne Einblenden samt seinen Texten) steht vor, der Abschluss
+ *     hinter dem Skript des GDPR Framework - einmal, auch wenn der Hook zweimal laeuft; nicht ohne
+ *     das Plugin, nicht ohne Build, abschaltbar per Filter; Texte uebersetzt und so maskiert, dass
+ *     keine Uebersetzung den <script>-Block schliessen kann
  *   - Features-Abschnitt (template-parts/index/index-features.php): Bild aus der Mediathek mit
  *     Breite und Hoehe, die Zuordnung Adresse -> Mediathek gemerkt; fremde Adresse wie bisher;
  *     Hintergrund mit data-bg-lazy (functions/theme/section_background.php)
@@ -49,6 +50,9 @@ function add_action(string $hook, $fn, int $prio = 10): void { $GLOBALS["aktione
 function apply_filters(string $name, $wert) { return array_key_exists($name, $GLOBALS["filter"]) ? $GLOBALS["filter"][$name] : $wert; }
 function wp_script_is(string $handle, string $liste): bool { return $liste === "registered" && in_array($handle, $GLOBALS["registriert"], true); }
 function wp_add_inline_script(string $handle, string $code, string $wo): bool { $GLOBALS["inline"][] = [$handle, $wo, $code]; return true; }
+$GLOBALS["uebersetzt"] = ["Close" => "Schließen", "Cookie notice" => "Cookie-Hinweis"];
+function __(string $text, string $domain): string { return $domain === "djs-wallstreet-pro" ? ($GLOBALS["uebersetzt"][$text] ?? $text) : "falsche Textdomain"; }
+function wp_json_encode($wert, int $flags = 0) { return json_encode($wert, $flags); }
 function djs_inline_script(string $name): string { return ["load-on-ready" => $GLOBALS["inline_code"], "cookie-notice-instant" => "!function(){/*sofort*/}();"][$name] ?? ""; }
 
 function get_transient(string $key) { return $GLOBALS["transients"][$key] ?? false; }
@@ -85,10 +89,13 @@ check("ohne GDPR Framework: nichts", $GLOBALS["inline"], []);
 $GLOBALS["registriert"] = ["gdpr-framework-cookieconsent-js", "anderes-skript"];
 theme_scripts_on_ready();
 theme_scripts_on_ready(); // wp_enqueue_scripts kann mehrfach laufen (Vorschau, Plugins)
-check("GDPR Framework: Inline-Skript davor, Abschluss dahinter, nur einmal", $GLOBALS["inline"], [
-    ["gdpr-framework-cookieconsent-js", "before", "!function(){}();\n!function(){/*sofort*/}();"],
+check("GDPR Framework: Inline-Skript davor (Texte vor dem Skript des Hinweises), Abschluss dahinter, nur einmal", $GLOBALS["inline"], [
+    ["gdpr-framework-cookieconsent-js", "before", "!function(){}();\nwindow.djsCookieNotice={\"close\":\"Schließen\",\"label\":\"Cookie-Hinweis\"};!function(){/*sofort*/}();"],
     ["gdpr-framework-cookieconsent-js", "after", DJS_LOAD_ON_READY_END],
 ]);
+$GLOBALS["uebersetzt"]["Close"] = "</script><script>alert(1)</script>&";
+check("Texte: eine Uebersetzung schliesst den <script>-Block nicht", djs_ready_script_data("cookie-notice-instant"), 'window.djsCookieNotice={"close":"\\u003C\\/script\\u003E\\u003Cscript\\u003Ealert(1)\\u003C\\/script\\u003E\\u0026","label":"Cookie-Hinweis"};');
+check("Texte: nur fuer Skripte, die welche brauchen", djs_ready_script_data("load-on-ready"), "");
 check("Abschluss ruft die Funktion des Inline-Skripts", DJS_LOAD_ON_READY_END, "window.djsLoadOnReadyEnd&&window.djsLoadOnReadyEnd();");
 check("Abschluss ohne Zeichen, die einen <script>-Block schliessen", str_contains(DJS_LOAD_ON_READY_END, "</"), false);
 

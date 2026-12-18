@@ -527,7 +527,7 @@
 }
 
 .entry-content .wp-block-playlist:not(.has-text-color) .wp-block-playlist__waveform-player:not([data-waveform-player-color], [data-waveform-player-gradient]) :is(.waveform-artist, .waveform-time) {
-    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+    color: color-mix(in oklab, var(--color-base-content) var(--text-muted-share), transparent);
 }
 
 .entry-content .wp-block-playlist:not(.has-text-color) .wp-block-playlist__waveform-player:not([data-waveform-player-color], [data-waveform-player-gradient]) .waveform-player:not(.has-play-button-artwork) .waveform-btn {

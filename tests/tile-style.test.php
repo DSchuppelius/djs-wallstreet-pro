@@ -19,6 +19,8 @@
  *     der Name steht dahinter lesbar. Messgeraet: Die Skala reicht fuer jede Anzahl und hat eine ganze
  *     Zahl in der Mitte. Inhalt: von A bis Z, jeder Anfangsbuchstabe nur einmal.
  *   - "&" in einem Namen zaehlt als ein Zeichen, auch wenn WordPress es als "&amp;" speichert.
+ *   - Bereichskarte (template-parts/tool/area-card.php) in jedem Stil: Titel auf der Ebene aus
+ *     "level" (2 direkt unter dem Seitentitel, sonst 3), ein unbekannter Wert gilt als 3.
  */
 PHP_SAPI === "cli" || exit;
 
@@ -40,6 +42,14 @@ final class DJS_Wallstreet_Pro_Theme_Setup {
     public static function instance(): self { return new self(); }
     public function get(string $name) { return $name === "tile_style" ? self::$tile : null; }
 }
+
+// Fuer die Vorlage der Bereichskarte
+function esc_attr($text) { return htmlspecialchars((string) $text, ENT_QUOTES, "UTF-8", false); }
+function esc_url($url) { return htmlspecialchars((string) $url, ENT_QUOTES, "UTF-8", false); }
+function _n($single, $plural, $number, $domain = "") { return $number == 1 ? $single : $plural; }
+function djs_use_script($name) {}
+function djs_tool_archive_url($kind, $slug) { return "https://example.test/toolbox/?tab=" . $slug; }
+function djs_tool_default_icon($kind) { return "build"; }
 
 require dirname(__DIR__) . "/functions/theme/accent_style.php";
 require dirname(__DIR__) . "/functions/theme/tile_style.php";
@@ -229,6 +239,22 @@ foreach (array_keys(DJS_TILE_STYLES) as $style) {
     foreach ([false, true] as $tool) {
         $scheme = $schemes[$style][(int) $tool] ?? "";
         check("$style: Farbschema der Karte eines " . ($tool ? "Tools" : "Bereichs"), djs_tile_scheme($style, $tool) === ($scheme === "" ? "" : ' data-theme="wallstreet-' . $scheme . '"'));
+    }
+}
+
+// --- Bereichskarte: Ebene des Titels ---------------------------------------------------------------
+$card = static function (array $args): string {
+    ob_start();
+    include dirname(__DIR__) . "/template-parts/tool/area-card.php";
+    return (string) ob_get_clean();
+};
+$tool = ["kind" => DJS_TOOL_KIND_TOOL, "title" => "Kabel", "url" => "https://example.test/kabel/", "text" => "", "icon" => "", "in_menu" => false];
+$area = ["name" => "Netzwerk", "slug" => "netzwerk", "desc" => "", "icon" => "lan", "subs" => ["LAN"], "tools" => array_fill(0, 6, $tool)];
+foreach (array_keys(DJS_TILE_STYLES) as $style) {
+    foreach ([[2, 2], [3, 3], [null, 3], [7, 3], ["2", 2]] as [$level, $expected]) {
+        $html  = $card(["area" => $area, "index" => 0, "total" => 1, "max" => 6, "subs" => true, "tile" => $style] + ($level === null ? [] : ["level" => $level]));
+        $tags  = preg_match_all('~<(h[1-6]) class="tool-area-card__title">.*?</\1>~s', $html, $m) ? $m[1] : [];
+        check("$style: Titel mit level " . var_export($level, true) . " ist h$expected", $tags === ["h$expected"], implode(",", $tags) ?: substr($html, 0, 200));
     }
 }
 

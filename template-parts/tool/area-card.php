@@ -19,6 +19,8 @@
  * Kachelstil (tile_style.php), nur in der Uebersicht: tile (Name des Stils), cells (Felder im Mosaik),
  * symbol (Kuerzel im Stil "Element", Anfangsbuchstabe im Stil "Inhalt"), flaps (Fallblaetter je Zeile
  * auf der Anzeigetafel). Er bestimmt, welche Teile die Karte zeigt (djs_tile_parts()).
+ * level: Ebene des Titels (Standard 3, unter einer Abschnittsueberschrift; 2, wo die Karten
+ * direkt unter dem Seitentitel stehen - sonst fehlte in der Gliederung eine Ebene).
  */
 defined("ABSPATH") || exit;
 
@@ -67,14 +69,16 @@ $rest   = $count - count($shown);
 $drawer = $tile === "drawer";
 $class  = "tool-area-card" . (!empty($args["subs"]) ? " tool-area-card--hub" : "") . ($cells > 1 ? " tool-area-card--x" . $cells : "") . djs_accent_card_class($accent, $facts);
 $css    = "--i: " . $index % 8 . djs_tile_vars($tile, $count, $facts["max"]);
-$title  = djs_tile_title_markup($tile, (string) $area["name"], (int) ($args["flaps"] ?? DJS_TILE_FLAPS)); ?>
+$title  = djs_tile_title_markup($tile, (string) $area["name"], (int) ($args["flaps"] ?? DJS_TILE_FLAPS));
+$level  = (int) ($args["level"] ?? 3);
+$level  = in_array($level, [2, 3, 4], true) ? $level : 3; ?>
 
 <article class="<?php echo esc_attr($class); ?> surface-card reveal" style="<?php echo esc_attr($css); ?>"<?php echo djs_tile_scheme($tile); ?>>
     <?php if ($drawer) { ?><details class="tool-area-card__drawer" name="tool-drawers"<?php echo $index === 0 ? " open" : ""; ?>><?php } ?>
     <<?php echo $drawer ? "summary" : "header"; ?> class="tool-area-card__head">
         <span class="tool-area-card__icon" aria-hidden="true"><?php echo $face; // oben maskiert ?></span>
         <?php echo djs_tile_figure_markup($tile, $face, $facts["max"]); ?>
-        <h3 class="tool-area-card__title"><?php if ($drawer) { echo $title; } else { ?><a href="<?php echo esc_url($url); ?>"><?php echo $title; // maskiert von djs_tile_title_markup() ?></a><?php } ?></h3>
+        <h<?php echo $level; ?> class="tool-area-card__title"><?php if ($drawer) { echo $title; } else { ?><a href="<?php echo esc_url($url); ?>"><?php echo $title; // maskiert von djs_tile_title_markup() ?></a><?php } ?></h<?php echo $level; ?>>
         <span class="tool-box__count"><?php echo djs_tile_count_markup($tile, $count, $kind); ?></span>
         <?php if ($symbol !== "") { ?><b class="tool-area-card__symbol" aria-hidden="true"><?php echo esc_html($symbol); ?></b><?php } ?>
         <?php if ($drawer) { ?><span class="tool-area-card__grip" aria-hidden="true"></span><?php } ?>

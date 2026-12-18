@@ -1896,3 +1896,7 @@ msgstr "E-mailadres, https://-adres of tel:-nummer, meerdere gescheiden door spa
 #: functions/customizer/childs/customizer-global.php:132
 msgid "In a network, a website without its own contact uses the one of the main site."
 msgstr "In een netwerk gebruikt een website zonder eigen contact dat van de hoofdsite."
+
+#: functions/scripts/load_on_ready.php:40
+msgid "Cookie notice"
+msgstr "Cookiemelding"

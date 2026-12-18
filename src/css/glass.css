@@ -1562,7 +1562,7 @@
     .search-head__query {
         min-width: 0;
         overflow-wrap: anywhere;
-        opacity: 0.8;
+        opacity: var(--text-muted-share);
     }
 
     .search-tabs {
@@ -1845,7 +1845,7 @@
     .error-404__hit-site {
         grid-column: 2;
         font-size: 0.8125rem;
-        opacity: 0.75;
+        opacity: var(--text-muted-share);
     }
 
     /* Dieselbe Liste auf der leeren Suchseite: in der Karte, mittig, ohne eigenes Glas */
@@ -3037,7 +3037,7 @@
         justify-content: center;
         gap: 0.75rem;
         font-weight: 400;
-        opacity: 0.85;
+        opacity: var(--text-muted-share);
     }
 
     .quote-card--v1 .quote-card__name::before,

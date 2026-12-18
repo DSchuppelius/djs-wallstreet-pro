@@ -1890,3 +1890,7 @@ msgstr "E-mailadresse, https://-adresse eller tel:-nummer, flere adskilt af mell
 #: functions/customizer/childs/customizer-global.php:132
 msgid "In a network, a website without its own contact uses the one of the main site."
 msgstr "I et netværk bruger et websted uden egen kontakt hovedwebstedets."
+
+#: functions/scripts/load_on_ready.php:40
+msgid "Cookie notice"
+msgstr "Cookie-meddelelse"
