@@ -4,20 +4,45 @@
  * statt von fonts.googleapis.com (DSGVO). Ersetzt den @font-face-Teil der alten font.css.
  */
 
+/* El Messiri ist auch die Seitenschrift ("SiteFont", site_font-faces.css) und liegt nach
+   Zeichenbereichen geteilt (tools/font-ranges.json): dieselben Dateien wie dort, also laedt der
+   Browser sie nur einmal. Mit den ungeteilten Dateien kam die Schrift ein zweites Mal - der
+   Slider schreibt seine Texte in "El Messiri" (live 2 x 42 kB zusaetzlich, spaet in der Kette vor
+   dem groessten Element). Staerken wie bisher 400 und 700: 600 (Slider) zeigt weiter Bold. */
 @font-face {
     font-family: "El Messiri";
     font-style: normal;
     font-weight: 400;
-    src: url('el-messiri/ElMessiri-Regular.woff2') format('woff2'), url('el-messiri/ElMessiri-Regular.ttf') format('truetype');
+    src: url('el-messiri/ElMessiri-Regular-latin.woff2') format('woff2'), url('el-messiri/ElMessiri-Regular.ttf') format('truetype');
     font-display: swap;
+    unicode-range: U+0000-024F, U+02C6-02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2116, U+2122;
+}
+
+@font-face {
+    font-family: "El Messiri";
+    font-style: normal;
+    font-weight: 400;
+    src: url('el-messiri/ElMessiri-Regular-ext.woff2') format('woff2'), url('el-messiri/ElMessiri-Regular.ttf') format('truetype');
+    font-display: swap;
+    unicode-range: U+0400-052F, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+F406;
 }
 
 @font-face {
     font-family: "El Messiri";
     font-style: normal;
     font-weight: 700;
-    src: url('el-messiri/ElMessiri-Bold.woff2') format('woff2'), url('el-messiri/ElMessiri-Bold.ttf') format('truetype');
+    src: url('el-messiri/ElMessiri-Bold-latin.woff2') format('woff2'), url('el-messiri/ElMessiri-Bold.ttf') format('truetype');
     font-display: swap;
+    unicode-range: U+0000-024F, U+02C6-02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2116, U+2122;
+}
+
+@font-face {
+    font-family: "El Messiri";
+    font-style: normal;
+    font-weight: 700;
+    src: url('el-messiri/ElMessiri-Bold-ext.woff2') format('woff2'), url('el-messiri/ElMessiri-Bold.ttf') format('truetype');
+    font-display: swap;
+    unicode-range: U+0400-052F, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+F406;
 }
 
 @font-face {

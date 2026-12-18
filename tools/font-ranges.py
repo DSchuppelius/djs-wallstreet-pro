@@ -17,7 +17,8 @@
 # sind eingecheckt. Voraussetzung: Python 3 mit fonttools und brotli
 #   python3 -m venv .venv && .venv/bin/pip install fonttools brotli
 #   .venv/bin/python tools/font-ranges.py
-# Danach die Bereiche in assets/css/fonts/site_font-faces.css nachziehen;
+# Danach die Bereiche in assets/css/fonts/site_font-faces.css und local-families.css (El Messiri
+# unter ihrem Google-Namen, dieselben Dateien) nachziehen;
 # tests/font-faces.test.mjs vergleicht Stylesheet, Bereiche und Dateien.
 
 import json
