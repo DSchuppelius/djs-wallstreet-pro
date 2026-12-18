@@ -5,6 +5,9 @@
  *   axe   axe-core mit den Regeln fuer WCAG 2.0 bis 2.2, Stufe A und AA, je Seite
  *   keys  Tab durch die erste Seite: Reihenfolge, sichtbarer Fokus, nichts verdeckt oder unsichtbar
  *   zoom  400 % Zoom (320 x 256 CSS-Pixel): kein waagerechtes Scrollen
+ *   namen Namen von Links und Buttons, wie Chrome sie Bildschirmlesern gibt: kein Symbolname darin
+ *         ("chevron_right GitHub" - aus CSS ohne content: X / "" oder ein Symbol ohne aria-hidden);
+ *         gleiche Namen mit verschiedenen Zielen (WCAG 2.4.9, AAA) werden zum Pruefen gelistet
  *   pixel Kontrast jedes Textes aus den Bildpunkten dahinter - auch auf Verlaeufen, Glanzkanten, Glas
  *         und Bildern, wo axe nicht messen kann (nicht im Standard-Durchgang)
  *
@@ -26,7 +29,7 @@ if (!BASE) {
     process.exit(2);
 }
 const PAGES = (process.env.PAGES || "/,/?s=test,/diese-seite-gibt-es-nicht/").split(",");
-const MODI = process.argv.slice(2).length ? process.argv.slice(2) : ["axe", "keys", "zoom"];
+const MODI = process.argv.slice(2).length ? process.argv.slice(2) : ["axe", "keys", "zoom", "namen"];
 const axeQuelle = MODI.includes("axe") ? readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8") : "";
 const adresse = (pfad) => BASE + pfad + (pfad.includes("?") ? "&" : "?") + "a11y=" + Date.now();
 
@@ -250,6 +253,61 @@ if (MODI.includes("zoom")) {
         const zuBreit = r.breite > r.fenster;
         funde += zuBreit ? 1 : 0;
         console.log(`Zoom 400 % ${pfad}: ${zuBreit ? `waagerecht scrollbar (${r.breite} > ${r.fenster} px)` : "kein waagerechtes Scrollen"}`);
+    }
+}
+
+if (MODI.includes("namen")) {
+    const kontext = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
+    const seite = await kontext.newPage();
+    const cdp = await kontext.newCDPSession(seite);
+    for (const pfad of PAGES) {
+        await seite.goto(adresse(pfad));
+        await seite.waitForTimeout(800);
+        // Symbole im Namen: Pseudoelement in einer Symbolschrift ohne leeren Vorlesetext, oder ein
+        // Symbol-Element, das nicht in einem aria-hidden-Teil steht
+        const symbole = await seite.evaluate(() => {
+            const schrift = /Material Icons|Font Awesome|FontAwesome/i;
+            const liste = [];
+            for (const e of document.querySelectorAll("a[href], button, summary, [role='button'], [role='tab']")) {
+                if (e.closest("[aria-hidden='true']") || !e.getClientRects().length) {
+                    continue;
+                }
+                const funde = [];
+                for (const pseudo of ["::before", "::after"]) {
+                    const cs = getComputedStyle(e, pseudo);
+                    if (schrift.test(cs.fontFamily) && !/^(none|normal|"\s*")$/.test(cs.content) && !/\/\s*""\s*$/.test(cs.content)) {
+                        funde.push(pseudo + " " + cs.content);
+                    }
+                }
+                for (const s of e.querySelectorAll(".material-icons, .material-icons-outlined, [class*='fa-']")) {
+                    if (!s.closest("[aria-hidden='true']") && s.textContent.trim()) {
+                        funde.push(s.className + ' "' + s.textContent.trim() + '"');
+                    }
+                }
+                if (funde.length) {
+                    liste.push(`${e.tagName.toLowerCase()} "${e.textContent.trim().replace(/\s+/g, " ").slice(0, 40)}": ${funde.join(", ")}`);
+                }
+            }
+            return liste;
+        });
+        // gleiche Namen, verschiedene Ziele - aus dem Barrierefreiheitsbaum von Chrome
+        const { nodes } = await cdp.send("Accessibility.getFullAXTree");
+        const ziele = new Map();
+        for (const n of nodes.filter((k) => k.role?.value === "link" && !k.ignored && k.name?.value && k.backendDOMNodeId)) {
+            const { object } = await cdp.send("DOM.resolveNode", { backendNodeId: n.backendDOMNodeId });
+            const { result } = await cdp.send("Runtime.callFunctionOn", { objectId: object.objectId, functionDeclaration: "function () { return this.href || ''; }", returnByValue: true });
+            const ziel = String(result.value).replace(/#.*$/, "").replace(/\/$/, "");
+            ziele.set(n.name.value, (ziele.get(n.name.value) || new Set()).add(ziel));
+        }
+        const gleich = [...ziele].filter(([, z]) => z.size > 1);
+        funde += symbole.length;
+        console.log(`Namen ${pfad}: ${symbole.length ? symbole.length + " mit Symbolname" : "kein Symbolname"}${gleich.length ? `, ${gleich.length} gleich bei verschiedenen Zielen (pruefen)` : ""}`);
+        for (const z of symbole.slice(0, 10)) {
+            console.log(`   ${z}`);
+        }
+        for (const [name, z] of gleich) {
+            console.log(`   pruefen: "${name}" -> ${[...z].join(" , ")}`);
+        }
     }
 }
 

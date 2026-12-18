@@ -38,7 +38,7 @@ $target = $item["new_tab"] ? ' target="_blank" rel="noopener"' : ""; ?>
             <?php /* Stil 1: Glanz-Button mit Icon-Feld, Stil 6: Button in Themefarbe, sonst Rahmen-Button (wie bisher) */
             $more_class = $variant === 1 ? "btn-primary more services" : ($variant === 6 ? "btn-primary" : "btn-outline"); ?>
             <a class="service-card__more btn btn-sm <?php echo esc_attr($more_class); ?>" href="<?php echo esc_url($item["url"]); ?>"<?php echo $target; ?>>
-                <?php echo esc_html($item["more"]); ?><?php if ($variant === 1) { ?><span class="material-icons" aria-hidden="true">person_search</span><?php } ?>
+                <?php echo esc_html($item["more"]) . djs_link_context_html($item["title"]); ?><?php if ($variant === 1) { ?><span class="material-icons" aria-hidden="true">person_search</span><?php } ?>
             </a>
         <?php } ?>
     </div>

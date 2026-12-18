@@ -140,6 +140,8 @@
 .entry-content .wp-block-accordion-heading__toggle-icon::before,
 .entry-content .wp-block-details > summary::after {
     content: "expand_more";
+    /* Ohne Vorlesetext, wo der Browser es kann */
+    content: "expand_more" / "";
     font-family: "Material Icons";
     font-size: 1.5rem;
     font-weight: normal;

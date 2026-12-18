@@ -811,6 +811,12 @@ rs-module-wrap a:not([class*="btn"]) {
     text-shadow: none;
     font-feature-settings: "liga";
     transition: width 0.5s ease;
+
+    /* Ohne Vorlesetext, wo der Browser es kann. Mit var() nur hinter @supports: Ein Browser ohne
+       die Schreibweise verwuerfe den Wert erst beim Berechnen und zeigte gar kein Zeichen */
+    @supports (content: "" / "") {
+        content: var(--btn-glyph) / "";
+    }
 }
 
 #script_fullscreen .btn:not(.close):is(:hover, :focus-visible)::before,
@@ -1438,6 +1444,8 @@ form.cookies .btn {
 
 .cc-window .cc-close::before {
     content: "close";
+    /* Ohne Vorlesetext, wo der Browser es kann */
+    content: "close" / "";
     position: absolute;
     inset: 0;
     display: grid;
@@ -1868,6 +1876,12 @@ form.cookies .btn {
     background:
         radial-gradient(120% 90% at 50% 0%, color-mix(in oklab, var(--rel-tint) 45%, transparent), transparent 70%),
         linear-gradient(160deg, color-mix(in oklab, var(--rel-tint) 30%, #14171c), #14171c);
+
+    /* Ohne Vorlesetext, wo der Browser es kann. Mit var() nur hinter @supports: Ein Browser ohne
+       die Schreibweise verwuerfe den Wert erst beim Berechnen und zeigte gar kein Zeichen */
+    @supports (content: "" / "") {
+        content: var(--rel-glyph) / "";
+    }
 }
 
 #jp-relatedposts.jp-relatedposts .jp-relatedposts-items-visual:has(.jp-relatedposts-post-thumbs) .jp-relatedposts-post-nothumbs[data-post-format="video"] {
@@ -2075,6 +2089,8 @@ p.demo_store {
 
 .wp-block-search.wp-block-search .wp-block-search__button:not(.has-icon)::before {
     content: "search";
+    /* Ohne Vorlesetext, wo der Browser es kann */
+    content: "search" / "";
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
@@ -2222,6 +2238,8 @@ p.demo_store {
 
 .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-submit button::before {
     content: "subscriptions";
+    /* Ohne Vorlesetext, wo der Browser es kann */
+    content: "subscriptions" / "";
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;

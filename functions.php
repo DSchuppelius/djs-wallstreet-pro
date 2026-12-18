@@ -94,6 +94,7 @@ $djs_dateien = [
     'theme/color_schemes',
     'theme/layout',
     'theme/section_background',
+    'theme/link_names',
     'theme/posttypes',
     'theme/tools',
     'theme/site_profile',

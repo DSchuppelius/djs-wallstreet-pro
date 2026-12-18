@@ -221,7 +221,7 @@ function djs_portfolio_item(?int $post_id = null, string $size = 'port-thumb', i
     $button    = (string) get_post_meta($post_id, 'meta_button_link', true);
     $thumb_id  = get_post_thumbnail_id($post_id);
     // Alt-Text aus der Mediathek, sonst der Projekttitel: die Kachel besteht sichtbar nur aus dem Bild
-    $alt       = $thumb_id ? (trim((string) get_post_meta($thumb_id, '_wp_attachment_image_alt', true)) ?: str_replace(['&shy;', "\u{AD}"], '', wp_strip_all_tags(get_the_title($post_id)))) : '';
+    $alt       = $thumb_id ? (trim((string) get_post_meta($thumb_id, '_wp_attachment_image_alt', true)) ?: djs_plain_title(get_the_title($post_id))) : '';
 
     return [
         'id'          => $post_id,
