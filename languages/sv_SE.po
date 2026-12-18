@@ -1816,3 +1816,7 @@ msgstr "Bikaka (cellerna fylls med antalet verktyg)"
 #: functions/theme/tile_style.php
 msgid "Table of contents (from A to Z, without boxes)"
 msgstr "Innehållsförteckning (från A till Ö, utan rutor)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profiles from the social media bar are added automatically."
+msgstr "Profiler från fältet för sociala medier läggs till automatiskt."

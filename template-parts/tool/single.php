@@ -63,7 +63,7 @@ while (have_posts()) {
             <span class="material-icons" aria-hidden="true">error_outline</span>
         </button>
     <?php }, "footer" => static function (): void { ?>
-        <p class="tool-actions" data-tool-actions hidden>
+        <p class="tool-actions" data-tool-actions data-script-only>
             <?php djs_tool_app_button(); ?>
             <button type="button" class="btn btn-primary btn-sm tool-fav-btn" aria-pressed="false" data-tool-fav<?php echo djs_tool_fav_labels(); ?><?php echo djs_tool_recent_enabled() ? " data-recent" : ""; ?>
                 data-on="<?php esc_attr_e("Remembered", "djs-wallstreet-pro"); ?>" data-url="<?php echo esc_url(get_permalink()); ?>" data-title="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>">

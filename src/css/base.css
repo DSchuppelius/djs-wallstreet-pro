@@ -243,11 +243,19 @@
     }
 
     /* Material Icons (lokal ausgeliefert, siehe icon_font-faces.css). Die Klassennamen
-       der Symbols-/Outlined-Varianten zeigen alle auf dieselbe Schrift. */
+       der Symbols-/Outlined-Varianten zeigen alle auf dieselbe Schrift.
+       Feste Box von 1em: Jedes Zeichen der Schrift ist 1em breit, bis sie geladen ist, steht dort
+       aber das Wort ("home_work") in einer Ersatzschrift - breiter, und mit dem Wechsel rueckte alles
+       daneben nach (Layout-Verschiebung, z. B. Brotkruemel 60px, Symbole der Bereichskacheln).
+       clip statt hidden: kein Scroll-Container, die Grundlinie bleibt die der Schrift.
+       Bausteine mit eigener Breite (Feld im Button) setzen sie weiter selbst. */
     .material-symbols-outlined,
     .material-icons,
     .material-icons-outlined {
         display: inline-block;
+        width: 1em;
+        height: 1em;
+        overflow: clip;
         font-family: "Material Icons";
         font-weight: normal;
         font-style: normal;

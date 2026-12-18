@@ -37,7 +37,8 @@ const DJS_SITE_PROFILE_OPTIONS = [
 
 /**
  * Das Profil dieser Website, wie DJS_Site_Profile::FIELDS. Ohne eigenen Namen gilt der Titel der
- * Website, die Adresse ist die Startseite, das Logo das der Website. Filter djs_site_profile.
+ * Website, die Adresse ist die Startseite, das Logo das der Website. Zu den Profilen (same_as) kommen
+ * die der Social-Media-Leiste. Filter djs_site_profile.
  *
  * @return array<string, mixed>
  */
@@ -55,6 +56,8 @@ function djs_site_profile(): array {
         $data["name"] = wp_specialchars_decode((string) get_bloginfo("name"), ENT_QUOTES);
     }
     $data["url"] = home_url("/");
+    // Die Profile der Social-Media-Leiste gehoeren derselben Person oder Firma - sie zaehlen mit.
+    $data["same_as"] = array_merge(DJS_Site_Profile::urls($data["same_as"]), djs_wallstreet_social_profile_urls());
     // Das gemeinsame Logo; gibt es nur Logos je Farbschema, das des eingestellten Schemas
     $logo = absint(get_theme_mod("custom_logo")) ?: (int) djs_scheme_value("custom_logo", djs_color_scheme());
     $data["logo"] = $logo ? (string) wp_get_attachment_image_url($logo, "full") : "";

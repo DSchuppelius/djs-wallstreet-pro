@@ -1911,7 +1911,8 @@
     }
 
     /* Web-App (template-parts/tool/app.php): Knopf "App & offline" im Kopf jeder Uebersicht (im "hub"
-       unter den Leisten), rechts wie "Merken" unter einem Tool. Erscheint erst, wenn der Browser es kann. */
+       unter den Leisten), rechts wie "Merken" unter einem Tool. Sichtbar, wenn der Browser es kann
+       (data-app-only); [hidden] bleibt fuer Seiten aus dem Cache, die noch das alte Markup tragen. */
     .tool-app-row {
         display: flex;
         justify-content: flex-end;
@@ -2212,6 +2213,19 @@
     }
 
     :is(.tool-hub__results, .tool-hub__tabs, .tool-hub__chips)[hidden] {
+        display: none;
+    }
+
+    /* Teile, die nur das Skript bedienen kann (Reiter der Ablage): ohne Skript weg, mit Skript vom
+       ersten Bild an da - die Klasse .js setzt das Inline-Skript im <head> (frame.php), bevor die
+       Seite gezeichnet wird. Schaltete erst tools.js sie ein, rutschte alles darunter nach. */
+    :root:not(.js) [data-script-only] {
+        display: none;
+    }
+
+    /* Knopf und Zeile "App & offline": nur, wenn der Browser die App kann - die Klasse setzt das
+       Post-Types-Plugin (ab 1.27.4) im <head>, sonst tools.js (functions/theme/tools.php) */
+    :root:not(.djs-app-capable) [data-app-only] {
         display: none;
     }
 

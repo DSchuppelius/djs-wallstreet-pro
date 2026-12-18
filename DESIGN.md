@@ -30,6 +30,8 @@ Ein neues Element uebernimmt Aufbau, Masse und Animationszeiten des naechstliege
 - Ein Button ist der Glanz-Button. So sind die Reiter des Reiter-Blocks (3.42.0) und der Button-Block (3.44.1) gebaut.
 - Ein Akkordeon sieht aus wie der Shortcode `[accordian]`; die Bloecke "Akkordeon" und "Details" teilen seine Regeln.
 - Ein Fenster sieht aus wie das Hinweis-Fenster (`--glass-window*`).
+- Was nur mit Skript funktioniert (Reiter, Merken, App), steht nicht als `hidden` im HTML, das das Skript spaeter oeffnet - dann rueckt alles darunter nach (Layout-Verschiebung). Es traegt `data-script-only` und steht vom ersten Bild an da, sobald `<html>` die Klasse `js` hat (Inline-Skript im `<head>`). Haengt es an einer Faehigkeit des Browsers, setzt ein Inline-Skript im `<head>` dafuer eine Klasse (`djs-app-capable` fuer `data-app-only`).
+- Symbole (Material Icons) haben eine feste Box von 1em. Bis die Schrift geladen ist, steht dort sonst das breitere Wort.
 
 ## Farben
 

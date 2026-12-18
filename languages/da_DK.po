@@ -1818,3 +1818,7 @@ msgstr "Bikage (cellerne fyldes med antallet af værktøjer)"
 #: functions/theme/tile_style.php
 msgid "Table of contents (from A to Z, without boxes)"
 msgstr "Indholdsfortegnelse (fra A til Å, uden kasser)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profiles from the social media bar are added automatically."
+msgstr "Profiler fra linjen med sociale medier tilføjes automatisk."

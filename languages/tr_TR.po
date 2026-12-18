@@ -1751,3 +1751,7 @@ msgstr "Petek (hücreler araç sayısına göre dolar)"
 #: functions/theme/tile_style.php
 msgid "Table of contents (from A to Z, without boxes)"
 msgstr "İçindekiler (A'dan Z'ye, kutusuz)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profiles from the social media bar are added automatically."
+msgstr "Sosyal medya çubuğundaki profiller otomatik olarak eklenir."

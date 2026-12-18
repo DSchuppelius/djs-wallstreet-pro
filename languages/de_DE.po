@@ -3626,3 +3626,7 @@ msgstr "Wabe (die Waben füllen sich mit der Anzahl der Tools)"
 #: functions/theme/tile_style.php
 msgid "Table of contents (from A to Z, without boxes)"
 msgstr "Inhalt (von A bis Z, ohne Kästen)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profiles from the social media bar are added automatically."
+msgstr "Die Profile aus der Social-Media-Leiste kommen automatisch dazu."

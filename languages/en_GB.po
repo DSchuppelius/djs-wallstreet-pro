@@ -2088,3 +2088,7 @@ msgstr "Honeycomb (the cells fill up with the number of tools)"
 #: functions/theme/tile_style.php
 msgid "Table of contents (from A to Z, without boxes)"
 msgstr "Table of contents (from A to Z, without boxes)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profiles from the social media bar are added automatically."
+msgstr "Profiles from the social media bar are added automatically."

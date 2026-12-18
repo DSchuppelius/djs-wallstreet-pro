@@ -665,6 +665,8 @@
         const app = window.djsApp;
         const buttons = Array.from(doc.querySelectorAll("[data-tool-app]"));
         if (!app || !app.state.supported || !buttons.length) return;
+        // Zeigt Knopf und Zeile (data-app-only); das Post-Types-Plugin setzt die Klasse ab 1.27.4 schon im <head>
+        root.classList.add("djs-app-capable");
         const dialog = doc.getElementById("tool-app-dialog");
         const status = dialog?.querySelector("[data-app-status]");
         const install = dialog?.querySelector("[data-app-install]");

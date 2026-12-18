@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.60.1:
+
+1. Strukturierte Daten: Die Startseite mit den neuesten Beitraegen gab sich als Video aus. Das Plugin "Schema & Structured Data for WP" beschreibt ein Video, wenn eines im Beitrag steht - und las dafuer auf Uebersichten den ersten Beitrag der Liste (live die Coca-Cola-Doku). Auf Uebersichten ist das jetzt aus (functions/theme/structured_data.php, Filter djs_schema_plugin_overrides; die Berichtigung der Toolbox nutzt denselben Weg)
+2. Strukturierte Daten: Die Person oder Firma hinter der Website hatte keine Profile ("sameAs": []). Zu den Profilen aus Customizer > Profil kommen jetzt die der Social-Media-Leiste, ohne Feed, Kontakt- und Einladungslinks (neues Merkmal "profile" in der Liste der Netzwerke). Sie gelten fuer das Profil des Themes und fuer die Person bzw. Firma des Schema-Plugins, wenn dort keine eingetragen sind
+3. Die Toolbox springt beim Laden nicht mehr (Layout-Verschiebung live bis 0,08, mobil bis 0,16, jetzt 0): Die Reiter "Beliebt / Neu / Gemerkt / Zuletzt benutzt" und die Zeile "App & offline" standen erst da, wenn ihr Skript lief, und schoben alles darunter um gut 50 px nach unten. Sie stehen jetzt vom ersten Bild an da - Reiter, sobald Skripte laufen (data-script-only), "App & offline", sobald der Browser die App kann (data-app-only; die Klasse djs-app-capable setzt DJS-Wallstreet-Pro Post-Types ab 1.27.4 im <head>, mit aelteren Fassungen tools.js wie bisher). Ebenso die Zeile "Merken" unter einem Tool
+4. Symbole springen nicht mehr: Bis die Symbolschrift geladen ist, steht an ihrer Stelle das Wort ("home_work") in einer Ersatzschrift - breiter als das Symbol. Damit rueckten die Brotkruemel um 60 px und die Symbole der Bereichskacheln. Material Icons haben jetzt eine feste Box von 1em
+5. Der Kopf springt nicht mehr: Der Browser darf das erste Bild zeichnen, bevor das ganze Menue geladen ist (live ueber 100 kB HTML). Dann stand das Logo kurz in voller Groesse neben einem halben Menue und schrumpfte, sobald der Rest kam (auf jeder Seite, in etwa jedem fuenften Aufruf, 0,03). Header und Topbar bleiben jetzt unsichtbar, bis header-fit.js sie eingepasst hat - das passiert direkt hinter dem Header
+6. Sprachfassungen (DJS-Wallstreet-Pro Multilingual ab 0.10.2): Die hreflang-Verweise der Toolbox behalten ?tab=<Bereich> und ?view=new wie ihr Canonical, alle anderen Parameter fallen weg
+7. Uebersetzungen: der Hinweis im Customizer, dass die Profile der Social-Media-Leiste mitzaehlen, in allen zwoelf Sprachen
+
 #### Version 3.60.0:
 
 1. Neun weitere Kachelstile fuer Toolbox und Databox (Customizer: Theme-Stil > "Kachelstil"): Lochwand (jeder Bereich ein Werkzeug am Haken), Anzeigetafel (Zeilen aus Fallblaettern), Diskette (die Tools auf dem Etikett), Liniennetz (Bereiche als Linien, Tools als Stationen), Serverschrank (Einschuebe mit Laempchen), Messgeraet (der Zeiger steht auf der Anzahl), Aktenordner (je mehr Tools, desto breiter der Ruecken), Wabe (je mehr Tools, desto voller) und Inhalt (von A bis Z, ohne Kaesten). Auch die Karten der Tools im Bereich haben je Stil ein eigenes Aussehen. Vorgabe bleibt "Klassisch"
