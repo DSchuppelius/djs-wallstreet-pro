@@ -212,6 +212,22 @@
             background-color 0.3s ease;
     }
 
+    /* Bis header-fit.js eingepasst hat, sind Header und Topbar unsichtbar - ihr Platz steht schon. Der
+       Browser darf das erste Bild zeichnen, bevor das ganze Menue angekommen ist (live ueber 100 kB
+       HTML): Dann stand das Logo kurz in voller Groesse neben einem halben Menue und schrumpfte, sobald
+       der Rest kam (Layout-Verschiebung). Das Skript steht direkt hinter dem Header und setzt
+       data-fitted. Laeuft es nicht, erscheinen beide nach 3s trotzdem; ohne Skript (.js fehlt) sofort. */
+    .js :is([data-site-header], .site-topbar):not([data-fitted]) {
+        visibility: hidden;
+        animation: header-unveil 0s 3s forwards;
+    }
+
+    @keyframes header-unveil {
+        to {
+            visibility: visible;
+        }
+    }
+
     .site-header.is-sticky {
         position: sticky;
         top: calc(var(--adminbar-h) - var(--header-hide, 0px));

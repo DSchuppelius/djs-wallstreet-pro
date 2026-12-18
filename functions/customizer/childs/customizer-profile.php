@@ -125,7 +125,8 @@ class theme_profile_customizer extends DJS_Theme_Customizer {
 
         $this->option($wp_customize, "site_profile_same_as", [
             "label" => esc_html__("Profiles elsewhere", "djs-wallstreet-pro"),
-            "description" => esc_html__("One address per line: social networks, business directories, Wikipedia. Tells search engines that these belong to the same company or person.", "djs-wallstreet-pro"),
+            "description" => esc_html__("One address per line: social networks, business directories, Wikipedia. Tells search engines that these belong to the same company or person.", "djs-wallstreet-pro")
+                . " " . esc_html__("Profiles from the social media bar are added automatically.", "djs-wallstreet-pro"),
             "section" => "site_profile",
             "type" => "textarea",
         ], ["sanitize_callback" => "djs_sanitize_site_profile_urls"]);

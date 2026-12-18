@@ -1824,3 +1824,7 @@ msgstr "Favo (as células se enchem com o número de ferramentas)"
 #: functions/theme/tile_style.php
 msgid "Table of contents (from A to Z, without boxes)"
 msgstr "Sumário (de A a Z, sem caixas)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profiles from the social media bar are added automatically."
+msgstr "Os perfis da barra de redes sociais são adicionados automaticamente."

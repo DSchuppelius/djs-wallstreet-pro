@@ -1824,3 +1824,7 @@ msgstr "Honingraat (de cellen vullen zich met het aantal tools)"
 #: functions/theme/tile_style.php
 msgid "Table of contents (from A to Z, without boxes)"
 msgstr "Inhoudsopgave (van A tot Z, zonder kaders)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profiles from the social media bar are added automatically."
+msgstr "Profielen uit de socialemediabalk worden automatisch toegevoegd."

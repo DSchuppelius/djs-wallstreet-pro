@@ -1827,3 +1827,7 @@ msgstr "Alveare (le celle si riempiono con il numero di strumenti)"
 #: functions/theme/tile_style.php
 msgid "Table of contents (from A to Z, without boxes)"
 msgstr "Indice (dalla A alla Z, senza riquadri)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profiles from the social media bar are added automatically."
+msgstr "I profili della barra dei social media vengono aggiunti automaticamente."

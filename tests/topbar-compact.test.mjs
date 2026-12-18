@@ -55,7 +55,9 @@ if (topbar) {
     pruefe(/overflows\(row, "\.social-links > li, \.site-topbar__contact > li"\)/.test(f), "header-fit.js: Symbole und Kontaktdaten einzeln pruefen");
     pruefe(/if \(compact !== was\) \{\s*more\.open = false;/.test(f), "header-fit.js: Pop-over schliesst mit dem Aufbau");
 }
-pruefe(/window\.djsFitHeader = function \(fresh\) \{\s*fitTopbar\(fresh\);\s*return fitNav\(fresh\);/.test(fit), "header-fit.js: djsFitHeader() passt Topbar und Menue ein");
+pruefe(/window\.djsFitHeader = function \(fresh\) \{\s*fitTopbar\(fresh\);\s*var compact = fitNav\(fresh\);[\s\S]*?return compact;/.test(fit), "header-fit.js: djsFitHeader() passt Topbar und Menue ein");
+// Erst eingepasst, dann sichtbar: Zeichnet der Browser, bevor das ganze Menue da ist, sah man sonst Logo und halbes Menue springen
+pruefe(/querySelectorAll\("\[data-site-header\], \.site-topbar"\)[\s\S]{0,80}setAttribute\("data-fitted", ""\)/.test(fit), "header-fit.js: setzt data-fitted an Header und Topbar");
 
 // 3. Gebautes Stylesheet
 const dist = lies("assets/dist/theme.css");
@@ -64,6 +66,7 @@ const regel = (selektor, inhalt) => {
     return i >= 0 && inhalt.every((teil) => dist.slice(i, dist.indexOf("}", i)).includes(teil));
 };
 pruefe(regel(".social-links__more,.social-links__name", ["display:none"]), "theme.css: Knopf und Namen ohne Einklappen versteckt");
+pruefe(regel(".js :is([data-site-header],.site-topbar):not([data-fitted])", ["visibility:hidden", "header-unveil"]), "theme.css: Header und Topbar bis zum Einpassen unsichtbar, mit Sicherheitsnetz");
 pruefe(regel(".site-topbar--compact .social-links__more", ["display:block"]), "theme.css: eingeklappt erscheint der Knopf");
 pruefe(regel(".site-topbar--compact .social-links--head", ["display:none"]), "theme.css: eingeklappt ist die Liste zu");
 pruefe(regel(".site-topbar--compact .social-links__more[open]+.social-links--head", ["display:grid", "position:absolute", "inset-block-start:100%"]), "theme.css: offen steht die Liste als Pop-over unter dem Knopf");

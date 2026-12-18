@@ -23,7 +23,8 @@
  *
  * Laeuft inline direkt hinter dem Header (header.php), vor dem ersten Zeichnen: sonst saehe man den
  * gequetschten Header oder die zweizeilige Topbar kurz, und die Hoehe des Headers (--header-h)
- * stimmte nicht. Danach ruft theme.js window.djsFitHeader() auf, wenn sich die Breite aendert und
+ * stimmte nicht. Zeichnet der Browser trotzdem frueher (das Menue ist noch nicht ganz da), bleiben
+ * Header und Topbar bis hierher unsichtbar (data-fitted, layout.css). Danach ruft theme.js window.djsFitHeader() auf, wenn sich die Breite aendert und
  * wenn Schriften oder Logo geladen sind.
  */
 (function (doc) {
@@ -162,7 +163,12 @@
     // Rueckgabe: Menue eingeklappt?
     window.djsFitHeader = function (fresh) {
         fitTopbar(fresh);
-        return fitNav(fresh);
+        var compact = fitNav(fresh);
+        // Eingepasst: layout.css zeigt Header und Topbar erst jetzt (auch neu eingesetzte, z. B. im Customizer)
+        list(doc.querySelectorAll("[data-site-header], .site-topbar")).forEach(function (el) {
+            el.setAttribute("data-fitted", "");
+        });
+        return compact;
     };
     window.djsFitHeader();
 })(document);

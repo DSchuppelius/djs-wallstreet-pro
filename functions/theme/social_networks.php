@@ -30,6 +30,8 @@ defined("ABSPATH") || exit;
  *   default - Vorgabewert der URL
  *   rel     - zusaetzliche rel-Tokens am <a>-Tag (z.B. "me" fuer Mastodon)
  *   verify  - true, wenn zusaetzlich <link rel="me"> in den <head> soll
+ *   profile - false, wenn der Link kein Profil ist (Feed, Kontakt, Einladung, Freigabe) - er zaehlt
+ *             dann nicht zu den Profilen fuer Suchmaschinen (sameAs, djs_wallstreet_social_profile_urls)
  */
 function djs_wallstreet_social_networks() {
     static $networks = null;
@@ -134,6 +136,7 @@ function djs_wallstreet_social_networks() {
                 "icon" => "fa-brands fa-discord",
                 "link" => "social_media_discord_link",
                 "tab" => "discord_link_new_tab",
+                "profile" => false,
                 "default" => "",
             ],
             "telegram" => [
@@ -148,6 +151,7 @@ function djs_wallstreet_social_networks() {
                 "icon" => "fa-brands fa-signal-messenger",
                 "link" => "social_media_signal_link",
                 "tab" => "signal_link_new_tab",
+                "profile" => false,
                 "default" => "",
             ],
             "skype" => [
@@ -155,6 +159,7 @@ function djs_wallstreet_social_networks() {
                 "icon" => "fa-brands fa-skype",
                 "link" => "social_media_skype_link",
                 "tab" => "skype_link_new_tab",
+                "profile" => false,
                 "default" => "#",
             ],
             "rssfeed" => [
@@ -162,6 +167,7 @@ function djs_wallstreet_social_networks() {
                 "icon" => "fa fa-rss",
                 "link" => "social_media_rssfeed_link",
                 "tab" => "rss_link_new_tab",
+                "profile" => false,
                 "default" => "#",
             ],
             "wordpress" => [
@@ -176,6 +182,7 @@ function djs_wallstreet_social_networks() {
                 "icon" => "fa-brands fa-dropbox",
                 "link" => "social_media_dropbox_link",
                 "tab" => "db_link_new_tab",
+                "profile" => false,
                 "default" => "#",
             ],
             "instagram" => [
@@ -236,6 +243,26 @@ function djs_wallstreet_social_url($network) {
     $url = $current_setup->get($network["link"]);
 
     return (empty($url) || $url == "#") ? "" : $url;
+}
+
+/*
+ * Adressen der eingetragenen Profile (ohne Feed, Kontakt- und Einladungslinks): Sie gehoeren der
+ * Person oder Firma hinter der Website und gehen als sameAs in ihre strukturierten Daten.
+ *
+ * @return string[]
+ */
+function djs_wallstreet_social_profile_urls(): array {
+    $urls = [];
+    foreach (djs_wallstreet_social_networks() as $network) {
+        if (isset($network["profile"]) && $network["profile"] === false) {
+            continue;
+        }
+        $url = trim((string) djs_wallstreet_social_url($network));
+        if (preg_match('~^https?://~i', $url)) {
+            $urls[] = $url;
+        }
+    }
+    return array_values(array_unique($urls));
 }
 
 /*

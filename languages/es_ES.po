@@ -2491,3 +2491,7 @@ msgstr "Panal (las celdas se llenan con el número de herramientas)"
 #: functions/theme/tile_style.php
 msgid "Table of contents (from A to Z, without boxes)"
 msgstr "Índice (de la A a la Z, sin recuadros)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profiles from the social media bar are added automatically."
+msgstr "Los perfiles de la barra de redes sociales se añaden automáticamente."

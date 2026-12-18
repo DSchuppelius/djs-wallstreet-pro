@@ -1751,3 +1751,7 @@ msgstr "Соты (ячейки заполняются по количеству 
 #: functions/theme/tile_style.php
 msgid "Table of contents (from A to Z, without boxes)"
 msgstr "Оглавление (от А до Я, без рамок)"
+
+#: functions/customizer/childs/customizer-profile.php
+msgid "Profiles from the social media bar are added automatically."
+msgstr "Профили из панели социальных сетей добавляются автоматически."

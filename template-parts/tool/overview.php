@@ -164,8 +164,8 @@ $head = static function () use ($intro, $narrow, $only, $base, $is_data, $total,
         </section>
     <?php }
 
-    if (djs_tool_app_available()) { /* Installieren und offline speichern - erscheint, wenn der Browser es kann (tools.js, initToolApp) */ ?>
-        <div class="tool-app-row" data-tool-app-row hidden><?php djs_tool_app_button(); ?></div>
+    if (djs_tool_app_available()) { /* Installieren und offline speichern - sichtbar, wenn der Browser es kann (djs-app-capable) */ ?>
+        <div class="tool-app-row" data-tool-app-row data-app-only><?php djs_tool_app_button(); ?></div>
     <?php }
 };
 
@@ -258,9 +258,12 @@ if ($style === "hub") {
 
                     <?php /* Die Reiter schaltet das Skript: ohne es steht nur die erste Liste da. Ist das keine
                              fertige Liste ("Beliebt"), sondern eine, die erst das Skript fuellt, bleibt die Ablage
-                             ohne Skript ganz weg - sonst stuende dort nur der Hinweis auf den Stern, den es dann nicht gibt. */ ?>
-                    <section class="tool-hub__shelf" data-hub-shelf<?php echo in_array($open, ["popular", "new"], true) ? "" : " hidden"; ?> aria-label="<?php esc_attr_e("Your tools", "djs-wallstreet-pro"); ?>">
-                        <div class="tool-hub__tabs" data-hub-tabs hidden>
+                             ohne Skript ganz weg - sonst stuende dort nur der Hinweis auf den Stern, den es dann nicht gibt.
+                             Mit Skript stehen Reiter und Ablage schon im ersten Bild (data-script-only). */ ?>
+                    <section class="tool-hub__shelf" data-hub-shelf<?php echo in_array($open, ["popular", "new"], true) ? "" : " data-script-only"; ?> aria-label="<?php esc_attr_e("Your tools", "djs-wallstreet-pro"); ?>">
+                        <?php /* data-script-only: nur mit Skript sichtbar, aber vom ersten Bild an (sections.css) -
+                                 zeigte erst tools.js die Reiter, rutschte alles darunter nach */ ?>
+                        <div class="tool-hub__tabs" data-hub-tabs<?php echo count($shelf) < 2 ? " hidden" : " data-script-only"; ?>>
                             <?php foreach ($shelf as $name => $label) { ?>
                                 <button type="button" class="tool-hub__tab" data-hub-tab="<?php echo esc_attr($name); ?>" aria-pressed="<?php echo $name === $open ? "true" : "false"; ?>"><?php echo esc_html($label); ?></button>
                             <?php } ?>
@@ -303,8 +306,8 @@ if ($style === "hub") {
                             </div>
                         <?php } ?>
                     </section>
-                    <?php if (djs_tool_app_available()) { /* Installieren und offline speichern - erscheint, wenn der Browser es kann (tools.js, initToolApp) */ ?>
-                        <div class="tool-app-row" data-tool-app-row hidden><?php djs_tool_app_button(); ?></div>
+                    <?php if (djs_tool_app_available()) { /* Installieren und offline speichern - sichtbar, wenn der Browser es kann (djs-app-capable) */ ?>
+                        <div class="tool-app-row" data-tool-app-row data-app-only><?php djs_tool_app_button(); ?></div>
                     <?php } ?>
                 </div>
             </div>

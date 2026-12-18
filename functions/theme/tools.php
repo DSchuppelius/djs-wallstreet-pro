@@ -453,19 +453,24 @@ add_action('wp_head', static function (): void {
 /*
  * Das Plugin "Schema & Structured Data for WP" beschreibt jedes Archiv als Blog mit Beitraegen.
  * Fuer die Uebersicht der Tools stimmt das nicht - sie hat ihre eigene Liste (ItemList, siehe unten).
- * Das Plugin kennt dafuer keinen Filter, nur seinen Schalter in den Einstellungen ($sd_data).
+ * Das Plugin kennt dafuer keinen Filter, nur seinen Schalter in den Einstellungen (structured_data.php).
  */
-add_action('wp', static function (): void {
-    global $sd_data;
-    if (is_array($sd_data) && djs_is_tool_overview()) {
-        $sd_data['saswp_archive_schema'] = 0;
+add_filter('djs_schema_plugin_overrides', static function (array $overrides): array {
+    if (djs_is_tool_overview()) {
+        $overrides['saswp_archive_schema'] = 0;
     }
-}, 1);
-add_filter('option_sd_data', static function ($data) {
-    if (is_array($data) && did_action('wp') && !is_admin() && djs_is_tool_overview()) {
-        $data['saswp_archive_schema'] = 0;
+    return $overrides;
+});
+
+// Sprachverweise (hreflang, Plugin DJS-Wallstreet-Pro Multilingual ab 0.10.2) behalten nur Parameter, die
+// bestimmen, was die Seite zeigt. In der Uebersicht sind das die ihres Canonicals (?tab=<Bereich>, ?view=new).
+add_filter('djs_ml_hreflang_query_args', static function ($keep) {
+    $query = (string) wp_parse_url(djs_tool_overview_canonical(), PHP_URL_QUERY);
+    if ($query === '' || !is_array($keep)) {
+        return $keep;
     }
-    return $data;
+    parse_str($query, $args);
+    return array_merge($keep, array_map('strval', array_keys($args)));
 });
 
 /* -------------------------------------------------------------------------
@@ -651,8 +656,10 @@ function djs_tool_app_available(): bool {
 }
 
 /**
- * Knopf "App & offline", der das Fenster oeffnet. Erscheint erst, wenn tools.js (initToolApp)
- * feststellt, dass der Browser es kann. Das Fenster selbst steht einmal am Ende der Seite.
+ * Knopf "App & offline", der das Fenster oeffnet. Sichtbar, wenn der Browser die App kann: <html>
+ * traegt dann djs-app-capable (data-app-only, sections.css) - gesetzt vom Post-Types-Plugin ab 1.27.4
+ * schon vor dem ersten Bild, bei aelteren erst von tools.js (initToolApp). Das Fenster selbst steht
+ * einmal am Ende der Seite.
  */
 function djs_tool_app_button(string $class = 'btn btn-primary btn-sm'): void {
     if (!djs_tool_app_available()) {
@@ -665,7 +672,7 @@ function djs_tool_app_button(string $class = 'btn btn-primary btn-sm'): void {
             get_template_part('template-parts/tool/app');
         }, 5);
     } ?>
-    <button type="button" class="<?php echo esc_attr($class); ?> tool-app-btn" data-tool-app data-dialog-open="tool-app-dialog" aria-haspopup="dialog" hidden>
+    <button type="button" class="<?php echo esc_attr($class); ?> tool-app-btn" data-tool-app data-dialog-open="tool-app-dialog" aria-haspopup="dialog" data-app-only>
         <span class="material-icons" aria-hidden="true">install_mobile</span><span><?php esc_html_e('App & offline', 'djs-wallstreet-pro'); ?></span>
     </button>
 <?php }
