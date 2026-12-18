@@ -61,9 +61,10 @@ function djs_tool_overview_heading(): string {
 
 /**
  * Der Bereich, den die Uebersicht (Archiv) in der Darstellung "hub" gerade allein zeigt
- * (?tab=<Bereich> oder die Seite eines Bereichs) - sonst null.
+ * (?tab=<Bereich> oder die Seite eines Bereichs) - sonst null. icon: sein Symbol (Tools > Bereiche,
+ * ab Post-Types 1.26.0), "" ohne eigenes.
  *
- * @return array{slug: string, name: string}|null
+ * @return array{slug: string, name: string, icon: string}|null
  */
 function djs_tool_hub_area(): ?array {
     static $area = false;
@@ -79,7 +80,7 @@ function djs_tool_hub_area(): ?array {
         $tab   = djs_tool_requested_tab();
         $areas = $tab !== '' ? djs_tools_by_area(djs_tools_of_kind(djs_tools_catalog(), djs_tool_view_kind())) : [];
         if (isset($areas[$tab])) {
-            $area = ['slug' => (string) $areas[$tab]['slug'], 'name' => (string) $areas[$tab]['name']];
+            $area = ['slug' => (string) $areas[$tab]['slug'], 'name' => (string) $areas[$tab]['name'], 'icon' => (string) ($areas[$tab]['icon'] ?? '')];
         }
     }
     return $area;
@@ -387,7 +388,7 @@ add_action('rest_api_init', static function (): void {
                     'a' => djs_tool_plain((string) ($tool['area']['name'] ?? '')),
                     's' => djs_tool_plain((string) ($tool['sub']['name'] ?? '')),
                     'h' => djs_tool_link_host((string) $tool['url']),
-                    'i' => $tool['icon'] !== '' ? (string) $tool['icon'] : ($is_data ? 'table_chart' : 'calculate'),
+                    'i' => $tool['icon'] !== '' ? (string) $tool['icon'] : djs_tool_default_icon((string) $tool['kind']),
                     'k' => $is_data ? 1 : 0,
                 ];
             }

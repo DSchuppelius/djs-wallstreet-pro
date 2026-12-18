@@ -212,7 +212,7 @@ if ($style === "hub") {
                 $line = (string) $meta($tool);
                 $slug = (string) ($tool["area"]["slug"] ?? "");
                 $mark = djs_tile_tool_markup($tile, [
-                    "icon"   => $tool["icon"] ?: ((string) ($areas[$slug]["icon"] ?? "") ?: ($is_data ? "table_chart" : "calculate")),
+                    "icon"   => $tool["icon"] ?: ((string) ($areas[$slug]["icon"] ?? "") ?: djs_tool_default_icon($is_data ? DJS_TOOL_KIND_DATA : DJS_TOOL_KIND_TOOL)),
                     "place"  => (string) ($tool["sub"]["name"] ?? $tool["area"]["name"] ?? ""),
                     "symbol" => $symbols[$slug] ?? "",
                     "number" => ++$number,
