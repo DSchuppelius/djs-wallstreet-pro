@@ -128,7 +128,8 @@ class theme_global_customizer extends DJS_Theme_Customizer {
         // security.txt (functions/theme/security_txt.php)
         $this->option($wp_customize, "security_txt_enabled", [
             "label" => esc_html__("Publish security.txt", "djs-wallstreet-pro"),
-            "description" => esc_html__("Tells people who find a security problem where to report it (/.well-known/security.txt). Needs a contact: the field below, otherwise the e-mail address of the profile, otherwise the contact page.", "djs-wallstreet-pro"),
+            "description" => esc_html__("Tells people who find a security problem where to report it (/.well-known/security.txt). Needs a contact: the field below, otherwise the e-mail address of the profile, otherwise the contact page.", "djs-wallstreet-pro")
+                . (is_multisite() ? " " . esc_html__("In a network, a website without its own contact uses the one of the main site.", "djs-wallstreet-pro") : ""),
             "section" => "themeoptions_section_settings",
             "type" => "checkbox",
             "priority" => 100,

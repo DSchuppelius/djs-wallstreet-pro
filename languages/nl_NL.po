@@ -1892,3 +1892,7 @@ msgstr "Contact voor beveiligingsmeldingen"
 #: functions/customizer/childs/customizer-global.php:139
 msgid "E-mail address, https:// address or tel: number, several separated by spaces."
 msgstr "E-mailadres, https://-adres of tel:-nummer, meerdere gescheiden door spaties."
+
+#: functions/customizer/childs/customizer-global.php:132
+msgid "In a network, a website without its own contact uses the one of the main site."
+msgstr "In een netwerk gebruikt een website zonder eigen contact dat van de hoofdsite."

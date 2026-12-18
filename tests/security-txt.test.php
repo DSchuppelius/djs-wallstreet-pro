@@ -14,6 +14,9 @@
  *   - Sprachen aus WordPress-Sprachen, Ablaufdatum unter einem Jahr, ruht auf dem Tag
  *   - Text: Pflichtfelder, Reihenfolge, keine Zeilenumbrueche in Werten, ohne Kontakt keine Datei
  *   - Einbindung: Einstellungen mit Vorgabe im Setup und im Customizer, Datei wird geladen
+ *   - Mit nachgebildetem WordPress: Kontaktkette je Website, im Netzwerk Rueckfall auf die
+ *     Hauptseite (danach wieder die eigene Website, auch nach einem Fehler), keine Rateweiterleitung
+ *     unter /.well-known/
  */
 PHP_SAPI === "cli" || exit;
 
@@ -47,6 +50,15 @@ check("Adresse: Sprachordner nicht", DJS_Security_Txt::route("/en/.well-known/se
 check("Adresse: Website im Unterordner, Anfrage dort", DJS_Security_Txt::route("/seite/.well-known/security.txt", "/seite/"), "");
 check("Adresse: Website im Unterordner, Anfrage an die Wurzel", DJS_Security_Txt::route("/.well-known/security.txt", "/seite/"), "");
 check("Adresse: Startseite nicht", DJS_Security_Txt::route("/", "/"), "");
+
+check("Reserviert: die Datei", DJS_Security_Txt::reserved("/.well-known/security.txt"), true);
+check("Reserviert: alter Ort", DJS_Security_Txt::reserved("/security.txt"), true);
+check("Reserviert: alles unter /.well-known/", DJS_Security_Txt::reserved("/.well-known/change-password"), true);
+check("Reserviert: der Ordner selbst", DJS_Security_Txt::reserved("/.well-known"), true);
+check("Reserviert: aehnlicher Beitrag nicht", DJS_Security_Txt::reserved("/security-txt-generator/"), false);
+check("Reserviert: tiefer nicht", DJS_Security_Txt::reserved("/blog/.well-known/security.txt"), false);
+check("Reserviert: aehnlicher Ordner nicht", DJS_Security_Txt::reserved("/.well-knownx/a"), false);
+check("Reserviert: Startseite nicht", DJS_Security_Txt::reserved("/"), false);
 
 /* ---------- Kontakte ---------- */
 
@@ -163,6 +175,115 @@ check("Kontakt: nie die Adresse des Administrators", preg_match('/admin_email|ge
 check("Gefilterte Kontakte werden erneut geprueft", strpos($glue, 'array_map([DJS_Security_Txt::class, "contact"]') !== false, true);
 check("Alter Ort leitet dauerhaft weiter", strpos($glue, "wp_safe_redirect(home_url(DJS_Security_Txt::PATH), 301") !== false, true);
 check("HEAD ohne Inhalt", strpos($glue, '($_SERVER["REQUEST_METHOD"] ?? "GET") !== "HEAD"') !== false, true);
+
+/* ---------- Einbindung mit nachgebildetem WordPress ---------- */
+
+// Je Website: Optionen und Kontaktseite. Website 1 ist die Hauptseite des Netzwerks.
+$GLOBALS["wp"] = ["blog" => 2, "main" => 1, "multisite" => true, "stack" => [], "filters" => [], "options" => [], "pages" => [], "fail" => 0, "query" => []];
+final class DJS_Wallstreet_Pro_Theme_Setup {
+    public static function instance(): self {
+        return new self();
+    }
+    public function get(string $key) {
+        return $GLOBALS["wp"]["options"][$GLOBALS["wp"]["blog"]][$key] ?? "";
+    }
+}
+function add_action(...$arguments): void {}
+function add_filter(string $hook, callable $callback): void {
+    $GLOBALS["wp"]["filters"][$hook][] = $callback;
+}
+function apply_filters(string $hook, $value) {
+    foreach ($GLOBALS["wp"]["filters"][$hook] ?? [] as $callback) {
+        $value = $callback($value);
+    }
+    return $value;
+}
+function is_multisite(): bool {
+    return $GLOBALS["wp"]["multisite"];
+}
+function is_main_site(): bool {
+    return $GLOBALS["wp"]["blog"] === $GLOBALS["wp"]["main"];
+}
+function get_main_site_id(): int {
+    return $GLOBALS["wp"]["main"];
+}
+function switch_to_blog(int $id): void {
+    $GLOBALS["wp"]["stack"][] = $GLOBALS["wp"]["blog"];
+    $GLOBALS["wp"]["blog"] = $id;
+}
+function restore_current_blog(): void {
+    $GLOBALS["wp"]["blog"] = array_pop($GLOBALS["wp"]["stack"]);
+}
+function get_posts(array $args): array {
+    $GLOBALS["wp"]["query"] = $args;
+    if ($GLOBALS["wp"]["fail"] === $GLOBALS["wp"]["blog"]) {
+        throw new RuntimeException("Datenbank weg");
+    }
+    return isset($GLOBALS["wp"]["pages"][$GLOBALS["wp"]["blog"]]) ? [$GLOBALS["wp"]["blog"] * 100] : [];
+}
+function post_password_required(int $id): bool {
+    return false;
+}
+function get_permalink(int $id): string {
+    return $GLOBALS["wp"]["pages"][intdiv($id, 100)];
+}
+function wp_unslash($value) {
+    return $value;
+}
+function wp_parse_url(string $url, int $component = -1) {
+    return parse_url($url, $component);
+}
+require $wurzel . "/functions/theme/security_txt.php";
+
+$lage = static function (int $blog, array $options, array $pages, bool $multisite = true) {
+    $GLOBALS["wp"] = array_merge($GLOBALS["wp"], ["blog" => $blog, "multisite" => $multisite, "stack" => [], "options" => $options, "pages" => $pages, "fail" => 0, "query" => []]);
+};
+
+$lage(2, [2 => ["security_txt_contact" => "sicherheit@example.org"], 1 => ["site_profile_email" => "haupt@example.org"]], []);
+check("Netzwerk: eigener Kontakt der Website", djs_security_txt_contacts(), ["mailto:sicherheit@example.org"]);
+
+$lage(2, [], [1 => "https://haupt.example/kontakt/"]);
+check("Netzwerk: ohne eigenen Kontakt die Kontaktseite der Hauptseite", djs_security_txt_contacts(), ["https://haupt.example/kontakt/"]);
+check("Netzwerk: danach wieder die eigene Website", [$GLOBALS["wp"]["blog"], $GLOBALS["wp"]["stack"]], [2, []]);
+check("Kontaktseite: gesucht wird die Vorlage Contact Us", [$GLOBALS["wp"]["query"]["meta_value"] ?? "", $GLOBALS["wp"]["query"]["post_status"] ?? ""], ["template/contact-us.php", "publish"]);
+
+$lage(2, [1 => ["site_profile_email" => "haupt@example.org"]], [1 => "https://haupt.example/kontakt/"]);
+check("Netzwerk: bei der Hauptseite zuerst ihre Profil-E-Mail", djs_security_txt_contacts(), ["mailto:haupt@example.org"]);
+
+$lage(2, [], [2 => "http://unsicher.example/kontakt/", 1 => "https://haupt.example/kontakt/"]);
+check("Netzwerk: eigene Kontaktseite nur mit http zaehlt nicht", djs_security_txt_contacts(), ["https://haupt.example/kontakt/"]);
+
+$lage(2, [2 => ["site_profile_email" => "eigen@example.org"]], [1 => "https://haupt.example/kontakt/"]);
+check("Netzwerk: eigene Profil-E-Mail vor der Hauptseite", djs_security_txt_contacts(), ["mailto:eigen@example.org"]);
+
+$lage(1, [], []);
+check("Netzwerk: die Hauptseite ohne Kontakt hat keinen", [djs_security_txt_contacts(), $GLOBALS["wp"]["blog"]], [[], 1]);
+
+$lage(2, [], [1 => "https://haupt.example/kontakt/"], false);
+check("Einzelne Website: kein Rueckfall", [djs_security_txt_contacts(), $GLOBALS["wp"]["stack"]], [[], []]);
+
+$lage(2, [], [1 => "https://haupt.example/kontakt/"]);
+$GLOBALS["wp"]["fail"] = 1;
+try {
+    djs_security_txt_contacts();
+    $fehler = "";
+} catch (RuntimeException $error) {
+    $fehler = $error->getMessage();
+}
+check("Netzwerk: nach einem Fehler bei der Hauptseite wieder die eigene Website", [$fehler, $GLOBALS["wp"]["blog"], $GLOBALS["wp"]["stack"]], ["Datenbank weg", 2, []]);
+
+$lage(2, [2 => ["security_txt_contact" => "a@example.org"]], []);
+$GLOBALS["wp"]["filters"]["djs_security_txt_contacts"] = [static fn(array $contacts): array => array_merge($contacts, ["http://unsicher.example/", "b@example.org"])];
+check("Filter: Kontakte werden erneut geprueft", djs_security_txt_contacts(), ["mailto:a@example.org", "mailto:b@example.org"]);
+unset($GLOBALS["wp"]["filters"]["djs_security_txt_contacts"]);
+
+check("Rateweiterleitung: Filter ist eingehaengt", count($GLOBALS["wp"]["filters"]["do_redirect_guess_404_permalink"] ?? []), 1);
+foreach (["/.well-known/security.txt" => false, "/.well-known/security.txt?x=1" => false, "/security.txt" => false, "/.well-known/ard.json" => false, "/security-txt/" => true, "/blog/.well-known/security.txt" => true] as $uri => $erwartet) {
+    $_SERVER["REQUEST_URI"] = $uri;
+    check("Rateweiterleitung: $uri", apply_filters("do_redirect_guess_404_permalink", true), $erwartet);
+}
+$_SERVER["REQUEST_URI"] = "/security-txt/";
+check("Rateweiterleitung: aus bleibt aus", apply_filters("do_redirect_guess_404_permalink", false), false);
 
 echo $failed === 0 ? "OK: $passed Faelle bestanden\n" : "$failed von " . ($failed + $passed) . " Faellen fehlgeschlagen\n";
 exit($failed === 0 ? 0 : 1);

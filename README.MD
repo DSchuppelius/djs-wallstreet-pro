@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.63.1
+- **Version:** 3.63.2
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -202,8 +202,11 @@ redirects there (301). The file needs a contact, taken in this order:
    `tel:` number, several separated by spaces
 2. otherwise the e-mail address of Customizer > "Profile (company or person)"
 3. otherwise the first published page with the template "Contact Us", if the website runs on https
+4. in a network, a website that has none of these uses the contact of the main site, found the same
+   way - the websites of a network are usually run by the same people
 
-Without a contact there is no file (404) rather than an invalid one. The administrator's address
+Without a contact there is no file (404) rather than an invalid one. WordPress does not redirect a
+404 under `/.well-known/` or at `/security.txt` to a post with a similar name. The administrator's address
 is never used by itself - it is not public. `Expires` is 180 days ahead and moves with the day,
 `Preferred-Languages` lists the languages of the website (DJS-Wallstreet-Pro Multilingual) and
 English, `Canonical` is only written on https. Only the website at the root of a host has the file:

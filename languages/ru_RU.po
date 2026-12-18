@@ -1819,3 +1819,7 @@ msgstr "Контакт для сообщений о безопасности"
 #: functions/customizer/childs/customizer-global.php:139
 msgid "E-mail address, https:// address or tel: number, several separated by spaces."
 msgstr "Адрес электронной почты, адрес https:// или номер tel:, несколько через пробел."
+
+#: functions/customizer/childs/customizer-global.php:132
+msgid "In a network, a website without its own contact uses the one of the main site."
+msgstr "В сети сайт без собственного контакта использует контакт главного сайта."

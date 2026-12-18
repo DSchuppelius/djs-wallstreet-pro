@@ -13,9 +13,10 @@
  *
  * Kontakt, in dieser Reihenfolge: das Feld im Customizer (E-Mail, https-Adresse oder tel:, auch
  * mehrere), sonst die E-Mail-Adresse aus dem Profil (Customizer > Profil, steht dort ohnehin
- * oeffentlich), sonst die Kontaktseite der Website (Vorlage "Contact Us"). Gibt es keinen, gibt es
- * keine Datei - ein Kontakt ist Pflicht. Die Adresse des Administrators nimmt das Theme nie von
- * selbst: Sie ist nicht oeffentlich.
+ * oeffentlich), sonst die Kontaktseite der Website (Vorlage "Contact Us"). Im Netzwerk nimmt eine
+ * Website ohne eigenen Kontakt den der Hauptseite, auf demselben Weg ermittelt - die Websites eines
+ * Netzwerks betreibt meist dieselbe Stelle. Gibt es keinen, gibt es keine Datei - ein Kontakt ist
+ * Pflicht. Die Adresse des Administrators nimmt das Theme nie von selbst: Sie ist nicht oeffentlich.
  *
  * Die Datei gibt es nicht auf der Festplatte: Das Theme beantwortet die Adresse je Seite des
  * Netzwerks mit deren Angaben, wie /llms.txt (agent_discovery.php). /security.txt leitet dorthin
@@ -24,6 +25,7 @@
  *
  * Filter: djs_security_txt_enabled (bool), djs_security_txt_contacts (Liste der URIs),
  *         djs_security_txt (alle Angaben, siehe DJS_Security_Txt::text).
+ * Tests: tests/security-txt.test.php (auch Netzwerk und Weiterleitung, mit nachgebildetem WordPress).
  */
 defined("ABSPATH") || exit;
 
@@ -55,12 +57,13 @@ function djs_security_txt_contact_page(): string {
 }
 
 /**
- * Kontakte als URIs (mailto:, https:, tel:). Erst das Feld im Customizer, sonst die E-Mail-Adresse
- * des Profils, sonst die Kontaktseite.
+ * Kontakte der aktuellen Website als URIs (mailto:, https:, tel:): erst das Feld im Customizer, sonst
+ * die E-Mail-Adresse des Profils, sonst die Kontaktseite. Die Einstellungen kommen bei jedem Aufruf
+ * aus der Datenbank der aktuellen Website - so gilt das auch nach switch_to_blog().
  *
  * @return string[]
  */
-function djs_security_txt_contacts(): array {
+function djs_security_txt_site_contacts(): array {
     $setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
     $contacts = DJS_Security_Txt::contacts((string) $setup->get("security_txt_contact"));
     if (!$contacts) {
@@ -68,6 +71,24 @@ function djs_security_txt_contacts(): array {
     }
     if (!$contacts) {
         $contacts = DJS_Security_Txt::contacts(djs_security_txt_contact_page());
+    }
+    return $contacts;
+}
+
+/**
+ * Kontakte fuer die Datei: die der Website, im Netzwerk ohne eigene die der Hauptseite.
+ *
+ * @return string[]
+ */
+function djs_security_txt_contacts(): array {
+    $contacts = djs_security_txt_site_contacts();
+    if (!$contacts && is_multisite() && !is_main_site()) {
+        switch_to_blog(get_main_site_id());
+        try {
+            $contacts = djs_security_txt_site_contacts();
+        } finally {
+            restore_current_blog();
+        }
     }
     $filtered = apply_filters("djs_security_txt_contacts", $contacts);
     return is_array($filtered) ? array_values(array_filter(array_map([DJS_Security_Txt::class, "contact"], array_map("strval", $filtered)))) : $contacts;
@@ -88,6 +109,16 @@ function djs_security_txt(): string {
     $filtered = apply_filters("djs_security_txt", $data);
     return DJS_Security_Txt::text(is_array($filtered) ? $filtered : $data);
 }
+
+/*
+ * Adressen unter /.well-known/ (RFC 8615) und /security.txt gehoeren nicht WordPress: Gibt es dort
+ * nichts, bleibt es bei 404. Sonst raet WordPress einen aehnlich benannten Beitrag und leitet
+ * dorthin weiter - live fuehrte /.well-known/security.txt so auf das Tool "security.txt-Generator".
+ */
+add_filter("do_redirect_guess_404_permalink", static function ($guess) {
+    $path = (string) wp_parse_url((string) wp_unslash($_SERVER["REQUEST_URI"] ?? ""), PHP_URL_PATH);
+    return DJS_Security_Txt::reserved($path) ? false : $guess;
+});
 
 /*
  * Auslieferung wie bei den Dokumenten fuer Agenten: parse_request laeuft, bevor WordPress nach

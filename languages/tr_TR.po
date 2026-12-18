@@ -1819,3 +1819,7 @@ msgstr "Güvenlik bildirimleri için iletişim"
 #: functions/customizer/childs/customizer-global.php:139
 msgid "E-mail address, https:// address or tel: number, several separated by spaces."
 msgstr "E-posta adresi, https:// adresi veya tel: numarası, birden fazlası boşlukla ayrılır."
+
+#: functions/customizer/childs/customizer-global.php:132
+msgid "In a network, a website without its own contact uses the one of the main site."
+msgstr "Bir ağda kendi iletişim bilgisi olmayan bir site, ana sitenin bilgisini kullanır."
