@@ -55,7 +55,7 @@ $more    = $page_id && get_post_status($page_id) === "publish" ? (string) get_pe
         <div class="entry__body profile__body">
             <?php if ($image !== "") { ?>
                 <figure class="profile__media reveal">
-                    <img class="profile__img" src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($profile["name"]); ?>" loading="lazy">
+                    <img class="profile__img" src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($profile["name"]); ?>"<?php echo djs_image_loading_attrs(djs_card_image_loading()); ?>>
                 </figure>
             <?php } ?>
             <div class="profile__main">

@@ -51,7 +51,7 @@ $query   = new WP_Query([
                 get_template_part("template-parts/portfolio/card", null, ["item" => [
                     "id" => 0, "title" => "Lorem ipsum", "excerpt" => "", "url" => "#", "new_tab" => false, "show_image" => false, "full" => "",
                     "button_url" => "#", "button_tab" => false, "summary" => __("Detail", "djs-wallstreet-pro"),
-                    "image" => '<img class="portfolio-card__img" src="' . esc_url(THEME_ASSETS_PATH_URI . "/images/portfolio/port" . $i . ".jpg") . '" alt="" loading="lazy">',
+                    "image" => '<img class="portfolio-card__img" src="' . esc_url(THEME_ASSETS_PATH_URI . "/images/portfolio/port" . $i . ".jpg") . '" alt=""' . djs_image_loading_attrs(djs_card_image_loading()) . ">",
                 ], "shape" => $shape, "index" => $i]);
             }
         } ?>

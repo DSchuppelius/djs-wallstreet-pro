@@ -75,7 +75,7 @@ function djs_team_member(?int $post_id = null): array {
         'name'        => get_the_title($post_id),
         'designation' => $meta('designation_meta_save'),
         'description' => $meta('description_meta_save'),
-        'image'       => has_post_thumbnail($post_id) ? get_the_post_thumbnail($post_id, 'port-thumb', ['class' => 'team-card__img', 'loading' => 'lazy']) : '',
+        'image'       => has_post_thumbnail($post_id) ? get_the_post_thumbnail($post_id, 'port-thumb', ['class' => 'team-card__img'] + djs_card_image_loading()) : '',
         'links'       => $links,
     ];
 }
@@ -92,7 +92,7 @@ function djs_team_demo_members(int $count = 4): array {
             'name'        => $names[$i - 1],
             'designation' => $roles[$i - 1],
             'description' => 'Lorem ipsum dolor sit amet, conet adipis cing. Lorem ipsum dolore sit amet, consectetur adipisicings elit',
-            'image'       => '<img class="team-card__img" src="' . esc_url(THEME_ASSETS_PATH_URI . '/images/team/team' . $i . '.jpg') . '" alt="" loading="lazy">',
+            'image'       => '<img class="team-card__img" src="' . esc_url(THEME_ASSETS_PATH_URI . '/images/team/team' . $i . '.jpg') . '" alt=""' . djs_image_loading_attrs(djs_card_image_loading()) . '>',
             'links'       => [],
         ];
     }
@@ -165,7 +165,7 @@ function djs_service_item(?int $post_id = null): array {
         'title'   => get_the_title($post_id),
         'text'    => wp_kses_post((string) get_post_meta($post_id, 'service_description_text', true)),
         'icon'    => $use_icon && $icon !== '' ? $icon : '',
-        'image'   => (!$use_icon || $icon === '') && has_post_thumbnail($post_id) ? get_the_post_thumbnail($post_id, 'service-thumb', ['class' => 'service-card__img', 'loading' => 'lazy']) : '',
+        'image'   => (!$use_icon || $icon === '') && has_post_thumbnail($post_id) ? get_the_post_thumbnail($post_id, 'service-thumb', ['class' => 'service-card__img'] + djs_card_image_loading()) : '',
         'url'     => $link !== '' ? $link : get_permalink($post_id),
         'new_tab' => (bool) get_post_meta($post_id, 'meta_service_target', true),
         'more'    => sanitize_text_field((string) get_post_meta($post_id, 'service_readmore_text', true)),
@@ -180,7 +180,7 @@ function djs_service_demo(): array {
             'title'   => $title,
             'text'    => 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Lorem ipsum dolor sit amet, consectetur adipisicing elit dignissim dapib tumst dign eger porta nisl.',
             'icon'    => '',
-            'image'   => '<img class="service-card__img" src="' . esc_url(THEME_ASSETS_PATH_URI . '/images/service' . ($i + 1) . '.jpg') . '" alt="" loading="lazy">',
+            'image'   => '<img class="service-card__img" src="' . esc_url(THEME_ASSETS_PATH_URI . '/images/service' . ($i + 1) . '.jpg') . '" alt=""' . djs_image_loading_attrs(djs_card_image_loading()) . '>',
             'url'     => '#',
             'new_tab' => false,
             'more'    => __('Read More', 'djs-wallstreet-pro'),
@@ -234,7 +234,7 @@ function djs_portfolio_item(?int $post_id = null, string $size = 'port-thumb', i
         'id'          => $post_id,
         'title'       => get_the_title($post_id),
         'excerpt'     => portfolio_excerpt($words, $post_id),
-        'image'       => $thumb_id ? wp_get_attachment_image($thumb_id, $size, false, ['class' => 'portfolio-card__img', 'loading' => 'lazy', 'alt' => $alt]) : '',
+        'image'       => $thumb_id ? wp_get_attachment_image($thumb_id, $size, false, ['class' => 'portfolio-card__img', 'alt' => $alt] + djs_card_image_loading()) : '',
         'full'        => $thumb_id ? (string) wp_get_attachment_image_url($thumb_id, 'full') : '',
         'url'         => $project !== '' ? $project : get_permalink($post_id),
         'new_tab'     => (bool) get_post_meta($post_id, 'meta_project_target', true),
@@ -266,7 +266,7 @@ function djs_testimonial_items(): array {
             $items[] = [
                 'name'  => get_the_title(),
                 'text'  => sanitize_text_field((string) get_post_meta(get_the_ID(), 'testimonial_description_text', true)),
-                'image' => has_post_thumbnail() ? get_the_post_thumbnail(null, 'widget-thumb', ['class' => 'quote-card__img', 'loading' => 'lazy', 'alt' => '']) : '',
+                'image' => has_post_thumbnail() ? get_the_post_thumbnail(null, 'widget-thumb', ['class' => 'quote-card__img', 'alt' => ''] + djs_card_image_loading()) : '',
             ];
         }
         wp_reset_postdata();
@@ -276,7 +276,7 @@ function djs_testimonial_items(): array {
         $items[] = [
             'name'  => 'David Warner',
             'text'  => 'Juis voluptatem sequi nesciunt. Neque porro quisquam est, qui don numquam eius modi ssim hen urlus mattis dignissim dapibctumst.',
-            'image' => '<img class="quote-card__img" src="' . esc_url(THEME_ASSETS_PATH_URI . '/images/testi' . $i . '.jpg') . '" alt="" loading="lazy">',
+            'image' => '<img class="quote-card__img" src="' . esc_url(THEME_ASSETS_PATH_URI . '/images/testi' . $i . '.jpg') . '" alt=""' . djs_image_loading_attrs(djs_card_image_loading()) . '>',
         ];
     }
     return $items;
@@ -304,7 +304,7 @@ function djs_logo_items(string $post_type, string $link_meta, string $target_met
                 'name'    => get_the_title(),
                 'url'     => (string) get_post_meta(get_the_ID(), $link_meta, true),
                 'new_tab' => (bool) get_post_meta(get_the_ID(), $target_meta, true),
-                'image'   => has_post_thumbnail() ? get_the_post_thumbnail(null, 'medium', ['class' => 'logo-strip__img', 'loading' => 'lazy', 'alt' => get_the_title()]) : '',
+                'image'   => has_post_thumbnail() ? get_the_post_thumbnail(null, 'medium', ['class' => 'logo-strip__img', 'alt' => get_the_title()] + djs_card_image_loading()) : '',
             ];
         }
         wp_reset_postdata();
@@ -315,7 +315,7 @@ function djs_logo_items(string $post_type, string $link_meta, string $target_met
             'name'    => 'Demo',
             'url'     => '',
             'new_tab' => false,
-            'image'   => '<img class="logo-strip__img" src="' . esc_url(THEME_ASSETS_PATH_URI . '/images/' . $demo_dir . '/' . rtrim($demo_dir, 's') . $i . '.png') . '" alt="" loading="lazy">',
+            'image'   => '<img class="logo-strip__img" src="' . esc_url(THEME_ASSETS_PATH_URI . '/images/' . $demo_dir . '/' . rtrim($demo_dir, 's') . $i . '.png') . '" alt=""' . djs_image_loading_attrs(djs_card_image_loading()) . '>',
         ];
     }
     return $items;

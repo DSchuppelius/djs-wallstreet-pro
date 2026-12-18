@@ -145,7 +145,7 @@ check("Jede Vorgabe site_profile_* ist im Customizer angemeldet", array_values(a
 check("Jede im Customizer angemeldete hat eine Vorgabe", array_values(array_diff($registered, $in_setup[1])), []);
 
 $template = (string) file_get_contents($wurzel . "/template-parts/index/selector.php");
-check("Die Startseite kennt den Abschnitt profile", str_contains($template, 'case "profile":'), true);
+check("Die Startseite kennt den Abschnitt profile", (bool) preg_match('~\$sections = \[[^\]]*"profile"~', $template), true);
 
 echo "$passed bestanden, $failed fehlgeschlagen\n";
 exit($failed ? 1 : 0);

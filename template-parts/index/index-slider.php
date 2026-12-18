@@ -110,10 +110,10 @@ $effect = $pt->get("animation") === "fade" ? "fade" : "slide"; ?>
                                 "alt"           => "",
                                 "sizes"         => "(max-width: 480px) 536px, 2010px",
                                 "loading"       => $i === 0 ? "eager" : "lazy",
-                                "fetchpriority" => $i === 0 ? "high" : "auto",
+                                "fetchpriority" => $i === 0 ? djs_lead_priority() : "auto",
                             ]));
                         } elseif (!empty($slide["image_url"])) {
-                            $img = '<img class="hero-slide__img" src="' . esc_url($slide["image_url"]) . '" alt="" ' . ($i ? 'loading="lazy"' : 'fetchpriority="high"') . ">";
+                            $img = '<img class="hero-slide__img" src="' . esc_url($slide["image_url"]) . '" alt="" ' . ($i ? 'loading="lazy"' : 'fetchpriority="' . djs_lead_priority() . '"') . ">";
                         }
                         if ($img !== "" && $i > 0) {
                             echo str_replace([" src=", " srcset="], [" data-src=", " data-srcset="], $img), "<noscript>", $img, "</noscript>";
