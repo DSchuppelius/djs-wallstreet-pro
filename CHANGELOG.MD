@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.63.4:
+
+1. Cookie-Hinweis (Plugin GDPR Framework) erscheint, sobald die Seite gelesen ist (DOMContentLoaded), statt erst nach allen Bildern, Schriften und dem Slider (window.load). Er war das letzte Element im Bild und fuer PageSpeed mobil das groesste (LCP 10,2 s auf daniel-schuppelius.de). Das Theme lenkt dafuer nur den load-Hoerer um, den das Skript des Plugins beim Ausfuehren anmeldet (assets/js/load-on-ready.js als Inline-Skript davor, danach wieder das gewohnte addEventListener) - ein Eingriff um fremden Code herum, eng gefasst; Filter djs_ready_script_handles
+2. Der Hinweis erscheint ohne Einblenden: Die Bibliothek legte ihn mit Deckkraft 0 an und blendete ihn ueber 1 s ein. Unsichtbar gezeichneten Text zaehlt Chrome erst beim naechsten Neuzeichnen - live mobil gedrosselt 9,3-9,7 s statt 6,6-6,8 s. Das Theme nimmt den Weg, den die Bibliothek fuer Browser ohne Uebergaenge hat (hasTransition aus): gleich sichtbar, beim Schliessen gleich weg. Unter der Ladeblende war das Einblenden ohnehin nicht zu sehen. Gemessen mit Lighthouse mobil gegen die Live-Startseite: gemessener LCP 2,2 -> 1,0 s, TBT 609 -> 484 ms
+3. Features-Abschnitt der Startseite: Das Bild kommt aus der Mediathek mit Breite, Hoehe und srcset. Ohne Masse stand es (lazy) mit 0 px Hoehe da, bis es lud, und der Inhalt darunter rutschte beim Scrollen weg (PageSpeed: "Bildelemente haben keine explizite width und height"). Die Zuordnung Adresse -> Mediathek bleibt einen Tag gemerkt; ein Bild von fremder Adresse bleibt wie bisher
+4. tests/load-on-ready.test.mjs (Umlenken, Abschluss, Start ohne Einblenden im nachgebauten Browser) und tests/load-on-ready.test.php (Einbindung um das Plugin-Skript, Filter, Features-Bild)
+
 #### Version 3.63.3:
 
 1. Ladeblende flackert nicht mehr: Kam die Seite, waehrend die Blende noch einblendete, merkte sich das Skript die Deckkraft, wartete 200 ms - in denen das CSS weiter einblendete - und sprang dann auf den alten Wert zurueck (live gemessen: 0,78 -> 1 -> 0,78 -> weg). Seit HTTP/2 kommen Seiten oft genau in diesem Fenster. Jetzt blendet sie von der Deckkraft aus, auf der sie steht, sofort zurueck; nur ganz sichtbar zeigt sie den vollen Rahmen noch kurz
