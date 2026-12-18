@@ -40,7 +40,22 @@ foreach (["first", "second", "third"] as $n) {
                     <?php // Verlinkt ist das Bild der einzige Inhalt des Links - sein Alternativtext ist dann dessen Name
                     $image_alt = $link ? trim(wp_strip_all_tags((string) $pt->get("theme_feature_title"))) : "";
                     $image_alt = $link && $image_alt === "" ? wp_strip_all_tags(get_bloginfo("name")) : $image_alt; ?>
-                    <img class="features__img features-img" src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy">
+                    <?php // Aus der Mediathek mit Breite, Hoehe und srcset: Der Platz steht fest, bevor das Bild
+                    // (lazy) laedt - ohne Masse stand es mit 0 px Hoehe da, und beim Scrollen rutschte der
+                    // Inhalt darunter weg. Die Zuordnung Adresse -> Mediathek kostet eine Abfrage, sie bleibt
+                    // einen Tag gemerkt (wie beim Bannerbild).
+                    $cache_key = "djs_ws_feature_" . md5($image);
+                    $image_id  = get_transient($cache_key);
+                    if ($image_id === false) {
+                        $image_id = (int) attachment_url_to_postid($image);
+                        set_transient($cache_key, $image_id, DAY_IN_SECONDS);
+                    }
+                    $image_tag = $image_id ? wp_get_attachment_image((int) $image_id, "full", false, ["class" => "features__img features-img", "alt" => $image_alt, "loading" => "lazy"]) : "";
+                    if ($image_tag !== "") {
+                        echo $image_tag; // phpcs:ignore WordPress.Security.EscapeOutput -- von WordPress gebaut und entschaerft
+                    } else { ?>
+                        <img class="features__img features-img" src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy">
+                    <?php } ?>
                     <?php if ($link) { ?></a><?php } ?>
                 </div>
             <?php } ?>
