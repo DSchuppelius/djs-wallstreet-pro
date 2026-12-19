@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.64.1:
+
+1. Eingebettete Tools (<Tool>/embed/) zeigen die im Editor gewaehlten Farben, Schriftgroessen und Abstaende wie auf der Seite des Tools. WordPress meldet die Werte dazu (global-styles) bei Themes ohne Block-Vorlagen seit 6.9 erst in wp_footer an, den die Einbettung bewusst nicht aufruft; die Klassen liefen ins Leere, farbig markierter Text erschien schwarz und war im dunklen Schema kaum zu lesen (z. B. "M503" in "Extruder kalibrieren"). Die Einbettung meldet sie jetzt selbst an, genau einmal und vor den Stilen des Themes. Verglichen an fuenf Tools in beiden Schemata, jedes Element: nur die markierten Stellen aendern sich
+2. tests/tool-embed.test.php prueft die Anmeldung und ihre Reihenfolge
+
 #### Version 3.64.0:
 
 1. Neuer Bereich "Fehler & Loesungen" (Inhaltstyp aus DJS-Wallstreet-Pro Post-Types 1.28.0): eine Fehlermeldung, ihre Ursache und der Weg zur Behebung, auf Wunsch ueber alle Seiten eines Netzwerks. Das Theme gestaltet Uebersicht und Eintrag (functions/theme/solutions.php, template-parts/solution/, solutions.css und solutions.js nur dort geladen); ohne das Plugin oder mit einer aelteren Version bleibt alles, wie es ist

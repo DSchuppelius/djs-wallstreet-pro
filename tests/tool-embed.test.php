@@ -116,6 +116,7 @@ check("Vorlage: gemessener Rahmen", str_contains($template, "data-embed-frame"),
 check("Vorlage: nicht fuer Suchmaschinen", str_contains($template, "wp_robots();"), true);
 check("Anbindung: eigene Vorlage nur fuer Tools", str_contains($glue, 'add_filter("embed_template"') && str_contains($glue, "djs_is_tool_embed()"), true);
 check("Anbindung: Skripte gefiltert", str_contains($glue, '"print_scripts_array"') && str_contains($glue, '"print_styles_array"'), true);
+check("Anbindung: Farben und Groessen aus theme.json, einmal und vor den Stilen des Themes", preg_match('/remove_action\("wp_enqueue_scripts", "wp_enqueue_global_styles"\);\s+wp_enqueue_global_styles\(\);\s+do_action\("wp_enqueue_scripts"\);/', $glue), 1);
 check("Anbindung: Theme-Skript und App bleiben draussen", str_contains($glue, '"djs-wallstreet-pro", "rellax", "djs-app"'), true);
 check("Knopf unter dem Tool", str_contains($single, "djs_tool_embed_button();"), true);
 check("Build: Skript fuer die Hoehe wird gebaut", str_contains($build, "assets/js/tool-embed.js -c -m -o assets/dist/tool-embed.min.js"), true);

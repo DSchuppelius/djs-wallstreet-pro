@@ -139,6 +139,16 @@ function djs_tool_embed_assets(): void {
     add_filter("print_scripts_array", static fn($handles) => djs_tool_embed_filter_handles($handles, wp_scripts()), 100);
     add_filter("print_styles_array", static fn($handles) => djs_tool_embed_filter_handles($handles, wp_styles()), 100);
 
+    /*
+     * Farben, Schriftgroessen und Abstaende aus theme.json und dem Editor (etwa die Klasse
+     * has-vivid-cyan-blue-color): Fuer Themes ohne Block-Vorlagen meldet WordPress sie seit 6.9 erst in
+     * wp_footer an, und den gibt es hier nicht. Vor allem anderen, damit die Stile des Themes wie auf
+     * der Seite danach kommen. Die eigene Anmeldung von WordPress entfaellt, sonst stuenden sie
+     * doppelt da, wenn es die Stile der Bloecke nicht nach Bedarf laedt.
+     */
+    remove_action("wp_enqueue_scripts", "wp_enqueue_global_styles");
+    wp_enqueue_global_styles();
+
     do_action("wp_enqueue_scripts");
 
     $dequeue = apply_filters("djs_tool_embed_dequeue", DJS_TOOL_EMBED_DEQUEUE);
