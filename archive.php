@@ -27,4 +27,10 @@ if (djs_guide_pages()->is_overview()) {
     return;
 }
 
+// Mediathek: Regal, Abendprogramm, Katalog und die Seite der Aufnahmen
+if (djs_media_pages()->is_overview()) {
+    get_template_part("template-parts/media/archive");
+    return;
+}
+
 get_template_part("template-parts/archive/archive"); ?>

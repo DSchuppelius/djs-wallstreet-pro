@@ -81,16 +81,6 @@ function djs_guide_view_url(int $post_id, string $view): string {
  *  Angaben in Listen
  * ---------------------------------------------------------------------- */
 
-/** "45 min", "2 h", "1 h 30 min" - Einheiten, die in jeder Sprache gelten. Leer ohne Angabe. */
-function djs_guide_duration(int $minutes): string {
-    if ($minutes < 1) {
-        return "";
-    }
-    $hours = intdiv($minutes, 60);
-    $rest  = $minutes % 60;
-    return implode(" ", array_filter([$hours ? number_format_i18n($hours) . " h" : "", $rest ? $rest . " min" : ""]));
-}
-
 /** "5 Schritte, 3 Tools" */
 function djs_guide_counts(int $steps, int $tools): string {
     $parts = [];
@@ -109,7 +99,7 @@ function djs_guide_counts(int $steps, int $tools): string {
 function djs_guide_meta_line(array $entry): string {
     return implode(" · ", array_filter([
         djs_guide_counts((int) $entry["steps"], (int) $entry["tools"]),
-        djs_guide_duration((int) $entry["duration"]),
+        djs_catalog_duration((int) $entry["duration"]),
         djs_catalog_date((string) $entry["checked"]),
         djs_tool_link_host((string) $entry["url"]),
     ]));

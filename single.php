@@ -29,6 +29,10 @@ if(defined("DJS_POSTTYPE_PLUGIN")) {
         case defined("GUIDE_POST_TYPE") ? GUIDE_POST_TYPE : "\0":
             get_template_parts(["template-single/single", "guide"], true, true);
             break;
+        // Mediathek: ab Post-Types 1.30.0
+        case defined("MEDIA_POST_TYPE") ? MEDIA_POST_TYPE : "\0":
+            get_template_parts(["template-single/single", "media"], true, true);
+            break;
         default:
             get_template_parts(["template-single/single"], true, true);
             break;

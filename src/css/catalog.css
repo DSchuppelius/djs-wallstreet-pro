@@ -1,8 +1,8 @@
 /*
  * Was die Uebersichten und Seiten der Inhaltstypen mit eigenem Verzeichnis gemeinsam haben ("Fehler und
- * Loesungen", "Ratgeber"): Felder zur Wahl, Kopf und Fuss der Uebersicht, Trefferzeile, Seite mit Kaesten
- * daneben, Befehle mit Knopf "Kopieren". Keine eigene Datei auf der Website: solutions.css und guides.css
- * binden sie ein (@import). Eigene Ebene vor deren - so bleibt jede Abweichung dort einfach.
+ * Loesungen", "Ratgeber", "Mediathek"): Felder zur Wahl, Kopf und Fuss der Uebersicht, Trefferzeile, Seite mit Kaesten
+ * daneben, Befehle mit Knopf "Kopieren". Keine eigene Datei auf der Website: solutions.css, guides.css und
+ * media.css binden sie ein (@import). Eigene Ebene vor deren - so bleibt jede Abweichung dort einfach.
  */
 @layer catalog {
     /* Wahl von Ansicht und Bereich: wie die Reiter der Toolbox-Uebersicht (.tool-hub__tab) */
@@ -28,7 +28,12 @@
         color: inherit;
     }
 
-    .catalog-chip[aria-current="true"] {
+    button.catalog-chip {
+        font-family: inherit;
+        cursor: pointer;
+    }
+
+    .catalog-chip:is([aria-current="true"], [aria-pressed="true"]) {
         border-color: var(--color-primary);
         background: var(--tool-tab-open);
         box-shadow: inset 0 0 0 1px var(--color-primary);

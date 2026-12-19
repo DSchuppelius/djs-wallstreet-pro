@@ -1,0 +1,692 @@
+/*
+ * Mediathek (Inhaltstyp des Post-Types-Plugins): Huelle im Regal, Abendprogramm, Filter im Katalog, Aufnahmen zum
+ * Antippen, Gemerktes und Gesehenes. Eigenes Modul, geladen von functions/theme/media.php.
+ *
+ *  1. Rechnen (mediaTools): Programm, Filter, Stand des Besuchers - ohne DOM
+ *  2. Speicher: localStorage, nur im Browser des Besuchers. Ist nichts mehr gemerkt, verschwindet der Eintrag
+ *  3. Merken und Gesehen (template-parts/media/marks.php)
+ *  4. Regal (shelf.php, cover.php)
+ *  5. Abendprogramm (evening.php)
+ *  6. Katalog (catalog.php, line.php)
+ *  7. Aufnahmen (sounds.php, pad.php)
+ * Angaben zu den Videos: djs/v1/media (djs_media_suggestion), geholt erst, wenn sie jemand braucht.
+ */
+(() => {
+    "use strict";
+
+    const doc = document;
+    const root = doc.documentElement;
+
+    /* ------------------------------------------------------------------
+     * 1. Rechnen (tests/media-tools.test.mjs liest diesen Block)
+     * ---------------------------------------------------------------- */
+    const mediaTools = (() => {
+        /** Stand des Besuchers: { keep: { "blog:beitrag": 1 }, seen: {...} }. Was nicht passt, faellt weg. */
+        const parse = (raw) => {
+            let data = null;
+            try {
+                data = JSON.parse(raw);
+            } catch (e) {
+                // unbrauchbar: wie leer
+            }
+            const keys = (list) => Object.fromEntries((list && typeof list === "object" && !Array.isArray(list) ? Object.keys(list) : []).filter((key) => /^\d+:\d+$/.test(key)).map((key) => [key, 1]));
+            return { keep: keys(data && data.keep), seen: keys(data && data.seen) };
+        };
+        const isEmpty = (marks) => !Object.keys(marks.keep).length && !Object.keys(marks.seen).length;
+        const toggle = (marks, mark, key) => {
+            const list = { ...marks[mark] };
+            if (list[key]) delete list[key];
+            else list[key] = 1;
+            return { ...marks, [mark]: list };
+        };
+
+        /** Zufallszahlen mit festem Anfang (mulberry32): gleicher Anfang, gleiche Folge. */
+        const random = (seed) => () => {
+            seed = (seed + 0x6d2b79f5) | 0;
+            let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+        const daySeed = (date) => date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
+
+        /**
+         * Programm aus [{ m Minuten, g Thema }]: hoechstens fuenf Videos, zusammen moeglichst genau $span Minuten lang, zwei zum selben
+         * Thema nicht hintereinander (ausser es gibt nur eins). Das beste aus vielen Versuchen.
+         */
+        const plan = (seed, pool, span) => {
+            const next = random(seed);
+            const mixed = new Set(pool.map((item) => item.g)).size > 1;
+            let best = [];
+            let off = Infinity;
+            for (let round = 0; round < 500 && pool.length && off > 2; round++) {
+                const pick = [];
+                let left = span + 4;
+                for (let n = 0; n < 14 && pick.length < 5; n++) {
+                    const item = pool[Math.floor(next() * pool.length)];
+                    if (item.m <= left && !pick.includes(item) && !(mixed && pick.length && pick[pick.length - 1].g === item.g)) {
+                        pick.push(item);
+                        left -= item.m;
+                    }
+                }
+                const sum = pick.reduce((all, item) => all + item.m, 0);
+                // Ein einziges langes Video ist kein Programm
+                const miss = Math.abs(span - sum) + (pick.length < 2 && span > 60 ? 30 : 0);
+                if (pick.length && miss < off) {
+                    off = miss;
+                    best = pick;
+                }
+            }
+            return best;
+        };
+
+        /** Ein anderes Video aehnlicher Laenge, das noch nicht im Programm steht; null ohne Ersatz. */
+        const replacement = (pool, program, old, next) => {
+            const fits = (room) => pool.filter((item) => !program.includes(item) && Math.abs(item.m - old.m) <= room);
+            const list = fits(6).length ? fits(6) : fits(15);
+            return list.length ? list[Math.floor(next() * list.length)] : null;
+        };
+
+        const minutes = (time) => {
+            const [h, m] = time.split(":").map(Number);
+            return h * 60 + m;
+        };
+        const clock = (total) => [Math.floor(total / 60) % 24, total % 60].map((part) => String(part).padStart(2, "0")).join(":");
+
+        /** Suchtext: klein, ohne Punkte und Akzente auf den Buchstaben ("Universitat" findet "Universität"). */
+        const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
+        const words = (text) => plain(text).split(/\s+/).filter(Boolean);
+
+        const inBin = (length, bin) => length > 0 && length >= bin.from && (!bin.to || length < bin.to);
+
+        /**
+         * Zeilen des Katalogs filtern. rows: [{ topics, source, minutes, gone, key, text }], state: { topic, source, words,
+         * keep, seen, bins }. Rueckgabe: sichtbare Zeilen und die Zahl je Saeule (ohne die Wahl der Saeulen selbst).
+         * Verschwundene haben weder Laufzeit noch Sender: Filtert jemand danach, fallen sie weg.
+         */
+        const filter = (rows, state, bins, marks) => {
+            const base = rows.filter((row) =>
+                (!state.topic || row.topics.includes(state.topic)) && (!state.source || (!row.gone && row.source === state.source))
+                && (!state.keep || marks.keep[row.key]) && (!state.seen || !marks.seen[row.key]) && state.words.every((word) => row.text.includes(word)));
+            const chosen = state.bins.map((n) => bins[n]);
+            return {
+                counts: bins.map((bin) => base.filter((row) => !row.gone && inBin(row.minutes, bin)).length),
+                rows: chosen.length ? base.filter((row) => !row.gone && chosen.some((bin) => inBin(row.minutes, bin))) : base,
+            };
+        };
+
+        /** Reihenfolgen; ohne Laufzeit bzw. Frist ans Ende, sonst wie ausgeliefert (neueste zuerst). */
+        const ORDER = {
+            new: (a, b) => a.n - b.n,
+            short: (a, b) => (a.minutes || 1e6) - (b.minutes || 1e6) || a.n - b.n,
+            long: (a, b) => b.minutes - a.minutes || a.n - b.n,
+            end: (a, b) => (a.until || "9").localeCompare(b.until || "9") || a.n - b.n,
+        };
+
+        return { parse, isEmpty, toggle, random, daySeed, plan, replacement, minutes, clock, plain, words, inBin, filter, ORDER };
+    })();
+
+    /* ------------------------------------------------------------------
+     * 2. Speicher und Daten
+     * ---------------------------------------------------------------- */
+    const STORE = "djs-media";
+    const load = () => {
+        try {
+            return mediaTools.parse(window.localStorage.getItem(STORE));
+        } catch (e) {
+            return mediaTools.parse("");
+        }
+    };
+    let marks = load();
+    const save = () => {
+        try {
+            if (mediaTools.isEmpty(marks)) window.localStorage.removeItem(STORE);
+            else window.localStorage.setItem(STORE, JSON.stringify(marks));
+        } catch (e) {
+            // Speicher gesperrt oder voll: Gemerktes gilt dann nur, solange die Seite offen ist
+        }
+    };
+
+    const requests = {};
+    /** Liste der Videos (djs/v1/media), einmal je Seite; schlaegt es fehl, beim naechsten Mal noch einmal. */
+    const items = (url) => {
+        requests[url] = requests[url] || fetch(url, { credentials: "same-origin" })
+            .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+            .catch(() => {
+                delete requests[url];
+                return [];
+            });
+        return requests[url];
+    };
+
+    const make = (tag, className, text) => {
+        const el = doc.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined) el.textContent = text;
+        return el;
+    };
+    const locale = root.lang || undefined;
+    const longDate = (value) => {
+        const [y, m, d] = value.split("-").map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
+    };
+    const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const glide = () => (calm() ? "auto" : "smooth");
+
+    /* ------------------------------------------------------------------
+     * 3. Merken und Gesehen
+     * ---------------------------------------------------------------- */
+    const listeners = [];
+    const paintMarks = (box) => {
+        const key = box.dataset.mediaMarks;
+        box.querySelectorAll("[data-media-mark]").forEach((button) => {
+            const on = !!marks[button.dataset.mediaMark][key];
+            const icon = button.querySelector(".material-icons");
+            button.setAttribute("aria-pressed", String(on));
+            icon.textContent = on ? icon.dataset.on : icon.dataset.off;
+        });
+    };
+    const paint = (key) => {
+        doc.querySelectorAll("[data-media-marks]").forEach((box) => (!key || box.dataset.mediaMarks === key) && paintMarks(box));
+        listeners.forEach((listener) => listener(key));
+    };
+
+    /* ------------------------------------------------------------------
+     * 4. Regal
+     * ---------------------------------------------------------------- */
+    function initShelf(shelf) {
+        const template = doc.querySelector("template[data-media-cover]");
+        const source = shelf.dataset.source;
+        let cover = null;
+        let opened = null;
+
+        // Band und Haken am Ruecken, auch als Wort fuer Screenreader
+        const paintSpine = (spine) => {
+            const on = ["keep", "seen"].filter((mark) => marks[mark][spine.dataset.media]);
+            spine.classList.toggle("is-kept", on.includes("keep"));
+            spine.classList.toggle("is-seen", on.includes("seen"));
+            let note = spine.querySelector("[data-media-state]");
+            if (!on.length) {
+                if (note) note.remove();
+                return;
+            }
+            if (!note) {
+                note = make("span", "screen-reader-text");
+                note.dataset.mediaState = "";
+                spine.append(note);
+            }
+            note.textContent = on.map((mark) => ", " + shelf.dataset[mark === "keep" ? "textKeep" : "textSeen"]).join("");
+        };
+
+        const fit = (board) => {
+            const row = board.querySelector("[data-media-row]");
+            const move = board.querySelector(".media-plank__move");
+            if (move) move.hidden = row.scrollWidth <= row.clientWidth + 1;
+        };
+        // Ein Brett hat bis zu hundert Ruecken: Nur einer liegt auf der Tabulator-Reihe, die uebrigen erreicht man mit den Pfeilen
+        const initBoard = (board) => {
+            const links = board.querySelectorAll("[data-media-row] a");
+            links.forEach((link, n) => {
+                link.tabIndex = n ? -1 : 0;
+                if (link.matches(".media-spine")) {
+                    link.setAttribute("aria-expanded", "false");
+                    paintSpine(link);
+                }
+            });
+            fit(board);
+        };
+        const boards = () => shelf.querySelectorAll(".media-board");
+        boards().forEach(initBoard);
+        window.addEventListener("resize", () => boards().forEach(fit));
+        listeners.push((key) => shelf.querySelectorAll(".media-spine").forEach((spine) => (!key || spine.dataset.media === key) && paintSpine(spine)));
+
+        const close = (focus) => {
+            if (!cover) return;
+            cover.remove();
+            opened.setAttribute("aria-expanded", "false");
+            if (focus) opened.focus();
+            cover = opened = null;
+        };
+
+        const fill = (item) => {
+            const set = (name, value) => cover.querySelectorAll(`[data-fill="${name}"]`).forEach((el) => {
+                el.textContent = value;
+                const line = el.closest("li") || (el.matches("p") ? el : null);
+                if (line) line.hidden = !value;
+            });
+            set("title", item.t);
+            set("series", item.r);
+            set("prime", item.m ? item.m + "′" : "");
+            set("length", item.a);
+            set("source", item.o);
+            const until = cover.querySelector('[data-fill="until"]').closest("li");
+            set("until", item.e ? until.dataset.label.replace("%s", longDate(item.e)) : "");
+            set("text", item.d);
+            const dial = cover.querySelector(".media-dial");
+            dial.replaceChildren();
+            for (let rest = Math.min(item.m, 180); rest > 0; rest -= 60) {
+                const part = make("i");
+                part.style.setProperty("--m", Math.min(rest, 60));
+                dial.append(part);
+            }
+        };
+
+        const open = (spine) => {
+            const same = opened === spine;
+            close(same);
+            if (same) return;
+            opened = spine;
+            spine.setAttribute("aria-expanded", "true");
+            cover = template.content.firstElementChild.cloneNode(true);
+            const own = cover;
+            const ink = /media-ink-\d+/.exec(spine.className);
+            cover.querySelector(".media-front").classList.add(ink ? ink[0] : "media-ink-0");
+            cover.querySelector('[data-fill="url"]').href = spine.href;
+            const box = cover.querySelector("[data-media-marks]");
+            box.dataset.mediaMarks = spine.dataset.media;
+            paintMarks(box);
+            // Titel und Laufzeit stehen schon am Ruecken, der Rest kommt gleich dazu
+            const minutes = parseInt(spine.querySelector(".media-spine__min").textContent.replace(/\D/g, ""), 10) || 0;
+            fill({ t: spine.querySelector(".media-spine__title").textContent, r: "", m: minutes, a: "", o: "", e: "", d: "" });
+            spine.closest(".media-board").append(cover);
+            const title = cover.querySelector(".media-cover__title");
+            title.focus({ preventScroll: true });
+            cover.scrollIntoView({ block: "nearest", behavior: glide() });
+            items(source).then((list) => {
+                const item = list.find((one) => one.k === spine.dataset.media);
+                if (item && cover === own) fill(item);
+            });
+        };
+
+        // Wer ueber das Regal faehrt, wird gleich etwas herausziehen
+        shelf.addEventListener("pointerover", () => items(source), { once: true });
+
+        shelf.addEventListener("click", (event) => {
+            const spine = event.target.closest(".media-spine");
+            if (spine && !event.defaultPrevented && event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) {
+                event.preventDefault();
+                open(spine);
+                return;
+            }
+            if (event.target.closest("[data-media-close]")) close(true);
+            const move = event.target.closest("[data-media-move]");
+            if (move) {
+                const row = move.closest(".media-board").querySelector("[data-media-row]");
+                row.scrollBy({ left: Number(move.dataset.mediaMove) * row.clientWidth * 0.8, behavior: glide() });
+            }
+        });
+
+        shelf.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && cover) {
+                close(true);
+                return;
+            }
+            const link = event.target.closest("[data-media-row] a");
+            if (!link || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+            const links = [...link.closest("[data-media-row]").querySelectorAll("a")];
+            const at = links.indexOf(link);
+            const next = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: links.length - 1 }[event.key];
+            if (!links[next]) return;
+            event.preventDefault();
+            link.tabIndex = -1;
+            links[next].tabIndex = 0;
+            links[next].focus();
+        });
+
+        // Die uebrigen Bretter, ohne neu zu laden; klappt das nicht, fuehrt der Link dorthin
+        const all = doc.querySelector("[data-media-all]");
+        if (all) {
+            all.addEventListener("click", (event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                event.preventDefault();
+                all.setAttribute("aria-busy", "true");
+                fetch(all.href, { credentials: "same-origin" })
+                    .then((response) => (response.ok ? response.text() : Promise.reject(new Error(String(response.status)))))
+                    .then((html) => {
+                        const page = new DOMParser().parseFromString(html, "text/html");
+                        const more = [...page.querySelectorAll("[data-media-shelf] .media-board")].slice(boards().length);
+                        if (!more.length) throw new Error("leer");
+                        more.forEach((board) => {
+                            shelf.append(doc.adoptNode(board));
+                            initBoard(board);
+                        });
+                        all.closest("p").remove();
+                        // Zurueck von einem Video: Alle Bretter sind wieder da
+                        window.history.replaceState(null, "", all.href);
+                        more[0].querySelector("[data-media-row] a").focus({ preventScroll: true });
+                    })
+                    .catch(() => {
+                        window.location.href = all.href;
+                    });
+            });
+        }
+    }
+
+    /* ------------------------------------------------------------------
+     * 5. Abendprogramm
+     * ---------------------------------------------------------------- */
+    function initEvening(box) {
+        const days = box.querySelector("[data-media-days]");
+        const from = box.querySelector("#media-from");
+        const skip = box.dataset.skip.split(" ").filter(Boolean);
+        const pressed = (name) => [...box.querySelectorAll(`[data-media-${name}][aria-pressed="true"]`)].map((button) => button.dataset[name === "span" ? "mediaSpan" : "mediaTopic"]);
+        let list = [];
+        let mix = 0;
+        let today = [];
+
+        const pool = () => {
+            const topics = pressed("topic");
+            return list.filter((item) => item.m >= 8 && !item.y && !skip.includes(item.g) && (!topics.length || topics.includes(item.g))
+                && !marks.seen[item.k] && (!box.dataset.blog || item.k.startsWith(box.dataset.blog + ":")));
+        };
+
+        const slot = (item, at, n, first) => {
+            const row = make("li", "media-slot");
+            row.style.setProperty("--ht", Math.max(first ? 96 : 70, Math.round(item.m * 3.1)) + "px");
+            row.append(make("time", "", mediaTools.clock(at)));
+            const card = make("div", "media-slot__card media-ink-" + item.c);
+            const title = make("h3");
+            const link = make("a", "", item.t);
+            link.href = item.u;
+            title.append(link);
+            card.append(title, make("p", "", [item.s, item.o, item.a].filter(Boolean).join(" · ")));
+            if (first) {
+                if (item.d && item.m > 34) card.append(make("p", "media-slot__text", item.d));
+                const swap = make("button", "media-slot__swap");
+                swap.type = "button";
+                swap.dataset.mediaSwap = String(n);
+                const icon = make("span", "material-icons", "swap_horiz");
+                icon.setAttribute("aria-hidden", "true");
+                swap.append(icon, box.dataset.textSwap, make("span", "screen-reader-text", ": " + item.t));
+                card.append(swap);
+            }
+            row.append(card);
+            return row;
+        };
+
+        const draw = (keep) => {
+            const span = Number(pressed("span")[0]) || 120;
+            const start = mediaTools.minutes(from.value || "20:15");
+            const choice = pool();
+            const now = new Date();
+            const plans = [0, 1, 2].map((n) => {
+                const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + n);
+                return { date, program: !n && keep ? today : mediaTools.plan(mediaTools.daySeed(date) + mix * 7919 + span, choice, span) };
+            });
+            today = plans[0].program;
+            days.replaceChildren(...plans.map(({ date, program }, n) => {
+                const day = make("section", "media-day");
+                const name = date.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
+                day.append(make("h2", "media-day__title", n ? name : box.dataset.textToday.replace("%s", name)));
+                if (!program.length) {
+                    day.append(make("p", "media-day__end", box.dataset.textNone));
+                    return day;
+                }
+                let at = start;
+                const slots = make("ol", "media-slots");
+                program.forEach((item, i) => {
+                    slots.append(slot(item, at, i, !n));
+                    at += item.m;
+                });
+                day.append(slots, make("p", "media-day__end", box.dataset.textEnd.replace("%s", mediaTools.clock(at))));
+                return day;
+            }));
+        };
+
+        box.addEventListener("click", (event) => {
+            const button = event.target.closest("button");
+            if (!button) return;
+            if (button.dataset.mediaSpan) {
+                box.querySelectorAll("[data-media-span]").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+            } else if (button.dataset.mediaTopic) {
+                button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+            } else if ("mediaMix" in button.dataset) {
+                mix++;
+            } else if (button.dataset.mediaSwap) {
+                const n = Number(button.dataset.mediaSwap);
+                const other = mediaTools.replacement(pool(), today, today[n], Math.random);
+                if (!other) return;
+                today = today.map((item, i) => (i === n ? other : item));
+                draw(true);
+                days.querySelector(`[data-media-swap="${n}"]`).focus({ preventScroll: true });
+                return;
+            }
+            draw(false);
+        });
+        from.addEventListener("change", () => from.value && draw(true));
+        items(box.dataset.source).then((all) => {
+            list = all;
+            draw(false);
+        });
+    }
+
+    /* ------------------------------------------------------------------
+     * 6. Katalog
+     * ---------------------------------------------------------------- */
+    const STEP = 40;
+    function initCatalog(form) {
+        const list = form.querySelector("[data-media-list]");
+        const find = form.querySelector("[data-media-find]");
+        const next = form.querySelector("[data-media-next]");
+        const none = form.querySelector("[data-media-none]");
+        const count = form.querySelector("[data-media-count]");
+        const select = (name) => form.querySelector(`[data-media-select="${name}"]`);
+        const check = (name) => form.querySelector(`[data-media-check="${name}"]`);
+        const buttons = [...form.querySelectorAll("[data-media-bin]")];
+        const bins = buttons.map((button) => ({ from: Number(button.dataset.from), to: Number(button.dataset.to) }));
+        const rows = [...list.children].map((el, n) => ({
+            el,
+            n,
+            key: el.dataset.media,
+            topics: el.dataset.topic.split(" "),
+            source: el.dataset.source,
+            minutes: Number(el.dataset.minutes),
+            until: el.dataset.until || "",
+            gone: el.classList.contains("is-gone"),
+            text: mediaTools.plain(el.querySelector("div").textContent),
+        }));
+        // Die Seite eines Themas traegt seinen Namen: Ein anderes Thema ist dort eine andere Seite
+        const fixedTopic = select("topic").value;
+        const template = doc.querySelector("template[data-media-line-marks]");
+        let order = "new";
+        let limit = STEP;
+
+        // Merken und Gesehen: erst, wenn eine Zeile zu sehen ist - bei tausend Videos waeren es sonst tausende Knoepfe
+        const addMarks = (row) => {
+            if (row.marked || row.gone) return;
+            row.marked = true;
+            const box = template.content.firstElementChild.cloneNode(true);
+            box.dataset.mediaMarks = row.key;
+            const title = row.el.querySelector("a").textContent;
+            box.querySelectorAll("button").forEach((button) => button.setAttribute("aria-label", button.getAttribute("aria-label") + ": " + title));
+            paintMarks(box);
+            row.el.append(box);
+        };
+
+        // Wahl in der Adresse: Zurueck von einem Video, neu laden und weitergeben behalten sie
+        const PARAMS = { q: () => find.value.trim(), len: () => chosen().join("-"), from: () => select("source").value, sort: () => (order === "new" ? "" : order), keep: () => (check("keep").checked ? "1" : ""), seen: () => (check("seen").checked ? "1" : "") };
+        const chosen = () => buttons.flatMap((button, n) => (button.getAttribute("aria-pressed") === "true" ? [n] : []));
+        const address = () => {
+            const url = new URL(window.location.href);
+            const put = (name, value) => (value ? url.searchParams.set(name, value) : url.searchParams.delete(name));
+            Object.entries(PARAMS).forEach(([name, read]) => put(name, read()));
+            put(select("topic").name, select("topic").value);
+            return url;
+        };
+        const restore = () => {
+            const params = new URLSearchParams(window.location.search);
+            find.value = params.get("q") || "";
+            (params.get("len") || "").split("-").filter(Boolean).forEach((n) => buttons[n] && buttons[n].setAttribute("aria-pressed", "true"));
+            select("source").value = params.get("from") || "";
+            if (select("source").selectedIndex < 0) select("source").value = "";
+            order = mediaTools.ORDER[params.get("sort")] ? params.get("sort") : "new";
+            select("sort").value = order;
+            check("keep").checked = params.get("keep") === "1";
+            check("seen").checked = params.get("seen") === "1";
+        };
+
+        let sorted = "new";
+        const draw = () => {
+            const state = { topic: select("topic").value, source: select("source").value, words: mediaTools.words(find.value), keep: check("keep").checked, seen: check("seen").checked, bins: chosen() };
+            const result = mediaTools.filter(rows, state, bins, marks);
+            const top = Math.max(1, ...result.counts);
+            buttons.forEach((button, n) => {
+                button.querySelector("i").style.setProperty("--p", (result.counts[n] / top) * 100 + "%");
+                button.title = label(result.counts[n]);
+            });
+            const shown = result.rows.slice().sort(mediaTools.ORDER[order]);
+            if (sorted !== order) {
+                sorted = order;
+                list.append(...rows.slice().sort(mediaTools.ORDER[order]).map((row) => row.el));
+            }
+            const visible = new Set(shown.slice(0, limit));
+            rows.forEach((row) => {
+                row.el.hidden = !visible.has(row);
+            });
+            visible.forEach(addMarks);
+            list.dataset.ready = "";
+            count.textContent = label(shown.length);
+            none.hidden = shown.length > 0;
+            next.hidden = shown.length <= limit;
+        };
+        const label = (n) => (n === 1 ? count.dataset.one : count.dataset.many).replace("%s", n.toLocaleString(locale));
+        const change = () => {
+            limit = STEP;
+            draw();
+            window.history.replaceState(null, "", address());
+        };
+
+        // Kurztext und Suchbegriffe kennt erst die Liste; bis sie da ist, sucht das Feld in dem, was in der Zeile steht
+        const widen = () => items(form.dataset.source).then((all) => {
+            const texts = new Map(all.map((item) => [item.k, mediaTools.plain(item.d + " " + item.w)]));
+            rows.forEach((row) => {
+                row.text += " " + (texts.get(row.key) || "");
+            });
+            if (find.value) draw();
+        });
+        find.addEventListener("focus", widen, { once: true });
+
+        let wait = 0;
+        find.addEventListener("input", () => {
+            window.clearTimeout(wait);
+            wait = window.setTimeout(change, 120);
+        });
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            change();
+        });
+        form.addEventListener("change", (event) => {
+            if (event.target === find) return;
+            if (event.target === select("topic") && fixedTopic) {
+                const url = address();
+                window.location.href = url.href;
+                return;
+            }
+            order = select("sort").value;
+            change();
+        });
+        form.addEventListener("click", (event) => {
+            const bin = event.target.closest("[data-media-bin]");
+            if (bin) {
+                bin.setAttribute("aria-pressed", String(bin.getAttribute("aria-pressed") !== "true"));
+                change();
+                return;
+            }
+            if (event.target.closest("[data-media-next]")) {
+                const first = rows.filter((row) => !row.el.hidden).length;
+                limit += STEP;
+                draw();
+                // Weiter mit dem ersten neuen Video, nicht am Ende der Seite
+                const links = [...list.children].filter((el) => !el.hidden);
+                if (links[first]) links[first].querySelector("a").focus({ preventScroll: true });
+                return;
+            }
+            const lost = event.target.closest("[data-media-lost]");
+            if (lost) {
+                // Die Wahl geht mit: Der Link kennt nur das Thema
+                const url = address();
+                const on = new URL(lost.href).searchParams.has("gone");
+                if (on) url.searchParams.set("gone", "1");
+                else url.searchParams.delete("gone");
+                lost.href = url.href;
+            }
+        });
+        listeners.push(() => (check("keep").checked || check("seen").checked) && draw());
+
+        restore();
+        draw();
+        if (find.value) widen();
+    }
+
+    /* ------------------------------------------------------------------
+     * 7. Aufnahmen
+     * ---------------------------------------------------------------- */
+    const playing = new Map();
+    const stop = (pad) => {
+        const audio = playing.get(pad);
+        if (!audio) return;
+        playing.delete(pad);
+        audio.pause();
+        pad.querySelector(".media-pad__play").setAttribute("aria-pressed", "false");
+        const done = pad.querySelector(".media-wave__done");
+        if (done) done.remove();
+        quiet();
+    };
+    const quiet = () => doc.querySelectorAll("[data-media-quiet]").forEach((button) => {
+        button.disabled = !playing.size;
+    });
+    const tick = () => {
+        playing.forEach((audio, pad) => {
+            const done = pad.querySelector(".media-wave__done");
+            if (done && audio.duration) done.style.setProperty("--p", (audio.currentTime / audio.duration) * 100 + "%");
+        });
+        if (playing.size) window.requestAnimationFrame(tick);
+    };
+    const play = (pad) => {
+        const audio = new Audio(pad.dataset.mediaPad);
+        const idle = !playing.size;
+        playing.set(pad, audio);
+        audio.addEventListener("ended", () => stop(pad));
+        audio.addEventListener("error", () => stop(pad));
+        const path = pad.querySelector(".media-wave path").cloneNode();
+        path.classList.add("media-wave__done");
+        pad.querySelector(".media-wave").append(path);
+        pad.querySelector(".media-pad__play").setAttribute("aria-pressed", "true");
+        quiet();
+        audio.play().catch(() => stop(pad));
+        if (idle) window.requestAnimationFrame(tick);
+    };
+
+    /* ------------------------------------------------------------------
+     * Start
+     * ---------------------------------------------------------------- */
+    doc.addEventListener("click", (event) => {
+        const mark = event.target.closest("[data-media-mark]");
+        if (mark) {
+            const key = mark.closest("[data-media-marks]").dataset.mediaMarks;
+            // frisch gelesen: In einem anderen Tab kann sich etwas geaendert haben
+            marks = mediaTools.toggle(load(), mark.dataset.mediaMark, key);
+            save();
+            paint(key);
+            return;
+        }
+        const button = event.target.closest(".media-pad__play");
+        if (button) {
+            const pad = button.closest("[data-media-pad]");
+            if (playing.has(pad)) stop(pad);
+            else play(pad);
+            return;
+        }
+        if (event.target.closest("[data-media-quiet]")) [...playing.keys()].forEach(stop);
+    });
+    window.addEventListener("storage", (event) => {
+        if (event.key === STORE) {
+            marks = load();
+            paint();
+        }
+    });
+
+    doc.querySelectorAll("[data-media-shelf]").forEach(initShelf);
+    doc.querySelectorAll("[data-media-evening]").forEach(initEvening);
+    doc.querySelectorAll("[data-media-catalog]").forEach(initCatalog);
+    paint();
+})();

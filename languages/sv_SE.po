@@ -2226,3 +2226,297 @@ msgstr "Arbetsbänk"
 #: template-parts/guide/single.php:38
 msgid "Checklist to print"
 msgstr "Checklista att skriva ut"
+
+#: functions/theme/media.php:54
+msgid "Media library"
+msgstr "Mediatek"
+
+#: functions/theme/media.php:60
+msgid "Similar videos"
+msgstr "Liknande videor"
+
+#: functions/theme/media.php:73
+msgid "Sounds"
+msgstr "Ljud"
+
+#: functions/theme/media.php:106
+msgid "Shelf"
+msgstr "Hylla"
+
+#: functions/theme/media.php:107
+msgid "Tonight"
+msgstr "Ikväll"
+
+#: functions/theme/media.php:108
+msgid "Catalog"
+msgstr "Katalog"
+
+#. translators: %s: date on which a video is taken offline
+#: functions/theme/media.php:165
+#, php-format
+msgid "Available until %s"
+msgstr "Tillgänglig till %s"
+
+#: functions/theme/media.php:223
+msgid "Other"
+msgstr "Övrigt"
+
+#. translators: %s: number of videos
+#: functions/theme/media.php:261
+#, php-format
+msgid "%s video"
+msgid_plural "%s videos"
+msgstr[0] "%s video"
+msgstr[1] "%s videor"
+
+#. translators: %s: number of hours
+#: functions/theme/media.php:264
+#, php-format
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s timme"
+msgstr[1] "%s timmar"
+
+#: template-parts/media/archive.php:31
+msgid "All topics"
+msgstr "Alla ämnen"
+
+#: template-parts/media/catalog.php:37
+msgid "Title, channel or keyword"
+msgstr "Titel, kanal eller sökord"
+
+#: template-parts/media/catalog.php:39
+msgid "Running time in minutes"
+msgstr "Speltid i minuter"
+
+#. translators: 1: number of minutes, 2: number of minutes
+#: template-parts/media/catalog.php:45
+#, php-format
+msgid "%1$s to %2$s minutes"
+msgstr "%1$s till %2$s minuter"
+
+#. translators: %s: number of minutes
+#: template-parts/media/catalog.php:47
+#, php-format
+msgid "%s minutes and more"
+msgstr "%s minuter och mer"
+
+#: template-parts/media/catalog.php:49
+msgid "Topic"
+msgstr "Ämne"
+
+#: template-parts/media/catalog.php:54
+msgid "Channel or series"
+msgstr "Kanal eller serie"
+
+#: template-parts/media/catalog.php:56
+msgid "All channels"
+msgstr "Alla kanaler"
+
+#: template-parts/media/catalog.php:60
+msgid "Only saved ones"
+msgstr "Endast sparade"
+
+#: template-parts/media/catalog.php:61
+msgid "Hide watched ones"
+msgstr "Dölj sedda"
+
+#: template-parts/media/catalog.php:67
+msgid "Hide videos that no longer exist"
+msgstr "Dölj videor som inte finns kvar"
+
+#. translators: %s: number of videos
+#: template-parts/media/catalog.php:67
+#, php-format
+msgid "Also show the %s videos that no longer exist"
+msgstr "Visa även de %s videor som inte finns kvar"
+
+#: template-parts/media/catalog.php:77
+msgid "Order"
+msgstr "Ordning"
+
+#: template-parts/media/catalog.php:78
+msgid "Newest first"
+msgstr "Nyaste först"
+
+#: template-parts/media/catalog.php:79
+msgid "Shortest first"
+msgstr "Kortaste först"
+
+#: template-parts/media/catalog.php:80
+msgid "Longest first"
+msgstr "Längsta först"
+
+#: template-parts/media/catalog.php:81
+msgid "Gone soon first"
+msgstr "Snart borta först"
+
+#: template-parts/media/catalog.php:89
+msgid "There is no video for this. Remove a filter or search for another word."
+msgstr "Det finns ingen video för detta. Ta bort ett filter eller sök på ett annat ord."
+
+#: template-parts/media/catalog.php:90
+msgid "Show more"
+msgstr "Visa fler"
+
+#: template-parts/media/cover.php:26
+msgid "Watch"
+msgstr "Titta"
+
+#: template-parts/media/cover.php:29
+msgid "Back to the shelf"
+msgstr "Tillbaka till hyllan"
+
+#: template-parts/media/evening.php:21
+msgid "1 hour"
+msgstr "1 timme"
+
+#: template-parts/media/evening.php:21
+msgid "1½ hours"
+msgstr "1½ timme"
+
+#: template-parts/media/evening.php:21
+msgid "2 hours"
+msgstr "2 timmar"
+
+#: template-parts/media/evening.php:21
+msgid "3 hours"
+msgstr "3 timmar"
+
+#. translators: %s: date, e.g. "Saturday, 19 December"
+#: template-parts/media/evening.php:24
+#, php-format
+msgid "Today, %s"
+msgstr "I dag, %s"
+
+#. translators: %s: time of day, e.g. "22:15"
+#: template-parts/media/evening.php:26
+#, php-format
+msgid "Ends at %s"
+msgstr "Slutar kl. %s"
+
+#: template-parts/media/evening.php:27
+msgid "No video on these topics fits into this time."
+msgstr "Ingen video om dessa ämnen ryms inom tiden."
+
+#: template-parts/media/evening.php:28
+msgid "Swap"
+msgstr "Byt ut"
+
+#. translators: %s: link to the catalog
+#: template-parts/media/evening.php:34
+#, php-format
+msgid "The programme is put together in the browser and needs JavaScript. All videos are in the %s."
+msgstr "Programmet sätts ihop i webbläsaren och kräver JavaScript. Alla videor finns i: %s."
+
+#: template-parts/media/evening.php:42
+msgid "Start"
+msgstr "Start"
+
+#: template-parts/media/evening.php:43
+msgid "Time at hand"
+msgstr "Tid att tillgå"
+
+#: template-parts/media/evening.php:45
+msgid "Shuffle"
+msgstr "Blanda om"
+
+#: template-parts/media/evening.php:46
+msgid "Topics"
+msgstr "Ämnen"
+
+#: template-parts/media/hit.php:27
+msgid "No longer available"
+msgstr "Inte längre tillgänglig"
+
+#: template-parts/media/marks.php:18
+msgid "Save for later"
+msgstr "Spara till senare"
+
+#: template-parts/media/marks.php:19
+msgid "Mark as watched"
+msgstr "Markera som sedd"
+
+#. translators: %s: title of a recording
+#: template-parts/media/pad.php:28
+#, php-format
+msgid "Page of “%s”"
+msgstr "Sidan för ”%s”"
+
+#: template-parts/media/shelf.php:21
+msgid "saved"
+msgstr "sparad"
+
+#: template-parts/media/shelf.php:21
+msgid "watched"
+msgstr "sedd"
+
+#: template-parts/media/shelf.php:29
+msgid "Scroll back"
+msgstr "Bläddra bakåt"
+
+#: template-parts/media/shelf.php:30
+msgid "Scroll on"
+msgstr "Bläddra framåt"
+
+#. translators: %s: number of videos, in large type
+#: template-parts/media/shelf.php:40
+#, php-format
+msgid "%s video no longer exists. See which"
+msgid_plural "%s videos no longer exist. See which"
+msgstr[0] "%s video finns inte kvar. Se vilken"
+msgstr[1] "%s videor finns inte kvar. Se vilka"
+
+#. translators: %s: number of topics
+#: template-parts/media/shelf.php:49
+#, php-format
+msgid "Show all %s topics"
+msgstr "Visa alla %s ämnen"
+
+#: template-parts/media/single.php:38
+msgid "Running time"
+msgstr "Speltid"
+
+#: template-parts/media/single.php:39
+msgid "Formerly at"
+msgstr "Tidigare hos"
+
+#: template-parts/media/single.php:44
+msgid "Presented on"
+msgstr "Presenterad den"
+
+#: template-parts/media/single.php:46
+msgid "Available until"
+msgstr "Tillgänglig till"
+
+#. translators: %s: name of a broadcaster
+#: template-parts/media/single.php:56
+#, php-format
+msgid "(Text: %s)"
+msgstr "(Text: %s)"
+
+#: template-parts/media/single.php:74
+msgid "For later"
+msgstr "Till senare"
+
+#: template-parts/media/single.php:76
+msgid "Stays in this browser and is not transmitted."
+msgstr "Stannar i den här webbläsaren och överförs inte."
+
+#: template-parts/media/single.php:85
+msgid "Watch instead"
+msgstr "Titta på detta i stället"
+
+#: template-parts/media/single.php:85
+msgid "Goes well with this"
+msgstr "Passar till detta"
+
+#. translators: %s: name of a topic, e.g. "History"
+#: template-parts/media/single.php:97
+#, php-format
+msgid "All on %s"
+msgstr "Allt om %s"
+
+#: template-parts/media/sounds.php:18
+msgid "Stop all"
+msgstr "Stoppa alla"

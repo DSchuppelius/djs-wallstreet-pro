@@ -58,7 +58,7 @@ $intro   = $area ? "" : $pages->intro(); ?>
                     <?php if ($entry["text"] !== "") { ?><p class="guide-card__text"><?php echo esc_html((string) $entry["text"]); ?></p><?php } ?>
                     <div class="guide-card__foot">
                         <?php echo djs_guide_dots((int) $entry["steps"]); // festes Markup ?>
-                        <p><?php echo esc_html(implode(" · ", array_filter([djs_guide_counts((int) $entry["steps"], (int) $entry["tools"]), djs_guide_duration((int) $entry["duration"])]))); ?></p>
+                        <p><?php echo esc_html(implode(" · ", array_filter([djs_guide_counts((int) $entry["steps"], (int) $entry["tools"]), djs_catalog_duration((int) $entry["duration"])]))); ?></p>
                         <p><?php echo esc_html(implode(" · ", array_filter([$host, djs_catalog_date((string) $entry["checked"])]))); ?></p>
                     </div>
                 </li>
