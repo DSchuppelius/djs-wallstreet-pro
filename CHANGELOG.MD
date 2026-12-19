@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.66.1:
+
+1. "Fehler & Loesungen", Ansicht "Suchfeld": Die Karten der Systeme nutzen die ganze Breite. Mit wenigen Systemen, darunter einem mit vielen Eintraegen, blieb rechts ein Drittel leer (live an drei Websites, 376 px): Der Spaltensatz des Browsers fuellt nur so viele Spalten, wie die hoechste Karte erzwingt, WebKit liess in solchen Faellen alles in einer. Die Verteilung rechnet jetzt das Theme (djs_solution_columns: Reihenfolge bleibt, hoechste Spalte so niedrig wie moeglich, keine leer), angeordnet wird mit Grid nach der Breite des Platzes. Ein oder zwei Systeme teilen sich die ganze Breite
+2. tests/solutions.test.php rechnet 200 Verteilungen nach
+
 #### Version 3.66.0:
 
 1. Neuer Bereich "Mediathek" (Inhaltstyp aus DJS-Wallstreet-Pro Post-Types 1.30.0): vorgestellte Videos und Tonaufnahmen, auf Wunsch ueber alle Seiten eines Netzwerks. Das Theme gestaltet Uebersicht und Eintrag (functions/theme/media.php, template-parts/media/, media.css und media.js nur dort geladen); ohne das Plugin oder mit einer aelteren Version bleibt alles, wie es ist

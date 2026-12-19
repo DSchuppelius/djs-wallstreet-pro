@@ -14,6 +14,7 @@
  *   - Befehle: Rahmen mit Knopf um jeden <pre>, vorhandene Knoepfe bleiben
  *   - Uebersicht: Ansicht aus Adresse und Einstellung, Eintraege eines Systems samt Unterbegriff,
  *     Canonical ohne Ansicht, Adressen
+ *   - Karten der Uebersicht auf drei Spalten verteilt, keine bleibt leer
  *   - Daten des Suchfelds: kurze Schluessel, kein Wert beendet das <script>
  */
 
@@ -235,6 +236,27 @@ check("System: Unterbegriff", $ids("outlook"), [2]);
 check("System: ohne System", $ids("sonstige"), [3]);
 check("System: unbekannt, ohne Angabe", [$ids("mac"), $ids("")], [[], [1, 2, 3]]);
 check("Symbol: Unterbegriff, oberste Ebene, Standard", array_map([djs_solution_pages(), "icon"], $catalog), ["laptop", "laptop", "report_problem"]);
+
+// Spalten der Uebersicht
+check("Spalten: bis zu drei Karten, je eine", array_map("djs_solution_columns", [[], [5], [5, 9], ["linux" => 5, "esxi" => 4, "windows" => 11]]), [[], [1], [1, 1], [1, 1, 1]]);
+check("Spalten: gleich hohe Karten", djs_solution_columns([3, 3, 3, 3, 3, 3]), [2, 2, 2]);
+check("Spalten: die hohe Karte steht allein", djs_solution_columns([3, 3, 11, 3]), [2, 1, 1]);
+check("Spalten: Hoehen", djs_solution_column_heights([3, 4, 11, 3], [2, 1, 1]), [7, 11, 3]);
+$wrong = 0;
+mt_srand(7);
+for ($round = 0; $round < 200; $round++) {
+    $heights = array_map(static fn(): int => mt_rand(3, 11), range(1, mt_rand(4, 14)));
+    $count   = count($heights);
+    $lowest  = PHP_INT_MAX;
+    for ($a = 1; $a < $count - 1; $a++) {
+        for ($b = $a + 1; $b < $count; $b++) {
+            $lowest = min($lowest, max(array_sum(array_slice($heights, 0, $a)), array_sum(array_slice($heights, $a, $b - $a)), array_sum(array_slice($heights, $b))));
+        }
+    }
+    $sizes  = djs_solution_columns($heights);
+    $wrong += (int) !(count($sizes) === 3 && min($sizes) > 0 && array_sum($sizes) === $count && max(djs_solution_column_heights($heights, $sizes)) === $lowest);
+}
+check("Spalten: 200 Verteilungen, keine Spalte leer, keine Verteilung niedriger", $wrong, 0);
 
 $query = ["view" => "log", "system" => "outlook"];
 check("System aus der Adresse", djs_solution_pages()->area(), ["slug" => "outlook", "name" => "Outlook", "icon" => "laptop"]);
