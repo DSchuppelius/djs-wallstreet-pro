@@ -7,16 +7,16 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Fuss der Uebersicht: auf einer Seite, die nur ihre eigenen Eintraege zeigt, der Weg zur gemeinsamen
- * Uebersicht der Hauptseite (djs_solutions_hub).
+ * Fuss einer Uebersicht: auf einer Seite, die nur ihre eigenen Eintraege zeigt, der Weg zur gemeinsamen
+ * Uebersicht der Hauptseite. $args: hub (["url", "title"] oder leer).
  */
 defined("ABSPATH") || exit;
 
-$hub = djs_solutions_hub();
+$hub = (array) ($args["hub"] ?? []);
 if (!$hub) {
     return;
 } ?>
-<p class="solution-foot"><?php
+<p class="catalog-foot"><?php
     /* translators: %s: link to the shared overview of all sites, with the name of that site's address */
     printf(
         esc_html__("The entries of all websites are collected at %s.", "djs-wallstreet-pro"),

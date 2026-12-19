@@ -348,9 +348,10 @@ function djs_menu_trail($items) {
         }
     }
 
-    // Ein Eintrag aus Fehler & Loesungen gehoert zu deren Uebersicht (WordPress markiert sie nur im Archiv selbst)
-    if ((djs_is_solution_single() || djs_is_solution_overview()) && !array_filter($items, $marked)) {
-        $urls = array_map('untrailingslashit', array_unique([djs_solution_archive_url(), djs_solution_box()['url']]));
+    // Eintrag aus Fehler & Loesungen, Ratgeber: gehoert zur Uebersicht (WordPress markiert sie nur im Archiv selbst)
+    $catalog = djs_catalog_single() ?? djs_catalog_overview();
+    if ($catalog && !array_filter($items, $marked)) {
+        $urls = array_map('untrailingslashit', $catalog->urls());
         foreach ($items as $item) {
             if (in_array(untrailingslashit((string) ($item->url ?? '')), $urls, true)) {
                 $item->classes = array_merge((array) ($item->classes ?? []), ['current-menu-parent']);

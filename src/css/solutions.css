@@ -11,6 +11,8 @@
  * Die Karten der Systeme sind die Bereichskarten der Toolbox (.tool-area-card--hub, sections.css) und
  * tragen deren Akzentstil. Farben kommen nur aus Tokens (tokens.css).
  */
+@import "./catalog.css";
+
 @layer solutions {
     /* ---------------------------------------------------------------- */
     /*  Gemeinsam: Fehlercode, Meldung, Felder zur Wahl                 */
@@ -19,7 +21,7 @@
     .solution-message,
     .solution-ask textarea,
     .solution-log__row code,
-    .solution-facts code {
+    .catalog-facts code {
         font-family: var(--font-mono);
     }
 
@@ -49,75 +51,6 @@
         line-height: 1.5;
         overflow-wrap: anywhere;
         hyphens: none;
-    }
-
-    /* Wahl von Ansicht und System: wie die Reiter der Toolbox-Uebersicht (.tool-hub__tab) */
-    .solution-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        min-height: 2.75rem;
-        padding: 0.5rem 0.9rem;
-        border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
-        border-radius: 0.6rem;
-        background: var(--tool-tab-idle);
-        color: inherit;
-        font-size: 0.9375rem;
-        font-weight: 600;
-        line-height: 1.2;
-        text-decoration: none;
-        transition: border-color 0.3s ease;
-    }
-
-    .solution-chip:hover {
-        border-color: var(--color-primary);
-        color: inherit;
-    }
-
-    .solution-chip[aria-current="true"] {
-        border-color: var(--color-primary);
-        background: var(--tool-tab-open);
-        box-shadow: inset 0 0 0 1px var(--color-primary);
-    }
-
-    .solution-chip:focus-visible {
-        outline: 2px solid var(--color-primary);
-        outline-offset: 2px;
-    }
-
-    .solution-chip .material-icons {
-        font-size: 1.25rem;
-    }
-
-    /* ---------------------------------------------------------------- */
-    /*  Kopf der Uebersicht                                             */
-    /* ---------------------------------------------------------------- */
-    .solution-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem 1.5rem;
-    }
-
-    .solution-head__intro,
-    .solution-head__back {
-        flex: 1 1 20rem;
-        max-width: 72ch;
-        margin: 0;
-    }
-
-    .solution-views,
-    .solution-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-    }
-
-    .solution-foot {
-        margin: 0;
-        font-size: 0.9375rem;
-        text-align: center;
     }
 
     /* ---------------------------------------------------------------- */
@@ -186,128 +119,19 @@
         margin: 1rem 0 0;
     }
 
-    .solution-help-btn.btn-primary {
-        --btn-glyph: "support_agent";
-    }
-
-    .solution-hits__list,
-    .entry-content .solution-hits__list {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    /* Ein Treffer: Symbol, Code, Titel, kurze Loesung, System und Stand. Der Link des Titels reicht
-       ueber die ganze Zeile */
-    .solution-hit {
-        position: relative;
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        gap: 0.25rem 1rem;
-        align-items: center;
-        margin: 0;
-        padding: 0.9rem 1rem 0.8rem;
-        transition: background-color 0.15s ease;
-    }
-
-    .solution-hits__list > .solution-hit {
-        border-top: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
-    }
-
-    .solution-hits__list > .solution-hit:first-child {
-        border-top: 0;
-    }
-
-    .solution-hit:hover {
-        background: var(--tool-group-fill);
-    }
-
-    /* Als Kachel zwischen Beitraegen (Suche) */
-    .solution-hit.surface-card {
-        padding: clamp(1.25rem, 2.5vw, 1.875rem);
-    }
-
-    body:not(.has-frame) .solution-hit.surface-card {
-        padding-inline: 0;
-    }
-
-    .solution-hit__icon {
-        font-size: 1.5rem;
-        opacity: var(--text-muted-share);
-    }
-
-    .solution-hit__go {
-        color: var(--primary-text);
-        font-size: 1.5rem;
-    }
-
-    .solution-hit__body {
-        display: grid;
-        gap: 0.3rem;
-        justify-items: start;
-    }
-
-    .solution-hit__title,
-    .entry-content .solution-hit__title {
-        margin: 0;
-        color: var(--heading-title);
-        font-size: 1.1875rem;
-        font-weight: 600;
-        line-height: 1.3;
-        overflow-wrap: anywhere;
-    }
-
-    .solution-hit__title a {
-        color: inherit;
-        text-decoration: none;
-    }
-
-    .solution-hit__title a::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-    }
-
-    .solution-hit__title a:hover {
-        color: var(--primary-text);
-    }
-
-    .solution-hit__title a:focus-visible {
-        outline: none;
-    }
-
-    .solution-hit:has(.solution-hit__title a:focus-visible) {
-        outline: 2px solid var(--color-primary);
-        outline-offset: -2px;
-        border-radius: var(--radius-panel);
-    }
-
-    .solution-hit__text,
-    .solution-hit__meta,
-    .entry-content :is(.solution-hit__text, .solution-hit__meta) {
-        margin: 0;
-        line-height: 1.45;
-    }
-
-    .solution-hit__meta,
-    .entry-content .solution-hit__meta {
-        font-size: 0.875rem;
-        opacity: var(--text-muted-share);
-    }
-
     /* Der beste Treffer einer Suche */
-    [data-solution-list] > .solution-hit:first-child {
+    [data-solution-list] > .catalog-hit:first-child {
         padding-block: 1.1rem 1rem;
         border-radius: var(--radius-small);
         background: var(--tool-card-face);
         box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-base-content) 12%, transparent);
     }
 
-    [data-solution-list] > .solution-hit:first-child .solution-hit__title {
+    [data-solution-list] > .catalog-hit:first-child .catalog-hit__title {
         font-size: 1.4375rem;
     }
 
-    [data-solution-list] > .solution-hit:first-child + .solution-hit {
+    [data-solution-list] > .catalog-hit:first-child + .catalog-hit {
         border-top-color: transparent;
     }
 
@@ -556,43 +380,6 @@
         border-top: 0;
     }
 
-    /* ---------------------------------------------------------------- */
-    /*  Seite eines Eintrags                                            */
-    /* ---------------------------------------------------------------- */
-    .solution {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: clamp(1rem, 2vw, 1.5rem);
-    }
-
-    /* Wie eine Seitenleiste: Fuellelemente (Customizer) reichen bis zum Ende der laengeren Spalte */
-    .solution__side {
-        display: flex;
-        flex-direction: column;
-        gap: clamp(1rem, 2vw, 1.5rem);
-        min-width: 0;
-    }
-
-    @media (width < 62rem) {
-        .solution__side > .columnfiller {
-            display: none;
-        }
-    }
-
-    .has-frame .page-shell :is(.solution, .solution__side) {
-        gap: 0.625rem;
-    }
-
-    @media (width >= 62rem) {
-        .solution {
-            grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
-        }
-
-        body:not(.has-frame) .solution {
-            column-gap: clamp(1.5rem, 3vw, 2.5rem);
-        }
-    }
-
     .solution__code {
         margin: 0;
     }
@@ -668,101 +455,7 @@
         text-box: trim-both cap alphabetic;
     }
 
-    /* Befehle: ueber dem Block eine Leiste mit dem Knopf "Kopieren". Er liegt neben dem <pre>, nicht
-       darin - sonst wanderte er beim Scrollen langer Zeilen mit. */
-    .solution-code {
-        position: relative;
-    }
-
-    .solution-code > pre {
-        margin: 0;
-    }
-
-    /* zweimal die Klasse: plugins.css setzt den Innenabstand von <pre> ungelayert */
-    .solution-code > .solution-code__copy.btn-primary {
-        position: absolute;
-        inset-block-start: 0.375rem;
-        inset-inline-end: 0.375rem;
-        z-index: 1;
-        min-width: 0;
-        font-size: 0.8125rem;
-    }
-
-    /* Eckdaten, Tools, Hilfe */
-    .solution-box > * {
-        margin: 0;
-    }
-
-    .solution-box > * + * {
-        margin-top: 0.75rem;
-    }
-
-    .solution-box--media.surface-card {
-        padding: 0;
-        overflow: hidden;
-    }
-
-    .solution-box--media img {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-
-    .solution-box__title {
-        color: var(--heading-title);
-        font-size: 1.125rem;
-        font-weight: 600;
-        line-height: 1.3;
-    }
-
-    .solution-box .btn-primary {
-        min-width: 0;
-    }
-
-    .solution-box__list {
-        padding: 0;
-        list-style: none;
-    }
-
-    .solution-box__list li {
-        padding: 0.4rem 0;
-        line-height: 1.4;
-    }
-
-    .solution-facts {
-        display: grid;
-        gap: 0.65rem;
-    }
-
-    @media (40rem <= width < 62rem) {
-        .solution-facts {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-
-    .solution-facts dt {
-        font-size: 0.875rem;
-        line-height: 1.35;
-        opacity: var(--text-muted-share);
-    }
-
-    .solution-facts dd {
-        margin: 0;
-        color: var(--heading-title);
-        font-weight: 600;
-        line-height: 1.4;
-        overflow-wrap: anywhere;
-    }
-
-    .solution-facts code {
-        padding: 0;
-        background: none;
-        font-size: 0.9375rem;
-    }
-
     @media (prefers-reduced-motion: reduce) {
-        .solution-chip,
-        .solution-hit,
         .solution-log__row {
             transition: none;
         }
@@ -770,22 +463,12 @@
 
     /* Druck: nur der Inhalt, die Farbfelder als Rahmen (Farben druckt der Browser meist nicht) */
     @media print {
-        .solution__side {
-            margin-top: 1.5rem;
-        }
-
         .solution-ask,
-        .solution-views,
-        .solution-chips,
         .solution-bar,
-        .solution-log__pane,
-        .solution-code__copy,
-        .solution-hit__go,
-        .solution-help-btn {
+        .solution-log__pane {
             display: none !important;
         }
 
-        .solution,
         :root.js .solution-log {
             display: block;
         }
@@ -804,21 +487,8 @@
     }
 }
 
-/* Customizer "Links unterstreichen": Felder zur Wahl und Zeilen des Protokolls sind wie Buttons
-   ausgenommen, der Titel eines Treffers ist ueberall ein Textlink. Ungelayert wie die Regel in base.css. */
-.a_underlined a:is(.solution-chip, .solution-log__row) {
+/* Customizer "Links unterstreichen": Die Zeilen des Protokolls sind wie Buttons ausgenommen. Ungelayert wie
+   die Regel in base.css. */
+.a_underlined a.solution-log__row {
     text-decoration-line: none;
-}
-
-.a_underlined .solution-hit__title a {
-    text-decoration-line: underline;
-    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
-}
-
-/* Platz fuer den Knopf "Kopieren": nur mit Skript, ohne gibt es ihn nicht. Ungelayert, weil auch die
-   Abstaende von <pre> es sind (plugins.css). */
-@media not print {
-    :root.js .entry-content .solution-code > pre {
-        padding-top: 3.25rem;
-    }
 }

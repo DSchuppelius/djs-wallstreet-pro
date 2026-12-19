@@ -120,8 +120,8 @@ add_filter("jetpack_relatedposts_filter_headline", static function ($headline) {
     $text = __("Similar posts", "djs-wallstreet-pro");
     if (function_exists("djs_is_tool_single") && djs_is_tool_single()) {
         $text = __("Similar tools", "djs-wallstreet-pro");
-    } elseif (function_exists("djs_is_solution_single") && djs_is_solution_single()) {
-        $text = __("Similar entries", "djs-wallstreet-pro");
+    } elseif ($catalog = djs_catalog_single()) {
+        $text = $catalog->similar();
     }
     return '<h2 class="jp-relatedposts-headline"><em>' . esc_html($text) . "</em></h2>";
 });

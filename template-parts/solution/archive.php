@@ -18,11 +18,11 @@ get_template_parts(["template-parts/index/index", "banner"], true);
 
 djs_layout_start(["sidebar" => "none", "class" => "page-full-width solution-overview"]);
 
-$system = djs_solution_system();
+$system = djs_solution_pages()->area();
 $view   = djs_solution_view();
 $args   = [
     "system"  => $system,
-    "entries" => djs_solution_entries($system ? $system["slug"] : ""),
+    "entries" => djs_solution_pages()->entries($system ? $system["slug"] : ""),
     "view"    => $view,
 ];
 
@@ -38,7 +38,7 @@ if (!$args["entries"]) { ?>
 <?php } else {
     get_template_part("template-parts/solution/overview", $view, $args);
     // Strukturierte Daten: alle gezeigten Eintraege (dieselbe Liste wie die der Toolbox)
-    djs_tool_overview_schema($args["entries"], djs_solution_overview_heading(), djs_solution_overview_canonical());
+    djs_tool_overview_schema($args["entries"], djs_solution_pages()->heading(), djs_solution_pages()->canonical());
 }
 
 djs_layout_end();

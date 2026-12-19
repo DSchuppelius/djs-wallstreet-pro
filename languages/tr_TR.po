@@ -1875,10 +1875,6 @@ msgstr "Çözüm"
 msgid "What to watch out for"
 msgstr "Nelere dikkat edilmeli"
 
-#: template-parts/global/header/search-suggest.php:26
-msgid "Tools and solutions"
-msgstr "Araçlar ve çözümler"
-
 #: template-parts/solution/archive.php:33
 msgid "There is no entry for this system yet."
 msgstr "Bu sistem için henüz kayıt yok."
@@ -2023,3 +2019,150 @@ msgstr "%s hakkında daha fazlası"
 #: template-parts/testimonial/testimonial.php:44
 msgid "Testimonials"
 msgstr "Müşteri yorumları"
+
+#: functions/theme/guides.php:44
+msgid "Guides"
+msgstr "Rehberler"
+
+#: functions/theme/guides.php:50
+msgid "Similar guides"
+msgstr "Benzer rehberler"
+
+#. translators: %s: number of steps of a guide
+#: functions/theme/guides.php:99
+#, php-format
+msgid "%s step"
+msgid_plural "%s steps"
+msgstr[0] "%s adım"
+msgstr[1] "%s adım"
+
+#. translators: %s: number of tools used in a guide
+#: functions/theme/guides.php:103
+#, php-format
+msgid "%s tool"
+msgid_plural "%s tools"
+msgstr[0] "%s araç"
+msgstr[1] "%s araç"
+
+#: functions/theme/guides.php:221
+msgid "Introduction and what you need"
+msgstr "Giriş ve gerekenler"
+
+#: functions/theme/guides.php:223
+msgid "Steps"
+msgstr "Adımlar"
+
+#: functions/theme/guides.php:234
+msgid "Next step"
+msgstr "Sonraki adım"
+
+#: functions/theme/guides.php:235
+msgid "Done, finished"
+msgstr "Tamam, bitti"
+
+#: functions/theme/guides.php:236
+msgid "Everything done"
+msgstr "Her şey tamam"
+
+#: functions/theme/guides.php:236
+msgid "Done, next step"
+msgstr "Tamam, sonraki adım"
+
+#. translators: 1: number of the step, 2: its title
+#: functions/theme/guides.php:245
+#, php-format
+msgid "Step %1$s: %2$s"
+msgstr "Adım %1$s: %2$s"
+
+#. translators: %s: number of the step - label of a button that ticks the step off
+#: functions/theme/guides.php:263
+#, php-format
+msgid "Step %s done"
+msgstr "Adım %s tamam"
+
+#. translators: 1: number of the step, 2: number of all steps
+#: functions/theme/guides.php:268
+#, php-format
+msgid "Step %1$s of %2$s"
+msgstr "Adım %1$s / %2$s"
+
+#: functions/theme/guides.php:286
+msgid "Please choose"
+msgstr "Lütfen seçin"
+
+#. translators: %s: name of a tool
+#: functions/theme/guides.php:309
+#, php-format
+msgid "Open “%s” on its own page"
+msgstr "“%s” aracını kendi sayfasında aç"
+
+#. translators: label of a QR code
+#: functions/theme/guides.php:353
+msgid "QR code to this page"
+msgstr "Bu sayfanın QR kodu"
+
+#. translators: 1: number of the step, 2: its title
+#: template-parts/guide/archive.php:33
+#, php-format
+msgid "Continue with step %1$s: %2$s"
+msgstr "Adım %1$s ile devam et: %2$s"
+
+#: template-parts/guide/archive.php:34
+msgid "Continue where you left off"
+msgstr "Kaldığınız yerden devam edin"
+
+#: template-parts/guide/archive.php:47
+msgid "There is no guide in this area yet."
+msgstr "Bu alanda henüz rehber yok."
+
+#: template-parts/guide/sheet.php:24
+msgid "Print"
+msgstr "Yazdır"
+
+#. translators: %s: names of tools
+#: template-parts/guide/sheet.php:60
+#, php-format
+msgid "Tools: %s"
+msgstr "Araçlar: %s"
+
+#: template-parts/guide/side.php:19
+msgid "Progress and help"
+msgstr "İlerleme ve yardım"
+
+#. translators: 1: number of steps done, 2: number of all steps
+#: template-parts/guide/side.php:24
+#, php-format
+msgid "%1$s of %2$s steps done"
+msgstr "%1$s / %2$s adım tamam"
+
+#: template-parts/guide/side.php:27
+msgid "Ticks and values stay in this browser and are not transmitted."
+msgstr "İşaretler ve değerler bu tarayıcıda kalır ve aktarılmaz."
+
+#: template-parts/guide/side.php:28
+msgid "Remove all ticks"
+msgstr "Tüm işaretleri kaldır"
+
+#: template-parts/guide/side.php:33
+msgid "Notes"
+msgstr "Notlar"
+
+#: template-parts/guide/side.php:36
+msgid "still open"
+msgstr "henüz boş"
+
+#: template-parts/guide/side.php:39
+msgid "Delete values"
+msgstr "Değerleri sil"
+
+#: template-parts/guide/single.php:36
+msgid "Route"
+msgstr "Rota"
+
+#: template-parts/guide/single.php:37
+msgid "Workbench"
+msgstr "Çalışma tezgâhı"
+
+#: template-parts/guide/single.php:38
+msgid "Checklist to print"
+msgstr "Yazdırılacak liste"

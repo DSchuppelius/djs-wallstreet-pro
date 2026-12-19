@@ -38,6 +38,17 @@ function __($text, $domain = "") { return ["Similar tools" => "Ähnliche Tools",
 function esc_html($text): string { return htmlspecialchars((string) $text, ENT_QUOTES, "UTF-8", false); }
 $is_tool = false;
 function djs_is_tool_single(): bool { global $is_tool; return $is_tool; }
+$similar = "";  // Beitragstyp mit eigenem Verzeichnis (DJS_Catalog_Pages): seine Ueberschrift
+function djs_catalog_single(): ?object {
+    global $similar;
+    return $similar === "" ? null : new class ($similar) {
+        public function __construct(private string $similar) {
+        }
+        public function similar(): string {
+            return $this->similar;
+        }
+    };
+}
 
 require __DIR__ . "/../functions/content/content.php";
 
@@ -50,6 +61,9 @@ check("nur Leerraum zaehlt als keine", $headline("  \n"), '<h2 class="jp-related
 $is_tool = true;
 check("Tool", $headline(""), '<h2 class="jp-relatedposts-headline"><em>Ähnliche Tools</em></h2>');
 $is_tool = false;
+$similar = "Ähnliche Ratgeber";
+check("Beitragstyp mit eigenem Verzeichnis", $headline(""), '<h2 class="jp-relatedposts-headline"><em>Ähnliche Ratgeber</em></h2>');
+$similar = "";
 
 // Jetpacks eigene Ueberschrift (eingeschaltet, Markup aus get_headline())
 check("Jetpacks Ueberschrift wird h2", $headline('<h3 class="jp-relatedposts-headline"><em>Verwandt &amp; mehr</em></h3>'), '<h2 class="jp-relatedposts-headline"><em>Verwandt &amp; mehr</em></h2>');

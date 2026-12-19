@@ -1,0 +1,1228 @@
+/*
+ * Ratgeber (Inhaltstyp des Post-Types-Plugins): Uebersicht, Strecke, Werkbank, Laufzettel. Markup:
+ * template-parts/guide/ und functions/theme/guides.php (djs_guide_compose), Verhalten: assets/js/guides.js.
+ *
+ * Eigene Datei (assets/dist/guides.css, npm run build:guides): Nur diese Seiten und eine Suche mit solchen
+ * Treffern brauchen sie - djs_catalog_stylesheet() bindet sie dort ein. Eigene Ebene nach "utilities", wie
+ * solutions.css. Farben kommen nur aus Tokens (tokens.css); einzige Ausnahme ist das Papier des Laufzettels.
+ *
+ * Strecke und Werkbank sind dasselbe Markup: [data-view] am Rahmen entscheidet. Ohne Skript stehen auch an der
+ * Werkbank alle Schritte da, nur gross und ohne Knoepfe.
+ */
+@import "./catalog.css";
+
+@layer guides {
+    /* ---------------------------------------------------------------- */
+    /*  Seite: Schritte links, Stand und Merkzettel rechts              */
+    /* ---------------------------------------------------------------- */
+    .guide {
+        --guide-knot: 3rem;
+        --guide-line: color-mix(in oklab, var(--color-base-content) 34%, transparent);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .has-frame .page-shell .guide {
+        gap: 0.625rem;
+    }
+
+    @media (width >= 62rem) {
+        .guide.has-side[data-view="route"] {
+            grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+        }
+
+        body:not(.has-frame) .guide.has-side[data-view="route"] {
+            column-gap: clamp(1.5rem, 3vw, 2.5rem);
+        }
+
+        /* Die Spalte ist so hoch wie die Schritte, ihr Inhalt laeuft beim Lesen mit */
+        .guide[data-view="route"] .guide__sticky {
+            position: sticky;
+            top: calc(var(--sticky-offset, 0px) + 1.25rem);
+        }
+    }
+
+    /* Werkbank und schmale Bildschirme: die Kaesten unter den Schritten, nebeneinander, soweit Platz ist */
+    .guide__sticky {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    .guide[data-view="route"] .guide__sticky {
+        gap: 1.25rem;
+    }
+
+    /* Ohne Skript steht hier nur der Kasten mit der Hilfe */
+    :root.js .guide__sticky > .catalog-box + .catalog-box {
+        padding-top: 1.25rem;
+        border-top: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+    }
+
+    @media (width >= 40rem) {
+        :root.js .guide[data-view="bench"] .guide__sticky > .catalog-box + .catalog-box {
+            padding-top: 0;
+            border-top: 0;
+        }
+    }
+
+    .guide-progress__bar {
+        overflow: hidden;
+        height: 0.625rem;
+        border-radius: 0.3125rem;
+        background: var(--tool-tab-open);
+    }
+
+    .guide-progress__bar > span {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--primary-surface);
+        transition: width 0.3s ease;
+    }
+
+    .guide-progress__note {
+        font-size: 0.875rem;
+        line-height: 1.45;
+    }
+
+    .guide-link {
+        min-height: 2.75rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--primary-text);
+        font: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        cursor: pointer;
+    }
+
+    .catalog-box__title:focus {
+        outline: none;
+    }
+
+    .guide-head__meta {
+        flex: 1 1 14rem;
+        margin: 0;
+    }
+
+    .guide__image {
+        margin: 0 0 1.25rem;
+    }
+
+    .guide__image img,
+    .guide-step__image img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-small);
+    }
+
+    @media (width >= 40rem) {
+        .guide[data-view="route"] .guide__image {
+            float: inline-end;
+            width: min(18rem, 40%);
+            margin-inline-start: 1.5rem;
+        }
+    }
+
+    .guide[data-view="bench"] .guide__image {
+        display: none;
+    }
+
+    /* Was man bereitlegt */
+    .guide-needs {
+        display: flow-root;
+        margin-top: 1.25rem;
+        padding: 0.9rem 1.125rem 0.8rem;
+        border-radius: var(--radius-small);
+        background: var(--tool-group-fill);
+    }
+
+    .entry-content .guide-needs__title {
+        margin: 0 0 0.35rem;
+        font-size: 1.125rem;
+        line-height: 1.3;
+    }
+
+    .guide-needs > ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.15rem 1.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .guide-needs > ul > li {
+        position: relative;
+        margin: 0;
+        padding-inline-start: 1rem;
+    }
+
+    .guide-needs > ul > li::before {
+        content: "";
+        position: absolute;
+        inset-block-start: 0.62em;
+        inset-inline-start: 0;
+        width: 0.375rem;
+        height: 0.375rem;
+        border-radius: 50%;
+        background: var(--primary-text);
+    }
+
+    .guide-before > summary {
+        display: none;
+    }
+
+    .guide[data-view="bench"] .guide-before > summary {
+        display: list-item;
+        min-height: 2.75rem;
+        padding-block: 0.6rem;
+        color: var(--heading-title);
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .guide-outro {
+        display: flow-root;
+        margin-top: 2rem;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Schritt                                                         */
+    /* ---------------------------------------------------------------- */
+    .entry-content .guide-steps {
+        clear: both;
+        margin: 1.75rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .entry-content .guide-step {
+        position: relative;
+        margin: 0;
+        scroll-margin-top: calc(var(--sticky-offset, 0px) + 1rem);
+    }
+
+    .guide-step__knot {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: var(--guide-knot);
+        height: var(--guide-knot);
+        padding: 0;
+        border: 0.375rem solid var(--guide-line);
+        border-radius: 50%;
+        /* Die Linie laeuft hinter dem Knoten durch: deckender Grund, darauf der Rand */
+        background: var(--guide-ground) border-box;
+        color: var(--heading-title);
+        font: 600 1.1875rem/1 var(--font-sans, inherit);
+        cursor: pointer;
+        transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .guide-step__knot > span {
+        grid-area: 1 / 1;
+        text-box: trim-both cap alphabetic;
+    }
+
+    .guide-step__knot > .material-icons {
+        font-size: 1.625rem;
+        text-box: normal;
+        visibility: hidden;
+    }
+
+    .guide-step__knot:hover {
+        border-color: var(--color-primary);
+    }
+
+    .guide-step__knot:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .is-done > .guide-step__knot {
+        border-color: var(--primary-surface);
+        background-color: var(--primary-surface);
+        color: var(--color-primary-content);
+    }
+
+    .is-done > .guide-step__knot > span {
+        visibility: hidden;
+    }
+
+    .is-done > .guide-step__knot > .material-icons {
+        visibility: visible;
+    }
+
+    :root:not(.js) .guide-step__knot {
+        pointer-events: none;
+    }
+
+    .guide-step__count {
+        display: none;
+    }
+
+    .entry-content .guide-step__title {
+        margin: 0;
+        font-size: 1.375rem;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    /* Den Abstand nach einer Ueberschrift (glass.css) macht hier das Raster */
+    .entry-content .guide-step__title + * {
+        margin-top: 0;
+    }
+
+    .guide-step__title:focus {
+        outline: none;
+    }
+
+    /* Abstaende im Text: Die Regeln von .entry-content gelten nur fuer dessen direkte Kinder */
+    .guide-flow > * + * {
+        margin-top: 1em;
+    }
+
+    .guide-flow > :is(h2, h3, h4, h5, h6) {
+        margin-block: 1.4em 0;
+        line-height: 1.3;
+    }
+
+    .guide-flow > :is(h2, h3, h4, h5, h6) + * {
+        margin-top: 0.45em;
+    }
+
+    .guide-flow > :first-child {
+        margin-top: 0;
+    }
+
+    .guide-flow > :last-child {
+        margin-bottom: 0;
+    }
+
+    /* Zwischenueberschriften in einem Schritt bleiben unter seinem Titel */
+    .guide-step__text > :is(h2, h3, h4, h5, h6) {
+        font-size: 1.125rem;
+    }
+
+    .guide-step__text > :is(p, ul, ol) {
+        max-width: 72ch;
+    }
+
+    .guide-step__part {
+        margin-bottom: 1rem;
+    }
+
+    .guide-step__part > h2 {
+        margin-top: 0;
+    }
+
+    .guide-step__image :is(figure, p) {
+        width: auto !important;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .guide-step__image figcaption {
+        margin-top: 0.4rem;
+        font-size: 0.875rem;
+        line-height: 1.4;
+    }
+
+    /* Werte zum Notieren */
+    .guide-values {
+        display: grid;
+        gap: 0.6rem;
+        margin-top: 1rem;
+    }
+
+    .entry-content .guide-value {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.75rem;
+        margin: 0;
+    }
+
+    .guide-value label {
+        color: var(--heading-title);
+        font-weight: 600;
+    }
+
+    .guide-value :is(input, select) {
+        width: 12rem;
+        max-width: 100%;
+        height: 2.75rem;
+        margin: 0;
+        padding: 0 0.75rem;
+        font-size: 1rem;
+    }
+
+    /* Tools beim Schritt */
+    .guide-step__tools {
+        display: grid;
+        gap: 0.625rem;
+        justify-items: start;
+    }
+
+    .guide-tool {
+        width: 100%;
+    }
+
+    .guide-tool__button.btn-primary {
+        height: auto;
+        min-height: 2.75rem;
+        line-height: 1.25;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .guide-tool__panel {
+        max-width: 48rem;
+        margin-top: 0.625rem;
+    }
+
+    /* Auf Papier steht der Link zum Tool immer da */
+    @media screen {
+        :root.js .guide-tool[data-guide-tool]:not(.is-open) > .guide-tool__panel {
+            display: none;
+        }
+    }
+
+    .guide-tool__frame {
+        display: block;
+        width: 100%;
+        height: 40rem;
+        border: 0;
+        border-radius: var(--radius-small);
+        background: var(--tool-group-fill);
+    }
+
+    .entry-content .guide-tool__link {
+        margin: 0.35rem 0 0;
+        font-size: 0.9375rem;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Strecke                                                         */
+    /* ---------------------------------------------------------------- */
+    .guide {
+        --guide-ground: var(--color-base-100);
+    }
+
+    .guide[data-view="route"] .guide-step {
+        display: grid;
+        grid-template-columns: var(--guide-knot) minmax(0, 1fr);
+        column-gap: 1.25rem;
+        padding-bottom: 2.125rem;
+    }
+
+    .guide[data-view="route"] .guide-step:last-child {
+        padding-bottom: 0;
+    }
+
+    /* Die Linie vom Knoten dieses Schritts zum naechsten */
+    .guide[data-view="route"] .guide-step:not(:last-child)::before {
+        content: "";
+        grid-row: 1 / span 2;
+        grid-column: 1;
+        justify-self: center;
+        width: 0.5rem;
+        margin-block: 1.5rem calc(-2.125rem - 1.5rem);
+        background: var(--guide-line);
+        transition: background-color 0.3s ease;
+    }
+
+    .guide[data-view="route"] .guide-step.is-done:not(:last-child)::before {
+        background: var(--primary-surface);
+    }
+
+    .guide[data-view="route"] .guide-step__part {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .guide[data-view="route"] .guide-step__knot {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: start;
+    }
+
+    .guide[data-view="route"] .guide-step__body {
+        grid-column: 2;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.8rem;
+        align-content: start;
+        padding-top: 0.55rem;
+    }
+
+    @media (width >= 48rem) {
+        .guide[data-view="route"] .guide-step__body.has-image {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+            column-gap: 1.5rem;
+        }
+
+        .guide[data-view="route"] .has-image > :is(.guide-step__title, .guide-step__tools) {
+            grid-column: 1 / -1;
+        }
+
+        .guide[data-view="route"] .has-image > .guide-step__text {
+            grid-area: 2 / 1;
+        }
+
+        .guide[data-view="route"] .has-image > .guide-step__image {
+            grid-area: 2 / 2;
+        }
+    }
+
+    .guide[data-view="route"] :is(.guide-segments, .guide-nav) {
+        display: none;
+    }
+
+    @media (width < 40rem) {
+        .guide[data-view="route"] {
+            --guide-knot: 2.75rem;
+        }
+
+        .guide[data-view="route"] .guide-step {
+            column-gap: 0.75rem;
+        }
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Werkbank: ein Schritt, gross                                    */
+    /* ---------------------------------------------------------------- */
+    .guide[data-view="bench"] .guide-bench {
+        clear: both;
+        overflow: hidden;
+        margin-top: 0.5rem;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+        border-radius: var(--radius-small);
+        background: var(--tool-group-fill);
+        scroll-margin-top: calc(var(--sticky-offset, 0px) + 0.5rem);
+    }
+
+    .guide-segments {
+        padding: 0.75rem 1rem;
+        background: var(--tool-field);
+    }
+
+    .entry-content .guide-segments > ol {
+        display: flex;
+        gap: 0.3rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .guide-segments li {
+        flex: 1 1 0;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .guide-segments a {
+        display: grid;
+        align-items: center;
+        height: 2.75rem;
+        border-radius: 0.375rem;
+    }
+
+    .guide-segments a::before {
+        content: "";
+        height: 0.75rem;
+        border-radius: 0.375rem;
+        background: rgb(255 255 255 / 0.24);
+        transition: height 0.2s ease, background-color 0.3s ease;
+    }
+
+    .guide-segments a:hover::before {
+        background: rgb(255 255 255 / 0.5);
+    }
+
+    .guide-segments a.is-done::before {
+        background: #fff;
+    }
+
+    .guide-segments a[aria-current]::before {
+        height: 1.25rem;
+        background: color-mix(in oklab, var(--field-shine) 45%, #fff);
+    }
+
+    .guide-segments a.is-done[aria-current]::before {
+        background: #fff;
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--field-shine) 45%, #fff);
+    }
+
+    .guide-segments a:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 1px;
+    }
+
+    .guide[data-view="bench"] .guide-steps {
+        margin: 0;
+    }
+
+    .guide[data-view="bench"] .guide-step {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        padding: clamp(1.25rem, 3vw, 2.125rem);
+    }
+
+    :root.js .guide[data-view="bench"] .guide-step:not(.is-current) {
+        display: none;
+    }
+
+    /* Vor dem Skript: der erste Schritt, damit nicht kurz alle dastehen */
+    :root.js .guide[data-view="bench"] .guide-steps:not(:has(> .is-current)) > .guide-step:first-child {
+        display: grid;
+    }
+
+    .guide[data-view="bench"] .guide-step__knot {
+        position: absolute;
+        inset-block-start: clamp(1.25rem, 3vw, 2.125rem);
+        inset-inline-end: clamp(1.25rem, 3vw, 2.125rem);
+    }
+
+    .guide[data-view="bench"] .guide-step__part {
+        padding-inline-end: calc(var(--guide-knot) + 1rem);
+    }
+
+    .guide[data-view="bench"] .guide-step__part ~ .guide-step__knot {
+        position: relative;
+        inset: auto;
+        justify-self: end;
+        margin-bottom: calc(-1 * var(--guide-knot));
+    }
+
+    .guide[data-view="bench"] .guide-step__body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        align-content: center;
+        font-size: 1.1875rem;
+        line-height: 1.5;
+    }
+
+    .guide[data-view="bench"] .guide-step__count {
+        display: block;
+        margin: 0;
+        padding-inline-end: calc(var(--guide-knot) + 1rem);
+        font-size: 1.0625rem;
+        line-height: var(--guide-knot);
+    }
+
+    .guide[data-view="bench"] .guide-step__title {
+        font-size: clamp(1.5rem, 3.4vw, 2rem);
+        line-height: 1.15;
+    }
+
+    .guide[data-view="bench"] .guide-step__text pre {
+        font-size: 1.1875rem;
+    }
+
+    .guide[data-view="bench"] .guide-value :is(input, select) {
+        height: 3.25rem;
+        font-size: 1.1875rem;
+    }
+
+    /* Ein Foto wird nicht beschnitten: Was man tun soll, steht oft am Rand */
+    .guide[data-view="bench"] .guide-step__image img {
+        max-height: 32rem;
+        object-fit: contain;
+        background: var(--tool-tab-idle);
+    }
+
+    @media (width >= 48rem) {
+        .guide[data-view="bench"] .guide-step {
+            min-height: 25rem;
+        }
+
+        .guide[data-view="bench"] .guide-step__body.has-image {
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            grid-template-rows: auto auto auto 1fr;
+            column-gap: clamp(1.25rem, 3vw, 2.125rem);
+            align-content: stretch;
+        }
+
+        .guide[data-view="bench"] .has-image > * {
+            grid-column: 2;
+        }
+
+        .guide[data-view="bench"] .has-image > .guide-step__image {
+            grid-area: 1 / 1 / -1;
+        }
+
+        /* Ein aufgeklapptes Tool braucht die ganze Breite */
+        .guide[data-view="bench"] .has-image > .guide-step__tools:has(.is-open) {
+            grid-row: 5;
+            grid-column: 1 / -1;
+        }
+    }
+
+    .guide-nav {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 0.75rem;
+        padding: 0.875rem 1rem;
+        border-top: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+        background: var(--tool-group-fill);
+    }
+
+    .guide-nav button {
+        min-height: 3.75rem;
+        padding: 0.4rem 1rem;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 30%, transparent);
+        border-radius: var(--radius-field);
+        background: var(--tool-card-face);
+        color: var(--heading-title);
+        font: 600 1.1875rem/1.2 var(--font-sans, inherit);
+        cursor: pointer;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .guide-nav button:hover:not(:disabled) {
+        border-color: var(--color-primary);
+    }
+
+    .guide-nav button:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .guide-nav button:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+
+    /* Grundflaeche wie der Button des Themes: Themefarbe, obere Haelfte aufgehellt */
+    .guide-nav .guide-nav__next {
+        border-color: transparent;
+        background-color: color-mix(in oklab, var(--primary-surface-shine) 88%, #000);
+        background-image: linear-gradient(rgb(255 255 255 / 0.12) 50%, transparent 50%);
+        color: var(--color-primary-content);
+        text-shadow: 0 1px 1px #18191b;
+    }
+
+    .guide-nav .guide-nav__next:hover:not(:disabled) {
+        box-shadow: inset 0 0 0 99rem rgb(0 0 0 / 0.15);
+    }
+
+    @media (width < 40rem) {
+        .guide[data-view="bench"] .guide-segments {
+            padding-inline: 0.625rem;
+        }
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Die Strecke im Kleinen: ein Punkt je Schritt                    */
+    /* ---------------------------------------------------------------- */
+    .guide-dots {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 1rem;
+    }
+
+    .guide-dots > i {
+        position: relative;
+        flex: 0 1 1.75rem;
+        min-width: 0;
+        height: 0.875rem;
+    }
+
+    .guide-dots > i:last-child {
+        flex: none;
+        width: 0.875rem;
+    }
+
+    /* Linie zum naechsten Punkt, darueber der Punkt */
+    .guide-dots > i:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        inset-block-start: calc(50% - 0.09375rem);
+        inset-inline: 0.875rem 0;
+        height: 0.1875rem;
+        background: var(--guide-dot);
+    }
+
+    .guide-dots > i::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        width: 0.875rem;
+        border: 0.1875rem solid var(--guide-dot);
+        border-radius: 50%;
+    }
+
+    .guide-dots {
+        --guide-dot: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+    }
+
+    .guide-dots > .is-done {
+        --guide-dot: var(--primary-text);
+    }
+
+    .guide-dots > .is-done::after {
+        background: var(--primary-text);
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Uebersicht                                                      */
+    /* ---------------------------------------------------------------- */
+    .guide-shelf {
+        display: grid;
+        gap: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .has-frame .page-shell .guide-shelf,
+    .has-frame .page-shell .guide-cards {
+        gap: 0.625rem;
+    }
+
+    .guide-shelf__head > * {
+        margin: 0;
+    }
+
+    .guide-shelf__head > * + :not(script, [hidden]) {
+        margin-top: 1.25rem;
+    }
+
+    .entry-content .guide-continue > h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.25rem;
+    }
+
+    .entry-content .guide-continue__list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .guide-continue__list > li {
+        margin: 0;
+    }
+
+    /* Farbfeld der Toolbox (--tool-field): in beiden Schemata dunkel, weisse Schrift haelt 4,5:1 */
+    .entry-content .guide-continue__card,
+    .guide-continue__card {
+        display: grid;
+        grid-template-rows: 1fr auto auto;
+        gap: 0.5rem;
+        height: 100%;
+        padding: 1rem 1.125rem 0.9rem;
+        border-radius: var(--radius-small);
+        background: var(--tool-field);
+        color: #fff;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+        text-decoration: none;
+    }
+
+    .guide-continue__card strong {
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    .guide-continue__card:hover strong {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .guide-continue__card:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .guide-continue__card .guide-dots {
+        --guide-dot: rgb(255 255 255 / 0.6);
+    }
+
+    .guide-continue__card .guide-dots > .is-done {
+        --guide-dot: #fff;
+    }
+
+    .guide-continue__card .guide-dots > .is-done::after {
+        background: #fff;
+    }
+
+    .guide-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+        gap: clamp(1rem, 2vw, 1.5rem);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .guide-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+    }
+
+    .guide-card > *,
+    .guide-card__foot > * {
+        margin: 0;
+    }
+
+    .guide-card__area {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9375rem;
+        line-height: 1.3;
+    }
+
+    .guide-card__area > .material-icons {
+        color: var(--primary-text);
+        font-size: 1.375rem;
+    }
+
+    .guide-card__title {
+        color: var(--heading-title);
+        font-size: 1.3125rem;
+        font-weight: 600;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .guide-card__title > a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    /* Der Link des Titels reicht ueber die ganze Karte */
+    .guide-card__title > a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
+
+    .guide-card:hover .guide-card__title > a {
+        color: var(--primary-text);
+    }
+
+    .guide-card__title > a:focus-visible {
+        outline: none;
+    }
+
+    .guide-card:has(a:focus-visible) {
+        outline: 3px solid var(--color-primary);
+        outline-offset: -3px;
+    }
+
+    .guide-card__text {
+        display: -webkit-box;
+        overflow: hidden;
+        line-height: 1.5;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+    }
+
+    .guide-card__foot {
+        display: grid;
+        gap: 0.35rem;
+        margin-top: auto;
+        padding-top: 0.35rem;
+        font-size: 0.875rem;
+        line-height: 1.4;
+    }
+
+    .catalog-hit .guide-dots {
+        max-width: 24rem;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Laufzettel: Papier, in beiden Farbschemata hell                 */
+    /* ---------------------------------------------------------------- */
+    .guide-sheet {
+        --paper-ink: #15181e;
+        --paper-line: #8b92a0;
+        container-type: inline-size;
+        color-scheme: light;
+        max-width: 54rem;
+        margin-inline: auto;
+        padding: clamp(1.125rem, 4vw, 2.75rem);
+        background: #fff;
+        box-shadow: 0 0.6rem 1.9rem -0.75rem rgb(0 0 0 / 0.6), 0 0 0 1px rgb(0 0 0 / 0.12);
+        color: var(--paper-ink);
+        line-height: 1.4;
+    }
+
+    .entry-content .guide-sheet :is(h2, h3, p, ul, li, pre, span) {
+        color: var(--paper-ink);
+    }
+
+    .guide-sheet__head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 6.5rem;
+        gap: 1.25rem;
+        align-items: start;
+        padding-bottom: 0.9rem;
+        border-bottom: 3px solid var(--paper-ink);
+    }
+
+    .entry-content .guide-sheet__title {
+        margin: 0;
+        font-size: clamp(1.5rem, 4vw, 2.125rem);
+        font-weight: 600;
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+    }
+
+    .entry-content .guide-sheet__meta {
+        margin: 0.4rem 0 0;
+        font-size: 0.9375rem;
+    }
+
+    .entry-content .guide-sheet__lines {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.75rem;
+        margin: 1.1rem 0 0;
+        font-size: 0.9375rem;
+    }
+
+    .guide-sheet__lines > span {
+        min-width: 10rem;
+        padding-bottom: 0.15rem;
+        border-bottom: 1px solid var(--paper-line);
+    }
+
+    .guide-sheet .qr-code {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .entry-content .guide-sheet__needs {
+        margin: 0.9rem 0 0.35rem;
+        font-size: 1.0625rem;
+    }
+
+    .entry-content .guide-sheet__boxes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
+        margin: 0;
+        padding: 0 0 0.75rem;
+        border-bottom: 1px solid var(--paper-line);
+        font-size: 0.9375rem;
+        list-style: none;
+    }
+
+    .guide-sheet__boxes > li {
+        margin: 0;
+    }
+
+    .guide-sheet__boxes > li::before {
+        content: "";
+        display: inline-block;
+        width: 0.8125rem;
+        height: 0.8125rem;
+        margin-inline-end: 0.45rem;
+        border: 1.5px solid var(--paper-ink);
+        vertical-align: -0.1rem;
+    }
+
+    .entry-content .guide-sheet__steps {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .entry-content .guide-sheet__step {
+        display: grid;
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        gap: 0.25rem 0.75rem;
+        align-items: start;
+        margin: 0;
+        padding: 0.7rem 0 0.6rem;
+        border-bottom: 1px solid var(--paper-line);
+        break-inside: avoid;
+    }
+
+    .entry-content .guide-sheet__part {
+        grid-column: 1 / -1;
+        margin: 0.25rem 0;
+        font-size: 1.1875rem;
+    }
+
+    .guide-sheet__notes {
+        grid-column: 2;
+        font-size: 0.875rem;
+    }
+
+    @container (width >= 34rem) {
+        .entry-content .guide-sheet__step:has(> .guide-sheet__notes) {
+            grid-template-columns: 2.25rem minmax(0, 1fr) 13rem;
+        }
+
+        .guide-sheet__notes {
+            grid-column: 3;
+        }
+    }
+
+    /* Das Kaestchen: 24 px, die Klickflaeche reicht ringsum bis 44 px */
+    .guide-sheet__tick {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        padding: 0;
+        border: 2px solid var(--paper-ink);
+        border-radius: 0;
+        background: #fff;
+        color: var(--paper-ink);
+        cursor: pointer;
+    }
+
+    .guide-sheet__tick::after {
+        content: "";
+        position: absolute;
+        inset: -0.7rem;
+    }
+
+    .entry-content .guide-sheet__tick > .material-icons {
+        color: var(--paper-ink);
+        font-size: 1.5rem;
+        visibility: hidden;
+    }
+
+    .is-done > .guide-sheet__tick > .material-icons {
+        visibility: visible;
+    }
+
+    .guide-sheet__tick:focus-visible {
+        outline: 3px solid #1a62aa;
+        outline-offset: 2px;
+    }
+
+    .entry-content .guide-sheet__text > * {
+        margin: 0.25rem 0 0;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+    }
+
+    .entry-content .guide-sheet li::marker {
+        color: var(--paper-ink);
+    }
+
+    .entry-content .guide-sheet__text > h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        line-height: 1.3;
+    }
+
+    .entry-content .guide-sheet__text > pre {
+        padding: 0;
+        border: 0;
+        background: none;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .entry-content .guide-sheet__notes > p {
+        margin: 0 0 0.35rem;
+        line-height: 1.35;
+    }
+
+    .entry-content .guide-sheet__notes [data-guide-note] {
+        display: block;
+        min-height: 1.75rem;
+        border-bottom: 1px solid var(--paper-line);
+        font-size: 1.0625rem;
+        font-weight: 600;
+        line-height: 1.75rem;
+        overflow-wrap: anywhere;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .guide-step__knot,
+        .guide[data-view="route"] .guide-step:not(:last-child)::before,
+        .guide-progress__bar > span,
+        .guide-segments a::before,
+        .guide-nav button {
+            transition: none;
+        }
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Druck                                                           */
+    /* ---------------------------------------------------------------- */
+    /* print.css blendet alle Knoepfe aus. Nummer und Haken gehoeren zum Inhalt: Wichtige Angaben in einer
+       Ebene gehen vor denen ausserhalb. */
+    @media print {
+        .guide,
+        .guide[data-view="bench"] .guide-step,
+        :root.js .guide[data-view="bench"] .guide-step:not(.is-current) {
+            display: block;
+        }
+
+        .guide-step__knot,
+        .guide-sheet__tick {
+            display: grid !important;
+        }
+
+        .guide[data-view="bench"] .guide-step__knot {
+            position: static;
+            float: inline-end;
+        }
+
+        .guide-step__knot {
+            border: 2px solid #000;
+        }
+
+        .guide-step {
+            break-inside: avoid;
+        }
+
+        .guide__side,
+        .guide-segments,
+        .guide-nav,
+        .guide-tool__frame {
+            display: none !important;
+        }
+
+        .guide-sheet {
+            max-width: none;
+            padding: 0;
+            box-shadow: none;
+        }
+
+        /* Farben setzt print.css auf Schwarz ohne Grund; die Felder des QR-Codes faerbt "fill" */
+        .guide-sheet__head {
+            grid-template-columns: minmax(0, 1fr) 3cm;
+        }
+    }
+}
+
+/* Customizer "Links unterstreichen": Titel einer Karte sind Textlinks, Segmente und Felder wie Buttons ausgenommen.
+   Ungelayert wie die Regel in base.css. */
+.a_underlined .guide-card__title a {
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+}
+
+.a_underlined a:is(.guide-continue__card) {
+    text-decoration-line: none;
+}

@@ -183,7 +183,8 @@
         text-align: left !important;
     }
 
-    body:has(#main .entry__title):not(:has(#main .post-list)) .page-banner {
+    body:has(#main .entry__title):not(:has(#main .post-list)) .page-banner,
+    body:has(.guide-sheet) .page-banner {
         display: none !important;
     }
 

@@ -661,7 +661,7 @@
 
     /* ------------------------------------------------------------------
      * 4c. Vorschlaege unter dem Suchfeld: passende Rechner und Tabellen aus der Toolbox, dazu
-     *     Eintraege aus "Fehler und Loesungen" (data-search-suggest: eine Adresse je Liste).
+     *     Eintraege aus "Fehler und Loesungen" und Ratgeber (data-search-suggest: eine Adresse je Liste).
      *     Der Katalog wird einmal geholt, sobald jemand die Suche benutzt. Jedes Wort der
      *     Eingabe muss in Titel, Kurztext, Bereich, Domain oder den Suchbegriffen vorkommen; Treffer im Titel
      *     stehen oben. Pfeiltasten waehlen, Enter oeffnet die Auswahl - ohne Auswahl sucht

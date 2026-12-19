@@ -33,6 +33,7 @@ $values   = [];     // Felder des Eintrags
 $locked   = false;  // Passwort noch nicht eingegeben
 $catalog  = [];
 $overview = true;
+$scripts  = [];     // eingebundene Skripte
 
 class WP_Term {
     public function __construct(public string $slug, public string $name) {
@@ -109,6 +110,9 @@ function djs_pt(): object {
         }
     };
 }
+function djs_use_script(string $name): void {
+    $GLOBALS["scripts"][] = $name;
+}
 function djs_tool_plain(string $text): string {
     return html_entity_decode(strip_tags($text), ENT_QUOTES, "UTF-8");
 }
@@ -156,6 +160,7 @@ function djs_solutions_by_system(array $entries): array {
     return $systems;
 }
 
+require dirname(__DIR__) . "/functions/theme/catalog.php";
 require dirname(__DIR__) . "/functions/theme/solutions.php";
 
 $passed = 0;
@@ -193,13 +198,15 @@ $locked = false;
 
 /* ---------- Befehle ---------- */
 
-$code = djs_solution_code_blocks("<p>a</p><pre class=\"x\">eins\n&lt;b&gt;</pre><p>b</p><pre>zwei</pre>");
-check("Befehle: ein Rahmen und ein Knopf je Block", [substr_count($code, "<div class=\"solution-code\">"), substr_count($code, "data-solution-copy")], [2, 2]);
+$code = djs_catalog_code_blocks("<p>a</p><pre class=\"x\">eins\n&lt;b&gt;</pre><p>b</p><pre>zwei</pre>");
+check("Befehle: ein Rahmen und ein Knopf je Block", [substr_count($code, "<div class=\"catalog-code\">"), substr_count($code, "data-copy-code")], [2, 2]);
 check("Befehle: Inhalt unveraendert", str_contains($code, "<pre class=\"x\">eins\n&lt;b&gt;</pre></div><p>b</p>"), true);
 check("Befehle: ohne Skript kein Knopf", substr_count($code, "data-script-only"), 2);
-check("Befehle: vorhandener Knopf bleibt allein", djs_solution_code_blocks("<pre><button>x</button></pre>"), "<pre><button>x</button></pre>");
-check("Befehle: ohne <pre> unveraendert", djs_solution_code_blocks("<p>preis</p>"), "<p>preis</p>");
-check("Befehle: offener Block unveraendert", djs_solution_code_blocks("<pre>a"), "<pre>a");
+check("Befehle: das Skript dazu ist eingebunden", $scripts, ["copy-code"]);
+check("Befehle: vorhandener Knopf bleibt allein", djs_catalog_code_blocks("<pre><button>x</button></pre>"), "<pre><button>x</button></pre>");
+check("Befehle: ohne <pre> unveraendert", djs_catalog_code_blocks("<p>preis</p>"), "<p>preis</p>");
+check("Befehle: offener Block unveraendert", djs_catalog_code_blocks("<pre>a"), "<pre>a");
+check("Befehle: ohne Knopf kein Skript", $scripts, ["copy-code"]);
 check("Code: maskiert, Umbruch hinter dem Unterstrich", djs_solution_code_html("SEC_A<b>"), "SEC_<wbr>A&lt;b&gt;");
 
 /* ---------- Uebersicht ---------- */
@@ -222,27 +229,27 @@ $entry   = static fn(int $id, ?array $area, ?array $sub = null, array $extra = [
     "message" => "", "code" => "", "service" => "", "fix" => "", "cause" => "", "keywords" => "", "text" => "",
 ];
 $catalog = [$entry(1, $windows), $entry(2, $windows, ["slug" => "outlook", "name" => "Outlook", "icon" => ""]), $entry(3, null)];
-$ids     = static fn(string $system): array => array_column(djs_solution_entries($system), "id");
+$ids     = static fn(string $system): array => array_column(djs_solution_pages()->entries($system), "id");
 check("System: oberste Ebene mit Unterbegriffen", $ids("windows"), [1, 2]);
 check("System: Unterbegriff", $ids("outlook"), [2]);
 check("System: ohne System", $ids("sonstige"), [3]);
 check("System: unbekannt, ohne Angabe", [$ids("mac"), $ids("")], [[], [1, 2, 3]]);
-check("Symbol: Unterbegriff, oberste Ebene, Standard", array_map("djs_solution_icon", $catalog), ["laptop", "laptop", "report_problem"]);
+check("Symbol: Unterbegriff, oberste Ebene, Standard", array_map([djs_solution_pages(), "icon"], $catalog), ["laptop", "laptop", "report_problem"]);
 
 $query = ["view" => "log", "system" => "outlook"];
-check("System aus der Adresse", djs_solution_system(), ["slug" => "outlook", "name" => "Outlook", "icon" => "laptop"]);
-check("Canonical: mit System, ohne Ansicht", djs_solution_overview_canonical(), "https://eigene.example/loesungen/?system=outlook");
-check("Titel: mit System", djs_solution_overview_heading(), "Errors & Solutions – Outlook");
+check("System aus der Adresse", djs_solution_pages()->area(), ["slug" => "outlook", "name" => "Outlook", "icon" => "laptop"]);
+check("Canonical: mit System, ohne Ansicht", djs_solution_pages()->canonical(), "https://eigene.example/loesungen/?system=outlook");
+check("Titel: mit System", djs_solution_pages()->heading(), "Errors & Solutions – Outlook");
 $settings["solution_archive_title"] = "Hilfe";
-check("Titel: aus den Einstellungen", djs_solution_overview_heading(), "Hilfe – Outlook");
+check("Titel: aus den Einstellungen", djs_solution_pages()->heading(), "Hilfe – Outlook");
 $hreflang = apply_filters("djs_ml_hreflang_query_args", []);
 check("Sprachverweise: System ja, Ansicht nein", $hreflang, ["system"]);
 $overview = false;
-check("Ausserhalb der Uebersicht: kein Canonical", djs_solution_overview_canonical(), "");
+check("Ausserhalb der Uebersicht: kein Canonical", djs_solution_pages()->canonical(), "");
 $overview = true;
 check("Sitemap: Seiten der Systeme nicht", apply_filters("wp_sitemaps_taxonomies", ["category" => 1, SOLUTION_TAXONOMY => 1]), ["category" => 1]);
 
-check("Stand: Monat in Listen, Tag am Eintrag, leer", [djs_solution_date("2024-05-02"), djs_solution_date("2024-05-02", true), djs_solution_date("")], ["As of May 2024", "02.05.2024", ""]);
+check("Stand: Monat in Listen, Tag am Eintrag, leer", [djs_catalog_date("2024-05-02"), djs_catalog_date("2024-05-02", true), djs_catalog_date("")], ["As of May 2024", "02.05.2024", ""]);
 check("Zeile: System, Stand, fremde Adresse", [djs_solution_meta_line($catalog[1]), djs_solution_meta_line(["url" => "https://andere.example/x/"] + $catalog[2])], ["Outlook · As of May 2024", "As of May 2024 · andere.example"]);
 
 /* ---------- Daten des Suchfelds ---------- */
@@ -254,7 +261,7 @@ check("Suchfeld: Angaben", $items[0], [
     "w" => "k s Windows", "f" => "`y`", "i" => "laptop", "e" => "Windows · As of May 2024",
 ]);
 check("Suchfeld: ohne kurze Loesung der Kurztext, Leeres entfaellt", array_keys($items[1]), ["t", "u", "d", "i", "e"]);
-$json = djs_solution_json(["items" => $items], "data-solution-data");
+$json = djs_catalog_json(["items" => $items], "data-solution-data");
 check("JSON: kein Wert beendet das <script>", [substr_count($json, "</script>"), substr_count($json, "<script")], [1, 1]);
 check("JSON: kommt unveraendert an", json_decode(strip_tags($json), true)["items"], $items);
 

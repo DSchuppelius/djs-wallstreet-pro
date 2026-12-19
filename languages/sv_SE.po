@@ -1939,10 +1939,6 @@ msgstr "Lösning"
 msgid "What to watch out for"
 msgstr "Att tänka på"
 
-#: template-parts/global/header/search-suggest.php:26
-msgid "Tools and solutions"
-msgstr "Verktyg och lösningar"
-
 #: template-parts/solution/archive.php:33
 msgid "There is no entry for this system yet."
 msgstr "Det finns ännu ingen post för det här systemet."
@@ -2083,3 +2079,150 @@ msgstr "Fungerar det fortfarande inte?"
 #, php-format
 msgid "More on %s"
 msgstr "Mer om %s"
+
+#: functions/theme/guides.php:44
+msgid "Guides"
+msgstr "Guider"
+
+#: functions/theme/guides.php:50
+msgid "Similar guides"
+msgstr "Liknande guider"
+
+#. translators: %s: number of steps of a guide
+#: functions/theme/guides.php:99
+#, php-format
+msgid "%s step"
+msgid_plural "%s steps"
+msgstr[0] "%s steg"
+msgstr[1] "%s steg"
+
+#. translators: %s: number of tools used in a guide
+#: functions/theme/guides.php:103
+#, php-format
+msgid "%s tool"
+msgid_plural "%s tools"
+msgstr[0] "%s verktyg"
+msgstr[1] "%s verktyg"
+
+#: functions/theme/guides.php:221
+msgid "Introduction and what you need"
+msgstr "Inledning och vad som behövs"
+
+#: functions/theme/guides.php:223
+msgid "Steps"
+msgstr "Steg"
+
+#: functions/theme/guides.php:234
+msgid "Next step"
+msgstr "Nästa steg"
+
+#: functions/theme/guides.php:235
+msgid "Done, finished"
+msgstr "Klart, färdigt"
+
+#: functions/theme/guides.php:236
+msgid "Everything done"
+msgstr "Allt klart"
+
+#: functions/theme/guides.php:236
+msgid "Done, next step"
+msgstr "Klart, nästa steg"
+
+#. translators: 1: number of the step, 2: its title
+#: functions/theme/guides.php:245
+#, php-format
+msgid "Step %1$s: %2$s"
+msgstr "Steg %1$s: %2$s"
+
+#. translators: %s: number of the step - label of a button that ticks the step off
+#: functions/theme/guides.php:263
+#, php-format
+msgid "Step %s done"
+msgstr "Steg %s klart"
+
+#. translators: 1: number of the step, 2: number of all steps
+#: functions/theme/guides.php:268
+#, php-format
+msgid "Step %1$s of %2$s"
+msgstr "Steg %1$s av %2$s"
+
+#: functions/theme/guides.php:286
+msgid "Please choose"
+msgstr "Välj"
+
+#. translators: %s: name of a tool
+#: functions/theme/guides.php:309
+#, php-format
+msgid "Open “%s” on its own page"
+msgstr "Öppna ”%s” på en egen sida"
+
+#. translators: label of a QR code
+#: functions/theme/guides.php:353
+msgid "QR code to this page"
+msgstr "QR-kod till den här sidan"
+
+#. translators: 1: number of the step, 2: its title
+#: template-parts/guide/archive.php:33
+#, php-format
+msgid "Continue with step %1$s: %2$s"
+msgstr "Fortsätt med steg %1$s: %2$s"
+
+#: template-parts/guide/archive.php:34
+msgid "Continue where you left off"
+msgstr "Fortsätt där du slutade"
+
+#: template-parts/guide/archive.php:47
+msgid "There is no guide in this area yet."
+msgstr "Det finns ännu ingen guide inom det här området."
+
+#: template-parts/guide/sheet.php:24
+msgid "Print"
+msgstr "Skriv ut"
+
+#. translators: %s: names of tools
+#: template-parts/guide/sheet.php:60
+#, php-format
+msgid "Tools: %s"
+msgstr "Verktyg: %s"
+
+#: template-parts/guide/side.php:19
+msgid "Progress and help"
+msgstr "Förlopp och hjälp"
+
+#. translators: 1: number of steps done, 2: number of all steps
+#: template-parts/guide/side.php:24
+#, php-format
+msgid "%1$s of %2$s steps done"
+msgstr "%1$s av %2$s steg klara"
+
+#: template-parts/guide/side.php:27
+msgid "Ticks and values stay in this browser and are not transmitted."
+msgstr "Bockar och värden stannar i den här webbläsaren och skickas inte."
+
+#: template-parts/guide/side.php:28
+msgid "Remove all ticks"
+msgstr "Ta bort alla bockar"
+
+#: template-parts/guide/side.php:33
+msgid "Notes"
+msgstr "Anteckningar"
+
+#: template-parts/guide/side.php:36
+msgid "still open"
+msgstr "saknas ännu"
+
+#: template-parts/guide/side.php:39
+msgid "Delete values"
+msgstr "Ta bort värden"
+
+#: template-parts/guide/single.php:36
+msgid "Route"
+msgstr "Rutt"
+
+#: template-parts/guide/single.php:37
+msgid "Workbench"
+msgstr "Arbetsbänk"
+
+#: template-parts/guide/single.php:38
+msgid "Checklist to print"
+msgstr "Checklista att skriva ut"

@@ -93,8 +93,8 @@ function djs_show_post_meta(string $context = ''): bool {
     if ($context === 'page' && is_page_template('template/page-full-width-no-meta.php')) {
         return false;
     }
-    // Fehler & Loesungen: Dort zaehlt der Stand der Loesung (template-parts/solution/single.php)
-    if (djs_is_solution_single()) {
+    // Fehler & Loesungen, Ratgeber: Dort zaehlt der Stand des Eintrags, er steht auf der Seite selbst
+    if (djs_catalog_single()) {
         return false;
     }
     // Tools: Autor und Datum nur, wenn es in den Toolbox-Einstellungen eingeschaltet ist
@@ -266,9 +266,10 @@ function djs_blog_loop(?WP_Query $query = null, array $args = []): void {
             }
 
             // Ebenso Fehler & Loesungen: Fehlercode, kurze Loesung, System und Stand
-            $solution = defined('SOLUTION_POST_TYPE') && get_post_type() === SOLUTION_POST_TYPE ? djs_solution_entry(get_the_ID()) : null;
-            if ($solution) {
-                get_template_part('template-parts/solution/hit', null, ['entry' => $solution, 'tag' => 'article', 'heading' => 'h2', 'class' => 'surface-card']);
+            $catalog = djs_catalog_of((string) get_post_type());
+            $entry   = $catalog?->entry(get_the_ID());
+            if ($entry) {
+                $catalog->show_hit($entry, ['tag' => 'article', 'heading' => 'h2', 'class' => 'surface-card']);
                 $index++;
                 continue;
             }

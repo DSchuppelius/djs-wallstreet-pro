@@ -1875,10 +1875,6 @@ msgstr "Решение"
 msgid "What to watch out for"
 msgstr "На что обратить внимание"
 
-#: template-parts/global/header/search-suggest.php:26
-msgid "Tools and solutions"
-msgstr "Инструменты и решения"
-
 #: template-parts/solution/archive.php:33
 msgid "There is no entry for this system yet."
 msgstr "Для этой системы пока нет записей."
@@ -2025,3 +2021,152 @@ msgstr "Ещё по теме %s"
 #: template-parts/testimonial/testimonial.php:44
 msgid "Testimonials"
 msgstr "Отзывы"
+
+#: functions/theme/guides.php:44
+msgid "Guides"
+msgstr "Руководства"
+
+#: functions/theme/guides.php:50
+msgid "Similar guides"
+msgstr "Похожие руководства"
+
+#. translators: %s: number of steps of a guide
+#: functions/theme/guides.php:99
+#, php-format
+msgid "%s step"
+msgid_plural "%s steps"
+msgstr[0] "%s шаг"
+msgstr[1] "%s шага"
+msgstr[2] "%s шагов"
+
+#. translators: %s: number of tools used in a guide
+#: functions/theme/guides.php:103
+#, php-format
+msgid "%s tool"
+msgid_plural "%s tools"
+msgstr[0] "%s инструмент"
+msgstr[1] "%s инструмента"
+msgstr[2] "%s инструментов"
+
+#: functions/theme/guides.php:221
+msgid "Introduction and what you need"
+msgstr "Введение и что понадобится"
+
+#: functions/theme/guides.php:223
+msgid "Steps"
+msgstr "Шаги"
+
+#: functions/theme/guides.php:234
+msgid "Next step"
+msgstr "Следующий шаг"
+
+#: functions/theme/guides.php:235
+msgid "Done, finished"
+msgstr "Сделано, готово"
+
+#: functions/theme/guides.php:236
+msgid "Everything done"
+msgstr "Всё сделано"
+
+#: functions/theme/guides.php:236
+msgid "Done, next step"
+msgstr "Сделано, следующий шаг"
+
+#. translators: 1: number of the step, 2: its title
+#: functions/theme/guides.php:245
+#, php-format
+msgid "Step %1$s: %2$s"
+msgstr "Шаг %1$s: %2$s"
+
+#. translators: %s: number of the step - label of a button that ticks the step off
+#: functions/theme/guides.php:263
+#, php-format
+msgid "Step %s done"
+msgstr "Шаг %s сделан"
+
+#. translators: 1: number of the step, 2: number of all steps
+#: functions/theme/guides.php:268
+#, php-format
+msgid "Step %1$s of %2$s"
+msgstr "Шаг %1$s из %2$s"
+
+#: functions/theme/guides.php:286
+msgid "Please choose"
+msgstr "Выберите"
+
+#. translators: %s: name of a tool
+#: functions/theme/guides.php:309
+#, php-format
+msgid "Open “%s” on its own page"
+msgstr "Открыть «%s» на отдельной странице"
+
+#. translators: label of a QR code
+#: functions/theme/guides.php:353
+msgid "QR code to this page"
+msgstr "QR-код этой страницы"
+
+#. translators: 1: number of the step, 2: its title
+#: template-parts/guide/archive.php:33
+#, php-format
+msgid "Continue with step %1$s: %2$s"
+msgstr "Продолжить с шага %1$s: %2$s"
+
+#: template-parts/guide/archive.php:34
+msgid "Continue where you left off"
+msgstr "Продолжить с того же места"
+
+#: template-parts/guide/archive.php:47
+msgid "There is no guide in this area yet."
+msgstr "В этом разделе пока нет руководств."
+
+#: template-parts/guide/sheet.php:24
+msgid "Print"
+msgstr "Печать"
+
+#. translators: %s: names of tools
+#: template-parts/guide/sheet.php:60
+#, php-format
+msgid "Tools: %s"
+msgstr "Инструменты: %s"
+
+#: template-parts/guide/side.php:19
+msgid "Progress and help"
+msgstr "Ход работы и помощь"
+
+#. translators: 1: number of steps done, 2: number of all steps
+#: template-parts/guide/side.php:24
+#, php-format
+msgid "%1$s of %2$s steps done"
+msgstr "Сделано шагов: %1$s из %2$s"
+
+#: template-parts/guide/side.php:27
+msgid "Ticks and values stay in this browser and are not transmitted."
+msgstr "Отметки и значения остаются в этом браузере и никуда не передаются."
+
+#: template-parts/guide/side.php:28
+msgid "Remove all ticks"
+msgstr "Снять все отметки"
+
+#: template-parts/guide/side.php:33
+msgid "Notes"
+msgstr "Заметки"
+
+#: template-parts/guide/side.php:36
+msgid "still open"
+msgstr "ещё не заполнено"
+
+#: template-parts/guide/side.php:39
+msgid "Delete values"
+msgstr "Удалить значения"
+
+#: template-parts/guide/single.php:36
+msgid "Route"
+msgstr "Маршрут"
+
+#: template-parts/guide/single.php:37
+msgid "Workbench"
+msgstr "Верстак"
+
+#: template-parts/guide/single.php:38
+msgid "Checklist to print"
+msgstr "Список для печати"
