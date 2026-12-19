@@ -14,7 +14,7 @@
  *   - Befehle: Rahmen mit Knopf um jeden <pre>, vorhandene Knoepfe bleiben
  *   - Uebersicht: Ansicht aus Adresse und Einstellung, Eintraege eines Systems samt Unterbegriff,
  *     Canonical ohne Ansicht, Adressen
- *   - Karten der Uebersicht auf drei Spalten verteilt, keine bleibt leer
+ *   - Systeme als Bereiche der Toolbox: Kennung, kurze Loesung, Merkmal, Unterbegriffe
  *   - Daten des Suchfelds: kurze Schluessel, kein Wert beendet das <script>
  */
 
@@ -162,6 +162,7 @@ function djs_solutions_by_system(array $entries): array {
 }
 
 require dirname(__DIR__) . "/functions/theme/catalog.php";
+require dirname(__DIR__) . "/functions/theme/tile_style.php";
 require dirname(__DIR__) . "/functions/theme/solutions.php";
 
 $passed = 0;
@@ -237,26 +238,18 @@ check("System: ohne System", $ids("sonstige"), [3]);
 check("System: unbekannt, ohne Angabe", [$ids("mac"), $ids("")], [[], [1, 2, 3]]);
 check("Symbol: Unterbegriff, oberste Ebene, Standard", array_map([djs_solution_pages(), "icon"], $catalog), ["laptop", "laptop", "report_problem"]);
 
-// Spalten der Uebersicht
-check("Spalten: bis zu drei Karten, je eine", array_map("djs_solution_columns", [[], [5], [5, 9], ["linux" => 5, "esxi" => 4, "windows" => 11]]), [[], [1], [1, 1], [1, 1, 1]]);
-check("Spalten: gleich hohe Karten", djs_solution_columns([3, 3, 3, 3, 3, 3]), [2, 2, 2]);
-check("Spalten: die hohe Karte steht allein", djs_solution_columns([3, 3, 11, 3]), [2, 1, 1]);
-check("Spalten: Hoehen", djs_solution_column_heights([3, 4, 11, 3], [2, 1, 1]), [7, 11, 3]);
-$wrong = 0;
-mt_srand(7);
-for ($round = 0; $round < 200; $round++) {
-    $heights = array_map(static fn(): int => mt_rand(3, 11), range(1, mt_rand(4, 14)));
-    $count   = count($heights);
-    $lowest  = PHP_INT_MAX;
-    for ($a = 1; $a < $count - 1; $a++) {
-        for ($b = $a + 1; $b < $count; $b++) {
-            $lowest = min($lowest, max(array_sum(array_slice($heights, 0, $a)), array_sum(array_slice($heights, $a, $b - $a)), array_sum(array_slice($heights, $b))));
-        }
-    }
-    $sizes  = djs_solution_columns($heights);
-    $wrong += (int) !(count($sizes) === 3 && min($sizes) > 0 && array_sum($sizes) === $count && max(djs_solution_column_heights($heights, $sizes)) === $lowest);
-}
-check("Spalten: 200 Verteilungen, keine Spalte leer, keine Verteilung niedriger", $wrong, 0);
+// Ein System als Bereich fuer das Raster der Toolbox
+$area = djs_solution_area(["slug" => "windows", "name" => "Windows", "icon" => "laptop", "entries" => [
+    $entry(1, $windows, ["slug" => "server", "name" => "Windows Server"], ["code" => "0x709, 0x70A", "fix" => "Erst `gpupdate /force`, dann neu starten", "text" => "Der Drucker `fehlt`"]),
+    $entry(2, $windows, ["slug" => "server", "name" => "Windows Server"], ["text" => "Nur die Meldung"]),
+    $entry(3, $windows, null, ["code" => "<b>", "fix" => "Dasselbe `tun`", "text" => "Dasselbe tun"]),
+]]);
+check("Bereich: Name, Kurzname, Symbol", [$area["slug"], $area["name"], $area["icon"], $area["desc"]], ["windows", "Windows", "laptop", ""]);
+check("Bereich: jeder Unterbegriff einmal", $area["subs"], ["server" => "Windows Server"]);
+check("Bereich: Art und Adresse der Eintraege", [array_unique(array_column($area["tools"], "kind")), $area["tools"][1]["url"]], [["entry"], "https://eigene.example/loesungen/2/"]);
+check("Bereich: kurze Loesung ohne Zeichen fuer Befehle, sonst die Meldung", array_column($area["tools"], "text"), ["Erst gpupdate /force, dann neu starten", "Nur die Meldung", "Dasselbe tun"]);
+check("Bereich: Merkmal nur, wenn es mehr sagt als die Loesung", array_column($area["tools"], "lead"), ["Der Drucker fehlt", "", ""]);
+check("Bereich: erster Code als Kennung, maskiert", array_column($area["tools"], "badge"), ["0x709", "", "&lt;b&gt;"]);
 
 $query = ["view" => "log", "system" => "outlook"];
 check("System aus der Adresse", djs_solution_pages()->area(), ["slug" => "outlook", "name" => "Outlook", "icon" => "laptop"]);

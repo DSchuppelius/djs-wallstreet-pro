@@ -61,7 +61,7 @@ $first   = (array) ($args["entries"][0] ?? []); ?>
                 </ul>
                 <div class="solution-log__pane solution-detail" id="solution-pane" role="region" aria-label="<?php esc_attr_e("Preview", "djs-wallstreet-pro"); ?>" data-solution-pane data-script-only><?php get_template_part("template-parts/solution/detail", null, ["entry" => $first]); ?></div>
             </div>
-            <?php get_template_part("template-parts/catalog/foot", null, ["hub" => djs_solutions_hub()]); ?>
+            <?php get_template_part("template-parts/catalog/foot", null, ["hub" => djs_solutions_hub(), "inside" => true]); ?>
         </div>
     </div>
 </article>

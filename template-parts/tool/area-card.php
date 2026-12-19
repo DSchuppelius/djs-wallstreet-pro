@@ -19,6 +19,10 @@
  * Kachelstil (tile_style.php), nur in der Uebersicht: tile (Name des Stils), cells (Felder im Mosaik),
  * symbol (Kuerzel im Stil "Element", Anfangsbuchstabe im Stil "Inhalt"), flaps (Fallblaetter je Zeile
  * auf der Anzeigetafel). Er bestimmt, welche Teile die Karte zeigt (djs_tile_parts()).
+ * texts (nur dort): 1 - unter jedem Eintrag sein ganzer Kurztext statt einer Zeile davon, auch wenn der Stil
+ * ihn sonst weglaesst; 2 - davor noch sein zweiter Text ("lead"). Ein Eintrag darf statt eines Tools auch einer
+ * von "Fehler und Loesungen" sein (kind DJS_TILE_KIND_ENTRY); dann steht vor dem Titel seine Kennung ("badge",
+ * fertiges HTML), und "lead" sagt, woran man den Fehler erkennt.
  * level: Ebene des Titels (Standard 3, unter einer Abschnittsueberschrift; 2, wo die Karten
  * direkt unter dem Seitentitel stehen - sonst fehlte in der Gliederung eine Ebene).
  */
@@ -58,11 +62,12 @@ $count = count($tools);
 $shown = array_slice($tools, 0, $limit);
 $accent = djs_accent_style();
 $facts  = ["name" => (string) $area["name"], "count" => $count, "index" => $index + 1, "total" => (int) ($args["total"] ?? 0), "max" => (int) ($args["max"] ?? 0),
-    "label" => $kind === DJS_TOOL_KIND_DATA ? __("Tables", "djs-wallstreet-pro") : __("Tools", "djs-wallstreet-pro")];
+    "label" => djs_tile_kind_label($kind)];
 $glyph  = djs_accent_card_markup($accent, "icon", $facts);
 $face   = $glyph !== "" ? $glyph /* SVG aus festen Teilen */ : '<span class="material-icons">' . esc_html($icon) . "</span>";
 $cells  = max(1, (int) ($args["cells"] ?? 1));
 $part   = djs_tile_parts($tile, $cells);
+$full   = (int) ($args["texts"] ?? 0);
 $symbol = in_array($tile, ["element", "toc"], true) ? (string) ($args["symbol"] ?? "") : "";
 $rest   = $count - count($shown);
 // Schublade: Die Karte klappt auf, der Kopf ist ihr Griff - der Weg zum Bereich steht deshalb immer darin
@@ -98,18 +103,13 @@ $level  = in_array($level, [2, 3, 4], true) ? $level : 3; ?>
                 <?php }
             }
             foreach ($shown as $tool) { ?>
-                <li><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a><?php
+                <li><?php if (($tool["badge"] ?? "") !== "") { ?><code class="tool-area-card__badge"><?php echo $tool["badge"]; // maskiert, siehe oben ?></code><?php } ?><a href="<?php echo esc_url($tool["url"]); ?>"<?php echo $tool["text"] !== "" ? ' title="' . esc_attr($tool["text"]) . '"' : ""; ?>><?php echo esc_html($tool["title"]); ?></a><?php
+                    if ($full > 1 && ($tool["lead"] ?? "") !== "") { ?><span class="tool-area-card__text tool-area-card__text--full"><?php echo esc_html($tool["lead"]); ?></span><?php }
                     // Uebersicht "hub": darunter eine Zeile aus dem Kurztext des Tools (der ganze Text steht im title des Links)
-                    if ($part["text"] && !empty($args["subs"]) && $tool["text"] !== "") { ?><span class="tool-area-card__text"><?php echo esc_html($tool["text"]); ?></span><?php } ?></li>
+                    if (($part["text"] || $full) && !empty($args["subs"]) && $tool["text"] !== "") { ?><span class="tool-area-card__text<?php echo $full ? " tool-area-card__text--full" : ""; ?>"><?php echo esc_html($tool["text"]); ?></span><?php } ?></li>
             <?php }
             if ($rest > 0 && in_array($tile, DJS_TILE_REST_LINE, true)) { ?>
-                <li><a class="tool-area-card__rest" href="<?php echo esc_url($url); ?>"><?php
-                    $more = $kind === DJS_TOOL_KIND_DATA
-                        /* translators: %s: number of further tables of an area */
-                        ? _n("%s more table", "%s more tables", $rest, "djs-wallstreet-pro")
-                        /* translators: %s: number of further tools of an area */
-                        : _n("%s more tool", "%s more tools", $rest, "djs-wallstreet-pro");
-                    echo esc_html(sprintf($more, number_format_i18n($rest))); ?></a></li>
+                <li><a class="tool-area-card__rest" href="<?php echo esc_url($url); ?>"><?php echo esc_html(djs_tile_rest_label($kind, $rest)); ?></a></li>
             <?php } ?>
         </ul>
     <?php } ?>

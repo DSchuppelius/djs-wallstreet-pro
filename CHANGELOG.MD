@@ -1,5 +1,16 @@
 ### Versionhistory
 
+#### Version 3.67.0:
+
+1. Die Uebersichten von "Fehler & Loesungen" und "Ratgeber" sind aufgebaut wie die Toolbox: alle Karten auf einer gemeinsamen Flaeche, in einer Reihe gleich hoch, im gewaehlten Kachelstil (Customizer > Theme-Stil). Bisher standen die Karten einzeln mit Luecken darunter und daneben
+2. Verzeichnisse mit wenigen Karten fuellen ihre Reihen (.card-grid--fill): Bleiben fuer die letzte eine oder zwei, teilen sie sich die ganze Breite, aus 3 + 1 wird 2 + 2. Kachelstile mit eigenem Raster haben dafuer eigene Regeln
+3. "Fehler & Loesungen": Vor dem Titel steht der Fehlercode. Auch die laengste Karte zeigt neben kurzen nur drei Eintraege und den Weg zu allen; kurze Karten zeigen dafuer die kurze Loesung, mit nur einem Eintrag auch, woran man den Fehler erkennt. Filter djs_solution_card_limit: Vorgabe jetzt 4 statt 8
+4. "Ratgeber": Die Karten sind gebaut wie die eines Tools, mit Farbfeld, Bereich, Schritten und Angaben
+5. Das Raster der Bereichskarten gibt es einmal (template-parts/tool/area-grid.php); am Aussehen der Toolbox aendert sich nichts. djs_solution_columns() und djs_solution_column_heights() entfallen
+6. Der Hinweis auf die gemeinsame Uebersicht der Hauptseite steht auf einer eigenen Flaeche wie der unter der Toolbox
+7. Neue Texte in zwoelf Sprachen
+8. Tests: Systeme als Bereiche (tests/solutions.test.php), Eintraege, Kennung und Kurztexte in jedem Kachelstil (tests/tile-style.test.php)
+
 #### Version 3.66.1:
 
 1. "Fehler & Loesungen", Ansicht "Suchfeld": Die Karten der Systeme nutzen die ganze Breite. Mit wenigen Systemen, darunter einem mit vielen Eintraegen, blieb rechts ein Drittel leer (live an drei Websites, 376 px): Der Spaltensatz des Browsers fuellt nur so viele Spalten, wie die hoechste Karte erzwingt, WebKit liess in solchen Faellen alles in einer. Die Verteilung rechnet jetzt das Theme (djs_solution_columns: Reihenfolge bleibt, hoechste Spalte so niedrig wie moeglich, keine leer), angeordnet wird mit Grid nach der Breite des Platzes. Ein oder zwei Systeme teilen sich die ganze Breite

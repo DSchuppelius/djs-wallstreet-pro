@@ -3524,8 +3524,8 @@ msgid "Tile style"
 msgstr "Kachelstil"
 
 #: functions/customizer/childs/customizer-theme_style.php
-msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
-msgstr "Wie die Karten von Toolbox und Databox aufgebaut sind. Gilt für die Darstellung „Hub“ (Toolbox > Einstellungen) und lässt sich mit jedem Akzentstil kombinieren. Ab „Lochwand“ haben die Karten eine eigene Form: Der Akzentstil zeigt sich dann an den Überschriften der Seite."
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings), to the overviews of errors and solutions and of the guides, and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
+msgstr "Wie die Karten von Toolbox und Databox aufgebaut sind. Gilt für die Darstellung „Hub“ (Toolbox > Einstellungen) und für die Übersichten von „Fehler & Lösungen“ und „Ratgeber“ und lässt sich mit jedem Akzentstil kombinieren. Ab „Lochwand“ haben die Karten eine eigene Form: Der Akzentstil zeigt sich dann an den Überschriften der Seite."
 
 #: functions/theme/tile_style.php
 msgid "Classic (icon, name and number on top, the tools below)"
@@ -3844,14 +3844,6 @@ msgstr "Um Hilfe bitten"
 #: template-parts/solution/overview-search.php:69
 msgid "Entries"
 msgstr "Einträge"
-
-#. translators: %s: number of entries
-#: template-parts/solution/overview-search.php:77
-#, php-format
-msgid "%s entry"
-msgid_plural "%s entries"
-msgstr[0] "%s Eintrag"
-msgstr[1] "%s Einträge"
 
 #: template-parts/solution/single.php:41
 msgid "Service"
@@ -4334,3 +4326,15 @@ msgstr "Alles zu %s"
 #: template-parts/media/sounds.php:18
 msgid "Stop all"
 msgstr "Alle anhalten"
+
+#: functions/theme/tile_style.php
+msgid "Entry"
+msgstr "Eintrag"
+
+#. translators: %s: number of further entries of an area
+#: functions/theme/tile_style.php
+#, php-format
+msgid "%s more entry"
+msgid_plural "%s more entries"
+msgstr[0] "%s weiterer Eintrag"
+msgstr[1] "%s weitere Einträge"

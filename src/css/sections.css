@@ -2673,6 +2673,37 @@
         white-space: nowrap;
     }
 
+    /* ... oder der ganze, wo die Karte Platz dafuer hat (area-card.php, texts) */
+    .tool-area-card__text--full {
+        display: -webkit-box;
+        margin-top: 0.15rem;
+        font-size: 0.875rem;
+        white-space: normal;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        line-clamp: 4;
+    }
+
+    .tool-area-card__text--full + .tool-area-card__text--full {
+        margin-top: 0.4rem;
+    }
+
+    /* Kennung vor dem Titel, z. B. ein Fehlercode */
+    .tool-area-card__badge {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin-bottom: 0.2rem;
+        padding: 0.05rem 0.4rem;
+        border-radius: 0.25rem;
+        background: var(--tool-tab-open);
+        color: inherit;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
     /* Telefon: Der Kurztext einer Tool-Karte hoechstens zweizeilig - bei 40 und mehr Tools je
        Bereich wird die Liste sonst sehr lang; etwas weniger Rand in den Gruppen */
     @media (max-width: 30rem) {
@@ -2779,6 +2810,50 @@
     @media (48rem <= width < 64rem) {
         .tool-area-grid.card-grid--3 {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    /* Volle Reihen (.card-grid--fill): Bleiben fuer die letzte Reihe nur eine oder zwei Karten, teilen sie sich
+       die ganze Breite - bei einer gibt die Reihe darueber eine ab (2 + 2 statt 3 + 1). Gerechnet in halben
+       Spalten: sechs bei drei Karten, vier bei zwei. Fuer Verzeichnisse mit wenigen Karten; :nth-child(3n + 1)
+       zusammen mit :nth-last-child(...) trifft nur, wenn die Zahl der Karten genau diesen Rest laesst.
+       :where(): Ein Kachelstil mit eigenem Raster (tiles.css) geht immer vor. */
+    :where(.card-grid--fill) > * {
+        min-width: 0;
+    }
+
+    @media (48rem <= width < 64rem) {
+        :where(.card-grid--fill).card-grid--3 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        :where(.card-grid--fill > :nth-child(odd):last-child) {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (width >= 64rem) {
+        :where(.card-grid--fill).card-grid--3 {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+
+        :where(.card-grid--fill > *) {
+            grid-column: span 2;
+        }
+
+        /* Rest zwei: die letzten beiden */
+        :where(.card-grid--fill > :nth-child(3n + 1):nth-last-child(2)),
+        :where(.card-grid--fill > :nth-child(3n + 2):last-child),
+        /* Rest eins: die letzten vier */
+        :where(.card-grid--fill > :nth-child(3n + 1):nth-last-child(4)),
+        :where(.card-grid--fill > :nth-child(3n + 2):nth-last-child(3)),
+        :where(.card-grid--fill > :nth-child(3n):nth-last-child(2)),
+        :where(.card-grid--fill > :nth-child(3n + 1):last-child) {
+            grid-column: span 3;
+        }
+
+        :where(.card-grid--fill > :only-child) {
+            grid-column: 1 / -1;
         }
     }
 
