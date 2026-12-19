@@ -14,8 +14,8 @@
 defined("ABSPATH") || exit;
 
 $total  = count($args["guide"]["steps"] ?? []);
-$values = (array) $args["values"];
-$help   = (array) $args["help"]; ?>
+$values = (array) ($args["values"] ?? []);
+$help   = (array) ($args["help"] ?? []); ?>
 <aside class="guide__side surface-card" aria-label="<?php esc_attr_e("Progress and help", "djs-wallstreet-pro"); ?>">
     <div class="guide__sticky">
         <?php if ($total) { ?>

@@ -11,9 +11,15 @@
  * Adresse; Skripte koennen sie ohne Neuladen umsetzen (data-view).
  * $args: views ([Name => [Symbol, Beschriftung, Adresse]]), view (die gewaehlte).
  */
-defined("ABSPATH") || exit; ?>
+defined("ABSPATH") || exit;
+
+$views   = (array) ($args["views"] ?? []);
+$current = (string) ($args["view"] ?? "");
+if (!$views) {
+    return;
+} ?>
 <nav class="catalog-views" aria-label="<?php esc_attr_e("View", "djs-wallstreet-pro"); ?>">
-    <?php foreach ((array) $args["views"] as $name => [$icon, $label, $url]) { ?>
-        <a class="catalog-chip" data-view="<?php echo esc_attr((string) $name); ?>" href="<?php echo esc_url($url); ?>"<?php echo $name === $args["view"] ? ' aria-current="true"' : ""; ?>><span class="material-icons" aria-hidden="true"><?php echo esc_html($icon); ?></span><?php echo esc_html($label); ?></a>
+    <?php foreach ($views as $name => [$icon, $label, $url]) { ?>
+        <a class="catalog-chip" data-view="<?php echo esc_attr((string) $name); ?>" href="<?php echo esc_url($url); ?>"<?php echo (string) $name === $current ? ' aria-current="true"' : ""; ?>><span class="material-icons" aria-hidden="true"><?php echo esc_html($icon); ?></span><?php echo esc_html($label); ?></a>
     <?php } ?>
 </nav>

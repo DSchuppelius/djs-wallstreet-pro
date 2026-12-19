@@ -14,22 +14,27 @@
  */
 defined("ABSPATH") || exit;
 
-$post  = $args["post"];
-$guide = $args["guide"];
+$post  = $args["post"] ?? null;
+$guide = $args["guide"] ?? null;
+if (!$post instanceof WP_Post || !is_array($guide)) {
+    return;
+}
+$meta  = (array) ($args["meta"] ?? []);
+$views = (array) ($args["views"] ?? []);
 $url   = (string) get_permalink($post);
 $needs = $guide["needs"] ? DJS_Guide_Text::items($guide["needs"]["html"]) : []; ?>
 <article id="post-<?php echo (int) $post->ID; ?>" <?php post_class("entry entry--page surface-card", $post); ?> data-guide="<?php echo esc_attr(djs_guide_key(get_current_blog_id(), (int) $post->ID)); ?>" data-view="sheet">
     <div class="entry__body">
         <div class="catalog-head do-not-print">
             <button type="button" class="btn btn-primary btn-sm" data-action="print" data-guide-print data-script-only><?php esc_html_e("Print", "djs-wallstreet-pro"); ?></button>
-            <?php get_template_part("template-parts/catalog/views", null, ["views" => $args["views"], "view" => "sheet"]); ?>
+            <?php get_template_part("template-parts/catalog/views", null, ["views" => $views, "view" => "sheet"]); ?>
         </div>
         <div class="entry-content">
             <div class="guide-sheet">
                 <header class="guide-sheet__head">
                     <div>
                         <p class="guide-sheet__title"><?php echo esc_html(djs_tool_plain(get_the_title($post))); ?></p>
-                        <p class="guide-sheet__meta"><?php echo esc_html(implode(" · ", array_merge([(string) wp_parse_url($url, PHP_URL_HOST)], $args["meta"]))); ?></p>
+                        <p class="guide-sheet__meta"><?php echo esc_html(implode(" · ", array_merge([(string) wp_parse_url($url, PHP_URL_HOST)], $meta))); ?></p>
                         <p class="guide-sheet__lines"><span><?php esc_html_e("Date", "djs-wallstreet-pro"); ?></span><span><?php esc_html_e("Name", "djs-wallstreet-pro"); ?></span></p>
                     </div>
                     <?php echo djs_guide_qr($url); // SVG aus festen Teilen ?>
