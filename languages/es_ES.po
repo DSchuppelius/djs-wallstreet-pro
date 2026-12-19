@@ -384,8 +384,8 @@ msgstr "Correo electrónico:"
 
 #: C:\xampp\htdocs\wp_pro\wp-content\themes\wallstreet-pro/comments.php:89
 #: C:\xampp\htdocs\wp_pro\wp-content\themes\wallstreet-pro/contact-us.php:112
-msgid "Message:"
-msgstr "Mensaje:"
+msgid "Error message"
+msgstr "Mensaje de error"
 
 #: C:\xampp\htdocs\wp_pro\wp-content\themes\wallstreet-pro/comments.php:90
 msgid "Logged in as "
@@ -2595,8 +2595,8 @@ msgid "Copy"
 msgstr "Copiar"
 
 #: functions/theme/solutions.php:282
-msgid "Solution in brief:"
-msgstr "Solución breve:"
+msgid "Solution in brief"
+msgstr "Solución breve"
 
 #: functions/theme/solutions.php:285
 msgid "Cause"

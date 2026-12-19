@@ -12,6 +12,8 @@
  *     der "Aehnlichen Beitraege" ist ein Abschnitt der Seite wie "Mehr aus ..." und steht deshalb auf
  *     Ebene 2 - die des Themes (Jetpack ohne Ueberschrift) wie Jetpacks eigene. Was ein anderer
  *     Filter gebaut hat, bleibt.
+ *   - Filter jetpack_relatedposts_filter_enabled_for_request: Der Block fehlt, wo die Seite eines Eintrags
+ *     selbst weitere nennt ("Mehr zu ..."), sonst bleibt Jetpacks Entscheidung.
  *   - Die Stile haengen an der Klasse, nicht am Tag (src/css/plugins.css).
  */
 PHP_SAPI === "cli" || exit;
@@ -38,6 +40,7 @@ function __($text, $domain = "") { return ["Similar tools" => "Ähnliche Tools",
 function esc_html($text): string { return htmlspecialchars((string) $text, ENT_QUOTES, "UTF-8", false); }
 $is_tool = false;
 function djs_is_tool_single(): bool { global $is_tool; return $is_tool; }
+$related = false; // nennt die Seite des Eintrags selbst weitere?
 $similar = "";  // Beitragstyp mit eigenem Verzeichnis (DJS_Catalog_Pages): seine Ueberschrift
 function djs_catalog_single(): ?object {
     global $similar;
@@ -46,6 +49,9 @@ function djs_catalog_single(): ?object {
         }
         public function similar(): string {
             return $this->similar;
+        }
+        public function shows_related(): bool {
+            return $GLOBALS["related"];
         }
     };
 }
@@ -77,6 +83,16 @@ foreach ([
 ] as $name => $html) {
     check("bleibt: $name", $headline($html), $html);
 }
+
+// Doppelt: Die Seite eines Eintrags nennt selbst weitere
+check("ein Filter fuer den Block", count($filters["jetpack_relatedposts_filter_enabled_for_request"] ?? []), 1);
+$enabled = $filters["jetpack_relatedposts_filter_enabled_for_request"][0];
+check("Beitrag: wie Jetpack entscheidet", [$enabled(true), $enabled(false)], [true, false]);
+$similar = "Ähnliche Einträge";
+check("Eintrag ohne eigene Liste: der Block bleibt", $enabled(true), true);
+$related = true;
+check("Eintrag mit eigener Liste: kein Block", [$enabled(true), $enabled(false)], [false, false]);
+$similar = "";
 
 // Stile nach der Klasse
 $css = (string) file_get_contents(__DIR__ . "/../src/css/plugins.css");

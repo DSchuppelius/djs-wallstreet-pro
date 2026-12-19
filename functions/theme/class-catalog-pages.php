@@ -40,6 +40,7 @@ final class DJS_Catalog_Pages {
      *   part         Ordner in template-parts/ (hit.php: ein Eintrag als Zeile)
      *   area_name    Funktion(Eintrag): Name des Bereichs
      *   similar      Ueberschrift ueber aehnlichen Eintraegen (Funktion)
+     *   related      Funktion(Beitrags-ID, Anzahl): weitere Eintraege desselben Bereichs, wie sie die Seite eines Eintrags zeigt
      *   badge        Funktion(Eintrag): Kennung vor dem Titel, z. B. der Fehlercode
      *   keywords     Funktion(Eintrag): Schlagwoerter fuer <meta name="keywords">
      *   about        Ein Satz auf Englisch fuer Programme (llms.txt)
@@ -221,6 +222,11 @@ final class DJS_Catalog_Pages {
     public function title(): string {
         $title = $this->setting("archive_title");
         return $title !== "" ? $title : $this->call("title");
+    }
+
+    /** Nennt die aufgerufene Einzelseite selbst weitere Eintraege ("Mehr zu ...")? */
+    public function shows_related(): bool {
+        return $this->is_single() && $this->call("related", get_queried_object_id(), 1) !== [];
     }
 
     /** Ueberschrift ueber aehnlichen Eintraegen (Jetpack). */

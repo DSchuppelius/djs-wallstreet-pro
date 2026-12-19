@@ -98,6 +98,7 @@
        Titels reicht ueber die ganze Zeile */
     .catalog-hit {
         position: relative;
+        isolation: isolate;
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto;
         gap: 0.25rem 1rem;
@@ -117,6 +118,92 @@
 
     .catalog-hit:hover {
         background: var(--tool-group-fill);
+    }
+
+    /* Wenige Eintraege nebeneinander ("Mehr zu ..."): dieselbe Zeile als Karte, alle gleich hoch. Sie teilen sich
+       die ganze Breite, auch wenn es weniger als vier sind. */
+    .catalog-hits--cards,
+    .entry-content .catalog-hits--cards {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.625rem;
+    }
+
+    @media (width >= 40rem) {
+        .catalog-hits--cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .catalog-hits--cards > :nth-child(odd):last-child {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (width >= 64rem) {
+        .catalog-hits--cards {
+            grid-template-columns: none;
+            grid-auto-columns: minmax(0, 1fr);
+            grid-auto-flow: column;
+        }
+
+        .catalog-hits--cards > :nth-child(odd):last-child {
+            grid-column: auto;
+        }
+    }
+
+    /* Oben Symbol, Kennung und Pfeil, darunter Titel und Kurztext, am unteren Rand die Angaben. Die Karte ist das
+       Raster, die Teile des Textblocks liegen direkt darin (display: contents). */
+    .catalog-hits--cards > .catalog-hit,
+    .catalog-hits--cards > .catalog-hit:first-child {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-rows: minmax(1.75rem, auto) auto 1fr;
+        gap: 0.4rem 0.625rem;
+        padding: 0.875rem 1.125rem 0.9rem;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+        border-radius: var(--radius-small);
+        background: var(--tool-group-fill);
+        transition: border-color 0.3s ease;
+    }
+
+    .catalog-hits--cards > .catalog-hit:hover {
+        border-color: var(--color-primary);
+    }
+
+    .catalog-hits--cards .catalog-hit__body {
+        display: contents;
+    }
+
+    .catalog-hits--cards .catalog-hit__body > * {
+        grid-column: 1 / -1;
+    }
+
+    .catalog-hits--cards .catalog-hit__body > :first-child:not(.catalog-hit__title) {
+        grid-row: 1;
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .catalog-hits--cards .catalog-hit__go {
+        grid-row: 1;
+        grid-column: 3;
+    }
+
+    .catalog-hits--cards .catalog-hit__title {
+        grid-row: 2;
+        font-size: 1.0625rem;
+    }
+
+    .catalog-hits--cards .catalog-hit__text {
+        grid-row: 3;
+        align-self: start;
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+    }
+
+    .catalog-hits--cards .catalog-hit__meta {
+        align-self: end;
     }
 
     /* Als Kachel zwischen Beitraegen (Suche) */
@@ -159,9 +246,11 @@
         text-decoration: none;
     }
 
+    /* z-index: Gedaempfte Teile (opacity) laegen sonst darueber und fingen den Klick ab */
     .catalog-hit__title a::after {
         content: "";
         position: absolute;
+        z-index: 1;
         inset: 0;
     }
 

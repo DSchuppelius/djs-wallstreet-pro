@@ -7,9 +7,11 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Ein Eintrag aus "Fehler und Loesungen" (zwischen get_header und get_footer): links Fehlercode,
- * Meldung, kurze Loesung, Ursache, Schritte und "Worauf achten?" (djs_solution_content), rechts die
- * Eckdaten, passende Tools und der Weg zur Hilfe. Darunter weitere Eintraege zum selben System.
+ * Ein Eintrag aus "Fehler und Loesungen" (zwischen get_header und get_footer), in voller Breite auf einer
+ * Flaeche: oben je zwei gleich hohe Felder nebeneinander - Meldung mit Fehlercode, kurze Loesung, Ursache,
+ * Eckdaten -, darunter die Schritte und "Worauf achten?" (djs_solution_content), die Herkunft, am Ende passende Tools und der
+ * Weg zur Hilfe. Eine Spalte daneben gibt es nicht: Die Schritte sind mal drei, mal hundert Zeilen lang, neben
+ * ihnen bliebe immer ein leeres Stueck. Unter dem Eintrag weitere zum selben System.
  * Autor und Veroeffentlichungsdatum stehen nicht da: Bei einer Loesung zaehlt ihr Stand.
  */
 defined("ABSPATH") || exit;
@@ -25,77 +27,38 @@ while (have_posts()) {
     $post    = get_post($post_id);
     $locked  = post_password_required($post_id);
     $path    = djs_tools_area_path($post_id, SOLUTION_TAXONOMY);
-    $system  = $path ? (string) end($path)["name"] : "";
-    $codes   = $locked ? [] : djs_solution_codes(djs_solution_get($post_id, "code"));
-    $origin  = $locked ? ["kind" => ""] : djs_solution_origin($post_id);
     $tools   = $locked ? [] : djs_solution_tools($post_id);
     $help    = djs_solution_help();
-    $related = djs_solutions_related($post_id, 5);
+    $related = djs_solutions_related($post_id, 4); ?>
 
-    // Eckdaten: Bezeichnung => HTML (maskiert)
-    $facts = [];
-    if ($path) {
-        $facts[__("System", "djs-wallstreet-pro")] = '<a href="' . esc_url(djs_solution_pages()->box((string) $path[0]["slug"])["url"]) . '">' . esc_html($system) . "</a>";
-    }
-    if (!$locked && ($service = djs_solution_get($post_id, "service")) !== "") {
-        $facts[__("Service", "djs-wallstreet-pro")] = esc_html($service);
-    }
-    if ($codes) {
-        $facts[_n("Error code", "Error codes", count($codes), "djs-wallstreet-pro")] = implode("<br>", array_map(static fn(string $code): string => "<code>" . djs_solution_code_html($code) . "</code>", $codes));
-    }
-    $facts[_x("As of", "date of the last check", "djs-wallstreet-pro")] = esc_html(djs_catalog_date(djs_solution_checked($post), true));
-    if ($origin["kind"] !== "") {
-        $source = $origin["kind"] === "source" && $origin["name"] !== ""
-            ? ": " . ($origin["url"] !== "" ? '<a href="' . esc_url($origin["url"]) . '" rel="noopener">' . esc_html($origin["name"]) . "</a>" : esc_html($origin["name"]))
-            : "";
-        $facts[__("Origin", "djs-wallstreet-pro")] = esc_html($origin["label"]) . $source;
-    } ?>
-
-    <div class="catalog-page">
-        <article id="post-<?php the_ID(); ?>" <?php post_class("entry entry--page surface-card"); ?>>
-            <div class="entry__body">
-                <?php if ($codes) { /* Den Titel nennt das Banner; hier beginnt der Eintrag gleich mit Code und Meldung */ ?>
-                    <p class="solution__code"><span class="screen-reader-text"><?php esc_html_e("Error code", "djs-wallstreet-pro"); ?>: </span><code class="solution-badge"><?php echo djs_solution_code_html($codes[0]); // maskiert ?></code></p>
-                <?php } ?>
-                <div class="entry-content solution__body"><?php djs_solution_content($post_id); ?></div>
-                <?php wp_link_pages([
-                    "before" => '<nav class="page-links" aria-label="' . esc_attr__("Page", "djs-wallstreet-pro") . '"><span>' . esc_html__("Page", "djs-wallstreet-pro") . ":</span>",
-                    "after"  => "</nav>",
-                ]); ?>
-            </div>
-        </article>
-
-        <div class="catalog-page__side">
-            <?php if (has_post_thumbnail() && !$locked) { ?>
-                <figure class="catalog-box catalog-box--media surface-card"><?php the_post_thumbnail("medium_large", ["sizes" => "(min-width: 62rem) 20rem, 100vw"]); ?></figure>
+    <article id="post-<?php the_ID(); ?>" <?php post_class("entry entry--page surface-card"); ?>>
+        <div class="entry__body solution">
+            <div class="solution-panels"><?php echo djs_solution_case($post); // Texte darin sind maskiert ?></div>
+            <div class="entry-content solution__body"><?php
+                // Beitragsbild: neben den Schritten, wie in einem Ratgeber
+                if (has_post_thumbnail() && !$locked) { ?>
+                    <div class="solution__image"><?php the_post_thumbnail("medium_large", ["sizes" => "(min-width: 48rem) 22rem, 100vw"]); ?></div>
+                <?php }
+                djs_solution_content($post_id); ?></div>
+            <?php echo djs_solution_source($post_id); // maskiert ?>
+            <?php wp_link_pages([
+                "before" => '<nav class="page-links" aria-label="' . esc_attr__("Page", "djs-wallstreet-pro") . '"><span>' . esc_html__("Page", "djs-wallstreet-pro") . ":</span>",
+                "after"  => "</nav>",
+            ]);
+            if ($tools || $help) { ?>
+                <div class="solution-panels"><?php
+                    if ($tools) {
+                        $links = array_map(static fn(array $tool): string => '<li><a class="catalog-chip" href="' . esc_url((string) $tool["url"]) . '"><span class="material-icons" aria-hidden="true">'
+                            . esc_html((string) ($tool["icon"] ?? "") !== "" ? (string) $tool["icon"] : djs_tool_default_icon((string) $tool["kind"])) . "</span>" . esc_html((string) $tool["title"]) . "</a></li>", $tools);
+                        echo djs_solution_panel("tools", "construction", __("Matching tools", "djs-wallstreet-pro"), '<ul class="catalog-chips">' . implode("", $links) . "</ul>");
+                    }
+                    if ($help) {
+                        echo djs_solution_panel("help", "support_agent", __("Still not working?", "djs-wallstreet-pro"), ($help["text"] !== "" ? "<p>" . esc_html($help["text"]) . "</p>" : "")
+                            . '<a class="btn btn-primary btn-sm catalog-help-btn" href="' . esc_url($help["url"]) . '">' . esc_html__("Ask for help", "djs-wallstreet-pro") . "</a>");
+                    } ?></div>
             <?php } ?>
-            <section class="catalog-box surface-card" aria-label="<?php esc_attr_e("At a glance", "djs-wallstreet-pro"); ?>">
-                <dl class="catalog-facts">
-                    <?php foreach ($facts as $label => $value) { ?>
-                        <div><dt><?php echo esc_html($label); ?></dt><dd><?php echo $value; // oben maskiert ?></dd></div>
-                    <?php } ?>
-                </dl>
-            </section>
-            <?php if ($tools) { ?>
-                <section class="catalog-box surface-card" aria-labelledby="solution-tools-title">
-                    <h2 class="catalog-box__title" id="solution-tools-title"><?php esc_html_e("Matching tools", "djs-wallstreet-pro"); ?></h2>
-                    <ul class="catalog-box__list">
-                        <?php foreach ($tools as $tool) { ?>
-                            <li><a href="<?php echo esc_url((string) $tool["url"]); ?>"><?php echo esc_html((string) $tool["title"]); ?></a></li>
-                        <?php } ?>
-                    </ul>
-                </section>
-            <?php }
-            if ($help) { ?>
-                <section class="catalog-box surface-card" aria-labelledby="solution-help-title">
-                    <h2 class="catalog-box__title" id="solution-help-title"><?php esc_html_e("Still not working?", "djs-wallstreet-pro"); ?></h2>
-                    <?php if ($help["text"] !== "") { ?><p><?php echo esc_html($help["text"]); ?></p><?php } ?>
-                    <p><a class="btn btn-primary btn-sm catalog-help-btn" href="<?php echo esc_url($help["url"]); ?>"><?php esc_html_e("Ask for help", "djs-wallstreet-pro"); ?></a></p>
-                </section>
-            <?php }
-            get_template_part("template-parts/content/filler"); ?>
         </div>
-    </div>
+    </article>
 
     <?php if ($related && $path) {
         $title = (string) $path[0]["name"]; ?>
@@ -103,7 +66,7 @@ while (have_posts()) {
             <h2 class="tool-related__title" id="solution-related-title"><?php
                 /* translators: %s: name of a system, e.g. "Windows" */
                 echo esc_html(sprintf(__("More on %s", "djs-wallstreet-pro"), $title)); ?></h2>
-            <ul class="catalog-hits">
+            <ul class="catalog-hits catalog-hits--cards">
                 <?php foreach ($related as $entry) {
                     get_template_part("template-parts/solution/hit", null, ["entry" => $entry]);
                 } ?>

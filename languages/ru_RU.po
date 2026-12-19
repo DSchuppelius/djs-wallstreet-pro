@@ -1856,12 +1856,12 @@ msgid "Copy"
 msgstr "Копировать"
 
 #: functions/theme/solutions.php:278
-msgid "Message:"
-msgstr "Сообщение:"
+msgid "Error message"
+msgstr "Сообщение об ошибке"
 
 #: functions/theme/solutions.php:282
-msgid "Solution in brief:"
-msgstr "Краткое решение:"
+msgid "Solution in brief"
+msgstr "Краткое решение"
 
 #: functions/theme/solutions.php:285
 msgid "Cause"

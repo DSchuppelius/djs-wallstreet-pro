@@ -2912,11 +2912,11 @@ msgid "Copy"
 msgstr ""
 
 #: functions/theme/solutions.php:278
-msgid "Message:"
+msgid "Error message"
 msgstr ""
 
 #: functions/theme/solutions.php:282
-msgid "Solution in brief:"
+msgid "Solution in brief"
 msgstr ""
 
 #: functions/theme/solutions.php:285

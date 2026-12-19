@@ -9,8 +9,8 @@
  *
  * Tests fuer functions/theme/solutions.php ohne WordPress (die benutzten Funktionen von WordPress und
  * des Post-Types-Plugins sind unten nachgebildet): php tests/solutions.test.php
- *   - Eintrag: Reihenfolge der Felder um den Inhalt, Ueberschrift "Loesung" nur wo noetig, alles
- *     maskiert, mit Passwort nichts ausser dem Formular
+ *   - Eintrag: Felder ueber dem Inhalt (Meldung mit Codes, kurze Loesung, Ursache, Eckdaten) und danach,
+ *     Ueberschrift "Loesung" nur wo noetig, Quelle, alles maskiert, mit Passwort nichts ausser Stand und Formular
  *   - Befehle: Rahmen mit Knopf um jeden <pre>, vorhandene Knoepfe bleiben
  *   - Uebersicht: Ansicht aus Adresse und Einstellung, Eintraege eines Systems samt Unterbegriff,
  *     Canonical ohne Ansicht, Adressen
@@ -35,7 +35,13 @@ $locked   = false;  // Passwort noch nicht eingegeben
 $catalog  = [];
 $overview = true;
 $scripts  = [];     // eingebundene Skripte
+$path     = [];     // System des Eintrags, oberste Ebene zuerst
+$origin   = ["kind" => "", "label" => "", "name" => "", "url" => ""];
 
+class WP_Post {
+    public function __construct(public int $ID) {
+    }
+}
 class WP_Term {
     public function __construct(public string $slug, public string $name) {
     }
@@ -97,10 +103,29 @@ function is_tax(string $taxonomy): bool {
 function is_singular(string $type): bool {
     return false;
 }
-function post_password_required(int $id): bool {
+function post_password_required(int|WP_Post $post): bool {
     return $GLOBALS["locked"];
 }
+function esc_url(string $url): string {
+    return esc_html(preg_match("~^https?://~", $url) ? $url : "");
+}
+function _x(string $text, string $context, string $domain = ""): string {
+    return $text;
+}
+function _n(string $one, string $many, int $count, string $domain = ""): string {
+    return $count === 1 ? $one : $many;
+}
+// Wie WordPress in Deutsch: gerade Anfuehrungszeichen werden typografisch, in <code> nicht
+function wptexturize(string $text): string {
+    return implode("", array_map(
+        static fn(string $part): string => str_starts_with($part, "<code>") ? $part : (string) preg_replace('/(?<=\w)"/u', "“", $part),
+        preg_split('~(<code>.*?</code>)~s', $text, -1, PREG_SPLIT_DELIM_CAPTURE)
+    ));
+}
 // Theme
+function djs_tools_area_path(int $id, string $taxonomy): array {
+    return $GLOBALS["path"];
+}
 function djs_request_text(string $key): string {
     return (string) ($GLOBALS["query"][$key] ?? "");
 }
@@ -138,6 +163,12 @@ function djs_solutions_hub(): array {
 }
 function djs_solution_values(int $id): array {
     return $GLOBALS["values"] + array_fill_keys(["message", "code", "service", "fix", "cause", "note", "keywords"], "");
+}
+function djs_solution_origin(int $id): array {
+    return $GLOBALS["origin"];
+}
+function djs_solution_checked(WP_Post $post): string {
+    return "2024-05-02";
 }
 function djs_solution_codes(string $code): array {
     return array_values(array_filter(array_map("trim", explode(",", $code))));
@@ -179,14 +210,49 @@ function check(string $name, $actual, $expected): void {
 
 /* ---------- Eintrag ---------- */
 
-$values = ["message" => "Fehler <b>1</b>", "fix" => "`net stop` ausfuehren.", "cause" => "Voll", "note" => "Nur als Admin", "keywords" => "geheim"];
-$html   = djs_solution_compose(1, "<p>Schritt</p>");
-$order  = array_map(static fn(string $part): int|false => strpos($html, $part), ["solution-message", "solution-fix", "<h2>Cause</h2>", "<h2>Solution</h2>", "<p>Schritt</p>", "<h2>What to watch out for</h2>", "Nur als Admin"]);
-$sorted = $order;
-sort($sorted);
-check("Eintrag: alles da und in dieser Reihenfolge", [in_array(false, $order, true), $order === $sorted], [false, true]);
-check("Eintrag: Angaben maskiert, Befehle als <code>", [str_contains($html, "Fehler &lt;b&gt;1&lt;/b&gt;"), str_contains($html, "<code>net stop</code> ausfuehren.")], [true, true]);
-check("Eintrag: Suchbegriffe stehen nicht auf der Seite", str_contains($html, "geheim"), false);
+$values = ["message" => "Fehler <b>1</b> \"so\"", "code" => "0x709, SEC_A", "service" => "Drucker <x>", "fix" => "`net \"stop\"` nach „Plan\" ausfuehren.", "cause" => "„Voll\"", "note" => "Nur als „Admin\"", "keywords" => "geheim"];
+$path   = [["slug" => "windows", "name" => "Windows"], ["slug" => "server", "name" => "Windows & Server"]];
+$post   = new WP_Post(1);
+$places = static function (string $html, array $parts): array {
+    $order  = array_map(static fn(string $part): int|false => strpos($html, $part), $parts);
+    $sorted = $order;
+    sort($sorted);
+    return [in_array(false, $order, true), $order === $sorted];
+};
+$case = djs_solution_case($post);
+check("Felder: alles da und in dieser Reihenfolge", $places($case, ["solution-panel--message", "Error message", "0x709", "SEC_<wbr>A", "Fehler", "solution-panel--fix", "Solution in brief", "net", "solution-panel--cause", "Cause", "Voll", "solution-panel--facts", "At a glance", "System", "Service", "As of"]), [false, true]);
+check("Felder: vier, jedes mit Symbol und Ueberschrift", [substr_count($case, 'class="solution-panel '), substr_count($case, "material-icons"), substr_count($case, "<h2 ")], [4, 4, 4]);
+check("Felder: maskiert", [str_contains($case, "Fehler &lt;b&gt;1&lt;/b&gt;"), str_contains($case, "Drucker &lt;x&gt;"), str_contains($case, "Windows &amp; Server")], [true, true, true]);
+check("Felder: Meldung woertlich, Text mit richtigen Anfuehrungszeichen, Befehl unveraendert", [str_contains($case, "&quot;so&quot;"), str_contains($case, "„Plan“ ausfuehren"), str_contains($case, "„Voll“"), str_contains($case, '<code>net "stop"</code>')], [true, true, true, true]);
+check("Felder: System fuehrt zur obersten Ebene", str_contains($case, '<a href="https://eigene.example/loesungen/?system=windows">Windows &amp; Server</a>'), true);
+check("Felder: Suchbegriffe und Hinweis stehen nicht darin", [str_contains($case, "geheim"), str_contains($case, "Admin")], [false, false]);
+$html = djs_solution_compose(1, "<p>Schritt</p>");
+check("Eintrag: Ueberschrift, Schritte, Hinweis", $places($html, ["<h2>Solution</h2>", "<p>Schritt</p>", "solution-panel--note", "What to watch out for", "Nur als „Admin“"]), [false, true]);
+check("Eintrag: Meldung, Loesung und Ursache stehen nur oben", [str_contains($html, "Fehler"), str_contains($html, "net"), str_contains($html, "Voll")], [false, false, false]);
+
+// Was fehlt, hinterlaesst kein leeres Feld
+$values = ["code" => "0x709"];
+$case   = djs_solution_case($post);
+check("Felder: nur ein Code", [substr_count($case, 'class="solution-panel '), str_contains($case, "Error code</h2>"), str_contains($case, "Error message"), substr_count($case, "0x709")], [2, true, false, 1]);
+$values = ["message" => "Nur die Meldung"];
+$case   = djs_solution_case($post);
+check("Felder: Meldung ohne Code", [str_contains($case, "Error message</h2></div>"), str_contains($case, "solution-codes")], [true, false]);
+$values = [];
+$path   = [];
+$case   = djs_solution_case($post);
+check("Felder: ohne Angaben nur der Stand", [substr_count($case, 'class="solution-panel '), substr_count($case, "<dt>"), str_contains($case, "02.05.2024")], [1, 1, true]);
+
+// Herkunft: eine Zeile unter dem Inhalt
+check("Quelle: keine Angabe", djs_solution_source(1), "");
+$origin = ["kind" => "own", "label" => "Selbst geloest", "name" => "", "url" => ""];
+check("Herkunft: selbst geloest", [str_contains(djs_solution_source(1), "<span>Origin: Selbst geloest</span>"), str_contains(djs_solution_case($post), "Selbst geloest")], [true, false]);
+$origin = ["kind" => "source", "label" => "Nach Quelle", "name" => "Wiki <b> „a\"", "url" => "https://quelle.example/?a=1&b=2"];
+check("Quelle: Name und Link maskiert", str_contains(djs_solution_source(1), '<span>Nach Quelle: <a href="https://quelle.example/?a=1&amp;b=2" rel="noopener">Wiki &lt;b&gt; „a“</a></span>'), true);
+check("Quelle: nicht in den Eckdaten", str_contains(djs_solution_case($post), "Nach Quelle"), false);
+$origin["url"] = "";
+check("Quelle: ohne Adresse nur der Name", [str_contains(djs_solution_source(1), "Wiki"), str_contains(djs_solution_source(1), "<a")], [true, false]);
+
+$values = ["fix" => "Neu starten"];
 foreach (["<h2>Schritte</h2><p>a</p>", "<!-- wp:heading -->\n<h3 class=\"x\">Schritte</h3>", "<div class=\"a\"><div>\n<h2>Schritte</h2></div></div>"] as $content) {
     check("Eintrag: eigene Ueberschrift genuegt: $content", substr_count(djs_solution_compose(1, $content), "<h2>Solution</h2>"), 0);
 }
@@ -195,8 +261,12 @@ $values = [];
 check("Eintrag: freier Text bleibt, wie er ist", djs_solution_compose(1, "<p>Text</p>"), "<p>Text</p>");
 $values = ["message" => "Interna", "fix" => "Interna", "cause" => "Interna", "note" => "Interna"];
 $locked = true;
-check("Passwort: nur das Formular", djs_solution_compose(1, "<form></form>"), "<form></form>");
+$path   = [["slug" => "windows", "name" => "Windows"]];
+check("Passwort: nur das Formular", [djs_solution_compose(1, "<form></form>"), djs_solution_source(1)], ["<form></form>", ""]);
+$case = djs_solution_case($post);
+check("Passwort: oben nur System und Stand", [str_contains($case, "Interna"), substr_count($case, 'class="solution-panel '), substr_count($case, "<dt>")], [false, 1, 2]);
 $locked = false;
+$origin = ["kind" => "", "label" => "", "name" => "", "url" => ""];
 
 /* ---------- Befehle ---------- */
 

@@ -64,7 +64,7 @@ while (have_posts()) {
                 <div class="entry-content guide__body"><?php
                     // Beitragsbild: neben der Einleitung, wie in einem Beitrag oben
                     if (has_post_thumbnail() && !post_password_required($post)) { ?>
-                        <figure class="guide__image"><?php the_post_thumbnail("medium_large", ["sizes" => "(min-width: 40rem) 18rem, 100vw"]); ?></figure>
+                        <div class="guide__image"><?php the_post_thumbnail("medium_large", ["sizes" => "(min-width: 40rem) 18rem, 100vw"]); ?></div>
                     <?php }
                     echo $html; // Ausgabe von the_content ?></div>
                 <?php wp_link_pages([
@@ -85,7 +85,7 @@ while (have_posts()) {
             <h2 class="tool-related__title" id="guide-related-title"><?php
                 /* translators: %s: name of a system, e.g. "Windows" */
                 echo esc_html(sprintf(__("More on %s", "djs-wallstreet-pro"), $title)); ?></h2>
-            <ul class="catalog-hits">
+            <ul class="catalog-hits catalog-hits--cards">
                 <?php foreach ($related as $entry) {
                     djs_guide_pages()->show_hit($entry);
                 } ?>
