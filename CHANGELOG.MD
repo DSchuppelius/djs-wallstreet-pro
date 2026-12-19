@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.64.0:
+
+1. Neuer Bereich "Fehler & Loesungen" (Inhaltstyp aus DJS-Wallstreet-Pro Post-Types 1.28.0): eine Fehlermeldung, ihre Ursache und der Weg zur Behebung, auf Wunsch ueber alle Seiten eines Netzwerks. Das Theme gestaltet Uebersicht und Eintrag (functions/theme/solutions.php, template-parts/solution/, solutions.css und solutions.js nur dort geladen); ohne das Plugin oder mit einer aelteren Version bleibt alles, wie es ist
+2. Uebersicht mit zwei Ansichten, vom Server gerendert: "Suchfeld" (Vorgabe: Meldung einfuegen, der passende Eintrag steht oben, darunter alle Eintraege nach System) und "Ereignisprotokoll" (links die Liste, rechts Ursache und kurze Loesung, Filter nach System und Wort; am Telefon klappt die Vorschau unter der Zeile auf). Die Einstellung des Plugins legt die Vorgabe fest, Besucher wechseln mit ?view=; der Canonical nennt keine Ansicht. Ohne JavaScript bleiben Listen und Systeme bedienbar
+3. Die Suche laeuft im Browser, die eingefuegte Meldung wird nicht uebertragen - sie nennt oft Rechner und Benutzer. Ein Fehlercode im Text schlaegt alles andere (0x709 findet 0x00000709, "Ereignis-ID: 4012" findet "Ereignis 4012"), sonst zaehlt der Anteil passender Woerter. Gibt es keinen Eintrag, aber einen bekannten Code, fuehrt ein Treffer zum Nachschlage-Tool der Toolbox
+4. Eintrag: Fehlercode, Meldung, kurze Loesung, Ursache, Schritte, "Worauf achten?", daneben Eckdaten (System, Dienst, Stand, Herkunft), passende Tools und der Weg zur Hilfe, darunter weitere Eintraege zum System. Befehlsbloecke haben einen Knopf "Kopieren". Mit Passwort bleiben alle Angaben verborgen
+5. Eintraege stehen in den Vorschlaegen der Header-Suche (nach Titel, Meldung und Fehlercode; ein genauer Code steht oben), in den Suchergebnissen mit ihrer Karte, in /llms.txt, im Vorschaubild fuer soziale Netzwerke (System und Code ueber dem Titel), in Brotkruemeln, Menue-Markierung und Druckansicht
+6. Alle neuen Texte in zwoelf Sprachen; russische und tuerkische Uebersetzung mit Regel fuer die Mehrzahl (fehlte)
+7. Tests: tests/solution-search.test.mjs (Codes, Meldungen, kein falscher Treffer, nichts geht ins Netz), tests/solutions.test.php (Felder maskiert, Passwort, Befehle, Ansichten, Systeme, Canonical, Daten des Suchfelds)
+
 #### Version 3.63.14:
 
 1. Startseite: Die Bilder des ersten Abschnitts, der etwas zeigt, laden sofort (hoechstens so viele, wie WordPress Inhaltsbilder sofort laedt, wp_omit_loading_attr_threshold, Vorgabe 3), das erste mit fetchpriority="high". Vorher hatte jedes Kartenbild loading="lazy": Mobil steht das erste Beitragsbild unter dem Slider im ersten Bildschirm und war bei PageSpeed das groesste Element (LCP 3,9 s, davon 1,3 s Verzoegerung; "LCP-Ressourcen sollten nicht loading=lazy verwenden", "fetchpriority=high sollte angewendet werden"). Live nachgestellt (412 px, langsames 4G, CPU 4-fach): Anfrage des Bildes ab 1,7 - 1,9 s statt 3,6 - 3,9 s, fertig nach 3,3 - 3,6 s statt 5,7 - 5,9 s. Ein abgeschalteter Abschnitt zaehlt nicht; hat der erste Abschnitt keine Bilder, laden die weiter unten wie bisher lazy

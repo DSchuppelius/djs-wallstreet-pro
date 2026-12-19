@@ -3702,3 +3702,198 @@ msgstr "Im Netzwerk nimmt eine Website ohne eigenen Kontakt den der Hauptseite."
 #: functions/scripts/load_on_ready.php:40
 msgid "Cookie notice"
 msgstr "Cookie-Hinweis"
+
+#: functions/content/content.php:124
+msgid "Similar entries"
+msgstr "Ähnliche Einträge"
+
+#: functions/customizer/single-blog-options.php:20
+msgid "Logo Width"
+msgstr "Logobreite"
+
+#: functions/theme/solutions.php:121
+msgid "Errors & Solutions"
+msgstr "Fehler & Lösungen"
+
+#. translators: %s: month and year, e.g. "May 2024" - when the solution was last checked
+#: functions/theme/solutions.php:173
+#, php-format
+msgid "As of %s"
+msgstr "Stand %s"
+
+#: functions/theme/solutions.php:260
+msgid "Copied"
+msgstr "Kopiert"
+
+#: functions/theme/solutions.php:260
+msgid "Copy"
+msgstr "Kopieren"
+
+#: functions/theme/solutions.php:278
+msgid "Message:"
+msgstr "Meldung:"
+
+#: functions/theme/solutions.php:282
+msgid "Solution in brief:"
+msgstr "Kurze Lösung:"
+
+#: functions/theme/solutions.php:285
+msgid "Cause"
+msgstr "Ursache"
+
+#: functions/theme/solutions.php:290
+msgid "Solution"
+msgstr "Lösung"
+
+#: functions/theme/solutions.php:295
+msgid "What to watch out for"
+msgstr "Worauf achten?"
+
+#: template-parts/global/header/search-suggest.php:26
+msgid "Tools and solutions"
+msgstr "Tools und Lösungen"
+
+#: template-parts/solution/archive.php:33
+msgid "There is no entry for this system yet."
+msgstr "Zu diesem System gibt es noch keinen Eintrag."
+
+#: template-parts/solution/archive.php:34
+msgid "Show all entries"
+msgstr "Alle Einträge zeigen"
+
+#: template-parts/solution/detail.php:23
+msgid "Cause:"
+msgstr "Ursache:"
+
+#: template-parts/solution/detail.php:24
+msgid "Solution:"
+msgstr "Lösung:"
+
+#: template-parts/solution/detail.php:27
+msgid "Whole entry"
+msgstr "Ganzer Eintrag"
+
+#. translators: %s: link to the shared overview of all sites, with the name of that site's address
+#: template-parts/solution/foot.php:22
+#, php-format
+msgid "The entries of all websites are collected at %s."
+msgstr "Die Einträge aller Webseiten stehen gesammelt unter %s."
+
+#: template-parts/solution/head.php:19
+msgid "Search field"
+msgstr "Suchfeld"
+
+#: template-parts/solution/head.php:20
+msgid "Event log"
+msgstr "Ereignisprotokoll"
+
+#: template-parts/solution/head.php:28
+msgid "View"
+msgstr "Ansicht"
+
+#: template-parts/solution/overview-log.php:29
+msgid "Filter entries"
+msgstr "Einträge filtern"
+
+#: template-parts/solution/overview-log.php:30
+msgid "Code, message or keyword"
+msgstr "Code, Meldung oder Stichwort"
+
+#: template-parts/solution/overview-log.php:32
+msgid "Systems"
+msgstr "Systeme"
+
+#: template-parts/solution/overview-log.php:40
+msgid "1 entry matches"
+msgstr "1 Eintrag passt"
+
+#. translators: %s: number of entries, two or more
+#: template-parts/solution/overview-log.php:41
+#, php-format
+msgid "%s entries match"
+msgstr "%s Einträge passen"
+
+#. translators: %s: number of entries, two or more
+#: template-parts/solution/overview-log.php:42
+msgid "No entry matches this message yet."
+msgstr "Zu dieser Meldung gibt es noch keinen Eintrag."
+
+#: template-parts/solution/overview-log.php:53
+msgid "no code"
+msgstr "ohne Code"
+
+#: template-parts/solution/overview-search.php:30
+msgid "What does the error message say?"
+msgstr "Was steht in der Fehlermeldung?"
+
+#: template-parts/solution/overview-search.php:31
+msgid "Paste the message or error code"
+msgstr "Meldung oder Fehlercode einfügen"
+
+#: template-parts/solution/overview-search.php:32
+msgid "The search runs in your browser, the message is not transmitted."
+msgstr "Die Suche läuft im Browser, die Meldung wird nicht übertragen."
+
+#. translators: %s: an error code
+#: template-parts/solution/overview-search.php:38
+#, php-format
+msgid "Look up %s"
+msgstr "%s nachschlagen"
+
+#. translators: %s: an error code
+#: template-parts/solution/overview-search.php:42
+msgid "Ask for help"
+msgstr "Um Hilfe bitten"
+
+#: template-parts/solution/overview-search.php:69
+msgid "Entries"
+msgstr "Einträge"
+
+#. translators: %s: number of entries
+#: template-parts/solution/overview-search.php:77
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s Eintrag"
+msgstr[1] "%s Einträge"
+
+#: template-parts/solution/single.php:41
+msgid "Service"
+msgstr "Dienst"
+
+#: template-parts/solution/single.php:44
+msgid "Error code"
+msgid_plural "Error codes"
+msgstr[0] "Fehlercode"
+msgstr[1] "Fehlercodes"
+
+#: template-parts/solution/single.php:46
+msgctxt "date of the last check"
+msgid "As of"
+msgstr "Stand"
+
+#: template-parts/solution/single.php:51
+msgid "Origin"
+msgstr "Herkunft"
+
+#: template-parts/solution/single.php:72
+msgid "At a glance"
+msgstr "Auf einen Blick"
+
+#: template-parts/solution/single.php:81
+msgid "Matching tools"
+msgstr "Passende Tools"
+
+#: template-parts/solution/single.php:91
+msgid "Still not working?"
+msgstr "Klappt es nicht?"
+
+#. translators: %s: name of a system, e.g. "Windows"
+#: template-parts/solution/single.php:105
+#, php-format
+msgid "More on %s"
+msgstr "Mehr zu %s"
+
+#: template-parts/testimonial/testimonial.php:44
+msgid "Testimonials"
+msgstr "Referenzen"

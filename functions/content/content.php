@@ -117,9 +117,12 @@ add_filter("jetpack_relatedposts_filter_headline", static function ($headline) {
     if (trim($headline) !== "") {
         return (string) preg_replace('~^(\s*)<h3(\s[^>]*\bclass="jp-relatedposts-headline"[^>]*>(?:(?!</?h3\b).)*)</h3>(\s*)$~s', '$1<h2$2</h2>$3', $headline);
     }
-    $text = function_exists("djs_is_tool_single") && djs_is_tool_single()
-        ? __("Similar tools", "djs-wallstreet-pro")
-        : __("Similar posts", "djs-wallstreet-pro");
+    $text = __("Similar posts", "djs-wallstreet-pro");
+    if (function_exists("djs_is_tool_single") && djs_is_tool_single()) {
+        $text = __("Similar tools", "djs-wallstreet-pro");
+    } elseif (function_exists("djs_is_solution_single") && djs_is_solution_single()) {
+        $text = __("Similar entries", "djs-wallstreet-pro");
+    }
     return '<h2 class="jp-relatedposts-headline"><em>' . esc_html($text) . "</em></h2>";
 });
 

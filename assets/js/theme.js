@@ -626,11 +626,12 @@
      * 4b. Katalog der Toolbox fuer die Suche (Header-Suche und Uebersicht "hub"): wird einmal
      *     geholt, sobald jemand eine der beiden Suchen benutzt. Jedes Wort der Eingabe muss in
      *     Titel, Kurztext, Bereich, Domain oder den Suchbegriffen vorkommen; Treffer im Titel
-     *     stehen oben.
+     *     stehen oben. Die Header-Suche holt ebenso die Eintraege aus "Fehler und Loesungen".
      * ---------------------------------------------------------------- */
-    let toolCatalog = null;
+    const catalogs = new Map();
     const loadToolCatalog = (url) => {
-        toolCatalog ??= fetch(url, { credentials: "same-origin" })
+        if (catalogs.has(url)) return catalogs.get(url);
+        const catalog = fetch(url, { credentials: "same-origin" })
             .then((response) => (response.ok ? response.json() : []))
             .then((items) =>
                 (Array.isArray(items) ? items : []).map((item) => ({
@@ -641,7 +642,8 @@
                 })),
             )
             .catch(() => []);
-        return toolCatalog;
+        catalogs.set(url, catalog);
+        return catalog;
     };
 
     // Rang: Titel beginnt mit der Eingabe, ein Titelwort beginnt damit, Titel enthaelt sie, Rest
@@ -658,7 +660,8 @@
     };
 
     /* ------------------------------------------------------------------
-     * 4c. Vorschlaege unter dem Suchfeld: passende Rechner und Tabellen aus der Toolbox.
+     * 4c. Vorschlaege unter dem Suchfeld: passende Rechner und Tabellen aus der Toolbox, dazu
+     *     Eintraege aus "Fehler und Loesungen" (data-search-suggest: eine Adresse je Liste).
      *     Der Katalog wird einmal geholt, sobald jemand die Suche benutzt. Jedes Wort der
      *     Eingabe muss in Titel, Kurztext, Bereich, Domain oder den Suchbegriffen vorkommen; Treffer im Titel
      *     stehen oben. Pfeiltasten waehlen, Enter oeffnet die Auswahl - ohne Auswahl sucht
@@ -666,8 +669,22 @@
      * ---------------------------------------------------------------- */
     function initSearchSuggest() {
         const MAX = 6;
-        const load = loadToolCatalog;
+        const load = (urls) => Promise.all(urls.split(" ").filter(Boolean).map(loadToolCatalog));
         const rank = rankTool;
+        // Die besten Treffer ueber alle Listen. Jede Liste mit Treffern behaelt mindestens einen Platz:
+        // Bei einem Wort wie "Drucker" fuellten sonst allein die Tools die Vorschlaege.
+        const best = (lists, words) => {
+            const ranked = lists.map((items, list) =>
+                items
+                    .map((item, order) => ({ item, order, list, score: rank(item, words) }))
+                    .filter((hit) => hit.score >= 0)
+                    .sort((a, b) => b.score - a.score || a.order - b.order),
+            );
+            const first = ranked.flatMap((hits) => hits.slice(0, 1));
+            const rest = ranked.flatMap((hits) => hits.slice(1));
+            const byScore = (a, b) => b.score - a.score || a.list - b.list || a.order - b.order;
+            return [...first, ...rest.sort(byScore).slice(0, MAX - first.length)].sort(byScore).map((hit) => hit.item);
+        };
 
         doc.querySelectorAll("[data-search-suggest]").forEach((box) => {
             const scope = box.closest("form, .site-popover__panel");
@@ -748,16 +765,9 @@
                     close();
                     return;
                 }
-                load(url).then((items) => {
+                load(url).then((lists) => {
                     // Eine aeltere Antwort darf eine neuere Eingabe nicht ueberschreiben
-                    if (run !== serial) return;
-                    const hits = [];
-                    items.forEach((item, order) => {
-                        const score = rank(item, words);
-                        if (score >= 0) hits.push({ item, score, order });
-                    });
-                    hits.sort((a, b) => b.score - a.score || a.order - b.order);
-                    render(hits.slice(0, MAX).map((hit) => hit.item));
+                    if (run === serial) render(best(lists, words));
                 });
             };
 

@@ -82,6 +82,8 @@ if (is_front_page()) {
     );
 } elseif (djs_is_tool_overview()) {
     $title = esc_html(djs_tool_overview_heading());
+} elseif (djs_is_solution_overview()) {
+    $title = esc_html(djs_solution_overview_heading());
 } elseif (is_loaded_template("archive.php")) {
     $format = get_query_var("post_format");
     if (isset($format_titles[$format])) {

@@ -1892,3 +1892,194 @@ msgstr "I ett nätverk använder en webbplats utan egen kontakt huvudwebbplatsen
 #: functions/scripts/load_on_ready.php:40
 msgid "Cookie notice"
 msgstr "Cookiemeddelande"
+
+#: functions/content/content.php:124
+msgid "Similar entries"
+msgstr "Liknande poster"
+
+#: functions/customizer/single-blog-options.php:20
+msgid "Logo Width"
+msgstr "Logotypens bredd"
+
+#: functions/theme/solutions.php:121
+msgid "Errors & Solutions"
+msgstr "Fel & lösningar"
+
+#. translators: %s: month and year, e.g. "May 2024" - when the solution was last checked
+#: functions/theme/solutions.php:173
+#, php-format
+msgid "As of %s"
+msgstr "Per %s"
+
+#: functions/theme/solutions.php:260
+msgid "Copied"
+msgstr "Kopierat"
+
+#: functions/theme/solutions.php:260
+msgid "Copy"
+msgstr "Kopiera"
+
+#: functions/theme/solutions.php:278
+msgid "Message:"
+msgstr "Meddelande:"
+
+#: functions/theme/solutions.php:282
+msgid "Solution in brief:"
+msgstr "Kort lösning:"
+
+#: functions/theme/solutions.php:285
+msgid "Cause"
+msgstr "Orsak"
+
+#: functions/theme/solutions.php:290
+msgid "Solution"
+msgstr "Lösning"
+
+#: functions/theme/solutions.php:295
+msgid "What to watch out for"
+msgstr "Att tänka på"
+
+#: template-parts/global/header/search-suggest.php:26
+msgid "Tools and solutions"
+msgstr "Verktyg och lösningar"
+
+#: template-parts/solution/archive.php:33
+msgid "There is no entry for this system yet."
+msgstr "Det finns ännu ingen post för det här systemet."
+
+#: template-parts/solution/archive.php:34
+msgid "Show all entries"
+msgstr "Visa alla poster"
+
+#: template-parts/solution/detail.php:23
+msgid "Cause:"
+msgstr "Orsak:"
+
+#: template-parts/solution/detail.php:24
+msgid "Solution:"
+msgstr "Lösning:"
+
+#: template-parts/solution/detail.php:27
+msgid "Whole entry"
+msgstr "Hela posten"
+
+#. translators: %s: link to the shared overview of all sites, with the name of that site's address
+#: template-parts/solution/foot.php:22
+#, php-format
+msgid "The entries of all websites are collected at %s."
+msgstr "Posterna från alla webbplatser finns samlade under %s."
+
+#: template-parts/solution/head.php:19
+msgid "Search field"
+msgstr "Sökfält"
+
+#: template-parts/solution/head.php:20
+msgid "Event log"
+msgstr "Händelselogg"
+
+#: template-parts/solution/head.php:28
+msgid "View"
+msgstr "Vy"
+
+#: template-parts/solution/overview-log.php:29
+msgid "Filter entries"
+msgstr "Filtrera poster"
+
+#: template-parts/solution/overview-log.php:30
+msgid "Code, message or keyword"
+msgstr "Kod, meddelande eller nyckelord"
+
+#: template-parts/solution/overview-log.php:32
+msgid "Systems"
+msgstr "System"
+
+#: template-parts/solution/overview-log.php:40
+msgid "1 entry matches"
+msgstr "1 post passar"
+
+#. translators: %s: number of entries, two or more
+#: template-parts/solution/overview-log.php:41
+#, php-format
+msgid "%s entries match"
+msgstr "%s poster passar"
+
+#. translators: %s: number of entries, two or more
+#: template-parts/solution/overview-log.php:42
+msgid "No entry matches this message yet."
+msgstr "Det finns ännu ingen post för det här meddelandet."
+
+#: template-parts/solution/overview-log.php:53
+msgid "no code"
+msgstr "utan kod"
+
+#: template-parts/solution/overview-search.php:30
+msgid "What does the error message say?"
+msgstr "Vad står det i felmeddelandet?"
+
+#: template-parts/solution/overview-search.php:31
+msgid "Paste the message or error code"
+msgstr "Klistra in meddelandet eller felkoden"
+
+#: template-parts/solution/overview-search.php:32
+msgid "The search runs in your browser, the message is not transmitted."
+msgstr "Sökningen sker i webbläsaren, meddelandet skickas inte."
+
+#. translators: %s: an error code
+#: template-parts/solution/overview-search.php:38
+#, php-format
+msgid "Look up %s"
+msgstr "Slå upp %s"
+
+#. translators: %s: an error code
+#: template-parts/solution/overview-search.php:42
+msgid "Ask for help"
+msgstr "Be om hjälp"
+
+#: template-parts/solution/overview-search.php:69
+msgid "Entries"
+msgstr "Poster"
+
+#. translators: %s: number of entries
+#: template-parts/solution/overview-search.php:77
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s post"
+msgstr[1] "%s poster"
+
+#: template-parts/solution/single.php:41
+msgid "Service"
+msgstr "Tjänst"
+
+#: template-parts/solution/single.php:44
+msgid "Error code"
+msgid_plural "Error codes"
+msgstr[0] "Felkod"
+msgstr[1] "Felkoder"
+
+#: template-parts/solution/single.php:46
+msgctxt "date of the last check"
+msgid "As of"
+msgstr "Per"
+
+#: template-parts/solution/single.php:51
+msgid "Origin"
+msgstr "Ursprung"
+
+#: template-parts/solution/single.php:72
+msgid "At a glance"
+msgstr "I korthet"
+
+#: template-parts/solution/single.php:81
+msgid "Matching tools"
+msgstr "Passande verktyg"
+
+#: template-parts/solution/single.php:91
+msgid "Still not working?"
+msgstr "Fungerar det fortfarande inte?"
+
+#. translators: %s: name of a system, e.g. "Windows"
+#: template-parts/solution/single.php:105
+#, php-format
+msgid "More on %s"
+msgstr "Mer om %s"

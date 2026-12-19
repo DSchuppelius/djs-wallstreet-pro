@@ -1900,3 +1900,194 @@ msgstr "In een netwerk gebruikt een website zonder eigen contact dat van de hoof
 #: functions/scripts/load_on_ready.php:40
 msgid "Cookie notice"
 msgstr "Cookiemelding"
+
+#: functions/content/content.php:124
+msgid "Similar entries"
+msgstr "Vergelijkbare items"
+
+#: functions/customizer/single-blog-options.php:20
+msgid "Logo Width"
+msgstr "Breedte van het logo"
+
+#: functions/theme/solutions.php:121
+msgid "Errors & Solutions"
+msgstr "Fouten & oplossingen"
+
+#. translators: %s: month and year, e.g. "May 2024" - when the solution was last checked
+#: functions/theme/solutions.php:173
+#, php-format
+msgid "As of %s"
+msgstr "Stand van %s"
+
+#: functions/theme/solutions.php:260
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#: functions/theme/solutions.php:260
+msgid "Copy"
+msgstr "Kopiëren"
+
+#: functions/theme/solutions.php:278
+msgid "Message:"
+msgstr "Melding:"
+
+#: functions/theme/solutions.php:282
+msgid "Solution in brief:"
+msgstr "Korte oplossing:"
+
+#: functions/theme/solutions.php:285
+msgid "Cause"
+msgstr "Oorzaak"
+
+#: functions/theme/solutions.php:290
+msgid "Solution"
+msgstr "Oplossing"
+
+#: functions/theme/solutions.php:295
+msgid "What to watch out for"
+msgstr "Waar op te letten"
+
+#: template-parts/global/header/search-suggest.php:26
+msgid "Tools and solutions"
+msgstr "Tools en oplossingen"
+
+#: template-parts/solution/archive.php:33
+msgid "There is no entry for this system yet."
+msgstr "Er is nog geen item voor dit systeem."
+
+#: template-parts/solution/archive.php:34
+msgid "Show all entries"
+msgstr "Alle items tonen"
+
+#: template-parts/solution/detail.php:23
+msgid "Cause:"
+msgstr "Oorzaak:"
+
+#: template-parts/solution/detail.php:24
+msgid "Solution:"
+msgstr "Oplossing:"
+
+#: template-parts/solution/detail.php:27
+msgid "Whole entry"
+msgstr "Volledig item"
+
+#. translators: %s: link to the shared overview of all sites, with the name of that site's address
+#: template-parts/solution/foot.php:22
+#, php-format
+msgid "The entries of all websites are collected at %s."
+msgstr "De items van alle websites staan bij elkaar onder %s."
+
+#: template-parts/solution/head.php:19
+msgid "Search field"
+msgstr "Zoekveld"
+
+#: template-parts/solution/head.php:20
+msgid "Event log"
+msgstr "Gebeurtenislogboek"
+
+#: template-parts/solution/head.php:28
+msgid "View"
+msgstr "Weergave"
+
+#: template-parts/solution/overview-log.php:29
+msgid "Filter entries"
+msgstr "Items filteren"
+
+#: template-parts/solution/overview-log.php:30
+msgid "Code, message or keyword"
+msgstr "Code, melding of trefwoord"
+
+#: template-parts/solution/overview-log.php:32
+msgid "Systems"
+msgstr "Systemen"
+
+#: template-parts/solution/overview-log.php:40
+msgid "1 entry matches"
+msgstr "1 item past"
+
+#. translators: %s: number of entries, two or more
+#: template-parts/solution/overview-log.php:41
+#, php-format
+msgid "%s entries match"
+msgstr "%s items passen"
+
+#. translators: %s: number of entries, two or more
+#: template-parts/solution/overview-log.php:42
+msgid "No entry matches this message yet."
+msgstr "Er is nog geen item voor deze melding."
+
+#: template-parts/solution/overview-log.php:53
+msgid "no code"
+msgstr "zonder code"
+
+#: template-parts/solution/overview-search.php:30
+msgid "What does the error message say?"
+msgstr "Wat staat er in de foutmelding?"
+
+#: template-parts/solution/overview-search.php:31
+msgid "Paste the message or error code"
+msgstr "Melding of foutcode plakken"
+
+#: template-parts/solution/overview-search.php:32
+msgid "The search runs in your browser, the message is not transmitted."
+msgstr "Het zoeken gebeurt in de browser, de melding wordt niet verzonden."
+
+#. translators: %s: an error code
+#: template-parts/solution/overview-search.php:38
+#, php-format
+msgid "Look up %s"
+msgstr "%s opzoeken"
+
+#. translators: %s: an error code
+#: template-parts/solution/overview-search.php:42
+msgid "Ask for help"
+msgstr "Om hulp vragen"
+
+#: template-parts/solution/overview-search.php:69
+msgid "Entries"
+msgstr "Items"
+
+#. translators: %s: number of entries
+#: template-parts/solution/overview-search.php:77
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s item"
+msgstr[1] "%s items"
+
+#: template-parts/solution/single.php:41
+msgid "Service"
+msgstr "Dienst"
+
+#: template-parts/solution/single.php:44
+msgid "Error code"
+msgid_plural "Error codes"
+msgstr[0] "Foutcode"
+msgstr[1] "Foutcodes"
+
+#: template-parts/solution/single.php:46
+msgctxt "date of the last check"
+msgid "As of"
+msgstr "Stand"
+
+#: template-parts/solution/single.php:51
+msgid "Origin"
+msgstr "Herkomst"
+
+#: template-parts/solution/single.php:72
+msgid "At a glance"
+msgstr "In één oogopslag"
+
+#: template-parts/solution/single.php:81
+msgid "Matching tools"
+msgstr "Passende tools"
+
+#: template-parts/solution/single.php:91
+msgid "Still not working?"
+msgstr "Werkt het nog niet?"
+
+#. translators: %s: name of a system, e.g. "Windows"
+#: template-parts/solution/single.php:105
+#, php-format
+msgid "More on %s"
+msgstr "Meer over %s"

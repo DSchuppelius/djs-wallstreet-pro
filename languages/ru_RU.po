@@ -6,6 +6,7 @@ msgstr ""
 "X-Generator: POEditor.com\n"
 "Project-Id-Version: Wallstreet WordPress Theme\n"
 "Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: D:\xampp\htdocs\wp7\wp-content\themes\wallstreet_pro_customizer/404.php:17
 #: D:\xampp\htdocs\wp7\wp-content\themes\wallstreet_pro_customizer/404.php:29
@@ -1827,3 +1828,200 @@ msgstr "В сети сайт без собственного контакта и
 #: functions/scripts/load_on_ready.php:40
 msgid "Cookie notice"
 msgstr "Уведомление о файлах cookie"
+
+#: functions/content/content.php:124
+msgid "Similar entries"
+msgstr "Похожие записи"
+
+#: functions/customizer/single-blog-options.php:20
+msgid "Logo Width"
+msgstr "Ширина логотипа"
+
+#: functions/theme/solutions.php:121
+msgid "Errors & Solutions"
+msgstr "Ошибки и решения"
+
+#. translators: %s: month and year, e.g. "May 2024" - when the solution was last checked
+#: functions/theme/solutions.php:173
+#, php-format
+msgid "As of %s"
+msgstr "Состояние на %s"
+
+#: functions/theme/solutions.php:260
+msgid "Copied"
+msgstr "Скопировано"
+
+#: functions/theme/solutions.php:260
+msgid "Copy"
+msgstr "Копировать"
+
+#: functions/theme/solutions.php:278
+msgid "Message:"
+msgstr "Сообщение:"
+
+#: functions/theme/solutions.php:282
+msgid "Solution in brief:"
+msgstr "Краткое решение:"
+
+#: functions/theme/solutions.php:285
+msgid "Cause"
+msgstr "Причина"
+
+#: functions/theme/solutions.php:290
+msgid "Solution"
+msgstr "Решение"
+
+#: functions/theme/solutions.php:295
+msgid "What to watch out for"
+msgstr "На что обратить внимание"
+
+#: template-parts/global/header/search-suggest.php:26
+msgid "Tools and solutions"
+msgstr "Инструменты и решения"
+
+#: template-parts/solution/archive.php:33
+msgid "There is no entry for this system yet."
+msgstr "Для этой системы пока нет записей."
+
+#: template-parts/solution/archive.php:34
+msgid "Show all entries"
+msgstr "Показать все записи"
+
+#: template-parts/solution/detail.php:23
+msgid "Cause:"
+msgstr "Причина:"
+
+#: template-parts/solution/detail.php:24
+msgid "Solution:"
+msgstr "Решение:"
+
+#: template-parts/solution/detail.php:27
+msgid "Whole entry"
+msgstr "Запись целиком"
+
+#. translators: %s: link to the shared overview of all sites, with the name of that site's address
+#: template-parts/solution/foot.php:22
+#, php-format
+msgid "The entries of all websites are collected at %s."
+msgstr "Записи всех сайтов собраны здесь: %s."
+
+#: template-parts/solution/head.php:19
+msgid "Search field"
+msgstr "Поле поиска"
+
+#: template-parts/solution/head.php:20
+msgid "Event log"
+msgstr "Журнал событий"
+
+#: template-parts/solution/head.php:28
+msgid "View"
+msgstr "Вид"
+
+#: template-parts/solution/overview-log.php:29
+msgid "Filter entries"
+msgstr "Фильтр записей"
+
+#: template-parts/solution/overview-log.php:30
+msgid "Code, message or keyword"
+msgstr "Код, сообщение или слово"
+
+#: template-parts/solution/overview-log.php:32
+msgid "Systems"
+msgstr "Системы"
+
+#: template-parts/solution/overview-log.php:40
+msgid "1 entry matches"
+msgstr "Подходит 1 запись"
+
+#. translators: %s: number of entries, two or more
+#: template-parts/solution/overview-log.php:41
+#, php-format
+msgid "%s entries match"
+msgstr "Подходящих записей: %s"
+
+#. translators: %s: number of entries, two or more
+#: template-parts/solution/overview-log.php:42
+msgid "No entry matches this message yet."
+msgstr "Для этого сообщения пока нет записи."
+
+#: template-parts/solution/overview-log.php:53
+msgid "no code"
+msgstr "без кода"
+
+#: template-parts/solution/overview-search.php:30
+msgid "What does the error message say?"
+msgstr "Что написано в сообщении об ошибке?"
+
+#: template-parts/solution/overview-search.php:31
+msgid "Paste the message or error code"
+msgstr "Вставьте сообщение или код ошибки"
+
+#: template-parts/solution/overview-search.php:32
+msgid "The search runs in your browser, the message is not transmitted."
+msgstr "Поиск выполняется в браузере, сообщение никуда не передаётся."
+
+#. translators: %s: an error code
+#: template-parts/solution/overview-search.php:38
+#, php-format
+msgid "Look up %s"
+msgstr "Найти в справочнике: %s"
+
+#. translators: %s: an error code
+#: template-parts/solution/overview-search.php:42
+msgid "Ask for help"
+msgstr "Попросить помощи"
+
+#: template-parts/solution/overview-search.php:69
+msgid "Entries"
+msgstr "Записи"
+
+#. translators: %s: number of entries
+#: template-parts/solution/overview-search.php:77
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s запись"
+msgstr[1] "%s записи"
+msgstr[2] "%s записей"
+
+#: template-parts/solution/single.php:41
+msgid "Service"
+msgstr "Служба"
+
+#: template-parts/solution/single.php:44
+msgid "Error code"
+msgid_plural "Error codes"
+msgstr[0] "Код ошибки"
+msgstr[1] "Коды ошибок"
+msgstr[2] "Коды ошибок"
+
+#: template-parts/solution/single.php:46
+msgctxt "date of the last check"
+msgid "As of"
+msgstr "Состояние на"
+
+#: template-parts/solution/single.php:51
+msgid "Origin"
+msgstr "Источник"
+
+#: template-parts/solution/single.php:72
+msgid "At a glance"
+msgstr "Коротко"
+
+#: template-parts/solution/single.php:81
+msgid "Matching tools"
+msgstr "Подходящие инструменты"
+
+#: template-parts/solution/single.php:91
+msgid "Still not working?"
+msgstr "Не помогло?"
+
+#. translators: %s: name of a system, e.g. "Windows"
+#: template-parts/solution/single.php:105
+#, php-format
+msgid "More on %s"
+msgstr "Ещё по теме %s"
+
+#: template-parts/testimonial/testimonial.php:44
+msgid "Testimonials"
+msgstr "Отзывы"

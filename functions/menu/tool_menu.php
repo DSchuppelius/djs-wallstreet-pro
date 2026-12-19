@@ -348,6 +348,16 @@ function djs_menu_trail($items) {
         }
     }
 
+    // Ein Eintrag aus Fehler & Loesungen gehoert zu deren Uebersicht (WordPress markiert sie nur im Archiv selbst)
+    if ((djs_is_solution_single() || djs_is_solution_overview()) && !array_filter($items, $marked)) {
+        $urls = array_map('untrailingslashit', array_unique([djs_solution_archive_url(), djs_solution_box()['url']]));
+        foreach ($items as $item) {
+            if (in_array(untrailingslashit((string) ($item->url ?? '')), $urls, true)) {
+                $item->classes = array_merge((array) ($item->classes ?? []), ['current-menu-parent']);
+            }
+        }
+    }
+
     // Beitraege und ihre Archive gehoeren zur Blog-Seite
     if ((is_singular('post') || is_category() || is_tag() || is_author() || is_date()) && !array_filter($items, $marked)) {
         foreach ($items as $item) {
