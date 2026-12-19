@@ -139,22 +139,74 @@
         padding-block: clamp(0.5rem, 1.5vw, 1rem);
     }
 
-    /* Karten der Systeme fliessen in Spalten: Ein System mit vielen Eintraegen reisst keine Luecke
-       neben kurzen. Der Abstand ist derselbe wie zwischen allen Flaechen dort. */
+    /* Karten der Systeme in Spalten: Ein System mit vielen Eintraegen reisst keine Luecke neben kurzen.
+       Welche Karte in welcher Spalte steht, legt das HTML fest (djs_solution_columns). Der Abstand ist
+       derselbe wie zwischen allen Flaechen dort. */
+    .solution-shelf > .tool-hub {
+        container-type: inline-size;
+    }
+
     .solution-systems {
         --gap: clamp(1rem, 2vw, 1.5rem);
-        columns: 3 17rem;
-        column-gap: var(--gap);
-        margin-bottom: calc(-1 * var(--gap));
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: var(--gap);
     }
 
     .has-frame .page-shell .solution-systems {
         --gap: 0.625rem;
     }
 
-    .solution-systems > .tool-area-card {
-        break-inside: avoid;
-        margin-bottom: var(--gap);
+    .solution-systems__column {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--gap);
+    }
+
+    @container (width >= 36rem) {
+        .solution-systems--2,
+        .solution-systems--3 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    /* Zwei Spalten fuer drei: Die mittlere steht unter der ersten, mit --first ueber der letzten. Was die
+       hohe Spalte mehr braucht, nimmt die untere Zeile auf - sonst klaffte zwischen den beiden eine Luecke. */
+    @container (36rem <= width < 54rem) {
+        .solution-systems--3 {
+            grid-template-rows: auto 1fr;
+        }
+
+        .solution-systems--3 > :nth-child(1) {
+            grid-area: 1 / 1;
+        }
+
+        .solution-systems--3 > :nth-child(2) {
+            grid-area: 2 / 1;
+        }
+
+        .solution-systems--3 > :nth-child(3) {
+            grid-area: 1 / 2 / span 2;
+        }
+
+        .solution-systems--first > :nth-child(1) {
+            grid-area: 1 / 1 / span 2;
+        }
+
+        .solution-systems--first > :nth-child(2) {
+            grid-area: 1 / 2;
+        }
+
+        .solution-systems--first > :nth-child(3) {
+            grid-area: 2 / 2;
+        }
+    }
+
+    @container (width >= 54rem) {
+        .solution-systems--3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
     }
 
     .solution-systems .tool-area-card__list li {

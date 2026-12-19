@@ -59,15 +59,24 @@ $limit   = max(1, (int) apply_filters("djs_solution_card_limit", 8)); ?>
         $systems = djs_solutions_by_system($entries);
         $accent  = djs_accent_style();
         $max     = max(array_map(static fn(array $item): int => count($item["entries"]), $systems));
+        // Hoehe einer Karte in Zeilen: Kopf, ihre Eintraege und "Alle aus ..."
+        $heights = array_map(static fn(array $item): int => 2 + min(count($item["entries"]), $limit) + (int) (count($item["entries"]) > $limit), $systems);
+        $sizes   = djs_solution_columns($heights);
+        $sums    = djs_solution_column_heights($heights, $sizes);
+        // Ist nur fuer zwei Spalten Platz, stehen zwei der drei untereinander: die ersten oder die letzten beiden
+        $grid    = " solution-systems--" . count($sizes) . (count($sizes) === 3 && max($sums[0], $sums[1] + $sums[2]) < max($sums[0] + $sums[1], $sums[2]) ? " solution-systems--first" : "");
+        $total   = count($systems);
         $index   = 0;
         // Zaehler mittig (tools.js, initCountNudge)
         djs_use_script("tools"); ?>
         <div class="tool-hub">
-            <div class="tool-area-grid solution-systems">
-                <?php foreach ($systems as $item) {
+            <div class="tool-area-grid solution-systems<?php echo esc_attr($grid); ?>">
+                <?php foreach ($sizes as $size) { ?>
+                <div class="solution-systems__column">
+                <?php foreach (array_splice($systems, 0, $size) as $item) {
                     $count = count($item["entries"]);
                     $url   = djs_solution_view_url((string) $args["view"], $item["slug"]);
-                    $facts = ["name" => $item["name"], "count" => $count, "index" => ++$index, "total" => count($systems), "max" => $max, "label" => __("Entries", "djs-wallstreet-pro")];
+                    $facts = ["name" => $item["name"], "count" => $count, "index" => ++$index, "total" => $total, "max" => $max, "label" => __("Entries", "djs-wallstreet-pro")];
                     $glyph = djs_accent_card_markup($accent, "icon", $facts); ?>
                     <article class="tool-area-card tool-area-card--hub<?php echo esc_attr(djs_accent_card_class($accent, $facts)); ?> surface-card">
                         <header class="tool-area-card__head">
@@ -93,6 +102,8 @@ $limit   = max(1, (int) apply_filters("djs_solution_card_limit", 8)); ?>
                         <?php } ?>
                         <?php echo djs_accent_card_markup($accent, "foot", $facts); // Texte darin sind maskiert ?>
                     </article>
+                <?php } ?>
+                </div>
                 <?php } ?>
             </div>
         </div>

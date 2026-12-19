@@ -75,6 +75,45 @@ function djs_solution_view_url(string $view, string $system = ''): string {
  *  Angaben eines Eintrags fuer die Ausgabe
  * ---------------------------------------------------------------------- */
 
+/**
+ * Verteilt die Karten der Uebersicht auf bis zu drei Spalten, jede mit ihren Karten untereinander. Die
+ * Reihenfolge bleibt, die hoechste Spalte ist so niedrig wie moeglich, und keine bleibt leer. Der Spaltensatz
+ * des Browsers (columns) leistet das nicht: Er fuellt nur so viele Spalten, wie die hoechste Karte erzwingt,
+ * und WebKit laesst alles in einer, wenn die hoechste Karte die letzte ist.
+ * $heights: geschaetzte Hoehe je Karte. Rueckgabe: Zahl der Karten je Spalte.
+ */
+function djs_solution_columns(array $heights): array {
+    $heights = array_values($heights);
+    $count   = count($heights);
+    if ($count <= 3) {
+        return array_fill(0, $count, 1);
+    }
+    $best  = null;
+    $sizes = [];
+    for ($first = 1; $first < $count - 1; $first++) {
+        for ($second = 1; $first + $second < $count; $second++) {
+            $try  = [$first, $second, $count - $first - $second];
+            $sums = djs_solution_column_heights($heights, $try);
+            // Bei gleicher Hoehe die gleichmaessigere Verteilung
+            $rating = [max($sums), max($sums) - min($sums)];
+            if ($best === null || $rating < $best) {
+                $best  = $rating;
+                $sizes = $try;
+            }
+        }
+    }
+    return $sizes;
+}
+
+/** Hoehe je Spalte; $sizes: Zahl der Karten je Spalte. */
+function djs_solution_column_heights(array $heights, array $sizes): array {
+    $sums = [];
+    foreach ($sizes as $size) {
+        $sums[] = array_sum(array_splice($heights, 0, $size));
+    }
+    return $sums;
+}
+
 /** Text eines Felds als HTML: maskiert, `Befehle` als <code>, Zeilenumbrueche erhalten. */
 function djs_solution_html(string $text): string {
     return DJS_Solution_Text::format($text);
