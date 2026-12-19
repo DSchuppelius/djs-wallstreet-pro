@@ -17,7 +17,7 @@
  *   - Daten des Suchfelds: kurze Schluessel, kein Wert beendet das <script>
  */
 
-PHP_SAPI === "cli" or die("Nur auf der Kommandozeile.");
+PHP_SAPI === "cli" || exit;
 define("ABSPATH", __DIR__ . "/");
 define("SOLUTION_POST_TYPE", "wallstreet_solution");
 define("SOLUTION_TAXONOMY", "wallstreet_solution_system");
