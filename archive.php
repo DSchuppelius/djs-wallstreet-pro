@@ -15,4 +15,10 @@ if (djs_is_tool_overview()) {
     return;
 }
 
+// Fehler & Loesungen: Suchfeld oder Ereignisprotokoll, ebenfalls aus dem Katalog des Plugins
+if (djs_is_solution_overview()) {
+    get_template_part("template-parts/solution/archive");
+    return;
+}
+
 get_template_part("template-parts/archive/archive"); ?>

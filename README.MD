@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.63.14
+- **Version:** 3.64.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -22,7 +22,7 @@ The compiled stylesheet `assets/dist/theme.css` and the minified scripts `assets
 
 ```bash
 npm install      # once
-npm run build    # src/css/* -> assets/dist/theme.css + tiles.css + editor.css + print.css, assets/js/*.js -> assets/dist/*.min.js
+npm run build    # src/css/* -> assets/dist/theme.css + tiles.css + solutions.css + editor.css + print.css, assets/js/*.js -> assets/dist/*.min.js
 npm run watch    # rebuild on every change
 npm run check    # script syntax, version numbers, assets/dist up to date, tests/ (also runs in CI)
 ```
@@ -42,10 +42,11 @@ composer stan    # phpstan.neon.dist (also runs in CI)
 - `src/css/blocks.css` – WordPress blocks since 6.9 (accordion, details, tabs, math, icon, playlist) and the Button block (the theme's glossy button from glass.css) in the theme's look, unlayered like plugins.css because the core block and layout CSS is unlayered
 - `src/css/accent.css` – accent styles (Customizer: Theme style > Accent style): alternatives to the classic left edge and the line with bar and diamond; every rule starts with an `.accent-` class, the list of styles is in `functions/theme/accent_style.php`
 - `src/css/tiles.css` – tile styles (Customizer: Theme style > Tile style): how the cards of the toolbox and databox are built in the layout "Hub"; built to its own file (`assets/dist/tiles.css`), which only an overview with a tile style other than "Classic" links. Every rule contains `.tool-tiles`; the list of styles and what they calculate (mosaic sizes, symbols, the figures of the styles with a shape of their own) is in `functions/theme/tile_style.php`
+- `src/css/solutions.css` – overview and entries of "Errors & Solutions", built to its own file (`assets/dist/solutions.css`), which only these pages and search results with an entry link
 - `theme.json` – what the block editor offers: the theme palette ("Theme: Primary" follows the Customizer link color, `functions/theme/theme_colors.php`), font sizes and spacing on the theme's scale, the shadows Glass and Tile, the outline style of the Button block and the flat buttons of other blocks (e.g. file download). WordPress's own presets are switched off; their classes are still printed for stored content. `tests/theme-json.test.mjs` checks it
 - `assets/js/theme.js` – navigation, sticky header, search, display settings, page fader, parallax, tabs
 - `assets/js/header-fit.js` – collapses what does not fit into its row: the header menu behind the menu button when it does not fit next to the logo (at 60 % of its width) and the tools, and the symbols of external services in the top bar behind one button (a pop-over with their names) when they do not fit next to the contact details; printed inline right after the header, before the first paint. `tools/nav-compact.mjs` (part of `build:css`) puts every rule of `@media (width >= 70rem)` under `html:not(.nav-compact)` and repeats the rules of `@media (width < 70rem)` for `html.nav-compact`, so the collapsed header uses the narrow-screen rules without a second copy in the sources
-- `assets/js/tools.js` (toolbox: filter, favourites, hub, table tools), `assets/js/carousel.js`, `assets/js/lightbox.js` – loaded only where needed
+- `assets/js/tools.js` (toolbox: filter, favourites, hub, table tools), `assets/js/solutions.js` (errors and solutions: search field, event log, copying commands), `assets/js/carousel.js`, `assets/js/lightbox.js` – loaded only where needed
 - `src/css/print.css` – print view, built to its own file (`assets/dist/print.css`) and linked with `media="print"`
 - `src/css/editor.css` – the block editor shows posts like the website: the same sources as theme.css plus the editor canvas, built to `assets/dist/editor.css`; `tools/editor-css.mjs` then moves every rule for `.entry-content` to the editor's content (`.is-root-container`). `functions/scripts/editor.php` adds it to the post editor's settings (after WordPress's base styles, as on the website) and sets color scheme and content options on the editor frame
 
@@ -190,6 +191,30 @@ there needs its function in `agent.js`), the documents are built by `DJS_Agent_D
 `djs_agent_discovery_enabled`, `djs_agent_sections`, `djs_agent_endpoints`, `djs_agent_tools`,
 `djs_agent_ard_entries`, `djs_agent_document`. WebMCP and ARD are proposals that still change -
 Chrome offers WebMCP as an origin trial; without it the attributes and the script do nothing.
+
+### Errors & Solutions
+
+The content type comes from the plugin DJS-Wallstreet-Pro Post-Types (1.28.0 or newer): error
+message, code, cause, short solution and steps, on request from all websites of a network. The theme
+announces `add_theme_support("djs-solutions")` and renders overview and entry
+(`functions/theme/solutions.php`, `template-parts/solution/`). Without the plugin nothing changes.
+
+- **Two views of the overview:** "Search field" (the default: paste a message, the matching entry is
+  on top, below it all entries by system) and "Event log" (list on the left, cause and short solution
+  on the right, filter by system). The plugin's settings choose the default, visitors switch with
+  `?view=search` and `?view=log`; the canonical address names neither. Both come from the server and
+  work without JavaScript: the event log is a list of links, the search field is not shown then
+- **The search runs in the browser.** Messages often contain computer and user names - what somebody
+  pastes is not sent anywhere. A code in the text wins (`0x709` finds `0x00000709`,
+  `Event-ID: 4012` finds `Ereignis 4012`), otherwise the share of matching words decides. No entry for
+  a known kind of code: a link to the lookup tool of the toolbox (`djs_solution_lookups` in the plugin)
+- **Entry:** code, message, short solution, cause, steps (the content), what to watch out for; next to
+  it facts, matching tools and the way to help. Every `<pre>` gets a copy button
+- Entries appear in the suggestions of the header search, in the search results, in `/llms.txt` and
+  with their own share image. Filters: `djs_solution_default_view`, `djs_solution_card_limit`
+  (entries per system card, 8), `djs_solution_suggest_scope`
+
+Tests: `tests/solution-search.test.mjs` (search), `tests/solutions.test.php` (entry, views, data)
 
 ### security.txt: where to report security problems
 

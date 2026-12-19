@@ -22,7 +22,7 @@ import { readFileSync } from "node:fs";
 const wurzel = new URL("../", import.meta.url);
 const fehler = [];
 const pruefe = (bedingung, text) => bedingung || fehler.push(text);
-const dateien = ["assets/dist/theme.css", "assets/dist/editor.css", "assets/dist/tiles.css"];
+const dateien = ["assets/dist/theme.css", "assets/dist/editor.css", "assets/dist/tiles.css", "assets/dist/solutions.css"];
 
 /* Bloecke mit Deklarationen: Selektor, umgebende At-Regeln, Deklarationen (Kommentare und
    Zeichenketten beachtet - ein "{" in content bricht nichts) */

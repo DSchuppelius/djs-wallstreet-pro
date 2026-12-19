@@ -245,13 +245,26 @@ function djs_archive_description(): string {
     return djs_trim_description(sprintf($text, $label, number_format_i18n($found), implode(', ', $titles)));
 }
 
+/** Uebersicht aus einem Katalog des Post-Types-Plugins: Toolbox, Databox, Fehler & Loesungen. */
+function djs_is_catalog_overview(): bool {
+    return (function_exists('djs_is_tool_overview') && djs_is_tool_overview())
+        || (function_exists('djs_is_solution_overview') && djs_is_solution_overview());
+}
+
+/** Beschreibung dieser Uebersicht; leer, wo keine ist. */
+function djs_catalog_overview_description(): string {
+    $text = function_exists('djs_tool_overview_description') ? djs_tool_overview_description() : '';
+    return $text === '' && function_exists('djs_solution_overview_description') ? djs_solution_overview_description() : $text;
+}
+
 /**
  * Canonical-Adresse fuer alles, was keine Einzelseite ist (dort setzt WordPress sie selbst):
  * Startseite, Blog, Kategorie, Schlagwort, Datum, Autor, Inhaltstyp - jeweils mit der Folgeseite.
- * Leer fuer Suche, Fehlerseite und die Uebersicht der Tools (eigene Regel in tools.php).
+ * Leer fuer Suche, Fehlerseite und die Uebersichten der Tools und der Fehler & Loesungen (eigene
+ * Regeln in tools.php und solutions.php).
  */
 function djs_archive_canonical(): string {
-    if (is_singular() || is_search() || is_404() || (function_exists('djs_is_tool_overview') && djs_is_tool_overview())) {
+    if (is_singular() || is_search() || is_404() || djs_is_catalog_overview()) {
         return '';
     }
     $url = '';
@@ -317,8 +330,8 @@ add_filter('wp_robots', static function (array $robots): array {
 });
 
 function djs_meta_description(): string {
-    // Toolbox, Databox und ihre Bereiche: die gepflegte Einleitung statt "Archiv: Tools"
-    $overview = function_exists('djs_tool_overview_description') ? djs_tool_overview_description() : '';
+    // Toolbox, Databox, Fehler & Loesungen: die gepflegte Einleitung statt "Archiv: Tools"
+    $overview = djs_catalog_overview_description();
     if ($overview !== '') {
         return $overview;
     }
@@ -544,11 +557,11 @@ add_filter('jetpack_enable_open_graph', function ($enabled) {
     return class_exists('iWorks_OpenGraph') ? false : $enabled;
 }, 100);
 
-/** Beschreibung fuer geteilte Links, wo das Theme eine eigene hat: Startseite, Toolbox/Databox. */
+/** Beschreibung fuer geteilte Links, wo das Theme eine eigene hat: Startseite, Toolbox/Databox, Fehler & Loesungen. */
 function djs_og_own_description(): string {
     $description = djs_home_meta_description();
-    if ($description === '' && function_exists('djs_tool_overview_description')) {
-        $description = djs_tool_overview_description();
+    if ($description === '') {
+        $description = djs_catalog_overview_description();
     }
     if ($description === '') {
         $description = djs_archive_description();
@@ -588,6 +601,10 @@ function djs_meta_keywords(): string {
         if ($keywords) {
             return html_entity_decode(implode(', ', $keywords), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         }
+    }
+    // Fehler & Loesungen: Fehlercodes, System, Dienst und Stichwoerter
+    if (function_exists('djs_is_solution_single') && djs_is_solution_single()) {
+        return djs_solution_meta_keywords(get_queried_object_id());
     }
     // Nur echte Schlagwoerter - das fruehere feste "Blog" auf jeder Seite sagte nichts
     $keywords = [];

@@ -6,6 +6,7 @@ msgstr ""
 "X-Generator: POEditor.com\n"
 "Project-Id-Version: Wallstreet WordPress Theme\n"
 "Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: D:\xampp\htdocs\wp7\wp-content\themes\wallstreet_pro_customizer/404.php:17
 #: D:\xampp\htdocs\wp7\wp-content\themes\wallstreet_pro_customizer/404.php:29
@@ -1827,3 +1828,198 @@ msgstr "Bir ağda kendi iletişim bilgisi olmayan bir site, ana sitenin bilgisin
 #: functions/scripts/load_on_ready.php:40
 msgid "Cookie notice"
 msgstr "Çerez bildirimi"
+
+#: functions/content/content.php:124
+msgid "Similar entries"
+msgstr "Benzer kayıtlar"
+
+#: functions/customizer/single-blog-options.php:20
+msgid "Logo Width"
+msgstr "Logo genişliği"
+
+#: functions/theme/solutions.php:121
+msgid "Errors & Solutions"
+msgstr "Hatalar ve çözümler"
+
+#. translators: %s: month and year, e.g. "May 2024" - when the solution was last checked
+#: functions/theme/solutions.php:173
+#, php-format
+msgid "As of %s"
+msgstr "Durum: %s"
+
+#: functions/theme/solutions.php:260
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#: functions/theme/solutions.php:260
+msgid "Copy"
+msgstr "Kopyala"
+
+#: functions/theme/solutions.php:278
+msgid "Message:"
+msgstr "İleti:"
+
+#: functions/theme/solutions.php:282
+msgid "Solution in brief:"
+msgstr "Kısa çözüm:"
+
+#: functions/theme/solutions.php:285
+msgid "Cause"
+msgstr "Neden"
+
+#: functions/theme/solutions.php:290
+msgid "Solution"
+msgstr "Çözüm"
+
+#: functions/theme/solutions.php:295
+msgid "What to watch out for"
+msgstr "Nelere dikkat edilmeli"
+
+#: template-parts/global/header/search-suggest.php:26
+msgid "Tools and solutions"
+msgstr "Araçlar ve çözümler"
+
+#: template-parts/solution/archive.php:33
+msgid "There is no entry for this system yet."
+msgstr "Bu sistem için henüz kayıt yok."
+
+#: template-parts/solution/archive.php:34
+msgid "Show all entries"
+msgstr "Tüm kayıtları göster"
+
+#: template-parts/solution/detail.php:23
+msgid "Cause:"
+msgstr "Neden:"
+
+#: template-parts/solution/detail.php:24
+msgid "Solution:"
+msgstr "Çözüm:"
+
+#: template-parts/solution/detail.php:27
+msgid "Whole entry"
+msgstr "Kaydın tamamı"
+
+#. translators: %s: link to the shared overview of all sites, with the name of that site's address
+#: template-parts/solution/foot.php:22
+#, php-format
+msgid "The entries of all websites are collected at %s."
+msgstr "Tüm web sitelerinin kayıtları burada toplanmıştır: %s."
+
+#: template-parts/solution/head.php:19
+msgid "Search field"
+msgstr "Arama alanı"
+
+#: template-parts/solution/head.php:20
+msgid "Event log"
+msgstr "Olay günlüğü"
+
+#: template-parts/solution/head.php:28
+msgid "View"
+msgstr "Görünüm"
+
+#: template-parts/solution/overview-log.php:29
+msgid "Filter entries"
+msgstr "Kayıtları filtrele"
+
+#: template-parts/solution/overview-log.php:30
+msgid "Code, message or keyword"
+msgstr "Kod, ileti veya anahtar kelime"
+
+#: template-parts/solution/overview-log.php:32
+msgid "Systems"
+msgstr "Sistemler"
+
+#: template-parts/solution/overview-log.php:40
+msgid "1 entry matches"
+msgstr "1 kayıt eşleşiyor"
+
+#. translators: %s: number of entries, two or more
+#: template-parts/solution/overview-log.php:41
+#, php-format
+msgid "%s entries match"
+msgstr "%s kayıt eşleşiyor"
+
+#. translators: %s: number of entries, two or more
+#: template-parts/solution/overview-log.php:42
+msgid "No entry matches this message yet."
+msgstr "Bu iletiyle eşleşen kayıt henüz yok."
+
+#: template-parts/solution/overview-log.php:53
+msgid "no code"
+msgstr "kodsuz"
+
+#: template-parts/solution/overview-search.php:30
+msgid "What does the error message say?"
+msgstr "Hata iletisinde ne yazıyor?"
+
+#: template-parts/solution/overview-search.php:31
+msgid "Paste the message or error code"
+msgstr "İletiyi veya hata kodunu yapıştırın"
+
+#: template-parts/solution/overview-search.php:32
+msgid "The search runs in your browser, the message is not transmitted."
+msgstr "Arama tarayıcıda yapılır, ileti aktarılmaz."
+
+#. translators: %s: an error code
+#: template-parts/solution/overview-search.php:38
+#, php-format
+msgid "Look up %s"
+msgstr "%s için başvuru"
+
+#. translators: %s: an error code
+#: template-parts/solution/overview-search.php:42
+msgid "Ask for help"
+msgstr "Yardım iste"
+
+#: template-parts/solution/overview-search.php:69
+msgid "Entries"
+msgstr "Kayıtlar"
+
+#. translators: %s: number of entries
+#: template-parts/solution/overview-search.php:77
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s kayıt"
+msgstr[1] "%s kayıt"
+
+#: template-parts/solution/single.php:41
+msgid "Service"
+msgstr "Hizmet"
+
+#: template-parts/solution/single.php:44
+msgid "Error code"
+msgid_plural "Error codes"
+msgstr[0] "Hata kodu"
+msgstr[1] "Hata kodları"
+
+#: template-parts/solution/single.php:46
+msgctxt "date of the last check"
+msgid "As of"
+msgstr "Durum"
+
+#: template-parts/solution/single.php:51
+msgid "Origin"
+msgstr "Kaynak"
+
+#: template-parts/solution/single.php:72
+msgid "At a glance"
+msgstr "Bir bakışta"
+
+#: template-parts/solution/single.php:81
+msgid "Matching tools"
+msgstr "İlgili araçlar"
+
+#: template-parts/solution/single.php:91
+msgid "Still not working?"
+msgstr "Hâlâ çalışmıyor mu?"
+
+#. translators: %s: name of a system, e.g. "Windows"
+#: template-parts/solution/single.php:105
+#, php-format
+msgid "More on %s"
+msgstr "%s hakkında daha fazlası"
+
+#: template-parts/testimonial/testimonial.php:44
+msgid "Testimonials"
+msgstr "Müşteri yorumları"

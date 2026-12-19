@@ -84,9 +84,9 @@ function djs_share_image_https_hosts(): array {
  * Was das Vorschaubild der aktuellen Seite zeigt:
  *   key    je Seite einer (post-12, term-7, tools-tool-netzwerk, home ...) - Teil des Dateinamens
  *   title  Titel; auf Einzelseiten der des OG-Plugins ($title), sonst der der Seite
- *   kicker Zeile darueber: Bereich eines Tools, Kategorie eines Beitrags, Art eines Archivs
+ *   kicker Zeile darueber: Bereich eines Tools, System und Code eines Fehlers, Kategorie eines Beitrags, Art eines Archivs
  *   text   ein Satz darunter (Startseite, Uebersichten, Archive)
- *   icon   Name aus Material Icons (Tools und ihre Uebersichten)
+ *   icon   Name aus Material Icons (Tools, Fehler & Loesungen und ihre Uebersichten)
  * null, wo kein eigenes Bild entsteht - Suche, Datums- und Autorenarchive: Dort bleibt das Bild des
  * Plugins, und die Zahl der Bilder bleibt begrenzt.
  *
@@ -117,6 +117,14 @@ function djs_share_image_context(string $title = ""): ?array {
             "text"  => djs_tool_overview_description(),
             "icon"  => $icon ?: djs_tool_default_icon($kind),
         ];
+    } elseif (function_exists("djs_is_solution_overview") && djs_is_solution_overview()) {
+        $system  = djs_solution_system();
+        $context = [
+            "key"   => "solutions" . ($system ? "-" . $system["slug"] : ""),
+            "title" => djs_solution_overview_heading(),
+            "text"  => djs_solution_overview_description(),
+            "icon"  => $system["icon"] ?? djs_solution_default_icon(),
+        ];
     } elseif (is_singular()) {
         $post = get_queried_object();
         if (!$post instanceof WP_Post || !is_post_publicly_viewable($post)) {
@@ -127,6 +135,12 @@ function djs_share_image_context(string $title = ""): ?array {
         if ($tool) {
             $context["kicker"] = (string) ($tool["area"]["name"] ?? "");
             $context["icon"]   = (string) $tool["icon"] ?: ((string) ($tool["area"]["icon"] ?? "") ?: djs_tool_default_icon((string) $tool["kind"]));
+        }
+        // Fehler & Loesung: ueber dem Titel System und Fehlercode
+        $solution = function_exists("djs_is_solution_single") && djs_is_solution_single() ? djs_solution_entry($post->ID) : null;
+        if ($solution) {
+            $context["kicker"] = implode(" · ", array_filter([djs_solutions_system_name($solution), djs_solution_codes((string) $solution["code"])[0] ?? ""]));
+            $context["icon"]   = djs_solution_icon($solution);
         }
     } elseif (is_category() || is_tag() || is_tax()) {
         $term = get_queried_object();

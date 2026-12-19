@@ -121,6 +121,19 @@ function djs_agent_sections(): array {
         }
     }
 
+    if (function_exists("djs_solutions_available") && djs_solutions_available()) {
+        $entries = djs_solutions_catalog();
+        if ($entries) {
+            $title = djs_tool_plain(djs_solution_overview_title());
+            $links = [[$title, djs_solution_archive_url(), "Error messages and codes with cause and solution, all systems"]];
+            foreach (djs_solutions_by_system($entries) as $slug => $system) {
+                $count   = count($system["entries"]);
+                $links[] = [djs_tool_plain((string) $system["name"]), djs_solution_archive_url(rawurlencode((string) $slug)), $count === 1 ? "1 entry" : $count . " entries"];
+            }
+            $sections[$title] = $links;
+        }
+    }
+
     $urls = djs_agent_endpoints();
     $sections["Optional"] = [
         ["Feed", (string) ($urls["feed"] ?? ""), "New posts (RSS)"],

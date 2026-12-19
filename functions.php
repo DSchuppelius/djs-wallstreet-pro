@@ -99,6 +99,7 @@ $djs_dateien = [
     'theme/form_names',
     'theme/posttypes',
     'theme/tools',
+    'theme/solutions',
     'theme/site_profile',
     'theme/structured_data',
     'theme/share_image',

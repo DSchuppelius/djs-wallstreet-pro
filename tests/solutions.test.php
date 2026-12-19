@@ -1,0 +1,262 @@
+<?php
+/*
+ * Created on   : Sat Dec 19 2026
+ * Author       : Daniel Jörg Schuppelius
+ * Author Uri   : https://schuppelius.org
+ * Filename     : solutions.test.php
+ * License      : GNU General Public License v3 or later
+ * License Uri  : http://www.gnu.org/licenses/gpl.html
+ *
+ * Tests fuer functions/theme/solutions.php ohne WordPress (die benutzten Funktionen von WordPress und
+ * des Post-Types-Plugins sind unten nachgebildet): php tests/solutions.test.php
+ *   - Eintrag: Reihenfolge der Felder um den Inhalt, Ueberschrift "Loesung" nur wo noetig, alles
+ *     maskiert, mit Passwort nichts ausser dem Formular
+ *   - Befehle: Rahmen mit Knopf um jeden <pre>, vorhandene Knoepfe bleiben
+ *   - Uebersicht: Ansicht aus Adresse und Einstellung, Eintraege eines Systems samt Unterbegriff,
+ *     Canonical ohne Ansicht, Adressen
+ *   - Daten des Suchfelds: kurze Schluessel, kein Wert beendet das <script>
+ */
+
+PHP_SAPI === "cli" or die("Nur auf der Kommandozeile.");
+define("ABSPATH", __DIR__ . "/");
+define("SOLUTION_POST_TYPE", "wallstreet_solution");
+define("SOLUTION_TAXONOMY", "wallstreet_solution_system");
+const DJS_SOLUTIONS_NO_SYSTEM = "sonstige";
+
+/* ---------- Nachbildungen ---------- */
+
+$actions  = [];
+$filters  = [];
+$settings = [];     // Einstellungen des Plugins
+$query    = [];     // Parameter der Adresse
+$values   = [];     // Felder des Eintrags
+$locked   = false;  // Passwort noch nicht eingegeben
+$catalog  = [];
+$overview = true;
+
+class WP_Term {
+    public function __construct(public string $slug, public string $name) {
+    }
+}
+function add_action(string $hook, callable $callback, int $priority = 10, int $args = 1): void {
+    $GLOBALS["actions"][$hook][] = $callback;
+}
+function add_filter(string $hook, callable $callback, int $priority = 10, int $args = 1): void {
+    $GLOBALS["filters"][$hook][] = $callback;
+}
+function apply_filters(string $hook, $value, ...$args) {
+    foreach ($GLOBALS["filters"][$hook] ?? [] as $callback) {
+        $value = $callback($value, ...$args);
+    }
+    return $value;
+}
+function did_action(string $hook): int {
+    return 1;
+}
+function __(string $text, string $domain = ""): string {
+    return $text;
+}
+function esc_html(string $text): string {
+    return htmlspecialchars($text, ENT_QUOTES, "UTF-8");
+}
+function esc_attr(string $text): string {
+    return esc_html($text);
+}
+function esc_html__(string $text, string $domain = ""): string {
+    return esc_html($text);
+}
+function esc_attr__(string $text, string $domain = ""): string {
+    return esc_html($text);
+}
+function sanitize_key(string $text): string {
+    return (string) preg_replace("/[^a-z0-9_\-]/", "", strtolower($text));
+}
+function sanitize_title(string $text): string {
+    return trim((string) preg_replace("/[^a-z0-9%]+/", "-", strtolower($text)), "-");
+}
+function wp_json_encode($data, int $flags = 0) {
+    return json_encode($data, $flags);
+}
+function add_query_arg(string $key, string $value, string $url): string {
+    return $url . (str_contains($url, "?") ? "&" : "?") . $key . "=" . $value;
+}
+function mysql2date(string $format, string $date): string {
+    return date($format, (int) strtotime($date));
+}
+function get_option(string $key) {
+    return $key === "date_format" ? "d.m.Y" : "";
+}
+function is_post_type_archive(string $type): bool {
+    return $GLOBALS["overview"];
+}
+function is_tax(string $taxonomy): bool {
+    return false;
+}
+function is_singular(string $type): bool {
+    return false;
+}
+function post_password_required(int $id): bool {
+    return $GLOBALS["locked"];
+}
+// Theme
+function djs_request_text(string $key): string {
+    return (string) ($GLOBALS["query"][$key] ?? "");
+}
+function djs_pt(): object {
+    return new class {
+        public function get(string $key) {
+            return $GLOBALS["settings"][$key] ?? "";
+        }
+    };
+}
+function djs_tool_plain(string $text): string {
+    return html_entity_decode(strip_tags($text), ENT_QUOTES, "UTF-8");
+}
+function djs_tool_link_host(string $url): string {
+    $host = (string) parse_url($url, PHP_URL_HOST);
+    return $host === "eigene.example" ? "" : $host;
+}
+// Post-Types-Plugin
+class DJS_Solution_Text {
+    public static function format(string $text): string {
+        return (string) preg_replace('/`([^`\n]+)`/', "<code>$1</code>", esc_html($text));
+    }
+    public static function unmark(string $text): string {
+        return str_replace("`", "", $text);
+    }
+}
+function djs_solutions_catalog(string $scope = ""): array {
+    return $GLOBALS["catalog"];
+}
+function djs_solutions_hub(): array {
+    return [];
+}
+function djs_solution_values(int $id): array {
+    return $GLOBALS["values"] + array_fill_keys(["message", "code", "service", "fix", "cause", "note", "keywords"], "");
+}
+function djs_solution_codes(string $code): array {
+    return array_values(array_filter(array_map("trim", explode(",", $code))));
+}
+function djs_solution_default_icon(): string {
+    return "report_problem";
+}
+function djs_solution_archive_url(string $system = ""): string {
+    return "https://eigene.example/loesungen/" . ($system !== "" ? "?system=" . $system : "");
+}
+function djs_solutions_system_name(array $entry): string {
+    return (string) ($entry["sub"]["name"] ?? $entry["area"]["name"] ?? "");
+}
+function djs_solutions_by_system(array $entries): array {
+    $systems = [];
+    foreach ($entries as $entry) {
+        $area = $entry["area"] ?? ["slug" => DJS_SOLUTIONS_NO_SYSTEM, "name" => "Other", "icon" => ""];
+        $systems[$area["slug"]] ??= $area + ["entries" => []];
+        $systems[$area["slug"]]["entries"][] = $entry;
+    }
+    return $systems;
+}
+
+require dirname(__DIR__) . "/functions/theme/solutions.php";
+
+$passed = 0;
+$failed = 0;
+function check(string $name, $actual, $expected): void {
+    global $passed, $failed;
+    if ($actual === $expected) {
+        $passed++;
+        return;
+    }
+    $failed++;
+    echo "FEHLER: $name\n  erwartet: " . var_export($expected, true) . "\n  erhalten: " . var_export($actual, true) . "\n";
+}
+
+/* ---------- Eintrag ---------- */
+
+$values = ["message" => "Fehler <b>1</b>", "fix" => "`net stop` ausfuehren.", "cause" => "Voll", "note" => "Nur als Admin", "keywords" => "geheim"];
+$html   = djs_solution_compose(1, "<p>Schritt</p>");
+$order  = array_map(static fn(string $part): int|false => strpos($html, $part), ["solution-message", "solution-fix", "<h2>Cause</h2>", "<h2>Solution</h2>", "<p>Schritt</p>", "<h2>What to watch out for</h2>", "Nur als Admin"]);
+$sorted = $order;
+sort($sorted);
+check("Eintrag: alles da und in dieser Reihenfolge", [in_array(false, $order, true), $order === $sorted], [false, true]);
+check("Eintrag: Angaben maskiert, Befehle als <code>", [str_contains($html, "Fehler &lt;b&gt;1&lt;/b&gt;"), str_contains($html, "<code>net stop</code> ausfuehren.")], [true, true]);
+check("Eintrag: Suchbegriffe stehen nicht auf der Seite", str_contains($html, "geheim"), false);
+foreach (["<h2>Schritte</h2><p>a</p>", "<!-- wp:heading -->\n<h3 class=\"x\">Schritte</h3>", "<div class=\"a\"><div>\n<h2>Schritte</h2></div></div>"] as $content) {
+    check("Eintrag: eigene Ueberschrift genuegt: $content", substr_count(djs_solution_compose(1, $content), "<h2>Solution</h2>"), 0);
+}
+check("Eintrag: ohne Inhalt keine leere Ueberschrift", str_contains(djs_solution_compose(1, " \n"), "<h2>Solution</h2>"), false);
+$values = [];
+check("Eintrag: freier Text bleibt, wie er ist", djs_solution_compose(1, "<p>Text</p>"), "<p>Text</p>");
+$values = ["message" => "Interna", "fix" => "Interna", "cause" => "Interna", "note" => "Interna"];
+$locked = true;
+check("Passwort: nur das Formular", djs_solution_compose(1, "<form></form>"), "<form></form>");
+$locked = false;
+
+/* ---------- Befehle ---------- */
+
+$code = djs_solution_code_blocks("<p>a</p><pre class=\"x\">eins\n&lt;b&gt;</pre><p>b</p><pre>zwei</pre>");
+check("Befehle: ein Rahmen und ein Knopf je Block", [substr_count($code, "<div class=\"solution-code\">"), substr_count($code, "data-solution-copy")], [2, 2]);
+check("Befehle: Inhalt unveraendert", str_contains($code, "<pre class=\"x\">eins\n&lt;b&gt;</pre></div><p>b</p>"), true);
+check("Befehle: ohne Skript kein Knopf", substr_count($code, "data-script-only"), 2);
+check("Befehle: vorhandener Knopf bleibt allein", djs_solution_code_blocks("<pre><button>x</button></pre>"), "<pre><button>x</button></pre>");
+check("Befehle: ohne <pre> unveraendert", djs_solution_code_blocks("<p>preis</p>"), "<p>preis</p>");
+check("Befehle: offener Block unveraendert", djs_solution_code_blocks("<pre>a"), "<pre>a");
+check("Code: maskiert, Umbruch hinter dem Unterstrich", djs_solution_code_html("SEC_A<b>"), "SEC_<wbr>A&lt;b&gt;");
+
+/* ---------- Uebersicht ---------- */
+
+check("Ansicht: Vorgabe Suchfeld", djs_solution_view(), "search");
+$settings["solution_overview_style"] = "log";
+check("Ansicht: Einstellung", djs_solution_view(), "log");
+$query["view"] = "search";
+check("Ansicht: der Besucher waehlt", djs_solution_view(), "search");
+$query["view"] = "window";
+check("Ansicht: Unbekanntes faellt auf die Einstellung", djs_solution_view(), "log");
+$settings["solution_overview_style"] = "fenster";
+check("Ansicht: unbekannte Einstellung", djs_solution_view(), "search");
+check("Adresse: die Vorgabe steht nicht darin", djs_solution_view_url("search"), "https://eigene.example/loesungen/");
+check("Adresse: andere Ansicht mit System", djs_solution_view_url("log", "windows"), "https://eigene.example/loesungen/?system=windows&view=log");
+
+$windows = ["slug" => "windows", "name" => "Windows", "icon" => "laptop"];
+$entry   = static fn(int $id, ?array $area, ?array $sub = null, array $extra = []): array => $extra + [
+    "id" => $id, "blog_id" => 1, "title" => "Eintrag $id", "url" => "https://eigene.example/loesungen/$id/", "area" => $area, "sub" => $sub, "checked" => "2024-05-02",
+    "message" => "", "code" => "", "service" => "", "fix" => "", "cause" => "", "keywords" => "", "text" => "",
+];
+$catalog = [$entry(1, $windows), $entry(2, $windows, ["slug" => "outlook", "name" => "Outlook", "icon" => ""]), $entry(3, null)];
+$ids     = static fn(string $system): array => array_column(djs_solution_entries($system), "id");
+check("System: oberste Ebene mit Unterbegriffen", $ids("windows"), [1, 2]);
+check("System: Unterbegriff", $ids("outlook"), [2]);
+check("System: ohne System", $ids("sonstige"), [3]);
+check("System: unbekannt, ohne Angabe", [$ids("mac"), $ids("")], [[], [1, 2, 3]]);
+check("Symbol: Unterbegriff, oberste Ebene, Standard", array_map("djs_solution_icon", $catalog), ["laptop", "laptop", "report_problem"]);
+
+$query = ["view" => "log", "system" => "outlook"];
+check("System aus der Adresse", djs_solution_system(), ["slug" => "outlook", "name" => "Outlook", "icon" => "laptop"]);
+check("Canonical: mit System, ohne Ansicht", djs_solution_overview_canonical(), "https://eigene.example/loesungen/?system=outlook");
+check("Titel: mit System", djs_solution_overview_heading(), "Errors & Solutions – Outlook");
+$settings["solution_archive_title"] = "Hilfe";
+check("Titel: aus den Einstellungen", djs_solution_overview_heading(), "Hilfe – Outlook");
+$hreflang = apply_filters("djs_ml_hreflang_query_args", []);
+check("Sprachverweise: System ja, Ansicht nein", $hreflang, ["system"]);
+$overview = false;
+check("Ausserhalb der Uebersicht: kein Canonical", djs_solution_overview_canonical(), "");
+$overview = true;
+check("Sitemap: Seiten der Systeme nicht", apply_filters("wp_sitemaps_taxonomies", ["category" => 1, SOLUTION_TAXONOMY => 1]), ["category" => 1]);
+
+check("Stand: Monat in Listen, Tag am Eintrag, leer", [djs_solution_date("2024-05-02"), djs_solution_date("2024-05-02", true), djs_solution_date("")], ["As of May 2024", "02.05.2024", ""]);
+check("Zeile: System, Stand, fremde Adresse", [djs_solution_meta_line($catalog[1]), djs_solution_meta_line(["url" => "https://andere.example/x/"] + $catalog[2])], ["Outlook · As of May 2024", "As of May 2024 · andere.example"]);
+
+/* ---------- Daten des Suchfelds ---------- */
+
+$catalog = [$entry(1, $windows, null, ["title" => "A &amp; B", "code" => "0x1, 0x2", "message" => "Text `x` </script><script>alert(1)</script>", "fix" => "`y`", "text" => "y", "keywords" => "k", "service" => "s"]), $entry(2, null, null, ["text" => "Kurztext"])];
+$items   = djs_solution_search_items($catalog);
+check("Suchfeld: Angaben", $items[0], [
+    "t" => "A & B", "u" => "https://eigene.example/loesungen/1/", "c" => ["0x1", "0x2"], "m" => "Text x </script><script>alert(1)</script>",
+    "w" => "k s Windows", "f" => "`y`", "i" => "laptop", "e" => "Windows · As of May 2024",
+]);
+check("Suchfeld: ohne kurze Loesung der Kurztext, Leeres entfaellt", array_keys($items[1]), ["t", "u", "d", "i", "e"]);
+$json = djs_solution_json(["items" => $items], "data-solution-data");
+check("JSON: kein Wert beendet das <script>", [substr_count($json, "</script>"), substr_count($json, "<script")], [1, 1]);
+check("JSON: kommt unveraendert an", json_decode(strip_tags($json), true)["items"], $items);
+
+echo "solutions: $passed bestanden, $failed fehlgeschlagen\n";
+exit($failed ? 1 : 0);

@@ -21,6 +21,10 @@ if(defined("DJS_POSTTYPE_PLUGIN")) {
         case defined("TOOL_POST_TYPE") ? TOOL_POST_TYPE : "\0":
             get_template_parts(["template-single/single", "tool"], true, true);
             break;
+        // Fehler & Loesungen: ab Post-Types 1.28.0
+        case defined("SOLUTION_POST_TYPE") ? SOLUTION_POST_TYPE : "\0":
+            get_template_parts(["template-single/single", "solution"], true, true);
+            break;
         default:
             get_template_parts(["template-single/single"], true, true);
             break;
