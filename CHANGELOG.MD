@@ -1,5 +1,18 @@
 ### Versionhistory
 
+#### Version 3.66.0:
+
+1. Neuer Bereich "Mediathek" (Inhaltstyp aus DJS-Wallstreet-Pro Post-Types 1.30.0): vorgestellte Videos und Tonaufnahmen, auf Wunsch ueber alle Seiten eines Netzwerks. Das Theme gestaltet Uebersicht und Eintrag (functions/theme/media.php, template-parts/media/, media.css und media.js nur dort geladen); ohne das Plugin oder mit einer aelteren Version bleibt alles, wie es ist
+2. Uebersicht mit drei Ansichten: "Regal" (ein Brett je Thema, jedes Video ein Ruecken - je dicker, desto laenger; antippen zeigt seine Huelle darunter), "Abendprogramm" (Videos, die zusammen in die verfuegbare Zeit passen, jeden Tag ein anderer Vorschlag, dazu die naechsten zwei Tage) und "Katalog" (Suche, Laufzeit als Saeulen zum Antippen, Thema, Sender, Reihenfolge; die Auswahl steht in der Adresse). Die Vorgabe legt die Einstellung des Plugins fest, der Canonical nennt keine Ansicht. Aufnahmen haben eine eigene Seite mit Wellenform, mehrere laufen zugleich
+3. Farbe heisst Sender oder Reihe, der Kreis die Laufzeit (einmal herum ist eine Stunde). Vorschaubilder der Anbieter gibt es nicht, der Player laedt wie bisher erst nach der Einwilligung. Neben dem Player stehen Laufzeit, Sender, Thema und Frist, darunter passende Videos
+4. Videos, die es nicht mehr gibt, verlassen Regal, Programm und Katalog: Im Regal bleibt eine Luecke mit ihrer Zahl, der Katalog nennt sie auf Wunsch, ihre Seiten sagen es und schlagen andere vor
+5. "Merken" und "Gesehen" bleiben im Browser des Besuchers (localStorage), geschrieben erst beim ersten Mal, und gelten in jeder Sprache
+6. Eintraege stehen in den Vorschlaegen der Header-Suche, in den Suchergebnissen, in /llms.txt, im Vorschaubild, in Brotkruemeln, Menue-Markierung und Druckansicht. Ohne JavaScript fuehrt jeder Ruecken zur Seite seines Videos, der Katalog filtert nach Thema
+7. DJS_Catalog_Pages kennt jetzt Verzeichnisse mit einer weiteren Seite (Aufnahmen) und mit Eintraegen, die nicht in der Uebersicht stehen; die Frage, ob es ueberhaupt Eintraege gibt, liest nicht mehr alle
+8. Teile, die nur das Skript bedienen kann (data-script-only), fehlen ohne JavaScript jetzt auch dort, wo ein nachgeladenes Stylesheet ihre Anordnung bestimmt. Druckansicht: Der Hinweis auf ein verschwundenes Video wird gedruckt, die Einbettung selbst weiterhin nicht
+9. Alle neuen Texte in zwoelf Sprachen
+10. Tests: tests/media.test.php (Ansichten, Angaben, alles maskiert, Bretter, Saeulen, Daten fuer das Skript), tests/media-tools.test.mjs (Gemerktes, beschaedigter Speicher, Programm an 200 Tagen, Suche, Filter, nichts wird gesendet)
+
 #### Version 3.65.0:
 
 1. Neuer Bereich "Ratgeber" (Inhaltstyp aus DJS-Wallstreet-Pro Post-Types 1.29.0): Anleitungen zum Abhaken, auf Wunsch ueber alle Seiten eines Netzwerks. Geschrieben wird ein Ratgeber wie ein Beitrag, jede Zwischenueberschrift ist ein Schritt. Das Theme gestaltet Uebersicht und Ratgeber (functions/theme/guides.php, template-parts/guide/, guides.css und guides.js nur dort geladen); ohne das Plugin oder mit einer aelteren Version bleibt alles, wie es ist

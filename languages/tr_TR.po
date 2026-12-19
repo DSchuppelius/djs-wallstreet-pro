@@ -2166,3 +2166,297 @@ msgstr "Çalışma tezgâhı"
 #: template-parts/guide/single.php:38
 msgid "Checklist to print"
 msgstr "Yazdırılacak liste"
+
+#: functions/theme/media.php:54
+msgid "Media library"
+msgstr "Medya kitaplığı"
+
+#: functions/theme/media.php:60
+msgid "Similar videos"
+msgstr "Benzer videolar"
+
+#: functions/theme/media.php:73
+msgid "Sounds"
+msgstr "Sesler"
+
+#: functions/theme/media.php:106
+msgid "Shelf"
+msgstr "Raf"
+
+#: functions/theme/media.php:107
+msgid "Tonight"
+msgstr "Bu akşam"
+
+#: functions/theme/media.php:108
+msgid "Catalog"
+msgstr "Katalog"
+
+#. translators: %s: date on which a video is taken offline
+#: functions/theme/media.php:165
+#, php-format
+msgid "Available until %s"
+msgstr "%s tarihine kadar erişilebilir"
+
+#: functions/theme/media.php:223
+msgid "Other"
+msgstr "Diğer"
+
+#. translators: %s: number of videos
+#: functions/theme/media.php:261
+#, php-format
+msgid "%s video"
+msgid_plural "%s videos"
+msgstr[0] "%s video"
+msgstr[1] "%s video"
+
+#. translators: %s: number of hours
+#: functions/theme/media.php:264
+#, php-format
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s saat"
+msgstr[1] "%s saat"
+
+#: template-parts/media/archive.php:31
+msgid "All topics"
+msgstr "Tüm konular"
+
+#: template-parts/media/catalog.php:37
+msgid "Title, channel or keyword"
+msgstr "Başlık, kanal veya anahtar kelime"
+
+#: template-parts/media/catalog.php:39
+msgid "Running time in minutes"
+msgstr "Dakika olarak süre"
+
+#. translators: 1: number of minutes, 2: number of minutes
+#: template-parts/media/catalog.php:45
+#, php-format
+msgid "%1$s to %2$s minutes"
+msgstr "%1$s ile %2$s dakika arası"
+
+#. translators: %s: number of minutes
+#: template-parts/media/catalog.php:47
+#, php-format
+msgid "%s minutes and more"
+msgstr "%s dakika ve üzeri"
+
+#: template-parts/media/catalog.php:49
+msgid "Topic"
+msgstr "Konu"
+
+#: template-parts/media/catalog.php:54
+msgid "Channel or series"
+msgstr "Kanal veya dizi"
+
+#: template-parts/media/catalog.php:56
+msgid "All channels"
+msgstr "Tüm kanallar"
+
+#: template-parts/media/catalog.php:60
+msgid "Only saved ones"
+msgstr "Yalnızca kaydedilenler"
+
+#: template-parts/media/catalog.php:61
+msgid "Hide watched ones"
+msgstr "İzlenenleri gizle"
+
+#: template-parts/media/catalog.php:67
+msgid "Hide videos that no longer exist"
+msgstr "Artık var olmayan videoları gizle"
+
+#. translators: %s: number of videos
+#: template-parts/media/catalog.php:67
+#, php-format
+msgid "Also show the %s videos that no longer exist"
+msgstr "Artık var olmayan %s videoyu da göster"
+
+#: template-parts/media/catalog.php:77
+msgid "Order"
+msgstr "Sıralama"
+
+#: template-parts/media/catalog.php:78
+msgid "Newest first"
+msgstr "Önce en yeni"
+
+#: template-parts/media/catalog.php:79
+msgid "Shortest first"
+msgstr "Önce en kısa"
+
+#: template-parts/media/catalog.php:80
+msgid "Longest first"
+msgstr "Önce en uzun"
+
+#: template-parts/media/catalog.php:81
+msgid "Gone soon first"
+msgstr "Önce yakında kalkacaklar"
+
+#: template-parts/media/catalog.php:89
+msgid "There is no video for this. Remove a filter or search for another word."
+msgstr "Buna uygun video yok. Bir filtreyi kaldırın veya başka bir kelime arayın."
+
+#: template-parts/media/catalog.php:90
+msgid "Show more"
+msgstr "Daha fazla göster"
+
+#: template-parts/media/cover.php:26
+msgid "Watch"
+msgstr "İzle"
+
+#: template-parts/media/cover.php:29
+msgid "Back to the shelf"
+msgstr "Rafa geri dön"
+
+#: template-parts/media/evening.php:21
+msgid "1 hour"
+msgstr "1 saat"
+
+#: template-parts/media/evening.php:21
+msgid "1½ hours"
+msgstr "1,5 saat"
+
+#: template-parts/media/evening.php:21
+msgid "2 hours"
+msgstr "2 saat"
+
+#: template-parts/media/evening.php:21
+msgid "3 hours"
+msgstr "3 saat"
+
+#. translators: %s: date, e.g. "Saturday, 19 December"
+#: template-parts/media/evening.php:24
+#, php-format
+msgid "Today, %s"
+msgstr "Bugün, %s"
+
+#. translators: %s: time of day, e.g. "22:15"
+#: template-parts/media/evening.php:26
+#, php-format
+msgid "Ends at %s"
+msgstr "Bitiş: %s"
+
+#: template-parts/media/evening.php:27
+msgid "No video on these topics fits into this time."
+msgstr "Bu konulardaki hiçbir video bu süreye sığmıyor."
+
+#: template-parts/media/evening.php:28
+msgid "Swap"
+msgstr "Değiştir"
+
+#. translators: %s: link to the catalog
+#: template-parts/media/evening.php:34
+#, php-format
+msgid "The programme is put together in the browser and needs JavaScript. All videos are in the %s."
+msgstr "Program tarayıcıda hazırlanır ve JavaScript gerektirir. Tüm videolar burada: %s."
+
+#: template-parts/media/evening.php:42
+msgid "Start"
+msgstr "Başlangıç"
+
+#: template-parts/media/evening.php:43
+msgid "Time at hand"
+msgstr "Ayrılan süre"
+
+#: template-parts/media/evening.php:45
+msgid "Shuffle"
+msgstr "Karıştır"
+
+#: template-parts/media/evening.php:46
+msgid "Topics"
+msgstr "Konular"
+
+#: template-parts/media/hit.php:27
+msgid "No longer available"
+msgstr "Artık mevcut değil"
+
+#: template-parts/media/marks.php:18
+msgid "Save for later"
+msgstr "Sonrası için kaydet"
+
+#: template-parts/media/marks.php:19
+msgid "Mark as watched"
+msgstr "İzlendi olarak işaretle"
+
+#. translators: %s: title of a recording
+#: template-parts/media/pad.php:28
+#, php-format
+msgid "Page of “%s”"
+msgstr "“%s” sayfası"
+
+#: template-parts/media/shelf.php:21
+msgid "saved"
+msgstr "kaydedildi"
+
+#: template-parts/media/shelf.php:21
+msgid "watched"
+msgstr "izlendi"
+
+#: template-parts/media/shelf.php:29
+msgid "Scroll back"
+msgstr "Geri kaydır"
+
+#: template-parts/media/shelf.php:30
+msgid "Scroll on"
+msgstr "İleri kaydır"
+
+#. translators: %s: number of videos, in large type
+#: template-parts/media/shelf.php:40
+#, php-format
+msgid "%s video no longer exists. See which"
+msgid_plural "%s videos no longer exist. See which"
+msgstr[0] "%s video artık yok. Hangisi olduğunu gör"
+msgstr[1] "%s video artık yok. Hangileri olduğunu gör"
+
+#. translators: %s: number of topics
+#: template-parts/media/shelf.php:49
+#, php-format
+msgid "Show all %s topics"
+msgstr "%s konunun tümünü göster"
+
+#: template-parts/media/single.php:38
+msgid "Running time"
+msgstr "Süre"
+
+#: template-parts/media/single.php:39
+msgid "Formerly at"
+msgstr "Daha önce yayınlandığı yer"
+
+#: template-parts/media/single.php:44
+msgid "Presented on"
+msgstr "Tanıtıldığı tarih"
+
+#: template-parts/media/single.php:46
+msgid "Available until"
+msgstr "Erişim sonu"
+
+#. translators: %s: name of a broadcaster
+#: template-parts/media/single.php:56
+#, php-format
+msgid "(Text: %s)"
+msgstr "(Metin: %s)"
+
+#: template-parts/media/single.php:74
+msgid "For later"
+msgstr "Sonrası için"
+
+#: template-parts/media/single.php:76
+msgid "Stays in this browser and is not transmitted."
+msgstr "Bu tarayıcıda kalır ve aktarılmaz."
+
+#: template-parts/media/single.php:85
+msgid "Watch instead"
+msgstr "Bunun yerine izleyin"
+
+#: template-parts/media/single.php:85
+msgid "Goes well with this"
+msgstr "Bununla iyi gider"
+
+#. translators: %s: name of a topic, e.g. "History"
+#: template-parts/media/single.php:97
+#, php-format
+msgid "All on %s"
+msgstr "%s hakkında her şey"
+
+#: template-parts/media/sounds.php:18
+msgid "Stop all"
+msgstr "Tümünü durdur"

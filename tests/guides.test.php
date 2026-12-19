@@ -178,6 +178,7 @@ function djs_guide_get(int $id, string $key): string {
 require dirname(__DIR__) . "/functions/theme/catalog.php";
 require dirname(__DIR__) . "/functions/theme/solutions.php";
 require dirname(__DIR__) . "/functions/theme/guides.php";
+require dirname(__DIR__) . "/functions/theme/media.php";
 
 $passed = 0;
 $failed = 0;
@@ -206,7 +207,7 @@ check("Adressen: die Vorgabe steht nicht darin", [djs_guide_view_url(7, "route")
 
 /* ---------- Angaben in Listen ---------- */
 
-check("Dauer", array_map("djs_guide_duration", [0, 45, 60, 90, 1500]), ["", "45 min", "1 h", "1 h 30 min", "25 h"]);
+check("Dauer", array_map("djs_catalog_duration", [0, 45, 60, 90, 1500]), ["", "45 min", "1 h", "1 h 30 min", "25 h"]);
 check("Umfang", [djs_guide_counts(5, 2), djs_guide_counts(1, 1), djs_guide_counts(2, 0), djs_guide_counts(0, 0)], ["5 steps, 2 tools", "1 step, 1 tool", "2 steps", ""]);
 check("Punkte: einer je Schritt, hoechstens 40", [substr_count(djs_guide_dots(3), "<i>"), substr_count(djs_guide_dots(99), "<i>"), djs_guide_dots(0)], [3, 40, ""]);
 $entry = static fn(int $id, int $steps, string $host = "eigene.example"): array => [

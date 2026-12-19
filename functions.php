@@ -102,6 +102,7 @@ $djs_dateien = [
     'theme/catalog',
     'theme/solutions',
     'theme/guides',
+    'theme/media',
     'theme/site_profile',
     'theme/structured_data',
     'theme/share_image',

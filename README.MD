@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.65.0
+- **Version:** 3.66.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -22,7 +22,7 @@ The compiled stylesheet `assets/dist/theme.css` and the minified scripts `assets
 
 ```bash
 npm install      # once
-npm run build    # src/css/* -> assets/dist/theme.css + tiles.css + solutions.css + guides.css + editor.css + print.css, assets/js/*.js -> assets/dist/*.min.js
+npm run build    # src/css/* -> assets/dist/theme.css + tiles.css + solutions.css + guides.css + media.css + editor.css + print.css, assets/js/*.js -> assets/dist/*.min.js
 npm run watch    # rebuild on every change
 npm run check    # script syntax, version numbers, assets/dist up to date, tests/ (also runs in CI)
 ```
@@ -43,12 +43,13 @@ composer stan    # phpstan.neon.dist (also runs in CI)
 - `src/css/accent.css` – accent styles (Customizer: Theme style > Accent style): alternatives to the classic left edge and the line with bar and diamond; every rule starts with an `.accent-` class, the list of styles is in `functions/theme/accent_style.php`
 - `src/css/tiles.css` – tile styles (Customizer: Theme style > Tile style): how the cards of the toolbox and databox are built in the layout "Hub"; built to its own file (`assets/dist/tiles.css`), which only an overview with a tile style other than "Classic" links. Every rule contains `.tool-tiles`; the list of styles and what they calculate (mosaic sizes, symbols, the figures of the styles with a shape of their own) is in `functions/theme/tile_style.php`
 - `src/css/guides.css` – overview and guides (route, workbench, checklist to print), built to its own file (`assets/dist/guides.css`) in the same way
-- `src/css/catalog.css` – what "Errors & Solutions" and "Guides" have in common (filter buttons, hits, boxes, code blocks), imported by both
+- `src/css/media.css` – overview (shelf, evening programme, catalog, recordings) and entries of the media library, built to its own file (`assets/dist/media.css`) in the same way
+- `src/css/catalog.css` – what "Errors & Solutions", "Guides" and the media library have in common (filter buttons, hits, boxes, code blocks), imported by all three
 - `src/css/solutions.css` – overview and entries of "Errors & Solutions", built to its own file (`assets/dist/solutions.css`), which only these pages and search results with an entry link
 - `theme.json` – what the block editor offers: the theme palette ("Theme: Primary" follows the Customizer link color, `functions/theme/theme_colors.php`), font sizes and spacing on the theme's scale, the shadows Glass and Tile, the outline style of the Button block and the flat buttons of other blocks (e.g. file download). WordPress's own presets are switched off; their classes are still printed for stored content. `tests/theme-json.test.mjs` checks it
 - `assets/js/theme.js` – navigation, sticky header, search, display settings, page fader, parallax, tabs
 - `assets/js/header-fit.js` – collapses what does not fit into its row: the header menu behind the menu button when it does not fit next to the logo (at 60 % of its width) and the tools, and the symbols of external services in the top bar behind one button (a pop-over with their names) when they do not fit next to the contact details; printed inline right after the header, before the first paint. `tools/nav-compact.mjs` (part of `build:css`) puts every rule of `@media (width >= 70rem)` under `html:not(.nav-compact)` and repeats the rules of `@media (width < 70rem)` for `html.nav-compact`, so the collapsed header uses the narrow-screen rules without a second copy in the sources
-- `assets/js/tools.js` (toolbox: filter, favourites, hub, table tools), `assets/js/solutions.js` (errors and solutions: search field, event log), `assets/js/guides.js` (guides: ticks, values, views, tools within a step), `assets/js/copy-code.js` (button "Copy" on command blocks), `assets/js/carousel.js`, `assets/js/lightbox.js` – loaded only where needed
+- `assets/js/tools.js` (toolbox: filter, favourites, hub, table tools), `assets/js/solutions.js` (errors and solutions: search field, event log), `assets/js/guides.js` (guides: ticks, values, views, tools within a step), `assets/js/media.js` (media library: cover, programme, filters, recordings, marks), `assets/js/copy-code.js` (button "Copy" on command blocks), `assets/js/carousel.js`, `assets/js/lightbox.js` – loaded only where needed
 - `src/css/print.css` – print view, built to its own file (`assets/dist/print.css`) and linked with `media="print"`
 - `src/css/editor.css` – the block editor shows posts like the website: the same sources as theme.css plus the editor canvas, built to `assets/dist/editor.css`; `tools/editor-css.mjs` then moves every rule for `.entry-content` to the editor's content (`.is-root-container`). `functions/scripts/editor.php` adds it to the post editor's settings (after WordPress's base styles, as on the website) and sets color scheme and content options on the editor frame
 
@@ -194,6 +195,33 @@ there needs its function in `agent.js`), the documents are built by `DJS_Agent_D
 `djs_agent_ard_entries`, `djs_agent_document`. WebMCP and ARD are proposals that still change -
 Chrome offers WebMCP as an origin trial; without it the attributes and the script do nothing.
 
+### Media library
+
+Content type of DJS-Wallstreet-Pro Post-Types (1.30.0 or newer): videos and recordings presented on the website.
+Running time, channel, deadline and whether a video still exists come from DJS-Wallstreet-Pro Extensions (1.28.0 or
+newer). The theme announces `add_theme_support("djs-media")` and renders overview and entry
+(`functions/theme/media.php`, `template-parts/media/`). Without the plugin nothing changes. How to fill it:
+`docs/MEDIATHEK.md` in the plugin.
+
+- **Overview:** three views (`?view=`) - "Shelf" (one board per topic, every video a spine: the longer, the thicker;
+  a click shows its cover below the board), "Tonight" (videos that fit into the time at hand, a different proposal
+  every day) and "Catalog" (list with search, running time, topic, channel; the choice is part of the address).
+  Recordings have a page of their own, several can play at once
+- **Colour and dial:** the colour of a video stands for its channel or series (`djs_media_ink()`, filter
+  `djs_media_inks`), the dial for its running time, once around is an hour. There are no preview images of the
+  providers - they would come from their servers. The player of a video loads after consent, as everywhere
+- **Vanished videos** leave shelf, programme and catalog. The shelf keeps a gap with their number, the catalog lists them
+  on request, their pages say so and suggest others
+- **Saved and watched** stay in the browser of the visitor (`localStorage`, `djs-media`), per domain and in every
+  language the same. The key disappears with the last mark
+- Entries also appear in the suggestions of the header search, in search results, `/llms.txt`, the main menu and with
+  their own share image. Filters: `djs_media_default_view`, `djs_media_suggest_scope`
+- Without JavaScript the shelf links to the pages of the videos, the catalog filters by topic, and every recording has
+  its page with a player
+
+Tests: `tests/media.test.php` (views, facts, boards, columns), `tests/media-tools.test.mjs` (marks, programme, search,
+filters)
+
 ### Guides
 
 Content type of DJS-Wallstreet-Pro Post-Types (1.29.0 or newer): an instruction to tick off. The plugin reads
@@ -215,7 +243,7 @@ nothing changes. How to write a guide: `docs/RATGEBER.md` in the plugin.
   with their own share image. Filters: `djs_guide_default_view`, `djs_guide_suggest_scope`
 - Without JavaScript all steps, links to the tools and the printable sheet remain
 
-**Shared parts of both content types** (`functions/theme/class-catalog-pages.php`, `functions/theme/catalog.php`,
+**Shared parts of these content types** (`functions/theme/class-catalog-pages.php`, `functions/theme/catalog.php`,
 `template-parts/catalog/`): areas, titles, canonical, breadcrumbs, suggestions, sitemap, outline for agents. A
 further content type with a directory is one more configuration of `DJS_Catalog_Pages`.
 

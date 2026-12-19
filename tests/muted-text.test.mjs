@@ -37,6 +37,7 @@ const AUSNAHMEN = [
     { muster: /\.carousel__(prev|next|pause)\b/, grund: "Pfeil- und Pause-Symbol des Karussells" },
     { muster: /\.tool-area-card__icon$/, grund: "Symbol der Bereichskarte" },
     // Zierde (aria-hidden oder ohne Inhalt)
+    { muster: /^\.media-wave > path$/, grund: "Wellenform einer Aufnahme, aria-hidden" },
     { muster: /^\.accent-[a-z]+ .*::before$/, grund: "Muster des Akzentstils" },
     { muster: /^\.accent-titleblock \.card-plate small$/, grund: "Schriftfeld des Akzentstils, aria-hidden" },
     { muster: /^\.accent-binary \.card-bits > span$/, grund: "Binaerzaehler des Akzentstils, aria-hidden" },

@@ -8,9 +8,9 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Uebersicht und Einzelseite eines Inhaltstyps mit eigenem Verzeichnis (Post-Types-Plugin: "Fehler und
- * Loesungen", "Ratgeber"): welcher Bereich gerade gilt, Titel, Brotkruemel, Canonical, Beschreibung und die
+ * Loesungen", "Ratgeber", "Mediathek"): welcher Bereich gerade gilt, Titel, Brotkruemel, Canonical, Beschreibung und die
  * Vorschlaege der Suche im Header. Was ein Inhaltstyp darueber hinaus zeigt, steht in seiner eigenen Datei
- * (solutions.php, guides.php). Ohne Plugin oder mit einer aelteren Version bleibt alles still.
+ * (solutions.php, guides.php, media.php). Ohne Plugin oder mit einer aelteren Version bleibt alles still.
  */
 defined("ABSPATH") || exit;
 
@@ -43,6 +43,11 @@ final class DJS_Catalog_Pages {
      *   badge        Funktion(Eintrag): Kennung vor dem Titel, z. B. der Fehlercode
      *   keywords     Funktion(Eintrag): Schlagwoerter fuer <meta name="keywords">
      *   about        Ein Satz auf Englisch fuer Programme (llms.txt)
+     * Auf Wunsch:
+     *   all          Funktion wie catalog, dazu Eintraege, die eine Seite haben, aber nicht in der Uebersicht stehen
+     *   index        Funktion: das Verzeichnis (DJS_Network_Index) - sagt, ob es Eintraege gibt, ohne sie zu laden
+     *   page         Funktion: die aufgerufene Seite unterhalb der Uebersicht ["title", "url", "intro"] oder null
+     *   station      Funktion(Beitrags-ID): Station vor dem Eintrag statt seines Bereichs ["label", "url"] oder null
      */
     public function __construct(private array $config) {
     }
@@ -103,9 +108,27 @@ final class DJS_Catalog_Pages {
         return $sub !== "" ? [$top, $sub] : [$top];
     }
 
+    /** Alle Eintraege mit einer Seite, auch die, die in der Uebersicht fehlen. */
+    private function all(): array {
+        return $this->call(isset($this->config["all"]) ? "all" : "catalog");
+    }
+
+    /** Gibt es Eintraege? Das fragt jede Seite der Website (Suche im Header, Menue). */
+    private function any(bool $network): bool {
+        $index = isset($this->config["index"]) ? $this->call("index") : null;
+        return is_object($index) && method_exists($index, "any")
+            ? $index->any($network)
+            : (bool) $this->call("catalog", $network ? "network" : "own");
+    }
+
+    /** Die aufgerufene Seite unterhalb der Uebersicht, sonst null. */
+    private function page(): ?array {
+        return isset($this->config["page"]) && $this->is_overview() ? $this->call("page") : null;
+    }
+
     /** Der Katalog-Eintrag zu einem Beitrag dieser Seite (Suche, Vorschaubild); null, wenn er fehlt. */
     public function entry(int $post_id): ?array {
-        foreach ($this->available() ? $this->call("catalog") : [] as $entry) {
+        foreach ($this->available() ? $this->all() : [] as $entry) {
             if ((int) $entry["id"] === $post_id && (int) $entry["blog_id"] === get_current_blog_id()) {
                 return $entry;
             }
@@ -142,7 +165,7 @@ final class DJS_Catalog_Pages {
         if ($slug === "") {
             return null;
         }
-        foreach ($this->call("groups", $this->call("catalog")) as $top) {
+        foreach ($this->call("groups", $this->all()) as $top) {
             if ($top["slug"] === $slug) {
                 return ["slug" => $slug, "name" => $top["name"], "icon" => $top["icon"]];
             }
@@ -221,6 +244,10 @@ final class DJS_Catalog_Pages {
 
     /** Titel fuer Banner und Browser: der Name der Uebersicht, in der Ansicht eines Bereichs mit diesem. */
     public function heading(): string {
+        $page = $this->page();
+        if ($page) {
+            return $page["title"];
+        }
         $area = $this->area();
         return $this->title() . ($area ? " – " . $area["name"] : "");
     }
@@ -247,6 +274,10 @@ final class DJS_Catalog_Pages {
         if (!$this->is_overview()) {
             return "";
         }
+        $page = $this->page();
+        if ($page) {
+            return djs_trim_description(djs_tool_plain(wp_strip_all_tags($page["intro"], true)));
+        }
         $area = $this->area();
         if (!$area) {
             return djs_trim_description(djs_tool_plain(wp_strip_all_tags($this->intro(), true)));
@@ -268,6 +299,10 @@ final class DJS_Catalog_Pages {
         if (!$this->is_overview()) {
             return "";
         }
+        $page = $this->page();
+        if ($page) {
+            return $page["url"];
+        }
         $area = $this->area();
         return $this->call("archive", $area ? rawurlencode($area["slug"]) : "");
     }
@@ -281,15 +316,19 @@ final class DJS_Catalog_Pages {
             $post_id = get_queried_object_id();
             $box     = $this->box();
             $out     = [$trail[0], ["label" => esc_html($box["label"]), "url" => $box["url"]]];
-            $path    = djs_tools_area_path($post_id, $this->taxonomy());
-            if ($path) {
+            $station = isset($this->config["station"]) ? $this->call("station", $post_id) : null;
+            $path    = $station ? [] : djs_tools_area_path($post_id, $this->taxonomy());
+            if ($station) {
+                $out[] = ["label" => esc_html($station["label"]), "url" => $station["url"]];
+            } elseif ($path) {
                 $out[] = ["label" => esc_html((string) $path[0]["name"]), "url" => $this->box((string) $path[0]["slug"])["url"]];
             }
             $out[] = ["label" => esc_html(get_the_title($post_id))];
             return $out;
         }
         if ($this->is_overview()) {
-            $area  = $this->area();
+            $page  = $this->page();
+            $area  = $page ? ["name" => $page["title"]] : $this->area();
             $title = esc_html($this->title());
             return $area
                 ? [$trail[0], ["label" => $title, "url" => $this->call("archive")], ["label" => esc_html($area["name"])]]
@@ -308,7 +347,7 @@ final class DJS_Catalog_Pages {
 
     /** Adresse der Vorschlagsliste (JSON); leer, wenn es keine Eintraege gibt. */
     public function suggest_url(): string {
-        return $this->available() && $this->call("catalog", $this->suggest_scope()) ? rest_url("djs/v1/" . $this->config["route"]) : "";
+        return $this->available() && $this->any($this->suggest_scope() === "network") ? rest_url("djs/v1/" . $this->config["route"]) : "";
     }
 
     /* Aufbau wie djs/v1/tools (tools.php). Geholt wird die Liste erst, wenn jemand sucht. */

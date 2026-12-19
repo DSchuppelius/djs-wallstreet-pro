@@ -2376,7 +2376,7 @@
        ersten Bild an da - die Klasse .js setzt das Inline-Skript im <head> (frame.php), bevor die
        Seite gezeichnet wird. Schaltete erst tools.js sie ein, rutschte alles darunter nach. */
     :root:not(.js) [data-script-only] {
-        display: none;
+        display: none !important; /* auch vor den Regeln der nachgeladenen Stylesheets */
     }
 
     /* Knopf und Zeile "App & offline": nur, wenn der Browser die App kann - die Klasse setzt das

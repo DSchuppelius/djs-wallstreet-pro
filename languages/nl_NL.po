@@ -2234,3 +2234,297 @@ msgstr "Werkbank"
 #: template-parts/guide/single.php:38
 msgid "Checklist to print"
 msgstr "Checklist om af te drukken"
+
+#: functions/theme/media.php:54
+msgid "Media library"
+msgstr "Mediatheek"
+
+#: functions/theme/media.php:60
+msgid "Similar videos"
+msgstr "Vergelijkbare video’s"
+
+#: functions/theme/media.php:73
+msgid "Sounds"
+msgstr "Geluiden"
+
+#: functions/theme/media.php:106
+msgid "Shelf"
+msgstr "Kast"
+
+#: functions/theme/media.php:107
+msgid "Tonight"
+msgstr "Vanavond"
+
+#: functions/theme/media.php:108
+msgid "Catalog"
+msgstr "Catalogus"
+
+#. translators: %s: date on which a video is taken offline
+#: functions/theme/media.php:165
+#, php-format
+msgid "Available until %s"
+msgstr "Beschikbaar tot %s"
+
+#: functions/theme/media.php:223
+msgid "Other"
+msgstr "Overig"
+
+#. translators: %s: number of videos
+#: functions/theme/media.php:261
+#, php-format
+msgid "%s video"
+msgid_plural "%s videos"
+msgstr[0] "%s video"
+msgstr[1] "%s video’s"
+
+#. translators: %s: number of hours
+#: functions/theme/media.php:264
+#, php-format
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s uur"
+msgstr[1] "%s uur"
+
+#: template-parts/media/archive.php:31
+msgid "All topics"
+msgstr "Alle onderwerpen"
+
+#: template-parts/media/catalog.php:37
+msgid "Title, channel or keyword"
+msgstr "Titel, zender of trefwoord"
+
+#: template-parts/media/catalog.php:39
+msgid "Running time in minutes"
+msgstr "Speelduur in minuten"
+
+#. translators: 1: number of minutes, 2: number of minutes
+#: template-parts/media/catalog.php:45
+#, php-format
+msgid "%1$s to %2$s minutes"
+msgstr "%1$s tot %2$s minuten"
+
+#. translators: %s: number of minutes
+#: template-parts/media/catalog.php:47
+#, php-format
+msgid "%s minutes and more"
+msgstr "%s minuten en meer"
+
+#: template-parts/media/catalog.php:49
+msgid "Topic"
+msgstr "Onderwerp"
+
+#: template-parts/media/catalog.php:54
+msgid "Channel or series"
+msgstr "Zender of reeks"
+
+#: template-parts/media/catalog.php:56
+msgid "All channels"
+msgstr "Alle zenders"
+
+#: template-parts/media/catalog.php:60
+msgid "Only saved ones"
+msgstr "Alleen bewaarde"
+
+#: template-parts/media/catalog.php:61
+msgid "Hide watched ones"
+msgstr "Bekeken verbergen"
+
+#: template-parts/media/catalog.php:67
+msgid "Hide videos that no longer exist"
+msgstr "Video’s die niet meer bestaan verbergen"
+
+#. translators: %s: number of videos
+#: template-parts/media/catalog.php:67
+#, php-format
+msgid "Also show the %s videos that no longer exist"
+msgstr "Ook de %s video’s tonen die niet meer bestaan"
+
+#: template-parts/media/catalog.php:77
+msgid "Order"
+msgstr "Volgorde"
+
+#: template-parts/media/catalog.php:78
+msgid "Newest first"
+msgstr "Nieuwste eerst"
+
+#: template-parts/media/catalog.php:79
+msgid "Shortest first"
+msgstr "Kortste eerst"
+
+#: template-parts/media/catalog.php:80
+msgid "Longest first"
+msgstr "Langste eerst"
+
+#: template-parts/media/catalog.php:81
+msgid "Gone soon first"
+msgstr "Binnenkort weg eerst"
+
+#: template-parts/media/catalog.php:89
+msgid "There is no video for this. Remove a filter or search for another word."
+msgstr "Hiervoor is geen video. Verwijder een filter of zoek een ander woord."
+
+#: template-parts/media/catalog.php:90
+msgid "Show more"
+msgstr "Meer tonen"
+
+#: template-parts/media/cover.php:26
+msgid "Watch"
+msgstr "Bekijken"
+
+#: template-parts/media/cover.php:29
+msgid "Back to the shelf"
+msgstr "Terug naar de kast"
+
+#: template-parts/media/evening.php:21
+msgid "1 hour"
+msgstr "1 uur"
+
+#: template-parts/media/evening.php:21
+msgid "1½ hours"
+msgstr "1½ uur"
+
+#: template-parts/media/evening.php:21
+msgid "2 hours"
+msgstr "2 uur"
+
+#: template-parts/media/evening.php:21
+msgid "3 hours"
+msgstr "3 uur"
+
+#. translators: %s: date, e.g. "Saturday, 19 December"
+#: template-parts/media/evening.php:24
+#, php-format
+msgid "Today, %s"
+msgstr "Vandaag, %s"
+
+#. translators: %s: time of day, e.g. "22:15"
+#: template-parts/media/evening.php:26
+#, php-format
+msgid "Ends at %s"
+msgstr "Eindigt om %s uur"
+
+#: template-parts/media/evening.php:27
+msgid "No video on these topics fits into this time."
+msgstr "Geen video over deze onderwerpen past in deze tijd."
+
+#: template-parts/media/evening.php:28
+msgid "Swap"
+msgstr "Wisselen"
+
+#. translators: %s: link to the catalog
+#: template-parts/media/evening.php:34
+#, php-format
+msgid "The programme is put together in the browser and needs JavaScript. All videos are in the %s."
+msgstr "Het programma wordt in de browser samengesteld en heeft JavaScript nodig. Alle video’s staan in: %s."
+
+#: template-parts/media/evening.php:42
+msgid "Start"
+msgstr "Begin"
+
+#: template-parts/media/evening.php:43
+msgid "Time at hand"
+msgstr "Beschikbare tijd"
+
+#: template-parts/media/evening.php:45
+msgid "Shuffle"
+msgstr "Opnieuw mengen"
+
+#: template-parts/media/evening.php:46
+msgid "Topics"
+msgstr "Onderwerpen"
+
+#: template-parts/media/hit.php:27
+msgid "No longer available"
+msgstr "Niet meer beschikbaar"
+
+#: template-parts/media/marks.php:18
+msgid "Save for later"
+msgstr "Bewaren voor later"
+
+#: template-parts/media/marks.php:19
+msgid "Mark as watched"
+msgstr "Als bekeken markeren"
+
+#. translators: %s: title of a recording
+#: template-parts/media/pad.php:28
+#, php-format
+msgid "Page of “%s”"
+msgstr "Pagina van “%s”"
+
+#: template-parts/media/shelf.php:21
+msgid "saved"
+msgstr "bewaard"
+
+#: template-parts/media/shelf.php:21
+msgid "watched"
+msgstr "bekeken"
+
+#: template-parts/media/shelf.php:29
+msgid "Scroll back"
+msgstr "Terugbladeren"
+
+#: template-parts/media/shelf.php:30
+msgid "Scroll on"
+msgstr "Verder bladeren"
+
+#. translators: %s: number of videos, in large type
+#: template-parts/media/shelf.php:40
+#, php-format
+msgid "%s video no longer exists. See which"
+msgid_plural "%s videos no longer exist. See which"
+msgstr[0] "%s video bestaat niet meer. Bekijk welke"
+msgstr[1] "%s video’s bestaan niet meer. Bekijk welke"
+
+#. translators: %s: number of topics
+#: template-parts/media/shelf.php:49
+#, php-format
+msgid "Show all %s topics"
+msgstr "Alle %s onderwerpen tonen"
+
+#: template-parts/media/single.php:38
+msgid "Running time"
+msgstr "Speelduur"
+
+#: template-parts/media/single.php:39
+msgid "Formerly at"
+msgstr "Eerder bij"
+
+#: template-parts/media/single.php:44
+msgid "Presented on"
+msgstr "Voorgesteld op"
+
+#: template-parts/media/single.php:46
+msgid "Available until"
+msgstr "Beschikbaar tot"
+
+#. translators: %s: name of a broadcaster
+#: template-parts/media/single.php:56
+#, php-format
+msgid "(Text: %s)"
+msgstr "(Tekst: %s)"
+
+#: template-parts/media/single.php:74
+msgid "For later"
+msgstr "Voor later"
+
+#: template-parts/media/single.php:76
+msgid "Stays in this browser and is not transmitted."
+msgstr "Blijft in deze browser en wordt niet verzonden."
+
+#: template-parts/media/single.php:85
+msgid "Watch instead"
+msgstr "In plaats daarvan bekijken"
+
+#: template-parts/media/single.php:85
+msgid "Goes well with this"
+msgstr "Past hierbij"
+
+#. translators: %s: name of a topic, e.g. "History"
+#: template-parts/media/single.php:97
+#, php-format
+msgid "All on %s"
+msgstr "Alles over %s"
+
+#: template-parts/media/sounds.php:18
+msgid "Stop all"
+msgstr "Alles stoppen"

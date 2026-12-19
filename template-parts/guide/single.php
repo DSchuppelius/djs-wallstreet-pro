@@ -39,7 +39,7 @@ while (have_posts()) {
     ];
     $meta = array_filter([
         $steps ? djs_guide_counts(count($steps), djs_guide_tool_count($guide)) : "",
-        $guide ? djs_guide_duration((int) djs_guide_get($post_id, "duration")) : "",
+        $guide ? djs_catalog_duration((int) djs_guide_get($post_id, "duration")) : "",
         djs_catalog_date($checked),
     ]);
 

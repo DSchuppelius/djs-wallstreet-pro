@@ -8,7 +8,7 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Bausteine fuer die Inhaltstypen mit eigenem Verzeichnis ("Fehler und Loesungen" in solutions.php, "Ratgeber"
- * in guides.php): Stand eines Eintrags, Befehle mit Knopf "Kopieren", Daten fuer Skripte, Stylesheet.
+ * in guides.php, "Mediathek" in media.php): Stand und Dauer eines Eintrags, Befehle mit Knopf "Kopieren", Daten fuer Skripte, Stylesheet.
  * Uebersicht, Bereiche und Adressen: DJS_Catalog_Pages. Markup: template-parts/catalog/.
  */
 defined("ABSPATH") || exit;
@@ -23,7 +23,7 @@ require_once __DIR__ . "/class-catalog-pages.php";
  */
 function djs_catalogs(): array {
     return array_filter(
-        ["solutions" => djs_solution_pages(), "guides" => djs_guide_pages()],
+        ["solutions" => djs_solution_pages(), "guides" => djs_guide_pages(), "media" => djs_media_pages()],
         static fn(DJS_Catalog_Pages $pages): bool => $pages->available()
     );
 }
@@ -67,6 +67,16 @@ function djs_catalog_date(string $checked, bool $full = false): string {
     }
     /* translators: %s: month and year, e.g. "May 2024" - when the solution was last checked */
     return sprintf(__("As of %s", "djs-wallstreet-pro"), mysql2date("F Y", $checked . " 00:00:00"));
+}
+
+/** "45 min", "2 h", "1 h 30 min" - Einheiten, die in jeder Sprache gelten. Leer ohne Angabe. */
+function djs_catalog_duration(int $minutes): string {
+    if ($minutes < 1) {
+        return "";
+    }
+    $hours = intdiv($minutes, 60);
+    $rest  = $minutes % 60;
+    return implode(" ", array_filter([$hours ? number_format_i18n($hours) . " h" : "", $rest ? $rest . " min" : ""]));
 }
 
 /** Daten fuer ein Skript als <script type="application/json"> - kein ausfuehrbares Skript. */
