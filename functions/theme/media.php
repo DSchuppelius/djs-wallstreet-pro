@@ -58,6 +58,7 @@ function djs_media_pages(): DJS_Catalog_Pages {
         "part"         => "media",
         "area_name"    => "djs_media_topic_name",
         "similar"      => static fn(): string => __("Similar videos", "djs-wallstreet-pro"),
+        "related"      => "djs_media_related",
         "badge"        => static fn(array $entry): string => (string) $entry["source"],
         "keywords"     => "djs_media_keywords",
         "about"        => "Documentaries, satire and recordings worth watching, sorted by topic, with running time and deadline",

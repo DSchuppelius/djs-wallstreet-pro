@@ -1928,12 +1928,12 @@ msgid "Copy"
 msgstr "Copiar"
 
 #: functions/theme/solutions.php:278
-msgid "Message:"
-msgstr "Mensagem:"
+msgid "Error message"
+msgstr "Mensagem de erro"
 
 #: functions/theme/solutions.php:282
-msgid "Solution in brief:"
-msgstr "Solução resumida:"
+msgid "Solution in brief"
+msgstr "Solução resumida"
 
 #: functions/theme/solutions.php:285
 msgid "Cause"

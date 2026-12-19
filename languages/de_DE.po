@@ -3730,12 +3730,12 @@ msgid "Copy"
 msgstr "Kopieren"
 
 #: functions/theme/solutions.php:278
-msgid "Message:"
-msgstr "Meldung:"
+msgid "Error message"
+msgstr "Fehlermeldung"
 
 #: functions/theme/solutions.php:282
-msgid "Solution in brief:"
-msgstr "Kurze Lösung:"
+msgid "Solution in brief"
+msgstr "Kurze Lösung"
 
 #: functions/theme/solutions.php:285
 msgid "Cause"

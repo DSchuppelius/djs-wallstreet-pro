@@ -126,6 +126,13 @@ add_filter("jetpack_relatedposts_filter_headline", static function ($headline) {
     return '<h2 class="jp-relatedposts-headline"><em>' . esc_html($text) . "</em></h2>";
 });
 
+// Jetpack "Aehnliche Beitraege" auf der Seite eines Eintrags mit eigenem Verzeichnis (Fehler & Loesungen, Ratgeber,
+// Mediathek): Nennt die Seite darunter selbst weitere ("Mehr zu ..."), standen dieselben Eintraege zweimal da.
+// Ohne eigene Liste bleibt der Block.
+add_filter("jetpack_relatedposts_filter_enabled_for_request", static function ($enabled) {
+    return $enabled && !(function_exists("djs_catalog_single") && djs_catalog_single()?->shows_related());
+});
+
 // Jetpack "Aehnliche Beitraege": Ohne Beitragsbild nimmt Jetpack irgendein Bild aus dem Inhalt -
 // bei Tools etwa eine Formel, die auf Kachelgroesse gezogen unscharf dasteht. Als Bild gilt nur
 // das Beitragsbild (oder das Vorschaubild eines Videos aus dem Extensions-Plugin); alles andere

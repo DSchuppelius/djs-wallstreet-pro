@@ -1920,12 +1920,12 @@ msgid "Copy"
 msgstr "Kopiera"
 
 #: functions/theme/solutions.php:278
-msgid "Message:"
-msgstr "Meddelande:"
+msgid "Error message"
+msgstr "Felmeddelande"
 
 #: functions/theme/solutions.php:282
-msgid "Solution in brief:"
-msgstr "Kort lösning:"
+msgid "Solution in brief"
+msgstr "Kort lösning"
 
 #: functions/theme/solutions.php:285
 msgid "Cause"

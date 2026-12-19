@@ -42,6 +42,7 @@ function djs_solution_pages(): DJS_Catalog_Pages {
         'suggest'      => 'djs_solution_suggestion',
         'part'         => 'solution',
         'similar'      => static fn(): string => __('Similar entries', 'djs-wallstreet-pro'),
+        'related'      => 'djs_solutions_related',
         'badge'        => static fn(array $entry): string => (string) (djs_solution_codes((string) $entry['code'])[0] ?? ''),
         'area_name'    => 'djs_solutions_system_name',
         'keywords'     => 'djs_solution_keywords',
@@ -164,9 +165,88 @@ function djs_solution_lookup_items(): array {
 }
 
 /**
- * Setzt die Felder eines Eintrags um seinen Inhalt: davor Meldung, kurze Loesung und Ursache, dahinter
- * "Worauf achten?". Der Inhalt selbst sind die Schritte; die Ueberschrift "Loesung" steht nur davor,
- * wenn es Felder gibt (sonst ist er ein freier Text) und er nicht selbst mit einer Ueberschrift beginnt.
+ * Ein Feld der Seite eines Eintrags: Titelzeile mit Symbol und Ueberschrift, darunter der Inhalt. In einer Reihe
+ * (.solution-panels, solutions.css) sind alle gleich hoch. $body und $extra (rechts in der Titelzeile) sind HTML,
+ * schon maskiert.
+ */
+function djs_solution_panel(string $name, string $icon, string $title, string $body, string $extra = ''): string {
+    return '<div class="solution-panel solution-panel--' . esc_attr($name) . '"><div class="solution-panel__head"><span class="material-icons" aria-hidden="true">' . esc_html($icon) . '</span>'
+        . '<h2 class="solution-panel__title">' . esc_html($title) . '</h2>' . $extra . '</div><div class="solution-panel__body">' . $body . '</div></div>';
+}
+
+/**
+ * Fliesstext eines Felds mit Anfuehrungszeichen und Strichen wie im Inhalt; die Meldung bleibt, wie sie ist.
+ * $html ist maskierter Text ohne Attribute: Dort sind " und ' harmlos, als &quot; erkennt WordPress sie nicht.
+ */
+function djs_solution_prose(string $html): string {
+    return wptexturize(str_replace(['&quot;', '&#039;'], ['"', "'"], $html));
+}
+
+/**
+ * Worum es geht und was hilft, auf einen Blick: Meldung mit Fehlercode, kurze Loesung, Ursache, Eckdaten. Was
+ * ein Eintrag nicht hat, fehlt; mit Passwort stehen bis zur Eingabe nur System und Stand da.
+ */
+function djs_solution_case(WP_Post $post): string {
+    $locked = post_password_required($post);
+    $values = $locked ? [] : djs_solution_values($post->ID);
+    $value  = static fn(string $key): string => (string) ($values[$key] ?? '');
+    $codes  = djs_solution_codes($value('code'));
+    $html   = '';
+    if ($codes || $value('message') !== '') {
+        $code  = '<span class="solution-codes">' . implode('', array_map(static fn(string $code): string => '<code class="solution-badge">' . djs_solution_code_html($code) . '</code>', $codes)) . '</span>';
+        $title = $value('message') !== '' ? __('Error message', 'djs-wallstreet-pro') : _n('Error code', 'Error codes', count($codes), 'djs-wallstreet-pro');
+        $html .= $value('message') !== ''
+            ? djs_solution_panel('message', 'report_problem', $title, '<p>' . djs_solution_html($value('message')) . '</p>', $codes ? $code : '')
+            : djs_solution_panel('message', 'report_problem', $title, $code);
+    }
+    if ($value('fix') !== '') {
+        $html .= djs_solution_panel('fix', 'bolt', __('Solution in brief', 'djs-wallstreet-pro'), '<p>' . djs_solution_prose(djs_solution_html($value('fix'))) . '</p>');
+    }
+    if ($value('cause') !== '') {
+        $html .= djs_solution_panel('cause', 'troubleshoot', __('Cause', 'djs-wallstreet-pro'), '<p>' . djs_solution_prose(djs_solution_html($value('cause'))) . '</p>');
+    }
+    return $html . djs_solution_panel('facts', 'info', __('At a glance', 'djs-wallstreet-pro'), djs_solution_facts($post, $value('service')));
+}
+
+/** Eckdaten eines Eintrags als Liste: System, Dienst, Stand. */
+function djs_solution_facts(WP_Post $post, string $service): string {
+    $facts = [];
+    $path  = djs_tools_area_path($post->ID, SOLUTION_TAXONOMY);
+    if ($path) {
+        $facts[__('System', 'djs-wallstreet-pro')] = '<a href="' . esc_url(djs_solution_pages()->box((string) $path[0]['slug'])['url']) . '">' . esc_html((string) end($path)['name']) . '</a>';
+    }
+    if ($service !== '') {
+        $facts[__('Service', 'djs-wallstreet-pro')] = esc_html($service);
+    }
+    $facts[_x('As of', 'date of the last check', 'djs-wallstreet-pro')] = esc_html(djs_catalog_date(djs_solution_checked($post), true));
+    $html = '';
+    foreach ($facts as $label => $value) {
+        $html .= '<div><dt>' . esc_html($label) . '</dt><dd>' . $value . '</dd></div>';
+    }
+    return '<dl class="catalog-facts solution-facts">' . $html . '</dl>';
+}
+
+/** Woher die Loesung stammt, als Zeile unter dem Inhalt: selbst geloest oder die Quelle. Leer ohne Angabe. */
+function djs_solution_source(int $post_id): string {
+    $origin = post_password_required($post_id) ? ['kind' => ''] : djs_solution_origin($post_id);
+    if ($origin['kind'] === '') {
+        return '';
+    }
+    $label = esc_html($origin['label']);
+    if ($origin['kind'] !== 'source') {
+        [$icon, $text] = ['task_alt', esc_html__('Origin', 'djs-wallstreet-pro') . ': ' . $label];
+    } else {
+        $name = djs_solution_prose(esc_html((string) $origin['name']));
+        $link = $name !== '' && $origin['url'] !== '' ? '<a href="' . esc_url($origin['url']) . '" rel="noopener">' . $name . '</a>' : $name;
+        [$icon, $text] = ['menu_book', $label . ($link !== '' ? ': ' . $link : '')];
+    }
+    return '<p class="solution-source"><span class="material-icons" aria-hidden="true">' . $icon . '</span><span>' . $text . '</span></p>';
+}
+
+/**
+ * Der Inhalt eines Eintrags mit dem, was ihn umgibt: davor die Ueberschrift "Loesung", dahinter "Worauf achten?".
+ * Der Inhalt selbst sind die Schritte; die Ueberschrift steht nur davor, wenn es Felder gibt (sonst ist er ein
+ * freier Text) und er nicht selbst mit einer beginnt. Meldung, kurze Loesung und Ursache: djs_solution_case().
  * Mit Passwort bleibt alles weg, bis es eingegeben ist.
  */
 function djs_solution_compose(int $post_id, string $content): string {
@@ -175,31 +255,21 @@ function djs_solution_compose(int $post_id, string $content): string {
     }
     $values = array_intersect_key(djs_solution_values($post_id), array_flip(['message', 'fix', 'cause', 'note']));
     $html   = '';
-    if ($values['message'] !== '') {
-        $html .= '<p class="solution-message"><span class="screen-reader-text">' . esc_html__('Message:', 'djs-wallstreet-pro') . ' </span>' . djs_solution_html($values['message']) . '</p>';
-    }
-    if ($values['fix'] !== '') {
-        $html .= '<div class="solution-fix"><span class="material-icons" aria-hidden="true">bolt</span><p><span class="screen-reader-text">'
-            . esc_html__('Solution in brief:', 'djs-wallstreet-pro') . ' </span>' . djs_solution_html($values['fix']) . '</p></div>';
-    }
-    if ($values['cause'] !== '') {
-        $html .= '<h2>' . esc_html__('Cause', 'djs-wallstreet-pro') . '</h2><p>' . djs_solution_html($values['cause']) . '</p>';
-    }
     if (trim($content) !== '') {
         $own = (bool) preg_match('~^\s*(?:<!--.*?-->\s*)*(?:<div\b[^>]*>\s*)*<h[1-6]\b~is', $content);
-        if ($html !== '' && !$own) {
+        if (!$own && array_filter($values, static fn($value): bool => $value !== '')) {
             $html .= '<h2>' . esc_html__('Solution', 'djs-wallstreet-pro') . '</h2>';
         }
         $html .= djs_catalog_code_blocks($content);
     }
-    if ($values['note'] !== '') {
-        $html .= '<h2>' . esc_html__('What to watch out for', 'djs-wallstreet-pro') . '</h2><p>' . djs_solution_html($values['note']) . '</p>';
+    if (($values['note'] ?? '') !== '') {
+        $html .= djs_solution_panel('note', 'error_outline', __('What to watch out for', 'djs-wallstreet-pro'), '<p>' . djs_solution_prose(djs_solution_html($values['note'])) . '</p>');
     }
     return $html;
 }
 
 /**
- * Gibt den Inhalt eines Eintrags samt Feldern aus. Die Felder kommen ueber the_content hinein, nach
+ * Gibt den Inhalt eines Eintrags aus. "Loesung" und "Worauf achten?" kommen ueber the_content hinein, nach
  * den Filtern fuer Absaetze und Bloecke (9 bis 12) und vor denen, die am Ende etwas anhaengen (Teilen,
  * aehnliche Beitraege): So steht "Worauf achten?" noch davor.
  */

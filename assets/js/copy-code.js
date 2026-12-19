@@ -1,15 +1,25 @@
 /*
  * Befehle kopieren: der Knopf in einem Rahmen um <pre> (djs_catalog_code_blocks in functions/theme/catalog.php -
  * "Fehler und Loesungen", "Ratgeber"). Geladen wird das Modul nur auf Seiten mit einem solchen Block.
+ * Passt ein Befehl nicht in die Breite, laesst er sich auch mit der Tastatur scrollen: Dann ist der Block ein Halt
+ * beim Durchgehen der Seite, sonst nicht.
  */
 (() => {
     "use strict";
+
+    const reach = "ResizeObserver" in window ? new ResizeObserver((entries) => {
+        entries.forEach(({ target }) => {
+            if (target.scrollWidth > target.clientWidth + 1) target.tabIndex = 0;
+            else target.removeAttribute("tabindex");
+        });
+    }) : null;
 
     const initCopy = () => {
         document.querySelectorAll("[data-copy-code]").forEach((button) => {
             const code = button.parentElement?.querySelector("pre");
             const label = button.querySelector("[data-label]");
             if (!code || !label) return;
+            reach?.observe(code);
             const text = label.textContent;
             let reset = 0;
             label.setAttribute("aria-live", "polite");

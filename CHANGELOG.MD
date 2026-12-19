@@ -1,5 +1,18 @@
 ### Versionhistory
 
+#### Version 3.68.0:
+
+1. "Fehler & Loesungen", Seite eines Eintrags: Aufbau ohne Seitenspalte und ohne leere Kaesten. Oben stehen je zwei gleich hohe Felder nebeneinander: die Meldung als Fenster mit dem Fehlercode in der Titelzeile, die kurze Loesung, die Ursache und die Eckdaten. Darunter in voller Breite die Schritte, "Worauf achten?", die Herkunft, passende Tools und der Weg zur Hilfe. Was ein Eintrag nicht hat, hinterlaesst keine Luecke
+2. Der Fehlercode steht nur noch einmal da, ein Beitragsbild neben den Schritten statt ueber der Seitenspalte
+3. "Mehr zu ..." unter Fehlern und Ratgebern: bis zu vier Karten nebeneinander statt einer langen Liste. Auch ein Klick auf gedaempfte Angaben oeffnet den Eintrag
+4. Jetpacks "Aehnliche Beitraege" fehlen bei Fehlern, Ratgebern und Videos, wenn die Seite darunter selbst weitere Eintraege nennt: Dieselben standen zweimal da. Ohne eigene Liste bleiben sie
+5. Anfuehrungszeichen in kurzer Loesung, Ursache, Hinweis und Quelle sind typografisch wie im Inhalt. Die Meldung bleibt woertlich
+6. Behoben, in allen Inhalten: kein Trennstrich mehr mitten in einem Befehl (cpuUni-formity...)
+7. Behoben, Ratgeber: Der Text stand ohne Abstand am Beitragsbild - eine Regel von WordPress fuer <figure> hob ihn auf
+8. Befehle, die nicht in die Breite passen, lassen sich mit der Tastatur scrollen
+9. Neue Texte in zwoelf Sprachen
+10. Tests: Felder, Quelle und fehlende Angaben (tests/solutions.test.php), Jetpack-Block (tests/related-headline.test.php)
+
 #### Version 3.67.0:
 
 1. Die Uebersichten von "Fehler & Loesungen" und "Ratgeber" sind aufgebaut wie die Toolbox: alle Karten auf einer gemeinsamen Flaeche, in einer Reihe gleich hoch, im gewaehlten Kachelstil (Customizer > Theme-Stil). Bisher standen die Karten einzeln mit Luecken darunter und daneben

@@ -48,6 +48,7 @@ function djs_guide_pages(): DJS_Catalog_Pages {
         "part"         => "guide",
         "area_name"    => "djs_guides_area_name",
         "similar"      => static fn(): string => __("Similar guides", "djs-wallstreet-pro"),
+        "related"      => "djs_guides_related",
         "badge"        => static fn(array $entry): string => "",
         "keywords"     => "djs_guide_keywords",
         "about"        => "Step-by-step guides with checklists and matching tools, all areas",

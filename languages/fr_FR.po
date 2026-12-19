@@ -1931,12 +1931,12 @@ msgid "Copy"
 msgstr "Copier"
 
 #: functions/theme/solutions.php:278
-msgid "Message:"
-msgstr "Message :"
+msgid "Error message"
+msgstr "Message d’erreur"
 
 #: functions/theme/solutions.php:282
-msgid "Solution in brief:"
-msgstr "Solution en bref :"
+msgid "Solution in brief"
+msgstr "Solution en bref"
 
 #: functions/theme/solutions.php:285
 msgid "Cause"

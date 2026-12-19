@@ -112,6 +112,11 @@
         font-size: 0.875em;
     }
 
+    /* Kein Trennstrich in einem Befehl: Er saehe aus, als gehoerte er dazu */
+    .entry-content :where(code, kbd, samp) {
+        hyphens: none;
+    }
+
     .entry-content :where(pre),
     .entry-content .wp-block-code {
         overflow-x: auto;
