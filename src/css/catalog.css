@@ -79,6 +79,10 @@
         text-align: center;
     }
 
+    .entry-content > .catalog-foot {
+        margin-top: 1.25rem;
+    }
+
     .catalog-help-btn.btn-primary {
         --btn-glyph: "support_agent";
     }

@@ -99,7 +99,7 @@ class theme_style_customizer extends DJS_Theme_Customizer {
 
         $this->option($wp_customize, "tile_style", [
             "label" => esc_html__("Tile style", "djs-wallstreet-pro"),
-            "description" => esc_html__("How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page.", "djs-wallstreet-pro"),
+            "description" => esc_html__("How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings), to the overviews of errors and solutions and of the guides, and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page.", "djs-wallstreet-pro"),
             "section" => "theme_style",
             "type" => "select",
             "choices" => djs_tile_style_labels(),

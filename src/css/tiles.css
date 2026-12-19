@@ -2109,7 +2109,7 @@
 
     .tool-tiles--line .tool-area-card__list {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(var(--stops, 5), minmax(0, 1fr));
     }
 
     .tool-tiles--line .tool-area-card__list li,
@@ -3051,6 +3051,198 @@
         /* Der Link reicht weiter nach unten, sonst verliert ein gezogener Ordner den Zeiger wieder */
         .tool-tiles--binder .tool-area-card--hub:is(:hover, :focus-within) .tool-area-card__title a::after {
             top: -0.8rem;
+        }
+    }
+
+    /* ============================================================ */
+    /*  Volle Reihen (.card-grid--fill, sections.css)               */
+    /* ============================================================ */
+    /* Verzeichnisse mit wenigen Bereichen: Auch hier bleibt neben den Karten kein Platz leer. Stile mit
+       eigenem Raster brauchen die Spannen der drei Spalten nicht. */
+    .tool-tiles:where(.tool-tiles--board, .tool-tiles--line, .tool-tiles--rack, .tool-tiles--binder) .tool-area-grid.card-grid--fill > *,
+    .tool-tiles--mosaic .card-grid--fill > .tool-area-card--hub:not(.tool-area-card--x2, .tool-area-card--x6),
+    .tool-tiles:where(.tool-tiles--board, .tool-tiles--rack) .tool-hub__cards.card-grid--fill > * {
+        grid-column: auto;
+    }
+
+    .tool-tiles--wide .tool-area-grid.card-grid--fill > * {
+        grid-column: auto;
+    }
+
+    .tool-tiles--wide .tool-area-grid.card-grid--fill > :nth-child(odd):last-child {
+        grid-column: 1 / -1;
+    }
+
+    /* Inhalt: Zeile fuer Zeile statt Spalte fuer Spalte, mit wenigen Bereichen bliebe sonst eine leer */
+    .tool-tiles--toc .tool-area-grid.card-grid--fill {
+        display: grid;
+    }
+
+    /* Element, Lochwand, Messgeraet: so viele je Reihe, dass die letzte nicht fast leer bleibt - drei, bei vier,
+       sieben und mehr Karten vier, auf dem Telefon zwei. Uebrige teilen sich die Breite; Messgeraete behalten
+       ihre Groesse und stehen in der Mitte. */
+    .tool-tiles:where(.tool-tiles--element, .tool-tiles--peg, .tool-tiles--gauge) .tool-area-grid.card-grid--fill {
+        --per-row: 2;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    @media (width >= 48rem) {
+        .tool-tiles:where(.tool-tiles--element, .tool-tiles--peg, .tool-tiles--gauge) .tool-area-grid.card-grid--fill {
+            --per-row: 4;
+        }
+
+        .tool-tiles:where(.tool-tiles--element, .tool-tiles--peg, .tool-tiles--gauge) .tool-area-grid.card-grid--fill:not(:has(> :nth-child(4))),
+        .tool-tiles:where(.tool-tiles--element, .tool-tiles--peg, .tool-tiles--gauge) .tool-area-grid.card-grid--fill:has(> :is(:nth-child(5), :nth-child(6)):last-child) {
+            --per-row: 3;
+        }
+    }
+
+    .tool-tiles:where(.tool-tiles--element, .tool-tiles--peg, .tool-tiles--gauge) .tool-area-grid.card-grid--fill > * {
+        flex: 1 1 calc((100% - (var(--per-row) - 1) * 0.75rem) / var(--per-row) - 1px);
+    }
+
+    .tool-tiles--gauge .tool-area-grid.card-grid--fill > .tool-area-card--hub {
+        flex-grow: 0;
+    }
+
+    /* Schubladen: die offene nimmt eine ganze Reihe, die geschlossenen teilen sich den Rest */
+    .tool-tiles--drawer .tool-area-grid.card-grid--fill {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .tool-tiles--drawer .tool-area-grid.card-grid--fill > * {
+        flex: 1 1 max(15rem, 33.33% - 0.5rem);
+    }
+
+    .tool-tiles--drawer .tool-area-grid.card-grid--fill > :has(> [open]) {
+        flex-basis: 100%;
+    }
+
+    .tool-tiles--drawer .card-grid--fill .tool-area-card__list {
+        grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    }
+
+    /* Linienplan: so viele Halte, wie die laengste Linie hat */
+    .tool-tiles--line .card-grid--fill:not(:has(.tool-area-card__list > :nth-child(5))) {
+        --stops: 4;
+    }
+
+    /* Waben: Passen alle in eine Reihe, steht sie in der Mitte */
+    .tool-tiles--comb .tool-area-grid.card-grid--fill:not(:has(> :nth-child(4))) {
+        display: flex;
+        justify-content: center;
+        padding-bottom: 0;
+    }
+
+    .tool-tiles--comb .tool-area-grid.card-grid--fill:not(:has(> :nth-child(4))) > .tool-area-card--hub {
+        flex: 0 1 12.5rem;
+        margin-bottom: 0;
+    }
+
+    @media (width >= 60rem) {
+        .tool-tiles--comb .tool-area-grid.card-grid--fill:not(:has(> :nth-child(7))) {
+            display: flex;
+            justify-content: center;
+            padding-bottom: 0;
+        }
+
+        .tool-tiles--comb .tool-area-grid.card-grid--fill:not(:has(> :nth-child(7))) > .tool-area-card--hub {
+            flex: 0 1 12.5rem;
+            margin-bottom: 0;
+        }
+    }
+
+    /* ============================================================ */
+    /*  Ratgeber (.guide-card): die Karte eines Tools, dazu Bereich */
+    /*  und Schritte                                                */
+    /* ============================================================ */
+    /* Buehne: der Bereich steht im Farbfeld */
+    .tool-tiles--stage .guide-card .tool-hub__mark {
+        height: 4.25rem;
+    }
+
+    .tool-tiles--stage .guide-card__area {
+        grid-area: 1 / 1;
+        align-self: end;
+        z-index: 1;
+        margin-bottom: 1.05rem;
+        color: #fff;
+        font-size: 1.0625rem;
+        font-weight: 600;
+        text-shadow: 0 2px 8px rgb(0 0 0 / 0.5);
+    }
+
+    /* Register und Baum nennen den Bereich schon auf dem Reiter und im Pfad */
+    .tool-tiles:where(.tool-tiles--tab, .tool-tiles--tree) .guide-card__area {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .tool-tiles--tab .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card {
+        grid-template-rows: auto auto 1fr auto;
+    }
+
+    /* Laempchen des Einschubs: in der Zeile des Bereichs */
+    .tool-tiles--rack .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card::before {
+        top: calc(1.5rem - var(--lamp) / 2);
+    }
+
+    .tool-tiles--disk .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card {
+        padding-right: 2.25rem;
+    }
+
+    .tool-tiles--disk .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card::before {
+        right: 1.625rem;
+    }
+
+    /* Tafel und Einschub: links Bereich und Titel, rechts Text, Schritte und Angaben */
+    .tool-tiles:where(.tool-tiles--board, .tool-tiles--rack) .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card {
+        grid-template-rows: auto;
+        gap: 0.35rem 1.25rem;
+        padding-block: 0.875rem;
+    }
+
+    .tool-tiles:where(.tool-tiles--board, .tool-tiles--rack) .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card > .tool-hub__meta {
+        grid-row: auto;
+    }
+
+    @media (width >= 48rem) {
+        .tool-tiles:where(.tool-tiles--board, .tool-tiles--rack) .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+
+        .tool-tiles:where(.tool-tiles--board, .tool-tiles--rack) .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card > .guide-card__area {
+            grid-area: 1 / 1;
+        }
+
+        .tool-tiles:where(.tool-tiles--board, .tool-tiles--rack) .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card > a {
+            grid-area: 2 / 1 / span 2;
+            align-self: start;
+        }
+
+        .tool-tiles:where(.tool-tiles--board, .tool-tiles--rack) .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card > .tool-hub__text {
+            grid-area: 1 / 2 / span 2;
+            align-self: start;
+        }
+
+        .tool-tiles:where(.tool-tiles--board, .tool-tiles--rack) .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card > :is(.guide-dots, .tool-hub__meta) {
+            grid-column: 2;
+        }
+    }
+
+    @media (width < 48rem) {
+        .tool-tiles:where(.tool-tiles--board, .tool-tiles--rack) .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .tool-tiles:where(.tool-tiles--board, .tool-tiles--rack) .tool-hub__cards:not(.tool-hub__cards--rows) > .guide-card > a {
+            grid-row: auto;
         }
     }
 

@@ -73,6 +73,12 @@ const DJS_TILE_SCHEMES = [
     'binder' => ['wallstreet-light', ''],
 ];
 
+/**
+ * Art der Eintraege in den Karten neben denen des Katalogs (DJS_TOOL_KIND_TOOL, DJS_TOOL_KIND_DATA): die
+ * Verzeichnisse mit eigenem Inhaltstyp, z. B. "Fehler und Loesungen".
+ */
+const DJS_TILE_KIND_ENTRY = 'entry';
+
 /** Anzeigetafel: so viele Fallblaetter hat eine Zeile hoechstens; laengere Namen brauchen mehrere Zeilen. */
 const DJS_TILE_FLAPS = 22;
 
@@ -359,9 +365,29 @@ function djs_tile_flaps_markup(string $text, int $columns): string {
     return '<span class="tool-flaps" aria-hidden="true">' . implode('', array_map($flaps, $lines)) . '</span><span class="tool-flaps__text">' . esc_html($text) . '</span>';
 }
 
-/** Anzeigetafel: Was die erste Spalte zaehlt. */
-function djs_tile_board_label(string $kind): string {
+/** Was eine Karte zaehlt, nach der Art ihrer Eintraege: "Tools", "Tabellen" oder "Eintraege". */
+function djs_tile_kind_label(string $kind): string {
+    if ($kind === DJS_TILE_KIND_ENTRY) {
+        return __('Entries', 'djs-wallstreet-pro');
+    }
+
     return $kind === DJS_TOOL_KIND_DATA ? __('Tables', 'djs-wallstreet-pro') : __('Tools', 'djs-wallstreet-pro');
+}
+
+/** Die Zeile "48 weitere Tools" am Ende einer Liste (DJS_TILE_REST_LINE). */
+function djs_tile_rest_label(string $kind, int $rest): string {
+    if ($kind === DJS_TILE_KIND_ENTRY) {
+        /* translators: %s: number of further entries of an area */
+        $more = _n('%s more entry', '%s more entries', $rest, 'djs-wallstreet-pro');
+    } elseif ($kind === DJS_TOOL_KIND_DATA) {
+        /* translators: %s: number of further tables of an area */
+        $more = _n('%s more table', '%s more tables', $rest, 'djs-wallstreet-pro');
+    } else {
+        /* translators: %s: number of further tools of an area */
+        $more = _n('%s more tool', '%s more tools', $rest, 'djs-wallstreet-pro');
+    }
+
+    return sprintf($more, number_format_i18n($rest));
 }
 
 /**
@@ -372,7 +398,7 @@ function djs_tile_grid_head(string $style, string $kind): string {
     if ($style !== 'board') {
         return '';
     }
-    $names = [djs_tile_board_label($kind), __('Area', 'djs-wallstreet-pro'), __('Sub-areas', 'djs-wallstreet-pro')];
+    $names = [djs_tile_kind_label($kind), __('Area', 'djs-wallstreet-pro'), __('Sub-areas', 'djs-wallstreet-pro')];
 
     return '<p class="tool-board__head" aria-hidden="true"><span>' . implode('</span><span>', array_map('esc_html', $names)) . '</span></p>';
 }
@@ -385,7 +411,7 @@ function djs_tile_grid_head(string $style, string $kind): string {
  */
 function djs_tile_grid_style(string $style, array $names, int $max, string $kind): string {
     if ($style === 'board') {
-        $digits = max(strlen((string) max(0, $max)), (int) ceil(djs_tile_length(djs_tile_board_label($kind)) / 3));
+        $digits = max(strlen((string) max(0, $max)), (int) ceil(djs_tile_length(djs_tile_kind_label($kind)) / 3));
 
         return ' style="--flaps: ' . djs_tile_longest($names, DJS_TILE_FLAPS) . '; --digits: ' . $digits . '"';
     }
@@ -441,10 +467,9 @@ function djs_tile_unit_markup(string $style, int $count, string $kind): string {
     if (!in_array($style, ['stage', 'pins', 'wide', 'mosaic'], true)) {
         return '';
     }
-    if ($kind === DJS_TOOL_KIND_DATA) {
-        $unit = $count === 1 ? __('Table', 'djs-wallstreet-pro') : __('Tables', 'djs-wallstreet-pro');
-    } else {
-        $unit = $count === 1 ? __('Tool', 'djs-wallstreet-pro') : __('Tools', 'djs-wallstreet-pro');
+    $unit = djs_tile_kind_label($kind);
+    if ($count === 1) {
+        $unit = [DJS_TILE_KIND_ENTRY => __('Entry', 'djs-wallstreet-pro'), DJS_TOOL_KIND_DATA => __('Table', 'djs-wallstreet-pro')][$kind] ?? __('Tool', 'djs-wallstreet-pro');
     }
 
     return ' <span class="tool-box__unit">' . esc_html($unit) . '</span>';

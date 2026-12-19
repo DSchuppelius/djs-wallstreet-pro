@@ -1740,8 +1740,8 @@ msgid "Tile style"
 msgstr "Flisestil"
 
 #: functions/customizer/childs/customizer-theme_style.php
-msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
-msgstr "Hvordan kortene i Toolbox og Databox er opbygget. Gælder for visningen „Hub“ (Toolbox > Indstillinger) og kan kombineres med enhver accentstil. Fra „Værktøjstavle“ har kortene deres egen form: Accentstilen ses da ved sidens overskrifter."
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings), to the overviews of errors and solutions and of the guides, and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
+msgstr "Hvordan kortene i Toolbox og Databox er opbygget. Gælder for visningen „Hub“ (Toolbox > Indstillinger) og for oversigterne over fejl og løsninger og over vejledninger og kan kombineres med enhver accentstil. Fra „Værktøjstavle“ har kortene deres egen form: Accentstilen ses da ved sidens overskrifter."
 
 #: functions/theme/tile_style.php
 msgid "Classic (icon, name and number on top, the tools below)"
@@ -2036,14 +2036,6 @@ msgstr "Bed om hjælp"
 #: template-parts/solution/overview-search.php:69
 msgid "Entries"
 msgstr "Poster"
-
-#. translators: %s: number of entries
-#: template-parts/solution/overview-search.php:77
-#, php-format
-msgid "%s entry"
-msgid_plural "%s entries"
-msgstr[0] "%s post"
-msgstr[1] "%s poster"
 
 #: template-parts/solution/single.php:41
 msgid "Service"
@@ -2522,3 +2514,15 @@ msgstr "Alt om %s"
 #: template-parts/media/sounds.php:18
 msgid "Stop all"
 msgstr "Stop alle"
+
+#: functions/theme/tile_style.php
+msgid "Entry"
+msgstr "Post"
+
+#. translators: %s: number of further entries of an area
+#: functions/theme/tile_style.php
+#, php-format
+msgid "%s more entry"
+msgid_plural "%s more entries"
+msgstr[0] "%s post mere"
+msgstr[1] "%s poster mere"

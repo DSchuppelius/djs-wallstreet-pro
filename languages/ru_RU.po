@@ -1674,8 +1674,8 @@ msgid "Tile style"
 msgstr "Стиль плиток"
 
 #: functions/customizer/childs/customizer-theme_style.php
-msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
-msgstr "Как устроены карточки Toolbox и Databox. Действует для вида «Hub» (Toolbox > Настройки) и сочетается с любым стилем акцента. Начиная с «Перфорированной панели» карточки имеют собственную форму: акцентный стиль тогда виден у заголовков страницы."
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings), to the overviews of errors and solutions and of the guides, and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
+msgstr "Как устроены карточки Toolbox и Databox. Действует для вида «Hub» (Toolbox > Настройки), для обзоров ошибок и решений и руководств и сочетается с любым стилем акцента. Начиная с «Перфорированной панели» карточки имеют собственную форму: акцентный стиль тогда виден у заголовков страницы."
 
 #: functions/theme/tile_style.php
 msgid "Classic (icon, name and number on top, the tools below)"
@@ -1970,15 +1970,6 @@ msgstr "Попросить помощи"
 #: template-parts/solution/overview-search.php:69
 msgid "Entries"
 msgstr "Записи"
-
-#. translators: %s: number of entries
-#: template-parts/solution/overview-search.php:77
-#, php-format
-msgid "%s entry"
-msgid_plural "%s entries"
-msgstr[0] "%s запись"
-msgstr[1] "%s записи"
-msgstr[2] "%s записей"
 
 #: template-parts/solution/single.php:41
 msgid "Service"
@@ -2467,3 +2458,16 @@ msgstr "Всё по теме «%s»"
 #: template-parts/media/sounds.php:18
 msgid "Stop all"
 msgstr "Остановить всё"
+
+#: functions/theme/tile_style.php
+msgid "Entry"
+msgstr "Запись"
+
+#. translators: %s: number of further entries of an area
+#: functions/theme/tile_style.php
+#, php-format
+msgid "%s more entry"
+msgid_plural "%s more entries"
+msgstr[0] "ещё %s запись"
+msgstr[1] "ещё %s записи"
+msgstr[2] "ещё %s записей"

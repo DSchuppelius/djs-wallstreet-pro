@@ -2698,7 +2698,7 @@ msgid "Tile style"
 msgstr ""
 
 #: functions/customizer/childs/customizer-theme_style.php
-msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings), to the overviews of errors and solutions and of the guides, and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
 msgstr ""
 
 #: functions/theme/tile_style.php
@@ -3026,14 +3026,6 @@ msgstr ""
 #: template-parts/solution/overview-search.php:69
 msgid "Entries"
 msgstr ""
-
-#. translators: %s: number of entries
-#: template-parts/solution/overview-search.php:77
-#, php-format
-msgid "%s entry"
-msgid_plural "%s entries"
-msgstr[0] ""
-msgstr[1] ""
 
 #: template-parts/solution/single.php:41
 msgid "Service"
@@ -3512,3 +3504,15 @@ msgstr ""
 #: template-parts/media/sounds.php:18
 msgid "Stop all"
 msgstr ""
+
+#: functions/theme/tile_style.php
+msgid "Entry"
+msgstr ""
+
+#. translators: %s: number of further entries of an area
+#: functions/theme/tile_style.php
+#, php-format
+msgid "%s more entry"
+msgid_plural "%s more entries"
+msgstr[0] ""
+msgstr[1] ""

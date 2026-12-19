@@ -1674,8 +1674,8 @@ msgid "Tile style"
 msgstr "Kutu stili"
 
 #: functions/customizer/childs/customizer-theme_style.php
-msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings) and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
-msgstr "Toolbox ve Databox kartlarının nasıl kurulduğu. “Hub” görünümü için geçerlidir (Toolbox > Ayarlar) ve her vurgu stiliyle birleştirilebilir. “Delikli pano”dan itibaren kartların kendi biçimi vardır: vurgu stili o zaman sayfanın başlıklarında görünür."
+msgid "How the cards of the toolbox and databox are built. Applies to the layout \"Hub\" (Toolbox > Settings), to the overviews of errors and solutions and of the guides, and can be combined with any accent style. From \"Pegboard\" on, the cards have a shape of their own: the accent style then shows at the headings of the page."
+msgstr "Toolbox ve Databox kartlarının nasıl kurulduğu. “Hub” görünümü (Toolbox > Ayarlar) ile hatalar ve çözümler ve rehberler genel bakışları için geçerlidir ve her vurgu stiliyle birleştirilebilir. “Delikli pano”dan itibaren kartların kendi biçimi vardır: vurgu stili o zaman sayfanın başlıklarında görünür."
 
 #: functions/theme/tile_style.php
 msgid "Classic (icon, name and number on top, the tools below)"
@@ -1970,14 +1970,6 @@ msgstr "Yardım iste"
 #: template-parts/solution/overview-search.php:69
 msgid "Entries"
 msgstr "Kayıtlar"
-
-#. translators: %s: number of entries
-#: template-parts/solution/overview-search.php:77
-#, php-format
-msgid "%s entry"
-msgid_plural "%s entries"
-msgstr[0] "%s kayıt"
-msgstr[1] "%s kayıt"
 
 #: template-parts/solution/single.php:41
 msgid "Service"
@@ -2460,3 +2452,15 @@ msgstr "%s hakkında her şey"
 #: template-parts/media/sounds.php:18
 msgid "Stop all"
 msgstr "Tümünü durdur"
+
+#: functions/theme/tile_style.php
+msgid "Entry"
+msgstr "Kayıt"
+
+#. translators: %s: number of further entries of an area
+#: functions/theme/tile_style.php
+#, php-format
+msgid "%s more entry"
+msgid_plural "%s more entries"
+msgstr[0] "%s kayıt daha"
+msgstr[1] "%s kayıt daha"

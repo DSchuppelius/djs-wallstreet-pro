@@ -258,5 +258,22 @@ foreach (array_keys(DJS_TILE_STYLES) as $style) {
     }
 }
 
+// --- Bereichskarte mit Eintraegen von "Fehler und Loesungen" ------------------------------------------
+$entries = [["kind" => DJS_TILE_KIND_ENTRY, "title" => "Titel <b>", "url" => "https://example.test/1/", "text" => "Loesung <i>", "lead" => "Merkmal <i>", "icon" => "", "badge" => "0x<wbr>709"]];
+$entries = array_merge($entries, array_fill(0, 5, ["badge" => "", "lead" => "", "text" => ""] + $entries[0]));
+check("Eintraege: Bezeichnung und Rest", djs_tile_kind_label(DJS_TILE_KIND_ENTRY) === "Entries" && djs_tile_rest_label(DJS_TILE_KIND_ENTRY, 1) === "1 more entry" && djs_tile_rest_label(DJS_TILE_KIND_ENTRY, 3) === "3 more entries");
+check("Tools und Tabellen: Bezeichnung und Rest", djs_tile_rest_label(DJS_TOOL_KIND_TOOL, 2) === "2 more tools" && djs_tile_rest_label(DJS_TOOL_KIND_DATA, 1) === "1 more table");
+foreach (array_keys(DJS_TILE_STYLES) as $style) {
+    $make  = static fn(int $texts): string => $card(["area" => ["tools" => $entries] + $area, "index" => 0, "total" => 1, "max" => 6, "subs" => true, "tile" => $style, "level" => 2, "limit" => 3, "texts" => $texts]);
+    $html  = [$make(0), $make(1), $make(2)];
+    $list  = str_contains($html[0], "tool-area-card__list");
+    $count = static fn(string $needle): array => array_map(static fn(string $one): int => substr_count($one, $needle), $html);
+    check("$style: Kennung vor dem Titel, nur wo es eine gibt", $count('<code class="tool-area-card__badge">0x<wbr>709</code><a ') === ($list ? [1, 1, 1] : [0, 0, 0]), implode(",", $count("tool-area-card__badge")));
+    check("$style: ganze Kurztexte auf Wunsch, auch zwei", $count("tool-area-card__text--full") === ($list ? [0, 1, 2] : [0, 0, 0]), implode(",", $count("tool-area-card__text--full")));
+    check("$style: Merkmal vor der Loesung", !$list || strpos($html[2], "Merkmal") < strpos($html[2], ">Loesung"));
+    check("$style: Texte der Eintraege maskiert", !preg_match("~(?:Titel <b|(?:Loesung|Merkmal) <i)>~", implode("", $html)));
+    check("$style: zaehlt Eintraege, keine Tools", !preg_match("~\\bTools?\\b~", strip_tags($html[0])), strip_tags($html[0]));
+}
+
 echo $failed ? "$failed fehlgeschlagen, $passed bestanden\n" : "Alle $passed Pruefungen bestanden.\n";
 exit($failed ? 1 : 0);

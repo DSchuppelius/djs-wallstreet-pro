@@ -76,42 +76,34 @@ function djs_solution_view_url(string $view, string $system = ''): string {
  * ---------------------------------------------------------------------- */
 
 /**
- * Verteilt die Karten der Uebersicht auf bis zu drei Spalten, jede mit ihren Karten untereinander. Die
- * Reihenfolge bleibt, die hoechste Spalte ist so niedrig wie moeglich, und keine bleibt leer. Der Spaltensatz
- * des Browsers (columns) leistet das nicht: Er fuellt nur so viele Spalten, wie die hoechste Karte erzwingt,
- * und WebKit laesst alles in einer, wenn die hoechste Karte die letzte ist.
- * $heights: geschaetzte Hoehe je Karte. Rueckgabe: Zahl der Karten je Spalte.
+ * Ein System (djs_solutions_by_system) als Bereich fuer das Raster der Toolbox (template-parts/tool/area-grid.php):
+ * Kurztext ist die kurze Loesung, davor ("lead") steht, woran man den Fehler erkennt, vor dem Titel der erste
+ * Fehlercode; die genaueren Begriffe ("Windows Server") sind die Unterbereiche.
  */
-function djs_solution_columns(array $heights): array {
-    $heights = array_values($heights);
-    $count   = count($heights);
-    if ($count <= 3) {
-        return array_fill(0, $count, 1);
-    }
-    $best  = null;
-    $sizes = [];
-    for ($first = 1; $first < $count - 1; $first++) {
-        for ($second = 1; $first + $second < $count; $second++) {
-            $try  = [$first, $second, $count - $first - $second];
-            $sums = djs_solution_column_heights($heights, $try);
-            // Bei gleicher Hoehe die gleichmaessigere Verteilung
-            $rating = [max($sums), max($sums) - min($sums)];
-            if ($best === null || $rating < $best) {
-                $best  = $rating;
-                $sizes = $try;
-            }
+function djs_solution_area(array $system): array {
+    $tools = [];
+    $subs  = [];
+    foreach ($system['entries'] as $entry) {
+        $code    = (string) (djs_solution_codes((string) $entry['code'])[0] ?? '');
+        // Befehle stehen im Text zwischen `...` - hier ist Platz fuer wenige Zeilen, nicht fuer <code>
+        $fix     = DJS_Solution_Text::unmark((string) ($entry['fix'] ?? ''));
+        $sign    = DJS_Solution_Text::unmark((string) ($entry['text'] ?? ''));
+        $tools[] = [
+            'kind'  => DJS_TILE_KIND_ENTRY,
+            'title' => (string) $entry['title'],
+            'url'   => (string) $entry['url'],
+            'icon'  => '',
+            'text'  => $fix !== '' ? $fix : $sign,
+            // Woran man den Fehler erkennt - ohne eigene Angabe nimmt der Katalog dafuer die Loesung
+            'lead'  => $fix !== '' && $sign !== $fix ? $sign : '',
+            'badge' => $code !== '' ? djs_solution_code_html($code) : '',
+        ];
+        if (is_array($entry['sub'] ?? null)) {
+            $subs[(string) $entry['sub']['slug']] = (string) $entry['sub']['name'];
         }
     }
-    return $sizes;
-}
 
-/** Hoehe je Spalte; $sizes: Zahl der Karten je Spalte. */
-function djs_solution_column_heights(array $heights, array $sizes): array {
-    $sums = [];
-    foreach ($sizes as $size) {
-        $sums[] = array_sum(array_splice($heights, 0, $size));
-    }
-    return $sums;
+    return ['slug' => (string) $system['slug'], 'name' => (string) $system['name'], 'icon' => (string) $system['icon'], 'desc' => '', 'subs' => $subs, 'tools' => $tools];
 }
 
 /** Text eines Felds als HTML: maskiert, `Befehle` als <code>, Zeilenumbrueche erhalten. */

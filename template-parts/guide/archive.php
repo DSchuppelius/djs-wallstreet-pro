@@ -8,7 +8,9 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Uebersicht der Ratgeber (Archiv des Inhaltstyps, Seiten der Bereiche): oben angefangene Ratgeber
- * (guides.js liest sie aus dem Browser), darunter alle als Karten, jeder Punkt auf der Linie ein Schritt. Mit
+ * (guides.js liest sie aus dem Browser), darunter alle als Karten auf einer gemeinsamen Flaeche, jeder Punkt auf
+ * der Linie ein Schritt. Die Karten sind gebaut wie die der Tools (.tool-hub__cards, template-parts/tool/overview.php)
+ * und tragen deren Kachelstil; volle Reihen: .card-grid--fill. Mit
  * ?area=<Kurzname> oder auf der Seite eines Bereichs stehen nur dessen Ratgeber da.
  */
 defined("ABSPATH") || exit;
@@ -22,8 +24,12 @@ $area    = $pages->area();
 $current = $area ? $area["slug"] : "";
 $entries = $pages->entries($current);
 $areas   = djs_guides_by_area(djs_guides_catalog());
-$intro   = $area ? "" : $pages->intro(); ?>
-<div class="guide-shelf" data-guides>
+$intro   = $area ? "" : $pages->intro();
+$tile    = djs_tile_style();
+$symbols = $tile === "element" ? djs_tile_symbols(array_column($areas, "name", "slug")) : [];
+$number  = 0;
+djs_tile_stylesheet($tile); ?>
+<div class="tool-shelf tool-hub guide-shelf<?php echo esc_attr(djs_tile_class($tile)); ?>" data-guides>
     <article class="entry entry--page surface-card">
         <div class="entry__body">
             <div class="entry-content guide-shelf__head">
@@ -49,21 +55,32 @@ $intro   = $area ? "" : $pages->intro(); ?>
         </div>
     </article>
     <?php if ($entries) { ?>
-        <ul class="guide-cards">
-            <?php foreach ($entries as $entry) {
-                $host = djs_tool_link_host((string) $entry["url"]); ?>
-                <li class="guide-card surface-card" data-guide-card="<?php echo esc_attr(djs_guide_key((int) $entry["blog_id"], (int) $entry["id"])); ?>">
-                    <p class="guide-card__area"><span class="material-icons" aria-hidden="true"><?php echo esc_html($pages->icon($entry)); ?></span><?php echo esc_html(djs_guides_area_name($entry)); ?></p>
-                    <h2 class="guide-card__title"><a href="<?php echo esc_url((string) $entry["url"]); ?>"><?php echo esc_html((string) $entry["title"]); ?></a></h2>
-                    <?php if ($entry["text"] !== "") { ?><p class="guide-card__text"><?php echo esc_html((string) $entry["text"]); ?></p><?php } ?>
-                    <div class="guide-card__foot">
-                        <?php echo djs_guide_dots((int) $entry["steps"]); // festes Markup ?>
-                        <p><?php echo esc_html(implode(" · ", array_filter([djs_guide_counts((int) $entry["steps"], (int) $entry["tools"]), djs_catalog_duration((int) $entry["duration"])]))); ?></p>
-                        <p><?php echo esc_html(implode(" · ", array_filter([$host, djs_catalog_date((string) $entry["checked"])]))); ?></p>
-                    </div>
-                </li>
-            <?php } ?>
-        </ul>
+        <div class="tool-area surface-card">
+            <ul class="card-grid card-grid--3 card-grid--fill tool-hub__cards guide-cards">
+                <?php foreach ($entries as $entry) {
+                    $place = djs_guides_area_name($entry);
+                    $mark  = djs_tile_tool_markup($tile, [
+                        "icon"   => $pages->icon($entry),
+                        "place"  => $place,
+                        "symbol" => $symbols[(string) ($entry["area"]["slug"] ?? "")] ?? "",
+                        "number" => ++$number,
+                    ]); ?>
+                    <li class="guide-card" data-guide-card="<?php echo esc_attr(djs_guide_key((int) $entry["blog_id"], (int) $entry["id"])); ?>"<?php echo djs_tile_scheme($tile, true); ?>>
+                        <?php echo $mark; // Texte darin sind maskiert ?>
+                        <span class="guide-card__area"><?php if (!str_contains($mark, "material-icons")) { // sonst zeigt es schon das Farbfeld ?><span class="material-icons" aria-hidden="true"><?php echo esc_html($pages->icon($entry)); ?></span><?php } echo esc_html($place); ?></span>
+                        <a href="<?php echo esc_url((string) $entry["url"]); ?>"><?php echo esc_html((string) $entry["title"]); ?></a>
+                        <?php if ($entry["text"] !== "") { ?><span class="tool-hub__text"><?php echo esc_html((string) $entry["text"]); ?></span><?php }
+                        echo djs_guide_dots((int) $entry["steps"]); // festes Markup ?>
+                        <span class="tool-hub__meta"><?php echo esc_html(implode(" · ", array_filter([
+                            djs_guide_counts((int) $entry["steps"], (int) $entry["tools"]),
+                            djs_catalog_duration((int) $entry["duration"]),
+                            djs_tool_link_host((string) $entry["url"]),
+                            djs_catalog_date((string) $entry["checked"]),
+                        ]))); ?></span>
+                    </li>
+                <?php } ?>
+            </ul>
+        </div>
     <?php }
     get_template_part("template-parts/catalog/foot", null, ["hub" => djs_guides_hub()]); ?>
 </div>

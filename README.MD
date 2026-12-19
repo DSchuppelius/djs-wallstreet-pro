@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.66.1
+- **Version:** 3.67.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -270,7 +270,7 @@ announces `add_theme_support("djs-solutions")` and renders overview and entry
   it facts, matching tools and the way to help. Every `<pre>` gets a copy button
 - Entries appear in the suggestions of the header search, in the search results, in `/llms.txt` and
   with their own share image. Filters: `djs_solution_default_view`, `djs_solution_card_limit`
-  (entries per system card, 8), `djs_solution_suggest_scope`
+  (entries per system card, 4), `djs_solution_suggest_scope`
 
 Tests: `tests/solution-search.test.mjs` (search), `tests/solutions.test.php` (entry, views, data)
 
