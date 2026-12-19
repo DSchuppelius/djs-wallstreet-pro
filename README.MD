@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.64.1
+- **Version:** 3.65.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -22,7 +22,7 @@ The compiled stylesheet `assets/dist/theme.css` and the minified scripts `assets
 
 ```bash
 npm install      # once
-npm run build    # src/css/* -> assets/dist/theme.css + tiles.css + solutions.css + editor.css + print.css, assets/js/*.js -> assets/dist/*.min.js
+npm run build    # src/css/* -> assets/dist/theme.css + tiles.css + solutions.css + guides.css + editor.css + print.css, assets/js/*.js -> assets/dist/*.min.js
 npm run watch    # rebuild on every change
 npm run check    # script syntax, version numbers, assets/dist up to date, tests/ (also runs in CI)
 ```
@@ -42,11 +42,13 @@ composer stan    # phpstan.neon.dist (also runs in CI)
 - `src/css/blocks.css` – WordPress blocks since 6.9 (accordion, details, tabs, math, icon, playlist) and the Button block (the theme's glossy button from glass.css) in the theme's look, unlayered like plugins.css because the core block and layout CSS is unlayered
 - `src/css/accent.css` – accent styles (Customizer: Theme style > Accent style): alternatives to the classic left edge and the line with bar and diamond; every rule starts with an `.accent-` class, the list of styles is in `functions/theme/accent_style.php`
 - `src/css/tiles.css` – tile styles (Customizer: Theme style > Tile style): how the cards of the toolbox and databox are built in the layout "Hub"; built to its own file (`assets/dist/tiles.css`), which only an overview with a tile style other than "Classic" links. Every rule contains `.tool-tiles`; the list of styles and what they calculate (mosaic sizes, symbols, the figures of the styles with a shape of their own) is in `functions/theme/tile_style.php`
+- `src/css/guides.css` – overview and guides (route, workbench, checklist to print), built to its own file (`assets/dist/guides.css`) in the same way
+- `src/css/catalog.css` – what "Errors & Solutions" and "Guides" have in common (filter buttons, hits, boxes, code blocks), imported by both
 - `src/css/solutions.css` – overview and entries of "Errors & Solutions", built to its own file (`assets/dist/solutions.css`), which only these pages and search results with an entry link
 - `theme.json` – what the block editor offers: the theme palette ("Theme: Primary" follows the Customizer link color, `functions/theme/theme_colors.php`), font sizes and spacing on the theme's scale, the shadows Glass and Tile, the outline style of the Button block and the flat buttons of other blocks (e.g. file download). WordPress's own presets are switched off; their classes are still printed for stored content. `tests/theme-json.test.mjs` checks it
 - `assets/js/theme.js` – navigation, sticky header, search, display settings, page fader, parallax, tabs
 - `assets/js/header-fit.js` – collapses what does not fit into its row: the header menu behind the menu button when it does not fit next to the logo (at 60 % of its width) and the tools, and the symbols of external services in the top bar behind one button (a pop-over with their names) when they do not fit next to the contact details; printed inline right after the header, before the first paint. `tools/nav-compact.mjs` (part of `build:css`) puts every rule of `@media (width >= 70rem)` under `html:not(.nav-compact)` and repeats the rules of `@media (width < 70rem)` for `html.nav-compact`, so the collapsed header uses the narrow-screen rules without a second copy in the sources
-- `assets/js/tools.js` (toolbox: filter, favourites, hub, table tools), `assets/js/solutions.js` (errors and solutions: search field, event log, copying commands), `assets/js/carousel.js`, `assets/js/lightbox.js` – loaded only where needed
+- `assets/js/tools.js` (toolbox: filter, favourites, hub, table tools), `assets/js/solutions.js` (errors and solutions: search field, event log), `assets/js/guides.js` (guides: ticks, values, views, tools within a step), `assets/js/copy-code.js` (button "Copy" on command blocks), `assets/js/carousel.js`, `assets/js/lightbox.js` – loaded only where needed
 - `src/css/print.css` – print view, built to its own file (`assets/dist/print.css`) and linked with `media="print"`
 - `src/css/editor.css` – the block editor shows posts like the website: the same sources as theme.css plus the editor canvas, built to `assets/dist/editor.css`; `tools/editor-css.mjs` then moves every rule for `.entry-content` to the editor's content (`.is-root-container`). `functions/scripts/editor.php` adds it to the post editor's settings (after WordPress's base styles, as on the website) and sets color scheme and content options on the editor frame
 
@@ -191,6 +193,34 @@ there needs its function in `agent.js`), the documents are built by `DJS_Agent_D
 `djs_agent_discovery_enabled`, `djs_agent_sections`, `djs_agent_endpoints`, `djs_agent_tools`,
 `djs_agent_ard_entries`, `djs_agent_document`. WebMCP and ARD are proposals that still change -
 Chrome offers WebMCP as an origin trial; without it the attributes and the script do nothing.
+
+### Guides
+
+Content type of DJS-Wallstreet-Pro Post-Types (1.29.0 or newer): an instruction to tick off. The plugin reads
+the steps from the subheadings of the content, the theme announces `add_theme_support("djs-guides")` and
+renders overview and guide (`functions/theme/guides.php`, `template-parts/guide/`). Without the plugin
+nothing changes. How to write a guide: `docs/RATGEBER.md` in the plugin.
+
+- **Guide:** three views (`?view=`) - "Route" (all steps along a line), "Workbench" (one large step at a
+  time, for the phone next to the work) and "Checklist to print" (one sheet with boxes, fields and a QR code
+  back to the page, `functions/theme/class-qr-code.php`, no service involved). Route and workbench are the same
+  markup, switching does not reload the page. A tool of the toolbox unfolds within its step; its embedding
+  is loaded only then
+- **Ticks and values** stay in the browser of the visitor (`localStorage`, `djs-guide:<site>:<post>`),
+  written only when somebody ticks or enters something. Both are valid in every language and on the printed
+  sheet
+- **Overview:** started guides first ("Continue where you left off", only those of the same domain - a browser
+  cannot read what another domain stored), below it all guides by area, one dot per step
+- Guides also appear in the suggestions of the header search, in search results, `/llms.txt`, the main menu and
+  with their own share image. Filters: `djs_guide_default_view`, `djs_guide_suggest_scope`
+- Without JavaScript all steps, links to the tools and the printable sheet remain
+
+**Shared parts of both content types** (`functions/theme/class-catalog-pages.php`, `functions/theme/catalog.php`,
+`template-parts/catalog/`): areas, titles, canonical, breadcrumbs, suggestions, sitemap, outline for agents. A
+further content type with a directory is one more configuration of `DJS_Catalog_Pages`.
+
+Tests: `tests/guides.test.php` (steps, views, lists), `tests/guide-state.test.mjs` (ticks and values),
+`tests/qr-code.test.php` (compared with another implementation)
 
 ### Errors & Solutions
 

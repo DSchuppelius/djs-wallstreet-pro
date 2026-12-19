@@ -56,8 +56,8 @@ function djs_search_groups(string $term): array {
         if (defined('TOOL_POST_TYPE') && $type === TOOL_POST_TYPE && function_exists('djs_tool_entry') && ($tool = djs_tool_entry($id))) {
             $key   = (string) $tool['kind'];
             $label = djs_tool_overview_title($key);
-        } elseif (defined('SOLUTION_POST_TYPE') && $type === SOLUTION_POST_TYPE) {
-            $label = djs_solution_overview_title();
+        } else {
+            $label = (string) djs_catalog_of($type)?->title();
         }
         if (!isset($groups[$key])) {
             $groups[$key] = ['label' => $label !== '' ? $label : (string) (get_post_type_object($type)->labels->name ?? $type), 'ids' => []];
@@ -65,9 +65,9 @@ function djs_search_groups(string $term): array {
         $groups[$key]['ids'][] = $id;
     }
 
-    // Reihenfolge: Rechner, Tabellen, Fehler & Loesungen, Beitraege, Seiten, dann der Rest wie gefunden
+    // Reihenfolge: Rechner, Tabellen, Fehler & Loesungen, Ratgeber, Beitraege, Seiten, dann der Rest wie gefunden
     $order = [];
-    foreach ([defined('DJS_TOOL_KIND_TOOL') ? DJS_TOOL_KIND_TOOL : '', defined('DJS_TOOL_KIND_DATA') ? DJS_TOOL_KIND_DATA : '', defined('SOLUTION_POST_TYPE') ? SOLUTION_POST_TYPE : '', 'post', 'page'] as $key) {
+    foreach ([defined('DJS_TOOL_KIND_TOOL') ? DJS_TOOL_KIND_TOOL : '', defined('DJS_TOOL_KIND_DATA') ? DJS_TOOL_KIND_DATA : '', defined('SOLUTION_POST_TYPE') ? SOLUTION_POST_TYPE : '', defined('GUIDE_POST_TYPE') ? GUIDE_POST_TYPE : '', 'post', 'page'] as $key) {
         if ($key !== '' && isset($groups[$key])) {
             $order[$key] = $groups[$key];
         }

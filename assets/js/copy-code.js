@@ -1,0 +1,37 @@
+/*
+ * Befehle kopieren: der Knopf in einem Rahmen um <pre> (djs_catalog_code_blocks in functions/theme/catalog.php -
+ * "Fehler und Loesungen", "Ratgeber"). Geladen wird das Modul nur auf Seiten mit einem solchen Block.
+ */
+(() => {
+    "use strict";
+
+    const initCopy = () => {
+        document.querySelectorAll("[data-copy-code]").forEach((button) => {
+            const code = button.parentElement?.querySelector("pre");
+            const label = button.querySelector("[data-label]");
+            if (!code || !label) return;
+            const text = label.textContent;
+            let reset = 0;
+            label.setAttribute("aria-live", "polite");
+            const done = () => {
+                label.textContent = button.dataset.done || text;
+                button.dataset.action = "done";
+                clearTimeout(reset);
+                reset = setTimeout(() => {
+                    label.textContent = text;
+                    button.dataset.action = "copy";
+                }, 2500);
+            };
+            // Ohne Zwischenablage (kein HTTPS, nicht erlaubt): markieren, dann kopiert der Besucher selbst
+            const select = () => window.getSelection()?.selectAllChildren(code);
+            button.addEventListener("click", () => {
+                const value = code.textContent.replace(/\n+$/, "");
+                if (navigator.clipboard?.writeText) navigator.clipboard.writeText(value).then(done, select);
+                else select();
+            });
+        });
+    };
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initCopy, { once: true });
+    else initCopy();
+})();

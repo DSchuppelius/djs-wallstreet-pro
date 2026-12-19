@@ -1943,10 +1943,6 @@ msgstr "Solução"
 msgid "What to watch out for"
 msgstr "O que ter em atenção"
 
-#: template-parts/global/header/search-suggest.php:26
-msgid "Tools and solutions"
-msgstr "Ferramentas e soluções"
-
 #: template-parts/solution/archive.php:33
 msgid "There is no entry for this system yet."
 msgstr "Ainda não há nenhuma entrada para este sistema."
@@ -2087,3 +2083,150 @@ msgstr "Ainda não funciona?"
 #, php-format
 msgid "More on %s"
 msgstr "Mais sobre %s"
+
+#: functions/theme/guides.php:44
+msgid "Guides"
+msgstr "Guias"
+
+#: functions/theme/guides.php:50
+msgid "Similar guides"
+msgstr "Guias semelhantes"
+
+#. translators: %s: number of steps of a guide
+#: functions/theme/guides.php:99
+#, php-format
+msgid "%s step"
+msgid_plural "%s steps"
+msgstr[0] "%s passo"
+msgstr[1] "%s passos"
+
+#. translators: %s: number of tools used in a guide
+#: functions/theme/guides.php:103
+#, php-format
+msgid "%s tool"
+msgid_plural "%s tools"
+msgstr[0] "%s ferramenta"
+msgstr[1] "%s ferramentas"
+
+#: functions/theme/guides.php:221
+msgid "Introduction and what you need"
+msgstr "Introdução e o que é necessário"
+
+#: functions/theme/guides.php:223
+msgid "Steps"
+msgstr "Passos"
+
+#: functions/theme/guides.php:234
+msgid "Next step"
+msgstr "Passo seguinte"
+
+#: functions/theme/guides.php:235
+msgid "Done, finished"
+msgstr "Feito, terminado"
+
+#: functions/theme/guides.php:236
+msgid "Everything done"
+msgstr "Tudo feito"
+
+#: functions/theme/guides.php:236
+msgid "Done, next step"
+msgstr "Feito, passo seguinte"
+
+#. translators: 1: number of the step, 2: its title
+#: functions/theme/guides.php:245
+#, php-format
+msgid "Step %1$s: %2$s"
+msgstr "Passo %1$s: %2$s"
+
+#. translators: %s: number of the step - label of a button that ticks the step off
+#: functions/theme/guides.php:263
+#, php-format
+msgid "Step %s done"
+msgstr "Passo %s feito"
+
+#. translators: 1: number of the step, 2: number of all steps
+#: functions/theme/guides.php:268
+#, php-format
+msgid "Step %1$s of %2$s"
+msgstr "Passo %1$s de %2$s"
+
+#: functions/theme/guides.php:286
+msgid "Please choose"
+msgstr "Selecionar"
+
+#. translators: %s: name of a tool
+#: functions/theme/guides.php:309
+#, php-format
+msgid "Open “%s” on its own page"
+msgstr "Abrir “%s” em página própria"
+
+#. translators: label of a QR code
+#: functions/theme/guides.php:353
+msgid "QR code to this page"
+msgstr "Código QR para esta página"
+
+#. translators: 1: number of the step, 2: its title
+#: template-parts/guide/archive.php:33
+#, php-format
+msgid "Continue with step %1$s: %2$s"
+msgstr "Continuar no passo %1$s: %2$s"
+
+#: template-parts/guide/archive.php:34
+msgid "Continue where you left off"
+msgstr "Continuar onde ficou"
+
+#: template-parts/guide/archive.php:47
+msgid "There is no guide in this area yet."
+msgstr "Ainda não há nenhum guia nesta área."
+
+#: template-parts/guide/sheet.php:24
+msgid "Print"
+msgstr "Imprimir"
+
+#. translators: %s: names of tools
+#: template-parts/guide/sheet.php:60
+#, php-format
+msgid "Tools: %s"
+msgstr "Ferramentas: %s"
+
+#: template-parts/guide/side.php:19
+msgid "Progress and help"
+msgstr "Progresso e ajuda"
+
+#. translators: 1: number of steps done, 2: number of all steps
+#: template-parts/guide/side.php:24
+#, php-format
+msgid "%1$s of %2$s steps done"
+msgstr "%1$s de %2$s passos feitos"
+
+#: template-parts/guide/side.php:27
+msgid "Ticks and values stay in this browser and are not transmitted."
+msgstr "As marcas e os valores ficam neste navegador e não são transmitidos."
+
+#: template-parts/guide/side.php:28
+msgid "Remove all ticks"
+msgstr "Remover todas as marcas"
+
+#: template-parts/guide/side.php:33
+msgid "Notes"
+msgstr "Notas"
+
+#: template-parts/guide/side.php:36
+msgid "still open"
+msgstr "por preencher"
+
+#: template-parts/guide/side.php:39
+msgid "Delete values"
+msgstr "Eliminar valores"
+
+#: template-parts/guide/single.php:36
+msgid "Route"
+msgstr "Percurso"
+
+#: template-parts/guide/single.php:37
+msgid "Workbench"
+msgstr "Bancada"
+
+#: template-parts/guide/single.php:38
+msgid "Checklist to print"
+msgstr "Lista para imprimir"

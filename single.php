@@ -25,6 +25,10 @@ if(defined("DJS_POSTTYPE_PLUGIN")) {
         case defined("SOLUTION_POST_TYPE") ? SOLUTION_POST_TYPE : "\0":
             get_template_parts(["template-single/single", "solution"], true, true);
             break;
+        // Ratgeber: ab Post-Types 1.29.0
+        case defined("GUIDE_POST_TYPE") ? GUIDE_POST_TYPE : "\0":
+            get_template_parts(["template-single/single", "guide"], true, true);
+            break;
         default:
             get_template_parts(["template-single/single"], true, true);
             break;

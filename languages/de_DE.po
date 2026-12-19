@@ -3749,10 +3749,6 @@ msgstr "Lösung"
 msgid "What to watch out for"
 msgstr "Worauf achten?"
 
-#: template-parts/global/header/search-suggest.php:26
-msgid "Tools and solutions"
-msgstr "Tools und Lösungen"
-
 #: template-parts/solution/archive.php:33
 msgid "There is no entry for this system yet."
 msgstr "Zu diesem System gibt es noch keinen Eintrag."
@@ -3897,3 +3893,150 @@ msgstr "Mehr zu %s"
 #: template-parts/testimonial/testimonial.php:44
 msgid "Testimonials"
 msgstr "Referenzen"
+
+#: functions/theme/guides.php:44
+msgid "Guides"
+msgstr "Ratgeber"
+
+#: functions/theme/guides.php:50
+msgid "Similar guides"
+msgstr "Ähnliche Ratgeber"
+
+#. translators: %s: number of steps of a guide
+#: functions/theme/guides.php:99
+#, php-format
+msgid "%s step"
+msgid_plural "%s steps"
+msgstr[0] "%s Schritt"
+msgstr[1] "%s Schritte"
+
+#. translators: %s: number of tools used in a guide
+#: functions/theme/guides.php:103
+#, php-format
+msgid "%s tool"
+msgid_plural "%s tools"
+msgstr[0] "%s Tool"
+msgstr[1] "%s Tools"
+
+#: functions/theme/guides.php:221
+msgid "Introduction and what you need"
+msgstr "Einleitung und was man braucht"
+
+#: functions/theme/guides.php:223
+msgid "Steps"
+msgstr "Schritte"
+
+#: functions/theme/guides.php:234
+msgid "Next step"
+msgstr "Nächster Schritt"
+
+#: functions/theme/guides.php:235
+msgid "Done, finished"
+msgstr "Erledigt, fertig"
+
+#: functions/theme/guides.php:236
+msgid "Everything done"
+msgstr "Alles erledigt"
+
+#: functions/theme/guides.php:236
+msgid "Done, next step"
+msgstr "Erledigt, nächster Schritt"
+
+#. translators: 1: number of the step, 2: its title
+#: functions/theme/guides.php:245
+#, php-format
+msgid "Step %1$s: %2$s"
+msgstr "Schritt %1$s: %2$s"
+
+#. translators: %s: number of the step - label of a button that ticks the step off
+#: functions/theme/guides.php:263
+#, php-format
+msgid "Step %s done"
+msgstr "Schritt %s erledigt"
+
+#. translators: 1: number of the step, 2: number of all steps
+#: functions/theme/guides.php:268
+#, php-format
+msgid "Step %1$s of %2$s"
+msgstr "Schritt %1$s von %2$s"
+
+#: functions/theme/guides.php:286
+msgid "Please choose"
+msgstr "Bitte wählen"
+
+#. translators: %s: name of a tool
+#: functions/theme/guides.php:309
+#, php-format
+msgid "Open “%s” on its own page"
+msgstr "„%s“ auf eigener Seite öffnen"
+
+#. translators: label of a QR code
+#: functions/theme/guides.php:353
+msgid "QR code to this page"
+msgstr "QR-Code zu dieser Seite"
+
+#. translators: 1: number of the step, 2: its title
+#: template-parts/guide/archive.php:33
+#, php-format
+msgid "Continue with step %1$s: %2$s"
+msgstr "Weiter mit Schritt %1$s: %2$s"
+
+#: template-parts/guide/archive.php:34
+msgid "Continue where you left off"
+msgstr "Weitermachen"
+
+#: template-parts/guide/archive.php:47
+msgid "There is no guide in this area yet."
+msgstr "In diesem Bereich gibt es noch keinen Ratgeber."
+
+#: template-parts/guide/sheet.php:24
+msgid "Print"
+msgstr "Drucken"
+
+#. translators: %s: names of tools
+#: template-parts/guide/sheet.php:60
+#, php-format
+msgid "Tools: %s"
+msgstr "Tools: %s"
+
+#: template-parts/guide/side.php:19
+msgid "Progress and help"
+msgstr "Fortschritt und Hilfe"
+
+#. translators: 1: number of steps done, 2: number of all steps
+#: template-parts/guide/side.php:24
+#, php-format
+msgid "%1$s of %2$s steps done"
+msgstr "%1$s von %2$s Schritten erledigt"
+
+#: template-parts/guide/side.php:27
+msgid "Ticks and values stay in this browser and are not transmitted."
+msgstr "Haken und Werte bleiben in diesem Browser und werden nicht übertragen."
+
+#: template-parts/guide/side.php:28
+msgid "Remove all ticks"
+msgstr "Alle Haken entfernen"
+
+#: template-parts/guide/side.php:33
+msgid "Notes"
+msgstr "Merkzettel"
+
+#: template-parts/guide/side.php:36
+msgid "still open"
+msgstr "noch offen"
+
+#: template-parts/guide/side.php:39
+msgid "Delete values"
+msgstr "Werte löschen"
+
+#: template-parts/guide/single.php:36
+msgid "Route"
+msgstr "Strecke"
+
+#: template-parts/guide/single.php:37
+msgid "Workbench"
+msgstr "Werkbank"
+
+#: template-parts/guide/single.php:38
+msgid "Checklist to print"
+msgstr "Laufzettel"

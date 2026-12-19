@@ -38,9 +38,9 @@ $limit   = max(1, (int) apply_filters("djs_solution_card_limit", 8)); ?>
                     data-none="<?php esc_attr_e("No entry matches this message yet.", "djs-wallstreet-pro"); ?>"
                     data-lookup="<?php /* translators: %s: an error code */ esc_attr_e("Look up %s", "djs-wallstreet-pro"); ?>">
                     <p class="solution-hits__count" role="status" data-solution-count></p>
-                    <ul class="solution-hits__list" data-solution-list></ul>
+                    <ul class="catalog-hits" data-solution-list></ul>
                     <?php if ($help) { ?>
-                        <p class="solution-hits__help" data-solution-help hidden><a class="btn btn-primary btn-sm solution-help-btn" href="<?php echo esc_url($help["url"]); ?>"><?php esc_html_e("Ask for help", "djs-wallstreet-pro"); ?></a></p>
+                        <p class="solution-hits__help" data-solution-help hidden><a class="btn btn-primary btn-sm catalog-help-btn" href="<?php echo esc_url($help["url"]); ?>"><?php esc_html_e("Ask for help", "djs-wallstreet-pro"); ?></a></p>
                     <?php } ?>
                 </div>
             </div>
@@ -49,7 +49,7 @@ $limit   = max(1, (int) apply_filters("djs_solution_card_limit", 8)); ?>
 
     <?php if ($system) { ?>
         <section class="solution-list surface-card" aria-label="<?php echo esc_attr($system["name"]); ?>">
-            <ul class="solution-hits__list">
+            <ul class="catalog-hits">
                 <?php foreach ($entries as $entry) {
                     get_template_part("template-parts/solution/hit", null, ["entry" => $entry, "heading" => "h2"]);
                 } ?>
@@ -97,6 +97,6 @@ $limit   = max(1, (int) apply_filters("djs_solution_card_limit", 8)); ?>
             </div>
         </div>
     <?php }
-    get_template_part("template-parts/solution/foot"); ?>
-    <?php echo djs_solution_json(["items" => djs_solution_search_items($catalog), "lookups" => djs_solution_lookup_items()], "data-solution-data"); // JSON, < > & maskiert ?>
+    get_template_part("template-parts/catalog/foot", null, ["hub" => djs_solutions_hub()]); ?>
+    <?php echo djs_catalog_json(["items" => djs_solution_search_items($catalog), "lookups" => djs_solution_lookup_items()], "data-solution-data"); // JSON, < > & maskiert ?>
 </div>

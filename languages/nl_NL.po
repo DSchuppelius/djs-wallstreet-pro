@@ -1947,10 +1947,6 @@ msgstr "Oplossing"
 msgid "What to watch out for"
 msgstr "Waar op te letten"
 
-#: template-parts/global/header/search-suggest.php:26
-msgid "Tools and solutions"
-msgstr "Tools en oplossingen"
-
 #: template-parts/solution/archive.php:33
 msgid "There is no entry for this system yet."
 msgstr "Er is nog geen item voor dit systeem."
@@ -2091,3 +2087,150 @@ msgstr "Werkt het nog niet?"
 #, php-format
 msgid "More on %s"
 msgstr "Meer over %s"
+
+#: functions/theme/guides.php:44
+msgid "Guides"
+msgstr "Handleidingen"
+
+#: functions/theme/guides.php:50
+msgid "Similar guides"
+msgstr "Vergelijkbare handleidingen"
+
+#. translators: %s: number of steps of a guide
+#: functions/theme/guides.php:99
+#, php-format
+msgid "%s step"
+msgid_plural "%s steps"
+msgstr[0] "%s stap"
+msgstr[1] "%s stappen"
+
+#. translators: %s: number of tools used in a guide
+#: functions/theme/guides.php:103
+#, php-format
+msgid "%s tool"
+msgid_plural "%s tools"
+msgstr[0] "%s tool"
+msgstr[1] "%s tools"
+
+#: functions/theme/guides.php:221
+msgid "Introduction and what you need"
+msgstr "Inleiding en wat je nodig hebt"
+
+#: functions/theme/guides.php:223
+msgid "Steps"
+msgstr "Stappen"
+
+#: functions/theme/guides.php:234
+msgid "Next step"
+msgstr "Volgende stap"
+
+#: functions/theme/guides.php:235
+msgid "Done, finished"
+msgstr "Gedaan, klaar"
+
+#: functions/theme/guides.php:236
+msgid "Everything done"
+msgstr "Alles gedaan"
+
+#: functions/theme/guides.php:236
+msgid "Done, next step"
+msgstr "Gedaan, volgende stap"
+
+#. translators: 1: number of the step, 2: its title
+#: functions/theme/guides.php:245
+#, php-format
+msgid "Step %1$s: %2$s"
+msgstr "Stap %1$s: %2$s"
+
+#. translators: %s: number of the step - label of a button that ticks the step off
+#: functions/theme/guides.php:263
+#, php-format
+msgid "Step %s done"
+msgstr "Stap %s gedaan"
+
+#. translators: 1: number of the step, 2: number of all steps
+#: functions/theme/guides.php:268
+#, php-format
+msgid "Step %1$s of %2$s"
+msgstr "Stap %1$s van %2$s"
+
+#: functions/theme/guides.php:286
+msgid "Please choose"
+msgstr "Maak een keuze"
+
+#. translators: %s: name of a tool
+#: functions/theme/guides.php:309
+#, php-format
+msgid "Open “%s” on its own page"
+msgstr "‘%s’ op een eigen pagina openen"
+
+#. translators: label of a QR code
+#: functions/theme/guides.php:353
+msgid "QR code to this page"
+msgstr "QR-code naar deze pagina"
+
+#. translators: 1: number of the step, 2: its title
+#: template-parts/guide/archive.php:33
+#, php-format
+msgid "Continue with step %1$s: %2$s"
+msgstr "Verder met stap %1$s: %2$s"
+
+#: template-parts/guide/archive.php:34
+msgid "Continue where you left off"
+msgstr "Verder waar je gebleven was"
+
+#: template-parts/guide/archive.php:47
+msgid "There is no guide in this area yet."
+msgstr "Er is nog geen handleiding in dit gebied."
+
+#: template-parts/guide/sheet.php:24
+msgid "Print"
+msgstr "Afdrukken"
+
+#. translators: %s: names of tools
+#: template-parts/guide/sheet.php:60
+#, php-format
+msgid "Tools: %s"
+msgstr "Tools: %s"
+
+#: template-parts/guide/side.php:19
+msgid "Progress and help"
+msgstr "Voortgang en hulp"
+
+#. translators: 1: number of steps done, 2: number of all steps
+#: template-parts/guide/side.php:24
+#, php-format
+msgid "%1$s of %2$s steps done"
+msgstr "%1$s van %2$s stappen gedaan"
+
+#: template-parts/guide/side.php:27
+msgid "Ticks and values stay in this browser and are not transmitted."
+msgstr "Vinkjes en waarden blijven in deze browser en worden niet verzonden."
+
+#: template-parts/guide/side.php:28
+msgid "Remove all ticks"
+msgstr "Alle vinkjes verwijderen"
+
+#: template-parts/guide/side.php:33
+msgid "Notes"
+msgstr "Notities"
+
+#: template-parts/guide/side.php:36
+msgid "still open"
+msgstr "nog open"
+
+#: template-parts/guide/side.php:39
+msgid "Delete values"
+msgstr "Waarden wissen"
+
+#: template-parts/guide/single.php:36
+msgid "Route"
+msgstr "Route"
+
+#: template-parts/guide/single.php:37
+msgid "Workbench"
+msgstr "Werkbank"
+
+#: template-parts/guide/single.php:38
+msgid "Checklist to print"
+msgstr "Checklist om af te drukken"

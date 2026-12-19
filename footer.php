@@ -58,6 +58,14 @@ if (show_rellax_div()) { ?></div><?php } ?>
                     </button>
                 <?php } ?>
             <?php } ?>
+
+            <?php // "Nach oben" schwebt ueber der Seite, gehoert aber zum Fuss: Ausserhalb laege er in keinem Bereich der Seite.
+            if ($current_setup->get("scroll_to_top_enabled")) { ?>
+                <a href="#djs-body" class="page_scrollup" data-scroll-top>
+                    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+                    <span class="screen-reader-text"><?php esc_html_e("Back to top", "djs-wallstreet-pro"); ?></span>
+                </a>
+            <?php } ?>
         </footer>
 
         <?php if ($current_setup->get("webrit_custom_css") != "") { ?>
@@ -70,13 +78,6 @@ if (show_rellax_div()) { ?></div><?php } ?>
             <script><?php echo $current_setup->get("google_analytics"); ?></script>
         <?php } ?>
     </div><!-- #wall_wrapper -->
-
-    <?php if ($current_setup->get("scroll_to_top_enabled")) { ?>
-        <a href="#djs-body" class="page_scrollup" data-scroll-top>
-            <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
-            <span class="screen-reader-text"><?php esc_html_e("Back to top", "djs-wallstreet-pro"); ?></span>
-        </a>
-    <?php } ?>
 
     <?php wp_footer(); ?>
 </body>

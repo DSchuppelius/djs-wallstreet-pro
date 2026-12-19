@@ -1,5 +1,18 @@
 ### Versionhistory
 
+#### Version 3.65.0:
+
+1. Neuer Bereich "Ratgeber" (Inhaltstyp aus DJS-Wallstreet-Pro Post-Types 1.29.0): Anleitungen zum Abhaken, auf Wunsch ueber alle Seiten eines Netzwerks. Geschrieben wird ein Ratgeber wie ein Beitrag, jede Zwischenueberschrift ist ein Schritt. Das Theme gestaltet Uebersicht und Ratgeber (functions/theme/guides.php, template-parts/guide/, guides.css und guides.js nur dort geladen); ohne das Plugin oder mit einer aelteren Version bleibt alles, wie es ist
+2. Drei Ansichten: "Strecke" (alle Schritte an einer Linie), "Werkbank" (immer ein Schritt, gross, mit Pfeiltasten und breiten Knoepfen) und "Laufzettel" (ein Blatt zum Ausdrucken mit Kaestchen, Feldern und QR-Code zurueck zur Seite). Die Vorgabe legt die Einstellung des Plugins fest, Besucher wechseln mit ?view=; Strecke und Werkbank wechseln ohne neu zu laden, der Canonical nennt keine Ansicht
+3. Tools der Toolbox klappen beim Schritt auf; die Einbettung laedt erst dann. Werte zum Notieren sammelt der Merkzettel neben den Schritten, der Laufzettel druckt sie mit
+4. Haken und Werte bleiben im Browser des Besuchers (localStorage), geschrieben erst beim ersten Haken. Sie gelten in jeder Sprache. Die Uebersicht zeigt angefangene Ratgeber derselben Domain unter "Weitermachen" und je Schritt einen Punkt
+5. QR-Codes rechnet das Theme selbst (functions/theme/class-qr-code.php, Byte-Modus, Stufe M, alle 40 Versionen, SVG) - kein fremder Dienst erfaehrt, wer was druckt
+6. Ratgeber stehen in den Vorschlaegen der Header-Suche, in den Suchergebnissen, in /llms.txt, im Vorschaubild, in Brotkruemeln, Menue-Markierung und in den strukturierten Daten (HowTo). Ohne JavaScript bleiben alle Schritte, die Links zu den Tools und der Laufzettel
+7. Was "Fehler & Loesungen" und "Ratgeber" gemeinsam haben, gibt es einmal: DJS_Catalog_Pages (Bereiche, Titel, Canonical, Brotkruemel, Vorschlaege, Sitemap, llms.txt), template-parts/catalog/, catalog.css, copy-code.js. Suche, Menue, Vorschaubild und Beschreibung fragen djs_catalogs() statt einen Bereich beim Namen zu nennen. Am Aussehen von "Fehler & Loesungen" aendert sich nichts
+8. "Nach oben" liegt im HTML jetzt im Seitenfuss: Ausserhalb gehoerte der Link zu keinem Bereich der Seite (axe "region"). Aussehen und Platz unveraendert
+9. Alle neuen Texte in zwoelf Sprachen
+10. Tests: tests/guides.test.php (Ansichten, Schritte, Ebenen der Ueberschriften, alles maskiert, Passwort, Listen), tests/guide-state.test.mjs (Haken, Werte, beschaedigter Speicher, nichts geht ins Netz), tests/qr-code.test.php (gleich mit einer anderen Umsetzung)
+
 #### Version 3.64.1:
 
 1. Eingebettete Tools (<Tool>/embed/) zeigen die im Editor gewaehlten Farben, Schriftgroessen und Abstaende wie auf der Seite des Tools. WordPress meldet die Werte dazu (global-styles) bei Themes ohne Block-Vorlagen seit 6.9 erst in wp_footer an, den die Einbettung bewusst nicht aufruft; die Klassen liefen ins Leere, farbig markierter Text erschien schwarz und war im dunklen Schema kaum zu lesen (z. B. "M503" in "Extruder kalibrieren"). Die Einbettung meldet sie jetzt selbst an, genau einmal und vor den Stilen des Themes. Verglichen an fuenf Tools in beiden Schemata, jedes Element: nur die markierten Stellen aendern sich

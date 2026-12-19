@@ -1,13 +1,11 @@
 /*
  * Fehler und Loesungen (Inhaltstyp des Post-Types-Plugins): Suchfeld und Ereignisprotokoll der
- * Uebersicht, Befehle kopieren auf der Seite eines Eintrags. Eigenes Modul, geladen von
- * functions/theme/solutions.php.
+ * Uebersicht. Eigenes Modul, geladen von functions/theme/solutions.php.
  *
  *  1. Suche: eine eingefuegte Meldung oder ein Fehlercode gegen den Katalog (solutionSearch) -
  *     rein rechnend, ohne DOM und ohne Netz: Was jemand einfuegt, verlaesst den Browser nicht
  *  2. Ansicht "Suchfeld" (template-parts/solution/overview-search.php)
  *  3. Ansicht "Ereignisprotokoll" (template-parts/solution/overview-log.php)
- *  4. Befehle kopieren (djs_solution_code_blocks)
  */
 (() => {
     "use strict";
@@ -140,19 +138,19 @@
     /* ------------------------------------------------------------------
      * 2. Ansicht "Suchfeld"
      * ---------------------------------------------------------------- */
-    // Aufbau wie template-parts/solution/hit.php
+    // Aufbau wie template-parts/catalog/hit.php
     const renderHit = (item) => {
-        const row = make("li", "solution-hit" + (item.tool ? " solution-hit--tool" : ""));
-        const body = make("div", "solution-hit__body");
+        const row = make("li", "catalog-hit" + (item.tool ? " catalog-hit--tool" : ""));
+        const body = make("div", "catalog-hit__body");
         if (item.c?.length) body.append(make("code", "solution-badge", item.c[0]));
-        const title = make("h2", "solution-hit__title");
+        const title = make("h2", "catalog-hit__title");
         const link = make("a", "", item.t);
         link.href = item.u;
         title.append(link);
         body.append(title);
-        if (item.f || item.d) body.append(item.f ? withCode(make("p", "solution-hit__text"), item.f) : make("p", "solution-hit__text", item.d));
-        if (item.e) body.append(make("p", "solution-hit__meta", item.e));
-        row.append(icon(item.i || "report_problem", "solution-hit__icon"), body, icon("arrow_forward", "solution-hit__go"));
+        if (item.f || item.d) body.append(item.f ? withCode(make("p", "catalog-hit__text"), item.f) : make("p", "catalog-hit__text", item.d));
+        if (item.e) body.append(make("p", "catalog-hit__meta", item.e));
+        row.append(icon(item.i || "report_problem", "catalog-hit__icon"), body, icon("arrow_forward", "catalog-hit__go"));
         return row;
     };
 
@@ -320,40 +318,9 @@
         });
     }
 
-    /* ------------------------------------------------------------------
-     * 4. Befehle kopieren
-     * ---------------------------------------------------------------- */
-    function initCopy() {
-        doc.querySelectorAll("[data-solution-copy]").forEach((button) => {
-            const code = button.parentElement?.querySelector("pre");
-            const label = button.querySelector("[data-label]");
-            if (!code || !label) return;
-            const text = label.textContent;
-            let reset = 0;
-            label.setAttribute("aria-live", "polite");
-            const done = () => {
-                label.textContent = button.dataset.done || text;
-                button.dataset.action = "done";
-                clearTimeout(reset);
-                reset = setTimeout(() => {
-                    label.textContent = text;
-                    button.dataset.action = "copy";
-                }, 2500);
-            };
-            // Ohne Zwischenablage (kein HTTPS, nicht erlaubt): markieren, dann kopiert der Besucher selbst
-            const select = () => window.getSelection()?.selectAllChildren(code);
-            button.addEventListener("click", () => {
-                const value = code.textContent.replace(/\n+$/, "");
-                if (navigator.clipboard?.writeText) navigator.clipboard.writeText(value).then(done, select);
-                else select();
-            });
-        });
-    }
-
     const init = () => {
         initSearch();
         initLog();
-        initCopy();
     };
 
     if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init, { once: true });

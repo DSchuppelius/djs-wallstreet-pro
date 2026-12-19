@@ -16,8 +16,14 @@ if (djs_is_tool_overview()) {
 }
 
 // Fehler & Loesungen: Suchfeld oder Ereignisprotokoll, ebenfalls aus dem Katalog des Plugins
-if (djs_is_solution_overview()) {
+if (djs_solution_pages()->is_overview()) {
     get_template_part("template-parts/solution/archive");
+    return;
+}
+
+// Ratgeber: angefangene und alle, ebenfalls aus dem Katalog des Plugins
+if (djs_guide_pages()->is_overview()) {
+    get_template_part("template-parts/guide/archive");
     return;
 }
 

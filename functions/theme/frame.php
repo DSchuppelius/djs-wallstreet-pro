@@ -245,23 +245,23 @@ function djs_archive_description(): string {
     return djs_trim_description(sprintf($text, $label, number_format_i18n($found), implode(', ', $titles)));
 }
 
-/** Uebersicht aus einem Katalog des Post-Types-Plugins: Toolbox, Databox, Fehler & Loesungen. */
+/** Uebersicht aus einem Katalog des Post-Types-Plugins: Toolbox, Databox, Fehler & Loesungen, Ratgeber. */
 function djs_is_catalog_overview(): bool {
     return (function_exists('djs_is_tool_overview') && djs_is_tool_overview())
-        || (function_exists('djs_is_solution_overview') && djs_is_solution_overview());
+        || djs_catalog_overview() !== null;
 }
 
 /** Beschreibung dieser Uebersicht; leer, wo keine ist. */
 function djs_catalog_overview_description(): string {
     $text = function_exists('djs_tool_overview_description') ? djs_tool_overview_description() : '';
-    return $text === '' && function_exists('djs_solution_overview_description') ? djs_solution_overview_description() : $text;
+    return $text === '' ? (string) djs_catalog_overview()?->description() : $text;
 }
 
 /**
  * Canonical-Adresse fuer alles, was keine Einzelseite ist (dort setzt WordPress sie selbst):
  * Startseite, Blog, Kategorie, Schlagwort, Datum, Autor, Inhaltstyp - jeweils mit der Folgeseite.
  * Leer fuer Suche, Fehlerseite und die Uebersichten der Tools und der Fehler & Loesungen (eigene
- * Regeln in tools.php und solutions.php).
+ * Regeln in tools.php und class-catalog-pages.php).
  */
 function djs_archive_canonical(): string {
     if (is_singular() || is_search() || is_404() || djs_is_catalog_overview()) {
@@ -602,9 +602,10 @@ function djs_meta_keywords(): string {
             return html_entity_decode(implode(', ', $keywords), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         }
     }
-    // Fehler & Loesungen: Fehlercodes, System, Dienst und Stichwoerter
-    if (function_exists('djs_is_solution_single') && djs_is_solution_single()) {
-        return djs_solution_meta_keywords(get_queried_object_id());
+    // Fehler & Loesungen, Ratgeber: Bereich, Fehlercodes, Stichwoerter
+    $catalog = djs_catalog_single();
+    if ($catalog) {
+        return $catalog->keywords();
     }
     // Nur echte Schlagwoerter - das fruehere feste "Blog" auf jeder Seite sagte nichts
     $keywords = [];

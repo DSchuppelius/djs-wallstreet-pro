@@ -117,13 +117,13 @@ function djs_share_image_context(string $title = ""): ?array {
             "text"  => djs_tool_overview_description(),
             "icon"  => $icon ?: djs_tool_default_icon($kind),
         ];
-    } elseif (function_exists("djs_is_solution_overview") && djs_is_solution_overview()) {
-        $system  = djs_solution_system();
+    } elseif ($catalog = djs_catalog_overview()) {
+        $area    = $catalog->area();
         $context = [
-            "key"   => "solutions" . ($system ? "-" . $system["slug"] : ""),
-            "title" => djs_solution_overview_heading(),
-            "text"  => djs_solution_overview_description(),
-            "icon"  => $system["icon"] ?? djs_solution_default_icon(),
+            "key"   => array_search($catalog, djs_catalogs(), true) . ($area ? "-" . $area["slug"] : ""),
+            "title" => $catalog->heading(),
+            "text"  => $catalog->description(),
+            "icon"  => $area["icon"] ?? $catalog->icon([]),
         ];
     } elseif (is_singular()) {
         $post = get_queried_object();
@@ -136,11 +136,12 @@ function djs_share_image_context(string $title = ""): ?array {
             $context["kicker"] = (string) ($tool["area"]["name"] ?? "");
             $context["icon"]   = (string) $tool["icon"] ?: ((string) ($tool["area"]["icon"] ?? "") ?: djs_tool_default_icon((string) $tool["kind"]));
         }
-        // Fehler & Loesung: ueber dem Titel System und Fehlercode
-        $solution = function_exists("djs_is_solution_single") && djs_is_solution_single() ? djs_solution_entry($post->ID) : null;
-        if ($solution) {
-            $context["kicker"] = implode(" · ", array_filter([djs_solutions_system_name($solution), djs_solution_codes((string) $solution["code"])[0] ?? ""]));
-            $context["icon"]   = djs_solution_icon($solution);
+        // Fehler & Loesung, Ratgeber: ueber dem Titel der Bereich (und der Fehlercode)
+        $catalog = djs_catalog_single();
+        $entry   = $catalog?->entry($post->ID);
+        if ($entry) {
+            $context["kicker"] = $catalog->kicker($entry);
+            $context["icon"]   = $catalog->icon($entry);
         }
     } elseif (is_category() || is_tag() || is_tax()) {
         $term = get_queried_object();
