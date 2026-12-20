@@ -27,9 +27,8 @@
         gap: 0.625rem;
     }
 
-    /* Solange ein Tool offen ist, gehoert ihm die ganze Breite: Die Seitenspalte rueckt dann unter die Schritte */
     @media (width >= 62rem) {
-        .guide.has-side[data-view="route"]:not(:has(.guide-tool.is-open)) {
+        .guide.has-side[data-view="route"] {
             grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
         }
 
@@ -64,13 +63,6 @@
 
     @media (width >= 40rem) {
         :root.js .guide[data-view="bench"] .guide__sticky > .catalog-box + .catalog-box {
-            padding-top: 0;
-            border-top: 0;
-        }
-    }
-
-    @media (width >= 62rem) {
-        :root.js .guide[data-view="route"]:has(.guide-tool.is-open) .guide__sticky > .catalog-box + .catalog-box {
             padding-top: 0;
             border-top: 0;
         }
