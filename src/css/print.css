@@ -212,8 +212,13 @@
 
     .page-shell {
         width: auto !important;
-        margin: 0 0 1.5rem !important;
+        margin: 0 !important;
         padding: 0 !important;
+    }
+
+    /* Nur vor weiterem Inhalt: Am Ende machte der Abstand eine leere Seite, wenn das Blatt gerade voll war */
+    .page-shell:not(:last-child) {
+        margin-bottom: 1.5rem !important;
     }
 
     /* Als Block statt Flex/Raster: nur so bricht der Inhalt sauber ueber Seiten um, und er steht

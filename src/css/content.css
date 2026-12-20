@@ -112,7 +112,7 @@
     }
 
     /* Kein Trennstrich in einem Befehl: Er saehe aus, als gehoerte er dazu */
-    .entry-content :where(code, kbd, samp) {
+    .entry-content :where(pre, code, kbd, samp) {
         hyphens: none;
     }
 
