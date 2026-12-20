@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.69.2:
+
+1. Behoben, Drucken: Am Ende kam eine leere Seite, wenn der Inhalt die vorletzte gerade fuellte
+2. Behoben, Ratgeber, Laufzettel: In Befehlen, die nicht in eine Zeile passen, stand am Umbruch ein Trennstrich, der nicht dazugehoert. Das gilt jetzt fuer jeden Befehl, auch in Listen
+3. Der Laufzettel zeigt mit DJS-Wallstreet-Pro Post-Types 1.30.1 den ganzen Text jedes Schritts
+
 #### Version 3.69.1:
 
 1. Ratgeber, Strecke: Die Seitenspalte mit Stand, Merkzettel und Hilfe bleibt neben den Schritten stehen, auch wenn ein Tool aufgeklappt ist. In 3.69.0 rueckte sie solange darunter. Das Tool fuellt den Kasten neben ihr (bei 1920 px 1060 statt frueher 768 px)

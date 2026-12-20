@@ -323,7 +323,7 @@ function djs_guide_embed_url(array $tool): string {
  *  Laufzettel
  * ---------------------------------------------------------------------- */
 
-/** Kurzfassung eines Schritts fuer den Laufzettel (DJS_Guide_Text::brief) als HTML. */
+/** Text eines Schritts fuer den Laufzettel (DJS_Guide_Text::brief) als HTML. */
 function djs_guide_brief_html(string $html): string {
     $out = "";
     foreach (DJS_Guide_Text::brief($html) as $part) {

@@ -275,7 +275,7 @@ $locked = false;
 
 /* ---------- Laufzettel ---------- */
 
-check("Laufzettel: Kurzfassung maskiert", djs_guide_brief_html("x"), "<p>a &lt; b</p><p><strong>Wenn &lt;nicht&gt;</strong></p><ul><li>eins</li><li>&lt;zwei&gt;</li></ul><pre>cat &lt;a</pre>");
+check("Laufzettel: Text maskiert", djs_guide_brief_html("x"), "<p>a &lt; b</p><p><strong>Wenn &lt;nicht&gt;</strong></p><ul><li>eins</li><li>&lt;zwei&gt;</li></ul><pre>cat &lt;a</pre>");
 check("Laufzettel: QR-Code zur Seite", str_starts_with(djs_guide_qr("https://eigene.example/ratgeber/1/"), '<svg class="qr-code"'), true);
 
 /* ---------- Verzeichnisse ---------- */
