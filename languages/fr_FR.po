@@ -2182,12 +2182,6 @@ msgstr "Il n’y a pas encore de guide dans ce domaine."
 msgid "Print"
 msgstr "Imprimer"
 
-#. translators: %s: names of tools
-#: template-parts/guide/sheet.php:60
-#, php-format
-msgid "Tools: %s"
-msgstr "Outils : %s"
-
 #: template-parts/guide/side.php:19
 msgid "Progress and help"
 msgstr "Progression et aide"

@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.69.1:
+
+1. Ratgeber, Strecke: Die Seitenspalte mit Stand, Merkzettel und Hilfe bleibt neben den Schritten stehen, auch wenn ein Tool aufgeklappt ist. In 3.69.0 rueckte sie solange darunter. Das Tool fuellt den Kasten neben ihr (bei 1920 px 1060 statt frueher 768 px)
+2. Ratgeber, Laufzettel: ohne Tools, auf Papier nuetzen sie nichts. Die Felder zum Eintragen stehen unter dem Text statt daneben, er nutzt damit in jedem Schritt die ganze Breite
+
 #### Version 3.69.0:
 
 1. Menue im Header: "Fehler & Loesungen", "Ratgeber" und "Mediathek" stehen unter einem gemeinsamen Punkt "Wissen", sobald mindestens zwei davon in der obersten Ebene des Hauptmenues sind. Das spart Platz, das Menue klappt seltener hinter den Menue-Button. Das gespeicherte Menue bleibt unveraendert, von Hand einsortierte Punkte auch. Abschalten und umbenennen: Customizer > Globale Optionen

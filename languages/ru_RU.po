@@ -2114,12 +2114,6 @@ msgstr "В этом разделе пока нет руководств."
 msgid "Print"
 msgstr "Печать"
 
-#. translators: %s: names of tools
-#: template-parts/guide/sheet.php:60
-#, php-format
-msgid "Tools: %s"
-msgstr "Инструменты: %s"
-
 #: template-parts/guide/side.php:19
 msgid "Progress and help"
 msgstr "Ход работы и помощь"

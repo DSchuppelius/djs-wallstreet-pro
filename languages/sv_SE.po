@@ -2171,12 +2171,6 @@ msgstr "Det finns ännu ingen guide inom det här området."
 msgid "Print"
 msgstr "Skriv ut"
 
-#. translators: %s: names of tools
-#: template-parts/guide/sheet.php:60
-#, php-format
-msgid "Tools: %s"
-msgstr "Verktyg: %s"
-
 #: template-parts/guide/side.php:19
 msgid "Progress and help"
 msgstr "Förlopp och hjälp"

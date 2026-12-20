@@ -27,9 +27,8 @@
         gap: 0.625rem;
     }
 
-    /* Solange ein Tool offen ist, gehoert ihm die ganze Breite: Die Seitenspalte rueckt dann unter die Schritte */
     @media (width >= 62rem) {
-        .guide.has-side[data-view="route"]:not(:has(.guide-tool.is-open)) {
+        .guide.has-side[data-view="route"] {
             grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
         }
 
@@ -64,13 +63,6 @@
 
     @media (width >= 40rem) {
         :root.js .guide[data-view="bench"] .guide__sticky > .catalog-box + .catalog-box {
-            padding-top: 0;
-            border-top: 0;
-        }
-    }
-
-    @media (width >= 62rem) {
-        :root.js .guide[data-view="route"]:has(.guide-tool.is-open) .guide__sticky > .catalog-box + .catalog-box {
             padding-top: 0;
             border-top: 0;
         }
@@ -944,7 +936,6 @@
     .guide-sheet {
         --paper-ink: #15181e;
         --paper-line: #8b92a0;
-        container-type: inline-size;
         color-scheme: light;
         max-width: 54rem;
         margin-inline: auto;
@@ -1054,19 +1045,13 @@
         font-size: 1.1875rem;
     }
 
+    /* Felder zum Eintragen unter dem Text, nebeneinander: Daneben machten sie ihn schmal */
     .guide-sheet__notes {
         grid-column: 2;
-        font-size: 0.875rem;
-    }
-
-    @container (width >= 34rem) {
-        .entry-content .guide-sheet__step:has(> .guide-sheet__notes) {
-            grid-template-columns: 2.25rem minmax(0, 1fr) 13rem;
-        }
-
-        .guide-sheet__notes {
-            grid-column: 3;
-        }
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+        gap: 0.15rem 1.75rem;
+        font-size: 0.9375rem;
     }
 
     /* Das Kaestchen: 24 px, die Klickflaeche reicht ringsum bis 44 px */
@@ -1131,18 +1116,27 @@
     }
 
     .entry-content .guide-sheet__notes > p {
-        margin: 0 0 0.35rem;
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        margin: 0;
         line-height: 1.35;
     }
 
     .entry-content .guide-sheet__notes [data-guide-note] {
-        display: block;
+        flex: 1 1 6rem;
+        min-width: 5rem;
         min-height: 1.75rem;
         border-bottom: 1px solid var(--paper-line);
         font-size: 1.0625rem;
         font-weight: 600;
         line-height: 1.75rem;
         overflow-wrap: anywhere;
+    }
+
+    /* Ein leeres Feld hat sonst keine Grundlinie: Seine Linie saesse hoeher als die eines ausgefuellten */
+    .guide-sheet__notes [data-guide-note]::before {
+        content: "\200b";
     }
 
     @media (prefers-reduced-motion: reduce) {

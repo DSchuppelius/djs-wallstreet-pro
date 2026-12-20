@@ -2111,12 +2111,6 @@ msgstr "Bu alanda henüz rehber yok."
 msgid "Print"
 msgstr "Yazdır"
 
-#. translators: %s: names of tools
-#: template-parts/guide/sheet.php:60
-#, php-format
-msgid "Tools: %s"
-msgstr "Araçlar: %s"
-
 #: template-parts/guide/side.php:19
 msgid "Progress and help"
 msgstr "İlerleme ve yardım"
