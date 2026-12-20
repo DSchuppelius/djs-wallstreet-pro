@@ -9,6 +9,10 @@
  *  5. Abendprogramm (evening.php)
  *  6. Katalog (catalog.php, line.php)
  *  7. Aufnahmen (sounds.php, pad.php)
+ *  8. Player von aussen (player.php): laden erst auf Knopfdruck, wenn noetig erst nach der Einwilligung
+ *  9. Filmtipps (films.php): Text und Trailer unter der Reihe des Plakats
+ * 10. Eigene Videos (own.php, stage.php): Leinwand und Filmstreifen
+ * 11. Musik (music.php): eine Platte auflegen
  * Angaben zu den Videos: djs/v1/media (djs_media_suggestion), geholt erst, wenn sie jemand braucht.
  */
 (() => {
@@ -375,7 +379,8 @@
 
         const pool = () => {
             const topics = pressed("topic");
-            return list.filter((item) => item.m >= 8 && !item.y && !skip.includes(item.g) && (!topics.length || topics.includes(item.g))
+            // Nur Sendungen: keine Aufnahmen (y), nichts einer anderen Art (x) wie Trailer oder Playlists
+            return list.filter((item) => item.m >= 8 && !item.y && !item.x && !skip.includes(item.g) && (!topics.length || topics.includes(item.g))
                 && !marks.seen[item.k] && (!box.dataset.blog || item.k.startsWith(box.dataset.blog + ":")));
         };
 
@@ -657,9 +662,274 @@
     };
 
     /* ------------------------------------------------------------------
+     * 8. Player von aussen
+     * ---------------------------------------------------------------- */
+    // Nach der Einwilligung laedt DJS-Wallstreet-Pro Extensions die Seite neu; dieser Player startet danach gleich.
+    // Den Stand kennt deren Skript (cookie.js): Dieses hier liest und schreibt keine Cookies.
+    const RESUME = "djs-media-resume";
+    const agreed = () => typeof window.getConsentCookie === "function" && window.getConsentCookie("cookieconsent_estatus") === "allow";
+    const hostOf = (url) => {
+        try {
+            const host = new URL(url).hostname;
+            return host.includes("spotify") ? "Spotify" : host.includes("youtube") ? "YouTube" : host.replace(/^www\./, "");
+        } catch (e) {
+            return "";
+        }
+    };
+    const plainClick = (event) => !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button);
+    // Schluessel des Players, der nach dem Neuladen gleich startet (players() liest ihn)
+    let resume = "";
+    const takeResume = () => {
+        try {
+            const key = window.sessionStorage.getItem(RESUME);
+            window.sessionStorage.removeItem(RESUME);
+            return key && agreed() ? key : "";
+        } catch (e) {
+            return "";
+        }
+    };
+
+    /** Beschriftung nach dem Stand der Einwilligung: Wer schon zugestimmt hat, sieht nur "Abspielen". */
+    const readyPlayer = (box) => {
+        const open = box.dataset.consent !== "1" || agreed();
+        box.querySelectorAll("[data-media-ask]").forEach((node) => (node.hidden = open));
+        box.querySelectorAll("[data-media-open]").forEach((node) => (node.hidden = !open));
+        box.querySelectorAll("[data-media-host]").forEach((node) => (node.textContent = hostOf(box.dataset.mediaPlayer)));
+        const button = box.querySelector("[data-media-load]");
+        if (button && open) button.textContent = button.dataset.textPlay;
+    };
+
+    const startPlayer = (box) => {
+        if (!box) return;
+        if (box.dataset.consent === "1" && !agreed()) {
+            if (typeof window.allowCookieConsent !== "function") return;
+            try {
+                window.sessionStorage.setItem(RESUME, box.dataset.key || "");
+            } catch (e) {
+                // ohne Speicher startet der Player nach dem Neuladen nicht von selbst
+            }
+            window.allowCookieConsent();
+            return;
+        }
+        const url = new URL(box.dataset.mediaPlayer, window.location.href);
+        if (url.hostname.includes("youtube")) url.searchParams.set("autoplay", "1");
+        const frame = doc.createElement("iframe");
+        frame.src = url.href;
+        frame.title = box.dataset.title || hostOf(url.href);
+        frame.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        // Der Knopf verschwindet; der Fokus bleibt am Platz, sonst faellt er an den Anfang der Seite (und Escape
+        // erreicht die Plakatwand nicht mehr)
+        const focused = box.contains(doc.activeElement);
+        box.replaceChildren(frame);
+        box.classList.add("is-playing");
+        if (focused) {
+            box.tabIndex = -1;
+            box.focus({ preventScroll: true });
+        }
+    };
+
+    /** Ein neuer Platz aus der Vorlage der Seite (template[data-media-player-template]); null ohne Adresse. */
+    const makePlayer = (url, title, key, list) => {
+        const template = doc.querySelector("template[data-media-player-template]");
+        if (!template || !url) return null;
+        const box = template.content.firstElementChild.cloneNode(true);
+        box.dataset.mediaPlayer = url;
+        box.dataset.title = title;
+        box.dataset.key = key;
+        box.className = "media-player media-player--" + (list ? "list" : "wide");
+        box.querySelector(".media-player__icon").textContent = list ? "queue_music" : "smart_display";
+        box.querySelectorAll("noscript").forEach((node) => node.remove());
+        readyPlayer(box);
+        return box;
+    };
+
+    /* ------------------------------------------------------------------
+     * 9. Filmtipps
+     * ---------------------------------------------------------------- */
+    function initWall(wall) {
+        const template = doc.querySelector("template[data-media-film-panel]");
+        if (!template) return;
+        const posters = [...wall.querySelectorAll("[data-media-film]")];
+        let panel = null;
+        let current = null;
+        let width = wall.clientWidth;
+        posters.forEach((poster) => poster.setAttribute("aria-expanded", "false"));
+
+        // Das Feld fuellt eine ganze Reihe direkt unter der des Plakats: Die Wand bleibt ohne Luecke.
+        const place = () => {
+            if (!panel || !current) return;
+            panel.remove();
+            const top = current.offsetTop;
+            const row = [...wall.children].filter((cell) => Math.abs(cell.offsetTop - top) < 2);
+            row[row.length - 1].after(panel);
+        };
+        const close = () => {
+            if (!panel) return;
+            panel.querySelectorAll("iframe").forEach((frame) => frame.remove());
+            panel.remove();
+            panel = null;
+            current.setAttribute("aria-expanded", "false");
+            current = null;
+        };
+        const open = (poster, play) => {
+            const same = current === poster;
+            close();
+            if (same) return;
+            const data = poster.dataset;
+            panel = template.content.firstElementChild.cloneNode(true);
+            const fill = (name, value) => {
+                const node = panel.querySelector(`[data-fill="${name}"]`);
+                node.textContent = value;
+                node.hidden = !value;
+            };
+            fill("group", data.group);
+            fill("title", poster.querySelector(".media-poster__title").textContent);
+            fill("meta", data.meta);
+            fill("text", data.text);
+            panel.querySelector('a[data-fill="url"]').href = poster.href;
+            const screen = panel.querySelector("[data-media-screen]");
+            const player = makePlayer(data.play, poster.querySelector(".media-poster__title").textContent, data.mediaFilm, false);
+            if (player) screen.append(player);
+            else screen.remove();
+            panel.classList.toggle("has-screen", !!player);
+            panel.querySelector("[data-media-close]").addEventListener("click", () => {
+                const back = current;
+                close();
+                back.focus();
+            });
+            current = poster;
+            poster.setAttribute("aria-expanded", "true");
+            place();
+            panel.querySelector(".media-film__title").focus({ preventScroll: true });
+            panel.scrollIntoView({ block: "nearest", behavior: glide() });
+            if (play && player) startPlayer(player);
+        };
+
+        wall.addEventListener("click", (event) => {
+            const poster = event.target.closest("[data-media-film]");
+            if (!poster || !plainClick(event)) return;
+            event.preventDefault();
+            open(poster);
+        });
+        wall.addEventListener("keydown", (event) => {
+            if (event.key !== "Escape" || !panel) return;
+            const back = current;
+            close();
+            back.focus();
+        });
+        // Andere Breite, andere Reihen: das Feld wandert mit
+        new ResizeObserver(() => {
+            if (wall.clientWidth === width) return;
+            width = wall.clientWidth;
+            place();
+        }).observe(wall);
+        const back = resume && posters.find((poster) => poster.dataset.mediaFilm === resume);
+        if (back) open(back, true);
+    }
+
+    /* ------------------------------------------------------------------
+     * 10. Eigene Videos
+     * ---------------------------------------------------------------- */
+    function initReel(reel) {
+        const frames = [...reel.querySelectorAll("[data-media-frame]")];
+        const stages = [...reel.querySelectorAll("[data-media-stage]")];
+        const show = (key, play) => {
+            const stage = stages.find((item) => item.dataset.mediaStage === key);
+            if (!stage) return;
+            stages.forEach((item) => {
+                if (item === stage) return;
+                item.querySelectorAll("video").forEach((video) => video.pause());
+                item.querySelectorAll("iframe").forEach((frame) => frame.remove());
+                item.hidden = true;
+            });
+            stage.hidden = false;
+            stage.querySelectorAll("video").forEach((video) => (video.preload = "metadata"));
+            frames.forEach((frame) => (frame.dataset.mediaFrame === key ? frame.setAttribute("aria-current", "true") : frame.removeAttribute("aria-current")));
+            stage.querySelector(".media-stage__title").focus({ preventScroll: true });
+            stage.scrollIntoView({ block: "nearest", behavior: glide() });
+            if (play) startPlayer(stage.querySelector("[data-media-player]"));
+        };
+        // Reihenfolge im Streifen: wie geliefert (neueste zuerst) oder nach Ort, Videos ohne Ort zuletzt
+        const strip = reel.querySelector(".media-strip");
+        const items = strip ? [...strip.children] : [];
+        const order = (how) => {
+            const byPlace = (a, b) => !a.dataset.place - !b.dataset.place || a.dataset.place.localeCompare(b.dataset.place, doc.documentElement.lang || undefined, { numeric: true });
+            (how === "place" ? [...items].sort(byPlace) : items).forEach((item) => strip.append(item));
+            reel.querySelectorAll("[data-media-order]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mediaOrder === how)));
+        };
+        reel.addEventListener("click", (event) => {
+            const button = event.target.closest("[data-media-order]");
+            if (button) return order(button.dataset.mediaOrder);
+            const frame = event.target.closest("[data-media-frame]");
+            if (!frame || !plainClick(event)) return;
+            event.preventDefault();
+            show(frame.dataset.mediaFrame);
+        });
+        if (resume) show(resume, true);
+    }
+
+    /* ------------------------------------------------------------------
+     * 11. Musik
+     * ---------------------------------------------------------------- */
+    function initMusic(box) {
+        const deck = box.querySelector("[data-media-deck]");
+        const sleeve = deck.querySelector("[data-media-sleeve]");
+        const screen = deck.querySelector("[data-media-screen]");
+        const fromText = (doc.querySelector("template[data-media-from-text]")?.content.textContent || "%s").trim();
+        const records = [...box.querySelectorAll("[data-media-record]")];
+        const fill = (name, value) => deck.querySelectorAll(`[data-fill="${name}"]`).forEach((node) => (node.textContent = value));
+        const put = (record, play) => {
+            const data = record.dataset;
+            fill("crate", data.crate);
+            fill("big", data.big);
+            fill("sleeve", data.big ? "" : data.name);
+            fill("title", data.title);
+            fill("line", data.line);
+            const from = deck.querySelector('[data-fill="from"]');
+            from.hidden = !data.from;
+            from.textContent = fromText.replace("%s", data.from);
+            deck.querySelector('a[data-fill="url"]').href = record.href;
+            sleeve.style.setProperty("--hue", data.hue);
+            sleeve.style.setProperty("--l", data.light + "%");
+            screen.querySelectorAll("audio, video").forEach((media) => media.pause());
+            const player = makePlayer(data.play, data.title, data.key, data.list === "1");
+            if (player) {
+                screen.replaceChildren(player);
+            } else if (data.file) {
+                const audio = make("audio");
+                audio.controls = true;
+                audio.preload = "none";
+                audio.src = data.file;
+                screen.replaceChildren(audio);
+            } else {
+                screen.replaceChildren();
+            }
+            records.forEach((item) => (item === record ? item.setAttribute("aria-current", "true") : item.removeAttribute("aria-current")));
+            deck.querySelector(".media-deck__title").focus({ preventScroll: true });
+            deck.scrollIntoView({ block: "nearest", behavior: glide() });
+            if (play) startPlayer(screen.querySelector("[data-media-player]"));
+        };
+        box.addEventListener("click", (event) => {
+            const record = event.target.closest("[data-media-record]");
+            if (!record || !plainClick(event)) return;
+            event.preventDefault();
+            put(record);
+        });
+        const back = resume && records.find((record) => record.dataset.key === resume);
+        if (back) put(back, true);
+    }
+
+    /* ------------------------------------------------------------------
      * Start
      * ---------------------------------------------------------------- */
     doc.addEventListener("click", (event) => {
+        const load = event.target.closest("[data-media-load]");
+        if (load) {
+            startPlayer(load.closest("[data-media-player]"));
+            return;
+        }
         const mark = event.target.closest("[data-media-mark]");
         if (mark) {
             const key = mark.closest("[data-media-marks]").dataset.mediaMarks;
@@ -688,5 +958,17 @@
     doc.querySelectorAll("[data-media-shelf]").forEach(initShelf);
     doc.querySelectorAll("[data-media-evening]").forEach(initEvening);
     doc.querySelectorAll("[data-media-catalog]").forEach(initCatalog);
+    // Player, Plakatwand, Leinwand und Plattenteller erst nach allen verzoegerten Skripten: cookie.js der Extensions
+    // kann nach diesem laufen
+    const players = () => {
+        resume = takeResume();
+        doc.querySelectorAll("[data-media-player]").forEach(readyPlayer);
+        doc.querySelectorAll("[data-media-wall]").forEach(initWall);
+        doc.querySelectorAll("[data-media-reel]").forEach(initReel);
+        doc.querySelectorAll("[data-media-music]").forEach(initMusic);
+    };
+    const nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+    if (nav && !nav.domContentLoadedEventStart) doc.addEventListener("DOMContentLoaded", players, { once: true });
+    else players();
     paint();
 })();

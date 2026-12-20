@@ -7,7 +7,7 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Katalog: alle Videos als Liste, neueste zuerst. Suche, Laufzeit, Thema und Sender filtert media.js in der Seite; ohne
+ * Katalog: alle Sendungen als Liste, neueste zuerst. Suche, Laufzeit, Thema und Sender filtert media.js in der Seite; ohne
  * Skript bleibt die Liste, das Thema waehlt dann das Formular. Mit ?gone=1 stehen auch die Videos da, die es nicht mehr
  * gibt. $args: topic (Kurzname, "" = alle).
  */
@@ -15,9 +15,9 @@ defined("ABSPATH") || exit;
 
 $topic   = (string) ($args["topic"] ?? "");
 $gone    = djs_request_text(DJS_MEDIA_GONE_VAR) !== "";
-$videos  = djs_media_videos();
-$lost    = array_values(array_filter(djs_media_vanished(), static fn(array $entry): bool => $entry["kind"] !== "sound"));
-$entries = $gone ? array_values(array_filter(djs_media_all(), static fn(array $entry): bool => $entry["kind"] !== "sound")) : $videos;
+$videos  = djs_media_shows();
+$lost    = array_values(array_filter(djs_media_vanished(), "djs_media_is_show"));
+$entries = $gone ? array_values(array_filter(djs_media_all(), "djs_media_is_show")) : $videos;
 $shown   = count(djs_media_of_topic($videos, $topic));
 $topics  = djs_media_choices($entries, static fn(array $entry): array => [djs_media_pages()->slugs($entry)[0], (string) ($entry["area"]["name"] ?? "") ?: __("Other", "djs-wallstreet-pro")]);
 $sources = djs_media_choices($videos, static fn(array $entry): array => [(string) $entry["source"], (string) $entry["source"]]);
