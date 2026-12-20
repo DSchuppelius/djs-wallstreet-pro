@@ -62,7 +62,7 @@ $deck = $records[djs_media_key($entries[0])]; ?>
                 <h2 class="media-records__title<?php echo $solo ? " screen-reader-text" : ""; ?>" id="<?php echo esc_attr($title_id); ?>"><?php echo esc_html($shelf["name"]); ?></h2>
                 <div class="media-crates">
                     <?php foreach ($shelf["crates"] as $crate) { ?>
-                        <div class="media-crate" style="--hue:<?php echo (int) $crate["hue"]; ?>">
+                        <div class="media-crate" style="--hue:<?php echo (int) $crate["hue"]; ?>;--n:<?php echo count($crate["entries"]); ?>">
                             <div class="media-crate__head">
                                 <h3 class="media-crate__name"><?php echo esc_html($crate["name"]); ?></h3>
                                 <span class="media-crate__count"><?php

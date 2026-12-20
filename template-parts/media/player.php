@@ -8,8 +8,8 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Platz fuer einen Player von aussen (Trailer, Playlist, Video eines eigenen Kanals): Er laedt erst auf Knopfdruck und,
- * wenn DJS-Wallstreet-Pro Extensions es verlangt, erst nach der Einwilligung - sie gilt dann fuer die ganze Website.
- * media.js setzt den Player ein. Ohne Skript fuehrt der Link zur Seite des Eintrags, dort steht er im Text.
+ * wenn DJS-Wallstreet-Pro Extensions es verlangt, erst nach der Einwilligung - sie gilt dann fuer die ganze Website, und
+ * jeder Player steht danach gleich da, ohne Knopf. media.js setzt den Player ein. Ohne Skript fuehrt der Link zur Seite des Eintrags, dort steht er im Text.
  * $args: url (Adresse des Players), title (Titel fuer Screenreader), page (Seite des Eintrags), kind ("wide": 16:9,
  * "list": Playlist), key (Schluessel des Eintrags: Nach dem Neuladen der Einwilligung laedt dieser Player gleich).
  */
