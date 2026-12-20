@@ -1,5 +1,18 @@
 ### Versionhistory
 
+#### Version 3.70.0:
+
+1. Mediathek in fuenf Arten (mit DJS-Wallstreet-Pro Post-Types 1.31.0): Sendungen, Filmtipps, Eigene Videos, Musik und Geraeusche, jede mit eigener Seite unter der Uebersicht. Oben steht eine Leiste der Arten mit Zahl und Art des Inhalts ("21 Tipps", "20 Playlists, 2 Sets"); am Telefon alle fuenf in einer Reihe, Symbol ueber dem Namen. Eine Website mit nur einer Art zeigt keine Leiste und keinen leeren Kopf
+2. Filmtipps als Plakatwand: Gruppen nach Unterthemen, jede beginnt mit einer Trennkarte. Deren Breite rechnet das Theme fuer 8, 6, 4, 3 und 2 Spalten so aus, dass jede Reihe voll ist; die Wand waehlt die Spaltenzahl nach ihrer Breite. Die Schrift jedes Plakats waechst mit ihm, das laengste Wort passt in die Breite. Antippen oeffnet darunter ein Feld ueber die ganze Reihe mit Text und Trailer; Escape oder "Schliessen" fuehren zum Plakat zurueck
+3. Eigene Videos: das gewaehlte auf einer Leinwand, daneben Ort, Thema, Laufzeit und wann es aufgenommen wurde, darunter alle als Filmstreifen mit Standbild. Eigene Dateien laufen gleich, Videos des eigenen Kanals erst nach der Einwilligung. Gibt es mehr als einen Ort: "Neueste zuerst" oder "Nach Ort"
+4. Musik als Plattenteller: oben die aufgelegte Platte mit Huelle, darunter je Thema ein Regal mit Kisten, darin die Playlists als Ruecken ("Vol. 3", Jahr oder Name). Groesste Regale und Kisten zuerst, die letzte Reihe fuellt die Breite. Eigene Mixe spielen gleich, Playlists von Spotify erst auf Knopfdruck. Playlists anderer Websites des Netzwerks nennen ihre Herkunft
+5. Geraeusche: lange Aufnahmen (ab fuenf Minuten) bekommen eine doppelt breite Taste, die Tasten fuellen jede Reihe. Zitate stehen auf einem eigenen Brett "Film und Fernsehen", jedes mit seinem Film, nur zum Anhoeren - auch der Player auf der Seite eines Zitats bietet kein Herunterladen an. Fehlt der Film, sehen das nur Redakteure
+6. Player von YouTube und Spotify laden erst auf Knopfdruck und, wenn DJS-Wallstreet-Pro Extensions nach Fremdinhalten fragt, erst nach der Einwilligung. Danach laedt die Seite neu und der gewaehlte Trailer, die Playlist oder das Video startet gleich. Den Stand der Einwilligung liest das Theme ueber die Extensions, selbst liest es keine Cookies
+7. Plakate, Filmstreifen, Platten und das Brett der Zitate bleiben in jedem Farbschema dunkle Gegenstaende wie das Regal; Leiste und Detailfeld nehmen die Farben des Schemas. Drucken: alles als Liste in zwei Spalten, ohne Player
+8. Sendungen: Regal, Abendprogramm und Katalog zeigen nur noch Sendungen. In der Suche im Header tragen Treffer der anderen Arten deren Symbol
+9. Neue Texte auf Deutsch
+10. Tests: Reihen der Plakatwand bei jeder Spaltenzahl, Gruppen, Schrift der Plakate, Regale, Kisten und Platten, Arten mit und ohne Plugin (tests/media.test.php)
+
 #### Version 3.69.2:
 
 1. Behoben, Drucken: Am Ende kam eine leere Seite, wenn der Inhalt die vorletzte gerade fuellte

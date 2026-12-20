@@ -1,12 +1,14 @@
 /*
- * Mediathek (Inhaltstyp des Post-Types-Plugins): Regal, Abendprogramm, Katalog, Aufnahmen, Seite eines Videos. Markup:
+ * Mediathek (Inhaltstyp des Post-Types-Plugins): Leiste der Arten, Regal, Abendprogramm, Katalog, Aufnahmen und Zitate,
+ * Plakatwand der Filmtipps, Leinwand der eigenen Videos, Plattenteller der Musik, Seite eines Videos. Markup:
  * template-parts/media/ und functions/theme/media.php, Verhalten: assets/js/media.js.
  *
  * Eigene Datei (assets/dist/media.css, npm run build:media): Nur diese Seiten und eine Suche mit solchen Treffern
  * brauchen sie - djs_catalog_stylesheet() bindet sie dort ein. Eigene Ebene nach "utilities", wie guides.css.
  *
  * Farben kommen aus Tokens (tokens.css). Ausnahme sind die neun Farben der Ruecken und Huellen (--media-c, --media-t):
- * Sie stehen fuer Sender und Reihen, nicht fuer das Farbschema, und halten mit ihrer Schrift mindestens 4,5:1.
+ * Sie stehen fuer Sender und Reihen, nicht fuer das Farbschema, und halten mit ihrer Schrift mindestens 4,5:1. Ebenso
+ * dunkel in jedem Schema bleiben Gegenstaende wie das Regal: Plakate, Filmstreifen, Platten, das Brett der Zitate.
  */
 @import "./catalog.css";
 
@@ -932,20 +934,33 @@
         list-style: none;
     }
 
-    /* Am Telefon zwei Tasten nebeneinander: Aufnahmen spielt man nacheinander und zusammen ab */
+    /* Die Tasten fuellen jede Reihe, auch die letzte: Was dort bleibt, teilt sich die Breite (wie die Toolbox).
+       Eine lange Aufnahme zaehlt doppelt. Am Telefon zwei Tasten nebeneinander: Aufnahmen spielt man nacheinander
+       und zusammen ab. */
     .media-pads {
-        grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
-    }
-
-    @media (width >= 48rem) {
-        .media-pads {
-            grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-        }
+        display: flex;
+        flex-wrap: wrap;
     }
 
     .media-pad {
         position: relative;
+        flex: 1 1 9.5rem;
+        min-width: 0;
         margin: 0;
+    }
+
+    .media-pad--long {
+        flex: 2 1 19.75rem;
+    }
+
+    @media (width >= 48rem) {
+        .media-pad {
+            flex-basis: 15rem;
+        }
+
+        .media-pad--long {
+            flex-basis: 30.75rem;
+        }
     }
 
     .media-pad__play {
@@ -1049,6 +1064,935 @@
     .media-pad__page:focus-visible {
         outline: 2px solid currentColor;
         outline-offset: -4px;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Arten: Leiste oben auf jeder Seite                              */
+    /* ---------------------------------------------------------------- */
+    .media-kinds {
+        flex: 1 1 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr));
+        gap: 0.625rem;
+    }
+
+    .media-kind {
+        display: grid;
+        grid-template-columns: 2.75rem minmax(0, 1fr);
+        align-items: center;
+        gap: 0.125rem 0.75rem;
+        min-height: 4.25rem;
+        padding: 0.75rem 1rem;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+        border-radius: var(--radius-panel);
+        background: var(--tool-tab-idle);
+        color: inherit;
+        line-height: 1.25;
+        text-decoration: none;
+        transition: border-color 0.3s ease;
+    }
+
+    .media-kind > .material-icons {
+        grid-row: span 2;
+        justify-self: center;
+        font-size: 1.75rem;
+    }
+
+    .media-kind__name {
+        color: var(--heading-title);
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
+
+    .media-kind__note {
+        font-size: 0.875rem;
+    }
+
+    .media-kind:hover {
+        border-color: var(--color-primary);
+        color: inherit;
+    }
+
+    .media-kind[aria-current] {
+        border-color: var(--color-primary);
+        background: radial-gradient(120% 120% at 15% 0%, color-mix(in oklab, var(--color-primary) 45%, transparent), transparent 72%), var(--tool-tab-open);
+        box-shadow: inset 0 0 0 1px var(--color-primary);
+    }
+
+    .media-kind:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    /* Am Telefon alle fuenf in einer Reihe: Symbol ueber dem Namen, ohne die Zeile darunter */
+    @media (width < 40rem) {
+        .media-kinds {
+            grid-template-columns: repeat(auto-fit, minmax(3.75rem, 1fr));
+            gap: 0.375rem;
+        }
+
+        .media-kind {
+            grid-template-columns: minmax(0, 1fr);
+            justify-items: center;
+            gap: 0.25rem;
+            min-height: 4rem;
+            padding: 0.5rem 0.25rem;
+            text-align: center;
+        }
+
+        .media-kind > .material-icons {
+            grid-row: auto;
+            font-size: 1.5rem;
+        }
+
+        .media-kind__name {
+            font-size: 0.75rem;
+            hyphens: auto;
+            overflow-wrap: anywhere;
+        }
+
+        .media-kind__note {
+            display: none;
+        }
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Player von aussen (player.php)                                  */
+    /* ---------------------------------------------------------------- */
+    .media-player {
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        padding: 1.25rem;
+        border-radius: var(--radius-small);
+        background: #08090b;
+        color: #d2d4da;
+        text-align: center;
+    }
+
+    .media-player--wide {
+        aspect-ratio: 16 / 9;
+    }
+
+    /* Eine Playlist wartet als schmale Leiste; geladen ist sie so hoch, dass ihre Titel zu sehen sind */
+    .media-player--list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1rem;
+        padding: 0.875rem 1.125rem;
+        text-align: start;
+    }
+
+    .media-player--list .media-player__icon {
+        font-size: 1.75rem;
+    }
+
+    .media-player--list .media-player__note {
+        flex: 1 1 14rem;
+        max-width: none;
+    }
+
+    .media-player__icon {
+        font-size: 2.5rem;
+    }
+
+    .media-player__note {
+        max-width: 36ch;
+        margin: 0;
+        font-size: 0.9375rem;
+        line-height: 1.45;
+    }
+
+    .media-player.is-playing {
+        display: block;
+        padding: 0;
+    }
+
+    .media-player--list.is-playing {
+        height: 22rem;
+    }
+
+    .media-player > iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: inherit;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Filmtipps: Plakatwand                                           */
+    /* ---------------------------------------------------------------- */
+    /* Spalten nach der Breite der Wand; die Trennkarten sind so breit, wie djs_media_wall() fuer diese Zahl rechnet */
+    .media-wall-box {
+        container: media-wall / inline-size;
+    }
+
+    .media-wall {
+        --cols: 8;
+        display: grid;
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        gap: 0.875rem;
+    }
+
+    .media-wall__card {
+        grid-column: span var(--s8, 1);
+    }
+
+    @container media-wall (width < 68rem) {
+        .media-wall {
+            --cols: 6;
+        }
+
+        .media-wall__card {
+            grid-column: span var(--s6, 1);
+        }
+    }
+
+    @container media-wall (width < 52rem) {
+        .media-wall {
+            --cols: 4;
+        }
+
+        .media-wall__card {
+            grid-column: span var(--s4, 1);
+        }
+    }
+
+    @container media-wall (width < 36rem) {
+        .media-wall {
+            --cols: 3;
+        }
+
+        .media-wall__card {
+            grid-column: span var(--s3, 1);
+        }
+    }
+
+    @container media-wall (width < 24rem) {
+        .media-wall {
+            --cols: 2;
+        }
+
+        .media-wall__card {
+            grid-column: span var(--s2, 1);
+        }
+    }
+
+    .media-wall__card,
+    .media-poster {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border-radius: 0.5rem;
+        color: #fff;
+    }
+
+    .media-wall__card::before,
+    .media-poster::before {
+        content: "";
+        position: absolute;
+        inset: 0.5rem;
+        border: 1px solid rgb(255 255 255 / 0.28);
+        border-radius: 0.25rem;
+        pointer-events: none;
+    }
+
+    .media-wall__card {
+        gap: 0.5rem;
+        padding: 1.125rem 1rem 1rem;
+        background: radial-gradient(130% 60% at 0% 0%, var(--media-c), transparent 70%), #24262c;
+    }
+
+    .media-wall__card::before {
+        border-style: dashed;
+    }
+
+    /* Zahl und Punkte in der Farbe der Gruppe, aufgehellt fuer den dunklen Grund */
+    .media-wall__count,
+    .media-wall__dots {
+        color: color-mix(in oklab, var(--media-c) 40%, #fff);
+    }
+
+    .media-wall__count {
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .media-wall__name {
+        margin: auto 0;
+        color: #fff;
+        font-size: 1.3125rem;
+        font-weight: 600;
+        line-height: 1.12;
+        hyphens: auto;
+        overflow-wrap: break-word;
+    }
+
+    .media-wall__dots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+    }
+
+    .media-wall__dots > i {
+        width: 6px;
+        height: 6px;
+        border-radius: 2px;
+        background: color-mix(in oklab, currentColor 70%, transparent);
+    }
+
+    /* Die Schrift waechst mit dem Plakat: Das laengste Wort passt in die Breite (--fit: djs_media_poster_fit) */
+    .media-poster {
+        container-type: inline-size;
+        gap: 0.375rem;
+        aspect-ratio: 2 / 3;
+        padding: 1.125rem 1rem 0.875rem;
+        background: radial-gradient(120% 70% at 85% 0%, rgb(255 255 255 / 0.18), transparent 60%), linear-gradient(170deg, var(--media-c), #15161a 135%);
+        box-shadow: 0 12px 22px -12px rgb(0 0 0 / 0.8);
+        text-decoration: none;
+        transition: transform 0.3s ease;
+    }
+
+    .media-poster:hover {
+        color: #fff;
+        transform: translateY(-4px);
+    }
+
+    .media-poster:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .media-poster[aria-expanded="true"] {
+        box-shadow: 0 12px 22px -12px rgb(0 0 0 / 0.8), 0 0 0 3px var(--color-primary);
+    }
+
+    .media-poster__mark,
+    .media-poster__foot {
+        font-size: 0.6875rem;
+        line-height: 1.3;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .media-poster__mark {
+        overflow: hidden;
+        letter-spacing: 0.14em;
+        text-overflow: ellipsis;
+    }
+
+    .media-poster__title {
+        margin: auto 0;
+        font-size: min(var(--max, 1.875rem), calc(100cqi / var(--fit, 8)));
+        font-weight: 700;
+        line-height: 1.08;
+        hyphens: auto;
+        overflow-wrap: normal;
+    }
+
+    .media-poster__title.is-caps {
+        letter-spacing: 0.03em;
+    }
+
+    .media-poster__foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.375rem;
+        min-height: 1.125rem;
+        letter-spacing: 0.08em;
+    }
+
+    .media-poster__foot > span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .media-poster__foot > .material-icons {
+        flex: none;
+        font-size: 1.125rem;
+        opacity: 0.85;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .media-poster,
+        .media-poster:hover {
+            transition: none;
+            transform: none;
+        }
+    }
+
+    /* Text und Trailer: eine ganze Reihe unter der des Plakats (media.js) */
+    .media-film {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem 1.75rem;
+        align-items: center;
+        padding: 1.25rem;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+        border-radius: var(--radius-panel);
+        background: var(--tool-tab-idle);
+    }
+
+    @container media-wall (width >= 40rem) {
+        .media-film.has-screen {
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        }
+    }
+
+    .media-film__body {
+        display: grid;
+        gap: 0.625rem;
+    }
+
+    .media-film__body > * {
+        margin: 0;
+    }
+
+    .media-film__group {
+        color: var(--primary-text);
+        font-size: 0.8125rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .media-film__title {
+        color: var(--heading-title);
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .media-film__title:focus {
+        outline: none;
+    }
+
+    .media-film__meta {
+        font-size: 0.9375rem;
+    }
+
+    .media-film__screen:empty {
+        display: none;
+    }
+
+    .media-film__acts {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.25rem;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Eigene Videos: Leinwand und Filmstreifen                        */
+    /* ---------------------------------------------------------------- */
+    .media-reel {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .media-stage {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+        gap: 1.25rem 1.75rem;
+        align-items: center;
+    }
+
+    .media-stage[hidden] {
+        display: none;
+    }
+
+    /* Ein Stueck Film: Lochreihen oben und unten */
+    .media-stage__screen,
+    .media-strip {
+        --media-holes: repeating-linear-gradient(90deg, rgb(230 231 234 / 0.55) 0 10px, transparent 10px 22px);
+        padding: 1.125rem 0.625rem;
+        border-radius: 0.625rem;
+        background: var(--media-holes) 0.625rem 0.3125rem / calc(100% - 1.25rem) 0.5rem no-repeat, var(--media-holes) 0.625rem calc(100% - 0.3125rem) / calc(100% - 1.25rem) 0.5rem no-repeat, #0d0e11;
+        box-shadow: 0 18px 30px -16px rgb(0 0 0 / 0.8);
+    }
+
+    .media-stage__screen > video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+    }
+
+    .media-stage__body {
+        display: grid;
+        gap: 0.625rem;
+    }
+
+    .media-stage__body > * {
+        margin: 0;
+    }
+
+    .media-stage__kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--primary-text);
+        font-size: 0.875rem;
+    }
+
+    .media-stage__kicker > .material-icons {
+        font-size: 1.125rem;
+    }
+
+    .media-stage__title {
+        color: var(--heading-title);
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .media-stage__title:focus {
+        outline: none;
+    }
+
+    /* Angaben neben dem Video in zwei Spalten: Bezeichnung links, Wert rechts */
+    .media-stage .catalog-facts {
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 0.375rem 1.25rem;
+    }
+
+    .media-stage .catalog-facts > div {
+        display: contents;
+    }
+
+    .media-stage .catalog-facts dt {
+        line-height: 1.5;
+    }
+
+    .media-reel__order {
+        justify-content: flex-end;
+    }
+
+    /* Der Streifen bricht um; die Lochreihen bleiben oben und unten */
+    .media-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
+        gap: 0.625rem;
+        margin: 0;
+        list-style: none;
+    }
+
+    .media-strip > li {
+        margin: 0;
+    }
+
+    .media-frame {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 0.375rem 0.625rem;
+        height: 100%;
+        padding: 0.375rem 0.375rem 0.5rem;
+        border-radius: 0.375rem;
+        background: #1b1c21;
+        color: #e6e7ea;
+        line-height: 1.25;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+    }
+
+    .media-frame:hover {
+        background: #26282e;
+        color: #fff;
+    }
+
+    .media-frame[aria-current] {
+        background: #17304f;
+        box-shadow: 0 0 0 2px var(--color-primary);
+        color: #fff;
+    }
+
+    .media-frame:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    /* Video des eigenen Kanals: laedt erst nach Zustimmung, darum kein Standbild */
+    .media-frame--channel {
+        outline: 1px dashed rgb(255 255 255 / 0.3);
+        outline-offset: -1px;
+    }
+
+    .media-frame__pic {
+        grid-column: 1 / -1;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-radius: 0.25rem;
+        background: #000;
+    }
+
+    .media-frame__pic > video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+    }
+
+    .media-frame__pic > .material-icons {
+        color: #8e97a6;
+        font-size: 2rem;
+    }
+
+    .media-frame__title {
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+
+    .media-frame__length {
+        font-size: 0.8125rem;
+        white-space: nowrap;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Musik: Plattenteller und Kisten                                 */
+    /* ---------------------------------------------------------------- */
+    .media-music {
+        display: grid;
+        gap: 1.75rem;
+    }
+
+    .media-deck {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem 1.75rem;
+        align-items: center;
+        padding: 1.375rem;
+        border-radius: var(--radius-panel);
+        background: linear-gradient(135deg, #2b2d34, #1b1c21);
+        color: #e6e7ea;
+    }
+
+    @media (width >= 48rem) {
+        .media-deck {
+            grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+        }
+    }
+
+    .media-sleeve {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 18rem;
+        aspect-ratio: 1;
+        padding: 1.25rem;
+        overflow: hidden;
+        border-radius: 0.375rem;
+        background: radial-gradient(circle at 72% 64%, rgb(0 0 0 / 0.45) 0 16%, transparent 16.5%), radial-gradient(130% 90% at 0% 0%, rgb(255 255 255 / 0.22), transparent 55%), hsl(var(--hue, 210) 55% var(--l, 24%));
+        box-shadow: 0 24px 40px -18px #000, inset 0 0 0 1px rgb(255 255 255 / 0.12);
+        color: #fff;
+    }
+
+    /* Rillen der Platte, die durch die Huelle scheinen */
+    .media-sleeve::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-radial-gradient(circle at 72% 64%, rgb(255 255 255 / 0.1) 0 1px, transparent 1px 7px);
+    }
+
+    .media-sleeve > span {
+        position: relative;
+    }
+
+    .media-sleeve__series {
+        font-size: 0.8125rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+
+    .media-sleeve__big {
+        margin-top: auto;
+        font-size: 4rem;
+        font-weight: 700;
+        line-height: 0.9;
+    }
+
+    .media-sleeve__big:empty {
+        display: none;
+    }
+
+    .media-sleeve__name {
+        font-size: 1.375rem;
+        font-weight: 700;
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+    }
+
+    .media-sleeve__big:empty + .media-sleeve__name {
+        margin-top: auto;
+    }
+
+    .media-deck__body {
+        display: grid;
+        gap: 0.75rem;
+        min-width: 0;
+    }
+
+    .media-deck__body > * {
+        margin: 0;
+    }
+
+    .media-deck__label {
+        color: #a3d1ff;
+        font-size: 0.8125rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .media-deck__title {
+        color: #fff;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .media-deck__title:focus {
+        outline: none;
+    }
+
+    .media-deck__line {
+        color: #d2d4da;
+    }
+
+    .media-deck__from {
+        color: #c4c7cf;
+        font-size: 0.875rem;
+    }
+
+    .media-deck .media-link {
+        color: #a3d1ff;
+    }
+
+    .media-deck__screen:empty {
+        display: none;
+    }
+
+    .media-deck__screen > audio {
+        width: 100%;
+    }
+
+    .media-records__title {
+        margin: 0 0 0.875rem;
+        color: var(--heading-title);
+        font-size: 1.4375rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    /* Kisten nebeneinander; die letzte Reihe fuellt die Breite */
+    .media-crates {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.125rem;
+    }
+
+    .media-crate {
+        flex: 1 1 20rem;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        overflow: hidden;
+        border-radius: 0.875rem;
+        background: #2b2d34;
+        color: #e6e7ea;
+    }
+
+    .media-crate__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.625rem;
+        padding: 0.875rem 1rem 0.625rem;
+    }
+
+    .media-crate__name {
+        margin: 0;
+        color: #fff;
+        font-size: 1.1875rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .media-crate__count {
+        color: #c4c7cf;
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+
+    .media-crate__row {
+        display: flex;
+        align-items: flex-end;
+        height: 8.75rem;
+        margin: 0;
+        padding: 0 1rem;
+        overflow: auto hidden;
+        list-style: none;
+        scrollbar-width: thin;
+        scrollbar-color: #8e97a6 transparent;
+        overscroll-behavior-x: contain;
+    }
+
+    .media-crate__row > li {
+        flex: none;
+        margin: 0 -4px 0 0;
+    }
+
+    .media-record {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.875rem;
+        height: calc(6.5rem + var(--j, 0px));
+        /* unten der Teil, den die Front der Kiste verdeckt */
+        padding: 0.5rem 0 1.125rem;
+        border-radius: 3px 3px 0 0;
+        background: linear-gradient(90deg, rgb(255 255 255 / 0.2), transparent 40%, rgb(0 0 0 / 0.3)), hsl(var(--hue, 210) 55% var(--l, 24%));
+        box-shadow: -3px 0 6px rgb(0 0 0 / 0.35);
+        color: #fff;
+        text-decoration: none;
+        transition: transform 0.3s ease;
+    }
+
+    .media-record > span {
+        max-height: 100%;
+        overflow: hidden;
+        font-size: 0.75rem;
+        font-weight: 700;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        transform: rotate(180deg);
+        writing-mode: vertical-rl;
+    }
+
+    .media-record:hover {
+        color: #fff;
+        transform: translateY(-6px);
+    }
+
+    .media-record[aria-current] {
+        z-index: 2;
+        height: 8rem;
+        box-shadow: -3px 0 6px rgb(0 0 0 / 0.35), 0 0 0 2px var(--color-primary);
+    }
+
+    .media-record:focus-visible {
+        z-index: 3;
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .media-record,
+        .media-record:hover {
+            transition: none;
+            transform: none;
+        }
+    }
+
+    .media-crate__foot {
+        position: relative;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        height: 2.875rem;
+        margin-top: -0.625rem;
+        padding: 0 1rem;
+        border-top: 1px solid rgb(255 255 255 / 0.12);
+        background: linear-gradient(#3a3c44, #26282e);
+        color: #d2d4da;
+        font-size: 0.875rem;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Geraeusche: lange Aufnahmen, Zitate aus Film und Fernsehen      */
+    /* ---------------------------------------------------------------- */
+    .media-sounds__count {
+        margin-inline-start: 0.375rem;
+        font-size: 0.9375rem;
+        font-weight: 400;
+    }
+
+    .media-quotes {
+        margin-top: 0.5rem;
+        padding: 1.375rem;
+        border-radius: var(--radius-panel);
+        background: linear-gradient(160deg, #1b1c21, #101114);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+        color: #e6e7ea;
+    }
+
+    .media-quotes__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem 1.125rem;
+        margin-bottom: 0.875rem;
+    }
+
+    .media-quotes .media-sounds__title {
+        margin: 0;
+        color: #fff;
+    }
+
+    .media-quotes__note {
+        margin: 0;
+        color: #c4c7cf;
+        font-size: 0.875rem;
+    }
+
+    .media-pad--quote .media-pad__play {
+        min-height: 6.5rem;
+        border-color: rgb(255 255 255 / 0.08);
+        background: linear-gradient(#2c2d33, #222328);
+        color: #fff;
+    }
+
+    .media-pad--quote .media-pad__play[aria-pressed="true"] {
+        border-color: var(--color-primary);
+        background: radial-gradient(90% 90% at 50% 40%, color-mix(in oklab, var(--color-primary) 45%, transparent), transparent 75%), #26272d;
+    }
+
+    .media-pad--quote .media-wave {
+        height: 1.75rem;
+    }
+
+    .media-pad--quote .media-pad__name {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+    }
+
+    .media-pad__source {
+        grid-column: 1;
+        font-size: 0.8125rem;
+    }
+
+    .media-pad__source.is-missing {
+        color: #f0a04b;
+    }
+
+    .media-pad--quote .media-pad__page {
+        color: #a3d1ff;
     }
 
     /* ---------------------------------------------------------------- */
@@ -1199,6 +2143,80 @@
             background: none;
         }
 
+        /* Plakate, Platten und Filmstreifen werden zu Listen in zwei Spalten */
+        .media-wall,
+        .media-crate__row,
+        .media-strip {
+            display: block;
+            height: auto;
+            padding: 0;
+            overflow: visible;
+            columns: 2;
+            column-gap: 2rem;
+            background: none;
+            box-shadow: none;
+        }
+
+        .media-wall > *,
+        .media-crate__row > li,
+        .media-strip > li {
+            break-inside: avoid;
+            margin: 0 0 0.2rem;
+        }
+
+        .media-wall__card,
+        .media-poster,
+        .media-record,
+        .media-frame,
+        .media-crate,
+        .media-crate__foot,
+        .media-deck,
+        .media-quotes,
+        .media-pad--quote .media-pad__play {
+            display: block;
+            width: auto;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            aspect-ratio: auto;
+            background: none;
+            box-shadow: none;
+            color: inherit;
+            transform: none;
+        }
+
+        .media-wall__card {
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        .media-wall__card::before,
+        .media-poster::before,
+        .media-sleeve::before {
+            display: none;
+        }
+
+        .media-poster__title,
+        .media-wall__name,
+        .media-record > span {
+            font-size: 1rem;
+            transform: none;
+            writing-mode: horizontal-tb;
+        }
+
+        .media-poster__mark,
+        .media-poster__foot,
+        .media-wall__dots {
+            display: none;
+        }
+
+        .media-kinds,
+        .media-player,
+        .media-film,
+        .media-sleeve,
+        .media-deck__screen,
+        .media-stage__screen,
+        .media-frame__pic,
         .media-catalog__filter,
         .media-catalog__bar > [data-script-only],
         .media-find,
@@ -1221,7 +2239,7 @@
     text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
 }
 
-.a_underlined a:is(.media-spine, .media-gap, .media-pad__page),
+.a_underlined a:is(.media-spine, .media-gap, .media-pad__page, .media-kind, .media-poster, .media-frame, .media-record),
 .a_underlined .media-fronts a {
     text-decoration-line: none;
 }

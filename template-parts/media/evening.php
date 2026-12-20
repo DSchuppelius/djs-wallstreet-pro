@@ -15,7 +15,7 @@ defined("ABSPATH") || exit;
 
 $topic  = (string) ($args["topic"] ?? "");
 $skip   = djs_media_evening_skip();
-$topics = array_filter(djs_media_by_topic(djs_media_videos()), static fn(array $group): bool => !in_array($group["slug"], $skip, true));
+$topics = array_filter(djs_media_by_topic(djs_media_shows()), static fn(array $group): bool => !in_array($group["slug"], $skip, true));
 // Auf einer Seite, die nur ihre eigenen Eintraege zeigt, kann die Liste fuer die Suche auch fremde enthalten
 $own    = djs_media_scope() === "own";
 $spans  = [60 => __("1 hour", "djs-wallstreet-pro"), 90 => __("1½ hours", "djs-wallstreet-pro"), 120 => __("2 hours", "djs-wallstreet-pro"), 180 => __("3 hours", "djs-wallstreet-pro")];

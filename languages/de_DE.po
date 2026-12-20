@@ -4354,3 +4354,179 @@ msgstr "Name dieses Menüpunkts"
 #, php-format
 msgid "Empty: %s"
 msgstr "Leer: %s"
+
+#: functions/theme/media.php:97
+msgid "Shows"
+msgstr "Sendungen"
+
+#. translators: %s: number of playlists
+#: functions/theme/media.php:191
+#, php-format
+msgid "%s playlist"
+msgid_plural "%s playlists"
+msgstr[0] "%s Playlist"
+msgstr[1] "%s Playlists"
+
+#. translators: %s: number of DJ sets and mixes
+#: functions/theme/media.php:194
+#, php-format
+msgid "%s set"
+msgid_plural "%s sets"
+msgstr[0] "%s Set"
+msgstr[1] "%s Sets"
+
+#. translators: %s: number of recordings
+#: functions/theme/media.php:202
+#, php-format
+msgid "%s recording"
+msgid_plural "%s recordings"
+msgstr[0] "%s Aufnahme"
+msgstr[1] "%s Aufnahmen"
+
+#. translators: %s: number of quotes from films and series
+#: functions/theme/media.php:205
+#, php-format
+msgid "%s quote"
+msgid_plural "%s quotes"
+msgstr[0] "%s Zitat"
+msgstr[1] "%s Zitate"
+
+#. translators: %s: number of film tips
+#: functions/theme/media.php:210
+#, php-format
+msgid "%s tip"
+msgid_plural "%s tips"
+msgstr[0] "%s Tipp"
+msgstr[1] "%s Tipps"
+
+#: functions/theme/media.php:484
+msgid "Allow external content"
+msgstr "Externe Inhalte erlauben"
+
+#. translators: %s: name of a music service, e.g. "Spotify"
+#: functions/theme/media.php:643
+#, php-format
+msgid "Playlist at %s"
+msgstr "Playlist bei %s"
+
+#: functions/theme/media.php:644
+msgid "Own mix"
+msgstr "Eigener Mix"
+
+#. translators: %s: name of a provider, e.g. "YouTube"
+#: functions/theme/media.php:646
+#, php-format
+msgid "Set at %s"
+msgstr "Set bei %s"
+
+#. translators: %s: name of a series of playlists
+#: functions/theme/media.php:659
+#, php-format
+msgid "Series “%s”"
+msgstr "Reihe „%s“"
+
+#. translators: 1: position of a playlist in its series, 2: number of playlists in the series
+#: functions/theme/media.php:661
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%1$s von %2$s"
+
+#. translators: %s: year in which a film was recommended
+#: template-parts/media/films.php:34
+#, php-format
+msgid "Tip %s"
+msgstr "Tipp %s"
+
+#: template-parts/media/films.php:60
+msgid "To the page of the film"
+msgstr "Zur Seite des Films"
+
+#: template-parts/media/kinds.php:21
+msgid "Kinds of media"
+msgstr "Arten der Mediathek"
+
+#: template-parts/media/music.php:41
+msgid "On the turntable"
+msgstr "Aufgelegt"
+
+#. translators: %s: domain of another website, e.g. "my-velo.net"
+#: template-parts/media/music.php:46
+#, php-format
+msgid "From %s"
+msgstr "Von %s"
+
+#: template-parts/media/music.php:54
+msgid "To the page of the playlist"
+msgstr "Zur Seite der Playlist"
+
+#. translators: %s: number of playlists or sets in a crate
+#: template-parts/media/music.php:70
+#, php-format
+msgid "%s record"
+msgid_plural "%s records"
+msgstr[0] "%s Platte"
+msgstr[1] "%s Platten"
+
+#: template-parts/media/own.php:30
+msgid "By place"
+msgstr "Nach Ort"
+
+#: template-parts/media/own.php:33
+msgid "All own videos"
+msgstr "Alle eigenen Videos"
+
+#: template-parts/media/pad.php:31
+msgid "Film missing"
+msgstr "Film fehlt"
+
+#. translators: %s: name of a provider, e.g. "YouTube" or "Spotify"
+#: template-parts/media/player.php:31
+#, php-format
+msgid "This comes from %s and only loads once you agree."
+msgstr "Das kommt von %s und lädt erst, wenn du zustimmst."
+
+#. translators: %s: name of a provider, e.g. "YouTube" or "Spotify"
+#: template-parts/media/player.php:33
+#, php-format
+msgid "This comes from %s and loads when you start it."
+msgstr "Das kommt von %s und lädt erst, wenn du es startest."
+
+#: template-parts/media/player.php:35
+msgid "Play"
+msgstr "Abspielen"
+
+#. translators: %s: name of a provider, e.g. "YouTube"
+#: template-parts/media/player.php:38
+#, php-format
+msgid "Play on the page of the entry (%s)"
+msgstr "Auf der Seite des Eintrags abspielen (%s)"
+
+#: template-parts/media/sounds.php:40
+msgid "Film and television"
+msgstr "Film und Fernsehen"
+
+#: template-parts/media/sounds.php:43
+msgid "Only to listen. The rights belong to the films and broadcasters."
+msgstr "Nur zum Anhören. Die Rechte liegen bei den Filmen und Sendern."
+
+#: template-parts/media/stage.php:25
+msgid "Recorded"
+msgstr "Aufgenommen"
+
+#: template-parts/media/stage.php:26
+msgid "Place"
+msgstr "Ort"
+
+#: template-parts/media/stage.php:41
+msgid "Filmed myself"
+msgstr "Selbst gedreht"
+
+#. translators: %s: name of a provider, e.g. "YouTube"
+#: template-parts/media/stage.php:43
+#, php-format
+msgid "My channel at %s"
+msgstr "Mein Kanal bei %s"
+
+#: template-parts/media/stage.php:49
+msgid "To the page of the video"
+msgstr "Zur Seite des Videos"

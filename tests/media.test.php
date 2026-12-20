@@ -15,6 +15,9 @@
  *   - Katalog: Saeulen decken jede Laufzeit genau einmal ab, media.js liest dieselben Grenzen
  *   - Aufnahmen: eigene Seite, Wellenform
  *   - dieselben Kurzbuchstaben in djs_media_suggestion() und media.js
+ *   - Arten: ohne und mit dem Plugin, das sie kennt
+ *   - Filmtipps: jede Reihe der Plakatwand voll, Gruppen, Schrift der Plakate
+ *   - Musik: Regale, Kisten, Namen und Zeilen der Platten
  */
 
 PHP_SAPI === "cli" || exit;
@@ -80,6 +83,9 @@ function get_option(string $key) {
 }
 function get_current_blog_id(): int {
     return 1;
+}
+function wp_date(string $format, int $time): string {
+    return gmdate($format, $time);
 }
 function is_post_type_archive(string $type): bool {
     return $type === MEDIA_POST_TYPE;
@@ -251,7 +257,8 @@ check("Schlagwoerter", djs_media_keywords($entry(1)), ["Erde", "Terra X", "Klima
 // media.js liest die Kurzbuchstaben als item.<x>: Was es liest, muss geliefert werden
 $js = (string) file_get_contents(dirname(__DIR__) . "/assets/js/media.js");
 preg_match_all("~\bitem\.([a-z])\b~", $js, $read);
-check("Kurzbuchstaben: media.js liest nur, was es gibt", array_values(array_diff(array_unique($read[1]), array_keys($hint), ["y"])), []);
+// y (Aufnahme) und x (Art ausserhalb der Sendungen) fehlen bei Sendungen
+check("Kurzbuchstaben: media.js liest nur, was es gibt", array_values(array_diff(array_unique($read[1]), array_keys($hint), ["y", "x"])), []);
 
 /* ---------- Aufnahmen ---------- */
 
@@ -263,8 +270,108 @@ check("Wellenform: ohne Werte gleich hohe Striche", substr_count(djs_media_wave_
 
 check("Verzeichnisse: zur Mediathek", [array_keys(djs_catalogs()), djs_catalog_of("wallstreet_media") === djs_media_pages(), djs_catalog_overview() === djs_media_pages()], [["media"], true, true]);
 
-// Farben: so viele im Stylesheet, wie das Theme vergibt
+/* ---------- Arten ---------- */
+
+check("Arten: mit einem Plugin ohne Arten nur Sendungen und Aufnahmen", [djs_media_has_sections(), djs_media_kind_of($entry(1)), djs_media_kind_of($entry(2, ["kind" => "sound"])), array_keys(djs_media_kind_names())], [false, "shows", "sounds", ["shows", "sounds"]]);
+check("Vorschlag: Art nur ausserhalb der Sendungen", [array_key_exists("x", djs_media_suggestion($entry(1))), djs_media_suggestion($entry(2, ["kind" => "sound"]))["x"] ?? null], [false, "sounds"]);
+
+/* ---------- Filmtipps ---------- */
+
+// Legt die Karten und Plakate der Reihe nach in eine Wand mit $cols Spalten: Jede Karte passt in ihre Reihe, die letzte endet am Rand
+$fits = static function (array $sizes, ?array $spans, int $cols): bool {
+    if ($spans === null || count($spans) !== count($sizes)) {
+        return false;
+    }
+    $at = 0;
+    foreach ($sizes as $i => $size) {
+        if ($spans[$i] < 1 || $at + $spans[$i] > $cols) {
+            return false;
+        }
+        $at = ($at + $spans[$i] + $size) % $cols;
+    }
+    return $at === 0;
+};
+$broken = [];
+foreach ([[9, 6, 5, 3, 2], [7, 5, 4, 3], [1], [8], [23, 30, 8, 6, 4], [2, 2, 2, 2, 2, 2, 2], [41], [9, 8, 8, 8, 5, 4]] as $sizes) {
+    foreach (DJS_MEDIA_WALL_COLUMNS as $cols) {
+        if (!$fits($sizes, djs_media_wall_spans($sizes, $cols), $cols)) {
+            $broken[] = implode("/", $sizes) . " bei $cols";
+        }
+    }
+}
+check("Wand: jede Reihe voll, bei jeder Spaltenzahl", $broken, []);
+check("Wand: Karten wachsen so wenig wie moeglich, lieber zwei ein wenig als eine viel", [djs_media_wall_spans([7], 8), djs_media_wall_spans([8], 8), djs_media_wall_spans([3, 3], 4), djs_media_wall_spans([2, 2], 4), djs_media_wall_spans([], 8)], [[1], [8], [1, 1], [2, 2], []]);
+
+$film = static fn(int $id, string $sub, array $extra = []): array => $entry($id, $extra + [
+    "section" => "films", "area" => ["slug" => "filme", "name" => "Filme", "icon" => ""], "sub" => $sub === "" ? null : ["slug" => sanitize_title($sub), "name" => $sub, "icon" => ""],
+]);
+$wall = djs_media_wall([$film(1, "Krimi"), $film(2, "Doku"), $film(3, "Doku"), $film(4, ""), $film(5, "Doku")]);
+check("Wand: unter einem Thema trennen die Unterthemen, die groesste Gruppe zuerst", array_map(static fn(array $group): array => [$group["name"], count($group["entries"]), $group["ink"]], $wall), [["Doku", 3, 0], ["Krimi", 1, 1], ["Filme", 1, 2]]);
+check("Wand: Breiten fuer jede Spaltenzahl", array_keys($wall[0]["spans"]), DJS_MEDIA_WALL_COLUMNS);
+check("Wand: mehrere Themen trennen selbst, ohne Thema zuletzt", array_column(djs_media_wall([$entry(6, ["area" => null]), $entry(7, ["area" => null]), $film(1, "Krimi")]), "name"), ["Filme", "Other"]);
+check("Wand: Farben nur dunkle", max(array_column(djs_media_wall(array_map(static fn(int $n): array => $film($n, "Reihe $n"), range(1, 20))), "ink")) < DJS_MEDIA_DARK_INKS, true);
+check("Plakat: das laengste Wort bestimmt die Schrift, Grossbuchstaben sind breiter, lange Woerter werden getrennt", [djs_media_poster_fit("Moon"), djs_media_poster_fit("MOON"), djs_media_poster_fit("Die Entdeckung der Unendlichkeit")], ["2.48", "3.20", "6.20"]);
+check("Jahr", [djs_media_year($entry(1)), djs_media_year($entry(1, ["date" => gmmktime(12, 0, 0, 6, 1, 2019)]))], ["", "2019"]);
+
+/* ---------- Musik ---------- */
+
+check("Platte: Nummer, Jahr oder Titel ohne die Kiste", [
+    djs_media_sleeve_name("Beats 4 Critical Mass Vol.12", "Beats 4 Critical Mass"),
+    djs_media_sleeve_name("Radtour Volume 3", "Touren"),
+    djs_media_sleeve_name("Meine Tourenplaylist 2019", "Meine Tourenplaylist"),
+    djs_media_sleeve_name("Lounge 4 Biking – Sommer", "Lounge 4 Biking"),
+    djs_media_sleeve_name("Abends", "Abends"),
+], [["12", true, "Vol. 12"], ["3", true, "Vol. 3"], ["2019", true, "2019"], ["Sommer", false, "Sommer"], ["Abends", false, "Abends"]]);
+
+$record = static fn(int $id, string $area, string $sub, string $title, int $year, array $extra = []): array => $entry($id, $extra + [
+    "section" => "music", "kind" => "stream", "sender" => "Spotify", "source" => "Spotify", "title" => $title, "date" => gmmktime(12, 0, 0, 6, 1, $year),
+    "area" => ["slug" => sanitize_title($area), "name" => $area, "icon" => ""], "sub" => $sub === "" ? null : ["slug" => sanitize_title($sub), "name" => $sub, "icon" => ""],
+]);
+$shelves = djs_media_crates([
+    $record(1, "Mixe", "", "Mix 1", 2024, ["kind" => "sound", "file" => "https://eigene.example/mix-1.mp3", "sender" => "", "source" => ""]),
+    $record(2, "Mit dem Rad", "Touren", "Radtour Vol. 10", 2022),
+    $record(3, "Mit dem Rad", "Touren", "Radtour Vol. 2", 2019),
+    $record(4, "Mit dem Rad", "Intervalle", "Intervalle 2023", 2023),
+    $record(5, "Mit dem Rad", "Touren", "Radtour Vol. 1", 2018),
+]);
+check("Kisten: groesstes Regal und groesste Kiste zuerst, Platten in natuerlicher Folge, Jahre und Dienst", array_map(static fn(array $shelf): array => [$shelf["name"], count($shelf["entries"]), array_map(static fn(array $crate): array => [$crate["name"], array_column($crate["entries"], "title"), $crate["years"], $crate["service"]], $shelf["crates"])], $shelves), [
+    ["Mit dem Rad", 4, [["Touren", ["Radtour Vol. 1", "Radtour Vol. 2", "Radtour Vol. 10"], "2018–2022", "Spotify"], ["Intervalle", ["Intervalle 2023"], "2023", "Spotify"]]],
+    ["Mixe", 1, [["Mixe", ["Mix 1"], "2024", ""]]],
+]);
+$touren = $shelves[0]["crates"][0];
+$vol2   = djs_media_record($touren["entries"][1], $touren, 2);
+check("Platte: Zeile, Huelle, Ruecken einer Playlist", [$vol2["line"], $vol2["big"], $vol2["spine"], $vol2["list"], $vol2["file"], $vol2["from"]], ["Playlist at Spotify · Series “Touren” · 2 of 3 · 44 min", "2", "Vol. 2", true, "", ""]);
+$mixe = $shelves[1]["crates"][0];
+$mix  = djs_media_record($mixe["entries"][0], $mixe, 1);
+check("Platte: ein eigener Mix spielt die Datei", [$mix["line"], $mix["name"], $mix["list"], $mix["file"]], ["Own mix · Series “Mixe” · 1 of 1 · 44 min", "Mix 1", false, "https://eigene.example/mix-1.mp3"]);
+check("Platte: aus dem Netzwerk mit Herkunft", djs_media_record($record(9, "Mit dem Rad", "Touren", "Vol. 9", 2020, ["blog_id" => 2, "url" => "https://my-velo.example/mediathek/vol-9/"]), $touren, 4)["from"], "my-velo.example");
+$looks = array_map(static fn(int $n): array => djs_media_record($touren["entries"][0], $touren, $n), range(1, 60));
+check("Platte: dunkel genug fuer weisse Schrift, Ruecken ungleich hoch", [min(array_column($looks, "light")) >= 18, max(array_column($looks, "light")) <= 29, min(array_column($looks, "lift")) >= 0, max(array_column($looks, "lift")) < 14, count(array_unique(array_column($looks, "lift"))) === 14, count(array_unique(array_column($looks, "light"))) === 12], [true, true, true, true, true, true]);
+
+/* ---------- Arten mit dem Plugin ---------- */
+
+// Erst jetzt: Bis hierher gilt ein Plugin ohne Arten (bedingte Deklaration, PHP zieht sie nicht vor)
+if (!function_exists("djs_media_sections")) {
+    function djs_media_sections(): array {
+        return ["shows" => ["label" => "Shows", "icon" => "live_tv"], "films" => ["label" => "Film tips", "icon" => "local_movies"], "own" => ["label" => "Own videos", "icon" => "videocam"], "music" => ["label" => "Music", "icon" => "album"], "sounds" => ["label" => "Sounds", "icon" => "graphic_eq"]];
+    }
+    function djs_media_in_section(string $section, string $scope = ""): array {
+        return [];
+    }
+    function djs_media_entry_section(array $entry): string {
+        return (string) ($entry["section"] ?? (($entry["kind"] ?? "") === "sound" ? "sounds" : "shows"));
+    }
+}
+check("Arten: mit dem Plugin die des Eintrags", [djs_media_has_sections(), djs_media_kind_of($film(1, "Krimi")), djs_media_kind_of($entry(1)), array_keys(djs_media_kind_names())], [true, "films", "shows", ["shows", "films", "own", "music", "sounds"]]);
+$all = [$entry(1), $film(2, "Krimi"), $record(3, "Mit dem Rad", "Touren", "Vol. 3", 2020)];
+check("Arten: Sendungen ohne die anderen Arten", array_column(djs_media_shows(), "id"), [1]);
+check("Arten: Vorschlag mit Art und deren Symbol", array_intersect_key(djs_media_suggestion($film(2, "Krimi")), ["x" => 1, "i" => 1]), ["i" => "local_movies", "x" => "films"]);
+
+// Spalten der Wand: je Zahl eine Regel im Stylesheet
 $css = (string) file_get_contents(dirname(__DIR__) . "/src/css/media.css");
+check("Wand: je Spaltenzahl Raster und Kartenbreite im Stylesheet", array_values(array_filter(DJS_MEDIA_WALL_COLUMNS, static fn(int $cols): bool => !str_contains($css, "--cols: $cols;") || !str_contains($css, "span var(--s$cols, 1)"))), []);
+
+// Farben: so viele im Stylesheet, wie das Theme vergibt
 check("Farben: je Nummer eine Klasse im Stylesheet", array_values(array_filter(range(0, DJS_MEDIA_INKS - 1), static fn(int $n): bool => !preg_match("~\.media-ink-$n\b~", $css))), []);
 
 echo "media: $passed bestanden, $failed fehlgeschlagen\n";
