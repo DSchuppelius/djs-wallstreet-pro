@@ -382,6 +382,10 @@ check("Arten: Vorschlag mit Art und deren Symbol", array_intersect_key(djs_media
 $css = (string) file_get_contents(dirname(__DIR__) . "/src/css/media.css");
 check("Wand: je Spaltenzahl Raster und Kartenbreite im Stylesheet", array_values(array_filter(DJS_MEDIA_WALL_COLUMNS, static fn(int $cols): bool => !str_contains($css, "--cols: $cols;") || !str_contains($css, "span var(--s$cols, 1)"))), []);
 
+// Plakate: Der Browser trennt erst ab der Laenge, fuer die das Theme die Schrift kleiner rechnet
+$poster = preg_match('~\n    \.media-poster__title \{([^}]*)\}~', $css, $m) ? $m[1] : "";
+check("Plakat: getrennt wird erst ab DJS_MEDIA_POSTER_SPLIT Zeichen, wie in der Schriftberechnung", [str_contains($poster, "hyphenate-limit-chars: " . DJS_MEDIA_POSTER_SPLIT . " "), djs_media_poster_fit(str_repeat("a", DJS_MEDIA_POSTER_SPLIT - 1)) === number_format((DJS_MEDIA_POSTER_SPLIT - 1) * 0.62, 2, ".", "")], [true, true]);
+
 // Farben: so viele im Stylesheet, wie das Theme vergibt
 check("Farben: je Nummer eine Klasse im Stylesheet", array_values(array_filter(range(0, DJS_MEDIA_INKS - 1), static fn(int $n): bool => !preg_match("~\.media-ink-$n\b~", $css))), []);
 

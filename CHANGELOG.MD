@@ -6,7 +6,8 @@
 2. Player von YouTube und Spotify: Wer externen Inhalten zugestimmt hat, bekommt sie gleich, ohne den Knopf "Abspielen" - auf der Seite und sobald eine Platte, ein Filmtipp oder ein Video gewaehlt ist. Spielen laesst sie erst ihr eigener Knopf; der Player, an dem zugestimmt wurde, spielt nach dem Neuladen wie bisher gleich. Ohne Einwilligung bleibt alles beim Knopfdruck
 3. Behoben, Eigene Videos: Ein Video des eigenen Kanals, das schon lief, stand nach dem Wechsel auf ein anderes und zurueck als leere schwarze Flaeche da. Jetzt kommt sein Platz mit Knopf zurueck, nach der Einwilligung gleich der Player
 4. Behoben, Musik: Platten, die nicht zur Reihe ihrer Kiste gehoeren, behalten ihren Titel auf dem Ruecken. "Lounge 4 Biking Special Vol.1" hiess dort wie "Vol. 1", "Neelix - Mayday 2018" nur "2018"; jetzt "Special 1" und der ganze Titel. Eine Nummer wird nur noch zum Namen, wenn der Titel ohne sie der Name der Kiste oder der einer anderen Platte darin ist
-5. Tests: Kisten brechen um statt zu scrollen, Namen der Platten in und ausserhalb einer Reihe (tests/media.test.php)
+5. Plakate, Gruppenkarten und Tasten: Der Browser trennt nur noch lange Woerter, nicht jedes, mit dem er eine Zeile fuellen koennte ("AF-TER", "Ben-jamin", "AL-WAYS"). Auf Plakaten ab 12 Zeichen, genau ab da rechnet das Theme die Schrift kleiner (DJS_MEDIA_POSTER_SPLIT). Chrome, Edge und Firefox; Safari trennt wie bisher
+6. Tests: Kisten brechen um statt zu scrollen, Namen der Platten in und ausserhalb einer Reihe, Trenngrenze der Plakate wie in der Schriftberechnung (tests/media.test.php)
 
 #### Version 3.70.0:
 

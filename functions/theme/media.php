@@ -36,6 +36,8 @@ const DJS_MEDIA_INKS = 9;
 const DJS_MEDIA_DARK_INKS = 7;
 /** Spalten der Plakatwand je Breite (media.css): Fuer jede rechnet djs_media_wall() die Breite der Trennkarten. */
 const DJS_MEDIA_WALL_COLUMNS = [8, 6, 4, 3, 2];
+/** Ab so vielen Zeichen wird ein Wort auf einem Plakat getrennt; kuerzere passen in eine Zeile (media.css: hyphenate-limit-chars). */
+const DJS_MEDIA_POSTER_SPLIT = 12;
 /** Ab so vielen Sekunden ist eine Aufnahme lang: doppelt breite Taste. */
 const DJS_MEDIA_LONG_SOUND = 300;
 /** Grenzen der Laufzeiten im Katalog, in Minuten; die letzte Saeule ist nach oben offen. */
@@ -559,7 +561,7 @@ function djs_media_poster_fit(string $title): string {
     $words = preg_split('~[\s-]+~u', trim($title)) ?: [$title];
     $long  = max(4, ...array_map("mb_strlen", $words));
     $upper = preg_match('~\p{Ll}~u', $title) !== 1;
-    return number_format(($long > 11 ? ceil($long * 0.62) + 1 : $long) * ($upper ? 0.8 : 0.62), 2, ".", "");
+    return number_format(($long >= DJS_MEDIA_POSTER_SPLIT ? ceil($long * 0.62) + 1 : $long) * ($upper ? 0.8 : 0.62), 2, ".", "");
 }
 
 /** Jahr, in dem ein Eintrag vorgestellt wurde (im Verzeichnis ein Zeitstempel); leer ohne. */

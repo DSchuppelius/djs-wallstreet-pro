@@ -1035,7 +1035,9 @@
         padding-inline-end: 2rem;
         font-size: 1.0625rem;
         font-weight: 600;
+        /* getrennt wird nur ein langes Wort, nicht jedes, das die Zeile fuellen koennte ("AL-WAYS") */
         hyphens: auto;
+        hyphenate-limit-chars: 10 4 4;
         overflow-wrap: anywhere;
     }
 
@@ -1330,6 +1332,7 @@
         font-weight: 600;
         line-height: 1.12;
         hyphens: auto;
+        hyphenate-limit-chars: 10 4 4;
         overflow-wrap: break-word;
     }
 
@@ -1391,7 +1394,10 @@
         font-size: min(var(--max, 1.875rem), calc(100cqi / var(--fit, 8)));
         font-weight: 700;
         line-height: 1.08;
+        /* Die Schrift ist so gross, dass jedes Wort bis 11 Zeichen in eine Zeile passt (djs_media_poster_fit,
+           DJS_MEDIA_POSTER_SPLIT): Getrennt werden nur laengere, nicht "Ben-jamin" oder "AF-TER" */
         hyphens: auto;
+        hyphenate-limit-chars: 12 4 4;
         overflow-wrap: normal;
     }
 
