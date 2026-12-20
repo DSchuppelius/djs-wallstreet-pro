@@ -3985,12 +3985,6 @@ msgstr "In diesem Bereich gibt es noch keinen Ratgeber."
 msgid "Print"
 msgstr "Drucken"
 
-#. translators: %s: names of tools
-#: template-parts/guide/sheet.php:60
-#, php-format
-msgid "Tools: %s"
-msgstr "Tools: %s"
-
 #: template-parts/guide/side.php:19
 msgid "Progress and help"
 msgstr "Fortschritt und Hilfe"

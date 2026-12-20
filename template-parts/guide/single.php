@@ -38,7 +38,8 @@ while (have_posts()) {
         "sheet" => ["checklist", __("Checklist to print", "djs-wallstreet-pro"), djs_guide_view_url($post_id, "sheet")],
     ];
     $meta = array_filter([
-        $steps ? djs_guide_counts(count($steps), djs_guide_tool_count($guide)) : "",
+        // Der Laufzettel nennt keine Tools
+        $steps ? djs_guide_counts(count($steps), $view === "sheet" ? 0 : djs_guide_tool_count($guide)) : "",
         $guide ? djs_catalog_duration((int) djs_guide_get($post_id, "duration")) : "",
         djs_catalog_date($checked),
     ]);

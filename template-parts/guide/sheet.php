@@ -9,7 +9,8 @@
  *
  * Laufzettel: der ganze Ratgeber auf einem Blatt zum Ausdrucken und Abhaken. Was gedruckt wird, ist genau
  * dieses Blatt - samt den Haken und Werten, die schon im Browser stehen (guides.js). Das Papier bleibt in
- * beiden Farbschemata hell. Der QR-Code fuehrt zurueck zum Ratgeber.
+ * beiden Farbschemata hell. Der QR-Code fuehrt zurueck zum Ratgeber, dort stehen auch die Tools: Auf Papier
+ * nuetzen sie nichts und naehmen dem Text Platz.
  * $args: post, guide, meta, views, view.
  */
 defined("ABSPATH") || exit;
@@ -54,15 +55,10 @@ $needs = $guide["needs"] ? DJS_Guide_Text::items($guide["needs"]["html"]) : []; 
                                 <h3><?php echo esc_html(number_format_i18n($n + 1) . ". " . $step["name"]); ?></h3>
                                 <?php echo djs_guide_brief_html($step["html"]); // dort maskiert ?>
                             </div>
-                            <?php if ($step["values"] || $step["tools"]) { ?>
+                            <?php if ($step["values"]) { ?>
                                 <div class="guide-sheet__notes">
                                     <?php foreach ($step["values"] as $value) { ?>
                                         <p><?php echo esc_html($value["label"]); ?><span data-guide-note="<?php echo esc_attr($value["key"]); ?>" data-type="<?php echo esc_attr($value["type"]); ?>"></span></p>
-                                    <?php }
-                                    if ($step["tools"]) { ?>
-                                        <p class="guide-sheet__tools"><?php
-                                            /* translators: %s: names of tools */
-                                            echo esc_html(sprintf(__("Tools: %s", "djs-wallstreet-pro"), implode(", ", array_map(static fn(array $tool): string => djs_tool_plain((string) $tool["title"]), $step["tools"])))); ?></p>
                                     <?php } ?>
                                 </div>
                             <?php } ?>
