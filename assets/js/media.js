@@ -664,8 +664,10 @@
     /* ------------------------------------------------------------------
      * 8. Player von aussen
      * ---------------------------------------------------------------- */
-    // Nach der Einwilligung laedt DJS-Wallstreet-Pro Extensions die Seite neu; dieser Player startet danach gleich.
-    // Den Stand kennt deren Skript (cookie.js): Dieses hier liest und schreibt keine Cookies.
+    // Ohne Einwilligung laedt ein Player erst auf Knopfdruck. Hat jemand externen Inhalten zugestimmt, steht er gleich
+    // da, ohne Knopf: auf der Seite und sobald etwas gewaehlt ist; spielen laesst ihn erst ein Druck auf seinen Knopf.
+    // Nach der Einwilligung laedt DJS-Wallstreet-Pro Extensions die Seite neu; der Player, an dem zugestimmt wurde,
+    // spielt danach gleich. Den Stand kennt deren Skript (cookie.js): Dieses hier liest und schreibt keine Cookies.
     const RESUME = "djs-media-resume";
     const agreed = () => typeof window.getConsentCookie === "function" && window.getConsentCookie("cookieconsent_estatus") === "allow";
     const hostOf = (url) => {
@@ -689,7 +691,7 @@
         }
     };
 
-    /** Beschriftung nach dem Stand der Einwilligung: Wer schon zugestimmt hat, sieht nur "Abspielen". */
+    /** Beschriftung nach dem Stand der Einwilligung (ohne Einwilligungsverwaltung steht nur "Abspielen" da). */
     const readyPlayer = (box) => {
         const open = box.dataset.consent !== "1" || agreed();
         box.querySelectorAll("[data-media-ask]").forEach((node) => (node.hidden = open));
@@ -699,8 +701,11 @@
         if (button && open) button.textContent = button.dataset.textPlay;
     };
 
-    const startPlayer = (box) => {
-        if (!box) return;
+    // Was ein Platz vor dem Laden zeigte: stopPlayer stellt es wieder hin
+    const idle = new WeakMap();
+    /** Setzt den Player ein; play: er spielt gleich (soweit der Anbieter das zulaesst). */
+    const startPlayer = (box, play = true) => {
+        if (!box || box.classList.contains("is-playing")) return;
         if (box.dataset.consent === "1" && !agreed()) {
             if (typeof window.allowCookieConsent !== "function") return;
             try {
@@ -712,7 +717,7 @@
             return;
         }
         const url = new URL(box.dataset.mediaPlayer, window.location.href);
-        if (url.hostname.includes("youtube")) url.searchParams.set("autoplay", "1");
+        if (play && url.hostname.includes("youtube")) url.searchParams.set("autoplay", "1");
         const frame = doc.createElement("iframe");
         frame.src = url.href;
         frame.title = box.dataset.title || hostOf(url.href);
@@ -722,12 +727,30 @@
         // Der Knopf verschwindet; der Fokus bleibt am Platz, sonst faellt er an den Anfang der Seite (und Escape
         // erreicht die Plakatwand nicht mehr)
         const focused = box.contains(doc.activeElement);
+        idle.set(box, [...box.childNodes]);
         box.replaceChildren(frame);
         box.classList.add("is-playing");
         if (focused) {
             box.tabIndex = -1;
             box.focus({ preventScroll: true });
         }
+    };
+
+    /** Nimmt den Player heraus (er verstummt) und stellt den Platz wieder hin wie vor dem Laden. */
+    const stopPlayer = (box) => {
+        if (!box || !idle.has(box)) return;
+        box.replaceChildren(...idle.get(box));
+        idle.delete(box);
+        box.classList.remove("is-playing");
+        box.removeAttribute("tabindex");
+        readyPlayer(box);
+    };
+
+    /** Ein Platz ist zu sehen: Er spielt, wenn jemand darum gebeten hat, und steht nach der Einwilligung gleich da. */
+    const offerPlayer = (box, play) => {
+        if (!box || box.closest("[hidden]")) return;
+        if (play) startPlayer(box);
+        else if (agreed()) startPlayer(box, false);
     };
 
     /** Ein neuer Platz aus der Vorlage der Seite (template[data-media-player-template]); null ohne Adresse. */
@@ -804,7 +827,7 @@
             place();
             panel.querySelector(".media-film__title").focus({ preventScroll: true });
             panel.scrollIntoView({ block: "nearest", behavior: glide() });
-            if (play && player) startPlayer(player);
+            offerPlayer(player, play);
         };
 
         wall.addEventListener("click", (event) => {
@@ -841,7 +864,7 @@
             stages.forEach((item) => {
                 if (item === stage) return;
                 item.querySelectorAll("video").forEach((video) => video.pause());
-                item.querySelectorAll("iframe").forEach((frame) => frame.remove());
+                item.querySelectorAll("[data-media-player]").forEach(stopPlayer);
                 item.hidden = true;
             });
             stage.hidden = false;
@@ -849,7 +872,7 @@
             frames.forEach((frame) => (frame.dataset.mediaFrame === key ? frame.setAttribute("aria-current", "true") : frame.removeAttribute("aria-current")));
             stage.querySelector(".media-stage__title").focus({ preventScroll: true });
             stage.scrollIntoView({ block: "nearest", behavior: glide() });
-            if (play) startPlayer(stage.querySelector("[data-media-player]"));
+            offerPlayer(stage.querySelector("[data-media-player]"), play);
         };
         // Reihenfolge im Streifen: wie geliefert (neueste zuerst) oder nach Ort, Videos ohne Ort zuletzt
         const strip = reel.querySelector(".media-strip");
@@ -909,7 +932,7 @@
             records.forEach((item) => (item === record ? item.setAttribute("aria-current", "true") : item.removeAttribute("aria-current")));
             deck.querySelector(".media-deck__title").focus({ preventScroll: true });
             deck.scrollIntoView({ block: "nearest", behavior: glide() });
-            if (play) startPlayer(screen.querySelector("[data-media-player]"));
+            offerPlayer(player, play);
         };
         box.addEventListener("click", (event) => {
             const record = event.target.closest("[data-media-record]");
@@ -959,13 +982,14 @@
     doc.querySelectorAll("[data-media-evening]").forEach(initEvening);
     doc.querySelectorAll("[data-media-catalog]").forEach(initCatalog);
     // Player, Plakatwand, Leinwand und Plattenteller erst nach allen verzoegerten Skripten: cookie.js der Extensions
-    // kann nach diesem laufen
+    // kann nach diesem laufen. Erst spielt der Player, an dem zugestimmt wurde, dann stehen die uebrigen da.
     const players = () => {
         resume = takeResume();
         doc.querySelectorAll("[data-media-player]").forEach(readyPlayer);
         doc.querySelectorAll("[data-media-wall]").forEach(initWall);
         doc.querySelectorAll("[data-media-reel]").forEach(initReel);
         doc.querySelectorAll("[data-media-music]").forEach(initMusic);
+        doc.querySelectorAll("[data-media-player]").forEach((box) => offerPlayer(box, false));
     };
     const nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
     if (nav && !nav.domContentLoadedEventStart) doc.addEventListener("DOMContentLoaded", players, { once: true });

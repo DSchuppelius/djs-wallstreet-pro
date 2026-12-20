@@ -317,11 +317,22 @@ check("Jahr", [djs_media_year($entry(1)), djs_media_year($entry(1, ["date" => gm
 
 check("Platte: Nummer, Jahr oder Titel ohne die Kiste", [
     djs_media_sleeve_name("Beats 4 Critical Mass Vol.12", "Beats 4 Critical Mass"),
-    djs_media_sleeve_name("Radtour Volume 3", "Touren"),
+    djs_media_sleeve_name("Radtour Volume 3", "Touren", ["Radtour Volume 2", "Radtour Volume 3"]),
     djs_media_sleeve_name("Meine Tourenplaylist 2019", "Meine Tourenplaylist"),
+    djs_media_sleeve_name("Meine Tourenplaylist von 2019", "Meine Tourenplaylists", ["Meine Tourenplaylist von 2018", "Meine Tourenplaylist von 2019", "Specials 4 Biking"]),
     djs_media_sleeve_name("Lounge 4 Biking – Sommer", "Lounge 4 Biking"),
     djs_media_sleeve_name("Abends", "Abends"),
-], [["12", true, "Vol. 12"], ["3", true, "Vol. 3"], ["2019", true, "2019"], ["Sommer", false, "Sommer"], ["Abends", false, "Abends"]]);
+], [["12", true, "Vol. 12"], ["3", true, "Vol. 3"], ["2019", true, "2019"], ["2019", true, "2019"], ["Sommer", false, "Sommer"], ["Abends", false, "Abends"]]);
+// Aus der echten Kiste "Lounge 4 Biking" und der mit Sets: Nur wer zur Reihe gehoert, heisst nach seiner Nummer
+$lounge = ["Lounge 4 Biking Special Vol.1 (Street Jungle Edition)", "Lounge 4 Biking Vol.1", "Lounge 4 Biking Vol.2"];
+$sets   = ["Neelix – Mayday 2018", "Neelix – Time To Wake Up", "Zeds Dead BBC Radio 1 Essential Mix 02/03/13"];
+check("Platte: Was nicht zur Reihe gehoert, behaelt seinen Titel", [
+    djs_media_sleeve_name($lounge[0], "Lounge 4 Biking", $lounge),
+    djs_media_sleeve_name($lounge[1], "Lounge 4 Biking", $lounge),
+    djs_media_sleeve_name($sets[0], "DJ-Sets und Live", $sets),
+    djs_media_sleeve_name("Radtour Volume 3", "Touren"),
+    djs_media_sleeve_name("Vol. 9", "Touren"),
+], [["Special Vol.1 (Street Jungle Edition)", false, "Special 1"], ["1", true, "Vol. 1"], ["Neelix – Mayday 2018", false, "Neelix – Mayday 2018"], ["Radtour Volume 3", false, "Radtour 3"], ["9", true, "Vol. 9"]]);
 
 $record = static fn(int $id, string $area, string $sub, string $title, int $year, array $extra = []): array => $entry($id, $extra + [
     "section" => "music", "kind" => "stream", "sender" => "Spotify", "source" => "Spotify", "title" => $title, "date" => gmmktime(12, 0, 0, 6, 1, $year),
@@ -373,6 +384,15 @@ check("Wand: je Spaltenzahl Raster und Kartenbreite im Stylesheet", array_values
 
 // Farben: so viele im Stylesheet, wie das Theme vergibt
 check("Farben: je Nummer eine Klasse im Stylesheet", array_values(array_filter(range(0, DJS_MEDIA_INKS - 1), static fn(int $n): bool => !preg_match("~\.media-ink-$n\b~", $css))), []);
+
+// Kisten: Jede Platte bleibt zu sehen. Die Kiste waechst mit ihrer Zahl (--n aus der Vorlage), was nicht in eine Reihe
+// passt, steht in der naechsten; seitlich scrollt nichts (die Leiste laege unter der Front, das Mausrad bewegt sie nicht)
+$row = preg_match('~\n    \.media-crate__row \{([^}]*)\}~', $css, $m) ? $m[1] : "";
+$box = preg_match('~\n    \.media-crate \{([^}]*)\}~', $css, $m) ? $m[1] : "";
+check("Kisten: Reihen brechen um statt zu scrollen, die Kiste waechst mit ihren Platten", [
+    str_contains($row, "flex-wrap: wrap;"), str_contains($row, "overflow"), str_contains($row, "height: 8"), str_contains($box, "var(--n, 1)"),
+    str_contains((string) file_get_contents(dirname(__DIR__) . "/template-parts/media/music.php"), ';--n:<?php echo count($crate["entries"]); ?>'),
+], [true, false, false, true, true]);
 
 echo "media: $passed bestanden, $failed fehlgeschlagen\n";
 exit($failed ? 1 : 0);

@@ -1793,7 +1793,8 @@
         line-height: 1.2;
     }
 
-    /* Kisten nebeneinander; die letzte Reihe fuellt die Breite */
+    /* Kisten nebeneinander; die letzte Reihe fuellt die Breite. Jede Kiste will so breit sein wie ihre Platten (--n
+       Ruecken, die sich um 4px ueberlappen, dazu der Rand), mindestens 20rem: Wo Platz ist, stehen alle in einer Reihe. */
     .media-crates {
         display: flex;
         flex-wrap: wrap;
@@ -1801,11 +1802,12 @@
     }
 
     .media-crate {
-        flex: 1 1 20rem;
+        flex: 1 1 max(20rem, calc(var(--n, 1) * (1.875rem - 4px) + 4px + 2rem));
         display: flex;
         flex-direction: column;
         min-width: 0;
-        overflow: hidden;
+        /* clip statt hidden: Die Bretter ragen ueber den Rand, verschieben laesst sich die Kiste dadurch nicht */
+        overflow: clip;
         border-radius: 0.875rem;
         background: #2b2d34;
         color: #e6e7ea;
@@ -1833,22 +1835,39 @@
         white-space: nowrap;
     }
 
+    /* Passen nicht alle Ruecken nebeneinander, steht dahinter die naechste Reihe, jede auf ihrem Brett. Nichts scrollt
+       seitlich: Jede Platte ist zu sehen und mit Maus, Finger und Tastatur erreichbar. */
     .media-crate__row {
         display: flex;
+        flex-wrap: wrap;
+        align-content: flex-end;
         align-items: flex-end;
-        height: 8.75rem;
+        row-gap: 0.75rem;
+        min-height: 9.5rem;
         margin: 0;
-        padding: 0 1rem;
-        overflow: auto hidden;
+        padding: 0.75rem 1rem 0;
         list-style: none;
-        scrollbar-width: thin;
-        scrollbar-color: #8e97a6 transparent;
-        overscroll-behavior-x: contain;
     }
 
     .media-crate__row > li {
+        position: relative;
         flex: none;
         margin: 0 -4px 0 0;
+    }
+
+    /* Das Brett unter einer Reihe; unter der letzten liegt die Front der Kiste darueber. Es reicht ueber den Rand der
+       Kiste hinaus (die es abschneidet) und bricht so auch am Ende einer Reihe nicht ab. */
+    .media-crate__row > li::after {
+        content: "";
+        position: absolute;
+        z-index: 4;
+        right: calc(-1rem - 1.875rem);
+        bottom: 0;
+        left: -1rem;
+        height: 0.625rem;
+        border-top: 1px solid rgb(255 255 255 / 0.12);
+        background: linear-gradient(#3a3c44, #2f3138);
+        pointer-events: none;
     }
 
     .media-record {
@@ -2149,6 +2168,7 @@
         .media-strip {
             display: block;
             height: auto;
+            min-height: 0;
             padding: 0;
             overflow: visible;
             columns: 2;
@@ -2192,7 +2212,8 @@
 
         .media-wall__card::before,
         .media-poster::before,
-        .media-sleeve::before {
+        .media-sleeve::before,
+        .media-crate__row > li::after {
             display: none;
         }
 

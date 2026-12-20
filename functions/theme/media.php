@@ -614,21 +614,56 @@ function djs_media_crate_order(array $a, array $b): int {
 }
 
 /**
- * Kurzer Name einer Platte fuer Ruecken und Huelle: aus "Beats 4 Critical Mass Vol.12" die 12 (auf dem Ruecken
- * "Vol. 12"), aus "Meine Tourenplaylist von 2019" das Jahr, sonst der Titel ohne den Namen der Kiste.
+ * Kurzer Name einer Platte fuer Ruecken und Huelle. Gehoert sie zu einer Reihe - ihr Titel ohne die Nummer ist der
+ * Name der Kiste oder der einer anderen Platte darin -, ist es die Nummer: aus "Beats 4 Critical Mass Vol.12" die 12
+ * (auf dem Ruecken "Vol. 12"), aus "Meine Tourenplaylist von 2019" das Jahr. Sonst der Titel ohne den Namen der Kiste;
+ * ein "Vol." darin steht mit dem, was die Platte von der Reihe unterscheidet, auf dem Ruecken ("Special 1"), und eine
+ * Jahreszahl gehoert einfach zum Titel ("Mayday 2018"). $titles: die Titel aller Platten der Kiste.
  *
+ * @param array<int, string> $titles
  * @return array{0: string, 1: bool, 2: string} Name, ob er eine Nummer ist, Aufschrift des Rueckens
  */
-function djs_media_sleeve_name(string $title, string $crate): array {
-    if (preg_match('~\bvol(?:ume)?\.?\s*(\d+)~iu', $title, $m)) {
-        return [$m[1], true, "Vol. " . $m[1]];
-    }
-    if (preg_match('~\b(?:19|20)\d\d\b~', $title, $m)) {
-        return [$m[0], true, $m[0]];
-    }
+function djs_media_sleeve_name(string $title, string $crate, array $titles = []): array {
     $rest = trim((string) preg_replace('~^' . preg_quote($crate, "~") . '\s*[-–:]?\s*~iu', "", $title));
     $rest = $rest !== "" ? $rest : $title;
-    return [$rest, false, $rest];
+    $own  = djs_media_sleeve_number($title);
+    if (!$own) {
+        return [$rest, false, $rest];
+    }
+    [$number, $spine, $stem, $before] = $own;
+    $series = in_array($stem, ["", djs_media_sleeve_stem($crate)], true);
+    foreach ($titles as $other) {
+        $series = $series || ($other !== $title && (djs_media_sleeve_number((string) $other)[2] ?? null) === $stem);
+    }
+    if ($series) {
+        return [$number, true, $spine];
+    }
+    $before = trim((string) preg_replace('~^' . preg_quote($crate, "~") . '\s*[-–:]?\s*~iu', "", $before), " -–:");
+    return [$rest, false, str_starts_with($spine, "Vol.") && $before !== "" ? $before . " " . $number : $rest];
+}
+
+/**
+ * Die Nummer in einem Titel ("Vol. 12", "Volume 3" oder eine Jahreszahl): [Nummer, Aufschrift, Titel ohne die Nummer
+ * zum Vergleichen, Text davor]; leer ohne.
+ *
+ * @return array{0: string, 1: string, 2: string, 3: string}|array{}
+ */
+function djs_media_sleeve_number(string $title): array {
+    if (preg_match('~\bvol(?:ume)?\.?\s*(\d+)~iu', $title, $m, PREG_OFFSET_CAPTURE)) {
+        $spine = "Vol. " . $m[1][0];
+    } elseif (preg_match('~\b(?:19|20)\d\d\b~', $title, $m, PREG_OFFSET_CAPTURE)) {
+        $m[1]  = $m[0];
+        $spine = $m[0][0];
+    } else {
+        return [];
+    }
+    $before = substr($title, 0, $m[0][1]);
+    return [$m[1][0], $spine, djs_media_sleeve_stem($before . " " . substr($title, $m[0][1] + strlen($m[0][0]))), $before];
+}
+
+/** Ein Titel zum Vergleichen: klein, ohne Satzzeichen, Leerraum einfach. */
+function djs_media_sleeve_stem(string $text): string {
+    return trim((string) preg_replace('~[^\p{L}\p{N}]+~u', " ", mb_strtolower($text)));
 }
 
 /**
@@ -636,7 +671,7 @@ function djs_media_sleeve_name(string $title, string $crate): array {
  * Kiste (ab 1).
  */
 function djs_media_record(array $entry, array $crate, int $n): array {
-    [$name, $number, $spine] = djs_media_sleeve_name((string) $entry["title"], (string) $crate["name"]);
+    [$name, $number, $spine] = djs_media_sleeve_name((string) $entry["title"], (string) $crate["name"], array_column($crate["entries"], "title"));
     $sender = (string) $entry["sender"];
     $what   = match (true) {
         /* translators: %s: name of a music service, e.g. "Spotify" */

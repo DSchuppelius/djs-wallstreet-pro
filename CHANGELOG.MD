@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.70.1:
+
+1. Behoben, Musik: In Kisten mit vielen Platten war nur ein Teil zu sehen, bei "Beats 4 Critical Mass" 12 von 23. Der Rest lag in einer seitlich scrollenden Reihe, deren Leiste die Front der Kiste verdeckte, und das Mausrad bewegte sie nicht. Jetzt waechst jede Kiste mit ihren Platten (bei 1440 px stehen alle 23 in einer Reihe); was nicht nebeneinander passt, steht auf einem weiteren Brett dahinter. Seitlich scrollt nichts mehr
+2. Player von YouTube und Spotify: Wer externen Inhalten zugestimmt hat, bekommt sie gleich, ohne den Knopf "Abspielen" - auf der Seite und sobald eine Platte, ein Filmtipp oder ein Video gewaehlt ist. Spielen laesst sie erst ihr eigener Knopf; der Player, an dem zugestimmt wurde, spielt nach dem Neuladen wie bisher gleich. Ohne Einwilligung bleibt alles beim Knopfdruck
+3. Behoben, Eigene Videos: Ein Video des eigenen Kanals, das schon lief, stand nach dem Wechsel auf ein anderes und zurueck als leere schwarze Flaeche da. Jetzt kommt sein Platz mit Knopf zurueck, nach der Einwilligung gleich der Player
+4. Behoben, Musik: Platten, die nicht zur Reihe ihrer Kiste gehoeren, behalten ihren Titel auf dem Ruecken. "Lounge 4 Biking Special Vol.1" hiess dort wie "Vol. 1", "Neelix - Mayday 2018" nur "2018"; jetzt "Special 1" und der ganze Titel. Eine Nummer wird nur noch zum Namen, wenn der Titel ohne sie der Name der Kiste oder der einer anderen Platte darin ist
+5. Tests: Kisten brechen um statt zu scrollen, Namen der Platten in und ausserhalb einer Reihe (tests/media.test.php)
+
 #### Version 3.70.0:
 
 1. Mediathek in fuenf Arten (mit DJS-Wallstreet-Pro Post-Types 1.31.0): Sendungen, Filmtipps, Eigene Videos, Musik und Geraeusche, jede mit eigener Seite unter der Uebersicht. Oben steht eine Leiste der Arten mit Zahl und Art des Inhalts ("21 Tipps", "20 Playlists, 2 Sets"); am Telefon alle fuenf in einer Reihe, Symbol ueber dem Namen. Eine Website mit nur einer Art zeigt keine Leiste und keinen leeren Kopf
