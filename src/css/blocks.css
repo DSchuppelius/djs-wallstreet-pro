@@ -22,9 +22,17 @@
 /* Bild, Tabelle, Einbettung, hervorgehobenes Zitat ... stehen in <figure>. Dafuer setzt WordPress
    ":where(figure) { margin: 0 0 1em }" ausserhalb jeder Ebene, der Abstand des Themes zwischen
    Bloecken (content.css: ".entry-content > * + *") kam nicht an - eine Tabelle klebte am Block
-   darueber. revert-layer gibt den oberen Abstand an das Theme zurueck. */
-.entry-content > * + :where(figure) {
+   darueber. revert-layer gibt den oberen Abstand an das Theme zurueck. Die Abschnitte eines
+   Ratgebers (guides.css: .guide-flow) sind keine direkten Kinder von .entry-content. */
+.entry-content > * + :where(figure),
+.guide-flow > * + :where(figure) {
     margin-block-start: revert-layer;
+}
+
+/* Am Ende eines Abschnitts und in der Bildspalte eines Schritts kommt der Abstand vom Aufbau */
+.guide-flow > :where(figure:last-child),
+.guide-step__image :where(figure) {
+    margin-block-end: revert-layer;
 }
 
 /* ------------------------------------------------------------------ */
