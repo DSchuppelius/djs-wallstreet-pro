@@ -473,6 +473,12 @@ label:has(+ :is(input, select, textarea):disabled) {
     gap: var(--gallery-gap);
 }
 
+/* Alte Galerien stellt WordPress auf "margin: 0" - sie klebten am Text darueber. Der Abstand des
+   Themes (content.css) gilt wieder. */
+.entry-content .wp-block-gallery:not(.has-nested-images) {
+    margin-block: revert-layer;
+}
+
 .entry-content .wp-block-gallery:not(.has-nested-images) .blocks-gallery-item {
     margin: 0 var(--gallery-gap) var(--gallery-gap) 0;
 }

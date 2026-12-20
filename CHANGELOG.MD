@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.68.1:
+
+1. Behoben, Ratgeber: Bilder und Galerien in den Schritten klebten am Text darueber. Eine Regel von WordPress fuer <figure> hob den Abstand auf; fuer den uebrigen Inhalt war das schon behoben, die Abschnitte eines Ratgebers fehlten. Am Ende eines Schritts bleibt kein doppelter Abstand mehr
+2. Behoben, in allen Inhalten: Auch Galerien in der alten Form (vor WordPress 5.9) haben wieder den Abstand des Themes zum Text darueber und darunter
+
 #### Version 3.68.0:
 
 1. "Fehler & Loesungen", Seite eines Eintrags: Aufbau ohne Seitenspalte und ohne leere Kaesten. Oben stehen je zwei gleich hohe Felder nebeneinander: die Meldung als Fenster mit dem Fehlercode in der Titelzeile, die kurze Loesung, die Ursache und die Eckdaten. Darunter in voller Breite die Schritte, "Worauf achten?", die Herkunft, passende Tools und der Weg zur Hilfe. Was ein Eintrag nicht hat, hinterlaesst keine Luecke
