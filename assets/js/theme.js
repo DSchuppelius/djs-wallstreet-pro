@@ -447,7 +447,8 @@
             el.style.setProperty(name, value);
         };
 
-        // Abstand fuer Sprungziele unter dem festen Header (--sticky-offset). Waehrend der Header
+        // Abstand fuer Sprungziele und mitlaufende Kaesten (--sticky-offset): was oben verdeckt bleibt,
+        // der feste Header und die WordPress-Toolbar darueber. Waehrend der Header
         // schrumpft oder waechst, aendert sich seine Hoehe mit jedem Bild - jeder Zwischenwert waere
         // eine volle Stilberechnung mitten im Scrollen. Gebraucht wird der Abstand erst, wenn die
         // Seite steht: Er folgt der Hoehe des verkleinerten Headers (unter dem landet ein Sprung),
@@ -456,7 +457,7 @@
         let stickyWidth = -1;
         const writeSticky = () => {
             const m = window.djsHeaderMetrics?.();
-            if (m) setVar(root, "--sticky-offset", `${m.height - m.hide}px`);
+            if (m) setVar(root, "--sticky-offset", `${m.edge}px`);
         };
 
         // Gemessen wird mit window.djsHeaderMetrics (header-fit.js, inline hinter dem Header) - erst
@@ -475,13 +476,12 @@
             // Glas-Header: Banner und Slider liegen darunter (CSS: --header-h). Gemessen wird nur
             // im Ausgangszustand, der verkleinerte Header soll den Seitenkopf nicht verschieben.
             if (!scrolledNow) setVar(root, "--header-h", `${m.top}px`);
-            if (!sticky) return m.height;
             // Gestapelte Header: die Logo-Zeile scrollt weg, die Menueleiste bleibt stehen.
-            setVar(header, "--header-hide", `${m.hide}px`);
+            if (sticky) setVar(header, "--header-hide", `${m.hide}px`);
             window.clearTimeout(stickyTimer);
             if (m.width !== stickyWidth) {
                 stickyWidth = m.width;
-                setVar(root, "--sticky-offset", `${m.height - m.hide}px`);
+                setVar(root, "--sticky-offset", `${m.edge}px`);
             } else if (scrolledNow) {
                 stickyTimer = window.setTimeout(writeSticky, 400);
             }

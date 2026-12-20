@@ -2464,3 +2464,25 @@ msgid "%s more entry"
 msgid_plural "%s more entries"
 msgstr[0] "%s kayıt daha"
 msgstr[1] "%s kayıt daha"
+
+#: functions/menu/catalog_menu.php
+msgid "Knowledge"
+msgstr "Bilgi"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Errors & solutions, guides and media library under one menu item"
+msgstr "Hatalar ve çözümler, rehberler ve medya kitaplığı tek menü öğesi altında"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Saves space in the header: as soon as at least two of these overviews are at the top level of the main menu, they move into a common submenu. The saved menu stays unchanged."
+msgstr "Üst bölümde yer kazandırır: bu genel bakışlardan en az ikisi ana menünün en üst düzeyindeyse ortak bir alt menüye taşınır. Kaydedilmiş menü değişmez."
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Name of this menu item"
+msgstr "Bu menü öğesinin adı"
+
+#. translators: %s: default name of the menu item, e.g. "Knowledge"
+#: functions/customizer/childs/customizer-global.php
+#, php-format
+msgid "Empty: %s"
+msgstr "Boş: %s"

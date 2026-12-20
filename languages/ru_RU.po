@@ -2471,3 +2471,25 @@ msgid_plural "%s more entries"
 msgstr[0] "ещё %s запись"
 msgstr[1] "ещё %s записи"
 msgstr[2] "ещё %s записей"
+
+#: functions/menu/catalog_menu.php
+msgid "Knowledge"
+msgstr "Знания"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Errors & solutions, guides and media library under one menu item"
+msgstr "Ошибки и решения, руководства и медиатека в одном пункте меню"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Saves space in the header: as soon as at least two of these overviews are at the top level of the main menu, they move into a common submenu. The saved menu stays unchanged."
+msgstr "Экономит место в шапке: если не менее двух этих обзоров находятся на верхнем уровне главного меню, они переходят в общее подменю. Сохранённое меню не меняется."
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Name of this menu item"
+msgstr "Название этого пункта меню"
+
+#. translators: %s: default name of the menu item, e.g. "Knowledge"
+#: functions/customizer/childs/customizer-global.php
+#, php-format
+msgid "Empty: %s"
+msgstr "Пусто: %s"

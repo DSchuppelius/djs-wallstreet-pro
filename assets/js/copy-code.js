@@ -23,14 +23,16 @@
             const text = label.textContent;
             let reset = 0;
             label.setAttribute("aria-live", "polite");
+            // Zu sehen ist nur das Symbol (data-action); Name und Hinweis am Zeiger sagen dasselbe
+            const show = (name, action) => {
+                label.textContent = name;
+                button.title = name;
+                button.dataset.action = action;
+            };
             const done = () => {
-                label.textContent = button.dataset.done || text;
-                button.dataset.action = "done";
+                show(button.dataset.done || text, "done");
                 clearTimeout(reset);
-                reset = setTimeout(() => {
-                    label.textContent = text;
-                    button.dataset.action = "copy";
-                }, 2500);
+                reset = setTimeout(() => show(text, "copy"), 2500);
             };
             // Ohne Zwischenablage (kein HTTPS, nicht erlaubt): markieren, dann kopiert der Besucher selbst
             const select = () => window.getSelection()?.selectAllChildren(code);

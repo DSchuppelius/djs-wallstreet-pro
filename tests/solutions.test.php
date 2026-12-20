@@ -58,8 +58,26 @@ function apply_filters(string $hook, $value, ...$args) {
     }
     return $value;
 }
+/** Wie in WordPress, waehrend es die Dateien anmeldet: wp_head laeuft schon, gedruckt ist noch nichts. */
 function did_action(string $hook): int {
-    return 1;
+    return $hook === "wp_print_styles" ? (int) $GLOBALS["styles_printed"] : 1;
+}
+$styles_printed = true;
+$styles         = [];
+function djs_asset_uri(string $file): string {
+    return "https://eigene.example/assets/" . $file;
+}
+function djs_asset_version(string $file): ?string {
+    return "1";
+}
+function wp_register_style(string $handle, string $src, array $deps = [], $ver = false, string $media = "all"): bool {
+    return true;
+}
+function wp_enqueue_style(string $handle): void {
+    $GLOBALS["styles"][] = "angemeldet $handle";
+}
+function wp_print_styles(string $handle): void {
+    $GLOBALS["styles"][] = "gedruckt $handle";
 }
 function __(string $text, string $domain = ""): string {
     return $text;
@@ -274,6 +292,7 @@ $code = djs_catalog_code_blocks("<p>a</p><pre class=\"x\">eins\n&lt;b&gt;</pre><
 check("Befehle: ein Rahmen und ein Knopf je Block", [substr_count($code, "<div class=\"catalog-code\">"), substr_count($code, "data-copy-code")], [2, 2]);
 check("Befehle: Inhalt unveraendert", str_contains($code, "<pre class=\"x\">eins\n&lt;b&gt;</pre></div><p>b</p>"), true);
 check("Befehle: ohne Skript kein Knopf", substr_count($code, "data-script-only"), 2);
+check("Befehle: nur das Symbol ist zu sehen, der Name bleibt", [substr_count($code, '<span class="screen-reader-text" data-label>Copy</span></button>'), substr_count($code, ' title="Copy"')], [2, 2]);
 check("Befehle: das Skript dazu ist eingebunden", $scripts, ["copy-code"]);
 check("Befehle: vorhandener Knopf bleibt allein", djs_catalog_code_blocks("<pre><button>x</button></pre>"), "<pre><button>x</button></pre>");
 check("Befehle: ohne <pre> unveraendert", djs_catalog_code_blocks("<p>preis</p>"), "<p>preis</p>");
@@ -336,6 +355,15 @@ check("Sitemap: Seiten der Systeme nicht", apply_filters("wp_sitemaps_taxonomies
 
 check("Stand: Monat in Listen, Tag am Eintrag, leer", [djs_catalog_date("2024-05-02"), djs_catalog_date("2024-05-02", true), djs_catalog_date("")], ["As of May 2024", "02.05.2024", ""]);
 check("Zeile: System, Stand, fremde Adresse", [djs_solution_meta_line($catalog[1]), djs_solution_meta_line(["url" => "https://andere.example/x/"] + $catalog[2])], ["Outlook · As of May 2024", "As of May 2024 · andere.example"]);
+
+/* ---------- Stylesheet ---------- */
+
+// Im <head> nur anmelden: Sofort gedruckt, stuende das Stylesheet des Themes vor denen der Plugins
+$styles_printed = false;
+djs_catalog_stylesheet("solutions");
+$styles_printed = true;
+djs_catalog_stylesheet("solutions");
+check("Stylesheet: im Kopf angemeldet, in der Liste gedruckt", $styles, ["angemeldet djs-wallstreet-pro-solutions", "gedruckt djs-wallstreet-pro-solutions"]);
 
 /* ---------- Daten des Suchfelds ---------- */
 

@@ -374,7 +374,7 @@
         padding: clamp(1rem, 2.5vw, 1.75rem);
         background: var(--glass-panel);
         animation: media-cover 0.3s ease;
-        scroll-margin-block: calc(var(--sticky-offset, 0px) + 1rem) 1rem;
+        scroll-margin-bottom: 1rem;
     }
 
     @keyframes media-cover {

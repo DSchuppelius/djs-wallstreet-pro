@@ -25,7 +25,6 @@
     .entry-content :where(h2, h3, h4, h5, h6) {
         margin-top: 2em;
         margin-bottom: 0.5em;
-        scroll-margin-top: calc(var(--sticky-offset, 0px) + 1rem);
     }
 
     .entry-content :where(h2, h3, h4, h5, h6) + * {

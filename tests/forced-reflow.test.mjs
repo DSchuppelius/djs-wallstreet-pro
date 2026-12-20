@@ -47,7 +47,7 @@ const klassen = (liste) => {
     const set = new Set(liste);
     return { contains: (k) => set.has(k), add: (k) => set.add(k), remove: (k) => set.delete(k), toggle: (k, an) => (an ? set.add(k) : set.delete(k)) };
 };
-const browser = ({ header = true, sticky = true, stacked = true, breit = true }) => {
+const browser = ({ header = true, sticky = true, stacked = true, breit = true, toolbar = 0 }) => {
     const root = { classList: klassen([]), style: stil(), clientWidth: 1335 };
     const bar = { offsetHeight: 64 };
     const kopf = header
@@ -65,7 +65,10 @@ const browser = ({ header = true, sticky = true, stacked = true, breit = true })
         querySelectorAll: () => [],
     };
     const window = { matchMedia: () => ({ matches: breit }) };
-    const kontext = { window, document: doc, getComputedStyle: () => ({ getPropertyValue: (k) => (k === "margin-top" ? "12.4px" : "0px"), position: "static" }) };
+    // "top" wie layout.css: Toolbar minus --header-hide, dem zuletzt gesetzten Wert
+    const hide = () => parseFloat(kopf?.style.werte.get("--header-hide") ?? "0");
+    const wert = (k) => ({ "margin-top": "12.4px", top: sticky ? `${toolbar - hide()}px` : "auto", "--header-hide": `${hide()}px`, "--adminbar-h": `${toolbar}px` })[k] ?? "0px";
+    const kontext = { window, document: doc, getComputedStyle: () => ({ getPropertyValue: wert, position: "static" }) };
     vm.runInNewContext(fit, kontext);
     return { root, kopf, window };
 };
@@ -76,15 +79,22 @@ const browser = ({ header = true, sticky = true, stacked = true, breit = true })
     pruefe(r.get("--header-h") === "162px", "header-fit.js: --header-h = Hoehe + Abstand oben (150 + 12,4 -> 162): " + r.get("--header-h"));
     pruefe(b.kopf.style.werte.get("--header-hide") === "64px", "header-fit.js: --header-hide am festen, gestapelten Header = Logo-Zeile");
     pruefe(r.get("--sticky-offset") === "86px", "header-fit.js: --sticky-offset = Hoehe - Logo-Zeile (150 - 64): " + r.get("--sticky-offset"));
+    pruefe(b.window.djsHeaderMetrics().edge === 86, "header-fit.js: edge bleibt gleich, wenn --header-hide schon gesetzt ist: " + b.window.djsHeaderMetrics().edge);
     b.root.classList.add("nav-compact");
     pruefe(b.window.djsHeaderMetrics().hide === 0, "header-fit.js: eingeklapptes Menue - die Logo-Zeile scrollt nicht weg (hide 0)");
+}
+{
+    const r = browser({ toolbar: 32 }).root.style.werte;
+    pruefe(r.get("--sticky-offset") === "118px", "header-fit.js: mit WordPress-Toolbar klebt der Header unter ihr (86 + 32): " + r.get("--sticky-offset"));
 }
 pruefe(browser({ breit: false }).window.djsHeaderMetrics().hide === 0, "header-fit.js: schmal - hide 0");
 pruefe(browser({ stacked: false }).window.djsHeaderMetrics().hide === 0, "header-fit.js: nicht gestapelt - hide 0");
 {
     const b = browser({ sticky: false });
     pruefe(b.root.style.werte.has("--header-h") && b.root.style.werte.has("--page-w"), "header-fit.js: ohne festen Header fehlen --header-h/--page-w");
-    pruefe(!b.root.style.werte.has("--sticky-offset") && !b.kopf.style.werte.has("--header-hide"), "header-fit.js: ohne festen Header keine Variablen des festen Headers");
+    pruefe(b.root.style.werte.get("--sticky-offset") === "0px" && !b.kopf.style.werte.has("--header-hide"), "header-fit.js: ohne festen Header verdeckt nichts den Inhalt");
+    const angemeldet = browser({ sticky: false, toolbar: 32 }).root.style.werte.get("--sticky-offset");
+    pruefe(angemeldet === "32px", "header-fit.js: ohne festen Header bleibt die WordPress-Toolbar stehen: " + angemeldet);
 }
 {
     const b = browser({ header: false });
