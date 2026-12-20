@@ -299,9 +299,12 @@
             const button = tool.querySelector("[aria-expanded]");
             button?.addEventListener("click", () => {
                 const open = !tool.classList.contains("is-open");
+                const top = button.getBoundingClientRect().top;
                 tool.classList.toggle("is-open", open);
                 button.setAttribute("aria-expanded", String(open));
                 if (open && !tool.querySelector("iframe")) openFrame(tool);
+                // Auf der Strecke macht ein offenes Tool auch den Text breiter (guides.css): Der Knopf bleibt, wo er ist
+                window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" });
             });
         });
     }

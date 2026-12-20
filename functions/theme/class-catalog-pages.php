@@ -243,6 +243,16 @@ final class DJS_Catalog_Pages {
         return array_values(array_unique([$this->call("archive"), $this->box()["url"]]));
     }
 
+    /** Fuehrt ein Menuepunkt zur Uebersicht - als Archiv des Inhaltstyps oder als Link mit ihrer Adresse? */
+    public function is_menu_target(object $item): bool {
+        $type = (string) ($item->type ?? "");
+        if ($type === "post_type_archive") {
+            return $this->owns((string) ($item->object ?? ""));
+        }
+        return $type === "custom" && $this->available()
+            && in_array(untrailingslashit((string) ($item->url ?? "")), array_map("untrailingslashit", $this->urls()), true);
+    }
+
     /** Einleitung aus den Einstellungen (HTML, wie eingegeben). */
     public function intro(): string {
         return $this->setting("archive_intro");

@@ -86,7 +86,8 @@ function djs_catalog_json(array $data, string $attribute): string {
 }
 
 /**
- * Setzt um jeden Befehlsblock (<pre>) einen Rahmen mit Knopf "Kopieren" (assets/js/copy-code.js). Der Knopf
+ * Setzt um jeden Befehlsblock (<pre>) einen Rahmen mit Knopf "Kopieren" (assets/js/copy-code.js). Zu sehen ist
+ * nur sein Symbol, der Name steht fuer Vorleseprogramme darin und als Hinweis am Zeiger. Der Knopf
  * steht schon im HTML, damit nichts nachrueckt; ohne Skript ist er weg (data-script-only). Ein <pre>
  * mit eigenem Knopf oder Link bleibt, wie es ist.
  */
@@ -95,7 +96,8 @@ function djs_catalog_code_blocks(string $html): string {
         return $html;
     }
     $button = '<button type="button" class="btn btn-primary btn-sm catalog-code__copy" data-action="copy" data-copy-code data-script-only'
-        . ' data-done="' . esc_attr__("Copied", "djs-wallstreet-pro") . '"><span data-label>' . esc_html__("Copy", "djs-wallstreet-pro") . "</span></button>";
+        . ' title="' . esc_attr__("Copy", "djs-wallstreet-pro") . '" data-done="' . esc_attr__("Copied", "djs-wallstreet-pro") . '">'
+        . '<span class="screen-reader-text" data-label>' . esc_html__("Copy", "djs-wallstreet-pro") . "</span></button>";
     $count  = 0;
     $result = preg_replace_callback('~<pre\b[^>]*>(?:(?!</pre>).)*</pre>~is', static function (array $m) use ($button, &$count): string {
         if (preg_match('~<(?:button|a)\b~i', $m[0])) {
@@ -114,12 +116,16 @@ function djs_catalog_code_blocks(string $html): string {
  * Eigenes Stylesheet eines Inhaltstyps (assets/dist/<name>.css, npm run build:<name>): Uebersicht und Eintrag
  * laden es im <head>. In der Suche weiss erst die Liste, ob ein Eintrag darunter ist - dort steht der
  * <link> vor der ersten Karte (wie djs_tile_stylesheet).
+ *
+ * Ob der Kopf schon ausgegeben ist, sagt die Aktion wp_print_styles. wp_head laeuft bereits, wenn WordPress die
+ * Dateien anmeldet: Danach gefragt, stand das Stylesheet des Themes mit diesem hier vor denen der Plugins, und
+ * deren Regeln galten (der Cookie-Knopf war auf Telefonen so hoch wie das Fenster).
  */
 function djs_catalog_stylesheet(string $name): void {
     $file   = "dist/" . $name . ".css";
     $handle = "djs-wallstreet-pro-" . $name;
     wp_register_style($handle, djs_asset_uri($file), ["djs-wallstreet-pro"], djs_asset_version($file));
-    if (did_action("wp_head")) {
+    if (did_action("wp_print_styles")) {
         wp_print_styles($handle);
     } else {
         wp_enqueue_style($handle);

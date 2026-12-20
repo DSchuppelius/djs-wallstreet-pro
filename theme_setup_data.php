@@ -102,6 +102,9 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             "scrollbar_always_enabled" => true,
 
             "a_mark_targets" => false,
+            // Fehler & Loesungen, Ratgeber, Mediathek unter einem Menuepunkt; Beschriftung leer = "Wissen"
+            "catalog_menu_group" => true,
+            "catalog_menu_label" => "",
             "agent_discovery_enabled" => true,
             "comment_guard_enabled" => true,
             // security.txt: an, Kontakt leer = E-Mail des Profils, sonst Kontaktseite

@@ -2532,3 +2532,25 @@ msgid "%s more entry"
 msgid_plural "%s more entries"
 msgstr[0] "mais %s entrada"
 msgstr[1] "mais %s entradas"
+
+#: functions/menu/catalog_menu.php
+msgid "Knowledge"
+msgstr "Conhecimento"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Errors & solutions, guides and media library under one menu item"
+msgstr "Erros e soluções, guias e midiateca em um único item do menu"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Saves space in the header: as soon as at least two of these overviews are at the top level of the main menu, they move into a common submenu. The saved menu stays unchanged."
+msgstr "Economiza espaço no cabeçalho: quando pelo menos duas dessas visões gerais estão no nível superior do menu principal, elas vão para um submenu comum. O menu salvo não muda."
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Name of this menu item"
+msgstr "Nome deste item do menu"
+
+#. translators: %s: default name of the menu item, e.g. "Knowledge"
+#: functions/customizer/childs/customizer-global.php
+#, php-format
+msgid "Empty: %s"
+msgstr "Vazio: %s"

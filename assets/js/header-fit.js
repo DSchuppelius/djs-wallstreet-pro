@@ -22,7 +22,7 @@
  * um, und die Topbar wurde doppelt so hoch.
  *
  * Danach misst es den Header und setzt die Variablen, die das Stylesheet von ihm braucht (--page-w,
- * --header-h, beim festen Header --header-hide und --sticky-offset; window.djsHeaderMetrics).
+ * --header-h, --sticky-offset, beim festen Header --header-hide; window.djsHeaderMetrics).
  *
  * Laeuft inline direkt hinter dem Header (header.php), vor dem ersten Zeichnen: sonst saehe man den
  * gequetschten Header oder die zweizeilige Topbar kurz, und die Hoehe des Headers (--header-h)
@@ -177,9 +177,11 @@
 
     /**
      * Masse des Headers, nur gelesen: Seitenbreite ohne Scrollbalken (width), Hoehe samt Abstand
-     * oben (top - darunter liegen Banner und Slider des Glas-Headers), Hoehe (height) und im
-     * gestapelten Header bei waagerechtem Menue die Logo-Zeile, die wegscrollt (hide). theme.js
-     * (initStickyHeader) misst damit bei jeder neuen Breite - eine Messung, eine Stelle.
+     * oben (top - darunter liegen Banner und Slider des Glas-Headers), Hoehe (height), im
+     * gestapelten Header bei waagerechtem Menue die Logo-Zeile, die wegscrollt (hide), und was beim
+     * Scrollen oben verdeckt bleibt (edge): bis zur Unterkante des festen Headers, der unter der
+     * WordPress-Toolbar klebt, der schwebende mit etwas Abstand - ohne festen Header nur die Toolbar.
+     * theme.js (initStickyHeader) misst damit bei jeder neuen Breite - eine Messung, eine Stelle.
      */
     window.djsHeaderMetrics = function () {
         var header = doc.querySelector("[data-site-header]");
@@ -189,11 +191,17 @@
         var bar = header.querySelector(".site-header__bar");
         var stacked = header.classList.contains("site-header--stacked");
         var height = header.offsetHeight;
+        var hide = stacked && wide.matches && !root.classList.contains("nav-compact") && bar ? bar.offsetHeight : 0;
+        var style = getComputedStyle(header);
         return {
             width: root.clientWidth,
-            top: Math.round(height + px(getComputedStyle(header), "margin-top")),
+            top: Math.round(height + px(style, "margin-top")),
             height: height,
-            hide: stacked && wide.matches && !root.classList.contains("nav-compact") && bar ? bar.offsetHeight : 0,
+            hide: hide,
+            // "top" im Stylesheet: Abstand zum Fensterrand, davon ab die zuletzt gesetzte --header-hide (layout.css)
+            edge: header.classList.contains("is-sticky")
+                ? Math.round(height - hide + px(style, "top") + px(style, "--header-hide"))
+                : px(style, "--adminbar-h"),
         };
     };
 
@@ -208,7 +216,7 @@
         var header = doc.querySelector("[data-site-header]");
         if (header.classList.contains("is-sticky")) {
             header.style.setProperty("--header-hide", metrics.hide + "px");
-            root.style.setProperty("--sticky-offset", metrics.height - metrics.hide + "px");
         }
+        root.style.setProperty("--sticky-offset", metrics.edge + "px");
     }
 })(document);

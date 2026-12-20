@@ -6,7 +6,6 @@
         font-size: var(--general-font-size, 16px);
         -webkit-text-size-adjust: 100%;
         scroll-behavior: smooth;
-        scroll-padding-top: calc(var(--sticky-offset, 0px) + 1rem);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -324,6 +323,13 @@
     opacity: 0.7;
     text-decoration: none;
     display: inline-block;
+}
+
+/* Sprungziele landen unter dem festen Header (--sticky-offset: seine Unterkante, header-fit.js). Nur hier:
+   Ein eigenes scroll-margin-top am Ziel kaeme dazu. Ungelayert und genauer als :root, weil WordPress dort
+   fuer die Toolbar nur deren Hoehe setzt (admin-bar.css) - angemeldet lagen die Ziele unter dem Header. */
+html:root {
+    scroll-padding-top: calc(var(--sticky-offset, 0px) + 1rem);
 }
 
 /* Bildschirmleser-Text (WP-Core-Klasse) */

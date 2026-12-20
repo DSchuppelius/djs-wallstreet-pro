@@ -1,5 +1,16 @@
 ### Versionhistory
 
+#### Version 3.69.0:
+
+1. Menue im Header: "Fehler & Loesungen", "Ratgeber" und "Mediathek" stehen unter einem gemeinsamen Punkt "Wissen", sobald mindestens zwei davon in der obersten Ebene des Hauptmenues sind. Das spart Platz, das Menue klappt seltener hinter den Menue-Button. Das gespeicherte Menue bleibt unveraendert, von Hand einsortierte Punkte auch. Abschalten und umbenennen: Customizer > Globale Optionen
+2. Befehle: Der Knopf "Kopieren" ist ein Symbol rechts in der ersten Zeile, der leere Streifen ueber dem Befehl entfaellt. Nach dem Kopieren zeigt er gruen einen Haken. Vorleseprogramme nennen ihn weiter beim Namen, am Zeiger steht er als Hinweis. Lange Zeilen scrollen neben dem Knopf, nicht darunter durch
+3. Ratgeber: Ein aufgeklapptes Tool nutzt die ganze Breite des Kastens. Auf der Strecke rueckt die Seitenspalte dafuer unter die Schritte, solange es offen ist (660 -> 990 px), an der Werkbank entfaellt die Obergrenze von 768 px. Der Knopf bleibt beim Auf- und Zuklappen, wo er ist
+4. Behoben, angemeldet mit WordPress-Toolbar: "0 von 4 Schritten erledigt" lag beim Scrollen halb unter dem Header, Sprungziele ebenso. --sticky-offset ist jetzt, was oben wirklich verdeckt bleibt: fester Header samt Toolbar, ohne festen Header nur die Toolbar
+5. Behoben: Sprungziele in Inhalten und Ratgebern landeten doppelt so weit unter dem Header wie gedacht (scroll-padding und scroll-margin zaehlten beide)
+6. Behoben, "Fehler & Loesungen", Ratgeber und Mediathek: Das Stylesheet des Themes stand dort vor denen der Plugins, und deren Regeln galten. Sichtbar am Cookie-Knopf, der auf Telefon und Tablet so hoch war wie das Fenster und den Text verdeckte
+7. Neue Texte in zwoelf Sprachen
+8. Tests: tests/catalog-menu.test.php, Reihenfolge der Stylesheets (tests/solutions.test.php), Header mit Toolbar (tests/forced-reflow.test.mjs)
+
 #### Version 3.68.1:
 
 1. Behoben, Ratgeber: Bilder und Galerien in den Schritten klebten am Text darueber. Eine Regel von WordPress fuer <figure> hob den Abstand auf; fuer den uebrigen Inhalt war das schon behoben, die Abschnitte eines Ratgebers fehlten. Am Ende eines Schritts bleibt kein doppelter Abstand mehr

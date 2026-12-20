@@ -129,6 +129,7 @@ $djs_dateien = [
     'pagination/theme_pagination',
     'menu/nav_walker',
     'menu/tool_menu',
+    'menu/catalog_menu',
     'basic/blog',
     'basic/archive',
     'basic/generator',
