@@ -10,7 +10,7 @@ Regeln fuer fail2ban, die zum Theme DJS-Wallstreet-Pro gehoeren. Das Theme sagt 
 | `djs-page-flood`    | 90 Seiten in 1 Minute                                              | 10 Minuten, bei Wiederholung bis 1 Woche   |
 | `djs-page-harvest`  | 900 Seiten in 1 Stunde                                             | 1 Stunde, bei Wiederholung bis 1 Woche     |
 
-- Gezaehlt werden nur Seiten: keine Bilder, Schriften und Skripte, keine Verwaltung, keine REST-Schnittstelle, keine Weiterleitungen.
+- Gezaehlt werden nur Seiten: keine Bilder, Schriften und Skripte, keine Verwaltung, keine REST-Schnittstelle, keine Weiterleitungen, keine versteckten Dateien wie `/.env`.
 - Gesperrt werden nur die Ports 80 und 443. SSH bleibt offen, niemand schliesst sich aus.
 - Suchmaschinen und KI-Suchen, die sich an die robots.txt halten, sind ausgenommen - nach den Adressen, die ihre Betreiber veroeffentlichen, nicht nach dem Namen. Den kann jeder schreiben. Die Listen stehen in `known-crawlers.json` und werden woechentlich geladen. Ausgenommen ist auch Jetpack, dessen Sicherung die Website mit Tausenden Abrufen nacheinander liest.
 - Zaehlen und Sperren gelten je Adresse. Ein Programm mit Tausenden Adressen haelt das nicht auf.
@@ -75,7 +75,7 @@ Steht vor dem Webserver ein Proxy oder ein CDN, enthaelt das Protokoll dessen Ad
 
 ## Git-Ordner
 
-Liegt das Theme als Git-Arbeitskopie auf dem Server, liefert Apache ohne Sperre auch `.git/config` und den ganzen Verlauf aus. Die `.htaccess` im Theme und in den djs-Plugins verhindert das je Ordner, `apache/djs-hidden-files.conf` auf dem ganzen Server; `install.sh` richtet sie mit ein, wenn es Apache nach Art von Debian findet.
+Liegt das Theme als Git-Arbeitskopie auf dem Server, liefert Apache ohne Sperre auch `.git/config` und den ganzen Verlauf aus. Die `.htaccess` im Theme und in den djs-Plugins verhindert das je Ordner, `apache/djs-hidden-files.conf` auf dem ganzen Server. Die Regel greift nur, wo es den Ordner wirklich gibt; alle anderen Abrufe von `/.git` beantwortet weiterhin die Website; `install.sh` richtet sie mit ein, wenn es Apache nach Art von Debian findet.
 
 nginx liest keine `.htaccess`. Dort in den `server`-Block:
 
