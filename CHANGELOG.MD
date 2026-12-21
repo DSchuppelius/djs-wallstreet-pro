@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.78.1:
+
+1. Behoben: In der robots.txt fehlte das Verbot der Falle in der Gruppe, die WP-Optimize anhaengt. Falle und Vorbehalt kommen jetzt nach allen Plugins
+2. server/install.sh: Unter ISPConfig und Plesk lesen die Regeln nur das Protokoll der Website, in der das Theme liegt. Bisher zaehlten auch die anderen Websites des Servers mit; Webmail oder Nextcloud fragen im Hintergrund so oft nach, dass ein Buero hinter einer Adresse gesperrt worden waere. Liest es doch mehrere, sagt es das. Eingetragene Pfade bleiben: einmal mit --log aufrufen
+3. Neu: server/log-report.py zeigt, wer mitliest - gepruefte Suchmaschinen, Programme, Browser und solche, die sich nur als Browser ausgeben. Ohne einzelne Adressen
+4. server/README.md erklaert die Zahlen von fail2ban-client status
+5. Tests: Reihenfolge der robots.txt (tests/crawler-trap.test.php), Protokoll der eigenen Website und Auswertung (tests/server-install.test.mjs)
+
 #### Version 3.78.0:
 
 1. KI-Training ablehnen, Suche und KI-Suche erlauben: Die robots.txt nennt das gemeinsame Zeichen "__usage_ai-training", das Anthropic, Google, Microsoft und OpenAI im Oktober 2026 angekuendigt haben, dazu 31 Crawler mit Namen (functions/theme/ai-training-crawlers.json) und "Content-Signal" fuer das, was erlaubt bleibt. Denselben Vorbehalt tragen jede Seite (<meta> und Kopfzeile nach TDMRep), /.well-known/tdmrep.json und /llms.txt. Abschalten: Customizer > Globale Optionen

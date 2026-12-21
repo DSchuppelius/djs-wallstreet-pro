@@ -123,6 +123,8 @@ foreach (["style.css", "assets/dist/css/style.min.css", "assets/js/tools.js", "a
 }
 
 check("Datei wird geladen", str_contains($lies("functions.php"), "'theme/crawler_trap'"), true);
+$prioritaet = static fn(string $datei): string => preg_match('/add_filter\("robots_txt".*?\n\}, ([^)]+)\);/s', $lies($datei), $found) ? $found[1] : "";
+check("robots.txt: nach allen Plugins, die Falle vor dem Vorbehalt", [$prioritaet("functions/theme/crawler_trap.php"), $prioritaet("functions/theme/ai_training.php")], ["PHP_INT_MAX - 1", "PHP_INT_MAX"]);
 check("Vorgabe im Setup: an", str_contains($lies("theme_setup_data.php"), '"crawler_trap_enabled" => true,'), true);
 check("Customizer: Einstellung", str_contains($lies("functions/customizer/childs/customizer-global.php"), '"crawler_trap_enabled", ['), true);
 

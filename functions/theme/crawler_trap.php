@@ -39,7 +39,7 @@ function djs_crawler_trap_enabled(): bool {
     return (bool) apply_filters("djs_crawler_trap_enabled", $on);
 }
 
-// Vor dem Abschnitt gegen KI-Training (100), nach den Gruppen der Plugins
+// Vor dem Abschnitt gegen KI-Training, nach den Gruppen der Plugins (WP-Optimize haengt seine mit 99 an)
 add_filter("robots_txt", static function ($robots) {
     $on = djs_crawler_trap_enabled();
     // Nur ein echter Abruf zaehlt, nicht die Vorschau eines Plugins
@@ -51,7 +51,7 @@ add_filter("robots_txt", static function ($robots) {
         }
     }
     return $on ? DJS_Crawler_Trap::robots((string) $robots) : $robots;
-}, 90);
+}, PHP_INT_MAX - 1);
 
 add_action("wp_footer", static function (): void {
     if (djs_host_root() === "" || !djs_crawler_trap_enabled() || !DJS_Crawler_Trap::announced(get_option(DJS_CRAWLER_TRAP_SEEN), time())) {

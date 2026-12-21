@@ -57,10 +57,10 @@ function djs_ai_training_policy_url(): string {
     return $root === "" ? "" : untrailingslashit($root) . DJS_AI_Training::POLICY_PATH;
 }
 
-// Spaet, damit auch die Gruppen der Plugins schon da sind
+// Ganz zuletzt, damit auch die Gruppen der Plugins schon da sind (WP-Optimize haengt seine mit 99 an)
 add_filter("robots_txt", static function ($robots) {
     return djs_ai_training_refused() ? DJS_AI_Training::robots((string) $robots, djs_ai_training_crawlers()) : $robots;
-}, 100);
+}, PHP_INT_MAX);
 
 add_action("send_headers", static function (): void {
     if (headers_sent() || !djs_ai_training_refused()) {
