@@ -14,8 +14,9 @@
  * Skript auf dem Server selbst (fail2ban-client -t), was die Filter treffen: tests/crawler-trap.test.php.
  */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -220,6 +221,50 @@ test("Auswertung: Besucher, Suchmaschinen, Programme", { skip: ohne }, (t) => {
     assert.equal(verknuepft.status, 0, verknuepft.stderr);
     assert.match(verknuepft.stdout, /^1 Protokolle, 24 Stunden: 7 Seiten von 5 Adressen$/m);
     assert.equal(bericht(join(ordner, "tot-access.log")).status, 1);
+});
+
+// Mit einem echten Apache, wo es einen gibt: Git-Ordner bleiben zu, alles andere entscheidet die Website
+const apache = ["/usr/sbin/apache2", "/usr/sbin/httpd"].find(existsSync);
+const module = ["/usr/lib/apache2/modules", "/usr/lib64/httpd/modules"].find(existsSync);
+test("Apache: nur echte Git-Ordner", { skip: !apache || !module || process.getuid?.() === 0 ? "braucht Apache und einen Nutzer ohne Rechte" : false }, async (t) => {
+    const ort = mkdtempSync(join(tmpdir(), "djs-apache-"));
+    t.after(() => rmSync(ort, { recursive: true, force: true }));
+    mkdirSync(join(ort, "web/theme/.git"), { recursive: true });
+    writeFileSync(join(ort, "web/theme/.git/config"), "geheim");
+    writeFileSync(join(ort, "web/theme/.gitignore"), "geheim");
+    writeFileSync(join(ort, "web/a.txt"), "a");
+    writeFileSync(join(ort, "web/eigen.txt"), "eigen");
+    writeFileSync(join(ort, "web/.htaccess"), "RewriteEngine On\nRewriteCond %{REQUEST_FILENAME} !-f\nRewriteRule ^\\.git/ /eigen.txt [L]\n");
+    const port = await new Promise((fertig) => {
+        const frei = createServer().listen(0, "127.0.0.1", () => { const nummer = frei.address().port; frei.close(() => fertig(nummer)); });
+    });
+    writeFileSync(join(ort, "httpd.conf"), [
+        "ServerName localhost", `Listen 127.0.0.1:${port}`, `PidFile ${ort}/pid`, `ErrorLog ${ort}/error.log`,
+        ...["mpm_event", "authz_core", "alias", "rewrite"].map((name) => `LoadModule ${name}_module ${module}/mod_${name}.so`),
+        `Include "${join(quelle, "apache/djs-hidden-files.conf")}"`,
+        "<Directory />", "Options FollowSymLinks", "AllowOverride FileInfo", "Require all granted", "</Directory>",
+        `<VirtualHost 127.0.0.1:${port}>`, `DocumentRoot ${ort}/web`, `AliasMatch "^/direkt/\\.git/" "${ort}/web/eigen.txt"`, "</VirtualHost>", "",
+    ].join("\n"));
+    const lauf = spawn(apache, ["-f", join(ort, "httpd.conf"), "-DFOREGROUND"], { stdio: "ignore" });
+    t.after(() => lauf.kill("SIGTERM"));
+    const hole = async (pfad) => {
+        for (let versuch = 0; ; versuch++) {
+            try {
+                const antwort = await fetch(`http://127.0.0.1:${port}${pfad}`);
+                return [antwort.status, antwort.ok ? await antwort.text() : ""];
+            } catch (fehler) {
+                if (versuch > 40) throw fehler;
+                await new Promise((weiter) => setTimeout(weiter, 100));
+            }
+        }
+    };
+    assert.deepEqual(await hole("/a.txt"), [200, "a"]);
+    for (const pfad of ["/theme/.git/config", "/theme/.git/", "/theme/.git", "/theme/%2egit/config", "/theme/.gitignore"]) {
+        assert.deepEqual(await hole(pfad), [403, ""], pfad);
+    }
+    assert.deepEqual(await hole("/.git/config"), [200, "eigen"], "Regel der Website in der .htaccess");
+    assert.deepEqual(await hole("/direkt/.git/config"), [200, "eigen"], "Regel der Website in der Konfiguration");
+    assert.equal((await hole("/gibt/es/.git/nicht"))[0], 404);
 });
 
 test("entfernen nimmt alles zurueck", { skip: ohne }, (t) => {

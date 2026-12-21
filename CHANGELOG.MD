@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.79.3:
+
+1. Server-Regeln: Die Apache-Regel gegen offene Git-Ordner greift nur noch, wo es den Ordner wirklich gibt. Sie beantwortete bisher jeden Abruf von /.git auf dem ganzen Server selbst und kam damit eigenen Regeln der Websites zuvor. Nach dem Einspielen install.sh noch einmal starten
+2. Server-Regeln: Abrufe versteckter Dateien (/.env, /.git/config) und von Kopien der wp-config.php zaehlen nicht mehr als Seiten
+3. Tests: die Apache-Regel an einem echten Apache, die Zaehlung (tests/server-install.test.mjs, tests/crawler-trap.test.php)
+
 #### Version 3.79.2:
 
 1. Server-Regeln: Beim Scharfstellen (install.sh --arm) beginnt die Zaehlung von vorn. fail2ban behielt sonst die Eintraege aus dem Zuschauen und hielt sie fuer gesperrt, ohne je eine Sperre gesetzt zu haben - gerade die auffaelligsten Adressen kamen weiter durch, bis der Eintrag ablief

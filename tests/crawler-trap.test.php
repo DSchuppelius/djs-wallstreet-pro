@@ -73,7 +73,7 @@ $filter = static function (string $name) use ($lies): string {
     preg_match_all('/^(\w+)\s*=[ ]?(.*)$/m', $lies("server/fail2ban/filter.d/$name.conf"), $found, PREG_SET_ORDER);
     $values = array_column($found, 2, 1);
     $regex = preg_replace_callback('/%\((\w+)\)s/', static fn(array $m): string => trim($values[$m[1]] ?? "FEHLT"), $values["failregex"] ?? "");
-    return "~" . str_replace("<ADDR>", "(?<adresse>[0-9a-fA-F.:]+)", $regex) . "~";
+    return "\x01" . str_replace("<ADDR>", "(?<adresse>[0-9a-fA-F.:]+)", $regex) . "\x01"; // Trennzeichen, das in keinem Filter steht
 };
 /** Eine Zeile aus dem Protokoll; fail2ban schneidet das Datum vor dem Vergleich heraus */
 $zeile = static fn(string $anfrage, int $code = 200, string $host = "", string $nutzer = "-"): string =>
@@ -92,12 +92,12 @@ foreach (["GET /djs-indexierung/ HTTP/1.1", "GET /blog/djs-index/ HTTP/1.1", "GE
 check("Filter Falle: Adresse aus dem Theme", str_contains($falle, rtrim(DJS_Crawler_Trap::PATH, "/")), true);
 
 $seiten = $filter("djs-page-flood");
-foreach (["GET / HTTP/1.1", "GET /blog/ HTTP/2.0", "GET /en/blog/ HTTP/1.1", "GET /seite.html HTTP/1.1", "GET /index.php?p=12 HTTP/1.1", "GET /foo.php/bar HTTP/1.1", "GET /?s=wp-content HTTP/1.1", "GET /tools/version-1.2-erklaert/ HTTP/1.1", "GET /tools/x/?datei=bild.png&y=1 HTTP/1.1", "GET /feed/ HTTP/1.1", "POST /kontakt/ HTTP/1.1"] as $anfrage) {
+foreach (["GET / HTTP/1.1", "GET /blog/ HTTP/2.0", "GET /en/blog/ HTTP/1.1", "GET /seite.html HTTP/1.1", "GET /index.php?p=12 HTTP/1.1", "GET /foo.php/bar HTTP/1.1", "GET /?s=wp-content HTTP/1.1", "GET /tools/version-1.2-erklaert/ HTTP/1.1", "GET /tools/x/?datei=bild.png&y=1 HTTP/1.1", "GET /feed/ HTTP/1.1", "GET /loesungen/wp-config-php-bearbeiten/ HTTP/1.1", "GET /?s=/.env HTTP/1.1", "POST /kontakt/ HTTP/1.1"] as $anfrage) {
     check("Filter Seiten zaehlt: $anfrage", preg_match($seiten, $zeile($anfrage)), 1);
 }
 check("Filter Seiten zaehlt auch Fehler", preg_match($seiten, $zeile("GET /x/ HTTP/1.1", 404)) . preg_match($seiten, $zeile("GET /x/ HTTP/1.1", 503)), "11");
 check("Filter Seiten: Name der Website davor", preg_match($seiten, $zeile("GET /blog/ HTTP/1.1", 200, "a.example:443 ")), 1);
-foreach (["GET /wp-content/uploads/a.jpg HTTP/1.1", "GET /wp-json/djs/v1/media HTTP/1.1", "GET /en/wp-json/djs/v1/media HTTP/1.1", "POST /wp-admin/admin-ajax.php HTTP/1.1", "GET /wp-login.php HTTP/1.1", "GET /favicon.ico HTTP/1.1", "GET /robots.txt HTTP/1.1", "GET /sitemap.xml HTTP/1.1", "GET /.well-known/security.txt HTTP/1.1", "GET /wp-includes/js/x.js?ver=1.2 HTTP/1.1", "GET /bild.webp?x=1 HTTP/1.1", "POST /wp-cron.php?doing_wp_cron=1.2 HTTP/1.1", "OPTIONS / HTTP/1.1"] as $anfrage) {
+foreach (["GET /wp-content/uploads/a.jpg HTTP/1.1", "GET /wp-json/djs/v1/media HTTP/1.1", "GET /en/wp-json/djs/v1/media HTTP/1.1", "POST /wp-admin/admin-ajax.php HTTP/1.1", "GET /wp-login.php HTTP/1.1", "GET /favicon.ico HTTP/1.1", "GET /robots.txt HTTP/1.1", "GET /sitemap.xml HTTP/1.1", "GET /.well-known/security.txt HTTP/1.1", "GET /wp-includes/js/x.js?ver=1.2 HTTP/1.1", "GET /bild.webp?x=1 HTTP/1.1", "GET /.env HTTP/1.1", "GET /.env.production HTTP/1.1", "GET /shop/.git/config HTTP/1.1", "GET /.aws/credentials HTTP/1.1", "GET /wp-config.php~ HTTP/1.1", "GET /wp-config.php.save HTTP/1.1", "GET /alt/.wp-config.php.swp HTTP/1.1", "POST /wp-cron.php?doing_wp_cron=1.2 HTTP/1.1", "OPTIONS / HTTP/1.1"] as $anfrage) {
     check("Filter Seiten zaehlt nicht: $anfrage", preg_match($seiten, $zeile($anfrage)), 0);
 }
 check("Filter Seiten: Weiterleitung und unveraendert nicht", preg_match($seiten, $zeile("GET /x/ HTTP/1.1", 301)) . preg_match($seiten, $zeile("GET /x/ HTTP/1.1", 304)), "00");
