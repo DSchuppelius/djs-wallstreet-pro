@@ -12,7 +12,10 @@
  */
 defined("ABSPATH") || exit;
 
-$record = $args["record"]; ?>
+$record = $args["record"] ?? null;
+if (!is_array($record)) {
+    return;
+} ?>
 <a class="media-disc" href="<?php echo esc_url($record["url"]); ?>" style="--hue:<?php echo (int) $record["hue"]; ?>;--l:<?php echo (int) $record["light"]; ?>%">
     <span class="media-sleeve" aria-hidden="true">
         <span class="media-sleeve__series"><?php echo esc_html($record["crate"]); ?></span>

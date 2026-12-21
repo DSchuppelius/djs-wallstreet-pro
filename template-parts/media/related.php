@@ -14,9 +14,10 @@
  */
 defined("ABSPATH") || exit;
 
-$self  = djs_media_pages()->entry((int) $args["post_id"]);
-$kind  = $self ? djs_media_kind_of($self) : "shows";
-$mates = djs_media_mates((int) $args["post_id"], $kind);
+$post_id = (int) ($args["post_id"] ?? 0);
+$self    = djs_media_pages()->entry($post_id);
+$kind    = $self ? djs_media_kind_of($self) : "shows";
+$mates   = djs_media_mates($post_id, $kind);
 if (!$mates) {
     return;
 }

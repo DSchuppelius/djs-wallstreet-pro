@@ -13,7 +13,10 @@
  */
 defined("ABSPATH") || exit;
 
-$entry = $args["entry"];
+$entry = $args["entry"] ?? null;
+if (!is_array($entry)) {
+    return;
+}
 $file  = (string) ($entry["file"] ?? ""); ?>
 <a class="media-frame<?php echo $file === "" ? " media-frame--channel" : ""; ?>" href="<?php echo esc_url((string) $entry["url"]); ?>"<?php
     if (!empty($args["strip"])) { ?> data-media-frame="<?php echo esc_attr(djs_media_key($entry)); ?>"<?php echo !empty($args["current"]) ? ' aria-current="true"' : "";
