@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.71.1:
+
+1. Behoben, "Passt dazu" bei Sendungen: Ein langer Sendername ("Naturgewalten", "Dokumentationen") schob die Laufzeit ueber den rechten Rand der Huelle, am Telefon bis zu 63 px, auf breiten Bildschirmen bis zu 30 px. Jetzt bricht er um; passt sein laengstes Wort nicht neben die Laufzeit, steht sie in der Zeile darunter
+2. Behoben, Huellen ohne Laufzeit: Der Sender stand 14 px hoeher als auf den Huellen daneben
+3. Tests: Fuss der Huellen (tests/media.test.php)
+
 #### Version 3.71.0:
 
 1. Mediathek, "Passt dazu" auf den Seiten einzelner Eintraege: Statt fuer alles derselben leeren Farbkarten steht dort jetzt der Gegenstand der Art. Musik zeigt Huellen, aus denen die Platte schaut (beim Zeigen kommt sie ein Stueck heraus), Filmtipps die Plakate der Wand in der Farbe ihrer Gruppe, eigene Videos ein Stueck Filmstreifen mit Standbildern, Sendungen die Huellen des Regals mit Laufzeit und Sender. Geraeusche behalten ihre Tasten
