@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gehoert eine Adresse zu einer Suchmaschine, die sich an die robots.txt haelt?
+"""Gehoert eine Adresse zu einer Suchmaschine, die sich an die robots.txt haelt, oder zu Jetpack?
 
 Der Name im User-Agent beweist nichts, den kann jeder schreiben. Die Betreiber veroeffentlichen
 deshalb die Adressen ihrer Crawler; known-crawlers.json nennt die Listen.
@@ -26,15 +26,16 @@ LIMIT = 4 * 1024 * 1024
 
 
 def ranges(document):
-    """Die Adressbereiche einer Liste: {"prefixes": [{"ipv4Prefix": "..."}, {"ipv6Prefix": "..."}]}"""
+    """Die Adressbereiche einer Liste: {"prefixes": [{"ipv4Prefix": "..."}, {"ipv6Prefix": "..."}]}
+    wie bei den Suchmaschinen oder einfach ["...", "..."] wie bei Jetpack"""
+    if isinstance(document, dict):
+        document = [entry.get(key) for entry in document.get("prefixes", []) for key in ("ipv4Prefix", "ipv6Prefix")]
     found = set()
-    for entry in document.get("prefixes", []):
-        for key in ("ipv4Prefix", "ipv6Prefix"):
-            if entry.get(key):
-                network = ipaddress.ip_network(str(entry[key]).strip(), strict=False)
-                if network.prefixlen < WIDEST[network.version]:
-                    raise ValueError("Bereich zu gross: %s" % network)
-                found.add(str(network))
+    for entry in filter(None, document):
+        network = ipaddress.ip_network(str(entry).strip(), strict=False)
+        if network.prefixlen < WIDEST[network.version]:
+            raise ValueError("Bereich zu gross: %s" % network)
+        found.add(str(network))
     if not found:
         raise ValueError("keine Adressen in der Liste")
     return sorted(found)
