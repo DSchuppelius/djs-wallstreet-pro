@@ -161,11 +161,19 @@ class theme_global_customizer extends DJS_Theme_Customizer {
             "priority" => 100,
         ]);
 
-        // KI-Training ablehnen (functions/theme/ai_training.php) und Falle (functions/theme/crawler_trap.php)
+        // KI-Training ablehnen (functions/theme/ai_training.php), SEO-Werkzeuge (seo_crawlers.php), Falle (crawler_trap.php)
         $this->option($wp_customize, "ai_training_refused", [
             "label" => esc_html__("Refuse the training of AI models", "djs-wallstreet-pro"),
             "description" => esc_html__("States in robots.txt, in the head of every page and in /.well-known/tdmrep.json that the content must not be used to train AI models. Search engines and AI search may still use the pages and link to them.", "djs-wallstreet-pro")
                 . (is_file(ABSPATH . "robots.txt") ? " " . esc_html__("Attention: The root directory contains a robots.txt file. The web server delivers that one, so the rules of the theme do not get out. Please delete the file or add the rules there.", "djs-wallstreet-pro") : ""),
+            "section" => "themeoptions_section_settings",
+            "type" => "checkbox",
+            "priority" => 100,
+        ], ["sanitize_callback" => "sanitize_boolean_field"]);
+
+        $this->option($wp_customize, "seo_crawlers_refused", [
+            "label" => esc_html__("Keep crawlers of SEO tools out", "djs-wallstreet-pro"),
+            "description" => esc_html__("Tells the crawlers of Semrush and SE Ranking in robots.txt to stay away. They read the whole website for databases that competitors use as well. This has no effect on search engines. Switch it off if you work with these tools yourself.", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "checkbox",
             "priority" => 100,

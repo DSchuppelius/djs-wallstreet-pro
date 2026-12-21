@@ -38,8 +38,8 @@ function djs_ai_training_refused(): bool {
  * @return list<string>
  */
 function djs_ai_training_crawlers(): array {
-    $names = DJS_AI_Training::crawlers(wp_json_file_decode(__DIR__ . "/ai-training-crawlers.json", ["associative" => true]));
-    return DJS_AI_Training::crawlers(["crawlers" => (array) apply_filters("djs_ai_training_crawlers", $names)]);
+    $names = DJS_Robots_Txt::names(wp_json_file_decode(__DIR__ . "/ai-training-crawlers.json", ["associative" => true]));
+    return DJS_Robots_Txt::names(["crawlers" => (array) apply_filters("djs_ai_training_crawlers", $names)]);
 }
 
 /**

@@ -2576,3 +2576,11 @@ msgstr "Bara en dold länk leder hit. Människor ser den inte, och robots.txt be
 #: functions/theme/crawler_trap.php:79
 msgid "Back to homepage"
 msgstr "Tillbaka till startsidan"
+
+#: functions/customizer/childs/customizer-global.php:175
+msgid "Keep crawlers of SEO tools out"
+msgstr "Håll sökrobotar från SEO-verktyg ute"
+
+#: functions/customizer/childs/customizer-global.php:176
+msgid "Tells the crawlers of Semrush and SE Ranking in robots.txt to stay away. They read the whole website for databases that competitors use as well. This has no effect on search engines. Switch it off if you work with these tools yourself."
+msgstr "Ber i robots.txt sökrobotarna från Semrush och SE Ranking att hålla sig borta. De läser hela webbplatsen för databaser som även konkurrenter använder. Det påverkar inte sökmotorer. Stäng av om du själv arbetar med dessa verktyg."

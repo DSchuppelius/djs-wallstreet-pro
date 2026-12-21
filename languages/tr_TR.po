@@ -2516,3 +2516,11 @@ msgstr "Buraya yalnızca gizli bir bağlantı götürür. İnsanlar onu görmez 
 #: functions/theme/crawler_trap.php:79
 msgid "Back to homepage"
 msgstr "Ana sayfaya dön"
+
+#: functions/customizer/childs/customizer-global.php:175
+msgid "Keep crawlers of SEO tools out"
+msgstr "SEO araçlarının tarayıcılarını dışarıda tut"
+
+#: functions/customizer/childs/customizer-global.php:176
+msgid "Tells the crawlers of Semrush and SE Ranking in robots.txt to stay away. They read the whole website for databases that competitors use as well. This has no effect on search engines. Switch it off if you work with these tools yourself."
+msgstr "robots.txt içinde Semrush ve SE Ranking tarayıcılarından uzak durmalarını ister. Bunlar, rakiplerin de kullandığı veri tabanları için tüm web sitesini okur. Arama motorlarını etkilemez. Bu araçlarla kendiniz çalışıyorsanız kapatın."

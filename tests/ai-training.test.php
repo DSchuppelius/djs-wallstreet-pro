@@ -7,7 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Tests fuer den Vorbehalt gegen KI-Training, ohne WordPress: php tests/ai-training.test.php
+ * Tests fuer den Vorbehalt gegen KI-Training und die Sperre der SEO-Werkzeuge, ohne WordPress:
+ * php tests/ai-training.test.php
  *   - robots.txt: Signal in der Gruppe fuer alle, gemeinsames Zeichen, Crawler mit Namen; die Gruppen
  *     anderer Plugins bleiben, wie sie sind
  *   - Suche und KI-Suche stehen nie in der Liste
@@ -90,11 +91,11 @@ check("Einsetzen: ohne Regeln unveraendert", DJS_Robots_Txt::add($wp, []), $wp);
 /* ---------- Crawler ---------- */
 
 $data = json_decode($lies("functions/theme/ai-training-crawlers.json"), true);
-$crawlers = DJS_AI_Training::crawlers($data);
+$crawlers = DJS_Robots_Txt::names($data);
 check("Crawler: alle Eintraege der Datenliste gelten", count($crawlers), count($data["crawlers"] ?? []));
 check("Crawler: jeder mit Betreiber", array_filter($data["crawlers"], static fn(array $c): bool => ($c["operator"] ?? "") === ""), []);
-check("Crawler: keine Zeilenumbrueche, Leerzeichen, Platzhalter", DJS_AI_Training::crawlers(["crawlers" => ["Gut-Bot", "a\nDisallow: /", "*", "mit Leerzeichen", "", "gut-bot", ["name" => "Zwei"]]]), ["Gut-Bot", "Zwei"]);
-check("Crawler: kaputte Daten", DJS_AI_Training::crawlers(null), []);
+check("Crawler: keine Zeilenumbrueche, Leerzeichen, Platzhalter", DJS_Robots_Txt::names(["crawlers" => ["Gut-Bot", "a\nDisallow: /", "*", "mit Leerzeichen", "", "gut-bot", ["name" => "Zwei"]]]), ["Gut-Bot", "Zwei"]);
+check("Crawler: kaputte Daten", DJS_Robots_Txt::names(null), []);
 
 /* ---------- robots.txt wie live: Sitemap oben, WordPress, Gruppe eines Plugins ---------- */
 
@@ -116,6 +117,23 @@ foreach ($suche as $agent) {
     check("Suche: $agent haelt sich an die Regeln fuer alle", darf($robots, $agent, "/wp-content/uploads/wpo/liste.json"), false);
 }
 
+/* ---------- SEO-Werkzeuge ---------- */
+
+$seo = json_decode($lies("functions/theme/seo-crawlers.json"), true);
+$werkzeuge = DJS_Robots_Txt::names($seo);
+check("SEO: alle Eintraege der Datenliste gelten", count($werkzeuge), count($seo["crawlers"] ?? []));
+check("SEO: niemand steht in beiden Listen", array_values(array_intersect(array_map("strtolower", $werkzeuge), array_map("strtolower", $crawlers))), []);
+$beide = DJS_Robots_Txt::refuse($robots, "Crawlers of SEO tools", $werkzeuge);
+foreach (["SemrushBot", "SemrushBot-BA", "SiteAuditBot", "SERankingBacklinksBot"] as $agent) {
+    check("SEO: $agent durfte bisher", darf($robots, $agent, "/blog/"), true);
+    check("SEO: $agent bleibt draussen", darf($beide, $agent, "/blog/"), false);
+}
+foreach ($suche as $agent) {
+    check("SEO: $agent darf weiterhin", darf($beide, $agent, "/blog/"), true);
+}
+check("SEO: KI-Training bleibt verboten", darf($beide, "GPTBot", "/") || darf($beide, "__usage_ai-training", "/"), false);
+check("SEO: ohne Namen keine leere Gruppe", DJS_Robots_Txt::refuse($robots, "x", []), $robots);
+
 /* ---------- TDMRep ---------- */
 
 check("Adresse: Regeln", DJS_AI_Training::route("/.well-known/tdmrep.json", "/"), "rules");
@@ -134,6 +152,7 @@ check("Meta: Adresse maskiert", str_contains(DJS_AI_Training::meta('https://a.ex
 
 check("Datei wird geladen", str_contains($lies("functions.php"), "'theme/ai_training'"), true);
 check("Vorgabe im Setup: an", str_contains($lies("theme_setup_data.php"), '"ai_training_refused" => true,'), true);
+check("SEO: Datei, Vorgabe, Customizer", [str_contains($lies("functions.php"), "'theme/seo_crawlers'"), str_contains($lies("theme_setup_data.php"), '"seo_crawlers_refused" => true,'), str_contains($lies("functions/customizer/childs/customizer-global.php"), '"seo_crawlers_refused", [')], [true, true, true]);
 check("Customizer: Einstellung", str_contains($lies("functions/customizer/childs/customizer-global.php"), '"ai_training_refused", ['), true);
 
 echo $failed === 0 ? "OK: $passed Faelle bestanden\n" : "$failed von " . ($failed + $passed) . " Faellen fehlgeschlagen\n";

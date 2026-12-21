@@ -2578,3 +2578,11 @@ msgstr "Kun et skjult link fører hertil. Mennesker ser det ikke, og robots.txt 
 #: functions/theme/crawler_trap.php:79
 msgid "Back to homepage"
 msgstr "Tilbage til forsiden"
+
+#: functions/customizer/childs/customizer-global.php:175
+msgid "Keep crawlers of SEO tools out"
+msgstr "Hold crawlere fra SEO-værktøjer ude"
+
+#: functions/customizer/childs/customizer-global.php:176
+msgid "Tells the crawlers of Semrush and SE Ranking in robots.txt to stay away. They read the whole website for databases that competitors use as well. This has no effect on search engines. Switch it off if you work with these tools yourself."
+msgstr "Beder i robots.txt crawlerne fra Semrush og SE Ranking om at holde sig væk. De læser hele webstedet til databaser, som konkurrenter også bruger. Det har ingen betydning for søgemaskiner. Slå det fra, hvis du selv arbejder med disse værktøjer."

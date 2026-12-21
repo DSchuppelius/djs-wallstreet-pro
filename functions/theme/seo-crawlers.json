@@ -1,0 +1,16 @@
+{
+    "about": "Crawlers that collect data for SEO tools. No search engine belongs here. The tools of Semrush read a rule of their own each, so every name is listed.",
+    "sources": ["https://www.semrush.com/bot/", "https://help.seranking.com/hc/en-us/articles/23020353159964-SERankingBacklinksBot-Crawler"],
+    "checked": "2026-12-21",
+    "crawlers": [
+        { "name": "SemrushBot", "operator": "Semrush", "note": "Links and pages for the database" },
+        { "name": "SemrushBot-BA", "operator": "Semrush", "note": "Backlink Audit" },
+        { "name": "SemrushBot-SI", "operator": "Semrush", "note": "On Page SEO Checker" },
+        { "name": "SemrushBot-SWA", "operator": "Semrush", "note": "SEO Writing Assistant" },
+        { "name": "SemrushBot-OCOB", "operator": "Semrush", "note": "Content Toolkit" },
+        { "name": "SemrushBot-FT", "operator": "Semrush", "note": "Plagiarism Checker" },
+        { "name": "SemrushBot-ESI", "operator": "Semrush", "note": "Enterprise Site Intelligence" },
+        { "name": "SiteAuditBot", "operator": "Semrush", "note": "Site Audit" },
+        { "name": "SERankingBacklinksBot", "operator": "SE Ranking" }
+    ]
+}
