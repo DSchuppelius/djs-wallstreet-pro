@@ -22,6 +22,7 @@
         { "name": "PanguBot", "operator": "Huawei" },
         { "name": "ChatGLM-Spider", "operator": "Zhipu AI" },
         { "name": "ElevenlabsCrawler", "operator": "ElevenLabs" },
+        { "name": "Reflectionbot", "operator": "Reflection AI", "note": "Not documented by the operator; seen since the end of 2026." },
         { "name": "AI2Bot", "operator": "Allen Institute for AI" },
         { "name": "Ai2Bot-Dolma", "operator": "Allen Institute for AI" },
         { "name": "SBIntuitionsBot", "operator": "SB Intuitions" },

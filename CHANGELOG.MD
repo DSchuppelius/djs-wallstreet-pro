@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.79.1:
+
+1. Server-Regeln: Die Sicherung von Jetpack kommt auch ueber IPv6, die veroeffentlichte Liste nennt aber nur IPv4. Das Netz von Automattic steht jetzt dabei. Nach dem Einspielen install.sh noch einmal starten
+2. server/log-report.py sagt es, wenn Adressen noch nicht geladen sind, weil install.sh nach einer Aktualisierung nicht lief
+3. KI-Training: Reflectionbot (Reflection AI) steht jetzt auch in der Liste
+4. Tests: feste Bereiche und der Hinweis (tests/server-install.test.mjs)
+
 #### Version 3.79.0:
 
 1. robots.txt: Die Crawler der SEO-Werkzeuge Semrush und SE Ranking sind ausgesperrt. Sie lesen die ganze Website fuer Datenbanken, mit denen auch Mitbewerber arbeiten; auf Suchmaschinen hat das keinen Einfluss. Die Namen stehen in functions/theme/seo-crawlers.json. Abschalten: Customizer > Globale Optionen
