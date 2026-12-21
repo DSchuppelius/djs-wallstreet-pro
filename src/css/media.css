@@ -2027,6 +2027,12 @@
         white-space: nowrap;
     }
 
+    /* Eine Playlist ist hier die Hauptsache: so viel Titelliste, wie der Bildschirm hergibt. Unter 22rem (352px)
+       zeigt Spotify keine Liste mehr; ein Rest des Bildschirms bleibt frei, um daran vorbeizuscrollen. */
+    .media-body .is-list-embed iframe {
+        height: clamp(22rem, 75svh, 44rem);
+    }
+
     .media-note {
         font-size: 0.875rem;
         line-height: 1.45;
