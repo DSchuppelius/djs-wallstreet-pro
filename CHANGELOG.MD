@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.76.1:
+
+1. Mediathek: Videos bei Facebook laufen im Abendprogramm und auf der Plakatwand; vor der Zustimmung steht dort "Facebook" statt der Domain. Sie starten mit einem Druck auf den Player, von selbst liefe er nur ohne Ton. Braucht DJS-Wallstreet-Pro Extensions 1.31.0 und Post-Types 1.35.0
+2. Tests: Name des Anbieters (tests/media.test.php)
+
 #### Version 3.76.0:
 
 1. Mediathek, Mehrteiler: Die Laufzeit gilt jetzt fuer alle Teile zusammen, bisher stand dort nur die des ersten. Daneben steht, wie viele es sind ("2 h 16 min, 3 Teile") - im Katalog, in den Vorschlaegen, auf der Seite des Beitrags und im Abendprogramm
