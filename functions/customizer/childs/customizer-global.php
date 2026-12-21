@@ -161,6 +161,24 @@ class theme_global_customizer extends DJS_Theme_Customizer {
             "priority" => 100,
         ]);
 
+        // KI-Training ablehnen (functions/theme/ai_training.php) und Falle (functions/theme/crawler_trap.php)
+        $this->option($wp_customize, "ai_training_refused", [
+            "label" => esc_html__("Refuse the training of AI models", "djs-wallstreet-pro"),
+            "description" => esc_html__("States in robots.txt, in the head of every page and in /.well-known/tdmrep.json that the content must not be used to train AI models. Search engines and AI search may still use the pages and link to them.", "djs-wallstreet-pro")
+                . (is_file(ABSPATH . "robots.txt") ? " " . esc_html__("Attention: The root directory contains a robots.txt file. The web server delivers that one, so the rules of the theme do not get out. Please delete the file or add the rules there.", "djs-wallstreet-pro") : ""),
+            "section" => "themeoptions_section_settings",
+            "type" => "checkbox",
+            "priority" => 100,
+        ], ["sanitize_callback" => "sanitize_boolean_field"]);
+
+        $this->option($wp_customize, "crawler_trap_enabled", [
+            "label" => esc_html__("Trap for programs that ignore robots.txt", "djs-wallstreet-pro"),
+            "description" => esc_html__("Adds a link to every page that people do not see and that robots.txt forbids. The web server can block programs that follow it anyway; the rules for that are in the server folder of the theme.", "djs-wallstreet-pro"),
+            "section" => "themeoptions_section_settings",
+            "type" => "checkbox",
+            "priority" => 100,
+        ], ["sanitize_callback" => "sanitize_boolean_field"]);
+
         $this->option($wp_customize, "scroll_to_top_enabled", [
             "label" => esc_html__("Enable Scroll To Top Setting", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",

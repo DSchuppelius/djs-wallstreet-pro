@@ -1,0 +1,166 @@
+/*
+ * Created on   : Mon Dec 21 2026
+ * Author       : Daniel Jörg Schuppelius
+ * Author Uri   : https://schuppelius.org
+ * Filename     : server-install.test.mjs
+ * License      : GNU General Public License v3 or later
+ * License Uri  : http://www.gnu.org/licenses/gpl.html
+ *
+ * Test fuer server/install.sh und server/djs-known-crawler. Aufruf: node tests/server-install.test.mjs
+ * (laeuft auch in npm run check).
+ *
+ * Das Skript arbeitet hier in einem Wegwerf-Ordner (DJS_ROOT); fail2ban-client und die Befehle von
+ * Apache sind Platzhalter, die nur ihren Aufruf notieren. Ob fail2ban die Regeln annimmt, prueft das
+ * Skript auf dem Server selbst (fail2ban-client -t), was die Filter treffen: tests/crawler-trap.test.php.
+ */
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+const quelle = join(dirname(fileURLToPath(import.meta.url)), "..", "server");
+const ohne = process.platform === "win32" || spawnSync("python3", ["--version"]).status !== 0 ? "braucht sh und python3" : false;
+const liste = (prefixes) => `data:application/json,${encodeURIComponent(JSON.stringify({ prefixes }))}`;
+
+/** Ein kleiner Server: Ordner, Protokoll, Platzhalter fuer die Befehle, Kopie von server/ */
+function server({ besucher = 40, log = "var/log/apache2/a-access.log", crawlers } = {}) {
+    const root = mkdtempSync(join(tmpdir(), "djs-server-"));
+    const bin = join(root, "bin");
+    for (const ordner of ["bin", "etc/fail2ban/filter.d", "etc/fail2ban/jail.d", "etc/cron.weekly", "etc/apache2/conf-available", dirname(log)]) {
+        mkdirSync(join(root, ordner), { recursive: true });
+    }
+    for (const name of ["fail2ban-client", "apache2ctl", "a2enconf", "a2disconf"]) {
+        writeFileSync(join(bin, name), `#!/bin/sh\necho "${name} $*" >>"${root}/aufrufe"\n[ "${name} $1" != "fail2ban-client -t" ] || [ ! -f "${root}/kaputt" ]\n`);
+        chmodSync(join(bin, name), 0o755);
+    }
+    writeFileSync(join(root, log), Array.from({ length: 120 }, (_, i) => `198.51.100.${i % besucher} - - [21/Dec/2026:18:00:00 +0100] "GET /${i}/ HTTP/1.1" 200 1 "-" "-"\n`).join(""));
+    cpSync(quelle, join(root, "server"), { recursive: true });
+    writeFileSync(join(root, "server/known-crawlers.json"), JSON.stringify({ crawlers: crawlers ?? [{ name: "Suchbot", url: liste([{ ipv4Prefix: "192.0.2.0/24" }, { ipv6Prefix: "2001:db8::/48" }]) }] }));
+    return {
+        root,
+        start: (...args) => {
+            const lauf = spawnSync("sh", [join(root, "server/install.sh"), ...args], { env: { ...process.env, DJS_ROOT: root, PATH: `${bin}:${process.env.PATH}` }, encoding: "utf8" });
+            return { status: lauf.status, text: lauf.stdout + lauf.stderr };
+        },
+        crawler: (...args) => spawnSync("python3", [join(root, "server/djs-known-crawler"), ...args, "--cache", join(root, "var/lib/djs-known-crawler/ranges.json"), "--data", join(root, "server/known-crawlers.json")], { encoding: "utf8" }),
+        lies: (datei) => readFileSync(join(root, datei), "utf8"),
+        da: (datei) => existsSync(join(root, datei)),
+        ende: () => rmSync(root, { recursive: true, force: true }),
+    };
+}
+const lokal = "etc/fail2ban/jail.d/djs-wordpress.local";
+
+test("erst zuschauen, dann scharf, Einstellungen bleiben", { skip: ohne }, (t) => {
+    const s = server();
+    t.after(s.ende);
+    const eins = s.start("--allow", "203.0.113.7");
+    assert.equal(eins.status, 0, eins.text);
+    assert.match(eins.text, /Nur zuschauen/);
+    assert.match(s.lies(lokal), /^djs_action =$/m);
+    assert.match(s.lies(lokal), /^djs_ignoreip = 203\.0\.113\.7$/m);
+    assert.match(s.lies(lokal), /^djs_logpath = .*\/var\/log\/apache2\/\*access\*\.log$/m);
+    for (const datei of ["etc/fail2ban/jail.d/djs-wordpress.conf", "etc/fail2ban/filter.d/djs-crawler-trap.conf", "etc/fail2ban/filter.d/djs-page-flood.conf", "usr/local/sbin/djs-known-crawler", "etc/cron.weekly/djs-known-crawler", "etc/apache2/conf-available/djs-hidden-files.conf"]) {
+        assert.ok(s.da(datei), datei);
+    }
+    assert.match(s.lies("aufrufe"), /fail2ban-client -t\n[^]*fail2ban-client reload\n[^]*a2enconf -q djs-hidden-files\napache2ctl configtest\napache2ctl graceful/);
+
+    const zwei = s.start("--arm", "--allow", "2001:db8:1::7");
+    assert.equal(zwei.status, 0, zwei.text);
+    assert.match(s.lies(lokal), /^djs_action = %\(action_\)s$/m);
+    assert.match(s.lies(lokal), /^djs_ignoreip = 2001:db8:1::7 203\.0\.113\.7$/m);
+
+    const drei = s.start();
+    assert.match(drei.text, /Scharf/);
+    assert.match(s.lies(lokal), /^djs_ignoreip = 2001:db8:1::7 203\.0\.113\.7$/m);
+    assert.match(s.start("--observe").text, /Nur zuschauen/);
+});
+
+test("mehrere Protokolle bleiben beim naechsten Lauf", { skip: ohne }, (t) => {
+    const s = server();
+    t.after(s.ende);
+    writeFileSync(join(s.root, "zweites.log"), "");
+    assert.equal(s.start("--log", `${s.root}/var/log/apache2/*access.log`, "--log", `${s.root}/zweites.log`).status, 0);
+    const vorher = s.lies(lokal);
+    assert.match(vorher, /^djs_logpath = .*access\.log\n {2}.*zweites\.log$/m);
+    assert.equal(s.start().status, 0);
+    assert.equal(s.lies(lokal), vorher);
+});
+
+test("lehnt fail2ban die Regeln ab, bleibt der Zustand davor", { skip: ohne }, (t) => {
+    const s = server();
+    t.after(s.ende);
+    writeFileSync(join(s.root, "kaputt"), "");
+    const lauf = s.start();
+    assert.equal(lauf.status, 1);
+    assert.match(lauf.text, /wiederhergestellt/);
+    assert.ok(!s.da(lokal) && !s.da("etc/fail2ban/filter.d/djs-page-flood.conf"));
+    assert.doesNotMatch(s.lies("aufrufe"), /reload/);
+
+    rmSync(join(s.root, "kaputt"));
+    assert.equal(s.start("--allow", "203.0.113.7").status, 0);
+    const vorher = s.lies(lokal);
+    writeFileSync(join(s.root, "kaputt"), "");
+    assert.equal(s.start("--arm").status, 1);
+    assert.equal(s.lies(lokal), vorher);
+});
+
+test("hinter einem Proxy wird nicht scharf gestellt", { skip: ohne }, (t) => {
+    const s = server({ besucher: 1 });
+    t.after(s.ende);
+    const schauen = s.start();
+    assert.equal(schauen.status, 0, schauen.text);
+    assert.match(schauen.text, /Achtung: Fast alle Zeilen haben dieselbe Adresse/);
+    assert.equal(s.start("--arm").status, 1);
+});
+
+test("nginx vor Apache, falsche Angaben, kein Protokoll", { skip: ohne }, (t) => {
+    const s = server({ log: "var/log/nginx/access.log" });
+    t.after(s.ende);
+    assert.equal(s.start("--log", "/gibt/es/nicht*.log").status, 1);
+    assert.equal(s.start("--allow", "1.2.3.4;rm").status, 1);
+    assert.equal(s.start("--quatsch").status, 1);
+    assert.match(s.start("--help").text, /sudo sh install\.sh --arm/);
+    assert.ok(!s.da(lokal));
+    assert.equal(s.start().status, 0);
+    assert.match(s.lies(lokal), /nginx/);
+
+    const leer = server({ log: "var/anders.log" });
+    t.after(leer.ende);
+    assert.match(leer.start().text, /keine Zugriffsprotokolle/);
+});
+
+test("entfernen nimmt alles zurueck", { skip: ohne }, (t) => {
+    const s = server();
+    t.after(s.ende);
+    s.start("--arm");
+    writeFileSync(join(s.root, "etc/fail2ban/jail.d/eigenes.conf"), "bleibt");
+    assert.equal(s.start("--remove").status, 0);
+    for (const datei of [lokal, "etc/fail2ban/jail.d/djs-wordpress.conf", "etc/fail2ban/filter.d/djs-crawler-trap.conf", "usr/local/sbin/djs-known-crawler", "usr/local/share/djs-known-crawler", "var/lib/djs-known-crawler", "etc/cron.weekly/djs-known-crawler", "etc/apache2/conf-available/djs-hidden-files.conf"]) {
+        assert.ok(!s.da(datei), datei);
+    }
+    assert.ok(s.da("etc/fail2ban/jail.d/eigenes.conf"));
+});
+
+test("bekannte Crawler: nach Adresse, kaputte Listen aendern nichts", { skip: ohne }, (t) => {
+    const s = server();
+    t.after(s.ende);
+    assert.equal(s.crawler("check", "192.0.2.9").status, 1, "ohne Listen ist niemand bekannt");
+    assert.equal(s.crawler("update").status, 0);
+    for (const adresse of ["192.0.2.9", "2001:db8::1", "::ffff:192.0.2.9"]) {
+        const lauf = s.crawler("check", adresse);
+        assert.equal(lauf.status, 0, adresse);
+        assert.equal(lauf.stdout.trim(), "Suchbot");
+    }
+    for (const adresse of ["198.51.100.1", "2001:db8:1::1", "quatsch", ""]) {
+        assert.equal(s.crawler("check", adresse).status, 1, adresse);
+    }
+    for (const url of [liste([{ ipv4Prefix: "0.0.0.0/0" }]), liste([]), "data:text/plain,kein-json"]) {
+        writeFileSync(join(s.root, "server/known-crawlers.json"), JSON.stringify({ crawlers: [{ name: "Suchbot", url }] }));
+        s.crawler("update");
+        assert.equal(s.crawler("check", "192.0.2.9").status, 0, "der alte Stand bleibt");
+        assert.equal(s.crawler("check", "198.51.100.1").status, 1, "niemand sonst wird ausgenommen");
+    }
+});

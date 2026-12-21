@@ -1,0 +1,10 @@
+# Was nur zur Entwicklung gehoert, braucht kein Besucher: Git-Daten, Tests, Werkzeuge, Server-Regeln.
+# Ohne diese Sperre liefert Apache z. B. .git/config aus und fuehrt die Tests aus.
+# Die Muster nennen den Ordner davor, damit sie auch dann stimmen, wenn WordPress selbst in einem
+# Ordner "tools" liegt. nginx liest diese Datei nicht: server/README.md.
+<IfModule mod_alias.c>
+    RedirectMatch 404 "/\.git"
+    RedirectMatch 404 "/themes/[^/]+/(node_modules|server|tests|tools|vendor)(/|$)"
+    RedirectMatch 404 "/themes/[^/]+/(composer|package)(-lock)?\.(json|lock)$"
+    RedirectMatch 404 "/themes/[^/]+/phpstan\.[^/]+$"
+</IfModule>

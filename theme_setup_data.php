@@ -110,6 +110,9 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             // security.txt: an, Kontakt leer = E-Mail des Profils, sonst Kontaktseite
             "security_txt_enabled" => true,
             "security_txt_contact" => "",
+            // KI-Training ablehnen (Suche und KI-Suche erlaubt), Falle fuer Crawler, die die robots.txt missachten
+            "ai_training_refused" => true,
+            "crawler_trap_enabled" => true,
             "a_underlined" => true,
 
             "max_archive_year" => 5,

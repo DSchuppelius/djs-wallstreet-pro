@@ -2546,3 +2546,35 @@ msgstr "Tom: %s"
 #: functions/menu/catalog_menu.php
 msgid "Help & tools"
 msgstr "Hjælp og værktøjer"
+
+#: functions/customizer/childs/customizer-global.php:166
+msgid "Refuse the training of AI models"
+msgstr "Afvis træning af AI-modeller"
+
+#: functions/customizer/childs/customizer-global.php:167
+msgid "States in robots.txt, in the head of every page and in /.well-known/tdmrep.json that the content must not be used to train AI models. Search engines and AI search may still use the pages and link to them."
+msgstr "Angiver i robots.txt, i hovedet på hver side og i /.well-known/tdmrep.json, at indholdet ikke må bruges til at træne AI-modeller. Søgemaskiner og AI-søgning må fortsat bruge siderne og linke til dem."
+
+#: functions/customizer/childs/customizer-global.php:168
+msgid "Attention: The root directory contains a robots.txt file. The web server delivers that one, so the rules of the theme do not get out. Please delete the file or add the rules there."
+msgstr "Bemærk: I rodmappen ligger en robots.txt-fil. Webserveren leverer den, så temaets regler når ikke ud. Slet filen, eller tilføj reglerne dér."
+
+#: functions/customizer/childs/customizer-global.php:175
+msgid "Trap for programs that ignore robots.txt"
+msgstr "Fælde for programmer, der ignorerer robots.txt"
+
+#: functions/customizer/childs/customizer-global.php:176
+msgid "Adds a link to every page that people do not see and that robots.txt forbids. The web server can block programs that follow it anyway; the rules for that are in the server folder of the theme."
+msgstr "Tilføjer et link på hver side, som mennesker ikke ser, og som robots.txt forbyder. Webserveren kan spærre programmer, der følger det alligevel; reglerne til det ligger i temaets mappe server."
+
+#: functions/theme/crawler_trap.php:76
+msgid "This address is not meant for visitors"
+msgstr "Denne adresse er ikke beregnet til besøgende"
+
+#: functions/theme/crawler_trap.php:77
+msgid "Only a hidden link leads here. People do not see it, and robots.txt tells programs to stay away. Programs that come here again and again are blocked for a while. Opening the address once has no consequences."
+msgstr "Kun et skjult link fører hertil. Mennesker ser det ikke, og robots.txt beder programmer om at holde sig væk. Programmer, der kommer her igen og igen, bliver spærret i et stykke tid. At åbne adressen én gang har ingen følger."
+
+#: functions/theme/crawler_trap.php:79
+msgid "Back to homepage"
+msgstr "Tilbage til forsiden"
