@@ -31,7 +31,9 @@ $wall  = djs_media_wall($films); ?>
                     <span class="media-wall__count" data-of="<?php echo esc_attr(djs_media_part_of(count($group["entries"]))); ?>"><?php
                         /* translators: %s: number of film tips */
                         echo esc_html(sprintf(_n("%s tip", "%s tips", count($group["entries"]), "djs-wallstreet-pro"), number_format_i18n(count($group["entries"])))); ?></span>
-                    <h2 class="media-wall__name" id="<?php echo esc_attr($title_id); ?>"><?php echo djs_media_collection_link($group, "films", $kinds, $topic); // maskiert ?></h2>
+                    <h2 class="media-wall__name" id="<?php echo esc_attr($title_id); ?>"><?php
+                        // Gibt es nur eine Gruppe, zeigte ihre Seite dasselbe
+                        echo count($wall) > 1 ? djs_media_collection_link($group, "films", $kinds, $topic) : esc_html($group["name"]); // maskiert ?></h2>
                     <span class="media-wall__dots" aria-hidden="true"><?php echo str_repeat("<i></i>", min(24, count($group["entries"]))); ?></span>
                 </div>
                 <?php foreach ($group["entries"] as $entry) {

@@ -47,8 +47,9 @@ final class DJS_Catalog_Pages {
      * Auf Wunsch:
      *   all          Funktion wie catalog, dazu Eintraege, die eine Seite haben, aber nicht in der Uebersicht stehen
      *   index        Funktion: das Verzeichnis (DJS_Network_Index) - sagt, ob es Eintraege gibt, ohne sie zu laden
-     *   page         Funktion: die aufgerufene Seite unterhalb der Uebersicht ["title", "url", "intro"] oder null
+     *   page         Funktion: die aufgerufene Seite unterhalb der Uebersicht ["title", "url", "intro", "entries"] oder null
      *   stations     Funktion(Beitrags-ID): Stationen vor dem Eintrag statt seines Bereichs, je ["label", "url"]; leer = der Bereich
+     *   area_page    Funktion(Bereich): der Bereich innerhalb einer Unterseite ["title", "url", "entries"] oder null
      *   above        Funktion: Stationen zwischen der Uebersicht und der Seite eines Bereichs, je ["label", "url"]
      */
     public function __construct(private array $config) {
@@ -126,6 +127,12 @@ final class DJS_Catalog_Pages {
     /** Die aufgerufene Seite unterhalb der Uebersicht, sonst null. */
     private function page(): ?array {
         return isset($this->config["page"]) && $this->is_overview() ? $this->call("page") : null;
+    }
+
+    /** Der aufgerufene Bereich als Teil einer Unterseite, sonst null. */
+    private function area_page(): ?array {
+        $area = isset($this->config["area_page"]) ? $this->area() : null;
+        return $area ? $this->call("area_page", $area) : null;
     }
 
     /** Der Katalog-Eintrag zu einem Beitrag dieser Seite (Suche, Vorschaubild); null, wenn er fehlt. */
@@ -266,7 +273,7 @@ final class DJS_Catalog_Pages {
             return $page["title"];
         }
         $area = $this->area();
-        return $this->title() . ($area ? " – " . $area["name"] : "");
+        return ($this->area_page()["title"] ?? $this->title()) . ($area ? " – " . $area["name"] : "");
     }
 
     /**
@@ -285,23 +292,18 @@ final class DJS_Catalog_Pages {
 
     /**
      * Meta-Beschreibung der Uebersicht: die Beschreibung des Bereichs bzw. die Einleitung aus den
-     * Einstellungen. Hat ein Bereich keine, nennt sie seine neuesten Eintraege. Leer ausserhalb.
+     * Einstellungen. Hat ein Bereich oder eine Unterseite keine, nennt sie die neuesten Eintraege. Leer ausserhalb.
      */
     public function description(): string {
         if (!$this->is_overview()) {
             return "";
         }
         $page = $this->page();
-        if ($page) {
-            return djs_trim_description(djs_tool_plain(wp_strip_all_tags($page["intro"], true)));
-        }
-        $area = $this->area();
-        if (!$area) {
-            return djs_trim_description(djs_tool_plain(wp_strip_all_tags($this->intro(), true)));
-        }
-        $text = is_tax($this->taxonomy()) ? trim(wp_strip_all_tags((string) term_description(), true)) : "";
-        if ($text === "") {
-            $titles = array_map(static fn(array $entry): string => (string) $entry["title"], array_slice($this->entries($area["slug"]), 0, 5));
+        $area = $page ? null : $this->area();
+        $text = trim(wp_strip_all_tags($page ? $page["intro"] : ($area ? (is_tax($this->taxonomy()) ? (string) term_description() : "") : $this->intro()), true));
+        if ($text === "" && ($page || $area)) {
+            $shown  = $page["entries"] ?? $this->area_page()["entries"] ?? $this->entries($area["slug"] ?? "");
+            $titles = array_map(static fn(array $entry): string => (string) $entry["title"], array_slice($shown, 0, 5));
             $text   = $this->heading() . ($titles ? ": " . implode(", ", $titles) : "");
         }
         return djs_trim_description(djs_tool_plain($text));
@@ -321,7 +323,7 @@ final class DJS_Catalog_Pages {
             return $page["url"];
         }
         $area = $this->area();
-        return $this->call("archive", $area ? rawurlencode($area["slug"]) : "");
+        return $this->area_page()["url"] ?? $this->call("archive", $area ? rawurlencode($area["slug"]) : "");
     }
 
     /* Start > Uebersicht > Bereich > Eintrag */

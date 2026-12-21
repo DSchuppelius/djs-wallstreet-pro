@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.73.0
+- **Version:** 3.73.1
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -210,7 +210,8 @@ newer). The theme announces `add_theme_support("djs-media")` and renders overvie
 - **Kinds** (Post-Types 1.31.0 or newer), each with its own page and look: shows (the overview), film tips (wall of
   posters), own videos (film strip), music (crates of records, one on the turntable), sounds (pads to tap)
 - **Collections:** every crate of playlists, group of film tips and topic of sounds has its own page (`?area=<slug>`),
-  linked from its name, the breadcrumbs and the entries in it. A collection of playlists shows every one with its sleeve;
+  linked from its name, the breadcrumbs and the entries in it. A topic shared with shows keeps its part on the page of the
+  kind (`/mediathek/geraeusche/?area=<slug>`). A collection of playlists shows every one with its sleeve;
   the card in front is as wide as it takes to fill all rows (`djs_media_wall_spans()`, `template-parts/media/collection.php`)
 - **Quotes** from films and series have a board of their own on the page of the sounds: search, choice of film, random
   quote, a display that shows what is playing, 24 at a time (12 on a phone). One plays at a time

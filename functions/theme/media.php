@@ -80,6 +80,7 @@ function djs_media_pages(): DJS_Catalog_Pages {
         "page"         => "djs_media_section_page",
         "stations"     => "djs_media_stations",
         "above"        => "djs_media_above",
+        "area_page"    => "djs_media_area_page",
     ]);
 }
 djs_media_pages()->hooks();
@@ -141,7 +142,7 @@ function djs_media_kind_page(string $kind): array {
 
 /**
  * Die Art der aufgerufenen Seite: die der Unterseite, auf der Seite eines Themas die der meisten seiner Eintraege,
- * sonst die Sendungen.
+ * sonst die Sendungen. Ein Thema innerhalb einer Unterseite (/mediathek/geraeusche/?area=tiere) zeigt deren Art.
  */
 function djs_media_kind_now(): string {
     static $now = null;
@@ -152,7 +153,8 @@ function djs_media_kind_now(): string {
     if (!djs_media_has_sections()) {
         $kind = djs_media_shows_sounds() ? "sounds" : "shows";
     } elseif (($area = djs_media_pages()->area()) !== null) {
-        $kind = djs_media_page_kinds()[$area["slug"]] ?? "shows";
+        $section = djs_media_page_section();
+        $kind    = !in_array($section, ["", "shows"], true) && djs_media_kind_entries($section, $area["slug"]) ? $section : (djs_media_page_kinds()[$area["slug"]] ?? "shows");
     } elseif (djs_media_page_section() !== "") {
         $kind = djs_media_page_section();
     }
@@ -162,7 +164,7 @@ function djs_media_kind_now(): string {
 /** Seite einer Art unterhalb der Uebersicht fuer Titel, Brotkruemel und Adresse (DJS_Catalog_Pages); null sonst. */
 function djs_media_section_page(): ?array {
     $kind = djs_media_kind_now();
-    return $kind !== "shows" && djs_media_pages()->area() === null ? djs_media_kind_page($kind) : null;
+    return $kind !== "shows" && djs_media_pages()->area() === null ? djs_media_kind_page($kind) + ["entries" => djs_media_kind_entries($kind)] : null;
 }
 
 /**
@@ -185,8 +187,34 @@ function djs_media_page_kinds(): array {
 }
 
 /**
+ * Adresse einer Sammlung. Teilt sie ihr Thema mit einer anderen Art, die dort mehr Eintraege hat ("Tiere": Sendungen und
+ * Geraeusche), ist es ihr Teil auf der Seite der eigenen Art.
+ *
+ * @param array<string, string> $kinds djs_media_page_kinds()
+ */
+function djs_media_collection_url(string $slug, string $kind, array $kinds): string {
+    return ($kinds[$slug] ?? $kind) === $kind
+        ? djs_media_archive_url(rawurlencode($slug))
+        : add_query_arg(DJS_MEDIA_AREA_VAR, rawurlencode($slug), djs_media_kind_page($kind)["url"]);
+}
+
+/**
+ * Ein Thema innerhalb der Seite einer Art, wenn seine eigene Seite eine andere zeigt: Titel, Adresse und Eintraege fuer
+ * Browser und Suchmaschinen (DJS_Catalog_Pages). Sonst null - dann gilt die Seite des Themas.
+ *
+ * @return array{title: string, url: string, entries: array<int, array<string, mixed>>}|null
+ */
+function djs_media_area_page(array $area): ?array {
+    $kind  = djs_media_kind_now();
+    $kinds = djs_media_page_kinds();
+    $slug  = (string) $area["slug"];
+    return ($kinds[$slug] ?? $kind) === $kind ? null
+        : ["title" => djs_media_kind_page($kind)["title"], "url" => djs_media_collection_url($slug, $kind, $kinds), "entries" => djs_media_kind_entries($kind, $slug)];
+}
+
+/**
  * Name einer Sammlung (Kiste mit Playlists, Gruppe der Filmtipps, Thema der Geraeusche) als Link auf ihre eigene Seite,
- * maskiert. Nur der Name, wenn dort eine andere Art erscheint oder die Seite schon offen ist ($topic: ihr Kurzname).
+ * maskiert. Nur der Name, wenn sie schon offen ist ($topic: ihr Kurzname).
  *
  * @param array{slug: string, name: string} $group
  * @param array<string, string>             $kinds djs_media_page_kinds()
@@ -194,15 +222,18 @@ function djs_media_page_kinds(): array {
 function djs_media_collection_link(array $group, string $kind, array $kinds, string $topic = ""): string {
     $slug = (string) $group["slug"];
     $name = esc_html((string) $group["name"]);
-    if ($slug === $topic || ($kinds[$slug] ?? "") !== $kind) {
-        return $name;
-    }
-    return '<a class="media-collection" href="' . esc_url(djs_media_archive_url(rawurlencode($slug))) . '">' . $name . '<span class="material-icons" aria-hidden="true">chevron_right</span></a>';
+    return $slug === $topic ? $name
+        : '<a class="media-collection" href="' . esc_url(djs_media_collection_url($slug, $kind, $kinds)) . '">' . $name . '<span class="material-icons" aria-hidden="true">chevron_right</span></a>';
 }
 
 /** Adresse der Sammlung eines Eintrags dieser Website: sein Unterthema, sonst sein Thema. $path: djs_tools_area_path(). */
-function djs_media_collection_of(array $path): string {
-    return $path ? djs_media_pages()->box((string) end($path)["slug"])["url"] : "";
+function djs_media_collection_of(array $path, string $kind): string {
+    if (!$path) {
+        return "";
+    }
+    $slug  = (string) end($path)["slug"];
+    $kinds = djs_media_page_kinds();
+    return ($kinds[$slug] ?? $kind) === $kind ? djs_media_pages()->box($slug)["url"] : djs_media_collection_url($slug, $kind, $kinds);
 }
 
 /**
@@ -218,7 +249,7 @@ function djs_media_stations(int $post_id): array {
     }
     $page = djs_media_kind_page($kind);
     $path = in_array($kind, ["music", "films"], true) ? djs_tools_area_path($post_id, MEDIA_TAXONOMY) : [];
-    return array_merge([["label" => $page["title"], "url" => $page["url"]]], $path ? [["label" => (string) end($path)["name"], "url" => djs_media_collection_of($path)]] : []);
+    return array_merge([["label" => $page["title"], "url" => $page["url"]]], $path ? [["label" => (string) end($path)["name"], "url" => djs_media_collection_of($path, $kind)]] : []);
 }
 
 /** Stationen zwischen der Uebersicht und der Seite eines Themas: die Seite der Art, um die es dort geht. */
@@ -248,8 +279,13 @@ function djs_media_kinds(): array {
     return count($out) > 1 ? $out : [];
 }
 
-/** Zeile unter dem Namen einer Art: "903 Videos", "75 Playlists, 9 Sets", "26 Aufnahmen, 30 Zitate". */
+/** Zeile unter dem Namen einer Art: "903 Videos", "75 Playlists, 9 Sets"; umbrochen wird nur nach dem Komma. */
 function djs_media_kind_note(string $kind, array $entries): string {
+    return implode(", ", array_map(static fn(string $part): string => str_replace(" ", "\u{A0}", $part), djs_media_kind_parts($kind, $entries)));
+}
+
+/** @return array<int, string> die Teile dieser Zeile: "75 Playlists", "9 Sets" */
+function djs_media_kind_parts(string $kind, array $entries): array {
     $count = static fn(array $list): string => number_format_i18n(count($list));
     if ($kind === "music") {
         $lists = array_filter($entries, static fn(array $entry): bool => ($entry["kind"] ?? "") === "stream");
@@ -260,7 +296,7 @@ function djs_media_kind_note(string $kind, array $entries): string {
             /* translators: %s: number of DJ sets and mixes */
             $parts[] = sprintf(_n("%s set", "%s sets", $sets, "djs-wallstreet-pro"), number_format_i18n($sets));
         }
-        return implode(", ", $parts);
+        return $parts;
     }
     if ($kind === "sounds") {
         $quotes = array_filter($entries, static fn(array $entry): bool => !empty($entry["quote"]));
@@ -271,12 +307,12 @@ function djs_media_kind_note(string $kind, array $entries): string {
             /* translators: %s: number of quotes from films and series */
             $parts[] = sprintf(_n("%s quote", "%s quotes", count($quotes), "djs-wallstreet-pro"), $count($quotes));
         }
-        return implode(", ", $parts);
+        return $parts;
     }
     /* translators: %s: number of film tips */
-    return $kind === "films" ? sprintf(_n("%s tip", "%s tips", count($entries), "djs-wallstreet-pro"), $count($entries))
+    return [$kind === "films" ? sprintf(_n("%s tip", "%s tips", count($entries), "djs-wallstreet-pro"), $count($entries))
         /* translators: %s: number of videos */
-        : sprintf(_n("%s video", "%s videos", count($entries), "djs-wallstreet-pro"), $count($entries));
+        : sprintf(_n("%s video", "%s videos", count($entries), "djs-wallstreet-pro"), $count($entries))];
 }
 
 /* -------------------------------------------------------------------------
@@ -380,6 +416,10 @@ function djs_media_minutes(array $entry): int {
 /** "44 min", unter einer Minute "50 s". Leer ohne Angabe. */
 function djs_media_length(array $entry): string {
     $seconds = (int) ($entry["seconds"] ?? 0);
+    // Hat eine Aufnahme eine Klangkurve, ist ihre Laenge bekannt und nur auf 0 gerundet ("What", 0,3 s)
+    if ($seconds < 1 && ($entry["kind"] ?? "") === "sound" && !empty($entry["wave"])) {
+        return "< 1 s";
+    }
     return $seconds > 0 && $seconds < 60 ? $seconds . " s" : djs_catalog_duration(djs_media_minutes($entry));
 }
 

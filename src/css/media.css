@@ -2264,6 +2264,8 @@
     /* Passen nicht alle Ruecken nebeneinander, steht dahinter die naechste Reihe, jede auf ihrem Brett. Nichts scrollt
        seitlich: Jede Platte ist zu sehen und mit Maus, Finger und Tastatur erreichbar. */
     .media-crate__row {
+        /* Ist die Nachbarkiste hoeher (Name in zwei Zeilen), waechst dieser Teil: Die Front steht immer unten */
+        flex: 1 0 auto;
         display: flex;
         flex-wrap: wrap;
         align-content: flex-end;
