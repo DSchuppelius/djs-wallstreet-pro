@@ -77,6 +77,12 @@ function sanitize_title(string $text): string {
 function add_query_arg(string $key, string $value, string $url): string {
     return $url . (str_contains($url, "?") ? "&" : "?") . $key . "=" . $value;
 }
+function wp_strip_all_tags(string $text, bool $breaks = false): string {
+    return trim(strip_tags($text));
+}
+function djs_trim_description(string $text): string {
+    return $text;
+}
 function mysql2date(string $format, string $date): string {
     return date($format, (int) strtotime($date));
 }
@@ -371,6 +377,12 @@ if (!function_exists("djs_media_sections")) {
     function djs_media_sections(): array {
         return ["shows" => ["label" => "Shows", "icon" => "live_tv"], "films" => ["label" => "Film tips", "icon" => "local_movies"], "own" => ["label" => "Own videos", "icon" => "videocam"], "music" => ["label" => "Music", "icon" => "album"], "sounds" => ["label" => "Sounds", "icon" => "graphic_eq"]];
     }
+    function djs_media_section_url(string $section): string {
+        return "https://eigene.example/mediathek/" . $section . "/";
+    }
+    function djs_media_page_section(): string {
+        return $GLOBALS["section"] ?? "shows";
+    }
     function djs_media_in_section(string $section, string $scope = ""): array {
         return [];
     }
@@ -392,13 +404,14 @@ $all = [
 $kinds = djs_media_page_kinds();
 check("Sammlung: Die Seite eines Themas zeigt die Art der meisten seiner Eintraege", $kinds, ["mitdemrad" => "music", "beats4criticalmass" => "music", "filme" => "films", "krimi" => "films", "erde" => "shows", "meer" => "shows"]);
 $beats = ["slug" => "beats4criticalmass", "name" => "Beats & Mass"];
-check("Sammlung: Der Name fuehrt zu ihrer Seite, dort steht er allein; keine Seite in einer anderen Art", [
+check("Sammlung: Der Name fuehrt zu ihrer Seite, dort steht er allein; zeigt das Thema eine andere Art, zu ihrem Teil auf der Seite der eigenen", [
     djs_media_collection_link($beats, "music", $kinds),
     djs_media_collection_link($beats, "music", $kinds, "beats4criticalmass"),
     djs_media_collection_link(["slug" => "erde", "name" => "Erde"], "films", $kinds),
-    djs_media_collection_link(["slug" => "leer", "name" => "Leer"], "music", $kinds),
-], ['<a class="media-collection" href="https://eigene.example/mediathek/?area=beats4criticalmass">Beats &amp; Mass<span class="material-icons" aria-hidden="true">chevron_right</span></a>', "Beats &amp; Mass", "Erde", "Leer"]);
-check("Sammlung: Adresse eines Eintrags ist die seines Unterthemas, ohne Thema keine", [djs_media_collection_of([["slug" => "mitdemrad", "name" => "Mit dem Rad"], ["slug" => "beats", "name" => "Beats"]]), djs_media_collection_of([["slug" => "mitdemrad", "name" => "Mit dem Rad"]]), djs_media_collection_of([])], ["https://eigene.example/mediathek/?area=beats", "https://eigene.example/mediathek/?area=mitdemrad", ""]);
+], ['<a class="media-collection" href="https://eigene.example/mediathek/?area=beats4criticalmass">Beats &amp; Mass<span class="material-icons" aria-hidden="true">chevron_right</span></a>', "Beats &amp; Mass", '<a class="media-collection" href="https://eigene.example/mediathek/films/?area=erde">Erde<span class="material-icons" aria-hidden="true">chevron_right</span></a>']);
+// "Erde" zeigt die Sendungen; auf der Seite der Filmtipps gehoert es zu ihnen und hat eine eigene Adresse
+check("Sammlung: ein Thema innerhalb einer Unterseite", [djs_media_area_page(["slug" => "erde", "name" => "Erde"]), djs_media_collection_of([["slug" => "erde", "name" => "Erde"]], "films"), djs_media_collection_of([["slug" => "erde", "name" => "Erde"]], "shows")], [null, "https://eigene.example/mediathek/films/?area=erde", "https://eigene.example/mediathek/?area=erde"]);
+check("Sammlung: Adresse eines Eintrags ist die seines Unterthemas, ohne Thema keine", [djs_media_collection_of([["slug" => "mitdemrad", "name" => "Mit dem Rad"], ["slug" => "beats", "name" => "Beats"]], "music"), djs_media_collection_of([["slug" => "mitdemrad", "name" => "Mit dem Rad"]], "music"), djs_media_collection_of([], "music")], ["https://eigene.example/mediathek/?area=beats", "https://eigene.example/mediathek/?area=mitdemrad", ""]);
 $only = djs_media_crates(djs_media_kind_entries("music", "beats4criticalmass"));
 check("Sammlung: eine Kiste mit allen Platten", [count($only), count($only[0]["crates"]), array_column($only[0]["crates"][0]["entries"], "id")], [1, 1, [1, 2]]);
 // Karte und Platten fuellen jede Reihe, fuer jede Zahl und jede Spaltenzahl
@@ -422,7 +435,31 @@ check("Sammlung: media.js liest nur Angaben, die es gibt", [count($m[1]) > 8, ar
 check("Sammlung: dieselben Spalten in media.js", str_contains($js, "const COLUMNS = [" . implode(", ", DJS_MEDIA_WALL_COLUMNS) . "];"), true);
 $all = [];
 
+/* ---------- Titel, Adresse, Beschreibung ---------- */
+
+// Eine Uebersicht mit Unterseite und Thema, wie sie DJS_Catalog_Pages fuer Suchmaschinen beschreibt
+$pages = static fn(array $config): DJS_Catalog_Pages => new DJS_Catalog_Pages($config + [
+    "type" => "MEDIA_POST_TYPE", "taxonomy" => "MEDIA_TAXONOMY", "none" => "DJS_MEDIA_NO_TOPIC", "param" => "area", "settings" => "media",
+    "catalog" => static fn(): array => [$entry(1), $entry(2, ["kind" => "sound"])], "groups" => "djs_media_by_topic", "archive" => "djs_media_archive_url",
+    "title" => static fn(): string => "Mediathek", "default_icon" => "djs_media_default_icon",
+]);
+$about = static fn(DJS_Catalog_Pages $page): array => [$page->heading(), $page->canonical(), $page->description()];
+$films = ["title" => "Filmtipps", "url" => "https://eigene.example/mediathek/filmtipps/", "intro" => "", "entries" => [$entry(7), $entry(8)]];
+check("Beschreibung: Eine Unterseite ohne Einleitung nennt ihre neuesten Eintraege", $about($pages(["page" => static fn(): array => $films])), ["Filmtipps", $films["url"], "Filmtipps: Film 7, Film 8"]);
+check("Beschreibung: die Einleitung geht vor", $about($pages(["page" => static fn(): array => ["intro" => "<p>Gute Filme.</p>"] + $films]))[2], "Gute Filme.");
+$query["area"] = "erde";
+check("Beschreibung: ein Thema", $about($pages([])), ["Mediathek – Erde", "https://eigene.example/mediathek/?area=erde", "Mediathek – Erde: Film 1, Film 2"]);
+check("Beschreibung: ein Thema innerhalb einer Unterseite", $about($pages(["area_page" => static fn(array $area): array => ["title" => "Geräusche", "url" => "https://eigene.example/mediathek/geraeusche/?area=" . $area["slug"], "entries" => [$entry(2)]]])), ["Geräusche – Erde", "https://eigene.example/mediathek/geraeusche/?area=erde", "Geräusche – Erde: Film 2"]);
+$query = [];
+$settings["media_archive_intro"] = "Alles <b>hier</b>.";
+check("Beschreibung: die Uebersicht", $about($pages([])), ["Mediathek", "https://eigene.example/mediathek/", "Alles hier."]);
+$settings = [];
+
 /* ---------- Merken und Zitate ---------- */
+
+$short = ["kind" => "sound", "seconds" => 0, "wave" => [20, 80]];
+check("Laenge: kuerzer als eine halbe Sekunde, ohne Klangkurve unbekannt, bei Videos nie", [djs_media_length($entry(1, $short)), djs_media_length($entry(1, ["wave" => []] + $short)), djs_media_length($entry(1, ["kind" => "video"] + $short))], ["< 1 s", "", ""]);
+check("Zeile einer Art: umbrochen wird nur nach dem Komma", djs_media_kind_note("music", [$record(1, "Mixe", "", "Mix 1", 2024), $record(2, "Mixe", "", "Mix 2", 2024, ["kind" => "sound"])]), "1\u{A0}playlist, 1\u{A0}set");
 
 check("Merken: Schluessel je Website zusammengefasst", [djs_media_keys([$entry(12), $entry(3, ["blog_id" => 5]), $entry(13)]), djs_media_keys([])], ["1:12.13 5:3", ""]);
 check("Merken: Teil von allen, %s setzt das Skript ein", djs_media_part_of(1200), "%s of 1.200");
@@ -479,6 +516,7 @@ check("Trennung: jede Grenze gilt auch in WebKit", [
 // passt, steht in der naechsten; seitlich scrollt nichts (die Leiste laege unter der Front, das Mausrad bewegt sie nicht)
 $row = preg_match('~\n    \.media-crate__row \{([^}]*)\}~', $css, $m) ? $m[1] : "";
 $box = preg_match('~\n    \.media-crate \{([^}]*)\}~', $css, $m) ? $m[1] : "";
+check("Kisten: Neben einer hoeheren Kiste steht die Front trotzdem unten", str_contains($row, "flex: 1 0 auto;"), true);
 check("Kisten: Reihen brechen um statt zu scrollen, die Kiste waechst mit ihren Platten", [
     str_contains($row, "flex-wrap: wrap;"), str_contains($row, "overflow"), str_contains($row, "height: 8"), str_contains($box, "var(--n, 1)"),
     str_contains((string) file_get_contents(dirname(__DIR__) . "/template-parts/media/crates.php"), ';--n:<?php echo count($crate["entries"]); ?>'),

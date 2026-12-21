@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.73.1:
+
+1. Mediathek, Sammlungen: Teilt ein Thema der Geraeusche oder eine Gruppe der Filmtipps ihren Namen mit Sendungen ("Tiere"), hat sie jetzt trotzdem ihre eigene Seite (/mediathek/geraeusche/?area=tiere). Bisher fehlte dort der Link, und "Thema" auf der Seite eines Geraeuschs fuehrte zu den Sendungen
+2. Behoben: Filmtipps, Musik und Eigene Videos beschrieben sich fuer Suchmaschinen als "Archiv: Mediathek - 0 Eintraege". Ohne Einleitung nennen sie jetzt ihre neuesten Eintraege
+3. Aufnahmen unter einer halben Sekunde ("What", "Ni!") zeigen "< 1 s" statt gar keiner Laenge
+4. Kisten: Hat die Nachbarkiste einen Namen in zwei Zeilen, bleibt die Front unten; vorher stand darunter ein leerer Streifen
+5. "10 Sets" bricht nicht mehr zwischen Zahl und Wort um. Gibt es nur eine Gruppe Filmtipps, fuehrt ihr Name nicht mehr auf dieselbe Seite
+6. Tests: Thema innerhalb einer Unterseite, Titel, Adresse und Beschreibung der Uebersichten, kurze Aufnahmen (tests/media.test.php)
+
 #### Version 3.73.0:
 
 1. Mediathek, Sammlungen: Jede Kiste mit Playlists hat jetzt ihre eigene Seite, erreichbar ueber ihren Namen. "Beats 4 Critical Mass" zeigt dort alle 25 Playlists, jede mit ihrer Huelle; Antippen legt sie auf den Plattenteller. Die Karte davor fuellt die Reihen auf, darunter stehen die anderen Sammlungen. Gruppen der Filmtipps und Themen der Geraeusche haben dasselbe
