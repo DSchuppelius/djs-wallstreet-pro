@@ -3752,3 +3752,89 @@ msgstr ""
 #: template-parts/media/music.php:49
 msgid "Say thank you"
 msgstr ""
+
+#: template-parts/media/archive.php:34
+msgid "All collections"
+msgstr ""
+
+#: template-parts/media/collections.php:21
+msgid "More collections"
+msgstr ""
+
+#: template-parts/media/kept.php:15
+msgid "Nothing saved here yet."
+msgstr ""
+
+#: template-parts/media/kept.php:15
+msgid "Saved for later"
+msgstr ""
+
+#. translators: %s: number of entries a visitor has saved for later
+#: template-parts/media/kinds.php:31
+#, php-format
+msgid "%s saved"
+msgstr ""
+
+#: template-parts/media/marks.php:28
+msgid "Watched"
+msgstr ""
+
+#: template-parts/media/quotes.php:31
+msgid "Tap a quote"
+msgstr ""
+
+#: template-parts/media/quotes.php:31
+msgid "or let chance decide"
+msgstr ""
+
+#: template-parts/media/quotes.php:32
+msgid "Surprise me"
+msgstr ""
+
+#: template-parts/media/quotes.php:33
+msgid "Stop"
+msgstr ""
+
+#: template-parts/media/quotes.php:35
+msgid "Search the quotes"
+msgstr ""
+
+#: template-parts/media/quotes.php:36
+msgid "Quote or film"
+msgstr ""
+
+#: template-parts/media/quotes.php:38
+msgid "Film or series"
+msgstr ""
+
+#: template-parts/media/quotes.php:43
+msgid "All films and series"
+msgstr ""
+
+#: template-parts/media/quotes.php:45
+msgid "Not specified"
+msgstr ""
+
+#: template-parts/media/quotes.php:50
+msgid "No quote matches."
+msgstr ""
+
+#. translators: %s: number of further quotes
+#: template-parts/media/quotes.php:62
+#, php-format
+msgid "Show %s more"
+msgstr ""
+
+#: template-parts/media/sounds.php:37
+msgid "On this page"
+msgstr ""
+
+#. translators: %s: title of a recording or quote
+#: template-parts/media/sounds.php:71
+#, php-format
+msgid "Save for later: %s"
+msgstr ""
+
+#: template-parts/media/music.php:57
+msgid "Tap a sleeve to play it above."
+msgstr ""

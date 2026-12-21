@@ -24,10 +24,10 @@ while (have_posts()) {
     $post_id = (int) $post->ID;
     $locked  = post_password_required($post);
     $media   = $locked ? null : djs_media_facts($post);
-    $sound   = ($media["kind"] ?? "") === "sound";
     $gone    = ($media["state"] ?? "") === "gone";
     $path    = djs_tools_area_path($post_id, MEDIA_TAXONOMY);
     $key     = djs_media_key(["blog_id" => get_current_blog_id(), "id" => $post_id]);
+    $kind    = djs_media_kind_of_post($post_id);
     // Ohne eigenen Text der Kurztext des Anbieters, mit seinem Namen
     $text    = $media && djs_tool_summary($post, 260) === "" ? djs_media_summary($post) : "";
 
@@ -38,7 +38,7 @@ while (have_posts()) {
         $facts[$gone ? __("Formerly at", "djs-wallstreet-pro") : __("Channel or series", "djs-wallstreet-pro")] = esc_html(djs_media_source($media));
     }
     if ($path) {
-        $facts[__("Topic", "djs-wallstreet-pro")] = '<a href="' . esc_url(djs_media_pages()->box((string) $path[0]["slug"])["url"]) . '">' . esc_html((string) end($path)["name"]) . "</a>";
+        $facts[__("Topic", "djs-wallstreet-pro")] = '<a href="' . esc_url(djs_media_collection_of($path)) . '">' . esc_html((string) end($path)["name"]) . "</a>";
     }
     $facts[__("Presented on", "djs-wallstreet-pro")] = esc_html((string) get_the_date());
     if ($media && !$gone && $media["until"] !== "") {
@@ -68,10 +68,10 @@ while (have_posts()) {
                     <?php } ?>
                 </dl>
             </section>
-            <?php if ($media && !$sound && !$gone) { ?>
+            <?php if ($media && !$gone) { ?>
                 <section class="catalog-box surface-card" aria-labelledby="media-later" data-script-only>
                     <h2 class="catalog-box__title" id="media-later"><?php esc_html_e("For later", "djs-wallstreet-pro"); ?></h2>
-                    <?php get_template_part("template-parts/media/marks", null, ["key" => $key]); ?>
+                    <?php get_template_part("template-parts/media/marks", null, ["key" => $key, "seen" => djs_media_can_be_seen($kind)]); ?>
                     <p class="media-note"><?php esc_html_e("Stays in this browser and is not transmitted.", "djs-wallstreet-pro"); ?></p>
                 </section>
             <?php }
@@ -82,7 +82,7 @@ while (have_posts()) {
     <?php get_template_part("template-parts/media/related", null, ["post_id" => $post_id, "gone" => $gone, "path" => $path]);
 
     // Spenden-Abschnitt (Customizer: Globale Optionen > Unterstuetzung)
-    echo djs_support_box("media", "surface-card", djs_media_kind_of_post($post_id));
+    echo djs_support_box("media", "surface-card", $kind);
 
     comments_template("", true);
 }

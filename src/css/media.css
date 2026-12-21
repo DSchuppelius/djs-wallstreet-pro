@@ -88,7 +88,120 @@
     .media-marks {
         display: inline-flex;
         flex-wrap: wrap;
-        gap: 0 1.35rem;
+        gap: 0.5rem;
+    }
+
+    /* Was ein Skript ausblendet, bleibt weg - auch wo eine Regel hier display setzt */
+    .media-library [hidden] {
+        display: none !important;
+    }
+
+    /* Das gelbe Band: gemerkt. Auf Dingen (Ruecken, Plakat, Platte, Bild) zeichnet es das Stylesheet, in Knoepfen und
+       auf Tasten ist es ein eigenes Element. Der Rand ist auf hellem Grund dunkel, sonst waere Gelb dort kaum zu sehen;
+       auf dunklem wird er selbst gelb (--color-base-content). */
+    .media-band {
+        --band: color-mix(in oklab, var(--color-base-content) 30%, transparent);
+        flex: none;
+        position: relative;
+        display: block;
+        width: 0.75rem;
+        height: 1.25rem;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+        forced-color-adjust: none;
+    }
+
+    .media-band::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--band);
+        transition: background-color 0.3s ease;
+    }
+
+    .media-band.is-on,
+    [aria-pressed="true"] > .media-band {
+        --band: linear-gradient(90deg, var(--band-edge) 1px, #ffcf3f 0 calc(100% - 1px), var(--band-edge) 0);
+        --band-edge: color-mix(in oklab, #ffcf3f, var(--color-base-content) 45%);
+    }
+
+    :is(.media-spine, .media-record, .media-frame).is-kept::before,
+    .media-disc.is-kept > .media-sleeve::after,
+    .media-poster.is-kept::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: var(--band-x, 5px);
+        z-index: 1;
+        width: var(--band-w, 10px);
+        height: var(--band-h, 22px);
+        background: #ffcf3f;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+        forced-color-adjust: none;
+    }
+
+    /* Merken und Gemerkt liegen uebereinander, zu sehen ist eines: Der Knopf bleibt gleich breit */
+    .media-keep__text {
+        display: grid;
+    }
+
+    .media-keep__text > span {
+        grid-area: 1 / 1;
+    }
+
+    .media-keep[aria-pressed="false"] > .media-keep__text > :last-child,
+    .media-keep[aria-pressed="true"] > .media-keep__text > :first-child {
+        visibility: hidden;
+    }
+
+    .media-keep[aria-pressed="true"] {
+        --keep-edge: color-mix(in oklab, #ffcf3f, var(--color-base-content) 35%);
+        border-color: var(--keep-edge);
+        background: var(--tool-tab-idle);
+        box-shadow: inset 0 0 0 1px var(--keep-edge);
+    }
+
+    /* Leiste ueber dem Inhalt einer Uebersicht: links, was es gibt (oder eine Wahl), rechts der Schalter "Gemerkt" */
+    .media-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.625rem 1.25rem;
+    }
+
+    .media-bar__note {
+        margin: 0;
+        color: var(--heading-title);
+        font-size: 1.0625rem;
+        font-weight: 600;
+    }
+
+    .media-only {
+        margin-inline-start: auto;
+        white-space: nowrap;
+    }
+
+    .media-none {
+        margin: 0;
+        padding: 1rem 1.125rem;
+        border: 1px dashed color-mix(in oklab, var(--color-base-content) 45%, transparent);
+        border-radius: var(--radius-panel);
+    }
+
+    /* leer ist er nur die Stelle, an der Screenreader zuhoeren */
+    .media-none:empty {
+        position: absolute;
+        padding: 0;
+        border: 0;
+    }
+
+    /* Bretter, die in beiden Farbschemata dunkel sind: Felder und Schrift darauf wie im dunklen Schema */
+    .media-deck,
+    .media-quotes {
+        --color-base-content: #fff;
+        --heading-title: #fff;
+        --primary-text: #a3d1ff;
+        --tool-tab-idle: #26272d;
+        --tool-tab-open: #17304f;
     }
 
     .media-mark {
@@ -219,6 +332,11 @@
         transform-origin: 0 0;
     }
 
+    /* oben sitzt das Band: Der Titel faengt darunter an */
+    .media-spine.is-kept .media-spine__title {
+        padding-inline-start: 1.625rem;
+    }
+
     .media-spine__title > span {
         display: -webkit-box;
         overflow: hidden;
@@ -238,18 +356,6 @@
         height: 2.25rem;
         border-top: 1px solid color-mix(in srgb, var(--media-t) 35%, transparent);
         font-variant-numeric: tabular-nums;
-    }
-
-    .media-spine.is-kept::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        right: 5px;
-        z-index: 1;
-        width: 10px;
-        height: 22px;
-        background: #ffcf3f;
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
     }
 
     .media-spine.is-seen::after {
@@ -929,8 +1035,24 @@
         gap: 1rem;
     }
 
-    .media-sounds__stop {
-        margin: 0;
+    /* Sprungmarken: am Telefon fuellen sie ihre Reihen */
+    .media-bar--jumps {
+        justify-content: space-between;
+    }
+
+    .media-jumps__count {
+        font-weight: 400;
+    }
+
+    @media (width < 40rem) {
+        .media-jumps {
+            flex: 1 1 100%;
+        }
+
+        .media-jumps > .catalog-chip {
+            flex: 1 1 auto;
+            justify-content: center;
+        }
     }
 
     .media-sounds__title {
@@ -969,12 +1091,32 @@
         flex: 2 1 19.75rem;
     }
 
+    @media (width < 40rem) {
+        .media-pads {
+            gap: 0.5rem;
+        }
+
+        /* genau die Haelfte, solange eine Taste dabei nicht zu schmal wird */
+        .media-pad {
+            flex-basis: max(7.5rem, calc(50% - 0.25rem));
+        }
+
+        .media-pad:is(.media-pad--long, .media-pad--full) {
+            flex-basis: 100%;
+        }
+
+        .media-pad .media-pad__name {
+            padding-inline-end: 0;
+        }
+    }
+
     @media (width >= 48rem) {
         .media-pad {
             flex-basis: 15rem;
         }
 
-        .media-pad--long {
+        .media-pad:is(.media-pad--long, .media-pad--wide) {
+            flex-grow: 2;
             flex-basis: 30.75rem;
         }
     }
@@ -1064,6 +1206,49 @@
         font-size: 0.875rem;
     }
 
+    /* Das Band oben rechts ist der Knopf zum Merken; die Wellenform laesst ihm Platz */
+    .media-pad.has-mark .media-wave {
+        width: calc(100% - 1.75rem);
+    }
+
+    .media-pad__marks {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+
+    .media-pad__keep {
+        display: flex;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 1px 0 0;
+        border: 0;
+        border-radius: var(--radius-panel);
+        background: none;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .media-pad__keep > .media-band {
+        width: 0.875rem;
+        height: 1.75rem;
+    }
+
+    .media-pad__keep[aria-pressed="false"]:hover > .media-band {
+        --band: color-mix(in oklab, #ffcf3f 60%, var(--color-base-content) 15%);
+    }
+
+    .media-pad__keep:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: -3px;
+    }
+
+    /* Eine Taste, die laeuft, ist auch im hellen Schema dunkel */
+    .media-pad__play[aria-pressed="true"] + .media-pad__marks {
+        --color-base-content: #fff;
+    }
+
     .media-pad__page {
         position: absolute;
         right: 0.25rem;
@@ -1077,7 +1262,7 @@
         text-decoration: none;
     }
 
-    .media-pad__play[aria-pressed="true"] + .media-pad__page {
+    .media-pad__play[aria-pressed="true"] ~ .media-pad__page {
         color: #fff;
     }
 
@@ -1097,6 +1282,7 @@
     }
 
     .media-kind {
+        position: relative;
         display: grid;
         grid-template-columns: 2.75rem minmax(0, 1fr);
         align-items: center;
@@ -1126,6 +1312,28 @@
 
     .media-kind__note {
         font-size: 0.875rem;
+    }
+
+    /* So viel hat sich der Besucher davon gemerkt */
+    .media-kind__kept {
+        position: absolute;
+        top: -1px;
+        right: 0.875rem;
+        min-width: 1.375rem;
+        height: 2rem;
+        padding: 0.3125rem 0.25rem 0;
+        background: #ffcf3f;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+        color: #241c00;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+        forced-color-adjust: none;
+    }
+
+    .media-kind:has(.media-kind__kept:not([hidden])) .media-kind__name {
+        padding-inline-end: 1.75rem;
     }
 
     .media-kind:hover {
@@ -1173,6 +1381,18 @@
 
         .media-kind__note {
             display: none;
+        }
+
+        .media-kind__kept {
+            right: 0.25rem;
+            min-width: 1.125rem;
+            height: 1.5rem;
+            padding: 0.1875rem 0.1875rem 0;
+            font-size: 0.6875rem;
+        }
+
+        .media-kind:has(.media-kind__kept:not([hidden])) .media-kind__name {
+            padding-inline-end: 0;
         }
     }
 
@@ -1248,6 +1468,8 @@
     /* ---------------------------------------------------------------- */
     /* Spalten nach der Breite der Wand; die Trennkarten sind so breit, wie djs_media_wall() fuer diese Zahl rechnet */
     .media-wall-box {
+        display: grid;
+        gap: 1rem;
         container: media-wall / inline-size;
     }
 
@@ -1298,6 +1520,47 @@
         }
 
         .media-wall__card {
+            grid-column: span var(--s2, 1);
+        }
+    }
+
+    /* Eine einzelne Sammlung Playlists (collection.php): Huellen statt Plakaten, sie brauchen etwas mehr Breite */
+    @container media-wall (width < 84rem) {
+        .media-wall--records {
+            --cols: 6;
+        }
+
+        .media-wall--records > .media-wall__card {
+            grid-column: span var(--s6, 1);
+        }
+    }
+
+    @container media-wall (width < 52rem) {
+        .media-wall--records {
+            --cols: 4;
+        }
+
+        .media-wall--records > .media-wall__card {
+            grid-column: span var(--s4, 1);
+        }
+    }
+
+    @container media-wall (width < 36rem) {
+        .media-wall--records {
+            --cols: 3;
+        }
+
+        .media-wall--records > .media-wall__card {
+            grid-column: span var(--s3, 1);
+        }
+    }
+
+    @container media-wall (width < 28rem) {
+        .media-wall--records {
+            --cols: 2;
+        }
+
+        .media-wall--records > .media-wall__card {
             grid-column: span var(--s2, 1);
         }
     }
@@ -1354,6 +1617,11 @@
         -webkit-hyphenate-limit-before: 4;
         -webkit-hyphenate-limit-after: 4;
         overflow-wrap: break-word;
+    }
+
+    .media-wall__line {
+        color: #d2d4da;
+        font-size: 0.875rem;
     }
 
     .media-wall__dots {
@@ -1425,6 +1693,28 @@
 
     .media-poster__title.is-caps {
         letter-spacing: 0.03em;
+    }
+
+    /* Gemerkt: das Band; die Gruppe daneben laesst ihm Platz. Gesehen: ein Haken ueber dem Jahr */
+    .media-poster {
+        --band-x: 0.875rem;
+        --band-w: 1rem;
+        --band-h: 2.25rem;
+    }
+
+    .media-poster.is-kept .media-poster__mark {
+        padding-inline-end: 1.25rem;
+    }
+
+    .media-poster.is-seen .media-poster__foot::before {
+        content: "check";
+        position: absolute;
+        bottom: 2.25rem;
+        left: 1rem;
+        font: 1.125rem/1 "Material Icons";
+        font-feature-settings: "liga";
+        letter-spacing: normal;
+        text-transform: none;
     }
 
     .media-poster__foot {
@@ -1585,6 +1875,13 @@
         outline: none;
     }
 
+    .media-stage__acts {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.25rem;
+    }
+
     /* Angaben neben dem Video in zwei Spalten: Bezeichnung links, Wert rechts */
     .media-stage .catalog-facts {
         grid-template-columns: max-content minmax(0, 1fr);
@@ -1597,10 +1894,6 @@
 
     .media-stage .catalog-facts dt {
         line-height: 1.5;
-    }
-
-    .media-reel__order {
-        justify-content: flex-end;
     }
 
     /* Der Streifen bricht um; die Lochreihen bleiben oben und unten */
@@ -1617,6 +1910,10 @@
     }
 
     .media-frame {
+        --band-x: 1rem;
+        --band-w: 0.9375rem;
+        --band-h: 2rem;
+        position: relative;
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         align-content: start;
@@ -1819,7 +2116,8 @@
     .media-deck__links {
         display: flex;
         flex-wrap: wrap;
-        gap: 0 1.35rem;
+        align-items: center;
+        gap: 0.25rem 1.35rem;
     }
 
     .media-deck__screen:empty {
@@ -1828,6 +2126,89 @@
 
     .media-deck__screen > audio {
         width: 100%;
+    }
+
+    /* Sammlung: Karte und Platten in ihrem Farbton; die Huelle, die gerade aufliegt, hat einen Rand */
+    .media-wall--records {
+        --media-c: hsl(var(--hue, 210) 55% 34%);
+        row-gap: 1.125rem;
+    }
+
+    .media-wall--records > .media-wall__card {
+        container-type: inline-size;
+        min-height: 8.5rem;
+        overflow: hidden;
+    }
+
+    .media-wall--records .media-wall__name {
+        font-size: clamp(1.3125rem, 1rem + 2.2cqi, 2.25rem);
+    }
+
+    /* Ist die Karte breit, schaut rechts eine grosse Platte herein */
+    @container (width >= 24rem) {
+        .media-wall--records > .media-wall__card::after {
+            content: "";
+            position: absolute;
+            inset-block: -35%;
+            inset-inline-end: -2.5rem;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: radial-gradient(circle, #0c0c0e 0 2%, var(--media-c) 2.4% 17%, transparent 17.4%), repeating-radial-gradient(circle, #17171a 0 2px, #2b2b31 2px 5px);
+            box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), -10px 0 24px -8px #000;
+        }
+    }
+
+    .media-disc[aria-current] > .media-sleeve {
+        box-shadow: 0 14px 22px -14px #000, 0 0 0 3px var(--color-primary);
+    }
+
+    .media-disc.is-kept {
+        --band-x: 0.75rem;
+        --band-w: 0.875rem;
+        --band-h: 1.875rem;
+    }
+
+    .media-disc.is-kept .media-sleeve__series {
+        padding-inline-end: 1rem;
+    }
+
+    /* Name einer Sammlung: fuehrt zu ihrer eigenen Seite */
+    .media-collection {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .media-collection > .material-icons {
+        margin-inline-start: 0.125rem;
+        font-size: 1.25em;
+        vertical-align: -0.22em;
+        transition: transform 0.3s ease;
+    }
+
+    .media-collection:hover {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .media-collection:hover > .material-icons {
+        transform: translateX(0.2rem);
+    }
+
+    /* Die ganze Kopfzeile der Kiste und die ganze Karte der Wand sind die Flaeche zum Antippen */
+    .media-crate__head {
+        position: relative;
+    }
+
+    :is(.media-crate__head, .media-wall__card) .media-collection::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
+
+    .media-others {
+        margin-top: 0.75rem;
     }
 
     .media-records__title {
@@ -1839,7 +2220,7 @@
     }
 
     /* Kisten nebeneinander; die letzte Reihe fuellt die Breite. Jede Kiste will so breit sein wie ihre Platten (--n
-       Ruecken, die sich um 4px ueberlappen, dazu der Rand), mindestens 20rem: Wo Platz ist, stehen alle in einer Reihe. */
+       Ruecken, die sich um 4px ueberlappen - der aufgelegte nicht -, dazu der Rand), mindestens 20rem: Wo Platz ist, stehen alle in einer Reihe. */
     .media-crates {
         display: flex;
         flex-wrap: wrap;
@@ -1847,7 +2228,7 @@
     }
 
     .media-crate {
-        flex: 1 1 max(20rem, calc(var(--n, 1) * (1.875rem - 4px) + 4px + 2rem));
+        flex: 1 1 max(20rem, calc(var(--n, 1) * (1.875rem - 4px) + 8px + 2rem));
         display: flex;
         flex-direction: column;
         min-width: 0;
@@ -1900,6 +2281,11 @@
         margin: 0 -4px 0 0;
     }
 
+    /* Die aufgelegte Platte liegt ueber ihren Nachbarn: Ohne Ueberlappung bleibt von der naechsten genug zum Antippen */
+    .media-crate__row > li:has(> [aria-current]) {
+        margin-inline-end: 0;
+    }
+
     /* Das Brett unter einer Reihe; unter der letzten liegt die Front der Kiste darueber. Es reicht ueber den Rand der
        Kiste hinaus (die es abschneidet) und bricht so auch am Ende einer Reihe nicht ab. */
     .media-crate__row > li::after {
@@ -1933,7 +2319,16 @@
         transition: transform 0.3s ease;
     }
 
-    .media-record > span {
+    .media-record {
+        --band-x: calc(50% - 5px);
+    }
+
+    /* Das Band liegt ueber dem Ruecken, die Aufschrift faengt darunter an */
+    .media-record.is-kept {
+        padding-top: 1.625rem;
+    }
+
+    .media-record > span:not(.screen-reader-text) {
         max-height: 100%;
         overflow: hidden;
         font-size: 0.75rem;
@@ -1952,7 +2347,8 @@
     .media-record[aria-current] {
         z-index: 2;
         height: 8rem;
-        box-shadow: -3px 0 6px rgb(0 0 0 / 0.35), 0 0 0 2px var(--color-primary);
+        /* innen: aussen schaute der Rand unter dem Brett hervor */
+        box-shadow: -3px 0 6px rgb(0 0 0 / 0.35), inset 0 0 0 2px var(--color-primary);
     }
 
     .media-record:focus-visible {
@@ -1995,8 +2391,11 @@
     }
 
     .media-quotes {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
         margin-top: 0.5rem;
-        padding: 1.375rem;
+        padding: clamp(0.75rem, 3vw, 1.375rem);
         border-radius: var(--radius-panel);
         background: linear-gradient(160deg, #1b1c21, #101114);
         box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
@@ -2009,7 +2408,6 @@
         align-items: baseline;
         justify-content: space-between;
         gap: 0.5rem 1.125rem;
-        margin-bottom: 0.875rem;
     }
 
     .media-quotes .media-sounds__title {
@@ -2023,8 +2421,269 @@
         font-size: 0.875rem;
     }
 
+    /* Anzeige: was gerade laeuft oder zuletzt lief */
+    .media-now {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.25rem;
+        padding: 0.875rem 1.125rem;
+        border-radius: var(--radius-panel);
+        background: #08090b;
+        box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    }
+
+    .media-now__wave {
+        flex: 0 0 15rem;
+        color: #8d92a0;
+    }
+
+    .media-quotes.is-playing .media-now__wave {
+        color: color-mix(in oklab, var(--color-primary) 70%, #fff);
+    }
+
+    .media-now .media-wave {
+        display: block;
+        height: 3.25rem;
+    }
+
+    .media-now__text {
+        flex: 1 1 16rem;
+        display: grid;
+        gap: 0.125rem;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .media-now__title {
+        overflow: hidden;
+        color: #fff;
+        font-size: 1.1875rem;
+        font-weight: 600;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .media-now__line {
+        color: #c4c7cf;
+        font-size: 0.875rem;
+    }
+
+    .media-now__random {
+        border-color: var(--color-primary);
+        background: var(--tool-tab-open);
+    }
+
+    .media-now > .catalog-chip:disabled {
+        color: #a9adb8;
+        cursor: default;
+    }
+
+    .media-now > .catalog-chip:disabled:hover {
+        border-color: color-mix(in oklab, var(--color-base-content) 14%, transparent);
+    }
+
+    /* Suche, Wahl nach Film, Gemerktes; die Liste der Filme klappt darunter auf */
+    .media-quotes__filter {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .media-quotes__filter .media-find {
+        flex: 1 1 18rem;
+    }
+
+    .media-quotes__filter .media-find > .material-icons {
+        inset-inline-start: 0.875rem;
+        color: #c4c7cf;
+        font-size: 1.25rem;
+    }
+
+    .media-quotes__filter .media-find > input {
+        min-height: 2.75rem;
+        padding-block: 0.5rem;
+        padding-inline: 2.75rem 0.875rem;
+        border-color: rgb(255 255 255 / 0.22);
+        border-radius: 0.6rem;
+        background: #26272d;
+        color: #fff;
+        font-size: 1rem;
+    }
+
+    .media-quotes__filter .media-find > input::placeholder {
+        color: #b4b8c2;
+        opacity: 1;
+    }
+
+    .media-quotes__filter .media-only {
+        margin: 0;
+    }
+
+    .media-films__open {
+        justify-content: space-between;
+        max-width: 22rem;
+        text-align: start;
+    }
+
+    .media-films__open > :first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .media-films__open > .material-icons {
+        transition: rotate 0.3s ease;
+    }
+
+    .media-films__open[aria-expanded="true"] > .material-icons {
+        rotate: 180deg;
+    }
+
+    .media-films__open.is-chosen {
+        border-color: var(--color-primary);
+        background: var(--tool-tab-open);
+        box-shadow: inset 0 0 0 1px var(--color-primary);
+    }
+
+    .media-films {
+        flex: 1 1 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+        gap: 0.125rem 0.875rem;
+        max-height: min(26rem, 60vh);
+        padding: 0.625rem;
+        overflow-y: auto;
+        border-radius: var(--radius-panel);
+        background: #26272d;
+        box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    }
+
+    .media-films__item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.625rem;
+        min-height: 2.75rem;
+        padding: 0.375rem 0.625rem;
+        border: 0;
+        border-radius: var(--radius-small);
+        background: none;
+        color: #fff;
+        font: inherit;
+        font-size: 0.9375rem;
+        line-height: 1.25;
+        text-align: start;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .media-films__item:hover {
+        background: rgb(255 255 255 / 0.08);
+    }
+
+    .media-films__item[aria-pressed="true"] {
+        background: var(--tool-tab-open);
+    }
+
+    .media-films__item:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: -2px;
+    }
+
+    .media-films__item > [data-media-number] {
+        color: #c4c7cf;
+        font-size: 0.875rem;
+    }
+
+    .media-quotes__none {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 1.25rem 1.125rem;
+        border: 1px dashed rgb(255 255 255 / 0.35);
+        border-radius: var(--radius-panel);
+    }
+
+    .media-quotes__none > p {
+        margin: 0;
+        font-size: 1.0625rem;
+    }
+
+    /* Bis das Skript filtert, steht nur der Anfang da - sonst rutschte die Seite beim Laden zusammen */
+    :root.js .media-pads--quotes:not([data-ready]) > :nth-child(n + 25) {
+        display: none;
+    }
+
+    .media-quotes__more {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem 1rem;
+    }
+
+    .media-quotes__more > .btn-primary {
+        min-width: min(18.75rem, 100%);
+    }
+
+    .media-quotes__shown {
+        color: #c4c7cf;
+        font-size: 0.875rem;
+    }
+
+    @media (width < 40rem) {
+        :root.js .media-pads--quotes:not([data-ready]) > :nth-child(n + 13) {
+            display: none;
+        }
+
+        .media-now {
+            gap: 0.625rem 0.75rem;
+            padding: 0.75rem;
+        }
+
+        .media-now__wave,
+        .media-now__text {
+            flex: 1 1 100%;
+        }
+
+        .media-now .media-wave {
+            height: 2.25rem;
+        }
+
+        .media-now__title {
+            font-size: 1.0625rem;
+        }
+
+        .media-now__random {
+            flex: 1 1 0;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        .media-quotes__filter .media-find {
+            flex-basis: 100%;
+        }
+
+        .media-films__open {
+            flex: 1 1 9rem;
+            min-width: 0;
+            max-width: none;
+        }
+
+        .media-quotes__more > .btn-primary {
+            width: 100%;
+        }
+    }
+
     .media-pad--quote .media-pad__play {
-        min-height: 6.5rem;
+        grid-template-rows: auto 1fr auto;
+        min-height: 7.25rem;
         border-color: rgb(255 255 255 / 0.08);
         background: linear-gradient(#2c2d33, #222328);
         color: #fff;
@@ -2046,13 +2705,38 @@
         text-transform: uppercase;
     }
 
-    .media-pad__source {
-        grid-column: 1;
-        font-size: 0.8125rem;
+    /* Laenge und Film stehen unten, neben dem Pfeil zur Seite */
+    .media-pad--quote .media-pad__name {
+        grid-column: 1 / -1;
+        padding-inline-end: 0;
     }
 
-    .media-pad__source.is-missing {
+    .media-pad--quote .media-pad__length {
+        grid-column: 1 / -1;
+        padding-inline-end: 2rem;
+        color: #d2d4da;
+        font-size: 0.8125rem;
+        line-height: 1.3;
+    }
+
+    .media-pad__missing {
         color: #f0a04b;
+    }
+
+    @media (width < 40rem) {
+        .media-pad--quote .media-pad__play {
+            gap: 0.5rem;
+            padding: 0.75rem 0.75rem 0.625rem;
+        }
+
+        .media-pad--quote .media-wave {
+            height: 1.375rem;
+        }
+
+        .media-pad--quote .media-pad__name {
+            font-size: 0.9375rem;
+            line-height: 1.25;
+        }
     }
 
     .media-pad--quote .media-pad__page {
@@ -2266,13 +2950,15 @@
         .media-bin > i,
         .media-pad__play,
         .media-mate,
-        .media-disc::before {
+        .media-disc::before,
+        .media-collection > .material-icons {
             transition: none;
         }
 
         .media-spine:is(:hover, [aria-expanded="true"]),
         .media-mate:hover,
-        .media-disc:hover::before {
+        .media-disc:hover::before,
+        .media-collection:hover > .material-icons {
             transform: none;
         }
     }
@@ -2417,7 +3103,32 @@
             display: none;
         }
 
+        /* Eine Sammlung druckt ihre Titel; die Huellen fallen weg */
+        .media-disc {
+            display: block;
+            padding: 0;
+        }
+
+        .media-disc[data-title]::after {
+            content: attr(data-title);
+        }
+
+        .media-pad--quote .media-pad__play {
+            min-height: 0;
+        }
+
+        .media-disc::before,
+        .media-wall__card::after,
+        .media-collection > .material-icons,
+        .media-bar:has(~ .media-wall--records),
+        .media-others,
         .media-kinds,
+        .media-only,
+        .media-bar--jumps,
+        .media-now,
+        .media-quotes__filter,
+        .media-quotes__none,
+        .media-pad__marks,
         .media-player,
         .media-film,
         .media-sleeve,
@@ -2446,6 +3157,6 @@
     text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
 }
 
-.a_underlined a:is(.media-spine, .media-gap, .media-pad__page, .media-kind, .media-poster, .media-frame, .media-record, .media-mate, .media-disc) {
+.a_underlined a:is(.media-spine, .media-gap, .media-pad__page, .media-kind, .media-poster, .media-frame, .media-record, .media-mate, .media-disc, .media-collection:not(:hover)) {
     text-decoration-line: none;
 }

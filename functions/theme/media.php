@@ -42,6 +42,9 @@ const DJS_MEDIA_MATES = [6, 4, 3, 2, 1];
 const DJS_MEDIA_POSTER_SPLIT = 12;
 /** Ab so vielen Sekunden ist eine Aufnahme lang: doppelt breite Taste. */
 const DJS_MEDIA_LONG_SOUND = 300;
+/** Ab so vielen Zeichen bekommt ein Zitat eine doppelt breite Taste, ab der zweiten Zahl am Telefon eine ganze Reihe. */
+const DJS_MEDIA_WIDE_QUOTE = 39;
+const DJS_MEDIA_FULL_QUOTE = 47;
 /** Grenzen der Laufzeiten im Katalog, in Minuten; die letzte Saeule ist nach oben offen. */
 const DJS_MEDIA_BINS = [0, 10, 20, 30, 40, 50, 60, 90];
 
@@ -75,7 +78,8 @@ function djs_media_pages(): DJS_Catalog_Pages {
         "keywords"     => "djs_media_keywords",
         "about"        => "Documentaries, satire and recordings worth watching, sorted by topic, with running time and deadline",
         "page"         => "djs_media_section_page",
-        "station"      => "djs_media_station",
+        "stations"     => "djs_media_stations",
+        "above"        => "djs_media_above",
     ]);
 }
 djs_media_pages()->hooks();
@@ -148,9 +152,7 @@ function djs_media_kind_now(): string {
     if (!djs_media_has_sections()) {
         $kind = djs_media_shows_sounds() ? "sounds" : "shows";
     } elseif (($area = djs_media_pages()->area()) !== null) {
-        $counts = array_count_values(array_map("djs_media_kind_of", djs_media_pages()->entries($area["slug"])));
-        arsort($counts);
-        $kind = (string) (array_key_first($counts) ?? "shows");
+        $kind = djs_media_page_kinds()[$area["slug"]] ?? "shows";
     } elseif (djs_media_page_section() !== "") {
         $kind = djs_media_page_section();
     }
@@ -163,14 +165,70 @@ function djs_media_section_page(): ?array {
     return $kind !== "shows" && djs_media_pages()->area() === null ? djs_media_kind_page($kind) : null;
 }
 
-/** Station vor einem Eintrag in den Brotkruemeln: die Seite seiner Art, ausser bei Sendungen (dort das Thema). */
-function djs_media_station(int $post_id): ?array {
-    $kind = djs_media_kind_of_post($post_id);
-    return $kind !== "shows" ? ["label" => djs_media_kind_page($kind)["title"], "url" => djs_media_kind_page($kind)["url"]] : null;
+/**
+ * In welcher Art die Seite eines Themas erscheint: [Kurzname => Art], die der meisten seiner Eintraege.
+ *
+ * @return array<string, string>
+ */
+function djs_media_page_kinds(): array {
+    $counts = [];
+    foreach (djs_media_catalog() as $entry) {
+        $kind = djs_media_kind_of($entry);
+        foreach (djs_media_pages()->slugs($entry) as $slug) {
+            $counts[$slug][$kind] = ($counts[$slug][$kind] ?? 0) + 1;
+        }
+    }
+    return array_map(static function (array $kinds): string {
+        arsort($kinds);
+        return (string) array_key_first($kinds);
+    }, $counts);
 }
 
 /**
- * Die Arten fuer die Leiste oben: [Art => ["icon", "label", "url", "note"]], nur die mit Eintraegen. Steht nur eine
+ * Name einer Sammlung (Kiste mit Playlists, Gruppe der Filmtipps, Thema der Geraeusche) als Link auf ihre eigene Seite,
+ * maskiert. Nur der Name, wenn dort eine andere Art erscheint oder die Seite schon offen ist ($topic: ihr Kurzname).
+ *
+ * @param array{slug: string, name: string} $group
+ * @param array<string, string>             $kinds djs_media_page_kinds()
+ */
+function djs_media_collection_link(array $group, string $kind, array $kinds, string $topic = ""): string {
+    $slug = (string) $group["slug"];
+    $name = esc_html((string) $group["name"]);
+    if ($slug === $topic || ($kinds[$slug] ?? "") !== $kind) {
+        return $name;
+    }
+    return '<a class="media-collection" href="' . esc_url(djs_media_archive_url(rawurlencode($slug))) . '">' . $name . '<span class="material-icons" aria-hidden="true">chevron_right</span></a>';
+}
+
+/** Adresse der Sammlung eines Eintrags dieser Website: sein Unterthema, sonst sein Thema. $path: djs_tools_area_path(). */
+function djs_media_collection_of(array $path): string {
+    return $path ? djs_media_pages()->box((string) end($path)["slug"])["url"] : "";
+}
+
+/**
+ * Stationen vor einem Eintrag in den Brotkruemeln: die Seite seiner Art, bei Musik und Filmtipps dahinter seine
+ * Sammlung. Sendungen haben keine eigenen: Dort steht das Thema.
+ *
+ * @return array<int, array{label: string, url: string}>
+ */
+function djs_media_stations(int $post_id): array {
+    $kind = djs_media_kind_of_post($post_id);
+    if ($kind === "shows") {
+        return [];
+    }
+    $page = djs_media_kind_page($kind);
+    $path = in_array($kind, ["music", "films"], true) ? djs_tools_area_path($post_id, MEDIA_TAXONOMY) : [];
+    return array_merge([["label" => $page["title"], "url" => $page["url"]]], $path ? [["label" => (string) end($path)["name"], "url" => djs_media_collection_of($path)]] : []);
+}
+
+/** Stationen zwischen der Uebersicht und der Seite eines Themas: die Seite der Art, um die es dort geht. */
+function djs_media_above(): array {
+    $kind = djs_media_kind_now();
+    return $kind !== "shows" && djs_media_has_sections() ? [["label" => djs_media_kind_page($kind)["title"], "url" => djs_media_kind_page($kind)["url"]]] : [];
+}
+
+/**
+ * Die Arten fuer die Leiste oben: [Art => ["icon", "label", "url", "note", "keys"]], nur die mit Eintraegen. Steht nur eine
  * da, braucht es keine Leiste: dann leer.
  */
 function djs_media_kinds(): array {
@@ -184,7 +242,7 @@ function djs_media_kinds(): array {
     $out = [];
     foreach (djs_media_kind_names() as $kind => $name) {
         if (!empty($by[$kind])) {
-            $out[$kind] = ["icon" => $name["icon"], "label" => djs_media_kind_page($kind)["title"], "url" => djs_media_kind_page($kind)["url"], "note" => djs_media_kind_note($kind, $by[$kind])];
+            $out[$kind] = ["icon" => $name["icon"], "label" => djs_media_kind_page($kind)["title"], "url" => djs_media_kind_page($kind)["url"], "note" => djs_media_kind_note($kind, $by[$kind]), "keys" => djs_media_keys($by[$kind])];
         }
     }
     return count($out) > 1 ? $out : [];
@@ -286,6 +344,31 @@ function djs_media_of_topic(array $entries, string $topic): array {
 /** Schluessel eines Eintrags fuer Gemerktes und Gesehenes im Browser; in allen Sprachen derselbe. */
 function djs_media_key(array $entry): string {
     return (int) $entry["blog_id"] . ":" . (int) $entry["id"];
+}
+
+/**
+ * Die Schluessel vieler Eintraege kurz gefasst, je Website ihre Nummern: "1:12.13 5:3". media.js zaehlt darin, wie viele
+ * jemand gemerkt hat - im Browser, die Website erfaehrt es nicht.
+ *
+ * @param array<int, array<string, mixed>> $entries
+ */
+function djs_media_keys(array $entries): string {
+    $by = [];
+    foreach ($entries as $entry) {
+        $by[(int) $entry["blog_id"]][] = (int) $entry["id"];
+    }
+    return implode(" ", array_map(static fn(int $blog, array $ids): string => $blog . ":" . implode(".", $ids), array_keys($by), $by));
+}
+
+/** "2 von 120", solange eine Uebersicht nur Gemerktes zeigt: %s setzt media.js ein. */
+function djs_media_part_of(int $all): string {
+    /* translators: 1: number of a part, 2: number of all */
+    return sprintf(__('%1$s of %2$s', "djs-wallstreet-pro"), "%s", number_format_i18n($all));
+}
+
+/** Kann man einen Eintrag dieser Art abhaken ("Gesehen")? Gemerkt wird jede. */
+function djs_media_can_be_seen(string $kind): bool {
+    return in_array($kind, ["shows", "films"], true);
 }
 
 /** Ganze Minuten, mindestens eine; 0 ohne Angabe. */
@@ -467,6 +550,17 @@ function djs_media_choices(array $entries, callable $read): array {
 /* -------------------------------------------------------------------------
  *  Aufnahmen
  * ---------------------------------------------------------------------- */
+
+/**
+ * Filme und Serien der Zitate zur Wahl: [Name => Zahl], die meisten zuerst; "" steht fuer die ohne Angabe, zuletzt.
+ *
+ * @param array<int, array<string, mixed>> $quotes
+ */
+function djs_media_quote_films(array $quotes): array {
+    $films = array_map(static fn(array $choice): int => $choice[1], djs_media_choices($quotes, static fn(array $entry): array => [(string) $entry["source"], (string) $entry["source"]]));
+    $rest  = count($quotes) - array_sum($films);
+    return $films + ($rest > 0 && $films ? ["" => $rest] : []);
+}
 
 /** Wellenform als SVG: ein Strich je Wert (Hoehe in Prozent); ohne Werte gleich hohe. */
 function djs_media_wave_svg(array $wave): string {
@@ -797,6 +891,17 @@ function djs_media_records(array $shelves, ?array $keys = null): array {
         }
     }
     return $records;
+}
+
+/** Angaben einer Platte, mit denen media.js sie auflegt, als Attribute (maskiert). $record: djs_media_records(). */
+function djs_media_record_data(array $record): string {
+    $data = ["media" => $record["key"], "list" => $record["list"] ? "1" : "0", "hue" => (int) $record["hue"], "light" => (int) $record["light"]]
+        + array_intersect_key($record, array_flip(["title", "crate", "name", "big", "line", "play", "file", "from"]));
+    $out  = "data-media-record";
+    foreach ($data as $name => $value) {
+        $out .= " data-" . $name . '="' . esc_attr((string) $value) . '"';
+    }
+    return $out;
 }
 
 /** Von einer anderen Seite des Netzwerks? Dann ihre Domain, sonst leer. */

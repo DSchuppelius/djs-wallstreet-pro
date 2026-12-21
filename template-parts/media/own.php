@@ -24,12 +24,17 @@ $places = array_unique(array_filter(array_map(static fn(array $entry): string =>
         <?php foreach ($videos as $n => $entry) {
             get_template_part("template-parts/media/stage", null, ["entry" => $entry, "first" => $n === 0]);
         } ?>
+        <div class="media-bar">
         <?php if (count($places) > 1) { ?>
-            <div class="catalog-chips media-reel__order" role="group" aria-label="<?php esc_attr_e("Order", "djs-wallstreet-pro"); ?>" data-script-only>
+            <div class="catalog-chips" role="group" aria-label="<?php esc_attr_e("Order", "djs-wallstreet-pro"); ?>" data-script-only>
                 <button type="button" class="catalog-chip" data-media-order="new" aria-pressed="true"><span class="material-icons" aria-hidden="true">schedule</span><?php esc_html_e("Newest first", "djs-wallstreet-pro"); ?></button>
                 <button type="button" class="catalog-chip" data-media-order="place" aria-pressed="false"><span class="material-icons" aria-hidden="true">place</span><?php esc_html_e("By place", "djs-wallstreet-pro"); ?></button>
             </div>
-        <?php } ?>
+        <?php } else { ?>
+            <p class="media-bar__note"><?php echo esc_html(djs_media_kind_note("own", $videos)); ?></p>
+        <?php }
+        get_template_part("template-parts/media/kept", null, ["entries" => $videos]); ?>
+        </div>
         <ul class="media-strip" aria-label="<?php esc_attr_e("All own videos", "djs-wallstreet-pro"); ?>">
             <?php foreach ($videos as $n => $entry) { ?>
                 <li data-place="<?php echo esc_attr((string) ($entry["place"] ?? "")); ?>"><?php

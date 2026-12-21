@@ -18,13 +18,13 @@ $boards = djs_media_boards($topic);
 $total  = count($boards);
 $more   = $topic === "" && $total > DJS_MEDIA_BOARDS && djs_request_text(DJS_MEDIA_ALL_VAR) === "";
 $shown  = $more ? array_slice($boards, 0, DJS_MEDIA_BOARDS) : $boards; ?>
-<div class="media-case" data-media-shelf data-source="<?php echo esc_url(djs_media_pages()->suggest_url()); ?>" data-text-keep="<?php esc_attr_e("saved", "djs-wallstreet-pro"); ?>" data-text-seen="<?php esc_attr_e("watched", "djs-wallstreet-pro"); ?>">
+<div class="media-case" data-media-shelf data-source="<?php echo esc_url(djs_media_pages()->suggest_url()); ?>">
     <?php foreach ($shown as $board) {
         $title_id = "media-board-" . $board["slug"]; ?>
         <section class="media-board" aria-labelledby="<?php echo esc_attr($title_id); ?>">
             <div class="media-plank">
                 <h2 class="media-plank__title" id="<?php echo esc_attr($title_id); ?>"><?php if ($topic === "") { ?><a href="<?php echo esc_url(djs_media_view_url(djs_media_default_view(), $board["slug"])); ?>"><?php echo esc_html($board["name"]); ?></a><?php } else { echo esc_html($board["name"]); } ?></h2>
-                <p class="media-plank__count"><?php echo esc_html(djs_media_count($board["entries"])); ?></p>
+                <p class="media-plank__count" data-of="<?php echo esc_attr(djs_media_part_of(count($board["entries"]))); ?>"><?php echo esc_html(djs_media_count($board["entries"])); ?></p>
                 <div class="media-plank__move" data-script-only>
                     <button type="button" class="media-plank__button" data-media-move="-1" aria-label="<?php esc_attr_e("Scroll back", "djs-wallstreet-pro"); ?>"><span class="material-icons" aria-hidden="true">chevron_left</span></button>
                     <button type="button" class="media-plank__button" data-media-move="1" aria-label="<?php esc_attr_e("Scroll on", "djs-wallstreet-pro"); ?>"><span class="material-icons" aria-hidden="true">chevron_right</span></button>

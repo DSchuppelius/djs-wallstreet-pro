@@ -7,7 +7,7 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Test fuer das Rechnen der Mediathek (Block mediaTools in assets/js/media.js): Gemerktes und Gesehenes, das
- * Abendprogramm, Uhrzeiten, Suche, Filter und Reihenfolge im Katalog - und dass ein beschaedigter Eintrag im
+ * Abendprogramm, Uhrzeiten, Suche, Filter und Reihenfolge im Katalog, Zitate, volle Reihen der Wand - und dass ein beschaedigter Eintrag im
  * Speicher des Browsers nichts kaputt macht. Dazu: Was jemand merkt, bleibt im Browser.
  * Aufruf: node tests/media-tools.test.mjs (laeuft auch in npm run check).
  */
@@ -78,6 +78,37 @@ pruefe("Filter: nur Gemerktes, ohne Gesehenes", [filter({ keep: true }, { keep: 
 const reihe = (art) => [...zeilen].sort(m.ORDER[art]).map((row) => row.n);
 pruefe("Reihenfolge: ohne Laufzeit bzw. Frist ans Ende", [reihe("new"), reihe("short"), reihe("long"), reihe("end")], [[0, 1, 2, 3, 4], [1, 0, 2, 3, 4], [2, 0, 1, 3, 4], [2, 0, 1, 3, 4]]);
 
+// Schluessel in Kurzform (djs_media_keys) und was davon gemerkt ist
+pruefe("Gemerkt zaehlen: je Website, ohne Verwechslung", [m.kept("1:12.13 5:3", { "1:12": 1, "5:3": 1, "5:12": 1, "1:3": 1 }), m.kept("", { "1:12": 1 }), m.kept("1:12", {})], [2, 0, 0]);
+
+// Wand: dieselben Breiten wie djs_media_wall_spans() (tests/media.test.php), jede Reihe voll
+pruefe("Wand: Breiten wie auf dem Server", [m.wallSpans([7], 8), m.wallSpans([8], 8), m.wallSpans([3, 3], 4), m.wallSpans([2, 2], 4), m.wallSpans([], 8)], [[1], [8], [1, 1], [2, 2], []]);
+const luecken = [];
+for (const spalten of [8, 6, 4, 3, 2]) {
+    for (let lauf = 1; lauf <= 80; lauf++) {
+        const gruppen = Array.from({ length: 1 + Math.floor(next() * 9) }, () => 1 + Math.floor(next() * 12));
+        let stelle = 0;
+        const breiten = m.wallSpans(gruppen, spalten);
+        const passt = breiten.length === gruppen.length && breiten.every((breite, n) => {
+            const frei = stelle + breite <= spalten;
+            stelle = (stelle + breite + gruppen[n]) % spalten;
+            return breite >= 1 && frei;
+        });
+        if (!passt || stelle) luecken.push([spalten, gruppen, breiten]);
+    }
+}
+pruefe("Wand: keine Luecke und keine Karte ueber den Rand", luecken, []);
+
+// Zitate
+const zitate = [["1:1", "Fight Club", "Du bist nicht dein Job"], ["1:2", "", "Ich komm' wieder"], ["1:3", "Alien", "Im Weltall hoert dich niemand"], ["1:4", "Alien", "Der Job ist erledigt"]].map(([key, source, text]) => ({ key, source, text: m.plain(text + " " + source) }));
+const suche = (rest, keep = {}) => { const { all, counts, rows } = m.quotes(zitate, { film: null, words: [], kept: false, ...rest }, keep); return [rows.map((row) => row.key), all, [...counts]]; };
+pruefe("Zitate: ohne Wahl alle", suche({}), [["1:1", "1:2", "1:3", "1:4"], 4, [["Fight Club", 1], ["", 1], ["Alien", 2]]]);
+pruefe("Zitate: ein Film, die Zahlen der anderen bleiben stehen", suche({ film: "Alien" }), [["1:3", "1:4"], 4, [["Fight Club", 1], ["", 1], ["Alien", 2]]]);
+pruefe("Zitate: ohne Angabe ist eine eigene Wahl", suche({ film: "" })[0], [["1:2"]][0]);
+pruefe("Zitate: Woerter in Text und Film, die Zahlen folgen der Suche", suche({ words: m.words("job alien") }), [["1:4"], 1, [["Alien", 1]]]);
+pruefe("Zitate: Ein Apostroph stoert die Suche nicht", [suche({ words: m.words("komm wieder") })[0], suche({ words: m.words("komm’") })[0]], [["1:2"], ["1:2"]]);
+pruefe("Zitate: nur Gemerkte", suche({ kept: true, film: "Alien" }, { "1:3": 1, "1:1": 1 })[0], ["1:3"]);
+
 // Was jemand merkt, verlaesst den Browser nicht: geladen wird nur, gesendet nichts
 const senden = quelle.match(/\b(sendBeacon|XMLHttpRequest|document\.cookie|doc\.cookie|method\s*:)/g) || [];
 pruefe("Nichts wird gesendet", senden, []);
@@ -86,4 +117,4 @@ if (fehler.length) {
     console.error(fehler.join("\n"));
     process.exit(1);
 }
-console.log("media-tools: Stand, Programm, Suche, Filter und Reihenfolge in Ordnung");
+console.log("media-tools: Stand, Programm, Suche, Filter, Reihenfolge, Wand und Zitate in Ordnung");

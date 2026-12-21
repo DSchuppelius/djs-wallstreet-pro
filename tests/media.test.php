@@ -18,6 +18,8 @@
  *   - Arten: ohne und mit dem Plugin, das sie kennt
  *   - Filmtipps: jede Reihe der Plakatwand voll, Gruppen, Schrift der Plakate
  *   - Musik: Regale, Kisten, Namen und Zeilen der Platten
+ *   - Sammlungen: eigene Seite, Link nur zur selben Art, Stationen in den Brotkruemeln, Angaben fuer media.js
+ *   - Merken: Schluessel in Kurzform; Zitate: Filme nach Zahl
  */
 
 PHP_SAPI === "cli" || exit;
@@ -149,6 +151,9 @@ function djs_media_sounds_url(): string {
 }
 function djs_media_archive_url(string $topic = ""): string {
     return "https://eigene.example/mediathek/" . ($topic === "" ? "" : "?area=" . $topic);
+}
+function djs_media_hub(): array {
+    return [];
 }
 function djs_media_default_icon(): string {
     return "movie";
@@ -378,6 +383,53 @@ $all = [$entry(1), $film(2, "Krimi"), $record(3, "Mit dem Rad", "Touren", "Vol. 
 check("Arten: Sendungen ohne die anderen Arten", array_column(djs_media_shows(), "id"), [1]);
 check("Arten: Vorschlag mit Art und deren Symbol", array_intersect_key(djs_media_suggestion($film(2, "Krimi")), ["x" => 1, "i" => 1]), ["i" => "local_movies", "x" => "films"]);
 
+/* ---------- Sammlungen ---------- */
+
+$all = [
+    $record(1, "Mit dem Rad", "Beats 4 Critical Mass", "Beats 4 Critical Mass Vol.1", 2023), $record(2, "Mit dem Rad", "Beats 4 Critical Mass", "Beats 4 Critical Mass Vol.2", 2024),
+    $film(3, "Krimi"), $entry(4, ["sub" => ["slug" => "meer", "name" => "Meer", "icon" => ""]]), $film(5, "", ["area" => $topics["erde"]]), $entry(6),
+];
+$kinds = djs_media_page_kinds();
+check("Sammlung: Die Seite eines Themas zeigt die Art der meisten seiner Eintraege", $kinds, ["mitdemrad" => "music", "beats4criticalmass" => "music", "filme" => "films", "krimi" => "films", "erde" => "shows", "meer" => "shows"]);
+$beats = ["slug" => "beats4criticalmass", "name" => "Beats & Mass"];
+check("Sammlung: Der Name fuehrt zu ihrer Seite, dort steht er allein; keine Seite in einer anderen Art", [
+    djs_media_collection_link($beats, "music", $kinds),
+    djs_media_collection_link($beats, "music", $kinds, "beats4criticalmass"),
+    djs_media_collection_link(["slug" => "erde", "name" => "Erde"], "films", $kinds),
+    djs_media_collection_link(["slug" => "leer", "name" => "Leer"], "music", $kinds),
+], ['<a class="media-collection" href="https://eigene.example/mediathek/?area=beats4criticalmass">Beats &amp; Mass<span class="material-icons" aria-hidden="true">chevron_right</span></a>', "Beats &amp; Mass", "Erde", "Leer"]);
+check("Sammlung: Adresse eines Eintrags ist die seines Unterthemas, ohne Thema keine", [djs_media_collection_of([["slug" => "mitdemrad", "name" => "Mit dem Rad"], ["slug" => "beats", "name" => "Beats"]]), djs_media_collection_of([["slug" => "mitdemrad", "name" => "Mit dem Rad"]]), djs_media_collection_of([])], ["https://eigene.example/mediathek/?area=beats", "https://eigene.example/mediathek/?area=mitdemrad", ""]);
+$only = djs_media_crates(djs_media_kind_entries("music", "beats4criticalmass"));
+check("Sammlung: eine Kiste mit allen Platten", [count($only), count($only[0]["crates"]), array_column($only[0]["crates"][0]["entries"], "id")], [1, 1, [1, 2]]);
+// Karte und Platten fuellen jede Reihe, fuer jede Zahl und jede Spaltenzahl
+$gaps = [];
+foreach (DJS_MEDIA_WALL_COLUMNS as $cols) {
+    foreach (range(1, 60) as $n) {
+        $span = djs_media_wall_spans([$n], $cols)[0] ?? 0;
+        if ($span < 1 || $span > $cols || ($span + $n) % $cols !== 0) {
+            $gaps[] = [$cols, $n, $span];
+        }
+    }
+}
+check("Sammlung: jede Reihe voll, die Karte nie breiter als die Wand", $gaps, []);
+$data = djs_media_record_data(["title" => 'Vol. "1" <b>', "from" => ""] + current(djs_media_records($only)));
+check("Sammlung: alle Angaben einer Platte als Attribute, maskiert", [str_starts_with($data, "data-media-record "), str_contains($data, 'data-title="Vol. &quot;1&quot; &lt;b&gt;"'), str_contains($data, 'data-media="1:1"'), str_contains($data, 'data-list="1"'), preg_match_all('~ data-[a-z]+="[^"<>]*"~', $data)], [true, true, true, true, 12]);
+// Was media.js beim Auflegen liest, steht darin
+$js = str_replace("\r\n", "\n", (string) file_get_contents(dirname(__DIR__) . "/assets/js/media.js"));
+$put = preg_match('~const put = \(record, play\) => \{(.*?)\n        \};~s', $js, $m) ? $m[1] : "";
+preg_match_all('~\bdata\.([a-z]+)~', $put, $m);
+check("Sammlung: media.js liest nur Angaben, die es gibt", [count($m[1]) > 8, array_values(array_filter(array_unique($m[1]), static fn(string $name): bool => !str_contains($data, " data-$name=")))], [true, []]);
+check("Sammlung: dieselben Spalten in media.js", str_contains($js, "const COLUMNS = [" . implode(", ", DJS_MEDIA_WALL_COLUMNS) . "];"), true);
+$all = [];
+
+/* ---------- Merken und Zitate ---------- */
+
+check("Merken: Schluessel je Website zusammengefasst", [djs_media_keys([$entry(12), $entry(3, ["blog_id" => 5]), $entry(13)]), djs_media_keys([])], ["1:12.13 5:3", ""]);
+check("Merken: Teil von allen, %s setzt das Skript ein", djs_media_part_of(1200), "%s of 1.200");
+check("Merken: Abhaken laesst sich, was man einmal ansieht", array_map("djs_media_can_be_seen", ["shows", "films", "own", "music", "sounds"]), [true, true, false, false, false]);
+$quote = static fn(int $id, string $film): array => $entry($id, ["kind" => "sound", "quote" => true, "source" => $film]);
+check("Zitate: Filme nach Zahl, ohne Angabe zuletzt", djs_media_quote_films([$quote(1, ""), $quote(2, "Fight Club"), $quote(3, ""), $quote(4, "Alien"), $quote(5, "Alien"), $quote(6, "Zoolander")]), ["Alien" => 2, "Fight Club" => 1, "Zoolander" => 1, "" => 2]);
+
 /* ---------- Passt dazu ---------- */
 
 $ids = static fn(array $entries): array => array_column($entries, "id");
@@ -429,7 +481,7 @@ $row = preg_match('~\n    \.media-crate__row \{([^}]*)\}~', $css, $m) ? $m[1] : 
 $box = preg_match('~\n    \.media-crate \{([^}]*)\}~', $css, $m) ? $m[1] : "";
 check("Kisten: Reihen brechen um statt zu scrollen, die Kiste waechst mit ihren Platten", [
     str_contains($row, "flex-wrap: wrap;"), str_contains($row, "overflow"), str_contains($row, "height: 8"), str_contains($box, "var(--n, 1)"),
-    str_contains((string) file_get_contents(dirname(__DIR__) . "/template-parts/media/music.php"), ';--n:<?php echo count($crate["entries"]); ?>'),
+    str_contains((string) file_get_contents(dirname(__DIR__) . "/template-parts/media/crates.php"), ';--n:<?php echo count($crate["entries"]); ?>'),
 ], [true, false, false, true, true]);
 
 echo "media: $passed bestanden, $failed fehlgeschlagen\n";

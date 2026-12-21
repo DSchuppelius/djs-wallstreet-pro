@@ -31,12 +31,15 @@ $intro = $area ? "" : ($kind === "shows" ? $pages->intro() : $page["intro"]);
 ob_start();
 get_template_part("template-parts/media/kinds", null, ["kind" => $kind, "topic" => $topic]);
 if ($intro !== "") { ?><p class="catalog-head__intro"><?php echo wp_kses_post($intro); ?></p><?php }
-if ($area) { ?><p class="catalog-head__back"><a href="<?php echo esc_url($kind === "shows" ? djs_media_view_url($view) : $page["url"]); ?>"><?php esc_html_e("All topics", "djs-wallstreet-pro"); ?></a></p><?php }
+if ($area) { ?><p class="catalog-head__back"><a href="<?php echo esc_url($kind === "shows" ? djs_media_view_url($view) : $page["url"]); ?>"><?php echo esc_html($kind === "music" ? __("All collections", "djs-wallstreet-pro") : __("All topics", "djs-wallstreet-pro")); ?></a></p><?php }
 if ($shows) {
     get_template_part("template-parts/catalog/views", null, ["views" => djs_media_views($topic), "view" => $view]);
+    if ($view === "shelf") {
+        get_template_part("template-parts/media/kept", null, ["entries" => djs_media_kind_entries("shows", $topic)]);
+    }
 }
 $head = trim((string) ob_get_clean()); ?>
-<div class="media-library media-library--<?php echo esc_attr($kind); ?>" data-media-library>
+<div class="media-library media-library--<?php echo esc_attr($kind); ?>" data-media-library data-text-keep="<?php esc_attr_e("saved", "djs-wallstreet-pro"); ?>" data-text-seen="<?php esc_attr_e("watched", "djs-wallstreet-pro"); ?>">
     <?php if ($head !== "") { ?>
         <article class="entry entry--page surface-card">
             <div class="entry__body">

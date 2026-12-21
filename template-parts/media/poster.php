@@ -28,7 +28,7 @@ $long  = mb_strlen($title) > 24; ?>
     style="--fit:<?php echo esc_attr(djs_media_poster_fit($title)); ?><?php echo $long ? ";--max:1.375rem" : ""; ?>"
     <?php if ($wall !== "") { ?>
         aria-describedby="<?php echo esc_attr($wall); ?>"
-        data-media-film="<?php echo esc_attr(djs_media_key($entry)); ?>"
+        data-media-film data-media="<?php echo esc_attr(djs_media_key($entry)); ?>"
         data-group="<?php echo esc_attr($name); ?>"
         data-meta="<?php echo esc_attr(implode(" · ", array_filter([djs_media_source($entry), djs_media_length($entry), $tip]))); ?>"
         data-text="<?php echo esc_attr((string) $entry["text"]); ?>"
