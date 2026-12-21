@@ -42,7 +42,8 @@
         --btn-glyph: "unfold_more";
     }
 
-    .media-watch.btn-primary {
+    .media-watch.btn-primary,
+    .media-go.btn-primary {
         --btn-glyph: "play_arrow";
         min-width: 0;
     }
@@ -196,7 +197,8 @@
 
     /* Bretter, die in beiden Farbschemata dunkel sind: Felder und Schrift darauf wie im dunklen Schema */
     .media-deck,
-    .media-quotes {
+    .media-quotes,
+    .media-show {
         --color-base-content: #fff;
         --heading-title: #fff;
         --primary-text: #a3d1ff;
@@ -687,6 +689,21 @@
         line-height: 1.3;
     }
 
+    /* Starten: gleich unter dem Tag, an jedem Tag an derselben Stelle */
+    .media-day__go {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        margin: 0;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+    }
+
+    .media-day__go > .media-go {
+        min-height: 2.75rem;
+    }
+
     .media-slots {
         margin: 0;
         padding: 0;
@@ -734,6 +751,16 @@
         font-weight: 600;
         line-height: 1.25;
         overflow-wrap: anywhere;
+    }
+
+    /* Gesehen: ein Haken vor dem Titel */
+    .media-slot__card.is-seen > h3::before,
+    .media-show__item.is-seen > time::before {
+        content: "check";
+        margin-inline-end: 0.25rem;
+        font: 1.125rem/1 "Material Icons";
+        font-feature-settings: "liga";
+        vertical-align: -0.2em;
     }
 
     .media-slot__card > h3 > a {
@@ -788,6 +815,284 @@
     .media-day__end {
         margin: 0;
         padding: 0.75rem 1rem;
+    }
+
+    /* Leinwand: der Player, so gross es Breite und Hoehe des Fensters erlauben */
+    .media-show {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.125rem;
+        padding: clamp(0.75rem, 3vw, 1.375rem);
+        border-radius: var(--radius-panel);
+        background: linear-gradient(160deg, #1b1c21, #101114);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+        color: #e6e7ea;
+        container: media-show / inline-size;
+    }
+
+    .media-show__screen {
+        display: grid;
+        justify-self: center;
+        width: min(100%, 72svh * 16 / 9);
+    }
+
+    /* Player und Ansage liegen uebereinander; braucht die Ansage am Telefon mehr Platz, waechst die Leinwand mit */
+    .media-show__player,
+    .media-show__next {
+        grid-area: 1 / 1;
+        min-width: 0;
+    }
+
+    .media-show__screen:fullscreen {
+        grid-template-rows: minmax(0, 1fr);
+        width: 100%;
+        background: #000;
+    }
+
+    .media-show__screen:fullscreen .media-player {
+        height: 100%;
+        aspect-ratio: auto;
+        border-radius: 0;
+    }
+
+    /* Zwischen zwei Videos: was als Naechstes kommt, auf der ganzen Leinwand - oder als Hinweis in der Ecke, solange nicht
+       sicher ist, dass das Video zu Ende ist */
+    .media-show__next {
+        z-index: 1;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 0.875rem;
+        padding: 1rem;
+        border-radius: var(--radius-small);
+        background: rgb(8 9 11 / 0.9);
+        text-align: center;
+    }
+
+    .media-show__next.is-hint {
+        place-self: start end;
+        max-width: 26rem;
+        margin: 0.75rem;
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 12px 28px -12px #000;
+    }
+
+    .media-show__next > * {
+        margin: 0;
+    }
+
+    .media-show__say {
+        overflow: hidden;
+        max-width: 40ch;
+        color: #fff;
+        font-size: clamp(1rem, 3cqi, 1.5rem);
+        font-weight: 600;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+    }
+
+    .is-hint > .media-show__say {
+        font-size: 1rem;
+    }
+
+    .media-show__count {
+        color: var(--primary-text);
+        font-size: clamp(1.25rem, 6cqi, 3.5rem);
+        font-weight: 700;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .media-show__count:empty {
+        display: none;
+    }
+
+    .media-show__acts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .media-show__next > .media-show__acts {
+        justify-content: center;
+    }
+
+    .media-show__acts .media-go {
+        min-height: 2.75rem;
+    }
+
+    /* Schmal: volle Reihen aus Knoepfen, und die Frage nach dem Ende steht unter dem Bild statt darauf */
+    @container media-show (width < 34rem) {
+        .media-show__next {
+            gap: 0.375rem;
+            padding: 0.75rem 0.5rem;
+        }
+
+        .media-show__screen:not(:fullscreen) > .is-hint {
+            grid-area: 2 / 1;
+            place-self: stretch;
+            max-width: none;
+            margin: 0.75rem 0 0;
+        }
+
+        .media-show__bar > .media-show__acts {
+            flex: 1 1 100%;
+        }
+
+        .media-show__bar .catalog-chip {
+            flex: 1 1 6.5rem;
+            justify-content: center;
+        }
+    }
+
+    /* zu zweit statt drei und einer */
+    @container media-show (width < 31rem) {
+        .media-show__bar .catalog-chip {
+            flex-basis: 40%;
+        }
+    }
+
+    .media-show__acts > .catalog-chip:disabled {
+        color: #a9adb8;
+        cursor: default;
+    }
+
+    .media-show__acts > .catalog-chip:disabled:hover {
+        border-color: color-mix(in oklab, var(--color-base-content) 14%, transparent);
+    }
+
+    .media-show__bar,
+    .media-show__foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+    }
+
+    .media-show__now {
+        flex: 1 1 20rem;
+        display: grid;
+        gap: 0.125rem;
+        min-width: 0;
+    }
+
+    .media-show__now > *,
+    .media-show__foot > * {
+        margin: 0;
+    }
+
+    .media-show__kicker {
+        color: var(--primary-text);
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+
+    .media-show__title {
+        color: #fff;
+        font-size: clamp(1.25rem, 3cqi, 1.625rem);
+        font-weight: 700;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .media-show__title:focus {
+        outline: none;
+    }
+
+    .media-show__line {
+        color: #c4c7cf;
+        font-size: 0.9375rem;
+    }
+
+    .media-show__more {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.25rem;
+    }
+
+    /* Das Programm als Leiste: Breite nach der Laufzeit, oben die Farbe des Senders, unten wie weit das Video ist */
+    .media-show__plan {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .media-show__plan > li {
+        display: grid;
+        margin: 0;
+    }
+
+    @container media-show (width >= 44rem) {
+        .media-show__plan {
+            flex-direction: row;
+        }
+
+        .media-show__plan > li {
+            flex: var(--m, 1) 1 8.5rem;
+            min-width: 0;
+        }
+    }
+
+    .media-show__item {
+        position: relative;
+        display: grid;
+        align-content: start;
+        gap: 0.125rem;
+        min-height: 2.75rem;
+        padding: 0.7rem 0.875rem 0.8rem;
+        overflow: hidden;
+        border: 1px solid rgb(255 255 255 / 0.14);
+        border-radius: 0.6rem;
+        background: linear-gradient(var(--media-c), var(--media-c)) top / 100% 4px no-repeat, #26272d;
+        color: #e6e7ea;
+        font: inherit;
+        font-size: 0.9375rem;
+        line-height: 1.35;
+        text-align: start;
+        cursor: pointer;
+    }
+
+    .media-show__item:hover {
+        border-color: var(--color-primary);
+    }
+
+    .media-show__item[aria-current] {
+        border-color: var(--color-primary);
+        background-color: #17304f;
+    }
+
+    .media-show__item::after {
+        content: "";
+        position: absolute;
+        inset: auto auto 0 0;
+        width: var(--p, 0%);
+        height: 4px;
+        background: var(--primary-text);
+    }
+
+    .media-show__item > time {
+        color: #fff;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .media-show__name {
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .media-show__length {
+        color: #c4c7cf;
+        font-size: 0.875rem;
     }
 
     /* ---------------------------------------------------------------- */
@@ -3141,6 +3446,8 @@
         .media-catalog__bar > [data-script-only],
         .media-find,
         .media-evening__form,
+        .media-day__go,
+        .media-show,
         .media-marks,
         .media-dial,
         .media-gap,

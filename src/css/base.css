@@ -195,7 +195,9 @@
         resize: vertical;
     }
 
-    :where(input, select, textarea):focus-visible {
+    /* Das Symbol fuer die Auswahl von Uhrzeit oder Datum hat in Chromium einen eigenen Fokus: Das Feld ist dann selbst nicht :focus */
+    :where(input, select, textarea):focus-visible,
+    :where(input:not(:focus)):focus-within {
         outline: none;
         border-color: var(--color-primary);
         box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 30%, transparent);

@@ -6,7 +6,7 @@
  *  2. Speicher: localStorage, nur im Browser des Besuchers. Ist nichts mehr gemerkt, verschwindet der Eintrag
  *  3. Merken und Gesehen (marks.php), Schalter "Gemerkt" (kept.php), Zahl an der Leiste der Arten (kinds.php)
  *  4. Regal (shelf.php, cover.php)
- *  5. Abendprogramm (evening.php)
+ *  5. Abendprogramm (evening.php) und seine Leinwand (show.php)
  *  6. Katalog (catalog.php, line.php)
  *  7. Aufnahmen (sounds.php, pad.php) und das Brett der Zitate (quotes.php)
  *  8. Player von aussen (player.php): laden erst auf Knopfdruck, wenn noetig erst nach der Einwilligung
@@ -95,6 +95,55 @@
             return h * 60 + m;
         };
         const clock = (total) => [Math.floor(total / 60) % 24, total % 60].map((part) => String(part).padStart(2, "0")).join(":");
+        /** Vorschlag fuer den Beginn (Minuten seit Mitternacht): 20:15, abends danach die naechsten vollen fuenf Minuten. */
+        const evening = (now) => Math.max(1215, Math.ceil(now / 5) * 5);
+
+        /**
+         * Uhrzeiten, waehrend das Programm laeuft: left Minuten bis zum Ende des laufenden Videos (Nummer at), now Minuten
+         * seit Mitternacht. starts: Beginn der folgenden, null fuer das laufende und die davor.
+         */
+        const upcoming = (program, at, left, now) => {
+            let next = now + left;
+            const starts = program.map((item, n) => {
+                if (n <= at) return null;
+                next += item.m;
+                return Math.round(next - item.m);
+            });
+            return { starts, end: Math.round(next) };
+        };
+
+        /** Nachricht des Players von YouTube: { state, time, length, error } - nur, was darin steht; null bei allem anderen. */
+        const heard = (raw) => {
+            let data = null;
+            try {
+                data = typeof raw === "string" ? JSON.parse(raw) : null;
+            } catch (e) {
+                // nicht vom Player
+            }
+            if (!data || typeof data !== "object") return null;
+            const info = data.info;
+            const out = {};
+            if (data.event === "onError") out.error = Number(info) || 1;
+            else if (data.event === "onStateChange") out.state = Number(info);
+            else if ((data.event === "infoDelivery" || data.event === "initialDelivery") && info && typeof info === "object") {
+                [["state", "playerState"], ["time", "currentTime"], ["length", "duration"]].forEach(([name, key]) => typeof info[key] === "number" && (out[name] = info[key]));
+            }
+            return Object.keys(out).length ? out : null;
+        };
+
+        /** Gemerkter Stand des Abendprogramms (Text aus dem Speicher); null, wenn er von einem anderen Tag oder einer anderen Seite ist. */
+        const session = (raw, day, page) => {
+            let data = null;
+            try {
+                data = JSON.parse(raw);
+            } catch (e) {
+                // unbrauchbar: wie leer
+            }
+            const keys = (list) => Array.isArray(list) && list.every((key) => /^\d+:\d+$/.test(key));
+            if (!data || data.day !== day || data.page !== page || !keys(data.keys)) return null;
+            const show = data.show && keys(data.show.keys) && data.show.at >= 0 && data.show.at < data.show.keys.length ? data.show : null;
+            return { ...data, topics: Array.isArray(data.topics) ? data.topics : [], show };
+        };
 
         /** Suchtext: klein, ohne Punkte und Akzente auf den Buchstaben ("Universitat" findet "Universität"), ohne Apostrophe ("dont" findet "Don’t"). */
         const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’‘`´]/g, "").replace(/ß/g, "ss");
@@ -163,7 +212,7 @@
             return { all: base.length, counts, rows: state.film === null ? base : base.filter((row) => row.source === state.film) };
         };
 
-        return { parse, isEmpty, toggle, random, daySeed, plan, replacement, minutes, clock, plain, words, inBin, filter, ORDER, kept, wallSpans, quotes };
+        return { parse, isEmpty, toggle, random, daySeed, plan, replacement, minutes, clock, evening, upcoming, heard, session, plain, words, inBin, filter, ORDER, kept, wallSpans, quotes };
     })();
 
     /* ------------------------------------------------------------------
@@ -516,19 +565,321 @@
     /* ------------------------------------------------------------------
      * 5. Abendprogramm
      * ---------------------------------------------------------------- */
+    const EVENING = "djs-media-evening";
+    const minuteOfDay = () => new Date().getHours() * 60 + new Date().getMinutes();
+    const symbol = (name) => {
+        const icon = make("span", "material-icons", name);
+        icon.setAttribute("aria-hidden", "true");
+        return icon;
+    };
+
+    /** Hakt ein Video als gesehen ab; ein Haken, den es schon hat, bleibt. */
+    const see = (key) => {
+        marks = load();
+        if (marks.seen[key]) return;
+        marks = mediaTools.toggle(marks, "seen", key);
+        save();
+        paint(key);
+    };
+
+    /**
+     * Hoert dem Player von YouTube zu (nur Nachrichten, ohne ein Skript von dort): report({ state, time, length, error }).
+     * say(name, werte) gibt ihm einen Befehl - erst wenn ready(), vorher ginge er verloren; leave() hoert auf.
+     */
+    const listen = (frame, report) => {
+        const host = new URL(frame.src).origin;
+        const post = (data) => frame.contentWindow && frame.contentWindow.postMessage(JSON.stringify({ id: "djs", channel: "widget", ...data }), host);
+        const say = (func, args = []) => post({ event: "command", func, args });
+        let tries = 0;
+        // Er antwortet erst, wenn er geladen ist; bis dahin wird er gefragt
+        const knock = window.setInterval(() => {
+            if (++tries > 60) window.clearInterval(knock);
+            post({ event: "listening" });
+        }, 500);
+        const hear = (event) => {
+            if (event.source !== frame.contentWindow || event.origin !== host) return;
+            if (tries >= 0) {
+                window.clearInterval(knock);
+                tries = -1;
+                ["onStateChange", "onError"].forEach((name) => say("addEventListener", [name]));
+            }
+            const data = mediaTools.heard(event.data);
+            if (data) report(data);
+        };
+        window.addEventListener("message", hear);
+        return {
+            say,
+            ready: () => tries < 0,
+            leave: () => {
+                window.clearInterval(knock);
+                window.removeEventListener("message", hear);
+            },
+        };
+    };
+
+    // So viele Sekunden stehen zwischen zwei Videos
+    const BREAK = 10;
+    /**
+     * Die Leinwand: open(programm, nummer, { play, time }) spielt es ab dieser Nummer, close() raeumt auf, state() nennt den
+     * Stand. changed() laeuft bei jedem Schritt, closed() nach dem Ende.
+     */
+    function initShow(stage, { changed, closed }) {
+        const part = Object.fromEntries([...stage.querySelectorAll("[data-show]")].map((node) => [node.dataset.show, node]));
+        const text = stage.dataset;
+        const buttons = (name) => stage.querySelectorAll(`[data-show-do="${name}"]`);
+        const hold = buttons("hold")[0];
+        let program = [];
+        let at = 0;
+        let began = [];
+        let player = null;
+        let watch = null;
+        let countdown = 0;
+        let clockwork = 0;
+        // since: Beginn (Zeitstempel, 0 = steht noch); time und length meldet nur YouTube; live: spielt oder hat gespielt;
+        // over: zu Ende; again: nach einer Stoerung schon einmal neu geladen
+        let run = { since: 0, time: 0, length: 0, live: false, over: false };
+
+        const progress = () => {
+            const item = program[at];
+            const share = run.length ? run.time / run.length : run.since ? (Date.now() - run.since) / (item.m * 60000) : 0;
+            return Math.min(1, Math.max(0, share));
+        };
+        const paintPlan = () => {
+            const { starts, end } = mediaTools.upcoming(program, at, program[at].m * (1 - progress()), minuteOfDay());
+            [...part.plan.children].forEach((cell, n) => {
+                const button = cell.firstElementChild;
+                if (n === at) button.setAttribute("aria-current", "true");
+                else button.removeAttribute("aria-current");
+                button.querySelector("time").textContent = n === at ? text.textNow : starts[n] === null ? began[n] || "" : mediaTools.clock(starts[n]);
+                cell.style.setProperty("--p", (n === at ? Math.round(progress() * 100) : 0) + "%");
+            });
+            part.end.textContent = text.textEnd.replace("%s", mediaTools.clock(end));
+        };
+
+        const calmDown = () => {
+            window.clearInterval(countdown);
+            countdown = 0;
+            part.count.textContent = "";
+        };
+        const clear = () => {
+            calmDown();
+            part.next.hidden = true;
+            part.say.textContent = "";
+        };
+        const unload = () => {
+            if (watch) watch.leave();
+            watch = null;
+            if (player) player.remove();
+            player = null;
+        };
+
+        /** Das Video ist vorbei. why: "next" (gemeldet), "guess" (nach der Laufzeit) oder "broken" (laesst sich nicht abspielen). */
+        const finish = (why) => {
+            if (run.over) return;
+            run.over = true;
+            const next = program[at + 1];
+            if (why === "next") see(program[at].k);
+            part.say.textContent = [why === "broken" ? text.textBroken : "", next ? (why === "guess" ? text.textGuess : text.textNext).replace("%s", next.t) : text.textLast].filter(Boolean).join(" ");
+            part.next.classList.toggle("is-hint", why === "guess");
+            part.next.querySelector('[data-show-do="next"]').hidden = !next;
+            part.next.querySelector('[data-show-do="end"]').hidden = !!next;
+            hold.hidden = !next && why !== "guess";
+            hold.textContent = why === "guess" ? text.textLater : text.textHold;
+            part.next.hidden = false;
+            paintPlan();
+            if (!next || why === "guess") return;
+            let left = BREAK;
+            part.count.textContent = String(left);
+            countdown = window.setInterval(() => {
+                left--;
+                part.count.textContent = String(left);
+                if (left < 1) go(at + 1);
+            }, 1000);
+        };
+
+        const report = (data) => {
+            if (data.error) {
+                // 5 ist eine Stoerung beim Abspielen (Netz weg, Geraet aus dem Schlaf): einmal an derselben Stelle neu laden
+                if (data.error !== 5 || !run.live || run.again) return finish("broken");
+                run.again = true;
+                watch.say("loadVideoById", [youtube(program[at]), run.time]);
+                return;
+            }
+            if (data.state === 1) {
+                // Noch einmal angesehen, statt weiterzugehen
+                if (run.over) clear();
+                run.live = true;
+                run.over = false;
+                run.since = run.since || Date.now();
+            }
+            // Bis ein neues Video laeuft, meldet der Player noch das vorige
+            if (!run.live) return;
+            if (data.length) run.length = data.length;
+            if ("time" in data) run.time = data.time;
+            if (data.state === 0) finish("next");
+        };
+
+        /** Kennung des Videos bei YouTube; leer bei anderen Anbietern. */
+        const youtube = (item) => (hostOf(item.p) === "YouTube" ? new URL(item.p).pathname.split("/").pop() : "");
+        const show = (item, play, time) => {
+            const url = new URL(item.p, window.location.href);
+            const id = youtube(item);
+            // Von YouTube zu YouTube bleibt der Player stehen: Er darf weiterspielen, ohne dass der Browser wieder einen Druck
+            // auf "Abspielen" verlangt (Safari), und sein Vollbild bleibt
+            if (id && watch && watch.ready() && play) {
+                watch.say("loadVideoById", [id, time]);
+                player.dataset.key = item.k;
+                player.querySelector("iframe").title = item.t;
+                run.since = Date.now();
+                return;
+            }
+            unload();
+            if (id) {
+                url.searchParams.set("enablejsapi", "1");
+                url.searchParams.set("origin", window.location.origin);
+                if (time > 0) url.searchParams.set("start", String(Math.floor(time)));
+            }
+            player = makePlayer(url.href, item.t, item.k, false);
+            if (!player) return;
+            part.player.replaceChildren(player);
+            // Ohne Einwilligung steht dort, von wem das Video kommt, und der Knopf dafuer
+            if (player.dataset.consent !== "1" || agreed()) startPlayer(player, play);
+        };
+
+        const go = (n, play = true, time = 0) => {
+            // Wer fast bis zum Ende dabei war, hat es gesehen - auch ohne Meldung des Players
+            if (n !== at && progress() >= 0.9) see(program[at].k);
+            clear();
+            at = n;
+            run = { since: 0, time, length: 0, live: false, over: false };
+            const item = program[at];
+            began[at] = mediaTools.clock(minuteOfDay());
+            part.part.textContent = text.textNow + " · " + text.textPart.replace("%1$s", at + 1).replace("%2$s", program.length);
+            part.title.textContent = item.t;
+            part.line.textContent = [item.s, item.o, item.a].filter(Boolean).join(" · ");
+            part.page.href = item.u;
+            setMarks(stage.querySelector("[data-media-marks]"), item.k);
+            buttons("back")[0].disabled = !at;
+            buttons("next")[1].disabled = at === program.length - 1;
+            show(item, play, time);
+            paintPlan();
+            changed();
+        };
+
+        const tick = () => {
+            // Wer keinen Stand meldet, ist nach der Laufzeit vermutlich fertig
+            if (!watch && run.since && progress() >= 1) finish("guess");
+            paintPlan();
+            if (watch && !run.over) changed();
+        };
+
+        const open = (list, n = 0, { play = true, time = 0 } = {}) => {
+            program = list;
+            began = [];
+            at = n;
+            run = { since: 0, time: 0, length: 0, live: false, over: false };
+            part.plan.replaceChildren(...program.map((item, i) => {
+                const cell = make("li");
+                cell.style.setProperty("--m", item.m);
+                const button = make("button", "media-show__item media-ink-" + item.c);
+                button.type = "button";
+                button.dataset.media = item.k;
+                button.dataset.showGo = String(i);
+                button.append(make("time"), make("span", "media-show__name", item.t), make("span", "media-show__length", item.a));
+                paintItem(button);
+                cell.append(button);
+                return cell;
+            }));
+            stage.hidden = false;
+            buttons("full")[0].hidden = !doc.fullscreenEnabled;
+            window.clearInterval(clockwork);
+            clockwork = window.setInterval(tick, 5000);
+            go(n, play, time);
+        };
+        const close = () => {
+            if (progress() >= 0.9) see(program[at].k);
+            window.clearInterval(clockwork);
+            clear();
+            unload();
+            if (doc.fullscreenElement === part.screen) doc.exitFullscreen();
+            stage.hidden = true;
+            closed();
+        };
+
+        stage.addEventListener("click", (event) => {
+            const button = event.target.closest("[data-show-do], [data-show-go]");
+            if (!button) return;
+            if (button.dataset.showGo) return go(Number(button.dataset.showGo));
+            const act = button.dataset.showDo;
+            if (act === "back" || act === "next") go(at + (act === "next" ? 1 : -1));
+            else if (act === "end") close();
+            else if (act === "full") part.screen.requestFullscreen().catch(() => {});
+            else if (countdown) {
+                calmDown();
+                hold.hidden = true;
+                part.next.querySelector('[data-show-do="next"]').focus({ preventScroll: true });
+            } else clear();
+        });
+        // Der Player steht (startPlayer): zuhoeren, wenn er etwas meldet, sonst die Zeit nehmen
+        stage.addEventListener("djs-media-player", (event) => {
+            const frame = player.querySelector("iframe");
+            if (hostOf(frame.src) === "YouTube") watch = listen(frame, report);
+            else if (event.detail.play) run.since = Date.now();
+        });
+        // Player ohne Meldungen: Ein Druck hinein startet ihn wohl
+        window.addEventListener("blur", () => {
+            if (!watch && !run.since && player && doc.activeElement === player.querySelector("iframe")) run.since = Date.now();
+        });
+
+        return { open, close, state: () => (stage.hidden ? null : { keys: program.map((item) => item.k), at, time: run.over ? 0 : Math.floor(run.time) }) };
+    }
+
     function initEvening(box) {
         const days = box.querySelector("[data-media-days]");
+        const form = box.querySelector("[data-media-choose]");
+        const stage = box.querySelector("[data-media-show]");
         const from = box.querySelector("#media-from");
         const skip = box.dataset.skip.split(" ").filter(Boolean);
         const pressed = (name) => [...box.querySelectorAll(`[data-media-${name}][aria-pressed="true"]`)].map((button) => button.dataset[name === "span" ? "mediaSpan" : "mediaTopic"]);
+        const press = (name, values) => box.querySelectorAll(`[data-media-${name}]`).forEach((button) => button.setAttribute("aria-pressed", String(values.includes(button.dataset[name === "span" ? "mediaSpan" : "mediaTopic"]))));
+        const page = window.location.pathname + window.location.search;
         let list = [];
         let mix = 0;
         let today = [];
+        let programs = [];
+        let chosen = "";    // Beginn, den jemand eingetragen hat
+        let started = 0;    // Tag, dessen Programm laeuft
+
+        // Stand im Browser, nur fuer diesen Tab: Neu laden (auch nach der Einwilligung) und Zurueck von einem Video behalten
+        // Auswahl, getauschte Videos und das laufende Programm
+        const note = () => {
+            try {
+                window.sessionStorage.setItem(EVENING, JSON.stringify({ day: mediaTools.daySeed(new Date()), page, from: chosen, span: pressed("span")[0], topics: pressed("topic"), mix, keys: today.map((item) => item.k), show: show.state() }));
+            } catch (e) {
+                // Speicher gesperrt: Der Stand gilt, solange die Seite offen ist
+            }
+        };
+        const show = initShow(stage, {
+            changed: note,
+            closed: () => {
+                form.hidden = days.hidden = false;
+                draw(true);
+                const button = days.querySelector(`[data-media-start="${started}"]`);
+                if (button) button.focus({ preventScroll: true });
+                box.scrollIntoView({ block: "start", behavior: glide() });
+            },
+        });
+        const start = (program, n, options) => {
+            form.hidden = days.hidden = true;
+            show.open(program, n, options);
+            stage.querySelector(".media-show__title").focus({ preventScroll: true });
+            stage.scrollIntoView({ block: "start", behavior: glide() });
+        };
 
         const pool = () => {
             const topics = pressed("topic");
-            // Nur Sendungen: keine Aufnahmen (y), nichts einer anderen Art (x) wie Trailer oder Playlists
-            return list.filter((item) => item.m >= 8 && !item.y && !item.x && !skip.includes(item.g) && (!topics.length || topics.includes(item.g))
+            // Einen Player (p) nennt die Liste nur bei Sendungen, die lang genug sind und sich hier abspielen lassen
+            return list.filter((item) => item.p && !skip.includes(item.g) && (!topics.length || topics.includes(item.g))
                 && !marks.seen[item.k] && (!box.dataset.blog || item.k.startsWith(box.dataset.blog + ":")));
         };
 
@@ -537,6 +888,7 @@
             row.style.setProperty("--ht", Math.max(first ? 96 : 70, Math.round(item.m * 3.1)) + "px");
             row.append(make("time", "", mediaTools.clock(at)));
             const card = make("div", "media-slot__card media-ink-" + item.c);
+            card.dataset.media = item.k;
             const title = make("h3");
             const link = make("a", "", item.t);
             link.href = item.u;
@@ -547,25 +899,37 @@
                 const swap = make("button", "media-slot__swap");
                 swap.type = "button";
                 swap.dataset.mediaSwap = String(n);
-                const icon = make("span", "material-icons", "swap_horiz");
-                icon.setAttribute("aria-hidden", "true");
-                swap.append(icon, box.dataset.textSwap, make("span", "screen-reader-text", ": " + item.t));
+                swap.append(symbol("swap_horiz"), box.dataset.textSwap, make("span", "screen-reader-text", ": " + item.t));
                 card.append(swap);
             }
+            paintItem(card);
             row.append(card);
             return row;
         };
+        /** Zeile unter dem Tag: starten, Zahl und Dauer. */
+        const starter = (program, n, name) => {
+            const row = make("p", "media-day__go");
+            const button = make("button", n ? "catalog-chip" : "btn btn-primary btn-sm media-go", n ? undefined : box.dataset.textStart);
+            button.type = "button";
+            button.dataset.mediaStart = String(n);
+            if (n) button.append(symbol("play_arrow"), box.dataset.textStart);
+            button.append(make("span", "screen-reader-text", ": " + name));
+            row.append(button, make("span", "", (program.length === 1 ? box.dataset.textOne : box.dataset.textMany).replace("%s", program.length)));
+            return row;
+        };
 
-        const draw = (keep) => {
+        // same: das Programm von heute behalten, nur neu zeichnen
+        const draw = (same) => {
             const span = Number(pressed("span")[0]) || 120;
             const start = mediaTools.minutes(from.value || "20:15");
             const choice = pool();
             const now = new Date();
             const plans = [0, 1, 2].map((n) => {
                 const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + n);
-                return { date, program: !n && keep ? today : mediaTools.plan(mediaTools.daySeed(date) + mix * 7919 + span, choice, span) };
+                return { date, program: !n && same ? today : mediaTools.plan(mediaTools.daySeed(date) + mix * 7919 + span, choice, span) };
             });
             today = plans[0].program;
+            programs = plans.map((plan) => plan.program);
             days.replaceChildren(...plans.map(({ date, program }, n) => {
                 const day = make("section", "media-day");
                 const name = date.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
@@ -574,6 +938,7 @@
                     day.append(make("p", "media-day__end", box.dataset.textNone));
                     return day;
                 }
+                day.append(starter(program, n, name));
                 let at = start;
                 const slots = make("ol", "media-slots");
                 program.forEach((item, i) => {
@@ -583,13 +948,19 @@
                 day.append(slots, make("p", "media-day__end", box.dataset.textEnd.replace("%s", mediaTools.clock(at))));
                 return day;
             }));
+            note();
         };
 
         box.addEventListener("click", (event) => {
             const button = event.target.closest("button");
-            if (!button) return;
+            if (!button || stage.contains(button)) return;
+            if (button.dataset.mediaStart) {
+                started = Number(button.dataset.mediaStart);
+                start(programs[started], 0);
+                return;
+            }
             if (button.dataset.mediaSpan) {
-                box.querySelectorAll("[data-media-span]").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+                press("span", [button.dataset.mediaSpan]);
             } else if (button.dataset.mediaTopic) {
                 button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
             } else if ("mediaMix" in button.dataset) {
@@ -605,10 +976,34 @@
             }
             draw(false);
         });
-        from.addEventListener("change", () => from.value && draw(true));
+        from.addEventListener("change", () => {
+            if (!from.value) return;
+            chosen = from.value;
+            draw(true);
+        });
+
+        let old = null;
+        try {
+            old = mediaTools.session(window.sessionStorage.getItem(EVENING), mediaTools.daySeed(new Date()), page);
+        } catch (e) {
+            // Speicher gesperrt: ein neues Programm
+        }
         items(box.dataset.source).then((all) => {
             list = all;
-            draw(false);
+            const known = new Map(all.map((item) => [item.k, item]));
+            const find = (keys) => (keys.every((key) => known.has(key)) ? keys.map((key) => known.get(key)) : []);
+            from.value = (old && old.from) || mediaTools.clock(mediaTools.evening(minuteOfDay()));
+            if (old) {
+                chosen = old.from || "";
+                mix = Number(old.mix) || 0;
+                press("span", [old.span]);
+                press("topic", old.topics);
+                today = find(old.keys);
+            }
+            draw(today.length > 0);
+            const running = old && old.show ? find(old.show.keys) : [];
+            // Nach der Einwilligung spielt das Video gleich, an dem zugestimmt wurde; sonst steht es bereit
+            if (running.length) start(running, old.show.at, { play: resume === running[old.show.at].k, time: Number(old.show.time) || 0 });
         });
     }
 
@@ -981,10 +1376,15 @@
     // spielt danach gleich. Den Stand kennt deren Skript (cookie.js): Dieses hier liest und schreibt keine Cookies.
     const RESUME = "djs-media-resume";
     const agreed = () => typeof window.getConsentCookie === "function" && window.getConsentCookie("cookieconsent_estatus") === "allow";
+    // Namen der Anbieter nach einem Teil ihrer Domain (DJS_MEDIA_HOSTS)
+    const HOSTS = { spotify: "Spotify", youtube: "YouTube", "zdf.de": "ZDF", "3sat.de": "3sat", "arte.tv": "ARTE", "ardmediathek.de": "ARD" };
+    // So bittet man einen Player, gleich zu spielen; die ARD kennt dafuer nichts
+    const AUTOPLAY = { YouTube: ["autoplay", "1"], ZDF: ["autoPlay", "true"], "3sat": ["autoPlay", "true"], ARTE: ["autoplay", "true"] };
     const hostOf = (url) => {
         try {
             const host = new URL(url).hostname;
-            return host.includes("spotify") ? "Spotify" : host.includes("youtube") ? "YouTube" : host.replace(/^www\./, "");
+            const known = Object.keys(HOSTS).find((part) => host.includes(part));
+            return known ? HOSTS[known] : host.replace(/^www\./, "");
         } catch (e) {
             return "";
         }
@@ -1028,7 +1428,8 @@
             return;
         }
         const url = new URL(box.dataset.mediaPlayer, window.location.href);
-        if (play && url.hostname.includes("youtube")) url.searchParams.set("autoplay", "1");
+        const wish = AUTOPLAY[hostOf(url.href)];
+        if (play && wish) url.searchParams.set(...wish);
         const frame = doc.createElement("iframe");
         frame.src = url.href;
         frame.title = box.dataset.title || hostOf(url.href);
@@ -1045,6 +1446,7 @@
             box.tabIndex = -1;
             box.focus({ preventScroll: true });
         }
+        box.dispatchEvent(new CustomEvent("djs-media-player", { bubbles: true, detail: { play } }));
     };
 
     /** Nimmt den Player heraus (er verstummt) und stellt den Platz wieder hin wie vor dem Laden. */
@@ -1320,15 +1722,15 @@
     });
 
     doc.querySelectorAll("[data-media-shelf]").forEach(initShelf);
-    doc.querySelectorAll("[data-media-evening]").forEach(initEvening);
     doc.querySelectorAll("[data-media-catalog]").forEach(initCatalog);
     doc.querySelectorAll("[data-media-sounds] .media-pad:not(.media-pad--quote)").forEach(addPadMark);
     doc.querySelectorAll("[data-media-quotes]").forEach(initQuotes);
-    // Player, Plakatwand, Leinwand und Plattenteller erst nach allen verzoegerten Skripten: cookie.js der Extensions
+    // Player, Abendprogramm, Plakatwand, Leinwand und Plattenteller erst nach allen verzoegerten Skripten: cookie.js der Extensions
     // kann nach diesem laufen. Erst spielt der Player, an dem zugestimmt wurde, dann stehen die uebrigen da.
     const players = () => {
         resume = takeResume();
         doc.querySelectorAll("[data-media-player]").forEach(readyPlayer);
+        doc.querySelectorAll("[data-media-evening]").forEach(initEvening);
         doc.querySelectorAll("[data-media-wall]").forEach(initWall);
         doc.querySelectorAll("[data-media-reel]").forEach(initReel);
         doc.querySelectorAll("[data-media-music]").forEach(initMusic);

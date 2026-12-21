@@ -1,5 +1,18 @@
 ### Versionhistory
 
+#### Version 3.75.0:
+
+1. Mediathek, Abendprogramm: Es laesst sich jetzt starten. "Jetzt starten" unter jedem Tag oeffnet eine Leinwand, auf der das Programm der Reihe nach laeuft: das laufende Video, darunter der Abend als Leiste mit Uhrzeiten, dazu Zurueck, Weiter, Vollbild und Beenden
+2. Bei YouTube geht es von selbst weiter: Nach einem Video steht zehn Sekunden lang das naechste angekuendigt, "Anhalten" haelt es auf. Bricht die Wiedergabe ab, versucht es die Leinwand einmal an derselben Stelle neu; ein gesperrtes Video ueberspringt sie mit einem Hinweis. ZDF, 3sat, ARTE und ARD melden nicht, wann ein Video zu Ende ist; dort fragt die Leinwand nach dessen Laufzeit, ob es weitergehen soll
+3. Die Uhrzeiten rechnen ab dem Augenblick, in dem jemand startet, und bei YouTube nach dem Stand des Videos. Was bis zum Ende lief, bekommt den Haken "Gesehen"
+4. Der Stand bleibt im Tab: Neu laden, die Zustimmung zu externen Inhalten oder ein Blick auf die Seite eines Videos werfen niemanden mehr aus dem Programm. Starten allein gilt nicht als Zustimmung
+5. Ins Programm kommt nur noch, was sich hier abspielen laesst; bisher standen dort auch Videos ohne Player. Der Beginn ist mit 20:15 vorbelegt, spaeter am Abend mit den naechsten vollen fuenf Minuten
+6. Vor der Einwilligung nennt der Player ZDF, 3sat, ARTE und ARD beim Namen statt mit ihrer Domain
+7. Braucht DJS-Wallstreet-Pro Post-Types 1.33.0 fuer die Player der Sender (vorher laufen nur Videos von YouTube) und Extensions 1.29.0, damit die Laufzeiten bald vollstaendig sind: Ohne Laufzeit kommt ein Video nicht ins Programm
+8. Behoben: Bereiche mit "&" im Namen standen in den Vorschlaegen der Suche und im Abendprogramm als "&amp;" - bei Fehler & Loesungen, Ratgebern und in der Mediathek
+9. Behoben: Das Symbol fuer die Auswahl in Feldern fuer Uhrzeit und Datum zeigte mit der Tastatur keinen Fokusrahmen
+10. Tests: was ins Programm kommt, Namen der Anbieter (tests/media.test.php), Uhrzeiten, Meldungen des Players und gemerkter Stand (tests/media-tools.test.mjs). tests/shadowed-functions.test.mjs erkennt jetzt auch Parameter, die eine Funktion verdecken
+
 #### Version 3.74.0:
 
 1. Mediathek, Zitate: Die Themen, in denen sie liegen ("SFX", "TV", "Ausschnitt"), sagen nur, woher die Dateien kamen. Besucher sehen dafuer jetzt ein gemeinsames Thema "Zitate": unter "Weitere Sammlungen", auf der Seite eines Zitats, in den Vorschlaegen der Suche, in den Schlagwoertern und in der llms.txt. An den Themen in der Verwaltung aendert sich nichts
