@@ -2528,8 +2528,8 @@ msgid "Knowledge"
 msgstr "Conhecimento"
 
 #: functions/customizer/childs/customizer-global.php
-msgid "Errors & solutions, guides and media library under one menu item"
-msgstr "Erros e soluções, guias e mediateca num único item do menu"
+msgid "Errors & solutions, guides, toolbox and databox under one menu item"
+msgstr "Erros e soluções, guias, Toolbox e Databox num único item do menu"
 
 #: functions/customizer/childs/customizer-global.php
 msgid "Saves space in the header: as soon as at least two of these overviews are at the top level of the main menu, they move into a common submenu. The saved menu stays unchanged."
@@ -2539,8 +2539,12 @@ msgstr "Poupa espaço no cabeçalho: quando pelo menos duas destas vistas gerais
 msgid "Name of this menu item"
 msgstr "Nome deste item do menu"
 
-#. translators: %s: default name of the menu item, e.g. "Knowledge"
+#. translators: %s: default name of the menu item, e.g. "Help & tools"
 #: functions/customizer/childs/customizer-global.php
 #, php-format
 msgid "Empty: %s"
 msgstr "Vazio: %s"
+
+#: functions/menu/catalog_menu.php
+msgid "Help & tools"
+msgstr "Ajuda e ferramentas"

@@ -2532,8 +2532,8 @@ msgid "Knowledge"
 msgstr "Kennis"
 
 #: functions/customizer/childs/customizer-global.php
-msgid "Errors & solutions, guides and media library under one menu item"
-msgstr "Fouten en oplossingen, handleidingen en mediatheek onder één menu-item"
+msgid "Errors & solutions, guides, toolbox and databox under one menu item"
+msgstr "Fouten en oplossingen, handleidingen, Toolbox en Databox onder één menu-item"
 
 #: functions/customizer/childs/customizer-global.php
 msgid "Saves space in the header: as soon as at least two of these overviews are at the top level of the main menu, they move into a common submenu. The saved menu stays unchanged."
@@ -2543,8 +2543,12 @@ msgstr "Bespaart ruimte in de header: zodra minstens twee van deze overzichten o
 msgid "Name of this menu item"
 msgstr "Naam van dit menu-item"
 
-#. translators: %s: default name of the menu item, e.g. "Knowledge"
+#. translators: %s: default name of the menu item, e.g. "Help & tools"
 #: functions/customizer/childs/customizer-global.php
 #, php-format
 msgid "Empty: %s"
 msgstr "Leeg: %s"
+
+#: functions/menu/catalog_menu.php
+msgid "Help & tools"
+msgstr "Hulp & tools"

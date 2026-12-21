@@ -153,6 +153,24 @@
     /* ------------------------------------------------------------------
      * 1. Hauptnavigation
      * ---------------------------------------------------------------- */
+    /**
+     * Wohin klappen die Untermenues einer Spalte auf? levels: Breite je weiterer Ebene, left/right: Platz neben der
+     * Spalte. Es gewinnt die Seite, auf der mehr Ebenen nebeneinander passen, bei Gleichstand rechts. "" = auf keiner
+     * passt auch nur die naechste; sie klappt dann in der Liste auf.
+     */
+    function submenuSide(levels, left, right) {
+        const fitting = (room) => {
+            let count = 0;
+            let need = 0;
+            while (count < levels.length && need + levels[count] <= room) need += levels[count++];
+            return count;
+        };
+        const toLeft = fitting(left);
+        const toRight = fitting(right);
+        if (!toLeft && !toRight) return "";
+        return toLeft > toRight ? "left" : "right";
+    }
+
     function initNavigation() {
         const header = doc.querySelector("[data-site-header]");
         const nav = doc.getElementById("site-navigation");
@@ -164,9 +182,9 @@
         // Hoehe: Ein Untermenue, das unten aus dem Fenster ragt, rueckt nach oben (ab der zweiten
         // Ebene) bzw. wird so hoch wie der Platz unter dem Menuepunkt und laesst sich dann rollen
         // (.is-scroll). In einem rollbaren Menue wuerden seitlich aufklappende Untermenues
-        // abgeschnitten - sie klappen dort innerhalb der Liste auf (Klick auf den Pfeil, layout.css).
-        const fitSubmenu = (li, sub) => {
-            const edge = 8;
+        // abgeschnitten - sie klappen dort innerhalb der Liste auf (.is-inline: Klick auf den Pfeil, layout.css).
+        const edge = 8;
+        const fitSubmenu = (li, sub, stay = false) => {
             const frame = sub.offsetParent;
             if (!frame) return;
             const top = frame.getBoundingClientRect().top + frame.clientTop + sub.offsetTop;
@@ -177,38 +195,83 @@
             const room = floor - edge;
             if (top + height <= room) return;
             let space = room - top;
-            if (li.parentElement.closest(".sub-menu")) {
+            if (li.parentElement.closest(".sub-menu") && !(stay && space > window.innerHeight / 2)) {
                 // nach oben hoechstens bis unter den Header - nicht ueber ihn und nicht unter die
                 // Adminleiste von WordPress (deren Eintraege waeren dort verdeckt)
                 const adminbar = doc.getElementById("wpadminbar");
                 const barBottom = adminbar && getComputedStyle(adminbar).position === "fixed" ? adminbar.getBoundingClientRect().bottom : 0;
                 const ceiling = Math.max(edge, barBottom + edge, header.getBoundingClientRect().bottom);
                 const shift = Math.max(0, Math.min(top - ceiling, top + height - room));
-                sub.style.marginTop = `${-shift}px`;
+                sub.style.marginTop = `${(parseFloat(sub.style.marginTop) || 0) - shift}px`;
                 space = room - (top - shift);
             }
             if (height > space) {
                 sub.style.maxHeight = `${Math.max(space, 96)}px`;
-                sub.classList.add("is-scroll");
+                sub.classList.add("is-scroll", "is-inline");
             }
+        };
+
+        const childMenus = (menus) => menus.flatMap((menu) => Array.from(menu.querySelectorAll(":scope > li > .sub-menu")));
+        // Tools, die noch nachkommen, sind laenger als ihr Platzhalter: mit der groessten Breite rechnen
+        const menuWidth = (menu) => (menu.querySelector(":scope > li > [data-tool-menu]") && parseFloat(getComputedStyle(menu).maxWidth)) || menu.offsetWidth;
+
+        // Seite: Eine Spalte bestimmt fuer alle ihre Eintraege, wohin deren Untermenues aufklappen, ehe das erste
+        // aufgeht (submenuSide). Ab der zweiten Ebene geht es in der eingeschlagenen Richtung weiter - auf der
+        // anderen Seite laegen sie ueber der Spalte davor. Reicht der Platz nicht, klappen sie in der Liste auf.
+        // Ein Untermenue, das hoeher ist als der Platz unter dem Header, wird selbst zur Liste (fitSubmenu):
+        // Neben ihm braucht nichts mehr Platz.
+        const placeChildren = (li, sub) => {
+            const menus = childMenus([sub]);
+            if (!menus.length || sub.classList.contains("is-inline")) return;
+            const tallest = window.innerHeight - edge - header.getBoundingClientRect().bottom;
+            const levels = [];
+            for (let deeper = menus; deeper.length; deeper = childMenus(deeper.filter((menu) => menu.offsetHeight <= tallest))) {
+                // 6 px: Abstand zur Spalte davor (layout.css)
+                levels.push(6 + Math.max(...deeper.map(menuWidth)));
+            }
+            const { left, right } = sub.getBoundingClientRect();
+            const nested = li.parentElement.closest(".sub-menu");
+            const flipped = li.classList.contains("flip");
+            const side = submenuSide(levels, nested && !flipped ? 0 : left - edge, nested && flipped ? 0 : window.innerWidth - edge - right);
+            sub.classList.toggle("is-inline", side === "");
+            menus.forEach((menu) => menu.parentElement.classList.toggle("flip", side === "left"));
         };
 
         const placeSubmenu = (li) => {
             const sub = li.querySelector(":scope > .sub-menu");
             if (!sub) return;
-            sub.style.marginTop = "";
+            [sub, ...sub.querySelectorAll(".sub-menu.is-inline")].forEach((menu) => {
+                menu.style.marginTop = "";
+                menu.style.maxHeight = "";
+                menu.style.width = "";
+                menu.classList.remove("is-scroll", "is-inline");
+            });
+            // klappt es in der Liste auf, gibt es nichts auszurichten
+            if (!mqNav.matches || li.closest(".sub-menu.is-inline")) return;
+            // Die oberste Ebene richtet sich am Fensterrand aus, alle weiteren hat ihre Spalte schon ausgerichtet
+            if (!li.parentElement.closest(".sub-menu")) {
+                li.classList.remove("flip");
+                li.classList.toggle("flip", sub.getBoundingClientRect().right > window.innerWidth - edge);
+            }
+            fitSubmenu(li, sub);
+            placeChildren(li, sub);
+            // Klappen die Eintraege in der Liste auf, ist sie gleich so breit, wie lange Namen darin sie machten
+            // (hoechstens bis zum Fensterrand) - sonst wanderten die Pfeile beim Auf- und Zuklappen hin und her
+            if (sub.classList.contains("is-inline") && childMenus([sub]).length) {
+                const { left, right } = sub.getBoundingClientRect();
+                const space = Math.floor(li.classList.contains("flip") ? right - edge : window.innerWidth - edge - left);
+                sub.style.width = `${Math.min(parseFloat(getComputedStyle(sub).maxWidth) || space, space)}px`;
+            }
+        };
+
+        // Klappt in einer Liste etwas auf oder zu, aendert sich ihre Hoehe: Platz neu bemessen. Sie bleibt dabei
+        // stehen, damit der Eintrag nicht unter dem Zeiger wegrutscht - ausser es bliebe zu wenig zu sehen.
+        const refitList = (sub) => {
+            const scrolled = sub.scrollTop;
             sub.style.maxHeight = "";
             sub.classList.remove("is-scroll");
-            // in einem rollbaren Menue liegt das Untermenue in der Liste: nichts auszurichten
-            if (!mqNav.matches || li.closest(".sub-menu.is-scroll")) return;
-            li.classList.remove("flip");
-            const rect = sub.getBoundingClientRect();
-            // Ab der dritten Ebene der Richtung der Ebene darueber folgen: Klappte die nach links,
-            // laege das naechste Untermenue rechts davon sonst ueber dem ersten Aufklappmenue.
-            const parent = li.parentElement.closest("li");
-            const follow = !!parent && parent.classList.contains("flip") && !!parent.parentElement.closest(".sub-menu") && rect.width + 8 < li.getBoundingClientRect().left;
-            if (rect.right > window.innerWidth - 8 || follow) li.classList.add("flip");
-            fitSubmenu(li, sub);
+            fitSubmenu(sub.parentElement, sub, true);
+            sub.scrollTop = scrolled;
         };
 
         const setSubmenu = (li, open) => {
@@ -274,10 +337,17 @@
             if (!button || !nav.contains(button)) return;
             const li = button.closest("li");
             const open = !li.classList.contains("is-open");
+            const before = button.getBoundingClientRect().top;
             li.parentElement.querySelectorAll(":scope > li.is-open").forEach((sibling) => {
                 if (sibling !== li) setSubmenu(sibling, false);
             });
             setSubmenu(li, open);
+            const list = mqNav.matches && li.closest(".sub-menu.is-inline");
+            if (list) {
+                refitList(list);
+                // Klappt darueber ein anderer Bereich zu, rollt die Liste mit: Der Eintrag bleibt unter dem Zeiger
+                list.scrollTop += button.getBoundingClientRect().top - before;
+            }
         });
 
         // Desktop mit Maus: Untermenues oeffnen per Hover (CSS); hier nur Ausrichtung + Aufraeumen.
@@ -286,9 +356,9 @@
                 if (mqNav.matches && mqHover.matches) placeSubmenu(li);
             });
             li.addEventListener("mouseleave", () => {
-                // in einem rollbaren Menue bleibt ein per Klick aufgeklappter Bereich offen,
-                // bis das Menue selbst zugeht
-                if (!mqNav.matches || !mqHover.matches || li.closest(".sub-menu.is-scroll")) return;
+                // in einer Liste bleibt ein per Klick aufgeklappter Bereich offen, bis das Menue
+                // selbst zugeht
+                if (!mqNav.matches || !mqHover.matches || li.closest(".sub-menu.is-inline")) return;
                 if (li.classList.contains("is-open")) {
                     setSubmenu(li, false);
                 } else {
@@ -297,11 +367,13 @@
             });
         });
 
-        // Tastatur: Fokus verlaesst ein offenes Untermenue -> schliessen (Desktop)
+        // Tastatur: Fokus verlaesst ein offenes Untermenue -> schliessen (Desktop). In einer Liste erst, wenn er
+        // sie verlaesst: Er wandert schon beim Druecken der Maustaste zum naechsten Pfeil. Ginge der Bereich
+        // darueber da zu, rutschte der Pfeil vor dem Loslassen weg und der Klick ginge ins Leere
         nav.addEventListener("focusout", (event) => {
             if (!mqNav.matches) return;
             nav.querySelectorAll("li.is-open").forEach((li) => {
-                if (!li.contains(event.relatedTarget)) setSubmenu(li, false);
+                if (!(li.closest(".sub-menu.is-inline") ?? li).contains(event.relatedTarget)) setSubmenu(li, false);
             });
         });
 

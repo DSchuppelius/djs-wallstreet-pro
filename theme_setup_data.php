@@ -102,7 +102,7 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             "scrollbar_always_enabled" => true,
 
             "a_mark_targets" => false,
-            // Fehler & Loesungen, Ratgeber, Mediathek unter einem Menuepunkt; Beschriftung leer = "Wissen"
+            // Fehler & Loesungen, Ratgeber, Toolbox, Databox unter einem Menuepunkt; Beschriftung leer = "Hilfe & Tools"
             "catalog_menu_group" => true,
             "catalog_menu_label" => "",
             "agent_discovery_enabled" => true,

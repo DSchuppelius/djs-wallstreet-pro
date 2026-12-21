@@ -3516,7 +3516,7 @@ msgid "Knowledge"
 msgstr ""
 
 #: functions/customizer/childs/customizer-global.php
-msgid "Errors & solutions, guides and media library under one menu item"
+msgid "Errors & solutions, guides, toolbox and databox under one menu item"
 msgstr ""
 
 #: functions/customizer/childs/customizer-global.php
@@ -3527,7 +3527,7 @@ msgstr ""
 msgid "Name of this menu item"
 msgstr ""
 
-#. translators: %s: default name of the menu item, e.g. "Knowledge"
+#. translators: %s: default name of the menu item, e.g. "Help & tools"
 #: functions/customizer/childs/customizer-global.php
 #, php-format
 msgid "Empty: %s"
@@ -3916,4 +3916,8 @@ msgstr[1] ""
 #: template-parts/media/show.php:22
 #, php-format
 msgid "Part %1$s of %2$s"
+msgstr ""
+
+#: functions/menu/catalog_menu.php
+msgid "Help & tools"
 msgstr ""

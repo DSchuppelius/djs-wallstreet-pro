@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.77.0:
+
+1. Hauptmenue: "Fehler & Loesungen", "Ratgeber", "Toolbox" und "Databox" stehen jetzt gemeinsam unter "Hilfe & Tools" (bisher "Wissen"), Toolbox und Databox mit ihrem ganzen Untermenue. Die Mediathek hat wieder ihren eigenen Punkt. Das gespeicherte Menue bleibt unveraendert, von Hand einsortierte Punkte auch. Abschalten und umbenennen: Customizer > Globale Optionen
+2. Untermenues klappen nicht mehr ueber der Spalte davor auf. Jede Spalte bestimmt vorab, auf welcher Seite mehr Ebenen nebeneinander passen; die Pfeile zeigen gleich in diese Richtung statt erst beim Darueberfahren. Ist auf keiner Seite Platz, klappt der Eintrag per Klick in der Liste auf, wie bisher schon in rollbaren Menues
+3. Behoben: Oeffnete man in einem rollbaren Menue einen zweiten Bereich, rutschte der angeklickte Eintrag weg; mitunter ging der Klick dadurch ins Leere. Er bleibt jetzt stehen, die Liste hat eine feste Breite
+4. Tests: was zusammenzieht (tests/catalog-menu.test.php), Wahl der Seite (tests/submenu-side.test.mjs)
+
 #### Version 3.76.2:
 
 1. Behoben: Beginnt ein Beitrag mit einem eingebetteten Video, stand in geteilten Links und in den strukturierten Daten als Beschreibung nur dessen nackte Adresse, bei Kurzbefehlen nur der Titel ein zweites Mal. Die Plugins "OG", Jetpack und "Schema & Structured Data for WP" bekommen dafuer jetzt die Meta-Beschreibung des Themes, in der Mediathek also den Kurztext des Eintrags. Ein eigener Textauszug und ein guter Anfang des Textes bleiben, wie sie sind (functions/theme/share_description.php)
