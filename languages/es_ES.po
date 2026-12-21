@@ -3251,3 +3251,11 @@ msgstr "Aquí solo lleva un enlace oculto. Las personas no lo ven y robots.txt p
 #: functions/theme/crawler_trap.php:79
 msgid "Back to homepage"
 msgstr "Volver a la página de inicio"
+
+#: functions/customizer/childs/customizer-global.php:175
+msgid "Keep crawlers of SEO tools out"
+msgstr "Excluir los rastreadores de herramientas SEO"
+
+#: functions/customizer/childs/customizer-global.php:176
+msgid "Tells the crawlers of Semrush and SE Ranking in robots.txt to stay away. They read the whole website for databases that competitors use as well. This has no effect on search engines. Switch it off if you work with these tools yourself."
+msgstr "Pide en robots.txt a los rastreadores de Semrush y SE Ranking que no accedan. Leen todo el sitio web para bases de datos que también usan los competidores. No afecta a los buscadores. Desactívelo si usted mismo trabaja con estas herramientas."

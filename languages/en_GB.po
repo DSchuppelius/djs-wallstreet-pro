@@ -2848,3 +2848,11 @@ msgstr "Only a hidden link leads here. People do not see it, and robots.txt tell
 #: functions/theme/crawler_trap.php:79
 msgid "Back to homepage"
 msgstr "Back to homepage"
+
+#: functions/customizer/childs/customizer-global.php:175
+msgid "Keep crawlers of SEO tools out"
+msgstr "Keep crawlers of SEO tools out"
+
+#: functions/customizer/childs/customizer-global.php:176
+msgid "Tells the crawlers of Semrush and SE Ranking in robots.txt to stay away. They read the whole website for databases that competitors use as well. This has no effect on search engines. Switch it off if you work with these tools yourself."
+msgstr "Tells the crawlers of Semrush and SE Ranking in robots.txt to stay away. They read the whole website for databases that competitors use as well. This has no effect on search engines. Switch it off if you work with these tools yourself."

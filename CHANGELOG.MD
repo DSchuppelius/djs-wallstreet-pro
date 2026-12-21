@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.79.0:
+
+1. robots.txt: Die Crawler der SEO-Werkzeuge Semrush und SE Ranking sind ausgesperrt. Sie lesen die ganze Website fuer Datenbanken, mit denen auch Mitbewerber arbeiten; auf Suchmaschinen hat das keinen Einfluss. Die Namen stehen in functions/theme/seo-crawlers.json. Abschalten: Customizer > Globale Optionen
+2. Tests: Beide bleiben draussen, Suchmaschinen und KI-Suchen kommen weiterhin herein (tests/ai-training.test.php)
+
 #### Version 3.78.3:
 
 1. Server-Regeln: Jetpack ist von der Bremse ausgenommen, nach den Adressen, die Automattic veroeffentlicht. Die Sicherung (VaultPress) ruft Tausende Seiten nacheinander ab und waere nach dem Scharfstellen gesperrt worden. Nach dem Einspielen install.sh noch einmal starten

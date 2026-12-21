@@ -47,24 +47,6 @@ final class DJS_AI_Training {
     }
 
     /**
-     * Namen der Crawler aus der Datenliste. Nur, was RFC 9309 als Namen kennt (Buchstaben, "_", "-"),
-     * dazu Ziffern: "Ai2Bot" heisst wirklich so.
-     *
-     * @param mixed $data Inhalt von ai-training-crawlers.json
-     * @return list<string>
-     */
-    public static function crawlers($data): array {
-        $names = [];
-        foreach ((array) (is_array($data) ? $data["crawlers"] ?? [] : []) as $crawler) {
-            $name = is_array($crawler) ? (string) ($crawler["name"] ?? "") : (string) $crawler;
-            if (preg_match('/^[A-Za-z0-9_-]+$/', $name) && !in_array(strtolower($name), array_map("strtolower", $names), true)) {
-                $names[] = $name;
-            }
-        }
-        return $names;
-    }
-
-    /**
      * Die robots.txt mit dem Vorbehalt: das Signal in der Gruppe fuer alle, danach das gemeinsame
      * Zeichen und die Crawler mit Namen.
      *
@@ -76,14 +58,7 @@ final class DJS_AI_Training {
             array_map(static fn(string $line): string => "# " . $line, self::NOTE),
             ["User-agent: " . self::TOKEN, "Disallow: /"]
         ));
-        if (!$crawlers) {
-            return $robots;
-        }
-        return DJS_Robots_Txt::append($robots, array_merge(
-            ["# Crawlers and tokens that collect training data"],
-            array_map(static fn(string $name): string => "User-agent: " . $name, $crawlers),
-            ["Disallow: /"]
-        ));
+        return DJS_Robots_Txt::refuse($robots, "Crawlers and tokens that collect training data", $crawlers);
     }
 
     /**

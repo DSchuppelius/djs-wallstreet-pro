@@ -2587,3 +2587,11 @@ msgstr "Seul un lien caché mène ici. Les personnes ne le voient pas et robots.
 #: functions/theme/crawler_trap.php:79
 msgid "Back to homepage"
 msgstr "Retour à la page d'accueil"
+
+#: functions/customizer/childs/customizer-global.php:175
+msgid "Keep crawlers of SEO tools out"
+msgstr "Exclure les robots des outils SEO"
+
+#: functions/customizer/childs/customizer-global.php:176
+msgid "Tells the crawlers of Semrush and SE Ranking in robots.txt to stay away. They read the whole website for databases that competitors use as well. This has no effect on search engines. Switch it off if you work with these tools yourself."
+msgstr "Demande dans robots.txt aux robots de Semrush et de SE Ranking de ne pas venir. Ils lisent tout le site pour des bases de données que les concurrents utilisent aussi. Cela n'a aucun effet sur les moteurs de recherche. À désactiver si vous travaillez vous-même avec ces outils."

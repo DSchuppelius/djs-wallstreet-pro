@@ -11,7 +11,7 @@
  *
  * Ein Crawler liest nur eine Gruppe: die mit seinem Namen, sonst die mit "*" (RFC 9309, 2.2.1). Was
  * fuer alle gelten soll, muss deshalb in jeder Gruppe stehen - auch in denen, die Plugins anhaengen.
- * Genutzt von ai_training.php und crawler_trap.php. Tests: tests/ai-training.test.php.
+ * Genutzt von ai_training.php, seo_crawlers.php und crawler_trap.php. Tests: tests/ai-training.test.php.
  */
 defined("ABSPATH") || exit;
 
@@ -45,6 +45,37 @@ final class DJS_Robots_Txt {
     public static function append(string $robots, array $lines): string {
         $robots = rtrim($robots);
         return ($robots === "" ? "" : $robots . "\n\n") . implode("\n", $lines) . "\n";
+    }
+
+    /**
+     * Namen der Crawler aus einer Datenliste. Nur, was RFC 9309 als Namen kennt (Buchstaben, "_", "-"),
+     * dazu Ziffern: "Ai2Bot" heisst wirklich so.
+     *
+     * @param mixed $data Inhalt von ai-training-crawlers.json oder seo-crawlers.json
+     * @return list<string>
+     */
+    public static function names($data): array {
+        $names = [];
+        foreach ((array) (is_array($data) ? $data["crawlers"] ?? [] : []) as $crawler) {
+            $name = is_array($crawler) ? (string) ($crawler["name"] ?? "") : (string) $crawler;
+            if (preg_match('/^[A-Za-z0-9_-]+$/', $name) && !in_array(strtolower($name), array_map("strtolower", $names), true)) {
+                $names[] = $name;
+            }
+        }
+        return $names;
+    }
+
+    /**
+     * Sperrt Crawler mit Namen aus: eine gemeinsame Gruppe mit "Disallow: /".
+     *
+     * @param list<string> $names
+     */
+    public static function refuse(string $robots, string $comment, array $names): string {
+        return $names ? self::append($robots, array_merge(
+            ["# " . $comment],
+            array_map(static fn(string $name): string => "User-agent: " . $name, $names),
+            ["Disallow: /"]
+        )) : $robots;
     }
 
     /**

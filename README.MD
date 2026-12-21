@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.78.3
+- **Version:** 3.79.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -338,6 +338,13 @@ and allows it in `robots.txt`.
 A real `robots.txt` in the root directory wins over WordPress - the Customizer says so. Rules:
 `DJS_AI_Training`, `DJS_Robots_Txt` (`tests/ai-training.test.php`). Filters:
 `djs_ai_training_refused`, `djs_ai_training_crawlers`.
+
+### Crawlers of SEO tools: kept out
+
+Customizer > General settings > "Keep crawlers of SEO tools out" (default: on). `robots.txt` forbids
+the crawlers of Semrush and SE Ranking (`functions/theme/seo-crawlers.json`). They read the whole
+website for databases that competitors use as well; search engines are not affected. Switch it off if
+you work with these tools yourself. Filters: `djs_seo_crawlers_refused`, `djs_seo_crawlers` (names).
 
 ### Crawlers that ignore robots.txt: trap and server rules
 
