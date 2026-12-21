@@ -34,7 +34,7 @@ while (have_posts()) {
     // Eckdaten: Bezeichnung => HTML (maskiert)
     $facts = [];
     if ($media) {
-        $facts[__("Running time", "djs-wallstreet-pro")] = $gone ? "" : esc_html(djs_media_length($media + ["wave" => $media["file"] !== "" && function_exists("djs_media_wave") ? djs_media_wave($post_id, $media["file"])["wave"] : []]));
+        $facts[__("Running time", "djs-wallstreet-pro")] = $gone ? "" : esc_html(djs_media_extent($media + ["wave" => $media["file"] !== "" && function_exists("djs_media_wave") ? djs_media_wave($post_id, $media["file"])["wave"] : []]));
         $facts[$gone ? __("Formerly at", "djs-wallstreet-pro") : __("Channel or series", "djs-wallstreet-pro")] = esc_html(djs_media_source($media));
     }
     if ($path) {

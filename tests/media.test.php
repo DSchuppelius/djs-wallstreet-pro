@@ -228,7 +228,7 @@ $sounds = false;
 /* ---------- Angaben ---------- */
 
 check("Minuten: gerundet, mindestens eine, ohne Angabe 0", array_map(static fn(int $s): int => djs_media_minutes(["seconds" => $s]), [0, 20, 89, 90, 2640]), [0, 1, 1, 2, 44]);
-check("Laufzeit", array_map(static fn(int $s): string => djs_media_length(["seconds" => $s]), [0, 35, 60, 2640, 5400]), ["", "35 s", "1 min", "44 min", "1 h 30 min"]);
+check("Laufzeit, am Zeilenende ohne Umbruch", array_map(static fn(int $s): string => djs_media_length(["seconds" => $s]), [0, 35, 60, 2640, 5400]), ["", "35\u{00A0}s", "1\u{00A0}min", "44\u{00A0}min", "1\u{00A0}h\u{00A0}30\u{00A0}min"]);
 check("Sender: Reihe mit Anbieter, gleiche Namen nur einmal", array_map(static fn(array $s): string => djs_media_source(["source" => $s[0], "sender" => $s[1]]), [["Terra X", "ZDF"], ["ZDFinfo", "ZDF"], ["ZDF", "ZDF"], ["", "YouTube"], ["Terra X", ""], ["", ""]]), ["Terra X (ZDF)", "ZDFinfo", "ZDF", "YouTube", "Terra X", ""]);
 check("Frist", [djs_media_until(["until" => "2027-03-12"]), djs_media_until([])], ["Available until " . djs_catalog_date("2027-03-12", true), ""]);
 check("Farbe: bekannte Namen fest, andere aus ihrem Namen, immer im Rahmen", [djs_media_ink("Die Anstalt"), djs_media_ink("Irgendwer") === djs_media_ink("Irgendwer"), max(array_map(static fn(int $n): int => djs_media_ink("Sender $n"), range(1, 200))) < DJS_MEDIA_INKS], [3, true, true]);
@@ -263,7 +263,7 @@ check("Zur Wahl: die meisten zuerst, gleich viele nach dem Namen, Leeres nicht",
 
 $hint = djs_media_suggestion($entry(1, ["title" => "A &amp; B", "until" => "2027-03-12", "keywords" => "Klima"]));
 check("Vorschlag", $hint, [
-    "t" => "A & B", "d" => "Text", "u" => "https://eigene.example/mediathek/film-1/", "a" => "44 min", "s" => "Erde", "h" => "", "i" => "public", "w" => "Terra X Klima",
+    "t" => "A & B", "d" => "Text", "u" => "https://eigene.example/mediathek/film-1/", "a" => "44\u{00A0}min", "s" => "Erde", "h" => "", "i" => "public", "w" => "Terra X Klima",
     "k" => "1:1", "g" => "erde", "c" => 0, "m" => 44, "o" => "Terra X (ZDF)", "r" => "Terra X", "e" => "2027-03-12",
 ]);
 check("Vorschlag: Aufnahmen gekennzeichnet, ohne Thema unter Sonstige", [djs_media_suggestion($entry(2, ["kind" => "sound"]))["y"], djs_media_suggestion($entry(2, ["area" => null]))["s"]], [1, "Other"]);
@@ -273,8 +273,9 @@ check("Schlagwoerter", djs_media_keywords($entry(1)), ["Erde", "Terra X", "Klima
 // media.js liest die Kurzbuchstaben als item.<x>: Was es liest, muss geliefert werden
 $js = (string) file_get_contents(dirname(__DIR__) . "/assets/js/media.js");
 preg_match_all("~\bitem\.([a-z])\b~", $js, $read);
-// y (Aufnahme) und x (Art ausserhalb der Sendungen) fehlen bei Sendungen, p (Player) ohne einen, den es hier gibt
-check("Kurzbuchstaben: media.js liest nur, was es gibt", array_values(array_diff(array_unique($read[1]), array_keys($hint), ["y", "x", "p"])), []);
+// y (Aufnahme) und x (Art ausserhalb der Sendungen) fehlen bei Sendungen, p (Player) ohne einen, den es hier gibt, und q
+// (Teile) bei einem einzelnen Video
+check("Kurzbuchstaben: media.js liest nur, was es gibt", array_values(array_diff(array_unique($read[1]), array_keys($hint), ["y", "x", "p", "q"])), []);
 
 /* ---------- Abendprogramm ---------- */
 
@@ -283,6 +284,16 @@ check("Abendprogramm: die Vorschlagsliste nennt den Player", djs_media_suggestio
 check("Abendprogramm: nicht ohne Player, nicht verschwunden oder gesperrt, nicht zu kurz oder ohne Laufzeit, keine Aufnahme", array_map(static fn(array $extra): bool => isset(djs_media_suggestion($entry(1, $extra + $play))["p"]), [
     ["play" => ""], ["state" => "gone"], ["state" => "locked"], ["seconds" => 0], ["seconds" => 7 * 60], ["kind" => "sound"], ["seconds" => 8 * 60], ["state" => "unknown"],
 ]), [false, false, false, false, false, false, true, true]);
+// Ein Mehrteiler: Laufzeit und Zahl der Teile, im Abendprogramm jeder Teil fuer sich
+$part = static fn(string $id, int $minutes): array => ["title" => "Teil", "play" => $id === "" ? "" : "https://www.youtube-nocookie.com/embed/" . $id, "seconds" => $minutes * 60, "until" => ""];
+$three = ["seconds" => 136 * 60, "parts" => [$part("AAAAAAAAAAA", 45), $part("BBBBBBBBBBB", 45), $part("CCCCCCCCCCC", 46)]] + $play;
+$hint  = djs_media_suggestion($entry(1, $three));
+check("Mehrteiler: Laufzeit und Zahl der Teile", [$hint["a"], $hint["m"], djs_media_parts($entry(1)), djs_media_parts($entry(1, ["parts" => [$part("x", 1)]]))], ["2\u{00A0}h\u{00A0}16\u{00A0}min · 3\u{00A0}parts", 136, "", ""]);
+check("Mehrteiler: jeder Teil mit Player und eigener Laufzeit", $hint["q"], [
+    ["p" => $three["parts"][0]["play"], "m" => 45, "a" => "45\u{00A0}min"], ["p" => $three["parts"][1]["play"], "m" => 45, "a" => "45\u{00A0}min"], ["p" => $three["parts"][2]["play"], "m" => 46, "a" => "46\u{00A0}min"]]);
+check("Mehrteiler: nur ins Abendprogramm, wenn jeder Teil hier laeuft und seine Laufzeit bekannt ist", array_map(static fn(array $last): bool => isset(djs_media_suggestion($entry(1, ["parts" => [$part("AAAAAAAAAAA", 45), $last]] + $three))["p"]), [
+    $part("BBBBBBBBBBB", 45), $part("", 45), $part("BBBBBBBBBBB", 0)]), [true, false, false]);
+check("Einzelnes Video: ohne Teile", isset(djs_media_suggestion($entry(1, ["parts" => []] + $play))["q"]), false);
 check("Anbieter: Name statt Domain, Unbekanntes ohne www", array_map("djs_media_player_host", ["https://www.youtube-nocookie.com/embed/x", "https://ngp.zdf.de/miniplayer/embed/?mediaID=x", "https://ngp.3sat.de/miniplayer/embed/3sat/?mediaID=x", "https://www.arte.tv/embeds/de/x", "https://www.ardmediathek.de/embed/x", "https://open.spotify.com/embed/playlist/x", "https://www.example.org/x"]), ["YouTube", "ZDF", "3sat", "ARTE", "ARD", "Spotify", "example.org"]);
 preg_match("~const HOSTS = \{([^}]+)\}~", $js, $hosts);
 preg_match_all('~(?:"([^"]+)"|(\w+)): "([^"]+)"~', $hosts[1] ?? "", $pairs, PREG_SET_ORDER);
@@ -379,10 +390,10 @@ check("Kisten: groesstes Regal und groesste Kiste zuerst, Platten in natuerliche
 ]);
 $touren = $shelves[0]["crates"][0];
 $vol2   = djs_media_record($touren["entries"][1], $touren, 2);
-check("Platte: Zeile, Huelle, Ruecken einer Playlist", [$vol2["line"], $vol2["big"], $vol2["spine"], $vol2["list"], $vol2["file"], $vol2["from"]], ["Playlist at Spotify · Series “Touren” · 2 of 3 · 44 min", "2", "Vol. 2", true, "", ""]);
+check("Platte: Zeile, Huelle, Ruecken einer Playlist", [$vol2["line"], $vol2["big"], $vol2["spine"], $vol2["list"], $vol2["file"], $vol2["from"]], ["Playlist at Spotify · Series “Touren” · 2 of 3 · 44\u{00A0}min", "2", "Vol. 2", true, "", ""]);
 $mixe = $shelves[1]["crates"][0];
 $mix  = djs_media_record($mixe["entries"][0], $mixe, 1);
-check("Platte: ein eigener Mix spielt die Datei", [$mix["line"], $mix["name"], $mix["list"], $mix["file"]], ["Own mix · Series “Mixe” · 1 of 1 · 44 min", "Mix 1", false, "https://eigene.example/mix-1.mp3"]);
+check("Platte: ein eigener Mix spielt die Datei", [$mix["line"], $mix["name"], $mix["list"], $mix["file"]], ["Own mix · Series “Mixe” · 1 of 1 · 44\u{00A0}min", "Mix 1", false, "https://eigene.example/mix-1.mp3"]);
 check("Platte: aus dem Netzwerk mit Herkunft", djs_media_record($record(9, "Mit dem Rad", "Touren", "Vol. 9", 2020, ["blog_id" => 2, "url" => "https://my-velo.example/mediathek/vol-9/"]), $touren, 4)["from"], "my-velo.example");
 $looks = array_map(static fn(int $n): array => djs_media_record($touren["entries"][0], $touren, $n), range(1, 60));
 check("Platte: dunkel genug fuer weisse Schrift, Ruecken ungleich hoch", [min(array_column($looks, "light")) >= 18, max(array_column($looks, "light")) <= 29, min(array_column($looks, "lift")) >= 0, max(array_column($looks, "lift")) < 14, count(array_unique(array_column($looks, "lift"))) === 14, count(array_unique(array_column($looks, "light"))) === 12], [true, true, true, true, true, true]);
@@ -477,7 +488,7 @@ $settings = [];
 /* ---------- Merken und Zitate ---------- */
 
 $short = ["kind" => "sound", "seconds" => 0, "wave" => [20, 80]];
-check("Laenge: kuerzer als eine halbe Sekunde, ohne Klangkurve unbekannt, bei Videos nie", [djs_media_length($entry(1, $short)), djs_media_length($entry(1, ["wave" => []] + $short)), djs_media_length($entry(1, ["kind" => "video"] + $short))], ["< 1 s", "", ""]);
+check("Laenge: kuerzer als eine halbe Sekunde, ohne Klangkurve unbekannt, bei Videos nie", [djs_media_length($entry(1, $short)), djs_media_length($entry(1, ["wave" => []] + $short)), djs_media_length($entry(1, ["kind" => "video"] + $short))], ["<\u{00A0}1\u{00A0}s", "", ""]);
 check("Zeile einer Art: umbrochen wird nur nach dem Komma", djs_media_kind_note("music", [$record(1, "Mixe", "", "Mix 1", 2024), $record(2, "Mixe", "", "Mix 2", 2024, ["kind" => "sound"])]), "1\u{A0}playlist, 1\u{A0}set");
 
 check("Merken: Schluessel je Website zusammengefasst", [djs_media_keys([$entry(12), $entry(3, ["blog_id" => 5]), $entry(13)]), djs_media_keys([])], ["1:12.13 5:3", ""]);
