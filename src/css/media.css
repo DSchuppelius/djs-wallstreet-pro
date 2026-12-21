@@ -1816,6 +1816,12 @@
         color: #a3d1ff;
     }
 
+    .media-deck__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.35rem;
+    }
+
     .media-deck__screen:empty {
         display: none;
     }

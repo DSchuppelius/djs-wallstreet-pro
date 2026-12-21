@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.71.1
+- **Version:** 3.72.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -214,13 +214,17 @@ newer). The theme announces `add_theme_support("djs-media")` and renders overvie
   on request, their pages say so and suggest others
 - **Saved and watched** stay in the browser of the visitor (`localStorage`, `djs-media`), per domain and in every
   language the same. The key disappears with the last mark
+- **Support section (donations)** below overview and entry, by default with music and own videos only: shows, films and
+  quotes belong to others (option `support_on_media`: `none`, `own`, `all`). Every kind has its own sentence, music its
+  own text field; the turntable links to the section (`functions/theme/support.php`, filter `djs_support_shown` with
+  place and kind)
 - Entries also appear in the suggestions of the header search, in search results, `/llms.txt`, the main menu and with
   their own share image. Filters: `djs_media_default_view`, `djs_media_suggest_scope`
 - Without JavaScript the shelf links to the pages of the videos, the catalog filters by topic, and every recording has
   its page with a player
 
 Tests: `tests/media.test.php` (views, facts, boards, columns), `tests/media-tools.test.mjs` (marks, programme, search,
-filters)
+filters), `tests/support.test.php` (support section)
 
 ### Guides
 

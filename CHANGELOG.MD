@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.72.0:
+
+1. Mediathek: Der Spenden-Abschnitt (Customizer > Globale Optionen > Unterstuetzung) steht jetzt auch hier, in der Uebersicht und unter jedem Eintrag. Voreingestellt bei Musik und eigenen Videos, weil Sendungen, Filmtipps und Zitate anderen gehoeren; neue Auswahl "In der Mediathek" (nicht, Musik und eigene Videos, ueberall)
+2. Der Satz passt zur Art ("Gefaellt dir meine Musik? ...") statt nach gesparter Zeit durch ein Tool zu fragen. Fuer die Musik gibt es ein eigenes Textfeld; ist es leer, gilt der allgemeine Text und danach der Satz des Themes
+3. Musik: Am Plattenteller fuehrt "Danke sagen" zum Abschnitt, der sonst unter allen Kisten steht (am Handy nach rund 3000 px)
+4. Geaendert: Der Schalter "Unter jedem einzelnen Beitrag zeigen" gilt nicht mehr fuer Eintraege der Mediathek, dafuer ist die neue Auswahl da
+5. Neuer Test tests/support.test.php: Stellen, Texte, Sprungmarke
+
 #### Version 3.71.1:
 
 1. Behoben, "Passt dazu" bei Sendungen: Ein langer Sendername ("Naturgewalten", "Dokumentationen") schob die Laufzeit ueber den rechten Rand der Huelle, am Telefon bis zu 63 px, auf breiten Bildschirmen bis zu 30 px. Jetzt bricht er um; passt sein laengstes Wort nicht neben die Laufzeit, steht sie in der Zeile darunter

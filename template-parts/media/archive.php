@@ -45,6 +45,8 @@ $head = trim((string) ob_get_clean()); ?>
         </article>
     <?php }
     get_template_part("template-parts/media/" . $view, null, ["topic" => $topic]);
+    // Spenden-Abschnitt (Customizer: Globale Optionen > Unterstuetzung)
+    echo djs_support_box("media", "surface-card", $kind);
     get_template_part("template-parts/catalog/foot", null, ["hub" => djs_media_hub()]); ?>
 </div>
 <?php

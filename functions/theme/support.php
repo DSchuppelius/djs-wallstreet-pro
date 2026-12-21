@@ -9,8 +9,8 @@
  *
  * Kleiner Spenden-Abschnitt ("Unterstuetzung"): Ueberschrift, ein Satz und bis zu drei Knoepfe
  * (z. B. PayPal, Wunschliste). Eingestellt im Customizer (Globale Optionen > Unterstuetzung),
- * gezeigt unter einzelnen Tools und/oder Beitraegen - und ueberall dort, wo der Shortcode
- * [djs_support] steht (Sidebar-Widget, Seite).
+ * gezeigt unter einzelnen Tools und/oder Beitraegen, in der Mediathek je nach Art - und ueberall
+ * dort, wo der Shortcode [djs_support] steht (Sidebar-Widget, Seite).
  *
  * Bewusst nur Links: kein Skript eines Zahlungsanbieters, also nichts, was ohne Einwilligung
  * Daten an Dritte schickt. Ein PayPal-Spendenknopf ist als Link genauso erreichbar:
@@ -36,28 +36,56 @@ function djs_support_links(): array {
     return (array) apply_filters("djs_support_links", $links);
 }
 
-/** Wird der Abschnitt an dieser Stelle gezeigt? $where: tool, post oder shortcode. */
-function djs_support_shown(string $where): bool {
+/**
+ * Arten der Mediathek mit eigenen Werken. Sendungen, Filmtipps und Zitate gehoeren anderen, dort steht der Abschnitt
+ * nur, wenn es so eingestellt ist (support_on_media = "all").
+ */
+const DJS_SUPPORT_OWN_MEDIA = ["music", "own"];
+
+/** Wird der Abschnitt an dieser Stelle gezeigt? $where: tool, media (dazu $kind, die Art), post oder shortcode. */
+function djs_support_shown(string $where, string $kind = ""): bool {
     $setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
     $shown = (bool) $setup->get("support_enabled") && djs_support_links();
-    if ($shown && $where !== "shortcode") {
+    if ($shown && $where === "media") {
+        $media = (string) $setup->get("support_on_media");
+        $shown = $media === "all" || ($media === "own" && in_array($kind, DJS_SUPPORT_OWN_MEDIA, true));
+    } elseif ($shown && $where !== "shortcode") {
         $shown = (bool) $setup->get($where === "tool" ? "support_on_tools" : "support_on_posts");
     }
-    return (bool) apply_filters("djs_support_shown", $shown, $where);
+    return (bool) apply_filters("djs_support_shown", $shown, $where, $kind);
 }
 
-/** Der Abschnitt als HTML, leer wenn er hier nicht gezeigt wird. */
-function djs_support_box(string $where, string $class = "surface-card"): string {
-    if (!djs_support_shown($where)) {
+/** Der Satz des Abschnitts: der eingestellte, sonst einer, der zur Stelle passt. Musik hat ein eigenes Feld. */
+function djs_support_text(string $where, string $kind = ""): string {
+    $setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
+    $text  = $where === "media" && $kind === "music" ? trim((string) $setup->get("support_text_music")) : "";
+    $text  = $text !== "" ? $text : trim((string) $setup->get("support_text"));
+    if ($text !== "") {
+        return $text;
+    }
+    if ($where !== "media") {
+        return __("Do you like my work, or did a tool save you some time? I would be happy about a small thank-you.", "djs-wallstreet-pro");
+    }
+    return match ($kind) {
+        "music" => __("Do you like my music? I would be happy about a small thank-you.", "djs-wallstreet-pro"),
+        "own"   => __("Do you like my videos? I would be happy about a small thank-you.", "djs-wallstreet-pro"),
+        default => __("Did you find something good here? I would be happy about a small thank-you.", "djs-wallstreet-pro"),
+    };
+}
+
+/**
+ * Der Abschnitt als HTML, leer wenn er hier nicht gezeigt wird. In der Mediathek traegt er die Sprungmarke
+ * #support-box, zu ihr fuehrt der Link am Plattenteller.
+ */
+function djs_support_box(string $where, string $class = "surface-card", string $kind = ""): string {
+    if (!djs_support_shown($where, $kind)) {
         return "";
     }
-    $setup = DJS_Wallstreet_Pro_Theme_Setup::instance();
-    $title = trim((string) $setup->get("support_title"));
-    $text  = trim((string) $setup->get("support_text"));
+    $title = trim((string) DJS_Wallstreet_Pro_Theme_Setup::instance()->get("support_title"));
     $title = $title !== "" ? $title : __("Support", "djs-wallstreet-pro");
-    $text  = $text !== "" ? $text : __("Do you like my work, or did a tool save you some time? I would be happy about a small thank-you.", "djs-wallstreet-pro");
+    $text  = djs_support_text($where, $kind);
 
-    $html  = '<section class="support-box' . ($class !== "" ? " " . esc_attr($class) : "") . '" aria-label="' . esc_attr($title) . '">';
+    $html  = '<section' . ($where === "media" ? ' id="support-box"' : "") . ' class="support-box' . ($class !== "" ? " " . esc_attr($class) : "") . '" aria-label="' . esc_attr($title) . '">';
     // Im Widget oder Seitentext ([djs_support], --inline) ohne Symbol
     if (!str_contains($class, "support-box--inline")) {
         $html .= '<span class="material-icons support-box__icon" aria-hidden="true">volunteer_activism</span>';
