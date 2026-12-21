@@ -26,6 +26,7 @@ SHARE="$ROOT/usr/local/share/djs-known-crawler"
 CACHE="$ROOT/var/lib/djs-known-crawler/ranges.json"
 CRON="$ROOT/etc/cron.weekly/djs-known-crawler"
 APACHE="$ROOT/etc/apache2/conf-available/djs-hidden-files.conf"
+JAILS="djs-crawler-trap djs-page-flood djs-page-harvest"
 
 say() { printf '%s\n' "$*"; }
 stop() { printf 'Abbruch: %s\n' "$*" >&2; exit 1; }
@@ -223,6 +224,21 @@ if ! message=$(fail2ban-client -t 2>&1); then
 fi
 reload_f2b
 
+if fail2ban-client ping >/dev/null 2>&1; then
+    for jail in $JAILS; do
+        # Beim Scharfstellen von vorn zaehlen: fail2ban behaelt die Eintraege aus dem Zuschauen und haelt
+        # sie fuer gesperrt, obwohl nie eine Sperre gesetzt wurde. Diese Adressen kaemen weiter durch,
+        # bis der Eintrag ablaeuft - und die Wiederholungen von vorher verlaengerten die erste echte Sperre.
+        if [ "$MODE" = arm ] && [ "$old_mode" = observe ]; then
+            fail2ban-client reload --unban "$jail" >/dev/null || say "Bitte pruefen: fail2ban-client status $jail"
+        fi
+        # Ausnahmen gelten sonst erst fuer die naechste Sperre, nicht fuer eine laufende
+        for address in $ALLOW; do
+            fail2ban-client set "$jail" unbanip "$address" >/dev/null 2>&1 || true
+        done
+    done
+fi
+
 if [ -d "$ROOT/etc/apache2/conf-available" ] && command -v a2enconf >/dev/null 2>&1; then
     cp "$HERE/apache/djs-hidden-files.conf" "$APACHE"
     a2enconf -q djs-hidden-files >/dev/null 2>&1 || true
@@ -242,6 +258,6 @@ else
     say "Nur zuschauen: fail2ban fuehrt Buch und sperrt niemanden."
     say "In ein paar Tagen ansehen, wen es getroffen haette, dann: sudo sh install.sh --arm"
 fi
-say "Stand ansehen:   for j in djs-crawler-trap djs-page-flood djs-page-harvest; do fail2ban-client status \$j; done"
+say "Stand ansehen:   for j in $JAILS; do fail2ban-client status \$j; done"
 say "Adresse freigeben: fail2ban-client unban ADRESSE"
 say "Wer liest mit?    python3 $HERE/log-report.py"

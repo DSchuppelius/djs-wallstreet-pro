@@ -36,13 +36,15 @@ Voraussetzung: root auf dem Server, fail2ban (`apt install fail2ban`), Apache od
 
     Entscheidend ist "Banned IP list". "Currently failed" ist nur die Zahl der Adressen, die gerade gezaehlt werden, also jeder, der in dieser Zeit eine Seite aufgerufen hat; "Total failed" sind die Seiten dazu.
 
-    Steht unter "Banned" eine Adresse, die bleiben soll: `sudo sh install.sh --allow <Adresse>`.
+    Steht unter "Banned" eine Adresse, die bleiben soll: `sudo sh install.sh --allow <Adresse>`. Das hebt auch eine laufende Sperre auf.
 
 3. Scharf stellen:
 
     ```sh
     sudo sh install.sh --arm
     ```
+
+    Die Zaehlung beginnt dabei von vorn: Was beim Zuschauen aufgefallen ist, wird erst gesperrt, wenn es noch einmal auffaellt.
 
 Eine Sperre aufheben: `sudo fail2ban-client unban <Adresse>`. Wieder nur zuschauen: `--observe`. Alles entfernen: `--remove`.
 

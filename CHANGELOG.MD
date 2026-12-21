@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.79.2:
+
+1. Server-Regeln: Beim Scharfstellen (install.sh --arm) beginnt die Zaehlung von vorn. fail2ban behielt sonst die Eintraege aus dem Zuschauen und hielt sie fuer gesperrt, ohne je eine Sperre gesetzt zu haben - gerade die auffaelligsten Adressen kamen weiter durch, bis der Eintrag ablief
+2. Server-Regeln: install.sh --allow hebt eine laufende Sperre der Adresse gleich auf, nicht erst die naechste
+3. Tests: beides (tests/server-install.test.mjs)
+
 #### Version 3.79.1:
 
 1. Server-Regeln: Die Sicherung von Jetpack kommt auch ueber IPv6, die veroeffentlichte Liste nennt aber nur IPv4. Das Netz von Automattic steht jetzt dabei. Nach dem Einspielen install.sh noch einmal starten

@@ -73,7 +73,19 @@ test("erst zuschauen, dann scharf, Einstellungen bleiben", { skip: ohne }, (t) =
     assert.match(s.lies(lokal), /^djs_action = %\(action_\)s$/m);
     assert.match(s.lies(lokal), /^djs_ignoreip = 2001:db8:1::7 203\.0\.113\.7$/m);
 
+    // Eintraege aus dem Zuschauen gelten fail2ban als gesperrt, sind es aber nicht: einmal leeren,
+    // nach dem Laden der neuen Regeln und nur beim Wechsel. Ausnahmen heben eine laufende Sperre auf.
+    const leeren = () => (s.lies("aufrufe").match(/^fail2ban-client reload --unban \S+$/gm) ?? []).map((zeile) => zeile.split(" ").pop());
+    const jails = [...s.lies("etc/fail2ban/jail.d/djs-wordpress.conf").matchAll(/^\[(djs-[a-z-]+)\]$/gm)].map((fund) => fund[1]);
+    assert.equal(jails.length, 3);
+    assert.deepEqual(leeren(), jails);
+    assert.ok(s.lies("aufrufe").lastIndexOf("fail2ban-client reload\n") < s.lies("aufrufe").indexOf("reload --unban"));
+    for (const jail of jails) {
+        assert.ok(s.lies("aufrufe").includes(`fail2ban-client set ${jail} unbanip 2001:db8:1::7\n`), jail);
+    }
+
     const drei = s.start();
+    assert.deepEqual(leeren(), jails, "schon scharf: echte Sperren bleiben");
     assert.match(drei.text, /Scharf/);
     assert.match(s.lies(lokal), /^djs_ignoreip = 2001:db8:1::7 203\.0\.113\.7$/m);
     assert.match(s.start("--observe").text, /Nur zuschauen/);
