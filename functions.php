@@ -106,6 +106,7 @@ $djs_dateien = [
     'theme/site_profile',
     'theme/structured_data',
     'theme/share_image',
+    'theme/share_description',
     'theme/tool_embed',
     'theme/agent_discovery',
     'theme/security_txt',
