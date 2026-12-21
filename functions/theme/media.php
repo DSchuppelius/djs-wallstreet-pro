@@ -45,6 +45,8 @@ const DJS_MEDIA_LONG_SOUND = 300;
 /** Ab so vielen Zeichen bekommt ein Zitat eine doppelt breite Taste, ab der zweiten Zahl am Telefon eine ganze Reihe. */
 const DJS_MEDIA_WIDE_QUOTE = 39;
 const DJS_MEDIA_FULL_QUOTE = 47;
+/** Kurzname des gemeinsamen Themas aller Zitate (?area=zitate), siehe djs_media_shown(). */
+const DJS_MEDIA_QUOTES_TOPIC = "zitate";
 /** Grenzen der Laufzeiten im Katalog, in Minuten; die letzte Saeule ist nach oben offen. */
 const DJS_MEDIA_BINS = [0, 10, 20, 30, 40, 50, 60, 90];
 
@@ -59,6 +61,8 @@ function djs_media_pages(): DJS_Catalog_Pages {
         "catalog"      => "djs_media_catalog",
         "all"          => "djs_media_all",
         "index"        => "djs_media_index",
+        "shown"        => "djs_media_shown",
+        "moved"        => "djs_media_moved_topic",
         "groups"       => "djs_media_by_topic",
         "hub"          => "djs_media_hub",
         "scope"        => "djs_media_scope",
@@ -84,6 +88,31 @@ function djs_media_pages(): DJS_Catalog_Pages {
     ]);
 }
 djs_media_pages()->hooks();
+
+/**
+ * Ein Eintrag, wie ihn die Website zeigt: Zitate stehen alle unter einem Thema. Die eigentlichen ("SFX", "TV") sagen,
+ * woher die Dateien kamen, und bleiben in der Verwaltung.
+ */
+function djs_media_shown(array $entry): array {
+    return empty($entry["quote"]) ? $entry
+        : ["area" => ["slug" => DJS_MEDIA_QUOTES_TOPIC, "name" => __("Quotes", "djs-wallstreet-pro"), "icon" => "format_quote"], "sub" => null] + $entry;
+}
+
+/** Das gemeinsame Thema der Zitate, wenn $slug nur in ihnen vorkommt; ihre frueheren Seiten (?area=sfx) zeigen es. */
+function djs_media_moved_topic(string $slug): string {
+    foreach (djs_media_catalog() as $entry) {
+        if (!empty($entry["quote"]) && in_array($slug, djs_media_pages()->slugs($entry), true)) {
+            return DJS_MEDIA_QUOTES_TOPIC;
+        }
+    }
+    return "";
+}
+
+/** Thema eines Beitrags dieser Website, das oberste zuerst (djs_tools_area_path), wie die Website es zeigt. */
+function djs_media_path(int $post_id): array {
+    $entry = djs_media_pages()->entry($post_id);
+    return !empty($entry["quote"]) ? [$entry["area"]] : djs_tools_area_path($post_id, MEDIA_TAXONOMY);
+}
 
 /** Titel, Adresse und Einleitung der Seite mit den Tonaufnahmen. */
 function djs_media_sounds_page(): array {
@@ -124,7 +153,7 @@ function djs_media_is_show(array $entry): bool {
 
 /** Was es von einer Art noch gibt, auf Wunsch nur eines Themas (Kurzname). */
 function djs_media_kind_entries(string $kind, string $topic = ""): array {
-    $entries = array_values(array_filter(djs_media_catalog(), static fn(array $entry): bool => djs_media_kind_of($entry) === $kind));
+    $entries = array_values(array_filter(djs_media_pages()->entries(), static fn(array $entry): bool => djs_media_kind_of($entry) === $kind));
     return djs_media_of_topic($entries, $topic);
 }
 
@@ -174,7 +203,7 @@ function djs_media_section_page(): ?array {
  */
 function djs_media_page_kinds(): array {
     $counts = [];
-    foreach (djs_media_catalog() as $entry) {
+    foreach (djs_media_pages()->entries() as $entry) {
         $kind = djs_media_kind_of($entry);
         foreach (djs_media_pages()->slugs($entry) as $slug) {
             $counts[$slug][$kind] = ($counts[$slug][$kind] ?? 0) + 1;
@@ -199,17 +228,20 @@ function djs_media_collection_url(string $slug, string $kind, array $kinds): str
 }
 
 /**
- * Ein Thema innerhalb der Seite einer Art, wenn seine eigene Seite eine andere zeigt: Titel, Adresse und Eintraege fuer
- * Browser und Suchmaschinen (DJS_Catalog_Pages). Sonst null - dann gilt die Seite des Themas.
+ * Die Seite eines Themas fuer Browser und Suchmaschinen (DJS_Catalog_Pages): Titel, Adresse und was darauf steht - nur
+ * die Eintraege der gezeigten Art. Zeigt die eigene Seite des Themas eine andere, ist es der Teil auf der Seite der Art.
  *
- * @return array{title: string, url: string, entries: array<int, array<string, mixed>>}|null
+ * @return array{title: string, url: string, entries: array<int, array<string, mixed>>}
  */
-function djs_media_area_page(array $area): ?array {
+function djs_media_area_page(array $area): array {
     $kind  = djs_media_kind_now();
     $kinds = djs_media_page_kinds();
     $slug  = (string) $area["slug"];
-    return ($kinds[$slug] ?? $kind) === $kind ? null
-        : ["title" => djs_media_kind_page($kind)["title"], "url" => djs_media_collection_url($slug, $kind, $kinds), "entries" => djs_media_kind_entries($kind, $slug)];
+    return [
+        "title"   => ($kinds[$slug] ?? $kind) === $kind ? djs_media_pages()->title() : djs_media_kind_page($kind)["title"],
+        "url"     => djs_media_collection_url($slug, $kind, $kinds),
+        "entries" => djs_media_kind_entries($kind, $slug),
+    ];
 }
 
 /**
@@ -248,7 +280,7 @@ function djs_media_stations(int $post_id): array {
         return [];
     }
     $page = djs_media_kind_page($kind);
-    $path = in_array($kind, ["music", "films"], true) ? djs_tools_area_path($post_id, MEDIA_TAXONOMY) : [];
+    $path = in_array($kind, ["music", "films"], true) ? djs_media_path($post_id) : [];
     return array_merge([["label" => $page["title"], "url" => $page["url"]]], $path ? [["label" => (string) end($path)["name"], "url" => djs_media_collection_of($path, $kind)]] : []);
 }
 
@@ -267,7 +299,7 @@ function djs_media_kinds(): array {
         return [];
     }
     $by = [];
-    foreach (djs_media_catalog() as $entry) {
+    foreach (djs_media_pages()->entries() as $entry) {
         $by[djs_media_kind_of($entry)][] = $entry;
     }
     $out = [];

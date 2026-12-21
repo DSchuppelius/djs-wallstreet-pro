@@ -4660,3 +4660,7 @@ msgstr "Merken: %s"
 #: template-parts/media/music.php:57
 msgid "Tap a sleeve to play it above."
 msgstr "Tipp eine Hülle an, dann liegt die Platte oben auf."
+
+#: functions/theme/media.php:98
+msgid "Quotes"
+msgstr "Zitate"

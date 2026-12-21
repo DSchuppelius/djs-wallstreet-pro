@@ -3838,3 +3838,7 @@ msgstr ""
 #: template-parts/media/music.php:57
 msgid "Tap a sleeve to play it above."
 msgstr ""
+
+#: functions/theme/media.php:98
+msgid "Quotes"
+msgstr ""

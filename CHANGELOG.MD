@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.74.0:
+
+1. Mediathek, Zitate: Die Themen, in denen sie liegen ("SFX", "TV", "Ausschnitt"), sagen nur, woher die Dateien kamen. Besucher sehen dafuer jetzt ein gemeinsames Thema "Zitate": unter "Weitere Sammlungen", auf der Seite eines Zitats, in den Vorschlaegen der Suche, in den Schlagwoertern und in der llms.txt. An den Themen in der Verwaltung aendert sich nichts
+2. Die Zitate haben eine eigene Seite (/mediathek/?area=zitate) mit Suche, Wahl des Films und "Ueberrasch mich"; die Ueberschrift der Tafel fuehrt dorthin wie bei den anderen Sammlungen. Die frueheren Adressen (?area=sfx, ?area=tv, ?area=ausschnitt) zeigen sie ebenfalls und nennen Suchmaschinen die neue
+3. Behoben: Die Beschreibung einer Themenseite zaehlte auch Eintraege auf, die dort nicht stehen ("Tiere" bei den Sendungen nannte Geraeusche)
+4. Technisch: DJS_Catalog_Pages kennt "shown" (ein Eintrag, wie ihn die Website zeigt) und "moved" (wohin ein frueherer Bereich fuehrt)
+5. Tests: gemeinsames Thema, fruehere Adressen, Beschreibung eines Themas (tests/media.test.php)
+
 #### Version 3.73.1:
 
 1. Mediathek, Sammlungen: Teilt ein Thema der Geraeusche oder eine Gruppe der Filmtipps ihren Namen mit Sendungen ("Tiere"), hat sie jetzt trotzdem ihre eigene Seite (/mediathek/geraeusche/?area=tiere). Bisher fehlte dort der Link, und "Thema" auf der Seite eines Geraeuschs fuehrte zu den Sendungen

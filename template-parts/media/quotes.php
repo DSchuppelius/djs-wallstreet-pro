@@ -9,7 +9,8 @@
  *
  * Brett der Zitate aus Film und Fernsehen: oben die Anzeige mit dem, was gerade laeuft, darunter Suche, Wahl nach Film
  * und Gemerktes, dann die Tasten, stueckweise (media.js, initQuotes). Ohne Skript stehen alle Tasten da, jede fuehrt zu
- * ihrer Seite. $args: quotes (Eintraege, nach Titel sortiert).
+ * ihrer Seite. $args: quotes (Eintraege, nach Titel sortiert), kinds (djs_media_page_kinds), topic (Kurzname des Themas der
+ * Seite; auf der eigenen der Zitate ist die Ueberschrift kein Link).
  */
 defined("ABSPATH") || exit;
 
@@ -21,7 +22,7 @@ $films = djs_media_quote_films($quotes);
 $total = number_format_i18n(count($quotes)); ?>
 <section class="media-quotes" aria-labelledby="media-quotes-title" data-media-quotes>
     <div class="media-quotes__head">
-        <h2 class="media-sounds__title" id="media-quotes-title"><?php esc_html_e("Film and television", "djs-wallstreet-pro"); ?> <span class="media-sounds__count"><?php
+        <h2 class="media-sounds__title" id="media-quotes-title"><?php echo djs_media_collection_link(["slug" => DJS_MEDIA_QUOTES_TOPIC, "name" => __("Film and television", "djs-wallstreet-pro")], "sounds", (array) ($args["kinds"] ?? []), (string) ($args["topic"] ?? "")); // maskiert ?> <span class="media-sounds__count"><?php
             /* translators: %s: number of quotes from films and series */
             echo esc_html(sprintf(_n("%s quote", "%s quotes", count($quotes), "djs-wallstreet-pro"), $total)); ?></span></h2>
         <p class="media-quotes__note"><?php esc_html_e("Only to listen. The rights belong to the films and broadcasters.", "djs-wallstreet-pro"); ?></p>
