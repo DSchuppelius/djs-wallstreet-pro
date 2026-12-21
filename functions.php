@@ -110,6 +110,8 @@ $djs_dateien = [
     'theme/tool_embed',
     'theme/agent_discovery',
     'theme/security_txt',
+    'theme/ai_training',
+    'theme/crawler_trap',
     'theme/comment_guard',
     'theme/not_found',
     'theme/search',

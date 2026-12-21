@@ -1,0 +1,17 @@
+{
+    "about": "Search engines, AI search and fetches on behalf of a person that respect robots.txt. Each operator publishes the addresses of its crawlers; djs-known-crawler loads the lists.",
+    "checked": "2026-12-21",
+    "crawlers": [
+        { "name": "Googlebot", "url": "https://developers.google.com/static/search/apis/ipranges/googlebot.json" },
+        { "name": "Bingbot", "url": "https://www.bing.com/toolbox/bingbot.json" },
+        { "name": "Applebot", "url": "https://search.developer.apple.com/applebot.json" },
+        { "name": "DuckDuckBot", "url": "https://duckduckgo.com/duckduckbot.json" },
+        { "name": "OAI-SearchBot", "url": "https://openai.com/searchbot.json" },
+        { "name": "ChatGPT-User", "url": "https://openai.com/chatgpt-user.json" },
+        { "name": "Claude", "url": "https://claude.com/crawling/bots.json" },
+        { "name": "PerplexityBot", "url": "https://www.perplexity.ai/perplexitybot.json" },
+        { "name": "Perplexity-User", "url": "https://www.perplexity.ai/perplexity-user.json" },
+        { "name": "MistralAI-Index", "url": "https://mistral.ai/mistralai-index-ips.json" },
+        { "name": "Amzn-SearchBot", "url": "https://amzndevresources.com/amazonbot/searchbot-ip-addresses.json" }
+    ]
+}

@@ -156,7 +156,7 @@ function djs_agent_document(string $document): string {
             $text = DJS_Agent_Discovery::llms([
                 "name" => $name,
                 "summary" => $summary,
-                "notes" => ["Language: " . str_replace("_", "-", (string) get_locale()), "Address: " . home_url("/")],
+                "notes" => ["Language: " . str_replace("_", "-", (string) get_locale()), "Address: " . home_url("/"), ...(djs_ai_training_refused() ? ["Use of the content: " . implode(" ", DJS_AI_Training::NOTE)] : [])],
                 "sections" => djs_agent_sections(),
             ]);
             break;

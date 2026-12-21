@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.78.0:
+
+1. KI-Training ablehnen, Suche und KI-Suche erlauben: Die robots.txt nennt das gemeinsame Zeichen "__usage_ai-training", das Anthropic, Google, Microsoft und OpenAI im Oktober 2026 angekuendigt haben, dazu 31 Crawler mit Namen (functions/theme/ai-training-crawlers.json) und "Content-Signal" fuer das, was erlaubt bleibt. Denselben Vorbehalt tragen jede Seite (<meta> und Kopfzeile nach TDMRep), /.well-known/tdmrep.json und /llms.txt. Abschalten: Customizer > Globale Optionen
+2. Falle fuer Programme, die die robots.txt missachten: ein Link auf jeder Seite, den Menschen nicht sehen und den die robots.txt verbietet. Er erscheint zwei Tage, nachdem die robots.txt ihn zum ersten Mal genannt hat, damit kein braver Crawler hineinlaeuft. Das Theme sperrt niemanden und speichert keine Adressen
+3. Neuer Ordner server/: Regeln fuer fail2ban, die Falle und Massenabrufe sperren (90 Seiten in einer Minute, 900 in einer Stunde). Suchmaschinen und KI-Suchen sind nach ihren veroeffentlichten Adressen ausgenommen. Das Installationsskript schaut zunaechst nur zu, scharf gestellt wird mit --arm. Anleitung: server/README.md
+4. Die .htaccess im Theme sperrt Git-Daten, Tests, Werkzeuge und die Server-Regeln. Bisher lieferte Apache .git/config aus und fuehrte die Tests aus. nginx: server/README.md
+5. Tests: Vorbehalt und Erreichbarkeit fuer Suchmaschinen (tests/ai-training.test.php), Falle, Filter und .htaccess (tests/crawler-trap.test.php), Installationsskript (tests/server-install.test.mjs)
+
 #### Version 3.77.0:
 
 1. Hauptmenue: "Fehler & Loesungen", "Ratgeber", "Toolbox" und "Databox" stehen jetzt gemeinsam unter "Hilfe & Tools" (bisher "Wissen"), Toolbox und Databox mit ihrem ganzen Untermenue. Die Mediathek hat wieder ihren eigenen Punkt. Das gespeicherte Menue bleibt unveraendert, von Hand einsortierte Punkte auch. Abschalten und umbenennen: Customizer > Globale Optionen

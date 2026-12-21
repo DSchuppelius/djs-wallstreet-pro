@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.77.0
+- **Version:** 3.78.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -313,6 +313,49 @@ a website in a subfolder of a network leaves the address to the main site. A rea
 document root is served by the web server first and wins. Rules: `DJS_Security_Txt`
 (`tests/security-txt.test.php`). Filters: `djs_security_txt_enabled`, `djs_security_txt_contacts`,
 `djs_security_txt` (all fields, also `policy`, `acknowledgments`, `hiring`, `encryption`).
+
+### AI training: refused, search and AI search welcome
+
+Customizer > General settings > "Refuse the training of AI models" (default: on). The theme states it
+in every form that is read, per website of a network, without files and without rewrite rules:
+
+- `robots.txt`: `User-agent: __usage_ai-training` with `Disallow: /` - the shared token for all
+  providers ([draft](https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/)),
+  announced by Anthropic, Google, Microsoft and OpenAI in October 2026. Until it is honored
+  everywhere, the crawlers and tokens that collect training data are listed by name
+  (`functions/theme/ai-training-crawlers.json`). `Content-Signal: search=yes, ai-input=yes,
+  ai-train=no` says what stays allowed
+- [TDMRep](https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/):
+  `/.well-known/tdmrep.json`, `/tdm-policy.json`, two headers and two `<meta>` tags on every page
+- a line in `/llms.txt`
+
+Search engines, AI search and fetches on behalf of a person (OAI-SearchBot, ChatGPT-User,
+Claude-SearchBot, PerplexityBot, ...) are not restricted. One side effect: Google ties training and
+the use as a source in Gemini Apps to the same token (`Google-Extended`). Google Search is not
+affected. Whoever wants to stay in Gemini removes the name with the filter `djs_ai_training_crawlers`
+and allows it in `robots.txt`.
+
+A real `robots.txt` in the root directory wins over WordPress - the Customizer says so. Rules:
+`DJS_AI_Training`, `DJS_Robots_Txt` (`tests/ai-training.test.php`). Filters:
+`djs_ai_training_refused`, `djs_ai_training_crawlers`.
+
+### Crawlers that ignore robots.txt: trap and server rules
+
+Customizer > General settings > "Trap for programs that ignore robots.txt" (default: on).
+`robots.txt` forbids `/djs-index/` in every group. Two days later - crawlers may cache the file - every
+page gets a link to it that people do not see (`hidden`, a different address on each page). Whoever
+follows it gets a 403 and an entry in the access log. The theme itself blocks nobody and stores no
+addresses; pages from a cache never reach it anyway. If `robots.txt` does not come from WordPress,
+there is no link.
+
+The blocking is done by the web server: `server/` holds filters and jails for fail2ban (trap, too many
+pages per minute, too many pages per hour), an installer that only observes at first, and
+`djs-known-crawler`, which exempts search engines by their published addresses. Guide (German):
+`server/README.md`. Rules: `DJS_Crawler_Trap` (`tests/crawler-trap.test.php`, also the filters;
+`tests/server-install.test.mjs`). Filter `djs_crawler_trap_enabled`, action `djs_crawler_trap_hit`.
+
+The `.htaccess` of the theme keeps `.git`, `tests`, `tools`, `server` and the package files out of
+reach. nginx does not read it, see `server/README.md`.
 
 ### Profile: who is behind the website
 

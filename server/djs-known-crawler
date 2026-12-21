@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Gehoert eine Adresse zu einer Suchmaschine, die sich an die robots.txt haelt?
+
+Der Name im User-Agent beweist nichts, den kann jeder schreiben. Die Betreiber veroeffentlichen
+deshalb die Adressen ihrer Crawler; known-crawlers.json nennt die Listen.
+
+  djs-known-crawler check ADRESSE   0 = bekannt (nennt den Namen), 1 = unbekannt; fuer fail2ban
+  djs-known-crawler update          Listen neu laden; eine Liste, die nicht kommt, behaelt ihren Stand
+  djs-known-crawler list            Anzahl der Adressbereiche je Betreiber
+
+Nur Standardbibliothek. Teil des Themes DJS-Wallstreet-Pro, Erklaerung: server/README.md
+"""
+import argparse
+import ipaddress
+import json
+import os
+import sys
+import tempfile
+import urllib.request
+
+DATA = "/usr/local/share/djs-known-crawler/known-crawlers.json"
+CACHE = "/var/lib/djs-known-crawler/ranges.json"
+# Groessere Bereiche nimmt niemand fuer Crawler - eine kaputte Liste soll nicht alle ausnehmen
+WIDEST = {4: 16, 6: 32}
+LIMIT = 4 * 1024 * 1024
+
+
+def ranges(document):
+    """Die Adressbereiche einer Liste: {"prefixes": [{"ipv4Prefix": "..."}, {"ipv6Prefix": "..."}]}"""
+    found = set()
+    for entry in document.get("prefixes", []):
+        for key in ("ipv4Prefix", "ipv6Prefix"):
+            if entry.get(key):
+                network = ipaddress.ip_network(str(entry[key]).strip(), strict=False)
+                if network.prefixlen < WIDEST[network.version]:
+                    raise ValueError("Bereich zu gross: %s" % network)
+                found.add(str(network))
+    if not found:
+        raise ValueError("keine Adressen in der Liste")
+    return sorted(found)
+
+
+def read(path):
+    try:
+        with open(path, encoding="utf-8") as file:
+            data = json.load(file)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def write(path, data):
+    folder = os.path.dirname(path)
+    os.makedirs(folder, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(dir=folder)
+    with os.fdopen(handle, "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=1)
+    os.chmod(temporary, 0o644)
+    os.replace(temporary, path)
+
+
+def update(source, cache):
+    crawlers = read(source).get("crawlers", [])
+    if not crawlers:
+        print("Keine Listen in %s" % source, file=sys.stderr)
+        return 1
+    old, new, failed = read(cache), {}, 0
+    for crawler in crawlers:
+        name = crawler["name"]
+        try:
+            request = urllib.request.Request(crawler["url"], headers={"User-Agent": "djs-known-crawler", "Accept": "application/json"})
+            with urllib.request.urlopen(request, timeout=20) as answer:
+                new[name] = ranges(json.loads(answer.read(LIMIT)))
+        except Exception as error:  # Netz, Format, zu grosser Bereich: der alte Stand bleibt
+            failed += 1
+            if name in old:
+                new[name] = old[name]
+            print("%s: %s%s" % (name, error, ", alter Stand bleibt" if name in old else ""), file=sys.stderr)
+    if not new:
+        return 1
+    write(cache, new)
+    print("%d Betreiber, %d Bereiche" % (len(new), sum(map(len, new.values()))) + (", %d Listen fehlen" % failed if failed else ""))
+    return 0
+
+
+def check(address, cache):
+    try:
+        ip = ipaddress.ip_address(address.strip())
+    except ValueError:
+        return 1
+    ip = getattr(ip, "ipv4_mapped", None) or ip
+    for name, networks in read(cache).items():
+        if any(ip in ipaddress.ip_network(network) for network in networks):
+            print(name)
+            return 0
+    return 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=["check", "update", "list"])
+    parser.add_argument("address", nargs="?", default="")
+    parser.add_argument("--data", default=DATA)
+    parser.add_argument("--cache", default=CACHE)
+    options = parser.parse_args()
+    if options.command == "check":
+        return check(options.address, options.cache)
+    if options.command == "update":
+        return update(options.data, options.cache)
+    for name, networks in read(options.cache).items():
+        print("%5d  %s" % (len(networks), name))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
