@@ -3842,3 +3842,64 @@ msgstr ""
 #: functions/theme/media.php:98
 msgid "Quotes"
 msgstr ""
+
+#. translators: %s: time of day, e.g. "22:15"
+#: template-parts/media/evening.php:30
+msgid "Start now"
+msgstr ""
+
+#: template-parts/media/show.php:18
+msgid "Now"
+msgstr ""
+
+#. translators: %s: title of a video
+#: template-parts/media/show.php:22
+#, php-format
+msgid "Up next: %s"
+msgstr ""
+
+#. translators: %s: title of a video
+#: template-parts/media/show.php:24
+#, php-format
+msgid "Finished? Up next: %s"
+msgstr ""
+
+#. translators: %s: title of a video
+#: template-parts/media/show.php:25
+msgid "That was your evening."
+msgstr ""
+
+#. translators: %s: title of a video
+#: template-parts/media/show.php:26
+msgid "This video cannot be played here."
+msgstr ""
+
+#. translators: %s: title of a video
+#: template-parts/media/show.php:27
+msgid "Hold"
+msgstr ""
+
+#: template-parts/media/show.php:28
+msgid "Not yet"
+msgstr ""
+
+#: template-parts/media/show.php:39
+msgid "Play now"
+msgstr ""
+
+#: template-parts/media/show.php:41
+msgid "End the programme"
+msgstr ""
+
+#: template-parts/media/show.php:51
+msgid "Programme"
+msgstr ""
+
+#: template-parts/media/show.php:54
+msgid "Full screen"
+msgstr ""
+
+#: template-parts/media/show.php:55
+msgctxt "programme"
+msgid "End"
+msgstr ""

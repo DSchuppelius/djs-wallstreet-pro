@@ -310,7 +310,7 @@ function djs_solution_suggestion(array $entry): array {
         'd' => DJS_Solution_Text::unmark((string) $entry['fix']),
         'u' => (string) $entry['url'],
         'a' => (string) (djs_solution_codes((string) $entry['code'])[0] ?? ''),
-        's' => djs_solutions_system_name($entry),
+        's' => djs_tool_plain(djs_solutions_system_name($entry)),
         'h' => djs_tool_link_host((string) $entry['url']),
         'i' => djs_solution_pages()->icon($entry),
         'w' => trim(implode(' ', array_filter([$entry['code'], DJS_Solution_Text::unmark((string) $entry['message']), $entry['service'], $entry['keywords']]))),

@@ -389,9 +389,13 @@ final class DJS_Catalog_Pages {
         return (string) apply_filters($this->config["scope_filter"], $network ? "network" : "own");
     }
 
-    /** Adresse der Vorschlagsliste (JSON); leer, wenn es keine Eintraege gibt. */
+    /**
+     * Adresse der Vorschlagsliste (JSON); leer, wenn es keine Eintraege gibt. Mit der Version des Themes: Browser heben
+     * die Liste auf, und eine aeltere kennt neue Angaben noch nicht.
+     */
     public function suggest_url(): string {
-        return $this->available() && $this->any($this->suggest_scope() === "network") ? rest_url("djs/v1/" . $this->config["route"]) : "";
+        return $this->available() && $this->any($this->suggest_scope() === "network")
+            ? add_query_arg("v", (string) wp_get_theme(get_template())->get("Version"), rest_url("djs/v1/" . $this->config["route"])) : "";
     }
 
     /* Aufbau wie djs/v1/tools (tools.php). Geholt wird die Liste erst, wenn jemand sucht. */

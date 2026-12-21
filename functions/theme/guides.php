@@ -149,7 +149,7 @@ function djs_guide_suggestion(array $entry): array {
         "d" => (string) $entry["text"],
         "u" => (string) $entry["url"],
         "a" => djs_guide_counts((int) $entry["steps"], 0),
-        "s" => djs_guides_area_name($entry),
+        "s" => djs_tool_plain(djs_guides_area_name($entry)),
         "h" => djs_tool_link_host((string) $entry["url"]),
         "i" => djs_guide_pages()->icon($entry),
         "w" => (string) $entry["keywords"],

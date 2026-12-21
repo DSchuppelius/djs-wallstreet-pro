@@ -14,7 +14,8 @@
  *   - Regal: Reihenfolge der Bretter, Verschwundenes nur gezaehlt, Masse der Ruecken
  *   - Katalog: Saeulen decken jede Laufzeit genau einmal ab, media.js liest dieselben Grenzen
  *   - Aufnahmen: eigene Seite, Wellenform
- *   - dieselben Kurzbuchstaben in djs_media_suggestion() und media.js
+ *   - dieselben Kurzbuchstaben und Namen der Anbieter in media.php und media.js
+ *   - Abendprogramm: nur Sendungen, die lang genug sind und sich hier abspielen lassen
  *   - Arten: ohne und mit dem Plugin, das sie kennt
  *   - Filmtipps: jede Reihe der Plakatwand voll, Gruppen, Schrift der Plakate
  *   - Musik: Regale, Kisten, Namen und Zeilen der Platten
@@ -76,6 +77,9 @@ function sanitize_title(string $text): string {
 }
 function add_query_arg(string $key, string $value, string $url): string {
     return $url . (str_contains($url, "?") ? "&" : "?") . $key . "=" . $value;
+}
+function wp_parse_url(string $url, int $part = -1) {
+    return parse_url($url, $part);
 }
 function wp_strip_all_tags(string $text, bool $breaks = false): string {
     return trim(strip_tags($text));
@@ -263,13 +267,26 @@ check("Vorschlag", $hint, [
     "k" => "1:1", "g" => "erde", "c" => 0, "m" => 44, "o" => "Terra X (ZDF)", "r" => "Terra X", "e" => "2027-03-12",
 ]);
 check("Vorschlag: Aufnahmen gekennzeichnet, ohne Thema unter Sonstige", [djs_media_suggestion($entry(2, ["kind" => "sound"]))["y"], djs_media_suggestion($entry(2, ["area" => null]))["s"]], [1, "Other"]);
+check("Vorschlag: Thema als Text, nicht als HTML", djs_media_suggestion($entry(1, ["area" => ["name" => "Erde &amp; Klima"] + $topics["erde"]]))["s"], "Erde & Klima");
 check("Schlagwoerter", djs_media_keywords($entry(1)), ["Erde", "Terra X", "Klima", "Wetter"]);
 
 // media.js liest die Kurzbuchstaben als item.<x>: Was es liest, muss geliefert werden
 $js = (string) file_get_contents(dirname(__DIR__) . "/assets/js/media.js");
 preg_match_all("~\bitem\.([a-z])\b~", $js, $read);
-// y (Aufnahme) und x (Art ausserhalb der Sendungen) fehlen bei Sendungen
-check("Kurzbuchstaben: media.js liest nur, was es gibt", array_values(array_diff(array_unique($read[1]), array_keys($hint), ["y", "x"])), []);
+// y (Aufnahme) und x (Art ausserhalb der Sendungen) fehlen bei Sendungen, p (Player) ohne einen, den es hier gibt
+check("Kurzbuchstaben: media.js liest nur, was es gibt", array_values(array_diff(array_unique($read[1]), array_keys($hint), ["y", "x", "p"])), []);
+
+/* ---------- Abendprogramm ---------- */
+
+$play = ["play" => "https://www.youtube-nocookie.com/embed/AlqIma2Ag60"];
+check("Abendprogramm: die Vorschlagsliste nennt den Player", djs_media_suggestion($entry(1, $play))["p"] ?? "", $play["play"]);
+check("Abendprogramm: nicht ohne Player, nicht verschwunden oder gesperrt, nicht zu kurz oder ohne Laufzeit, keine Aufnahme", array_map(static fn(array $extra): bool => isset(djs_media_suggestion($entry(1, $extra + $play))["p"]), [
+    ["play" => ""], ["state" => "gone"], ["state" => "locked"], ["seconds" => 0], ["seconds" => 7 * 60], ["kind" => "sound"], ["seconds" => 8 * 60], ["state" => "unknown"],
+]), [false, false, false, false, false, false, true, true]);
+check("Anbieter: Name statt Domain, Unbekanntes ohne www", array_map("djs_media_player_host", ["https://www.youtube-nocookie.com/embed/x", "https://ngp.zdf.de/miniplayer/embed/?mediaID=x", "https://ngp.3sat.de/miniplayer/embed/3sat/?mediaID=x", "https://www.arte.tv/embeds/de/x", "https://www.ardmediathek.de/embed/x", "https://open.spotify.com/embed/playlist/x", "https://www.example.org/x"]), ["YouTube", "ZDF", "3sat", "ARTE", "ARD", "Spotify", "example.org"]);
+preg_match("~const HOSTS = \{([^}]+)\}~", $js, $hosts);
+preg_match_all('~(?:"([^"]+)"|(\w+)): "([^"]+)"~', $hosts[1] ?? "", $pairs, PREG_SET_ORDER);
+check("Anbieter: dieselben in media.js", array_column(array_map(static fn(array $pair): array => [$pair[1] ?: $pair[2], $pair[3]], $pairs), 1, 0), DJS_MEDIA_HOSTS);
 
 /* ---------- Aufnahmen ---------- */
 

@@ -12,7 +12,8 @@
  * Arten oben): Sendungen (die Uebersicht), Filmtipps (Plakatwand), Eigene Videos (Filmstreifen), Musik (Kisten mit
  * Platten) und Geraeusche (Tasten, Zitate als eigenes Brett). Die Sendungen haben drei Ansichten:
  *   shelf    Regal: ein Brett je Thema, jedes Video ein Ruecken; je dicker, desto laenger
- *   evening  Abendprogramm: Videos, die zusammen in die verfuegbare Zeit passen (media.js)
+ *   evening  Abendprogramm: Videos, die zusammen in die verfuegbare Zeit passen; es laeuft auf einer Leinwand der Reihe
+ *            nach ab (show.php, media.js)
  *   catalog  Katalog: Liste mit Suche und Filtern
  * Mit einer aelteren Fassung des Plugins gibt es nur Sendungen und Geraeusche.
  * Die Farbe eines Videos steht fuer Sender oder Reihe, der Kreis fuer die Laufzeit (einmal herum ist eine Stunde).
@@ -45,6 +46,10 @@ const DJS_MEDIA_LONG_SOUND = 300;
 /** Ab so vielen Zeichen bekommt ein Zitat eine doppelt breite Taste, ab der zweiten Zahl am Telefon eine ganze Reihe. */
 const DJS_MEDIA_WIDE_QUOTE = 39;
 const DJS_MEDIA_FULL_QUOTE = 47;
+/** Ab so vielen Minuten kommt ein Video ins Abendprogramm. */
+const DJS_MEDIA_EVENING_MIN = 8;
+/** Namen der Anbieter nach einem Teil ihrer Domain; dieselben in media.js (HOSTS). */
+const DJS_MEDIA_HOSTS = ["spotify" => "Spotify", "youtube" => "YouTube", "zdf.de" => "ZDF", "3sat.de" => "3sat", "arte.tv" => "ARTE", "ardmediathek.de" => "ARD"];
 /** Kurzname des gemeinsamen Themas aller Zitate (?area=zitate), siehe djs_media_shown(). */
 const DJS_MEDIA_QUOTES_TOPIC = "zitate";
 /** Grenzen der Laufzeiten im Katalog, in Minuten; die letzte Saeule ist nach oben offen. */
@@ -515,10 +520,10 @@ function djs_media_keywords(array $entry): array {
 /**
  * Ein Vorschlag der Suche im Header (djs/v1/media), Aufbau: DJS_Catalog_Pages. Dieselbe Liste speist Huelle,
  * Abendprogramm und Suche im Katalog (media.js): k Schluessel, g Thema (Kurzname), c Farbe, m Minuten, o Sender,
- * r Reihe, e Frist; y = Aufnahme, x = Art, wenn es keine Sendung ist (sie kommt nicht ins Abendprogramm).
+ * r Reihe, e Frist; y = Aufnahme, x = Art, wenn es keine Sendung ist, p = Player, wenn sie ins Abendprogramm passt.
  */
 function djs_media_suggestion(array $entry): array {
-    $topic = djs_media_topic_name($entry);
+    $topic = djs_tool_plain(djs_media_topic_name($entry));
     $kind  = djs_media_kind_of($entry);
     return [
         "t" => djs_tool_plain((string) $entry["title"]),
@@ -536,7 +541,13 @@ function djs_media_suggestion(array $entry): array {
         "o" => djs_media_source($entry),
         "r" => (string) $entry["source"],
         "e" => (string) $entry["until"],
-    ] + ($entry["kind"] === "sound" ? ["y" => 1] : []) + ($kind !== "shows" ? ["x" => $kind] : []);
+    ] + ($entry["kind"] === "sound" ? ["y" => 1] : []) + ($kind !== "shows" ? ["x" => $kind] : []) + (djs_media_airs($entry) ? ["p" => (string) $entry["play"]] : []);
+}
+
+/** Passt ein Eintrag ins Abendprogramm? Eine Sendung mit Laufzeit, die sich hier abspielen laesst. */
+function djs_media_airs(array $entry): bool {
+    return djs_media_is_show($entry) && $entry["kind"] !== "sound" && ($entry["play"] ?? "") !== ""
+        && !in_array($entry["state"], ["locked", "gone"], true) && djs_media_minutes($entry) >= DJS_MEDIA_EVENING_MIN;
 }
 
 /* -------------------------------------------------------------------------
@@ -662,7 +673,12 @@ function djs_media_consent_label(): string {
 /** Anbieter eines Players nach seiner Adresse, fuer den Hinweis vor der Einwilligung. */
 function djs_media_player_host(string $url): string {
     $host = (string) wp_parse_url($url, PHP_URL_HOST);
-    return str_contains($host, "spotify") ? "Spotify" : (str_contains($host, "youtube") ? "YouTube" : (string) preg_replace('~^www\.~', "", $host));
+    foreach (DJS_MEDIA_HOSTS as $part => $name) {
+        if (str_contains($host, $part)) {
+            return $name;
+        }
+    }
+    return (string) preg_replace('~^www\.~', "", $host);
 }
 
 /* -------------------------------------------------------------------------

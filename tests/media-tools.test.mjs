@@ -7,8 +7,8 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Test fuer das Rechnen der Mediathek (Block mediaTools in assets/js/media.js): Gemerktes und Gesehenes, das
- * Abendprogramm, Uhrzeiten, Suche, Filter und Reihenfolge im Katalog, Zitate, volle Reihen der Wand - und dass ein beschaedigter Eintrag im
- * Speicher des Browsers nichts kaputt macht. Dazu: Was jemand merkt, bleibt im Browser.
+ * Abendprogramm mit Uhrzeiten, Meldungen des Players und gemerktem Stand, Suche, Filter und Reihenfolge im Katalog,
+ * Zitate, volle Reihen der Wand - und dass ein beschaedigter Eintrag im Speicher des Browsers nichts kaputt macht. Dazu: Was jemand merkt, bleibt im Browser.
  * Aufruf: node tests/media-tools.test.mjs (laeuft auch in npm run check).
  */
 import { readFileSync } from "node:fs";
@@ -61,6 +61,25 @@ pruefe("Ersatz: aehnlich lang und noch nicht dabei", [Math.abs(ersatz.m - pool[0
 pruefe("Ersatz: gibt es keinen, bleibt das Programm", m.replacement([pool[0]], programm, pool[0], next), null);
 
 pruefe("Uhr: hin und zurueck, ueber Mitternacht", [m.minutes("20:15"), m.clock(1215), m.clock(1445), m.clock(5)], [1215, "20:15", "00:05", "00:05"]);
+
+// Das laufende Programm
+pruefe("Beginn: 20:15, spaeter die naechsten vollen fuenf Minuten, auch kurz vor Mitternacht", [600, 1215, 1216, 1260, 1439].map((jetzt) => m.clock(m.evening(jetzt))), ["20:15", "20:15", "20:20", "21:00", "00:00"]);
+const drei = [{ m: 30 }, { m: 45 }, { m: 20 }];
+pruefe("Laufend: das erste gerade begonnen", m.upcoming(drei, 0, 30, 1200), { starts: [null, 1230, 1275], end: 1295 });
+pruefe("Laufend: im zweiten, noch zehn Minuten", m.upcoming(drei, 1, 10.4, 1200), { starts: [null, null, 1210], end: 1230 });
+pruefe("Laufend: im letzten", m.upcoming(drei, 2, 0, 1200), { starts: [null, null, null], end: 1200 });
+
+const yt = (event, info) => JSON.stringify({ event, info, id: "djs", channel: "widget" });
+pruefe("Player: Stand, Zeit und Dauer", [m.heard(yt("infoDelivery", { currentTime: 12.5 })), m.heard(yt("initialDelivery", { playerState: 1, currentTime: 0, duration: 600, title: "x" })), m.heard(yt("onStateChange", 0)), m.heard(yt("onError", 150))], [{ time: 12.5 }, { state: 1, time: 0, length: 600 }, { state: 0 }, { error: 150 }]);
+pruefe("Player: alles andere bleibt ohne Folgen", [null, "", "kein JSON", "5", "null", "[]", { event: "onError" }, yt("onReady", null), yt("infoDelivery", { volume: 100 }), yt("infoDelivery", "x"), yt("infoDelivery", { currentTime: "12" })].map(m.heard), Array(11).fill(null));
+
+const merk = (mehr = {}) => JSON.stringify({ day: 20261221, page: "/mediathek/?view=evening", from: "20:15", span: "120", topics: ["erde"], mix: 2, keys: ["1:2", "1:3"], show: { keys: ["1:2", "1:3"], at: 1, time: 40 }, ...mehr });
+const lies = (roh) => m.session(roh, 20261221, "/mediathek/?view=evening");
+pruefe("Stand: kommt zurueck, wie er war", lies(merk()), JSON.parse(merk()));
+pruefe("Stand: von einem anderen Tag, einer anderen Seite oder beschaedigt gilt nicht", [merk({ day: 20261220 }), merk({ page: "/mediathek/" }), merk({ keys: ["<b>"] }), merk({ keys: "1:2" }), "{", "null", null, "7"].map(lies), Array(8).fill(null));
+pruefe("Stand: ohne brauchbares laufendes Programm bleibt die Auswahl", [merk({ show: null }), merk({ show: { keys: ["1:2"], at: 1 } }), merk({ show: { keys: [], at: 0 } }), merk({ show: { keys: ["1:2"], at: -1 } })].map((roh) => [lies(roh).show, lies(roh).keys.length]), Array(4).fill([null, 2]));
+pruefe("Stand: eine Auswahl, zu der nichts passt, bleibt", [lies(merk({ keys: [] })).topics, lies(merk({ keys: [] })).keys], [["erde"], []]);
+pruefe("Stand: ohne Themen eine leere Liste", lies(merk({ topics: "erde" })).topics, []);
 
 // Katalog
 pruefe("Suche: Akzente, Grossschreibung und ß stoeren nicht", m.words("  Größe UNIVERSITÄT "), ["grosse", "universitat"]);

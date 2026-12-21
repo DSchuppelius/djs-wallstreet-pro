@@ -6,10 +6,11 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Eine Variable darf keine Funktion verdecken, die im selben Bereich aufgerufen wird: Mit
+ * Eine Variable oder ein Parameter darf keine Funktion verdecken, die im selben Bereich aufgerufen wird: Mit
  *   const load = event.target.closest(...); ... load();
  * ist load ein Element oder null, und der Klick bricht ab ("load is not a function") - so liess sich in der Mediathek
- * von 3.70.0 bis 3.72.0 nichts merken. Gelesen wird der Aufbau der Skripte in assets/js mit acorn (kommt mit terser).
+ * von 3.70.0 bis 3.72.0 nichts merken. Parameter gelten immer als verdeckt: Ob einer eine Funktion ist, sieht man ihm
+ * nicht an. Gelesen wird der Aufbau der Skripte in assets/js mit acorn (kommt mit terser).
  * Aufruf: node tests/shadowed-functions.test.mjs (laeuft auch in npm run check).
  */
 import { readFileSync, readdirSync } from "node:fs";
@@ -18,14 +19,15 @@ import { parse } from "acorn";
 const isFunction = (node) => ["FunctionExpression", "ArrowFunctionExpression", "FunctionDeclaration"].includes(node?.type);
 const children = (node) => Object.entries(node).flatMap(([key, value]) => (key === "type" ? [] : Array.isArray(value) ? value : [value])).filter((value) => value && typeof value.type === "string");
 
-/** Was ein Bereich selbst erklaert: [Name => ist es eine Funktion?]; Parameter zaehlen als aufrufbar. */
+const PARAM = "param";
+/** Was ein Bereich selbst erklaert: [Name => ist es eine Funktion?] */
 const declared = (scope) => {
     const names = new Map();
     const patterns = (pattern, value) => {
-        if (pattern?.type === "Identifier") names.set(pattern.name, value);
-        else if (pattern) children(pattern).forEach((part) => patterns(part.type === "Property" ? part.value : part, true));
+        if (pattern?.type === "Identifier") names.set(pattern.name, value !== PARAM && value);
+        else if (pattern) children(pattern).forEach((part) => patterns(part.type === "Property" ? part.value : part, value === PARAM ? PARAM : true));
     };
-    if (isFunction(scope)) scope.params.forEach((param) => patterns(param, true));
+    if (isFunction(scope)) scope.params.forEach((param) => patterns(param, PARAM));
     const body = scope.type === "Program" || scope.type === "BlockStatement" ? scope.body : [scope.init, scope.left].filter(Boolean);
     body.forEach((line) => {
         if (line.type === "FunctionDeclaration") names.set(line.id.name, true);
@@ -56,7 +58,8 @@ const pruefe = (name, ist, soll) => JSON.stringify(ist) === JSON.stringify(soll)
 // Findet der Test, was er finden soll?
 pruefe("verdeckt", shadowed("const load = () => 1; on((event) => { const load = event.target; if (load) return; use(load()); });"), ["load() in Zeile 1"]);
 pruefe("verdeckt eine Funktion mit Namen", shadowed("function f() {} { let f = 5; f(); }"), ["f() in Zeile 1"]);
-pruefe("erlaubt: Funktion in Funktion, Parameter, anderer Bereich", shadowed("const f = () => 1; { const f = () => 2; f(); } on((f) => f()); { const f = 5; use(f); } f();"), []);
+pruefe("verdeckt durch einen Parameter", ["f", "{ f }", "f = 1"].map((name) => shadowed(`const f = () => 1; const g = (${name}) => { f(); };`)), Array(3).fill(["f() in Zeile 1"]));
+pruefe("erlaubt: Funktion in Funktion, Parameter mit eigenem Namen, anderer Bereich", shadowed("const f = () => 1; { const f = () => 2; f(); } on((g) => g()); { const f = 5; use(f); } f();"), []);
 
 const dateien = readdirSync(new URL("../assets/js/", import.meta.url)).filter((datei) => datei.endsWith(".js"));
 for (const datei of dateien) {
