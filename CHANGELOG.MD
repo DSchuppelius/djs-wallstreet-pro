@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.76.0:
+
+1. Mediathek, Mehrteiler: Die Laufzeit gilt jetzt fuer alle Teile zusammen, bisher stand dort nur die des ersten. Daneben steht, wie viele es sind ("2 h 16 min, 3 Teile") - im Katalog, in den Vorschlaegen, auf der Seite des Beitrags und im Abendprogramm
+2. Abendprogramm: Ein Mehrteiler laeuft mit allen Teilen nacheinander. In der Leiste steht jeder mit seiner Uhrzeit ("Teil 2 von 3"), den Haken "Gesehen" gibt es erst nach dem letzten. Ins Programm kommt er nur, wenn sich alle Teile hier abspielen lassen und ihre Laufzeit bekannt ist
+3. Abendprogramm: Nach "Externe Inhalte erlauben" laeuft das erste Video sofort. Bisher lud die Seite neu, und danach liess der Browser es nicht von selbst starten
+4. "1 h 22 min" und "3 Teile" brechen nicht mehr zwischen Zahl und Einheit um
+5. Braucht DJS-Wallstreet-Pro Post-Types 1.34.0 und Extensions 1.30.0; ohne sie bleibt es bei der Laufzeit des ersten Teils und beim Neuladen
+6. Tests: Laufzeit und Teile (tests/media.test.php), Reihenfolge der Teile im Programm (tests/media-tools.test.mjs)
+
 #### Version 3.75.0:
 
 1. Mediathek, Abendprogramm: Es laesst sich jetzt starten. "Jetzt starten" unter jedem Tag oeffnet eine Leinwand, auf der das Programm der Reihe nach laeuft: das laufende Video, darunter der Abend als Leiste mit Uhrzeiten, dazu Zurueck, Weiter, Vollbild und Beenden

@@ -90,6 +90,12 @@
             return list.length ? list[Math.floor(next() * list.length)] : null;
         };
 
+        /**
+         * Ein Programm als Folge einzelner Videos: Ein Mehrteiler (q) wird zu seinen Teilen; part und of sagen, der wievielte
+         * von wie vielen es ist.
+         */
+        const clips = (program) => program.flatMap((item) => (item.q ? item.q.map((one, n) => ({ ...item, ...one, part: n + 1, of: item.q.length })) : [item]));
+
         const minutes = (time) => {
             const [h, m] = time.split(":").map(Number);
             return h * 60 + m;
@@ -131,7 +137,10 @@
             return Object.keys(out).length ? out : null;
         };
 
-        /** Gemerkter Stand des Abendprogramms (Text aus dem Speicher); null, wenn er von einem anderen Tag oder einer anderen Seite ist. */
+        /**
+         * Gemerkter Stand des Abendprogramms (Text aus dem Speicher); null, wenn er von einem anderen Tag oder einer anderen
+         * Seite ist. show.at zaehlt die einzelnen Videos (clips), show.keys nennt die Eintraege.
+         */
         const session = (raw, day, page) => {
             let data = null;
             try {
@@ -141,7 +150,7 @@
             }
             const keys = (list) => Array.isArray(list) && list.every((key) => /^\d+:\d+$/.test(key));
             if (!data || data.day !== day || data.page !== page || !keys(data.keys)) return null;
-            const show = data.show && keys(data.show.keys) && data.show.at >= 0 && data.show.at < data.show.keys.length ? data.show : null;
+            const show = data.show && keys(data.show.keys) && data.show.keys.length && Number.isInteger(data.show.at) && data.show.at >= 0 ? data.show : null;
             return { ...data, topics: Array.isArray(data.topics) ? data.topics : [], show };
         };
 
@@ -212,7 +221,7 @@
             return { all: base.length, counts, rows: state.film === null ? base : base.filter((row) => row.source === state.film) };
         };
 
-        return { parse, isEmpty, toggle, random, daySeed, plan, replacement, minutes, clock, evening, upcoming, heard, session, plain, words, inBin, filter, ORDER, kept, wallSpans, quotes };
+        return { parse, isEmpty, toggle, random, daySeed, plan, replacement, clips, minutes, clock, evening, upcoming, heard, session, plain, words, inBin, filter, ORDER, kept, wallSpans, quotes };
     })();
 
     /* ------------------------------------------------------------------
@@ -628,6 +637,7 @@
         const text = stage.dataset;
         const buttons = (name) => stage.querySelectorAll(`[data-show-do="${name}"]`);
         const hold = buttons("hold")[0];
+        let chosen = [];    // die Eintraege; ein Mehrteiler steht im Programm mit jedem Teil
         let program = [];
         let at = 0;
         let began = [];
@@ -643,6 +653,13 @@
             const item = program[at];
             const share = run.length ? run.time / run.length : run.since ? (Date.now() - run.since) / (item.m * 60000) : 0;
             return Math.min(1, Math.max(0, share));
+        };
+        /** "Teil 2 von 3"; leer bei einem einzelnen Video. */
+        const piece = (item) => (item.of ? text.textPiece.replace("%1$s", item.part).replace("%2$s", item.of) : "");
+        const named = (item) => (item.of ? item.t + " (" + piece(item) + ")" : item.t);
+        /** Gesehen ist ein Mehrteiler erst mit seinem letzten Teil. */
+        const seen = (item) => {
+            if (!item.of || item.part === item.of) see(item.k);
         };
         const paintPlan = () => {
             const { starts, end } = mediaTools.upcoming(program, at, program[at].m * (1 - progress()), minuteOfDay());
@@ -678,8 +695,8 @@
             if (run.over) return;
             run.over = true;
             const next = program[at + 1];
-            if (why === "next") see(program[at].k);
-            part.say.textContent = [why === "broken" ? text.textBroken : "", next ? (why === "guess" ? text.textGuess : text.textNext).replace("%s", next.t) : text.textLast].filter(Boolean).join(" ");
+            if (why === "next") seen(program[at]);
+            part.say.textContent = [why === "broken" ? text.textBroken : "", next ? (why === "guess" ? text.textGuess : text.textNext).replace("%s", named(next)) : text.textLast].filter(Boolean).join(" ");
             part.next.classList.toggle("is-hint", why === "guess");
             part.next.querySelector('[data-show-do="next"]').hidden = !next;
             part.next.querySelector('[data-show-do="end"]').hidden = !!next;
@@ -729,7 +746,7 @@
             if (id && watch && watch.ready() && play) {
                 watch.say("loadVideoById", [id, time]);
                 player.dataset.key = item.k;
-                player.querySelector("iframe").title = item.t;
+                player.querySelector("iframe").title = named(item);
                 run.since = Date.now();
                 return;
             }
@@ -739,7 +756,7 @@
                 url.searchParams.set("origin", window.location.origin);
                 if (time > 0) url.searchParams.set("start", String(Math.floor(time)));
             }
-            player = makePlayer(url.href, item.t, item.k, false);
+            player = makePlayer(url.href, named(item), item.k, false);
             if (!player) return;
             part.player.replaceChildren(player);
             // Ohne Einwilligung steht dort, von wem das Video kommt, und der Knopf dafuer
@@ -748,7 +765,7 @@
 
         const go = (n, play = true, time = 0) => {
             // Wer fast bis zum Ende dabei war, hat es gesehen - auch ohne Meldung des Players
-            if (n !== at && progress() >= 0.9) see(program[at].k);
+            if (n !== at && progress() >= 0.9) seen(program[at]);
             clear();
             at = n;
             run = { since: 0, time, length: 0, live: false, over: false };
@@ -756,7 +773,7 @@
             began[at] = mediaTools.clock(minuteOfDay());
             part.part.textContent = text.textNow + " · " + text.textPart.replace("%1$s", at + 1).replace("%2$s", program.length);
             part.title.textContent = item.t;
-            part.line.textContent = [item.s, item.o, item.a].filter(Boolean).join(" · ");
+            part.line.textContent = [piece(item), item.s, item.o, item.a].filter(Boolean).join(" · ");
             part.page.href = item.u;
             setMarks(stage.querySelector("[data-media-marks]"), item.k);
             buttons("back")[0].disabled = !at;
@@ -774,7 +791,8 @@
         };
 
         const open = (list, n = 0, { play = true, time = 0 } = {}) => {
-            program = list;
+            chosen = list;
+            program = mediaTools.clips(list);
             began = [];
             at = n;
             run = { since: 0, time: 0, length: 0, live: false, over: false };
@@ -785,7 +803,7 @@
                 button.type = "button";
                 button.dataset.media = item.k;
                 button.dataset.showGo = String(i);
-                button.append(make("time"), make("span", "media-show__name", item.t), make("span", "media-show__length", item.a));
+                button.append(make("time"), make("span", "media-show__name", item.t), make("span", "media-show__length", [piece(item), item.a].filter(Boolean).join(" · ")));
                 paintItem(button);
                 cell.append(button);
                 return cell;
@@ -797,7 +815,7 @@
             go(n, play, time);
         };
         const close = () => {
-            if (progress() >= 0.9) see(program[at].k);
+            if (progress() >= 0.9) seen(program[at]);
             window.clearInterval(clockwork);
             clear();
             unload();
@@ -831,7 +849,7 @@
             if (!watch && !run.since && player && doc.activeElement === player.querySelector("iframe")) run.since = Date.now();
         });
 
-        return { open, close, state: () => (stage.hidden ? null : { keys: program.map((item) => item.k), at, time: run.over ? 0 : Math.floor(run.time) }) };
+        return { open, close, state: () => (stage.hidden ? null : { keys: chosen.map((item) => item.k), at, time: run.over ? 0 : Math.floor(run.time) }) };
     }
 
     function initEvening(box) {
@@ -914,7 +932,8 @@
             button.dataset.mediaStart = String(n);
             if (n) button.append(symbol("play_arrow"), box.dataset.textStart);
             button.append(make("span", "screen-reader-text", ": " + name));
-            row.append(button, make("span", "", (program.length === 1 ? box.dataset.textOne : box.dataset.textMany).replace("%s", program.length)));
+            const count = mediaTools.clips(program).length;
+            row.append(button, make("span", "", (count === 1 ? box.dataset.textOne : box.dataset.textMany).replace("%s", count)));
             return row;
         };
 
@@ -1002,8 +1021,9 @@
             }
             draw(today.length > 0);
             const running = old && old.show ? find(old.show.keys) : [];
+            const current = running.length ? mediaTools.clips(running)[old.show.at] : null;
             // Nach der Einwilligung spielt das Video gleich, an dem zugestimmt wurde; sonst steht es bereit
-            if (running.length) start(running, old.show.at, { play: resume === running[old.show.at].k, time: Number(old.show.time) || 0 });
+            if (current) start(running, old.show.at, { play: resume === current.k, time: Number(old.show.time) || 0 });
         });
     }
 
@@ -1372,8 +1392,9 @@
      * ---------------------------------------------------------------- */
     // Ohne Einwilligung laedt ein Player erst auf Knopfdruck. Hat jemand externen Inhalten zugestimmt, steht er gleich
     // da, ohne Knopf: auf der Seite und sobald etwas gewaehlt ist; spielen laesst ihn erst ein Druck auf seinen Knopf.
-    // Nach der Einwilligung laedt DJS-Wallstreet-Pro Extensions die Seite neu; der Player, an dem zugestimmt wurde,
-    // spielt danach gleich. Den Stand kennt deren Skript (cookie.js): Dieses hier liest und schreibt keine Cookies.
+    // Nach der Einwilligung spielt der Player, an dem zugestimmt wurde, sofort: DJS-Wallstreet-Pro Extensions meldet sie
+    // als Ereignis (djs-cookie-consent). Bis 1.29 laedt es die Seite neu, dann geht es danach weiter (RESUME). Den Stand kennt
+    // deren Skript (cookie.js): Dieses hier liest und schreibt keine Cookies.
     const RESUME = "djs-media-resume";
     const agreed = () => typeof window.getConsentCookie === "function" && window.getConsentCookie("cookieconsent_estatus") === "allow";
     // Namen der Anbieter nach einem Teil ihrer Domain (DJS_MEDIA_HOSTS)
@@ -1412,6 +1433,19 @@
         if (button && open) button.textContent = button.dataset.textPlay;
     };
 
+    // Die Einwilligung kam auf dieser Seite, ohne sie neu zu laden: Hier und an einem Hinweis im Inhalt
+    let consented = false;
+    doc.addEventListener("djs-cookie-consent", (event) => {
+        event.preventDefault();
+        consented = true;
+        // Erst spielt der Player, an dem zugestimmt wurde, dann stehen die uebrigen da
+        window.setTimeout(() => {
+            const boxes = [...doc.querySelectorAll("[data-media-player]")].filter((box) => !box.classList.contains("is-playing"));
+            boxes.forEach(readyPlayer);
+            boxes.forEach((box) => offerPlayer(box, false));
+        });
+    });
+
     // Was ein Platz vor dem Laden zeigte: stopPlayer stellt es wieder hin
     const idle = new WeakMap();
     /** Setzt den Player ein; play: er spielt gleich (soweit der Anbieter das zulaesst). */
@@ -1425,7 +1459,8 @@
                 // ohne Speicher startet der Player nach dem Neuladen nicht von selbst
             }
             window.allowCookieConsent();
-            return;
+            if (!consented) return;
+            takeResume();
         }
         const url = new URL(box.dataset.mediaPlayer, window.location.href);
         const wish = AUTOPLAY[hostOf(url.href)];

@@ -4725,3 +4725,17 @@ msgstr "Vollbild"
 msgctxt "programme"
 msgid "End"
 msgstr "Beenden"
+
+#. translators: %s: number of videos that belong together
+#: functions/theme/media.php:467
+#, php-format
+msgid "%s part"
+msgid_plural "%s parts"
+msgstr[0] "%s Teil"
+msgstr[1] "%s Teile"
+
+#. translators: 1: number of a video, 2: number of all videos that belong together
+#: template-parts/media/show.php:22
+#, php-format
+msgid "Part %1$s of %2$s"
+msgstr "Teil %1$s von %2$s"

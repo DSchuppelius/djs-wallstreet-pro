@@ -19,7 +19,7 @@ if (!is_array($entry)) {
 }
 $gone    = $entry["state"] === "gone";
 $minutes = djs_media_minutes($entry);
-$meta    = implode(" · ", array_filter([djs_media_topic_name($entry), djs_media_source($entry), $gone ? "" : djs_media_until($entry), djs_tool_link_host((string) $entry["url"])])); ?>
+$meta    = implode(" · ", array_filter([djs_media_topic_name($entry), djs_media_source($entry), djs_media_parts($entry), $gone ? "" : djs_media_until($entry), djs_tool_link_host((string) $entry["url"])])); ?>
 <li class="media-line media-ink-<?php echo (int) djs_media_ink((string) $entry["source"]); ?><?php echo $gone ? " is-gone" : ""; ?>" data-media="<?php echo esc_attr(djs_media_key($entry)); ?>" data-topic="<?php echo esc_attr(implode(" ", djs_media_pages()->slugs($entry))); ?>" data-source="<?php echo esc_attr((string) $entry["source"]); ?>" data-minutes="<?php echo (int) $minutes; ?>"<?php if ($entry["until"] !== "") { ?> data-until="<?php echo esc_attr((string) $entry["until"]); ?>"<?php } ?><?php echo !empty($args["hidden"]) ? " hidden" : ""; ?>>
     <div>
         <h2 class="media-line__title"><a href="<?php echo esc_url((string) $entry["url"]); ?>"><?php echo esc_html((string) $entry["title"]); ?></a></h2>

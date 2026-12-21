@@ -450,14 +450,31 @@ function djs_media_minutes(array $entry): int {
     return $seconds < 1 ? 0 : max(1, (int) round($seconds / 60));
 }
 
+/** Eine Angabe, die am Zeilenende nicht zerreisst: "1 h 22 min", "3 Teile". */
+function djs_media_unbroken(string $text): string {
+    return str_replace(" ", "\u{00A0}", $text);
+}
+
 /** "44 min", unter einer Minute "50 s". Leer ohne Angabe. */
 function djs_media_length(array $entry): string {
     $seconds = (int) ($entry["seconds"] ?? 0);
     // Hat eine Aufnahme eine Klangkurve, ist ihre Laenge bekannt und nur auf 0 gerundet ("What", 0,3 s)
     if ($seconds < 1 && ($entry["kind"] ?? "") === "sound" && !empty($entry["wave"])) {
-        return "< 1 s";
+        return djs_media_unbroken("< 1 s");
     }
-    return $seconds > 0 && $seconds < 60 ? $seconds . " s" : djs_catalog_duration(djs_media_minutes($entry));
+    return djs_media_unbroken($seconds > 0 && $seconds < 60 ? $seconds . " s" : djs_catalog_duration(djs_media_minutes($entry)));
+}
+
+/** "3 Teile"; leer bei einem einzelnen Video. */
+function djs_media_parts(array $entry): string {
+    $count = count((array) ($entry["parts"] ?? []));
+    /* translators: %s: number of videos that belong together */
+    return $count < 2 ? "" : djs_media_unbroken(sprintf(_n("%s part", "%s parts", $count, "djs-wallstreet-pro"), number_format_i18n($count)));
+}
+
+/** "2 h 11 min · 3 Teile" oder nur eines davon. */
+function djs_media_extent(array $entry): string {
+    return implode(" · ", array_filter([djs_media_length($entry), djs_media_parts($entry)]));
 }
 
 /** "Terra X (ZDF)" - nur "ZDF", wenn Reihe und Anbieter gleich heissen oder der eine Name den anderen enthaelt. */
@@ -520,7 +537,8 @@ function djs_media_keywords(array $entry): array {
 /**
  * Ein Vorschlag der Suche im Header (djs/v1/media), Aufbau: DJS_Catalog_Pages. Dieselbe Liste speist Huelle,
  * Abendprogramm und Suche im Katalog (media.js): k Schluessel, g Thema (Kurzname), c Farbe, m Minuten, o Sender,
- * r Reihe, e Frist; y = Aufnahme, x = Art, wenn es keine Sendung ist, p = Player, wenn sie ins Abendprogramm passt.
+ * r Reihe, e Frist; y = Aufnahme, x = Art, wenn es keine Sendung ist, p = Player, wenn sie ins Abendprogramm passt,
+ * q = die Teile eines Mehrteilers mit Player, Minuten und Laufzeit.
  */
 function djs_media_suggestion(array $entry): array {
     $topic = djs_tool_plain(djs_media_topic_name($entry));
@@ -529,7 +547,7 @@ function djs_media_suggestion(array $entry): array {
         "t" => djs_tool_plain((string) $entry["title"]),
         "d" => (string) $entry["text"],
         "u" => (string) $entry["url"],
-        "a" => djs_media_length($entry),
+        "a" => djs_media_extent($entry),
         "s" => $topic !== "" ? $topic : __("Other", "djs-wallstreet-pro"),
         "h" => djs_tool_link_host((string) $entry["url"]),
         "i" => $kind !== "shows" ? (djs_media_kind_names()[$kind]["icon"] ?? "movie") : djs_media_pages()->icon($entry),
@@ -541,12 +559,19 @@ function djs_media_suggestion(array $entry): array {
         "o" => djs_media_source($entry),
         "r" => (string) $entry["source"],
         "e" => (string) $entry["until"],
-    ] + ($entry["kind"] === "sound" ? ["y" => 1] : []) + ($kind !== "shows" ? ["x" => $kind] : []) + (djs_media_airs($entry) ? ["p" => (string) $entry["play"]] : []);
+    ] + ($entry["kind"] === "sound" ? ["y" => 1] : []) + ($kind !== "shows" ? ["x" => $kind] : []) + (djs_media_airs($entry) ? ["p" => (string) $entry["play"]] + djs_media_clips($entry) : []);
 }
 
-/** Passt ein Eintrag ins Abendprogramm? Eine Sendung mit Laufzeit, die sich hier abspielen laesst. */
+/** Die Teile eines Mehrteilers fuer das Abendprogramm: ["q" => [["p", "m", "a"], ...]]; leer bei einem einzelnen Video. */
+function djs_media_clips(array $entry): array {
+    $clips = array_map(static fn(array $part): array => ["p" => $part["play"], "m" => djs_media_minutes($part), "a" => djs_media_length($part)], array_values((array) ($entry["parts"] ?? [])));
+    return count($clips) > 1 ? ["q" => $clips] : [];
+}
+
+/** Passt ein Eintrag ins Abendprogramm? Eine Sendung mit Laufzeit, die sich hier abspielen laesst - mit allen ihren Teilen. */
 function djs_media_airs(array $entry): bool {
     return djs_media_is_show($entry) && $entry["kind"] !== "sound" && ($entry["play"] ?? "") !== ""
+        && !array_filter((array) ($entry["parts"] ?? []), static fn(array $part): bool => $part["play"] === "" || $part["seconds"] < 1)
         && !in_array($entry["state"], ["locked", "gone"], true) && djs_media_minutes($entry) >= DJS_MEDIA_EVENING_MIN;
 }
 

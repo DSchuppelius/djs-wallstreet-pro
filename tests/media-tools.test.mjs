@@ -77,9 +77,16 @@ const merk = (mehr = {}) => JSON.stringify({ day: 20261221, page: "/mediathek/?v
 const lies = (roh) => m.session(roh, 20261221, "/mediathek/?view=evening");
 pruefe("Stand: kommt zurueck, wie er war", lies(merk()), JSON.parse(merk()));
 pruefe("Stand: von einem anderen Tag, einer anderen Seite oder beschaedigt gilt nicht", [merk({ day: 20261220 }), merk({ page: "/mediathek/" }), merk({ keys: ["<b>"] }), merk({ keys: "1:2" }), "{", "null", null, "7"].map(lies), Array(8).fill(null));
-pruefe("Stand: ohne brauchbares laufendes Programm bleibt die Auswahl", [merk({ show: null }), merk({ show: { keys: ["1:2"], at: 1 } }), merk({ show: { keys: [], at: 0 } }), merk({ show: { keys: ["1:2"], at: -1 } })].map((roh) => [lies(roh).show, lies(roh).keys.length]), Array(4).fill([null, 2]));
+pruefe("Stand: ohne brauchbares laufendes Programm bleibt die Auswahl", [merk({ show: null }), merk({ show: { keys: ["1:2"], at: "1" } }), merk({ show: { keys: [], at: 0 } }), merk({ show: { keys: ["1:2"], at: -1 } })].map((roh) => [lies(roh).show, lies(roh).keys.length]), Array(4).fill([null, 2]));
 pruefe("Stand: eine Auswahl, zu der nichts passt, bleibt", [lies(merk({ keys: [] })).topics, lies(merk({ keys: [] })).keys], [["erde"], []]);
 pruefe("Stand: ohne Themen eine leere Liste", lies(merk({ topics: "erde" })).topics, []);
+
+// Ein Mehrteiler laeuft mit jedem Teil; gemerkt ist er einmal, die Stelle zaehlt die Teile
+const mehrteiler = { k: "1:9", t: "Drei Teile", m: 136, a: "2 h 16 min", p: "a", q: [{ p: "a", m: 45, a: "45 min" }, { p: "b", m: 45, a: "45 min" }, { p: "c", m: 46, a: "46 min" }] };
+const folge = m.clips([{ k: "1:2", m: 30, p: "x" }, mehrteiler]);
+pruefe("Mehrteiler: jeder Teil mit eigenem Player und eigener Laufzeit", folge.map((item) => [item.k, item.p, item.m, item.part, item.of]), [["1:2", "x", 30, undefined, undefined], ["1:9", "a", 45, 1, 3], ["1:9", "b", 45, 2, 3], ["1:9", "c", 46, 3, 3]]);
+pruefe("Mehrteiler: Das Programm dauert gleich lang", m.upcoming(folge, 0, 30, 1200).end, 1200 + 30 + 136);
+pruefe("Stand: mitten in einem Mehrteiler", lies(merk({ show: { keys: ["1:2", "1:9"], at: 3 } })).show.at, 3);
 
 // Katalog
 pruefe("Suche: Akzente, Grossschreibung und ß stoeren nicht", m.words("  Größe UNIVERSITÄT "), ["grosse", "universitat"]);

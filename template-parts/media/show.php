@@ -18,6 +18,8 @@ $texts = [
     "now"    => __("Now", "djs-wallstreet-pro"),
     /* translators: 1: number of a part, 2: number of all */
     "part"   => __('%1$s of %2$s', "djs-wallstreet-pro"),
+    /* translators: 1: number of a video, 2: number of all videos that belong together */
+    "piece"  => __('Part %1$s of %2$s', "djs-wallstreet-pro"),
     /* translators: %s: title of a video */
     "next"   => __("Up next: %s", "djs-wallstreet-pro"),
     /* translators: %s: title of a video */

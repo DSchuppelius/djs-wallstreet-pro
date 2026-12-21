@@ -25,5 +25,5 @@ get_template_part("template-parts/catalog/hit", null, [
     "title" => $entry["title"],
     "icon"  => $gone ? "videocam_off" : ($kind !== "shows" ? djs_media_kind_names()[$kind]["icon"] : djs_media_pages()->icon($entry)),
     "text"  => esc_html((string) $entry["text"]),
-    "meta"  => implode(" · ", array_filter([djs_media_topic_name($entry), djs_media_source($entry), djs_media_length($entry), $gone ? __("No longer available", "djs-wallstreet-pro") : djs_media_until($entry), djs_tool_link_host((string) $entry["url"])])),
+    "meta"  => implode(" · ", array_filter([djs_media_topic_name($entry), djs_media_source($entry), djs_media_extent($entry), $gone ? __("No longer available", "djs-wallstreet-pro") : djs_media_until($entry), djs_tool_link_host((string) $entry["url"])])),
 ] + $args);
