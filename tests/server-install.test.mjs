@@ -15,7 +15,7 @@
  */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -26,7 +26,7 @@ const ohne = process.platform === "win32" || spawnSync("python3", ["--version"])
 const liste = (prefixes) => `data:application/json,${encodeURIComponent(JSON.stringify({ prefixes }))}`;
 
 /** Ein kleiner Server: Ordner, Protokoll, Platzhalter fuer die Befehle, Kopie von server/ */
-function server({ besucher = 40, log = "var/log/apache2/a-access.log", crawlers } = {}) {
+function server({ besucher = 40, log = "var/log/apache2/a-access.log", crawlers, ort = "server" } = {}) {
     const root = mkdtempSync(join(tmpdir(), "djs-server-"));
     const bin = join(root, "bin");
     for (const ordner of ["bin", "etc/fail2ban/filter.d", "etc/fail2ban/jail.d", "etc/cron.weekly", "etc/apache2/conf-available", dirname(log)]) {
@@ -37,15 +37,16 @@ function server({ besucher = 40, log = "var/log/apache2/a-access.log", crawlers 
         chmodSync(join(bin, name), 0o755);
     }
     writeFileSync(join(root, log), Array.from({ length: 120 }, (_, i) => `198.51.100.${i % besucher} - - [21/Dec/2026:18:00:00 +0100] "GET /${i}/ HTTP/1.1" 200 1 "-" "-"\n`).join(""));
-    cpSync(quelle, join(root, "server"), { recursive: true });
-    writeFileSync(join(root, "server/known-crawlers.json"), JSON.stringify({ crawlers: crawlers ?? [{ name: "Suchbot", url: liste([{ ipv4Prefix: "192.0.2.0/24" }, { ipv6Prefix: "2001:db8::/48" }]) }] }));
+    mkdirSync(dirname(join(root, ort)), { recursive: true });
+    cpSync(quelle, join(root, ort), { recursive: true });
+    writeFileSync(join(root, ort, "known-crawlers.json"), JSON.stringify({ crawlers: crawlers ?? [{ name: "Suchbot", url: liste([{ ipv4Prefix: "192.0.2.0/24" }, { ipv6Prefix: "2001:db8::/48" }]) }] }));
     return {
         root,
         start: (...args) => {
-            const lauf = spawnSync("sh", [join(root, "server/install.sh"), ...args], { env: { ...process.env, DJS_ROOT: root, PATH: `${bin}:${process.env.PATH}` }, encoding: "utf8" });
+            const lauf = spawnSync("sh", [join(root, ort, "install.sh"), ...args], { env: { ...process.env, DJS_ROOT: root, PATH: `${bin}:${process.env.PATH}` }, encoding: "utf8" });
             return { status: lauf.status, text: lauf.stdout + lauf.stderr };
         },
-        crawler: (...args) => spawnSync("python3", [join(root, "server/djs-known-crawler"), ...args, "--cache", join(root, "var/lib/djs-known-crawler/ranges.json"), "--data", join(root, "server/known-crawlers.json")], { encoding: "utf8" }),
+        crawler: (...args) => spawnSync("python3", [join(root, ort, "djs-known-crawler"), ...args, "--cache", join(root, "var/lib/djs-known-crawler/ranges.json"), "--data", join(root, ort, "known-crawlers.json")], { encoding: "utf8" }),
         lies: (datei) => readFileSync(join(root, datei), "utf8"),
         da: (datei) => existsSync(join(root, datei)),
         ende: () => rmSync(root, { recursive: true, force: true }),
@@ -130,6 +131,54 @@ test("nginx vor Apache, falsche Angaben, kein Protokoll", { skip: ohne }, (t) =>
     const leer = server({ log: "var/anders.log" });
     t.after(leer.ende);
     assert.match(leer.start().text, /keine Zugriffsprotokolle/);
+});
+
+test("mehrere Websites: nur das Protokoll der eigenen", { skip: ohne }, (t) => {
+    // ISPConfig: /var/www/<Website> ist eine Verknuepfung nach clients/, das Protokoll heisst wie die Website
+    const s = server({ log: "var/log/ispconfig/httpd/a.example/access.log", ort: "var/www/clients/client1/web1/web/wp-content/themes/djs/server" });
+    t.after(s.ende);
+    symlinkSync("clients/client1/web1", join(s.root, "var/www/a.example"));
+    mkdirSync(join(s.root, "var/www/clients/client1/web2/web"), { recursive: true });
+    symlinkSync("clients/client1/web2", join(s.root, "var/www/b.example"));
+    mkdirSync(join(s.root, "var/log/ispconfig/httpd/b.example"));
+    writeFileSync(join(s.root, "var/log/ispconfig/httpd/b.example/access.log"), "x\n".repeat(500));
+    const eins = s.start();
+    assert.equal(eins.status, 0, eins.text);
+    assert.match(s.lies(lokal), /^djs_logpath = .*\/ispconfig\/httpd\/a\.example\/access\.log$/m);
+    assert.doesNotMatch(eins.text, /Achtung: Die Regeln lesen/);
+    assert.match(s.start("--log", `${s.root}/var/log/ispconfig/httpd/*/access.log`).text, /Achtung: Die Regeln lesen 2 Protokolle/);
+
+    const plesk = server({ log: "var/www/vhosts/system/a.example/logs/access_ssl_log", ort: "var/www/vhosts/a.example/httpdocs/wp-content/themes/djs/server" });
+    t.after(plesk.ende);
+    assert.equal(plesk.start().status, 0);
+    assert.match(plesk.lies(lokal), /^djs_logpath = .*\/system\/a\.example\/logs\/access\*log$/m);
+});
+
+test("Auswertung: Besucher, Suchmaschinen, Programme", { skip: ohne }, (t) => {
+    const s = server();
+    t.after(s.ende);
+    s.start();
+    const browser = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/140.0";
+    const zeile = (adresse, pfad, name, zeit = "18:00:00") => `${adresse} - - [21/Dec/2026:${zeit} +0100] "GET ${pfad} HTTP/1.1" 200 1 "-" "${name}"\n`;
+    writeFileSync(join(s.root, "var/log/apache2/a-access.log"), [
+        zeile("198.51.100.1", "/alt/", browser, "09:00:00"),
+        zeile("198.51.100.1", "/blog/", browser), zeile("198.51.100.1", "/wp-content/a.css", browser),
+        zeile("203.0.113.1", "/tools/a/", browser), zeile("203.0.113.2", "/tools/b/", browser), zeile("203.0.113.2", "/tools/c/?x=1", browser),
+        zeile("192.0.2.4", "/", "Suchbot/1.0"), zeile("198.51.100.9", "/robots.txt", "Python-urllib/3"), zeile("198.51.100.9", "/feed/", "Python-urllib/3"),
+        "kaputte Zeile\n",
+    ].join(""));
+    const bericht = (...args) => spawnSync("python3", [join(s.root, "server/log-report.py"), "--local", join(s.root, lokal), "--cache", join(s.root, "var/lib/djs-known-crawler/ranges.json"), ...args], { encoding: "utf8" });
+    const text = bericht("--hours", "2").stdout;
+    assert.match(text, /^1 Protokolle, 2 Stunden: 6 Seiten von 5 Adressen$/m);
+    assert.match(text, /^ +1 +1 +1\.0 +1 {2}Suchmaschinen/m);
+    assert.match(text, /^ +1 +1 +1\.0 +1 {2}Programme, die sich so nennen$/m);
+    assert.match(text, /^ +2 +3 +1\.5 +2 {2}Browser dem Namen nach, laden aber nur Seiten$/m);
+    assert.match(text, /^ +1 +1 +1\.0 +1 {2}Browser mit Stylesheets/m);
+    assert.match(text, /^ +3 {2}\/tools$/m);
+    assert.match(text, /^ +2 {2}203\.0\.0\.0\/16$/m);
+    assert.doesNotMatch(text, /203\.0\.113|198\.51\.100/, "keine einzelnen Adressen");
+    assert.match(bericht("--hours", "24").stdout, /7 Seiten von 5 Adressen/);
+    assert.equal(bericht("/gibt/es/nicht.log").status, 1);
 });
 
 test("entfernen nimmt alles zurueck", { skip: ohne }, (t) => {

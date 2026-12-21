@@ -26,7 +26,7 @@ Voraussetzung: root auf dem Server, fail2ban (`apt install fail2ban`), Apache od
     sudo sh install.sh --allow "${SSH_CLIENT%% *}"
     ```
 
-    `--allow` nimmt eine Adresse von allen Sperren aus, hier die, von der aus die SSH-Sitzung kommt. Findet es die Protokolle nicht: `--log '/pfad/*access.log'`. Liegt eine Website mit eigenem Protokoll woanders, `--log` mehrfach angeben.
+    `--allow` nimmt eine Adresse von allen Sperren aus, hier die, von der aus die SSH-Sitzung kommt. Findet es die Protokolle nicht: `--log '/pfad/*access.log'`. Unter ISPConfig und Plesk nimmt es nur das Protokoll der Website, in der dieser Ordner liegt; weitere kommen mit `--log` dazu (mehrfach moeglich). Websites mit Webmail, Nextcloud oder aehnlichem gehoeren nicht dazu: Die fragen im Hintergrund staendig nach, und ein ganzes Buero hinter einer Adresse waere gesperrt.
 
 2. Nach drei bis sieben Tagen nachsehen, wen es getroffen haette. Der Link der Falle steht erst zwei Tage nach der Aktualisierung des Themes in den Seiten:
 
@@ -34,7 +34,9 @@ Voraussetzung: root auf dem Server, fail2ban (`apt install fail2ban`), Apache od
     for j in djs-crawler-trap djs-page-flood djs-page-harvest; do sudo fail2ban-client status $j; done
     ```
 
-    Steht dort eine Adresse, die bleiben soll: `sudo sh install.sh --allow <Adresse>`.
+    Entscheidend ist "Banned IP list". "Currently failed" ist nur die Zahl der Adressen, die gerade gezaehlt werden, also jeder, der in dieser Zeit eine Seite aufgerufen hat; "Total failed" sind die Seiten dazu.
+
+    Steht unter "Banned" eine Adresse, die bleiben soll: `sudo sh install.sh --allow <Adresse>`.
 
 3. Scharf stellen:
 
@@ -45,6 +47,14 @@ Voraussetzung: root auf dem Server, fail2ban (`apt install fail2ban`), Apache od
 Eine Sperre aufheben: `sudo fail2ban-client unban <Adresse>`. Wieder nur zuschauen: `--observe`. Alles entfernen: `--remove`.
 
 Nach einer Aktualisierung des Themes, die diesen Ordner aendert, `install.sh` noch einmal starten. Pfade, Ausnahmen und der Zustand (scharf oder nicht) bleiben erhalten.
+
+## Wer liest mit?
+
+```sh
+sudo python3 log-report.py
+```
+
+Die Auswertung der letzten 24 Stunden teilt die Abrufe ein: gepruefte Suchmaschinen, Programme, die sich so nennen, Browser - und solche, die sich als Browser ausgeben, aber nie ein Stylesheet oder Bild laden. Letztere sind meist Programme, die ihre Abrufe auf viele Adressen verteilen; die Jails sehen sie nicht. Der Bericht nennt Netze statt einzelner Adressen und liest nur. Kurzer Zeitraum: `--hours 1`.
 
 ## Schaerfer oder milder
 

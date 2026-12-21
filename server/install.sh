@@ -106,6 +106,29 @@ exists() { # gibt es zu diesem Muster eine Datei?
 if [ -z "$LOGS" ]; then
     LOGS=$old_logs
 fi
+# ISPConfig und Plesk fuehren je Website ein eigenes Protokoll: nur das der Website nehmen, in der
+# dieser Ordner liegt. Auf den anderen laufen oft Webmail oder Nextcloud, die im Hintergrund staendig
+# nachfragen - ein Buero hinter einer Adresse waere dann gesperrt.
+own_logs() {
+    here=$(cd "$HERE" && pwd -P)
+    for web in "$ROOT"/var/www/*/web "$ROOT"/var/www/vhosts/*/httpdocs; do
+        [ -d "$web" ] || continue
+        real=$(cd "$web" 2>/dev/null && pwd -P) || continue
+        case "$here/" in "$real"/*) ;; *) continue ;; esac
+        name=${web%/*}
+        name=${name##*/}
+        for pattern in \
+            "$ROOT/var/log/ispconfig/httpd/$name/access.log" \
+            "$ROOT/var/www/vhosts/system/$name/logs/proxy_access*log" \
+            "$ROOT/var/www/vhosts/system/$name/logs/access*log"; do
+            if exists "$pattern"; then printf '%s\n' "$pattern"; break; fi
+        done
+    done | sort -u
+}
+if [ -z "$LOGS" ]; then
+    LOGS=$(own_logs)
+    [ -z "$LOGS" ] || say "Protokoll dieser Website: $LOGS"
+fi
 if [ -z "$LOGS" ]; then
     best=0
     for group in \
@@ -128,6 +151,14 @@ LOGS=$(printf '%s\n' "$LOGS" | sed '/^ *$/d')
 printf '%s\n' "$LOGS" | while IFS= read -r pattern; do
     exists "$pattern" || { printf 'Abbruch: %s passt auf keine Datei\n' "$pattern" >&2; exit 1; }
 done || exit 1
+
+files=$(printf '%s\n' "$LOGS" | while IFS= read -r pattern; do
+    for file in $pattern; do [ ! -f "$file" ] || printf '%s\n' "$file"; done
+done | sort -u | wc -l)
+if [ "$files" -gt 1 ]; then
+    say "Achtung: Die Regeln lesen $files Protokolle. Sind darunter andere Websites mit Webmail, Nextcloud"
+    say "oder aehnlichem, zaehlen auch deren Abrufe im Hintergrund. Nur eine Website: --log '/pfad/access.log'"
+fi
 
 # Steht vorn die Adresse des Besuchers? Hinter einem Proxy stuende dort immer dieselbe - die waere
 # gesperrt, und mit ihr alle.
@@ -213,3 +244,4 @@ else
 fi
 say "Stand ansehen:   for j in djs-crawler-trap djs-page-flood djs-page-harvest; do fail2ban-client status \$j; done"
 say "Adresse freigeben: fail2ban-client unban ADRESSE"
+say "Wer liest mit?    python3 $HERE/log-report.py"

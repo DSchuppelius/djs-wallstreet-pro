@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.78.0
+- **Version:** 3.78.1
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -350,7 +350,8 @@ there is no link.
 
 The blocking is done by the web server: `server/` holds filters and jails for fail2ban (trap, too many
 pages per minute, too many pages per hour), an installer that only observes at first, and
-`djs-known-crawler`, which exempts search engines by their published addresses. Guide (German):
+`djs-known-crawler`, which exempts search engines by their published addresses, and `log-report.py`,
+which tells visitors from programs in the access log. Guide (German):
 `server/README.md`. Rules: `DJS_Crawler_Trap` (`tests/crawler-trap.test.php`, also the filters;
 `tests/server-install.test.mjs`). Filter `djs_crawler_trap_enabled`, action `djs_crawler_trap_hit`.
 
