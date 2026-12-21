@@ -4530,3 +4530,47 @@ msgstr "Mein Kanal bei %s"
 #: template-parts/media/stage.php:49
 msgid "To the page of the video"
 msgstr "Zur Seite des Videos"
+
+#: functions/customizer/childs/customizer-support.php:49
+msgid "In the media library"
+msgstr "In der Mediathek"
+
+#: functions/customizer/childs/customizer-support.php:50
+msgid "On the overview and below every single entry."
+msgstr "In der Übersicht und unter jedem einzelnen Eintrag."
+
+#: functions/customizer/childs/customizer-support.php:54
+msgid "Do not show"
+msgstr "Nicht zeigen"
+
+#: functions/customizer/childs/customizer-support.php:55
+msgid "Music and own videos"
+msgstr "Musik und eigene Videos"
+
+#: functions/customizer/childs/customizer-support.php:56
+msgid "Everywhere, also with shows, films and sounds"
+msgstr "Überall, auch bei Sendungen, Filmtipps und Geräuschen"
+
+#: functions/customizer/childs/customizer-support.php:75
+msgid "Text with music"
+msgstr "Text bei der Musik"
+
+#: functions/customizer/childs/customizer-support.php:76
+msgid "Empty: the text above, or a sentence about music."
+msgstr "Leer: der Text darüber oder ein Satz zur Musik."
+
+#: functions/theme/support.php:70
+msgid "Do you like my music? I would be happy about a small thank-you."
+msgstr "Gefällt dir meine Musik? Über ein kleines Dankeschön freue ich mich."
+
+#: functions/theme/support.php:71
+msgid "Do you like my videos? I would be happy about a small thank-you."
+msgstr "Gefallen dir meine Videos? Über ein kleines Dankeschön freue ich mich."
+
+#: functions/theme/support.php:72
+msgid "Did you find something good here? I would be happy about a small thank-you."
+msgstr "Hast du hier etwas Gutes gefunden? Über ein kleines Dankeschön freue ich mich."
+
+#: template-parts/media/music.php:49
+msgid "Say thank you"
+msgstr "Danke sagen"

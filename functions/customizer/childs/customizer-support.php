@@ -45,6 +45,18 @@ class theme_support_customizer extends DJS_Theme_Customizer {
             "type" => "checkbox",
         ]);
 
+        $this->option($wp_customize, "support_on_media", [
+            "label" => esc_html__("In the media library", "djs-wallstreet-pro"),
+            "description" => esc_html__("On the overview and below every single entry.", "djs-wallstreet-pro"),
+            "section" => $section,
+            "type" => "select",
+            "choices" => [
+                "none" => esc_html__("Do not show", "djs-wallstreet-pro"),
+                "own" => esc_html__("Music and own videos", "djs-wallstreet-pro"),
+                "all" => esc_html__("Everywhere, also with shows, films and sounds", "djs-wallstreet-pro"),
+            ],
+        ]);
+
         $this->option($wp_customize, "support_title", [
             "label" => esc_html__("Title", "djs-wallstreet-pro"),
             "description" => esc_html__("Empty: \"Support\".", "djs-wallstreet-pro"),
@@ -55,6 +67,13 @@ class theme_support_customizer extends DJS_Theme_Customizer {
         $this->option($wp_customize, "support_text", [
             "label" => esc_html__("Text", "djs-wallstreet-pro"),
             "description" => esc_html__("Empty: a default sentence.", "djs-wallstreet-pro"),
+            "section" => $section,
+            "type" => "textarea",
+        ], ["sanitize_callback" => "wp_kses_post"]);
+
+        $this->option($wp_customize, "support_text_music", [
+            "label" => esc_html__("Text with music", "djs-wallstreet-pro"),
+            "description" => esc_html__("Empty: the text above, or a sentence about music.", "djs-wallstreet-pro"),
             "section" => $section,
             "type" => "textarea",
         ], ["sanitize_callback" => "wp_kses_post"]);

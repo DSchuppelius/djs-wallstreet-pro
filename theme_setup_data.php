@@ -265,8 +265,11 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             "support_enabled" => false,
             "support_on_tools" => true,
             "support_on_posts" => false,
+            // Mediathek: none, own (Musik und eigene Videos) oder all
+            "support_on_media" => "own",
             "support_title" => "",
             "support_text" => "",
+            "support_text_music" => "",
             "support_link1_label" => "",
             "support_link1_url" => "",
             "support_link2_label" => "",

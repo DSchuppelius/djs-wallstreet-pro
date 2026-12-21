@@ -82,7 +82,7 @@ while (have_posts()) {
     <?php get_template_part("template-parts/media/related", null, ["post_id" => $post_id, "gone" => $gone, "path" => $path]);
 
     // Spenden-Abschnitt (Customizer: Globale Optionen > Unterstuetzung)
-    echo djs_support_box("media");
+    echo djs_support_box("media", "surface-card", djs_media_kind_of_post($post_id));
 
     comments_template("", true);
 }

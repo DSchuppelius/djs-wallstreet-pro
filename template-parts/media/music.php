@@ -44,7 +44,9 @@ $deck    = $records[djs_media_key($entries[0])]; ?>
                         <audio controls preload="none" src="<?php echo esc_url($deck["file"]); ?>"></audio>
                     <?php } ?>
                 </div>
-                <p><a class="media-link" href="<?php echo esc_url($deck["url"]); ?>" data-fill="url"><span class="material-icons" aria-hidden="true">arrow_forward</span><?php esc_html_e("To the page of the playlist", "djs-wallstreet-pro"); ?></a></p>
+                <p class="media-deck__links"><a class="media-link" href="<?php echo esc_url($deck["url"]); ?>" data-fill="url"><span class="material-icons" aria-hidden="true">arrow_forward</span><?php esc_html_e("To the page of the playlist", "djs-wallstreet-pro"); ?></a><?php
+                    // Der Spenden-Abschnitt steht unter allen Kisten, am Handy weit unten: hier der Weg dorthin
+                    if (djs_support_shown("media", "music")) { ?><a class="media-link" href="#support-box"><span class="material-icons" aria-hidden="true">volunteer_activism</span><?php esc_html_e("Say thank you", "djs-wallstreet-pro"); ?></a><?php } ?></p>
             </div>
         </div>
         <?php foreach ($shelves as $s => $shelf) {

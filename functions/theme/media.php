@@ -106,6 +106,12 @@ function djs_media_kind_of(array $entry): string {
     return djs_media_has_sections() ? djs_media_entry_section($entry) : (($entry["kind"] ?? "") === "sound" ? "sounds" : "shows");
 }
 
+/** Art eines Beitrags nach seiner Nummer; steht er nicht im Verzeichnis: eine Sendung. */
+function djs_media_kind_of_post(int $post_id): string {
+    $entry = djs_media_pages()->entry($post_id);
+    return $entry ? djs_media_kind_of($entry) : "shows";
+}
+
 /** Gehoert ein Eintrag zu den Sendungen (Regal, Abendprogramm, Katalog)? */
 function djs_media_is_show(array $entry): bool {
     return djs_media_kind_of($entry) === "shows";
@@ -159,8 +165,7 @@ function djs_media_section_page(): ?array {
 
 /** Station vor einem Eintrag in den Brotkruemeln: die Seite seiner Art, ausser bei Sendungen (dort das Thema). */
 function djs_media_station(int $post_id): ?array {
-    $entry = djs_media_pages()->entry($post_id);
-    $kind  = $entry ? djs_media_kind_of($entry) : "shows";
+    $kind = djs_media_kind_of_post($post_id);
     return $kind !== "shows" ? ["label" => djs_media_kind_page($kind)["title"], "url" => djs_media_kind_page($kind)["url"]] : null;
 }
 
