@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.76.2:
+
+1. Behoben: Beginnt ein Beitrag mit einem eingebetteten Video, stand in geteilten Links und in den strukturierten Daten als Beschreibung nur dessen nackte Adresse, bei Kurzbefehlen nur der Titel ein zweites Mal. Die Plugins "OG", Jetpack und "Schema & Structured Data for WP" bekommen dafuer jetzt die Meta-Beschreibung des Themes, in der Mediathek also den Kurztext des Eintrags. Ein eigener Textauszug und ein guter Anfang des Textes bleiben, wie sie sind (functions/theme/share_description.php)
+2. Tests: wann die Beschreibung ersetzt wird (tests/share-description.test.php)
+
 #### Version 3.76.1:
 
 1. Mediathek: Videos bei Facebook laufen im Abendprogramm und auf der Plakatwand; vor der Zustimmung steht dort "Facebook" statt der Domain. Sie starten mit einem Druck auf den Player, von selbst liefe er nur ohne Ton. Braucht DJS-Wallstreet-Pro Extensions 1.31.0 und Post-Types 1.35.0
