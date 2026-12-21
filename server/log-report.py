@@ -110,6 +110,19 @@ def networks(cache):
     return found
 
 
+def missing(cache):
+    """Betreiber aus known-crawlers.json, deren Adressen noch nicht geladen sind - nach einer Aktualisierung
+    des Themes liest fail2ban bis zum naechsten install.sh die alte Liste"""
+    try:
+        with open(os.path.join(HERE, "known-crawlers.json"), encoding="utf-8") as file:
+            names = [crawler["name"] for crawler in json.load(file)["crawlers"]]
+        with open(cache, encoding="utf-8") as file:
+            loaded = json.load(file)
+    except (OSError, ValueError, KeyError):
+        loaded, names = {}, ["allen Suchmaschinen"]
+    return [name for name in names if name not in loaded]
+
+
 def area(address):
     """Das Netz statt der Adresse: IPv4 /16, IPv6 /32"""
     ip = ipaddress.ip_address(address)
@@ -184,6 +197,9 @@ def main():
         else:
             kinds[address] = "human" if extras[address] else "hidden"
 
+    absent = missing(options.cache)
+    if absent:
+        print("Achtung: Es fehlen die Adressen von %s. Bitte erst: sudo sh install.sh\n" % ", ".join(absent))
     print("%d Protokolle, %g Stunden: %d Seiten von %d Adressen" % (len(names), options.hours, sum(pages.values()), len(pages)))
     print("\n  Adressen   Seiten  je Adresse  hoechstens")
     for kind, title in KINDS.items():

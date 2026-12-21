@@ -72,6 +72,8 @@ def update(source, cache):
             request = urllib.request.Request(crawler["url"], headers={"User-Agent": "djs-known-crawler", "Accept": "application/json"})
             with urllib.request.urlopen(request, timeout=20) as answer:
                 new[name] = ranges(json.loads(answer.read(LIMIT)))
+            # Was der Betreiber nutzt, aber nicht in seine Liste schreibt (known-crawlers.json, "ranges")
+            new[name] = sorted({*new[name], *(ranges(crawler["ranges"]) if crawler.get("ranges") else [])})
         except Exception as error:  # Netz, Format, zu grosser Bereich: der alte Stand bleibt
             failed += 1
             if name in old:

@@ -181,6 +181,9 @@ test("Auswertung: Besucher, Suchmaschinen, Programme", { skip: ohne }, (t) => {
     assert.match(text, /^ +2 {2}203\.0\.0\.0\/16$/m);
     assert.doesNotMatch(text, /203\.0\.113|198\.51\.100/, "keine einzelnen Adressen");
     assert.match(bericht("--hours", "24").stdout, /7 Seiten von 5 Adressen/);
+    assert.doesNotMatch(text, /Achtung/);
+    writeFileSync(join(s.root, "server/known-crawlers.json"), JSON.stringify({ crawlers: [{ name: "Suchbot" }, { name: "Neu" }] }));
+    assert.match(bericht().stdout, /^Achtung: Es fehlen die Adressen von Neu\. Bitte erst: sudo sh install\.sh$/m);
     assert.equal(bericht("/gibt/es/nicht.log").status, 1);
 
     // 100 Seiten in 50 Sekunden faellt auf, 100 in 100 Sekunden nicht; Ausnahmen und Suchmaschinen nie
@@ -191,6 +194,7 @@ test("Auswertung: Besucher, Suchmaschinen, Programme", { skip: ohne }, (t) => {
         ...schreibe("203.0.113.1", "Mozilla/5.0 (compatible; Gier-Bot/2.0; +https://a.example)", 2),
         ...schreibe("203.0.114.1", "Ruhig/1.0", 1), ...schreibe("192.0.2.4", "Suchbot/1.0", 2), ...schreibe("198.51.100.77", "curl/8", 2),
     ].join(""));
+    writeFileSync(join(s.root, "server/known-crawlers.json"), JSON.stringify({ crawlers: [{ name: "Suchbot", url: liste([{ ipv4Prefix: "192.0.2.0/24" }]) }] }));
     s.start("--allow", "198.51.100.77");
     const gebremst = bericht(viele).stdout.split("== Wen die Bremse")[1];
     assert.match(gebremst, /^ +100 +100 +100 {2}203\.0\.0\.0\/16, Gier-Bot\/2\.0$/m);
@@ -231,10 +235,13 @@ test("bekannte Crawler: nach Adresse, kaputte Listen aendern nichts", { skip: oh
     for (const adresse of ["198.51.100.1", "2001:db8:1::1", "quatsch", ""]) {
         assert.equal(s.crawler("check", adresse).status, 1, adresse);
     }
-    // Jetpack veroeffentlicht eine einfache Liste
-    writeFileSync(join(s.root, "server/known-crawlers.json"), JSON.stringify({ crawlers: [{ name: "Jetpack", url: 'data:application/json,["198.51.100.0/24","192.0.2.0/24"]' }] }));
+    // Jetpack veroeffentlicht eine einfache Liste, ein Bereich fehlt darin
+    writeFileSync(join(s.root, "server/known-crawlers.json"), JSON.stringify({ crawlers: [{ name: "Jetpack", url: 'data:application/json,["198.51.100.0/24","192.0.2.0/24"]', ranges: ["2001:db8:c000::/40"] }] }));
     assert.equal(s.crawler("update").status, 0);
-    assert.equal(s.crawler("check", "198.51.100.1").stdout.trim(), "Jetpack");
+    for (const adresse of ["198.51.100.1", "2001:db8:c0ff::1"]) {
+        assert.equal(s.crawler("check", adresse).stdout.trim(), "Jetpack");
+    }
+    assert.equal(s.crawler("check", "2001:db8:d000::1").status, 1);
     writeFileSync(join(s.root, "server/known-crawlers.json"), JSON.stringify({ crawlers: [{ name: "Suchbot", url: liste([{ ipv4Prefix: "192.0.2.0/24" }]) }] }));
     s.crawler("update");
     for (const url of [liste([{ ipv4Prefix: "0.0.0.0/0" }]), "data:application/json,[\"0.0.0.0/0\"]", liste([]), "data:text/plain,kein-json"]) {
