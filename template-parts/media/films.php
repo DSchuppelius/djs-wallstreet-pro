@@ -28,23 +28,8 @@ $wall = djs_media_wall(djs_media_kind_entries("films", (string) ($args["topic"] 
                     <span class="media-wall__dots" aria-hidden="true"><?php echo str_repeat("<i></i>", min(24, count($group["entries"]))); ?></span>
                 </div>
                 <?php foreach ($group["entries"] as $entry) {
-                    $title = (string) $entry["title"];
-                    $year  = djs_media_year($entry);
-                    /* translators: %s: year in which a film was recommended */
-                    $tip   = $year !== "" ? sprintf(__("Tip %s", "djs-wallstreet-pro"), $year) : "";
-                    $long  = mb_strlen($title) > 24; ?>
-                    <a class="media-poster media-ink-<?php echo (int) $group["ink"]; ?>" href="<?php echo esc_url((string) $entry["url"]); ?>" aria-describedby="<?php echo esc_attr($title_id); ?>"
-                        style="--fit:<?php echo esc_attr(djs_media_poster_fit($title)); ?><?php echo $long ? ";--max:1.375rem" : ""; ?>"
-                        data-media-film="<?php echo esc_attr(djs_media_key($entry)); ?>"
-                        data-group="<?php echo esc_attr($group["name"]); ?>"
-                        data-meta="<?php echo esc_attr(implode(" · ", array_filter([djs_media_source($entry), djs_media_length($entry), $tip]))); ?>"
-                        data-text="<?php echo esc_attr((string) $entry["text"]); ?>"
-                        data-play="<?php echo esc_url((string) ($entry["play"] ?? "")); ?>">
-                        <span class="media-poster__mark" aria-hidden="true"><?php echo esc_html($group["name"]); ?></span>
-                        <span class="media-poster__title<?php echo preg_match('~\p{Ll}~u', $title) ? "" : " is-caps"; ?>"><?php echo esc_html($title); ?></span>
-                        <span class="media-poster__foot"><span><?php echo esc_html($tip); ?></span><?php if (!empty($entry["play"])) { ?><span class="material-icons" aria-hidden="true">play_circle</span><?php } ?></span>
-                    </a>
-                <?php }
+                    get_template_part("template-parts/media/poster", null, ["entry" => $entry, "name" => $group["name"], "ink" => $group["ink"], "title_id" => $title_id]);
+                }
             } ?>
         </div>
     </div>

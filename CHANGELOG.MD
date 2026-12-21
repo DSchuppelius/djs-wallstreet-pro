@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.71.0:
+
+1. Mediathek, "Passt dazu" auf den Seiten einzelner Eintraege: Statt fuer alles derselben leeren Farbkarten steht dort jetzt der Gegenstand der Art. Musik zeigt Huellen, aus denen die Platte schaut (beim Zeigen kommt sie ein Stueck heraus), Filmtipps die Plakate der Wand in der Farbe ihrer Gruppe, eigene Videos ein Stueck Filmstreifen mit Standbildern, Sendungen die Huellen des Regals mit Laufzeit und Sender. Geraeusche behalten ihre Tasten
+2. Die Reihen sind bei jeder Breite voll: sechs, vier, drei, zwei oder ein Eintrag, je nachdem, wie viele es gibt, nie eine Luecke am Ende. Fehlt es im selben Thema, fuellen andere Eintraege derselben Art auf
+3. Der Knopf darunter traegt das Symbol der Art und nennt das Thema in Anfuehrungszeichen ("Alles zu „Mit dem Rad“"). Unter eigenen Videos und Geraeuschen fuehrt er auf die Seite ihrer Art; bei Videos landete er bisher bei den Sendungen desselben Themas
+4. Behoben, Eigene Videos in WebKit (Safari): Ueber jedem Bild des Filmstreifens stand eine leere Flaeche von 108 bis 167 px, weil die eigene Hoehe des Videos bei der Zeile mitzaehlte
+5. Safari trennt kurze Woerter nicht mehr ("Beu-te"): Vor und nach dem Trennstrich stehen auch dort mindestens vier Zeichen
+6. Tests: Auswahl und volle Reihen von "Passt dazu", Spalten je Anzahl, Standbild ausserhalb der Zeilenhoehe, Trenngrenze fuer Safari (tests/media.test.php)
+
 #### Version 3.70.2:
 
 1. Mediathek, Seite einer Playlist: Der Player von Spotify ist deutlich hoeher, drei Viertel des Bildschirms, hoechstens 704 px. Bisher waren es 312 px bei 1440 px Breite und 141 px auf dem Handy, dort blieb von der Titelliste nichts uebrig

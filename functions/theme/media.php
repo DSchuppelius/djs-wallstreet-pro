@@ -36,6 +36,8 @@ const DJS_MEDIA_INKS = 9;
 const DJS_MEDIA_DARK_INKS = 7;
 /** Spalten der Plakatwand je Breite (media.css): Fuer jede rechnet djs_media_wall() die Breite der Trennkarten. */
 const DJS_MEDIA_WALL_COLUMNS = [8, 6, 4, 3, 2];
+/** So viele Eintraege stehen unter "Passt dazu", je nachdem, wie viele es gibt (media.css: .media-mates[data-count]). */
+const DJS_MEDIA_MATES = [6, 4, 3, 2, 1];
 /** Ab so vielen Zeichen wird ein Wort auf einem Plakat getrennt; kuerzere passen in eine Zeile (media.css: hyphenate-limit-chars). */
 const DJS_MEDIA_POSTER_SPLIT = 12;
 /** Ab so vielen Sekunden ist eine Aufnahme lang: doppelt breite Taste. */
@@ -524,12 +526,12 @@ function djs_media_wall_spans(array $sizes, int $cols): ?array {
 }
 
 /**
- * Die Gruppen der Wand: ["slug", "name", "entries", "ink", "spans" => [Spalten => Breite der Karte]]. Stehen alle
- * Tipps unter einem Thema, trennen seine Unterthemen; die groessten Gruppen zuerst, "Sonstige" zuletzt.
+ * Die Gruppen der Filmtipps: ["slug", "name", "entries", "ink"]. Stehen alle Tipps unter einem Thema, trennen seine
+ * Unterthemen; die groessten Gruppen zuerst, "Sonstige" zuletzt.
  *
  * @param array<int, array<string, mixed>> $entries
  */
-function djs_media_wall(array $entries): array {
+function djs_media_film_groups(array $entries): array {
     $tops   = array_unique(array_map(static fn(array $entry): string => (string) ($entry["area"]["slug"] ?? ""), $entries));
     $by_sub = count($tops) === 1;
     $groups = [];
@@ -541,13 +543,35 @@ function djs_media_wall(array $entries): array {
     }
     $groups = array_values($groups);
     usort($groups, static fn(array $a, array $b): int => [$a["slug"] === DJS_MEDIA_NO_TOPIC, -count($a["entries"])] <=> [$b["slug"] === DJS_MEDIA_NO_TOPIC, -count($b["entries"])]);
-    $sizes = array_map(static fn(array $group): int => count($group["entries"]), $groups);
-    $spans = [];
+    foreach ($groups as $n => $group) {
+        $groups[$n]["ink"] = $n % DJS_MEDIA_DARK_INKS;
+    }
+    return $groups;
+}
+
+/** Die Gruppe eines Filmtipps (Name und Farbe wie an der Wand). */
+function djs_media_film_group(array $groups, array $entry): array {
+    foreach ($groups as $group) {
+        if (in_array(djs_media_key($entry), array_map("djs_media_key", $group["entries"]), true)) {
+            return $group;
+        }
+    }
+    return ["name" => djs_media_topic_name($entry), "ink" => 0];
+}
+
+/**
+ * Die Gruppen der Wand mit der Breite ihrer Karte: djs_media_film_groups() + "spans" => [Spalten => Breite].
+ *
+ * @param array<int, array<string, mixed>> $entries
+ */
+function djs_media_wall(array $entries): array {
+    $groups = djs_media_film_groups($entries);
+    $sizes  = array_map(static fn(array $group): int => count($group["entries"]), $groups);
+    $spans  = [];
     foreach (DJS_MEDIA_WALL_COLUMNS as $cols) {
         $spans[$cols] = djs_media_wall_spans($sizes, $cols) ?? array_fill(0, count($groups), 1);
     }
     foreach ($groups as $n => $group) {
-        $groups[$n]["ink"]   = $n % DJS_MEDIA_DARK_INKS;
         $groups[$n]["spans"] = array_combine(DJS_MEDIA_WALL_COLUMNS, array_column($spans, $n));
     }
     return $groups;
@@ -568,6 +592,46 @@ function djs_media_poster_fit(string $title): string {
 function djs_media_year(array $entry): string {
     $time = (int) ($entry["date"] ?? 0);
     return $time > 0 ? (string) wp_date("Y", $time) : "";
+}
+
+/* -------------------------------------------------------------------------
+ *  Passt dazu
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Was unter einem Eintrag steht: gleiches Thema und aehnlicher Titel zuerst (djs_media_related). Reicht das Thema
+ * nicht, fuellen die neuesten derselben Art auf. Die Anzahl ergibt in jeder Breite volle Reihen (DJS_MEDIA_MATES);
+ * Geraeusche fuellen ihre Reihen selbst und bleiben beim Thema.
+ */
+function djs_media_mates(int $post_id, string $kind): array {
+    $max   = max(DJS_MEDIA_MATES);
+    $mates = djs_media_related($post_id, $max);
+    if ($kind === "sounds") {
+        return $mates;
+    }
+    return djs_media_full_rows(djs_media_fill_up($mates, djs_media_kind_entries($kind), $post_id), $kind === "own" ? 4 : $max);
+}
+
+/** Haengt an, was in $more noch fehlt, ohne den Eintrag selbst. */
+function djs_media_fill_up(array $mates, array $more, int $post_id): array {
+    $seen = array_map("djs_media_key", $mates);
+    $seen[] = djs_media_key(["blog_id" => get_current_blog_id(), "id" => $post_id]);
+    foreach ($more as $entry) {
+        if (!in_array(djs_media_key($entry), $seen, true)) {
+            $mates[] = $entry;
+        }
+    }
+    return $mates;
+}
+
+/** So viele davon, wie volle Reihen ergeben, hoechstens $max. */
+function djs_media_full_rows(array $entries, int $max): array {
+    foreach (DJS_MEDIA_MATES as $count) {
+        if ($count <= $max && $count <= count($entries)) {
+            return array_slice($entries, 0, $count);
+        }
+    }
+    return [];
 }
 
 /* -------------------------------------------------------------------------
@@ -707,6 +771,27 @@ function djs_media_record(array $entry, array $crate, int $n): array {
         "light" => 18 + ($n * 5) % 12,
         "lift"  => ($n * 9) % 14,
     ];
+}
+
+/**
+ * Die Platten der Regale, wie sie in ihren Kisten stehen: Schluessel => djs_media_record() mit "hue", dem Farbton der
+ * Kiste. $keys: nur diese Eintraege.
+ *
+ * @param array<int, string>|null $keys
+ */
+function djs_media_records(array $shelves, ?array $keys = null): array {
+    $records = [];
+    foreach ($shelves as $shelf) {
+        foreach ($shelf["crates"] as $crate) {
+            foreach ($crate["entries"] as $n => $entry) {
+                $key = djs_media_key($entry);
+                if ($keys === null || in_array($key, $keys, true)) {
+                    $records[$key] = djs_media_record($entry, $crate, $n + 1) + ["hue" => $crate["hue"]];
+                }
+            }
+        }
+    }
+    return $records;
 }
 
 /** Von einer anderen Seite des Netzwerks? Dann ihre Domain, sonst leer. */

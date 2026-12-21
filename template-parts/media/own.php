@@ -31,13 +31,9 @@ $places = array_unique(array_filter(array_map(static fn(array $entry): string =>
             </div>
         <?php } ?>
         <ul class="media-strip" aria-label="<?php esc_attr_e("All own videos", "djs-wallstreet-pro"); ?>">
-            <?php foreach ($videos as $n => $entry) {
-                $file = (string) ($entry["file"] ?? ""); ?>
-                <li data-place="<?php echo esc_attr((string) ($entry["place"] ?? "")); ?>"><a class="media-frame<?php echo $file === "" ? " media-frame--channel" : ""; ?>" href="<?php echo esc_url((string) $entry["url"]); ?>" data-media-frame="<?php echo esc_attr(djs_media_key($entry)); ?>"<?php echo $n === 0 ? ' aria-current="true"' : ""; ?>>
-                    <span class="media-frame__pic"><?php if ($file !== "") { ?><video muted playsinline preload="metadata" src="<?php echo esc_url($file . "#t=0.5"); ?>" tabindex="-1" aria-hidden="true"></video><?php } else { ?><span class="material-icons" aria-hidden="true">smart_display</span><?php } ?></span>
-                    <span class="media-frame__title"><?php echo esc_html((string) $entry["title"]); ?></span>
-                    <span class="media-frame__length"><?php echo esc_html($file !== "" ? djs_media_length($entry) : (string) $entry["sender"]); ?></span>
-                </a></li>
+            <?php foreach ($videos as $n => $entry) { ?>
+                <li data-place="<?php echo esc_attr((string) ($entry["place"] ?? "")); ?>"><?php
+                    get_template_part("template-parts/media/frame", null, ["entry" => $entry, "strip" => true, "current" => $n === 0]); ?></li>
             <?php } ?>
         </ul>
     </div>

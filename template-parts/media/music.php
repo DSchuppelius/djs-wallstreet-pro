@@ -20,15 +20,8 @@ if (!$shelves) {
     return;
 }
 // Die neueste Platte liegt zuerst auf
-$records = [];
-foreach ($shelves as $shelf) {
-    foreach ($shelf["crates"] as $crate) {
-        foreach ($crate["entries"] as $n => $entry) {
-            $records[djs_media_key($entry)] = djs_media_record($entry, $crate, $n + 1) + ["hue" => $crate["hue"]];
-        }
-    }
-}
-$deck = $records[djs_media_key($entries[0])]; ?>
+$records = djs_media_records($shelves);
+$deck    = $records[djs_media_key($entries[0])]; ?>
 <article class="entry entry--page surface-card">
     <div class="entry__body media-music" data-media-music>
         <div class="media-deck" data-media-deck>
