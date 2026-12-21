@@ -378,6 +378,18 @@ $all = [$entry(1), $film(2, "Krimi"), $record(3, "Mit dem Rad", "Touren", "Vol. 
 check("Arten: Sendungen ohne die anderen Arten", array_column(djs_media_shows(), "id"), [1]);
 check("Arten: Vorschlag mit Art und deren Symbol", array_intersect_key(djs_media_suggestion($film(2, "Krimi")), ["x" => 1, "i" => 1]), ["i" => "local_movies", "x" => "films"]);
 
+/* ---------- Passt dazu ---------- */
+
+$ids = static fn(array $entries): array => array_column($entries, "id");
+check("Passt dazu: das Thema zuerst, dann die uebrigen der Art, nie doppelt und nie der Eintrag selbst", $ids(djs_media_fill_up([$film(2, ""), $film(3, "")], [$film(1, ""), $film(2, ""), $film(4, ""), $film(5, "")], 1)), [2, 3, 4, 5]);
+check("Passt dazu: nur Anzahlen, die volle Reihen ergeben", array_map(static fn(int $n): int => count(djs_media_full_rows(array_fill(0, $n, []), 6)), range(0, 8)), [0, 1, 2, 3, 4, 4, 6, 6, 6]);
+check("Passt dazu: Filmbilder hoechstens vier", count(djs_media_full_rows(array_fill(0, 9, []), 4)), 4);
+$groups = djs_media_film_groups([$film(1, "Krimi"), $film(2, "Doku"), $film(3, "Doku")]);
+check("Passt dazu: ein Plakat traegt Gruppe und Farbe der Wand", [djs_media_film_group($groups, $film(1, "Krimi"))["name"], djs_media_film_group($groups, $film(1, "Krimi"))["ink"], djs_media_film_group($groups, $film(9, "Krimi"))["ink"]], ["Krimi", 1, 0]);
+$touren_key = djs_media_key($touren["entries"][1]);
+$disc = djs_media_records($shelves, [$touren_key]);
+check("Passt dazu: eine Platte sieht aus wie in ihrer Kiste", [array_keys($disc), $disc[$touren_key]["big"], $disc[$touren_key]["hue"], count(djs_media_records($shelves))], [[$touren_key], "2", $touren["hue"], 5]);
+
 // Spalten der Wand: je Zahl eine Regel im Stylesheet
 $css = (string) file_get_contents(dirname(__DIR__) . "/src/css/media.css");
 check("Wand: je Spaltenzahl Raster und Kartenbreite im Stylesheet", array_values(array_filter(DJS_MEDIA_WALL_COLUMNS, static fn(int $cols): bool => !str_contains($css, "--cols: $cols;") || !str_contains($css, "span var(--s$cols, 1)"))), []);
@@ -388,6 +400,21 @@ check("Plakat: getrennt wird erst ab DJS_MEDIA_POSTER_SPLIT Zeichen, wie in der 
 
 // Farben: so viele im Stylesheet, wie das Theme vergibt
 check("Farben: je Nummer eine Klasse im Stylesheet", array_values(array_filter(range(0, DJS_MEDIA_INKS - 1), static fn(int $n): bool => !preg_match("~\.media-ink-$n\b~", $css))), []);
+
+// Passt dazu: Telefon zwei, Tablet drei (bei vier Eintraegen vier), breit sechs Spalten - jede Anzahl fuellt ihre Reihen
+$block = (string) strstr((string) strstr($css, ".media-mates {"), "/* Sendung:", true);
+check("Passt dazu: Spalten je Anzahl im Stylesheet", [preg_match_all('~--cols: (\d);~', $block, $m), $m[1], array_filter(DJS_MEDIA_MATES, static fn(int $n): bool => $n > 3 && !str_contains($block, 'data-count="' . $n . '"'))], [4, ["2", "3", "4", "6"], []]);
+
+// Standbilder: Das Video liegt ueber seinem Feld. Im Raster zaehlt WebKit sonst seine eigene Hoehe zur Zeile (leere Flaeche)
+$pic = preg_match('~\n    \.media-frame__pic \{([^}]*)\}~', $css, $m) ? $m[1] : "";
+$video = preg_match('~\n    \.media-frame__pic > video \{([^}]*)\}~', $css, $m) ? $m[1] : "";
+check("Filmstreifen: das Standbild zaehlt nicht zur Hoehe der Zeile", [str_contains($pic, "position: relative;"), str_contains($pic, "aspect-ratio: 16 / 9;"), str_contains($video, "position: absolute;"), str_contains($video, "inset: 0;")], [true, true, true, true]);
+
+// Trennung: WebKit kennt hyphenate-limit-chars nicht, nur die beiden Seiten einzeln
+check("Trennung: jede Grenze gilt auch in WebKit", [
+    preg_match_all('~hyphenate-limit-chars: \d+ (\d) \1;~', $css) > 0,
+    preg_match_all('~hyphenate-limit-chars: ~', $css) - preg_match_all('~hyphenate-limit-chars: \d+ (\d) (\d);\s+-webkit-hyphenate-limit-before: \1;\s+-webkit-hyphenate-limit-after: \2;~', $css),
+], [true, 0]);
 
 // Kisten: Jede Platte bleibt zu sehen. Die Kiste waechst mit ihrer Zahl (--n aus der Vorlage), was nicht in eine Reihe
 // passt, steht in der naechsten; seitlich scrollt nichts (die Leiste laege unter der Front, das Mausrad bewegt sie nicht)

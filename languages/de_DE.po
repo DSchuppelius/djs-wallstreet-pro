@@ -4315,7 +4315,7 @@ msgstr "Passt dazu"
 #: template-parts/media/single.php:97
 #, php-format
 msgid "All on %s"
-msgstr "Alles zu %s"
+msgstr "Alles zu „%s“"
 
 #: template-parts/media/sounds.php:18
 msgid "Stop all"

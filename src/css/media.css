@@ -924,8 +924,7 @@
         line-height: 1.3;
     }
 
-    .media-pads,
-    .media-fronts {
+    .media-pads {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
         gap: 0.75rem;
@@ -1038,6 +1037,8 @@
         /* getrennt wird nur ein langes Wort, nicht jedes, das die Zeile fuellen koennte ("AL-WAYS") */
         hyphens: auto;
         hyphenate-limit-chars: 10 4 4;
+        -webkit-hyphenate-limit-before: 4;
+        -webkit-hyphenate-limit-after: 4;
         overflow-wrap: anywhere;
     }
 
@@ -1333,6 +1334,8 @@
         line-height: 1.12;
         hyphens: auto;
         hyphenate-limit-chars: 10 4 4;
+        -webkit-hyphenate-limit-before: 4;
+        -webkit-hyphenate-limit-after: 4;
         overflow-wrap: break-word;
     }
 
@@ -1398,6 +1401,8 @@
            DJS_MEDIA_POSTER_SPLIT): Getrennt werden nur laengere, nicht "Ben-jamin" oder "AF-TER" */
         hyphens: auto;
         hyphenate-limit-chars: 12 4 4;
+        -webkit-hyphenate-limit-before: 4;
+        -webkit-hyphenate-limit-after: 4;
         overflow-wrap: normal;
     }
 
@@ -1515,7 +1520,8 @@
 
     /* Ein Stueck Film: Lochreihen oben und unten */
     .media-stage__screen,
-    .media-strip {
+    .media-strip,
+    .media-mates.media-mates--own {
         --media-holes: repeating-linear-gradient(90deg, rgb(230 231 234 / 0.55) 0 10px, transparent 10px 22px);
         padding: 1.125rem 0.625rem;
         border-radius: 0.625rem;
@@ -1596,6 +1602,7 @@
     .media-frame {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
+        align-content: start;
         align-items: baseline;
         gap: 0.375rem 0.625rem;
         height: 100%;
@@ -1630,10 +1637,13 @@
         outline-offset: -1px;
     }
 
+    /* Das Video liegt ueber dem Feld: seine eigene Hoehe zaehlt sonst in WebKit bei der Zeile mit */
     .media-frame__pic {
+        position: relative;
         grid-column: 1 / -1;
         display: grid;
         place-items: center;
+        align-self: start;
         aspect-ratio: 16 / 9;
         overflow: hidden;
         border-radius: 0.25rem;
@@ -1641,6 +1651,8 @@
     }
 
     .media-frame__pic > video {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -1655,6 +1667,10 @@
     .media-frame__title {
         font-size: 0.9375rem;
         font-weight: 600;
+        hyphens: auto;
+        hyphenate-limit-chars: 10 4 4;
+        -webkit-hyphenate-limit-before: 4;
+        -webkit-hyphenate-limit-after: 4;
     }
 
     .media-frame__length {
@@ -2043,11 +2059,54 @@
         justify-items: start;
     }
 
-    .media-fronts > li {
+    /* ---------------------------------------------------------------- */
+    /*  Passt dazu (related.php)                                        */
+    /* ---------------------------------------------------------------- */
+    /* Jede Art zeigt ihre eigenen Gegenstaende. Die Anzahl (data-count: DJS_MEDIA_MATES) ergibt mit der Zahl der
+       Spalten immer volle Reihen; ein dritter Eintrag faellt am Telefon weg, statt allein zu stehen. */
+    .media-related {
+        container: media-related / inline-size;
+    }
+
+    .media-mates {
+        --cols: 2;
+        display: grid;
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        gap: 0.875rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .media-mates > li {
+        min-width: 0;
         margin: 0;
     }
 
-    .media-fronts > li > a {
+    @container media-related (width < 34rem) {
+        .media-mates[data-count="3"] > li:last-child {
+            display: none;
+        }
+    }
+
+    @container media-related (width >= 34rem) {
+        .media-mates {
+            --cols: 3;
+        }
+
+        .media-mates[data-count="4"] {
+            --cols: 4;
+        }
+    }
+
+    @container media-related (width >= 56rem) {
+        .media-mates[data-count="6"] {
+            --cols: 6;
+        }
+    }
+
+    /* Sendung: die Huelle hochkant wie im Regal */
+    .media-mate {
         display: block;
         height: 100%;
         border-radius: 4px 8px 8px 4px;
@@ -2055,33 +2114,118 @@
         transition: transform 0.3s ease;
     }
 
-    .media-fronts > li > a:hover {
+    .media-mate:hover {
         transform: translateY(-4px);
     }
 
-    .media-fronts > li > a:focus-visible {
-        outline: 3px solid var(--color-primary);
+    .media-mate:focus-visible,
+    .media-disc:focus-visible {
+        outline: 2px solid var(--color-primary);
         outline-offset: 2px;
     }
 
-    .media-fronts .media-front {
+    .media-mate > .media-front {
         height: 100%;
-        min-height: 12rem;
-        padding: 0.875rem 0.8rem 0.6rem;
+        min-height: 14rem;
+        padding: 0.875rem 0.8rem 0.6rem 1rem;
     }
 
-    .media-fronts .media-dial > i {
+    .media-mate .media-dial > i {
         width: 2.125rem;
         height: 2.125rem;
     }
 
-    .media-fronts .media-front__title {
+    .media-mate .media-front__title {
         font-size: 1.0625rem;
+        hyphens: auto;
+        hyphenate-limit-chars: 10 4 4;
+        -webkit-hyphenate-limit-before: 4;
+        -webkit-hyphenate-limit-after: 4;
         -webkit-line-clamp: 6;
     }
 
-    .media-fronts .media-front__foot > strong {
+    .media-mate .media-front__foot > strong {
         font-size: 1.5rem;
+    }
+
+    /* Musik: die Huelle, aus der die Platte schaut; beim Zeigen kommt sie ein Stueck weiter heraus */
+    .media-disc {
+        position: relative;
+        display: block;
+        padding-inline-end: 0.75rem;
+        border-radius: 0.375rem;
+        text-decoration: none;
+    }
+
+    .media-disc::before {
+        content: "";
+        position: absolute;
+        inset-block: 4%;
+        inset-inline-end: 0;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle, #0c0c0e 0 3%, hsl(var(--hue, 210) 55% 45%) 3.5% 16%, transparent 16.5%), repeating-radial-gradient(circle, #17171a 0 2px, #2b2b31 2px 4px);
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 6px 14px -6px #000;
+        transition: transform 0.3s ease;
+    }
+
+    .media-disc:hover::before {
+        transform: translateX(0.5rem);
+    }
+
+    .media-disc > .media-sleeve {
+        container-type: inline-size;
+        max-width: none;
+        padding: 0.875rem;
+        box-shadow: 0 14px 22px -14px #000, inset 0 0 0 1px rgb(255 255 255 / 0.12);
+        line-height: 1.3;
+    }
+
+    .media-disc .media-sleeve__series {
+        font-size: 0.6875rem;
+        letter-spacing: 0.06em;
+        hyphens: auto;
+        hyphenate-limit-chars: 10 4 4;
+        -webkit-hyphenate-limit-before: 4;
+        -webkit-hyphenate-limit-after: 4;
+    }
+
+    .media-disc .media-sleeve__big {
+        font-size: clamp(2.25rem, 36cqi, 4rem);
+    }
+
+    .media-disc .media-sleeve__name {
+        display: -webkit-box;
+        overflow: hidden;
+        font-size: 1rem;
+        line-height: 1.15;
+        hyphens: auto;
+        hyphenate-limit-chars: 10 4 4;
+        -webkit-hyphenate-limit-before: 4;
+        -webkit-hyphenate-limit-after: 4;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+    }
+
+    /* Der Knopf darunter traegt das Symbol der Art (wie die Leiste der Arten) */
+    .btn.btn-primary.media-all {
+        --btn-glyph: "live_tv";
+    }
+
+    .btn.btn-primary.media-all--films {
+        --btn-glyph: "local_movies";
+    }
+
+    .btn.btn-primary.media-all--own {
+        --btn-glyph: "videocam";
+    }
+
+    .btn.btn-primary.media-all--music {
+        --btn-glyph: "album";
+    }
+
+    .btn.btn-primary.media-all--sounds {
+        --btn-glyph: "graphic_eq";
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2093,12 +2237,14 @@
         .media-gap,
         .media-bin > i,
         .media-pad__play,
-        .media-fronts > li > a {
+        .media-mate,
+        .media-disc::before {
             transition: none;
         }
 
         .media-spine:is(:hover, [aria-expanded="true"]),
-        .media-fronts > li > a:hover {
+        .media-mate:hover,
+        .media-disc:hover::before {
             transform: none;
         }
     }
@@ -2272,7 +2418,6 @@
     text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
 }
 
-.a_underlined a:is(.media-spine, .media-gap, .media-pad__page, .media-kind, .media-poster, .media-frame, .media-record),
-.a_underlined .media-fronts a {
+.a_underlined a:is(.media-spine, .media-gap, .media-pad__page, .media-kind, .media-poster, .media-frame, .media-record, .media-mate, .media-disc) {
     text-decoration-line: none;
 }

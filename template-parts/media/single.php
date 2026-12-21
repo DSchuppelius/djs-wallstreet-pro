@@ -27,7 +27,6 @@ while (have_posts()) {
     $sound   = ($media["kind"] ?? "") === "sound";
     $gone    = ($media["state"] ?? "") === "gone";
     $path    = djs_tools_area_path($post_id, MEDIA_TAXONOMY);
-    $related = djs_media_related($post_id, $sound ? 6 : 4);
     $key     = djs_media_key(["blog_id" => get_current_blog_id(), "id" => $post_id]);
     // Ohne eigenen Text der Kurztext des Anbieters, mit seinem Namen
     $text    = $media && djs_tool_summary($post, 260) === "" ? djs_media_summary($post) : "";
@@ -80,26 +79,7 @@ while (have_posts()) {
         </div>
     </div>
 
-    <?php if ($related) { ?>
-        <section class="tool-related surface-card" aria-labelledby="media-related-title"<?php echo $sound ? " data-media-sounds" : ""; ?>>
-            <h2 class="tool-related__title" id="media-related-title"><?php echo esc_html($gone ? __("Watch instead", "djs-wallstreet-pro") : __("Goes well with this", "djs-wallstreet-pro")); ?></h2>
-            <ul class="<?php echo $sound ? "media-pads" : "media-fronts"; ?>">
-                <?php foreach ($related as $entry) {
-                    if ($sound) {
-                        get_template_part("template-parts/media/pad", null, ["entry" => $entry]);
-                    } else { ?>
-                        <li><a href="<?php echo esc_url((string) $entry["url"]); ?>"><?php echo djs_media_front($entry); // maskiert ?></a></li>
-                    <?php }
-                } ?>
-            </ul>
-            <?php if ($path && !$sound) {
-                /* translators: %s: name of a topic, e.g. "History" */
-                the_show_all(djs_media_pages()->box((string) $path[0]["slug"])["url"], sprintf(__("All on %s", "djs-wallstreet-pro"), (string) $path[0]["name"]), false, "project");
-            } elseif ($sound) {
-                the_show_all(djs_media_sounds_url(), djs_media_sounds_page()["title"], false, "project");
-            } ?>
-        </section>
-    <?php }
+    <?php get_template_part("template-parts/media/related", null, ["post_id" => $post_id, "gone" => $gone, "path" => $path]);
 
     // Spenden-Abschnitt (Customizer: Globale Optionen > Unterstuetzung)
     echo djs_support_box("media");
