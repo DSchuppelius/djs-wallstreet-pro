@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.72.0
+- **Version:** 3.73.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -207,24 +207,33 @@ newer). The theme announces `add_theme_support("djs-media")` and renders overvie
   a click shows its cover below the board), "Tonight" (videos that fit into the time at hand, a different proposal
   every day) and "Catalog" (list with search, running time, topic, channel; the choice is part of the address).
   Recordings have a page of their own, several can play at once
+- **Kinds** (Post-Types 1.31.0 or newer), each with its own page and look: shows (the overview), film tips (wall of
+  posters), own videos (film strip), music (crates of records, one on the turntable), sounds (pads to tap)
+- **Collections:** every crate of playlists, group of film tips and topic of sounds has its own page (`?area=<slug>`),
+  linked from its name, the breadcrumbs and the entries in it. A collection of playlists shows every one with its sleeve;
+  the card in front is as wide as it takes to fill all rows (`djs_media_wall_spans()`, `template-parts/media/collection.php`)
+- **Quotes** from films and series have a board of their own on the page of the sounds: search, choice of film, random
+  quote, a display that shows what is playing, 24 at a time (12 on a phone). One plays at a time
+  (`template-parts/media/quotes.php`)
 - **Colour and dial:** the colour of a video stands for its channel or series (`djs_media_ink()`, filter
   `djs_media_inks`), the dial for its running time, once around is an hour. There are no preview images of the
   providers - they would come from their servers. The player of a video loads after consent, as everywhere
 - **Vanished videos** leave shelf, programme and catalog. The shelf keeps a gap with their number, the catalog lists them
   on request, their pages say so and suggest others
 - **Saved and watched** stay in the browser of the visitor (`localStorage`, `djs-media`), per domain and in every
-  language the same. The key disappears with the last mark
+  language the same. The key disappears with the last mark. Every kind can be saved; saved things carry a yellow ribbon,
+  "Saved" above an overview leaves only them (`?keep=1`, no gaps either), the bar of kinds shows how many there are
 - **Support section (donations)** below overview and entry, by default with music and own videos only: shows, films and
   quotes belong to others (option `support_on_media`: `none`, `own`, `all`). Every kind has its own sentence, music its
   own text field; the turntable links to the section (`functions/theme/support.php`, filter `djs_support_shown` with
   place and kind)
 - Entries also appear in the suggestions of the header search, in search results, `/llms.txt`, the main menu and with
   their own share image. Filters: `djs_media_default_view`, `djs_media_suggest_scope`
-- Without JavaScript the shelf links to the pages of the videos, the catalog filters by topic, and every recording has
+- Without JavaScript shelf, posters and records link to the pages of the entries, all quotes are listed, the catalog filters by topic, and every recording has
   its page with a player
 
-Tests: `tests/media.test.php` (views, facts, boards, columns), `tests/media-tools.test.mjs` (marks, programme, search,
-filters), `tests/support.test.php` (support section)
+Tests: `tests/media.test.php` (views, facts, boards, columns, collections), `tests/media-tools.test.mjs` (marks,
+programme, search, filters, quotes, full rows), `tests/support.test.php` (support section)
 
 ### Guides
 

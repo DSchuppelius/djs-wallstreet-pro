@@ -8,7 +8,8 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Leiste der Arten oben auf jeder Seite der Mediathek: Sendungen, Filmtipps, Eigene Videos, Musik, Geraeusche - jede
- * mit Symbol, Namen und was darin steht. Nur Arten mit Eintraegen; gibt es nur eine, fehlt die Leiste.
+ * mit Symbol, Namen und was darin steht, dazu am gelben Band, wie viel sich der Besucher davon gemerkt hat (media.js).
+ * Nur Arten mit Eintraegen; gibt es nur eine, fehlt die Leiste.
  * $args: kind (die aufgerufene Art), topic (Kurzname eines Themas, "" = keins).
  */
 defined("ABSPATH") || exit;
@@ -25,6 +26,9 @@ if (!$kinds) {
             <span class="material-icons" aria-hidden="true"><?php echo esc_html($item["icon"]); ?></span>
             <span class="media-kind__name"><?php echo esc_html($item["label"]); ?></span>
             <span class="media-kind__note"><?php echo esc_html($item["note"]); ?></span>
+            <span class="media-kind__kept" data-media-kept="<?php echo esc_attr($item["keys"]); ?>" data-text="<?php
+                /* translators: %s: number of entries a visitor has saved for later */
+                esc_attr_e("%s saved", "djs-wallstreet-pro"); ?>" hidden></span>
         </a>
     <?php } ?>
 </nav>

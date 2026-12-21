@@ -46,6 +46,6 @@ $facts    = array_filter([
             <?php foreach ($facts as $label => $value) { ?><div><dt><?php echo esc_html($label); ?></dt><dd><?php echo esc_html($value); ?></dd></div><?php } ?>
         </dl>
         <?php if ((string) $entry["text"] !== "") { ?><p><?php echo esc_html((string) $entry["text"]); ?></p><?php } ?>
-        <p class="media-stage__acts"><a class="media-link" href="<?php echo esc_url((string) $entry["url"]); ?>"><span class="material-icons" aria-hidden="true">arrow_forward</span><?php esc_html_e("To the page of the video", "djs-wallstreet-pro"); ?></a></p>
+        <p class="media-stage__acts"><?php get_template_part("template-parts/media/marks", null, ["key" => $key, "seen" => false]); ?><a class="media-link" href="<?php echo esc_url((string) $entry["url"]); ?>"><span class="material-icons" aria-hidden="true">arrow_forward</span><?php esc_html_e("To the page of the video", "djs-wallstreet-pro"); ?></a></p>
     </div>
 </section>

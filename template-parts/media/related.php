@@ -48,7 +48,9 @@ $posters = $kind === "films" ? djs_media_film_groups(djs_media_kind_entries("fil
         $page = $kind === "sounds" ? ["url" => djs_media_sounds_url(), "title" => djs_media_sounds_page()["title"]] : djs_media_kind_page($kind);
         the_show_all($page["url"], $page["title"], false, "media-all media-all--" . $kind);
     } else {
+        // Playlists und Filmtipps stehen in Sammlungen (Unterthemen), Sendungen auf dem Brett ihres Themas
+        $path = $kind === "shows" ? [$path[0]] : $path;
         /* translators: %s: name of a topic, e.g. "History" */
-        the_show_all(djs_media_pages()->box((string) $path[0]["slug"])["url"], sprintf(__("All on %s", "djs-wallstreet-pro"), (string) $path[0]["name"]), false, "media-all media-all--" . $kind);
+        the_show_all(djs_media_collection_of($path), sprintf(__("All on %s", "djs-wallstreet-pro"), (string) end($path)["name"]), false, "media-all media-all--" . $kind);
     } ?>
 </section>

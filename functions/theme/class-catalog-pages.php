@@ -48,7 +48,8 @@ final class DJS_Catalog_Pages {
      *   all          Funktion wie catalog, dazu Eintraege, die eine Seite haben, aber nicht in der Uebersicht stehen
      *   index        Funktion: das Verzeichnis (DJS_Network_Index) - sagt, ob es Eintraege gibt, ohne sie zu laden
      *   page         Funktion: die aufgerufene Seite unterhalb der Uebersicht ["title", "url", "intro"] oder null
-     *   station      Funktion(Beitrags-ID): Station vor dem Eintrag statt seines Bereichs ["label", "url"] oder null
+     *   stations     Funktion(Beitrags-ID): Stationen vor dem Eintrag statt seines Bereichs, je ["label", "url"]; leer = der Bereich
+     *   above        Funktion: Stationen zwischen der Uebersicht und der Seite eines Bereichs, je ["label", "url"]
      */
     public function __construct(private array $config) {
     }
@@ -332,10 +333,10 @@ final class DJS_Catalog_Pages {
             $post_id = get_queried_object_id();
             $box     = $this->box();
             $out     = [$trail[0], ["label" => esc_html($box["label"]), "url" => $box["url"]]];
-            $station = isset($this->config["station"]) ? $this->call("station", $post_id) : null;
-            $path    = $station ? [] : djs_tools_area_path($post_id, $this->taxonomy());
-            if ($station) {
-                $out[] = ["label" => esc_html($station["label"]), "url" => $station["url"]];
+            $between = $this->stations("stations", $post_id);
+            $path    = $between ? [] : djs_tools_area_path($post_id, $this->taxonomy());
+            if ($between) {
+                $out = array_merge($out, $between);
             } elseif ($path) {
                 $out[] = ["label" => esc_html((string) $path[0]["name"]), "url" => $this->box((string) $path[0]["slug"])["url"]];
             }
@@ -347,10 +348,18 @@ final class DJS_Catalog_Pages {
             $area  = $page ? ["name" => $page["title"]] : $this->area();
             $title = esc_html($this->title());
             return $area
-                ? [$trail[0], ["label" => $title, "url" => $this->call("archive")], ["label" => esc_html($area["name"])]]
+                ? [$trail[0], ["label" => $title, "url" => $this->call("archive")], ...($page ? [] : $this->stations("above")), ["label" => esc_html($area["name"])]]
                 : [$trail[0], ["label" => $title]];
         }
         return $trail;
+    }
+
+    /** Stationen aus einer Funktion der Einstellungen, maskiert; ohne sie keine. */
+    private function stations(string $name, ...$args): array {
+        return array_map(
+            static fn(array $station): array => ["label" => esc_html($station["label"]), "url" => $station["url"]],
+            isset($this->config[$name]) ? $this->call($name, ...$args) : []
+        );
     }
 
     /* ---------- Suche im Header ---------- */

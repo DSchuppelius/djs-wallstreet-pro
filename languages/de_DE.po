@@ -4574,3 +4574,89 @@ msgstr "Hast du hier etwas Gutes gefunden? Über ein kleines Dankeschön freue i
 #: template-parts/media/music.php:49
 msgid "Say thank you"
 msgstr "Danke sagen"
+
+#: template-parts/media/archive.php:34
+msgid "All collections"
+msgstr "Alle Sammlungen"
+
+#: template-parts/media/collections.php:21
+msgid "More collections"
+msgstr "Weitere Sammlungen"
+
+#: template-parts/media/kept.php:15
+msgid "Nothing saved here yet."
+msgstr "Hier ist noch nichts gemerkt."
+
+#: template-parts/media/kept.php:15
+msgid "Saved for later"
+msgstr "Gemerkt"
+
+#. translators: %s: number of entries a visitor has saved for later
+#: template-parts/media/kinds.php:31
+#, php-format
+msgid "%s saved"
+msgstr "%s gemerkt"
+
+#: template-parts/media/marks.php:28
+msgid "Watched"
+msgstr "Gesehen"
+
+#: template-parts/media/quotes.php:31
+msgid "Tap a quote"
+msgstr "Tipp ein Zitat an"
+
+#: template-parts/media/quotes.php:31
+msgid "or let chance decide"
+msgstr "oder lass dich überraschen"
+
+#: template-parts/media/quotes.php:32
+msgid "Surprise me"
+msgstr "Überrasch mich"
+
+#: template-parts/media/quotes.php:33
+msgid "Stop"
+msgstr "Stopp"
+
+#: template-parts/media/quotes.php:35
+msgid "Search the quotes"
+msgstr "Zitate durchsuchen"
+
+#: template-parts/media/quotes.php:36
+msgid "Quote or film"
+msgstr "Zitat oder Film suchen"
+
+#: template-parts/media/quotes.php:38
+msgid "Film or series"
+msgstr "Film oder Serie"
+
+#: template-parts/media/quotes.php:43
+msgid "All films and series"
+msgstr "Alle Filme und Serien"
+
+#: template-parts/media/quotes.php:45
+msgid "Not specified"
+msgstr "Ohne Angabe"
+
+#: template-parts/media/quotes.php:50
+msgid "No quote matches."
+msgstr "Kein Zitat passt dazu."
+
+#. translators: %s: number of further quotes
+#: template-parts/media/quotes.php:62
+#, php-format
+msgid "Show %s more"
+msgstr "Weitere %s zeigen"
+
+#: template-parts/media/sounds.php:37
+msgid "On this page"
+msgstr "Auf dieser Seite"
+
+#. translators: %s: title of a recording or quote
+#: template-parts/media/sounds.php:71
+#, php-format
+msgid "Save for later: %s"
+msgstr "Merken: %s"
+
+#: template-parts/media/music.php:57
+msgid "Tap a sleeve to play it above."
+msgstr "Tipp eine Hülle an, dann liegt die Platte oben auf."

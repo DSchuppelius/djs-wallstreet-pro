@@ -19,7 +19,7 @@ if (!is_array($entry)) {
 }
 $file  = (string) ($entry["file"] ?? ""); ?>
 <a class="media-frame<?php echo $file === "" ? " media-frame--channel" : ""; ?>" href="<?php echo esc_url((string) $entry["url"]); ?>"<?php
-    if (!empty($args["strip"])) { ?> data-media-frame="<?php echo esc_attr(djs_media_key($entry)); ?>"<?php echo !empty($args["current"]) ? ' aria-current="true"' : "";
+    if (!empty($args["strip"])) { ?> data-media-frame data-media="<?php echo esc_attr(djs_media_key($entry)); ?>"<?php echo !empty($args["current"]) ? ' aria-current="true"' : "";
     } ?>>
     <span class="media-frame__pic"><?php if ($file !== "") { ?><video muted playsinline preload="metadata" src="<?php echo esc_url($file . "#t=0.5"); ?>" tabindex="-1" aria-hidden="true"></video><?php } else { ?><span class="material-icons" aria-hidden="true">smart_display</span><?php } ?></span>
     <span class="media-frame__title"><?php echo esc_html((string) $entry["title"]); ?></span>

@@ -1,5 +1,17 @@
 ### Versionhistory
 
+#### Version 3.73.0:
+
+1. Mediathek, Sammlungen: Jede Kiste mit Playlists hat jetzt ihre eigene Seite, erreichbar ueber ihren Namen. "Beats 4 Critical Mass" zeigt dort alle 25 Playlists, jede mit ihrer Huelle; Antippen legt sie auf den Plattenteller. Die Karte davor fuellt die Reihen auf, darunter stehen die anderen Sammlungen. Gruppen der Filmtipps und Themen der Geraeusche haben dasselbe
+2. Die Wege fuehren zur Sammlung: "Thema" und "Alles zu ..." auf der Seite einer Playlist fuehrten bisher zum ganzen Regal "Mit dem Rad". In den Brotkruemeln fehlte die Sammlung, auf ihrer Seite die Art (jetzt Mediathek > Musik > Beats 4 Critical Mass > Vol. 7)
+3. Behoben: "Merken" und "Gesehen" taten seit 3.70.0 nichts. Eine Variable verdeckte die Funktion, die den Stand liest, und jeder Klick brach ab
+4. Merken geht bei jeder Art, auch bei Playlists, eigenen Videos und Geraeuschen. Gemerktes traegt in der Uebersicht ein gelbes Band, Gesehenes einen Haken. "Gemerkt" ueber jeder Uebersicht zeigt nur das, ohne Luecken und mit eigener Adresse (?keep=1), die Leiste der Arten nennt die Zahl. Alles bleibt im Browser
+5. Zitate aus Film und Fernsehen: Suche nach Zitat oder Film, Wahl des Films mit Anzahl, "Ueberrasch mich", eine Anzeige mit dem laufenden Zitat und "Stopp". Es stehen 24 auf einmal da (am Telefon 12), die uebrigen auf Wunsch; die Seite war dort vorher rund 47000 px lang. Suche und Film stehen in der Adresse. Fehlt bei einem Zitat der Film, sieht das nur, wer es bearbeiten darf
+6. Am Telefon stehen Geraeusche und Zitate zu zweit nebeneinander; Sprungmarken fuehren zu den Themen
+7. Kisten: Der Rand der aufgelegten Platte schaut nicht mehr unter dem Brett hervor, und von ihrer Nachbarin bleibt genug zum Antippen (WCAG 2.2, 24 px)
+8. Druck: Sammlungen als Liste ihrer Titel, Zitate ohne grosse Abstaende
+9. Neue Tests: tests/shadowed-functions.test.mjs findet verdeckte Funktionen wie in Punkt 3, tests/plugin-functions.test.php gleiche Funktionsnamen in Theme und Plugins (das braeche die ganze Website ab). Erweitert: tests/media.test.php (Sammlungen, Schluessel, Filme der Zitate), tests/media-tools.test.mjs (Gemerktes zaehlen, volle Reihen, Zitate)
+
 #### Version 3.72.0:
 
 1. Mediathek: Der Spenden-Abschnitt (Customizer > Globale Optionen > Unterstuetzung) steht jetzt auch hier, in der Uebersicht und unter jedem Eintrag. Voreingestellt bei Musik und eigenen Videos, weil Sendungen, Filmtipps und Zitate anderen gehoeren; neue Auswahl "In der Mediathek" (nicht, Musik und eigene Videos, ueberall)

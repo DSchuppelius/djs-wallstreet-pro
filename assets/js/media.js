@@ -4,15 +4,15 @@
  *
  *  1. Rechnen (mediaTools): Programm, Filter, Stand des Besuchers - ohne DOM
  *  2. Speicher: localStorage, nur im Browser des Besuchers. Ist nichts mehr gemerkt, verschwindet der Eintrag
- *  3. Merken und Gesehen (template-parts/media/marks.php)
+ *  3. Merken und Gesehen (marks.php), Schalter "Gemerkt" (kept.php), Zahl an der Leiste der Arten (kinds.php)
  *  4. Regal (shelf.php, cover.php)
  *  5. Abendprogramm (evening.php)
  *  6. Katalog (catalog.php, line.php)
- *  7. Aufnahmen (sounds.php, pad.php)
+ *  7. Aufnahmen (sounds.php, pad.php) und das Brett der Zitate (quotes.php)
  *  8. Player von aussen (player.php): laden erst auf Knopfdruck, wenn noetig erst nach der Einwilligung
  *  9. Filmtipps (films.php): Text und Trailer unter der Reihe des Plakats
  * 10. Eigene Videos (own.php, stage.php): Leinwand und Filmstreifen
- * 11. Musik (music.php): eine Platte auflegen
+ * 11. Musik (music.php): eine Platte auflegen, aus der Kiste (crates.php) oder der Sammlung (collection.php)
  * Angaben zu den Videos: djs/v1/media (djs_media_suggestion), geholt erst, wenn sie jemand braucht.
  */
 (() => {
@@ -96,8 +96,8 @@
         };
         const clock = (total) => [Math.floor(total / 60) % 24, total % 60].map((part) => String(part).padStart(2, "0")).join(":");
 
-        /** Suchtext: klein, ohne Punkte und Akzente auf den Buchstaben ("Universitat" findet "Universität"). */
-        const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
+        /** Suchtext: klein, ohne Punkte und Akzente auf den Buchstaben ("Universitat" findet "Universität"), ohne Apostrophe ("dont" findet "Don’t"). */
+        const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’‘`´]/g, "").replace(/ß/g, "ss");
         const words = (text) => plain(text).split(/\s+/).filter(Boolean);
 
         const inBin = (length, bin) => length > 0 && length >= bin.from && (!bin.to || length < bin.to);
@@ -126,7 +126,44 @@
             end: (a, b) => (a.until || "9").localeCompare(b.until || "9") || a.n - b.n,
         };
 
-        return { parse, isEmpty, toggle, random, daySeed, plan, replacement, minutes, clock, plain, words, inBin, filter, ORDER };
+        /** Wie viele Eintraege gemerkt sind. keys: alle Schluessel in Kurzform (djs_media_keys), "1:12.13 5:3". */
+        const kept = (keys, keep) => keys.split(" ").filter(Boolean).reduce((sum, part) => {
+            const [blog, ids] = part.split(":");
+            return sum + ids.split(".").filter((id) => keep[blog + ":" + id]).length;
+        }, 0);
+
+        /**
+         * Breiten der Trennkarten an der Plakatwand, damit jede Reihe voll ist - dieselbe Rechnung wie
+         * djs_media_wall_spans(), fuer die Wand, die nur Gemerktes zeigt. sizes: Plakate je Gruppe.
+         */
+        const wallSpans = (sizes, cols) => {
+            let best = new Map([[0, [0, []]]]);
+            sizes.forEach((size) => {
+                const next = new Map();
+                best.forEach(([cost, spans], at) => {
+                    for (let span = 1; at + span <= cols; span++) {
+                        const end = (at + span + size) % cols;
+                        const total = cost + (span - 1) ** 2;
+                        if (!next.has(end) || total < next.get(end)[0]) next.set(end, [total, [...spans, span]]);
+                    }
+                });
+                best = next;
+            });
+            return best.has(0) ? best.get(0)[1] : sizes.map(() => 1);
+        };
+
+        /**
+         * Zitate filtern. rows: [{ key, source, text }], state: { film (null alle, "" ohne Angabe), words, kept }.
+         * Rueckgabe: die passenden Zeilen und die Zahl je Film (ohne die Wahl des Films selbst).
+         */
+        const quotes = (rows, state, keep) => {
+            const base = rows.filter((row) => (!state.kept || keep[row.key]) && state.words.every((word) => row.text.includes(word)));
+            const counts = new Map();
+            base.forEach((row) => counts.set(row.source, (counts.get(row.source) || 0) + 1));
+            return { all: base.length, counts, rows: state.film === null ? base : base.filter((row) => row.source === state.film) };
+        };
+
+        return { parse, isEmpty, toggle, random, daySeed, plan, replacement, minutes, clock, plain, words, inBin, filter, ORDER, kept, wallSpans, quotes };
     })();
 
     /* ------------------------------------------------------------------
@@ -184,14 +221,118 @@
         const key = box.dataset.mediaMarks;
         box.querySelectorAll("[data-media-mark]").forEach((button) => {
             const on = !!marks[button.dataset.mediaMark][key];
-            const icon = button.querySelector(".material-icons");
+            const icon = button.querySelector("[data-on]");
             button.setAttribute("aria-pressed", String(on));
-            icon.textContent = on ? icon.dataset.on : icon.dataset.off;
+            if (icon) icon.textContent = on ? icon.dataset.on : icon.dataset.off;
         });
     };
+    const setMarks = (box, key) => {
+        box.dataset.mediaMarks = key;
+        paintMarks(box);
+    };
+
+    // Ruecken, Plakate, Bilder und Platten einer Uebersicht: Band und Haken (media.css), auch als Wort fuer Screenreader.
+    // Zeilen des Katalogs und Tasten tragen dafuer eigene Knoepfe
+    const ITEMS = "[data-media]:not(.media-line, .media-pad)";
+    const library = doc.querySelector("[data-media-library]");
+    const paintItem = (item) => {
+        const on = ["keep", "seen"].filter((mark) => marks[mark][item.dataset.media]);
+        item.classList.toggle("is-kept", on.includes("keep"));
+        item.classList.toggle("is-seen", on.includes("seen"));
+        let note = item.querySelector("[data-media-state]");
+        if (!on.length) {
+            if (note) note.remove();
+            return;
+        }
+        if (!note) {
+            note = make("span", "screen-reader-text");
+            note.dataset.mediaState = "";
+            item.append(note);
+        }
+        note.textContent = on.map((mark) => ", " + library.dataset[mark === "keep" ? "textKeep" : "textSeen"]).join("");
+    };
+    const paintItems = (box, key) => library && box.querySelectorAll(ITEMS).forEach((item) => (!key || item.dataset.media === key) && paintItem(item));
+
+    /** Zahl des Gemerkten an der Leiste der Arten. */
+    const paintKinds = () => doc.querySelectorAll("[data-media-kept]").forEach((badge) => {
+        const n = mediaTools.kept(badge.dataset.mediaKept, marks.keep);
+        const number = make("span", "", n.toLocaleString(locale));
+        number.setAttribute("aria-hidden", "true");
+        badge.replaceChildren(number, make("span", "screen-reader-text", ", " + badge.dataset.text.replace("%s", n)));
+        badge.hidden = !n;
+    });
+
     const paint = (key) => {
         doc.querySelectorAll("[data-media-marks]").forEach((box) => (!key || box.dataset.mediaMarks === key) && paintMarks(box));
+        paintItems(doc, key);
+        paintKinds();
         listeners.forEach((listener) => listener(key));
+    };
+
+    /** Wahl in der Adresse: Zurueck von einem Eintrag, neu laden und weitergeben behalten sie. Leere Werte fallen weg. */
+    const remember = (values) => {
+        const url = new URL(window.location.href);
+        Object.entries(values).forEach(([name, value]) => (value ? url.searchParams.set(name, value) : url.searchParams.delete(name)));
+        window.history.replaceState(null, "", url);
+    };
+    const asked = (name) => new URLSearchParams(window.location.search).get(name) || "";
+
+    /** "2 von 120" statt der ganzen Zahl, solange nur Gemerktes zu sehen ist; n = null stellt sie wieder hin. */
+    const paintPart = (node, n) => {
+        if (!node) return;
+        node.dataset.all = node.dataset.all ?? node.textContent;
+        node.textContent = n === null ? node.dataset.all : node.dataset.of.replace("%s", n.toLocaleString(locale));
+    };
+
+    /**
+     * Schalter "Gemerkt" einer Uebersicht: show(true) laesst dort nur Gemerktes stehen, show(false) wieder alles. Ist
+     * nichts gemerkt, steht vor area ein Hinweis.
+     */
+    const onlyKept = (area, show) => {
+        const button = doc.querySelector("[data-media-only]");
+        if (!button) return;
+        const none = make("p", "media-none");
+        none.setAttribute("role", "status");
+        area.before(none);
+        let on = asked("keep") === "1";
+        let used = on;
+        const draw = () => {
+            const n = mediaTools.kept(button.dataset.mediaOnly, marks.keep);
+            button.querySelector("[data-media-number]").textContent = n.toLocaleString(locale);
+            button.setAttribute("aria-pressed", String(on));
+            none.textContent = on && !n ? button.dataset.none : "";
+            if (used) show(on);
+        };
+        button.addEventListener("click", () => {
+            on = !on;
+            used = true;
+            remember({ keep: on ? "1" : "" });
+            draw();
+        });
+        listeners.push(draw);
+        draw();
+    };
+
+    // Spalten einer Wand je Breite (DJS_MEDIA_WALL_COLUMNS, media.css)
+    const COLUMNS = [8, 6, 4, 3, 2];
+    /**
+     * Wand aus Karten, jede vor ihren Plakaten oder Platten (films.php, collection.php): on laesst nur Gemerktes stehen.
+     * Gruppen ohne Band verschwinden, die uebrigen Karten bekommen neue Breiten, damit keine Luecke bleibt.
+     */
+    const keptWall = (wall) => {
+        const groups = [];
+        [...wall.children].forEach((cell) => (cell.matches(".media-wall__card") ? groups.push({ card: cell, style: cell.style.cssText, items: [] }) : groups[groups.length - 1].items.push(cell)));
+        return (on) => {
+            const left = groups.map((group) => {
+                group.items.forEach((item) => (item.hidden = on && !marks.keep[item.dataset.media]));
+                const n = group.items.filter((item) => !item.hidden).length;
+                group.card.hidden = !n;
+                group.card.style.cssText = group.style;
+                paintPart(group.card.querySelector("[data-of]"), on ? n : null);
+                return { card: group.card, n };
+            }).filter((group) => group.n);
+            if (on) COLUMNS.forEach((cols) => mediaTools.wallSpans(left.map((group) => group.n), cols).forEach((span, n) => left[n].card.style.setProperty("--s" + cols, span)));
+        };
     };
 
     /* ------------------------------------------------------------------
@@ -203,45 +344,23 @@
         let cover = null;
         let opened = null;
 
-        // Band und Haken am Ruecken, auch als Wort fuer Screenreader
-        const paintSpine = (spine) => {
-            const on = ["keep", "seen"].filter((mark) => marks[mark][spine.dataset.media]);
-            spine.classList.toggle("is-kept", on.includes("keep"));
-            spine.classList.toggle("is-seen", on.includes("seen"));
-            let note = spine.querySelector("[data-media-state]");
-            if (!on.length) {
-                if (note) note.remove();
-                return;
-            }
-            if (!note) {
-                note = make("span", "screen-reader-text");
-                note.dataset.mediaState = "";
-                spine.append(note);
-            }
-            note.textContent = on.map((mark) => ", " + shelf.dataset[mark === "keep" ? "textKeep" : "textSeen"]).join("");
-        };
-
         const fit = (board) => {
             const row = board.querySelector("[data-media-row]");
             const move = board.querySelector(".media-plank__move");
             if (move) move.hidden = row.scrollWidth <= row.clientWidth + 1;
         };
         // Ein Brett hat bis zu hundert Ruecken: Nur einer liegt auf der Tabulator-Reihe, die uebrigen erreicht man mit den Pfeilen
+        const linksOf = (row) => [...row.querySelectorAll("a")].filter((link) => !link.closest("li").hidden);
+        const enter = (board) => linksOf(board.querySelector("[data-media-row]")).forEach((link, n) => (link.tabIndex = n ? -1 : 0));
         const initBoard = (board) => {
-            const links = board.querySelectorAll("[data-media-row] a");
-            links.forEach((link, n) => {
-                link.tabIndex = n ? -1 : 0;
-                if (link.matches(".media-spine")) {
-                    link.setAttribute("aria-expanded", "false");
-                    paintSpine(link);
-                }
-            });
+            board.querySelectorAll(".media-spine").forEach((spine) => spine.setAttribute("aria-expanded", "false"));
+            paintItems(board);
+            enter(board);
             fit(board);
         };
         const boards = () => shelf.querySelectorAll(".media-board");
         boards().forEach(initBoard);
         window.addEventListener("resize", () => boards().forEach(fit));
-        listeners.push((key) => shelf.querySelectorAll(".media-spine").forEach((spine) => (!key || spine.dataset.media === key) && paintSpine(spine)));
 
         const close = (focus) => {
             if (!cover) return;
@@ -285,9 +404,7 @@
             const ink = /media-ink-\d+/.exec(spine.className);
             cover.querySelector(".media-front").classList.add(ink ? ink[0] : "media-ink-0");
             cover.querySelector('[data-fill="url"]').href = spine.href;
-            const box = cover.querySelector("[data-media-marks]");
-            box.dataset.mediaMarks = spine.dataset.media;
-            paintMarks(box);
+            setMarks(cover.querySelector("[data-media-marks]"), spine.dataset.media);
             // Titel und Laufzeit stehen schon am Ruecken, der Rest kommt gleich dazu
             const minutes = parseInt(spine.querySelector(".media-spine__min").textContent.replace(/\D/g, ""), 10) || 0;
             fill({ t: spine.querySelector(".media-spine__title").textContent, r: "", m: minutes, a: "", o: "", e: "", d: "" });
@@ -326,7 +443,7 @@
             }
             const link = event.target.closest("[data-media-row] a");
             if (!link || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-            const links = [...link.closest("[data-media-row]").querySelectorAll("a")];
+            const links = linksOf(link.closest("[data-media-row]"));
             const at = links.indexOf(link);
             const next = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: links.length - 1 }[event.key];
             if (!links[next]) return;
@@ -338,31 +455,62 @@
 
         // Die uebrigen Bretter, ohne neu zu laden; klappt das nicht, fuehrt der Link dorthin
         const all = doc.querySelector("[data-media-all]");
+        let rest = null;
+        const loadRest = () => {
+            all.setAttribute("aria-busy", "true");
+            rest = rest || fetch(all.href, { credentials: "same-origin" })
+                .then((response) => (response.ok ? response.text() : Promise.reject(new Error(String(response.status)))))
+                .then((html) => {
+                    const page = new DOMParser().parseFromString(html, "text/html");
+                    const more = [...page.querySelectorAll("[data-media-shelf] .media-board")].slice(boards().length);
+                    if (!more.length) throw new Error("leer");
+                    more.forEach((board) => {
+                        shelf.append(doc.adoptNode(board));
+                        initBoard(board);
+                    });
+                    all.closest("p").remove();
+                    // Zurueck von einem Video: Alle Bretter sind wieder da
+                    remember(Object.fromEntries(new URL(all.href).searchParams));
+                    return more;
+                })
+                .catch((error) => {
+                    rest = null;
+                    throw error;
+                });
+            return rest;
+        };
         if (all) {
             all.addEventListener("click", (event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                if (!plainClick(event)) return;
                 event.preventDefault();
-                all.setAttribute("aria-busy", "true");
-                fetch(all.href, { credentials: "same-origin" })
-                    .then((response) => (response.ok ? response.text() : Promise.reject(new Error(String(response.status)))))
-                    .then((html) => {
-                        const page = new DOMParser().parseFromString(html, "text/html");
-                        const more = [...page.querySelectorAll("[data-media-shelf] .media-board")].slice(boards().length);
-                        if (!more.length) throw new Error("leer");
-                        more.forEach((board) => {
-                            shelf.append(doc.adoptNode(board));
-                            initBoard(board);
-                        });
-                        all.closest("p").remove();
-                        // Zurueck von einem Video: Alle Bretter sind wieder da
-                        window.history.replaceState(null, "", all.href);
-                        more[0].querySelector("[data-media-row] a").focus({ preventScroll: true });
-                    })
-                    .catch(() => {
-                        window.location.href = all.href;
-                    });
+                loadRest().then((more) => linksOf(more[0].querySelector("[data-media-row]"))[0].focus({ preventScroll: true })).catch(() => {
+                    window.location.href = all.href;
+                });
             });
         }
+
+        // Nur Gemerktes: Bretter ohne Band verschwinden. Es kann auch auf einem Brett stehen, das noch nicht geladen ist
+        const showKept = (on) => {
+            if (opened && on && !marks.keep[opened.dataset.media]) close(false);
+            boards().forEach((board) => {
+                const cells = [...board.querySelectorAll("[data-media-row] > li")];
+                cells.forEach((cell) => {
+                    const spine = cell.querySelector(".media-spine");
+                    cell.hidden = on && !(spine && marks.keep[spine.dataset.media]);
+                });
+                const n = cells.filter((cell) => !cell.hidden).length;
+                board.hidden = on && !n;
+                paintPart(board.querySelector("[data-of]"), on ? n : null);
+                enter(board);
+                fit(board);
+            });
+        };
+        onlyKept(shelf, (on) => {
+            showKept(on);
+            if (!all || !all.isConnected) return;
+            all.closest("p").hidden = on;
+            if (on) loadRest().then(() => showKept(doc.querySelector("[data-media-only]").getAttribute("aria-pressed") === "true")).catch(() => {});
+        });
     }
 
     /* ------------------------------------------------------------------
@@ -635,14 +783,19 @@
         const done = pad.querySelector(".media-wave__done");
         if (done) done.remove();
         quiet();
+        tell(pad, "stop");
     };
+    // Das Brett der Zitate zeigt an, was laeuft
+    const tell = (pad, what) => pad.dispatchEvent(new CustomEvent("djs-media-" + what, { bubbles: true }));
     const quiet = () => doc.querySelectorAll("[data-media-quiet]").forEach((button) => {
         button.disabled = !playing.size;
     });
+    // Wellenform der Anzeige, die mit einer Taste mitlaeuft: { pad, path }
+    let mirror = null;
     const tick = () => {
         playing.forEach((audio, pad) => {
-            const done = pad.querySelector(".media-wave__done");
-            if (done && audio.duration) done.style.setProperty("--p", (audio.currentTime / audio.duration) * 100 + "%");
+            if (!audio.duration) return;
+            [pad.querySelector(".media-wave__done"), mirror && mirror.pad === pad ? mirror.path : null].forEach((path) => path && path.style.setProperty("--p", (audio.currentTime / audio.duration) * 100 + "%"));
         });
         if (playing.size) window.requestAnimationFrame(tick);
     };
@@ -657,9 +810,167 @@
         pad.querySelector(".media-wave").append(path);
         pad.querySelector(".media-pad__play").setAttribute("aria-pressed", "true");
         quiet();
+        tell(pad, "play");
         audio.play().catch(() => stop(pad));
         if (idle) window.requestAnimationFrame(tick);
     };
+
+    // Das Band zum Merken bekommt eine Taste erst, wenn sie zu sehen ist - sonst waeren es Hunderte Knoepfe
+    const padMark = doc.querySelector("template[data-media-pad-mark]");
+    const addPadMark = (pad) => {
+        if (!padMark || pad.querySelector("[data-media-marks]")) return;
+        const box = padMark.content.firstElementChild.cloneNode(true);
+        const button = box.querySelector("button");
+        button.setAttribute("aria-label", button.getAttribute("aria-label").replace("%s", pad.querySelector(".media-pad__name").textContent));
+        setMarks(box, pad.dataset.media);
+        pad.querySelector(".media-pad__play").after(box);
+        pad.classList.add("has-mark");
+    };
+
+    const PHONE = window.matchMedia("(width < 40rem)");
+    function initQuotes(box) {
+        const part = (name) => box.querySelector(`[data-media-${name}]`);
+        const now = (name) => box.querySelector(`[data-now="${name}"]`);
+        const list = part("quote-list");
+        const find = part("find");
+        const toggle = part("films");
+        const films = box.querySelector(".media-films");
+        const only = part("kept-quotes");
+        const none = part("none");
+        const next = part("next");
+        const hush = part("hush");
+        const rows = [...list.children].map((el) => ({ el, key: el.dataset.media, source: el.dataset.source, text: mediaTools.plain(el.querySelector(".media-pad__name").textContent + " " + el.dataset.source) }));
+        const step = () => (PHONE.matches ? 12 : 24);
+        const put = (node, n) => (node.querySelector("[data-media-number]").textContent = n.toLocaleString(locale));
+
+        // film: null = alle, "" = ohne Angabe. In der Adresse steht dafuer "-"
+        const state = { film: null, words: [], kept: asked("keep") === "1" };
+        const wanted = asked("film") === "-" ? "" : asked("film");
+        if (asked("film") && rows.some((row) => row.source === wanted)) state.film = wanted;
+        find.value = asked("q");
+        let limit = step();
+        let hits = rows;
+
+        const draw = () => {
+            state.words = mediaTools.words(find.value);
+            const result = mediaTools.quotes(rows, state, marks.keep);
+            hits = result.rows;
+            const visible = new Set(hits.slice(0, limit));
+            rows.forEach((row) => {
+                row.el.hidden = !visible.has(row);
+            });
+            visible.forEach((row) => addPadMark(row.el));
+            list.dataset.ready = "";
+
+            const kept = mediaTools.kept(rows.map((row) => row.key).join(" "), marks.keep);
+            put(only, kept);
+            only.setAttribute("aria-pressed", String(state.kept));
+            if (films) {
+                films.querySelectorAll("button").forEach((button) => {
+                    const every = "mediaFilmAll" in button.dataset;
+                    const n = every ? result.all : result.counts.get(button.dataset.mediaSource) || 0;
+                    const chosen = every ? state.film === null : state.film === button.dataset.mediaSource;
+                    button.setAttribute("aria-pressed", String(chosen));
+                    button.hidden = !n && !chosen && !every;
+                    put(button, n);
+                    if (chosen) part("chosen").textContent = every ? toggle.dataset.text : button.firstElementChild.textContent;
+                });
+                toggle.classList.toggle("is-chosen", state.film !== null);
+            }
+
+            none.hidden = hits.length > 0;
+            none.querySelector("p").textContent = hits.length ? "" : state.kept && !kept ? none.dataset.kept : none.dataset.hits;
+            const left = hits.length - visible.size;
+            next.hidden = !left;
+            next.textContent = next.dataset.text.replace("%s", Math.min(step(), left).toLocaleString(locale));
+            const shown = part("shown");
+            shown.hidden = !hits.length;
+            shown.textContent = shown.dataset.text.replace("%1$s", visible.size.toLocaleString(locale)).replace("%2$s", hits.length.toLocaleString(locale));
+        };
+        const change = () => {
+            limit = step();
+            draw();
+            remember({ q: find.value.trim(), film: state.film === null ? "" : state.film || "-", keep: state.kept ? "1" : "" });
+        };
+        const openFilms = (open, focus) => {
+            films.hidden = !open;
+            toggle.setAttribute("aria-expanded", String(open));
+            if (focus) toggle.focus();
+        };
+
+        // Anzeige: Zitate laufen einzeln, das naechste loest das vorige ab. Name und Film bleiben danach stehen
+        box.addEventListener("djs-media-play", (event) => {
+            const pad = event.target;
+            [...playing.keys()].forEach((other) => other !== pad && box.contains(other) && stop(other));
+            const wave = pad.querySelector(".media-wave").cloneNode(true);
+            now("wave").replaceChildren(wave);
+            mirror = { pad, path: wave.querySelector(".media-wave__done") };
+            now("title").textContent = pad.querySelector(".media-pad__name").textContent;
+            now("line").textContent = pad.querySelector(".media-pad__length").firstChild.textContent.trim();
+            box.classList.add("is-playing");
+            hush.disabled = false;
+        });
+        box.addEventListener("djs-media-stop", (event) => {
+            if (!mirror || mirror.pad !== event.target) return;
+            mirror.path.remove();
+            mirror = null;
+            box.classList.remove("is-playing");
+            hush.disabled = true;
+        });
+
+        let last = null;
+        let wait = 0;
+        find.addEventListener("input", () => {
+            window.clearTimeout(wait);
+            wait = window.setTimeout(change, 120);
+        });
+        box.addEventListener("click", (event) => {
+            const button = event.target.closest("button");
+            if (!button) return;
+            if (button === toggle) {
+                openFilms(films.hidden);
+            } else if (films && films.contains(button)) {
+                state.film = "mediaFilmAll" in button.dataset ? null : button.dataset.mediaSource;
+                openFilms(false, true);
+                change();
+            } else if (button === only) {
+                state.kept = !state.kept;
+                change();
+            } else if (button === part("reset")) {
+                find.value = "";
+                state.film = null;
+                state.kept = false;
+                change();
+                find.focus();
+            } else if (button === part("random")) {
+                const pool = hits.length > 1 ? hits.filter((row) => row !== last) : hits.length ? hits : rows;
+                last = pool[Math.floor(Math.random() * pool.length)];
+                if (playing.has(last.el)) stop(last.el);
+                play(last.el);
+            } else if (button === hush) {
+                if (mirror) stop(mirror.pad);
+            } else if (button === next) {
+                const first = limit;
+                limit += step();
+                draw();
+                // Weiter mit dem ersten neuen Zitat, nicht am Ende der Seite
+                if (hits[first]) hits[first].el.querySelector(".media-pad__play").focus({ preventScroll: true });
+            }
+        });
+        if (films) {
+            toggle.dataset.text = part("chosen").textContent;
+            box.addEventListener("keydown", (event) => event.key === "Escape" && !films.hidden && openFilms(false, true));
+            // Klick daneben schliesst die Liste
+            doc.addEventListener("click", (event) => !films.hidden && !films.contains(event.target) && !toggle.contains(event.target) && openFilms(false));
+        }
+        listeners.push(() => {
+            // Nimmt jemand das Band ab, solange nur Gemerktes zu sehen ist, verschwindet die Taste: Der Fokus bleibt am Schalter
+            const inside = state.kept && list.contains(doc.activeElement);
+            draw();
+            if (inside && doc.activeElement === doc.body) only.focus({ preventScroll: true });
+        });
+        draw();
+    }
 
     /* ------------------------------------------------------------------
      * 8. Player von aussen
@@ -785,7 +1096,7 @@
             if (!panel || !current) return;
             panel.remove();
             const top = current.offsetTop;
-            const row = [...wall.children].filter((cell) => Math.abs(cell.offsetTop - top) < 2);
+            const row = [...wall.children].filter((cell) => !cell.hidden && Math.abs(cell.offsetTop - top) < 2);
             row[row.length - 1].after(panel);
         };
         const close = () => {
@@ -813,7 +1124,7 @@
             fill("text", data.text);
             panel.querySelector('a[data-fill="url"]').href = poster.href;
             const screen = panel.querySelector("[data-media-screen]");
-            const player = makePlayer(data.play, poster.querySelector(".media-poster__title").textContent, data.mediaFilm, false);
+            const player = makePlayer(data.play, poster.querySelector(".media-poster__title").textContent, data.media, false);
             if (player) screen.append(player);
             else screen.remove();
             panel.classList.toggle("has-screen", !!player);
@@ -822,6 +1133,7 @@
                 close();
                 back.focus();
             });
+            setMarks(panel.querySelector("[data-media-marks]"), data.media);
             current = poster;
             poster.setAttribute("aria-expanded", "true");
             place();
@@ -848,7 +1160,14 @@
             width = wall.clientWidth;
             place();
         }).observe(wall);
-        const back = resume && posters.find((poster) => poster.dataset.mediaFilm === resume);
+
+        const draw = keptWall(wall);
+        onlyKept(wall, (on) => {
+            if (current && on && !marks.keep[current.dataset.media]) close();
+            draw(on);
+            place();
+        });
+        const back = resume && posters.find((poster) => poster.dataset.media === resume);
         if (back) open(back, true);
     }
 
@@ -869,7 +1188,7 @@
             });
             stage.hidden = false;
             stage.querySelectorAll("video").forEach((video) => (video.preload = "metadata"));
-            frames.forEach((frame) => (frame.dataset.mediaFrame === key ? frame.setAttribute("aria-current", "true") : frame.removeAttribute("aria-current")));
+            frames.forEach((frame) => (frame.dataset.media === key ? frame.setAttribute("aria-current", "true") : frame.removeAttribute("aria-current")));
             stage.querySelector(".media-stage__title").focus({ preventScroll: true });
             stage.scrollIntoView({ block: "nearest", behavior: glide() });
             offerPlayer(stage.querySelector("[data-media-player]"), play);
@@ -888,7 +1207,11 @@
             const frame = event.target.closest("[data-media-frame]");
             if (!frame || !plainClick(event)) return;
             event.preventDefault();
-            show(frame.dataset.mediaFrame);
+            show(frame.dataset.media);
+        });
+        if (strip) onlyKept(strip, (on) => {
+            items.forEach((item) => (item.hidden = on && !marks.keep[item.querySelector("[data-media]").dataset.media]));
+            strip.hidden = items.every((item) => item.hidden);
         });
         if (resume) show(resume, true);
     }
@@ -914,10 +1237,11 @@
             from.hidden = !data.from;
             from.textContent = fromText.replace("%s", data.from);
             deck.querySelector('a[data-fill="url"]').href = record.href;
+            setMarks(deck.querySelector("[data-media-marks]"), data.media);
             sleeve.style.setProperty("--hue", data.hue);
             sleeve.style.setProperty("--l", data.light + "%");
             screen.querySelectorAll("audio, video").forEach((media) => media.pause());
-            const player = makePlayer(data.play, data.title, data.key, data.list === "1");
+            const player = makePlayer(data.play, data.title, data.media, data.list === "1");
             if (player) {
                 screen.replaceChildren(player);
             } else if (data.file) {
@@ -940,7 +1264,24 @@
             event.preventDefault();
             put(record);
         });
-        const back = resume && records.find((record) => record.dataset.key === resume);
+
+        const wall = box.querySelector(".media-wall");
+        if (wall) onlyKept(wall, keptWall(wall));
+        // Nur Gemerktes: Kisten und Regale ohne Band verschwinden, die uebrigen werden so breit wie ihre Platten
+        const shelves = [...box.querySelectorAll(".media-records")];
+        if (shelves.length) onlyKept(shelves[0], (on) => shelves.forEach((shelf) => {
+            const crates = [...shelf.querySelectorAll(".media-crate")];
+            crates.forEach((crate) => {
+                const own = [...crate.querySelectorAll("[data-media-record]")];
+                own.forEach((record) => (record.closest("li").hidden = on && !marks.keep[record.dataset.media]));
+                const n = own.filter((record) => !record.closest("li").hidden).length;
+                crate.hidden = !n;
+                crate.style.setProperty("--n", n);
+                paintPart(crate.querySelector("[data-of]"), on ? n : null);
+            });
+            shelf.hidden = crates.every((crate) => crate.hidden);
+        }));
+        const back = resume && records.find((record) => record.dataset.media === resume);
         if (back) put(back, true);
     }
 
@@ -948,9 +1289,9 @@
      * Start
      * ---------------------------------------------------------------- */
     doc.addEventListener("click", (event) => {
-        const load = event.target.closest("[data-media-load]");
-        if (load) {
-            startPlayer(load.closest("[data-media-player]"));
+        const start = event.target.closest("[data-media-load]");
+        if (start) {
+            startPlayer(start.closest("[data-media-player]"));
             return;
         }
         const mark = event.target.closest("[data-media-mark]");
@@ -981,6 +1322,8 @@
     doc.querySelectorAll("[data-media-shelf]").forEach(initShelf);
     doc.querySelectorAll("[data-media-evening]").forEach(initEvening);
     doc.querySelectorAll("[data-media-catalog]").forEach(initCatalog);
+    doc.querySelectorAll("[data-media-sounds] .media-pad:not(.media-pad--quote)").forEach(addPadMark);
+    doc.querySelectorAll("[data-media-quotes]").forEach(initQuotes);
     // Player, Plakatwand, Leinwand und Plattenteller erst nach allen verzoegerten Skripten: cookie.js der Extensions
     // kann nach diesem laufen. Erst spielt der Player, an dem zugestimmt wurde, dann stehen die uebrigen da.
     const players = () => {
