@@ -179,6 +179,15 @@ test("Auswertung: Besucher, Suchmaschinen, Programme", { skip: ohne }, (t) => {
     assert.doesNotMatch(text, /203\.0\.113|198\.51\.100/, "keine einzelnen Adressen");
     assert.match(bericht("--hours", "24").stdout, /7 Seiten von 5 Adressen/);
     assert.equal(bericht("/gibt/es/nicht.log").status, 1);
+
+    // ISPConfig: access.log ist eine Verknuepfung auf die Datei des Tages, ohne Zugriffe zeigt sie ins Leere
+    const ordner = join(s.root, "var/log/apache2");
+    symlinkSync("a-access.log", join(ordner, "access.log"));
+    symlinkSync("20261220-access.log", join(ordner, "tot-access.log"));
+    const verknuepft = bericht("--hours", "24", join(ordner, "*access.log"));
+    assert.equal(verknuepft.status, 0, verknuepft.stderr);
+    assert.match(verknuepft.stdout, /^1 Protokolle, 24 Stunden: 7 Seiten von 5 Adressen$/m);
+    assert.equal(bericht(join(ordner, "tot-access.log")).status, 1);
 });
 
 test("entfernen nimmt alles zurueck", { skip: ohne }, (t) => {
