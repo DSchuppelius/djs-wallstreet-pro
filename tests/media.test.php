@@ -410,6 +410,13 @@ $pic = preg_match('~\n    \.media-frame__pic \{([^}]*)\}~', $css, $m) ? $m[1] : 
 $video = preg_match('~\n    \.media-frame__pic > video \{([^}]*)\}~', $css, $m) ? $m[1] : "";
 check("Filmstreifen: das Standbild zaehlt nicht zur Hoehe der Zeile", [str_contains($pic, "position: relative;"), str_contains($pic, "aspect-ratio: 16 / 9;"), str_contains($video, "position: absolute;"), str_contains($video, "inset: 0;")], [true, true, true, true]);
 
+// Huelle: Ein langer Sendername bricht um statt die Laufzeit hinauszuschieben, der Fuss ist immer die dritte Reihe
+$rule = static fn(string $selector): string => preg_match('~\n    ' . preg_quote($selector, "~") . ' \{([^}]*)\}~', $css, $m) ? $m[1] : "";
+check("Huelle: Sender und Laufzeit bleiben innerhalb, auch ohne Laufzeit auf derselben Hoehe", [
+    str_contains($rule(".media-front"), "grid-template-columns: minmax(0, 1fr);"), str_contains($rule(".media-front__foot"), "grid-row: 3;"), str_contains($rule(".media-front__foot"), "flex-wrap: wrap;"),
+    str_contains($rule(".media-front__foot > span"), "flex: 1 1 min-content;"), str_contains($rule(".media-front__foot > span"), "min-width: 0;"),
+], [true, true, true, true, true]);
+
 // Trennung: WebKit kennt hyphenate-limit-chars nicht, nur die beiden Seiten einzeln
 check("Trennung: jede Grenze gilt auch in WebKit", [
     preg_match_all('~hyphenate-limit-chars: \d+ (\d) \1;~', $css) > 0,

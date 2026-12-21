@@ -394,6 +394,7 @@
 
     .media-front {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: 1fr auto auto;
         gap: 0.875rem;
         min-height: 18rem;
@@ -430,16 +431,32 @@
         -webkit-line-clamp: 8;
     }
 
+    /* Immer die dritte Reihe, auch ohne Kreis der Laufzeit: So steht der Sender ueberall auf derselben Hoehe */
     .media-front__foot {
+        grid-row: 3;
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: flex-end;
         gap: 0.625rem;
         font-size: 0.9375rem;
     }
 
+    /* Ein langer Sendername bricht um; passt sein laengstes Wort nicht neben die Laufzeit, steht sie darunter */
+    .media-front__foot > span {
+        flex: 1 1 min-content;
+        min-width: 0;
+        line-height: 1.25;
+        hyphens: auto;
+        hyphenate-limit-chars: 10 4 4;
+        -webkit-hyphenate-limit-before: 4;
+        -webkit-hyphenate-limit-after: 4;
+        overflow-wrap: break-word;
+    }
+
     .media-front__foot > strong {
         flex: none;
+        margin-inline-start: auto;
         font-size: 2.125rem;
         font-weight: 600;
         line-height: 1;
@@ -2142,6 +2159,11 @@
         -webkit-hyphenate-limit-before: 4;
         -webkit-hyphenate-limit-after: 4;
         -webkit-line-clamp: 6;
+    }
+
+    .media-mate .media-front__foot {
+        gap: 0.375rem;
+        font-size: 0.875rem;
     }
 
     .media-mate .media-front__foot > strong {
