@@ -111,7 +111,7 @@ class theme_global_customizer extends DJS_Theme_Customizer {
 
         // Hauptmenue (functions/menu/catalog_menu.php)
         $this->option($wp_customize, "catalog_menu_group", [
-            "label" => esc_html__("Errors & solutions, guides and media library under one menu item", "djs-wallstreet-pro"),
+            "label" => esc_html__("Errors & solutions, guides, toolbox and databox under one menu item", "djs-wallstreet-pro"),
             "description" => esc_html__("Saves space in the header: as soon as at least two of these overviews are at the top level of the main menu, they move into a common submenu. The saved menu stays unchanged.", "djs-wallstreet-pro"),
             "section" => "themeoptions_section_settings",
             "type" => "checkbox",
@@ -120,8 +120,8 @@ class theme_global_customizer extends DJS_Theme_Customizer {
 
         $this->option($wp_customize, "catalog_menu_label", [
             "label" => esc_html__("Name of this menu item", "djs-wallstreet-pro"),
-            /* translators: %s: default name of the menu item, e.g. "Knowledge" */
-            "description" => esc_html(sprintf(__("Empty: %s", "djs-wallstreet-pro"), __("Knowledge", "djs-wallstreet-pro"))),
+            /* translators: %s: default name of the menu item, e.g. "Help & tools" */
+            "description" => esc_html(sprintf(__("Empty: %s", "djs-wallstreet-pro"), __("Help & tools", "djs-wallstreet-pro"))),
             "section" => "themeoptions_section_settings",
             "type" => "text",
             "priority" => 100,

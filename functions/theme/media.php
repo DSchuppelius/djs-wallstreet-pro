@@ -90,6 +90,7 @@ function djs_media_pages(): DJS_Catalog_Pages {
         "stations"     => "djs_media_stations",
         "above"        => "djs_media_above",
         "area_page"    => "djs_media_area_page",
+        "in_menu_group" => false,
     ]);
 }
 djs_media_pages()->hooks();

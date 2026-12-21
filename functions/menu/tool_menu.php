@@ -53,6 +53,33 @@ function djs_tool_menu_item(int $id, int $parent, string $title, string $url, ar
     ];
 }
 
+/** Platzhalter fuer das Menue der Tools? Ihre Art (DJS_TOOL_KIND_*) nach der CSS-Klasse des Menuepunkts, sonst "". */
+function djs_tool_menu_holder(object $item): string {
+    $classes = (array) ($item->classes ?? []);
+    if (in_array('djs-toolbox-menu', $classes, true)) {
+        return DJS_TOOL_KIND_TOOL;
+    }
+    return in_array('djs-databox-menu', $classes, true) ? DJS_TOOL_KIND_DATA : '';
+}
+
+/** Steht der Menuepunkt fuer die ganze Toolbox oder Databox - als Platzhalter oder als Link zur Uebersicht? Ihre Art, sonst "". */
+function djs_tool_menu_overview(object $item): string {
+    if (!djs_tools_available()) {
+        return '';
+    }
+    $kind = djs_tool_menu_holder($item);
+    if ($kind !== '') {
+        return $kind;
+    }
+    $url = untrailingslashit((string) ($item->url ?? ''));
+    foreach ([DJS_TOOL_KIND_TOOL, DJS_TOOL_KIND_DATA] as $kind) {
+        if ($url !== '' && $url === untrailingslashit(djs_tool_archive_url($kind))) {
+            return $kind;
+        }
+    }
+    return '';
+}
+
 // Beschriftung eines Tools im Menue: der kurze "Titel im Menue", sonst der Titel des Tools.
 function djs_tool_menu_title(array $tool): string {
     $short = trim((string) ($tool['menu_title'] ?? ''));
@@ -234,11 +261,9 @@ function djs_tool_menu_inject($items) {
 
     $holders = [];
     foreach ($items as $item) {
-        $classes = (array) ($item->classes ?? []);
-        if (in_array('djs-toolbox-menu', $classes, true)) {
-            $holders[(int) $item->ID] = DJS_TOOL_KIND_TOOL;
-        } elseif (in_array('djs-databox-menu', $classes, true)) {
-            $holders[(int) $item->ID] = DJS_TOOL_KIND_DATA;
+        $kind = djs_tool_menu_holder($item);
+        if ($kind !== '') {
+            $holders[(int) $item->ID] = $kind;
         }
     }
     if (!$holders) {

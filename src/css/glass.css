@@ -191,9 +191,9 @@
 
     /* Untermenues ab der zweiten Ebene: deckend. Der Blur wirkt innerhalb des Glas-Menues nicht,
        und ein nach oben gerueckter oder zurueckklappender Bereich liegt ueber der ersten Ebene -
-       deren Text schiene sonst durch. Nicht im rollbaren Menue (dort liegen sie in der Liste). */
+       deren Text schiene sonst durch. Nicht, wo sie in der Liste liegen. */
     @media (width >= 70rem) {
-        .site-menu .sub-menu:not(.is-scroll) .sub-menu {
+        .site-menu .sub-menu:not(.is-inline) .sub-menu {
             background: linear-gradient(var(--glass-popover), var(--glass-popover)) var(--color-base-200);
         }
     }

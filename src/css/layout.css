@@ -750,9 +750,7 @@
 
         /*
          * Niedrige Bildschirme: Ein Untermenue, das nicht in die Fensterhoehe passt, bekommt von
-         * theme.js (fitSubmenu) eine Hoechsthoehe und laesst sich rollen. Seitlich aufklappende
-         * Untermenues wuerden darin abgeschnitten - sie liegen dort eingerueckt in der Liste und
-         * klappen per Klick auf den Pfeil auf (wie im Menue schmaler Bildschirme).
+         * theme.js (fitSubmenu) eine Hoechsthoehe und laesst sich rollen.
          */
         .site-menu .sub-menu.is-scroll {
             overflow: hidden auto;
@@ -817,7 +815,13 @@
             right: 100%;
         }
 
-        .site-menu .sub-menu.is-scroll .sub-menu {
+        /*
+         * Untermenues in der Liste statt daneben (.is-inline): Im rollbaren Menue wuerden sie seitlich
+         * abgeschnitten, und wo neben einer Spalte kein Platz mehr ist, laegen sie ueber der davor
+         * (theme.js, placeChildren). Sie klappen eingerueckt per Klick auf den Pfeil auf, wie im Menue
+         * schmaler Bildschirme.
+         */
+        .site-menu .sub-menu.is-inline .sub-menu {
             position: static;
             display: none;
             min-width: 0;
@@ -837,20 +841,20 @@
             transition: none;
         }
 
-        .site-menu .sub-menu.is-scroll .sub-menu::before {
+        .site-menu .sub-menu.is-inline .sub-menu::before {
             content: none;
         }
 
-        .site-menu .sub-menu.is-scroll li.is-open > .sub-menu {
+        .site-menu .sub-menu.is-inline li.is-open > .sub-menu {
             display: block;
         }
 
         /* Pfeil nach unten bzw. (offen) nach oben statt zur Seite; :is() hebt die Regel ueber .flip */
-        .site-menu .sub-menu.is-scroll li:is(li, .flip) > .site-menu__row .site-menu__chevron {
+        .site-menu .sub-menu.is-inline li:is(li, .flip) > :is(.site-menu__row, .site-menu__parent) .site-menu__chevron {
             rotate: 0deg;
         }
 
-        .site-menu .sub-menu.is-scroll li:is(li, .flip).is-open > .site-menu__row .site-menu__chevron {
+        .site-menu .sub-menu.is-inline li:is(li, .flip).is-open > :is(.site-menu__row, .site-menu__parent) .site-menu__chevron {
             rotate: 180deg;
         }
 
@@ -885,7 +889,7 @@
             rotate: -90deg;
         }
 
-        .site-menu .sub-menu li.flip>.site-menu__row .site-menu__chevron {
+        .site-menu .sub-menu li.flip>:is(.site-menu__row, .site-menu__parent) .site-menu__chevron {
             rotate: 90deg;
         }
 

@@ -52,6 +52,7 @@ final class DJS_Catalog_Pages {
      *   page         Funktion: die aufgerufene Seite unterhalb der Uebersicht ["title", "url", "intro", "entries"] oder null
      *   stations     Funktion(Beitrags-ID): Stationen vor dem Eintrag statt seines Bereichs, je ["label", "url"]; leer = der Bereich
      *   area_page    Funktion(Bereich): der Bereich innerhalb einer Unterseite ["title", "url", "entries"] oder null
+     *   in_menu_group false: behaelt im Hauptmenue seinen eigenen Punkt (functions/menu/catalog_menu.php); ohne Angabe true
      *   above        Funktion: Stationen zwischen der Uebersicht und der Seite eines Bereichs, je ["label", "url"]
      */
     public function __construct(private array $config) {
@@ -276,6 +277,11 @@ final class DJS_Catalog_Pages {
         }
         return $type === "custom" && $this->available()
             && in_array(untrailingslashit((string) ($item->url ?? "")), array_map("untrailingslashit", $this->urls()), true);
+    }
+
+    /** Steht die Uebersicht im Hauptmenue unter dem gemeinsamen Punkt? */
+    public function in_menu_group(): bool {
+        return (bool) ($this->config["in_menu_group"] ?? true);
     }
 
     /** Einleitung aus den Einstellungen (HTML, wie eingegeben). */
