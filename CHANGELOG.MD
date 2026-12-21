@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.78.3:
+
+1. Server-Regeln: Jetpack ist von der Bremse ausgenommen, nach den Adressen, die Automattic veroeffentlicht. Die Sicherung (VaultPress) ruft Tausende Seiten nacheinander ab und waere nach dem Scharfstellen gesperrt worden. Nach dem Einspielen install.sh noch einmal starten
+2. server/log-report.py rechnet aus, wen die Bremse im ausgewerteten Zeitraum gesperrt haette, und nennt die Programme beim Namen ("SemrushBot/7", "Chrome 159, Windows") statt mit der abgeschnittenen Kennung
+3. Tests: Bremse, Namen und einfache Adresslisten (tests/server-install.test.mjs)
+
 #### Version 3.78.2:
 
 1. Behoben: server/log-report.py brach ab, wenn ein Protokoll nur noch eine tote Verknuepfung ist - unter ISPConfig bei jeder Website ohne aktuelle Zugriffe. Solche Dateien laesst es aus, eine Datei mit zwei Namen zaehlt es einmal

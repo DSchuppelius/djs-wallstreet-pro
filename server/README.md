@@ -12,7 +12,7 @@ Regeln fuer fail2ban, die zum Theme DJS-Wallstreet-Pro gehoeren. Das Theme sagt 
 
 - Gezaehlt werden nur Seiten: keine Bilder, Schriften und Skripte, keine Verwaltung, keine REST-Schnittstelle, keine Weiterleitungen.
 - Gesperrt werden nur die Ports 80 und 443. SSH bleibt offen, niemand schliesst sich aus.
-- Suchmaschinen und KI-Suchen, die sich an die robots.txt halten, sind ausgenommen - nach den Adressen, die ihre Betreiber veroeffentlichen, nicht nach dem Namen. Den kann jeder schreiben. Die Listen stehen in `known-crawlers.json` und werden woechentlich geladen.
+- Suchmaschinen und KI-Suchen, die sich an die robots.txt halten, sind ausgenommen - nach den Adressen, die ihre Betreiber veroeffentlichen, nicht nach dem Namen. Den kann jeder schreiben. Die Listen stehen in `known-crawlers.json` und werden woechentlich geladen. Ausgenommen ist auch Jetpack, dessen Sicherung die Website mit Tausenden Abrufen nacheinander liest.
 - Zaehlen und Sperren gelten je Adresse. Ein Programm mit Tausenden Adressen haelt das nicht auf.
 
 ## Einrichten
@@ -54,7 +54,7 @@ Nach einer Aktualisierung des Themes, die diesen Ordner aendert, `install.sh` no
 sudo python3 log-report.py
 ```
 
-Die Auswertung der letzten 24 Stunden teilt die Abrufe ein: gepruefte Suchmaschinen, Programme, die sich so nennen, Browser - und solche, die sich als Browser ausgeben, aber nie ein Stylesheet oder Bild laden. Letztere sind meist Programme, die ihre Abrufe auf viele Adressen verteilen; die Jails sehen sie nicht. Der Bericht nennt Netze statt einzelner Adressen und liest nur. Kurzer Zeitraum: `--hours 1`.
+Die Auswertung der letzten 24 Stunden teilt die Abrufe ein: gepruefte Suchmaschinen, Programme, die sich so nennen, Browser - und solche, die sich als Browser ausgeben, aber nie ein Stylesheet oder Bild laden. Letztere sind meist Programme, die ihre Abrufe auf viele Adressen verteilen; die Jails sehen sie nicht. Am Ende steht, wen die Bremse in dieser Zeit gesperrt haette - so laesst sich vor dem Scharfstellen pruefen, ob ein Dienst darunter ist, der weiterlaufen soll (Sicherung, Ueberwachung). Der Bericht nennt Netze statt einzelner Adressen und liest nur. Kurzer Zeitraum: `--hours 1`.
 
 ## Schaerfer oder milder
 
