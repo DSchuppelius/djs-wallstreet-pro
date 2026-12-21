@@ -47,6 +47,8 @@ final class DJS_Catalog_Pages {
      * Auf Wunsch:
      *   all          Funktion wie catalog, dazu Eintraege, die eine Seite haben, aber nicht in der Uebersicht stehen
      *   index        Funktion: das Verzeichnis (DJS_Network_Index) - sagt, ob es Eintraege gibt, ohne sie zu laden
+     *   shown        Funktion(Eintrag): der Eintrag, wie ihn die Website zeigt, z. B. unter einem gemeinsamen Bereich
+     *   moved        Funktion(Kurzname): der Bereich, unter dem ein frueherer jetzt steht, "" ohne; seine Adresse zeigt diesen
      *   page         Funktion: die aufgerufene Seite unterhalb der Uebersicht ["title", "url", "intro", "entries"] oder null
      *   stations     Funktion(Beitrags-ID): Stationen vor dem Eintrag statt seines Bereichs, je ["label", "url"]; leer = der Bereich
      *   area_page    Funktion(Bereich): der Bereich innerhalb einer Unterseite ["title", "url", "entries"] oder null
@@ -57,6 +59,12 @@ final class DJS_Catalog_Pages {
 
     private function call(string $name, ...$args) {
         return $this->config[$name](...$args);
+    }
+
+    /** Eintraege aus einer Funktion der Einstellungen (catalog, all), wie die Website sie zeigt (shown). */
+    private function load(string $name, ...$args): array {
+        $entries = $this->call($name, ...$args);
+        return isset($this->config["shown"]) ? array_map($this->config["shown"], $entries) : $entries;
     }
 
     private function type(): string {
@@ -97,7 +105,7 @@ final class DJS_Catalog_Pages {
      * @return array<int, array<string, mixed>>
      */
     public function entries(string $area = ""): array {
-        $entries = $this->call("catalog");
+        $entries = $this->load("catalog");
         if ($area === "") {
             return $entries;
         }
@@ -113,7 +121,7 @@ final class DJS_Catalog_Pages {
 
     /** Alle Eintraege mit einer Seite, auch die, die in der Uebersicht fehlen. */
     private function all(): array {
-        return $this->call(isset($this->config["all"]) ? "all" : "catalog");
+        return $this->load(isset($this->config["all"]) ? "all" : "catalog");
     }
 
     /** Gibt es Eintraege? Das fragt jede Seite der Website (Suche im Header, Menue). */
@@ -174,6 +182,16 @@ final class DJS_Catalog_Pages {
         if ($slug === "") {
             return null;
         }
+        $area = $this->named_area($slug);
+        if (!$area && isset($this->config["moved"]) && ($moved = $this->call("moved", $slug)) !== "") {
+            $area = $this->named_area($moved);
+        }
+        // Seite eines Bereichs, der noch keinen Eintrag hat
+        return $area ?? ($term instanceof WP_Term ? ["slug" => $slug, "name" => $term->name, "icon" => $this->call("default_icon")] : null);
+    }
+
+    /** Der Bereich mit diesem Kurznamen, sofern es dort Eintraege gibt. */
+    private function named_area(string $slug): ?array {
         foreach ($this->call("groups", $this->all()) as $top) {
             if ($top["slug"] === $slug) {
                 return ["slug" => $slug, "name" => $top["name"], "icon" => $top["icon"]];
@@ -185,8 +203,7 @@ final class DJS_Catalog_Pages {
                 }
             }
         }
-        // Seite eines Bereichs, der noch keinen Eintrag hat
-        return $term instanceof WP_Term ? ["slug" => $slug, "name" => $term->name, "icon" => $this->call("default_icon")] : null;
+        return null;
     }
 
     /** Zeile ueber dem Titel (Vorschaubild): Bereich und Kennung. */
@@ -213,7 +230,7 @@ final class DJS_Catalog_Pages {
      * @return array<int, array{0: string, 1: string, 2: string}>
      */
     public function outline(): array {
-        $entries = $this->call("catalog");
+        $entries = $this->load("catalog");
         if (!$entries) {
             return [];
         }
@@ -383,7 +400,7 @@ final class DJS_Catalog_Pages {
             "methods"             => "GET",
             "permission_callback" => "__return_true",
             "callback"            => function (): WP_REST_Response {
-                $response = new WP_REST_Response(array_map($this->config["suggest"], $this->call("catalog", $this->suggest_scope())));
+                $response = new WP_REST_Response(array_map($this->config["suggest"], $this->load("catalog", $this->suggest_scope())));
                 $response->header("Cache-Control", "public, max-age=600");
                 return $response;
             },

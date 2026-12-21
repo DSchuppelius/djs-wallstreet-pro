@@ -19,7 +19,7 @@
  *   - Filmtipps: jede Reihe der Plakatwand voll, Gruppen, Schrift der Plakate
  *   - Musik: Regale, Kisten, Namen und Zeilen der Platten
  *   - Sammlungen: eigene Seite, Link nur zur selben Art, Stationen in den Brotkruemeln, Angaben fuer media.js
- *   - Merken: Schluessel in Kurzform; Zitate: Filme nach Zahl
+ *   - Merken: Schluessel in Kurzform; Zitate: Filme nach Zahl, alle unter einem Thema
  */
 
 PHP_SAPI === "cli" || exit;
@@ -129,7 +129,7 @@ function djs_media_all(): array {
     return $GLOBALS["all"];
 }
 function djs_media_catalog(string $scope = ""): array {
-    return array_values(array_filter($GLOBALS["all"], static fn(array $entry): bool => $entry["kind"] !== "sound" && $entry["state"] !== "gone"));
+    return array_values(array_filter($GLOBALS["all"], static fn(array $entry): bool => $entry["state"] !== "gone"));
 }
 function djs_media_index(): array {
     return array_values(array_filter($GLOBALS["all"], static fn(array $entry): bool => $entry["state"] !== "gone"));
@@ -410,7 +410,9 @@ check("Sammlung: Der Name fuehrt zu ihrer Seite, dort steht er allein; zeigt das
     djs_media_collection_link(["slug" => "erde", "name" => "Erde"], "films", $kinds),
 ], ['<a class="media-collection" href="https://eigene.example/mediathek/?area=beats4criticalmass">Beats &amp; Mass<span class="material-icons" aria-hidden="true">chevron_right</span></a>', "Beats &amp; Mass", '<a class="media-collection" href="https://eigene.example/mediathek/films/?area=erde">Erde<span class="material-icons" aria-hidden="true">chevron_right</span></a>']);
 // "Erde" zeigt die Sendungen; auf der Seite der Filmtipps gehoert es zu ihnen und hat eine eigene Adresse
-check("Sammlung: ein Thema innerhalb einer Unterseite", [djs_media_area_page(["slug" => "erde", "name" => "Erde"]), djs_media_collection_of([["slug" => "erde", "name" => "Erde"]], "films"), djs_media_collection_of([["slug" => "erde", "name" => "Erde"]], "shows")], [null, "https://eigene.example/mediathek/films/?area=erde", "https://eigene.example/mediathek/?area=erde"]);
+$area = static fn(): array => array_merge(array_slice($page = djs_media_area_page(["slug" => "erde", "name" => "Erde"]), 0, 2), [array_column($page["entries"], "id")]);
+check("Sammlung: Die Seite eines Themas nennt nur, was sie zeigt - ohne den Filmtipp zum selben Thema", $area(), ["title" => "Media library", "url" => "https://eigene.example/mediathek/?area=erde", 0 => [4, 6]]);
+check("Sammlung: ein Thema innerhalb einer Unterseite", [djs_media_collection_of([["slug" => "erde", "name" => "Erde"]], "films"), djs_media_collection_of([["slug" => "erde", "name" => "Erde"]], "shows")], ["https://eigene.example/mediathek/films/?area=erde", "https://eigene.example/mediathek/?area=erde"]);
 check("Sammlung: Adresse eines Eintrags ist die seines Unterthemas, ohne Thema keine", [djs_media_collection_of([["slug" => "mitdemrad", "name" => "Mit dem Rad"], ["slug" => "beats", "name" => "Beats"]], "music"), djs_media_collection_of([["slug" => "mitdemrad", "name" => "Mit dem Rad"]], "music"), djs_media_collection_of([], "music")], ["https://eigene.example/mediathek/?area=beats", "https://eigene.example/mediathek/?area=mitdemrad", ""]);
 $only = djs_media_crates(djs_media_kind_entries("music", "beats4criticalmass"));
 check("Sammlung: eine Kiste mit allen Platten", [count($only), count($only[0]["crates"]), array_column($only[0]["crates"][0]["entries"], "id")], [1, 1, [1, 2]]);
@@ -466,6 +468,25 @@ check("Merken: Teil von allen, %s setzt das Skript ein", djs_media_part_of(1200)
 check("Merken: Abhaken laesst sich, was man einmal ansieht", array_map("djs_media_can_be_seen", ["shows", "films", "own", "music", "sounds"]), [true, true, false, false, false]);
 $quote = static fn(int $id, string $film): array => $entry($id, ["kind" => "sound", "quote" => true, "source" => $film]);
 check("Zitate: Filme nach Zahl, ohne Angabe zuletzt", djs_media_quote_films([$quote(1, ""), $quote(2, "Fight Club"), $quote(3, ""), $quote(4, "Alien"), $quote(5, "Alien"), $quote(6, "Zoolander")]), ["Alien" => 2, "Fight Club" => 1, "Zoolander" => 1, "" => 2]);
+
+// Zitate liegen in Themen nach ihrer Herkunft; die Website zeigt sie unter einem. "TV" hat auch eine Sendung und bleibt ihr Thema.
+$from   = static fn(string $slug): array => ["area" => ["slug" => $slug, "name" => strtoupper($slug), "icon" => ""], "sub" => null];
+$quoted = static fn(int $id, string $slug): array => $from($slug) + $quote($id, "Alien");
+$one    = ["slug" => "zitate", "name" => "Quotes", "icon" => "format_quote"];
+$all    = [$quoted(1, "sfx"), $quoted(2, "tv"), $entry(3, $from("tv")), $entry(4, ["kind" => "sound"] + $from("tiere")), $entry(5, ["quote" => false])];
+check("Zitate: ein gemeinsames Thema, alles andere bleibt", [djs_media_shown($quoted(1, "sfx"))["area"], djs_media_shown(["sub" => ["slug" => "x"]] + $quoted(1, "sfx"))["sub"], djs_media_shown($all[4]) === $all[4], djs_media_shown($all[3]) === $all[3]], [$one, null, true, true]);
+check("Zitate: Sammlungen der Geraeusche", array_map(static fn(array $group): array => [$group["name"], count($group["entries"])], djs_media_by_topic(djs_media_kind_entries("sounds"))), ["zitate" => ["Quotes", 2], "tiere" => ["TIERE", 1]]);
+check("Zitate: ihre Seite zeigt Geraeusche, die Themen dahinter keine eigene mehr", djs_media_page_kinds(), ["zitate" => "sounds", "tv" => "shows", "tiere" => "sounds", "erde" => "shows"]);
+check("Zitate: Thema auf der Seite eines Zitats und Vorschlag der Suche", [djs_media_path(1), djs_media_collection_of(djs_media_path(1), "sounds"), djs_media_suggestion(djs_media_pages()->entry(1))["s"]], [[$one], "https://eigene.example/mediathek/?area=zitate", "Quotes"]);
+$opened = static function (string $slug) use ($pages): array {
+    $GLOBALS["query"]["area"] = $slug;
+    $page = $pages(["catalog" => "djs_media_catalog", "shown" => "djs_media_shown", "moved" => "djs_media_moved_topic"]);
+    return [$page->area()["slug"] ?? null, $page->heading(), $page->canonical()];
+};
+check("Zitate: fruehere Adressen zeigen das gemeinsame Thema, ein Thema mit anderen Eintraegen bleibt, Unbekanntes zaehlt nicht", array_column(array_map($opened, ["zitate", "sfx", "tv", "tiere", "gibtsnicht"]), 0), ["zitate", "zitate", "tv", "tiere", null]);
+check("Zitate: Titel und Canonical einer frueheren Adresse", $opened("sfx"), ["zitate", "Mediathek – Quotes", "https://eigene.example/mediathek/?area=zitate"]);
+check("Zitate: fuer Programme ein Eintrag (llms.txt)", array_column($pages(["catalog" => "djs_media_catalog", "shown" => "djs_media_shown", "about" => ""])->outline(), 2, 0), ["Mediathek" => "", "Quotes" => "2 entries", "TV" => "1 entry", "TIERE" => "1 entry", "Erde" => "1 entry"]);
+$all = $query = [];
 
 /* ---------- Passt dazu ---------- */
 

@@ -27,7 +27,7 @@ foreach ($groups as $group) {
     $jumps["media-sounds-" . $group["slug"]] = [(string) $group["name"], count($group["entries"])];
 }
 if ($quotes) {
-    $jumps["media-quotes-title"] = [__("Film and television", "djs-wallstreet-pro"), count($quotes)];
+    $jumps["media-quotes-title"] = [(string) $quotes[0]["area"]["name"], count($quotes)];
 } ?>
 <article class="entry entry--page surface-card">
     <div class="entry__body media-sounds" data-media-sounds>
@@ -59,7 +59,7 @@ if ($quotes) {
             </section>
         <?php }
         if ($quotes) {
-            get_template_part("template-parts/media/quotes", null, ["quotes" => $quotes]);
+            get_template_part("template-parts/media/quotes", null, ["quotes" => $quotes, "kinds" => $kinds, "topic" => $topic]);
         }
         if ($topic !== "") {
             get_template_part("template-parts/media/collections", null, ["groups" => djs_media_by_topic(djs_media_kind_entries("sounds")), "kind" => "sounds", "topic" => $topic]);

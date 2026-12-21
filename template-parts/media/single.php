@@ -25,7 +25,7 @@ while (have_posts()) {
     $locked  = post_password_required($post);
     $media   = $locked ? null : djs_media_facts($post);
     $gone    = ($media["state"] ?? "") === "gone";
-    $path    = djs_tools_area_path($post_id, MEDIA_TAXONOMY);
+    $path    = djs_media_path($post_id);
     $key     = djs_media_key(["blog_id" => get_current_blog_id(), "id" => $post_id]);
     $kind    = djs_media_kind_of_post($post_id);
     // Ohne eigenen Text der Kurztext des Anbieters, mit seinem Namen
