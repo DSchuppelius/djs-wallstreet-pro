@@ -23,10 +23,10 @@ Voraussetzung: root auf dem Server, fail2ban (`apt install fail2ban`), Apache od
 
     ```sh
     cd /pfad/zu/wp-content/themes/<theme>/server
-    sudo sh install.sh --allow <eigene Adresse>
+    sudo sh install.sh --allow "${SSH_CLIENT%% *}"
     ```
 
-    Findet es die Protokolle nicht: `--log '/pfad/*access.log'`. Liegt eine Website mit eigenem Protokoll woanders, `--log` mehrfach angeben.
+    `--allow` nimmt eine Adresse von allen Sperren aus, hier die, von der aus die SSH-Sitzung kommt. Findet es die Protokolle nicht: `--log '/pfad/*access.log'`. Liegt eine Website mit eigenem Protokoll woanders, `--log` mehrfach angeben.
 
 2. Nach drei bis sieben Tagen nachsehen, wen es getroffen haette. Der Link der Falle steht erst zwei Tage nach der Aktualisierung des Themes in den Seiten:
 
