@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.70.2:
+
+1. Mediathek, Seite einer Playlist: Der Player von Spotify ist deutlich hoeher, drei Viertel des Bildschirms, hoechstens 704 px. Bisher waren es 312 px bei 1440 px Breite und 141 px auf dem Handy, dort blieb von der Titelliste nichts uebrig
+2. Behoben, Beitraege: WordPress haelt Einbettungen von Spotify fuer Videos in 21:9, das Theme uebernahm das. Jetzt gilt ueberall die Hoehe, die Spotify mitgibt (352 px mit Titelliste)
+3. Tests: Einbettungen von Spotify (tests/list-embed.test.php)
+
 #### Version 3.70.1:
 
 1. Behoben, Musik: In Kisten mit vielen Platten war nur ein Teil zu sehen, bei "Beats 4 Critical Mass" 12 von 23. Der Rest lag in einer seitlich scrollenden Reihe, deren Leiste die Front der Kiste verdeckte, und das Mausrad bewegte sie nicht. Jetzt waechst jede Kiste mit ihren Platten (bei 1440 px stehen alle 23 in einer Reihe); was nicht nebeneinander passt, steht auf einem weiteren Brett dahinter. Seitlich scrollt nichts mehr

@@ -289,6 +289,12 @@
         aspect-ratio: 1 / 2;
     }
 
+    /* Spotify ist kein Video: volle Breite, die Hoehe bringt der Player mit (functions/content/embeds.php) */
+    .entry-content .wp-block-embed.is-provider-spotify iframe {
+        display: block;
+        width: 100%;
+    }
+
     /* ---- Buttons, Trenner, Gruppen ------------------------------- */
     /* Knoepfe aus WordPress-Bloecken. Der Button-Block ist der Glanz-Button des Themes (glass.css,
        blocks.css). Sein Stil "Kontur" und die Knoepfe anderer Bloecke (z. B. Download im Datei-Block)

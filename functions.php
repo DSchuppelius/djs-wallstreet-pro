@@ -123,6 +123,7 @@ $djs_dateien = [
     'scripts/custom_style',
     'font/font',
     'content/content',
+    'content/embeds',
     'excerpt/excerpt',
     'breadcrumbs/breadcrumbs',
     'testimonials/testimonials',
