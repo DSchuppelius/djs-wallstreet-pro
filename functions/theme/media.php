@@ -49,7 +49,7 @@ const DJS_MEDIA_FULL_QUOTE = 47;
 /** Ab so vielen Minuten kommt ein Video ins Abendprogramm. */
 const DJS_MEDIA_EVENING_MIN = 8;
 /** Namen der Anbieter nach einem Teil ihrer Domain; dieselben in media.js (HOSTS). */
-const DJS_MEDIA_HOSTS = ["spotify" => "Spotify", "youtube" => "YouTube", "zdf.de" => "ZDF", "3sat.de" => "3sat", "arte.tv" => "ARTE", "ardmediathek.de" => "ARD"];
+const DJS_MEDIA_HOSTS = ["spotify" => "Spotify", "youtube" => "YouTube", "zdf.de" => "ZDF", "3sat.de" => "3sat", "arte.tv" => "ARTE", "ardmediathek.de" => "ARD", "facebook.com" => "Facebook"];
 /** Kurzname des gemeinsamen Themas aller Zitate (?area=zitate), siehe djs_media_shown(). */
 const DJS_MEDIA_QUOTES_TOPIC = "zitate";
 /** Grenzen der Laufzeiten im Katalog, in Minuten; die letzte Saeule ist nach oben offen. */

@@ -1398,8 +1398,8 @@
     const RESUME = "djs-media-resume";
     const agreed = () => typeof window.getConsentCookie === "function" && window.getConsentCookie("cookieconsent_estatus") === "allow";
     // Namen der Anbieter nach einem Teil ihrer Domain (DJS_MEDIA_HOSTS)
-    const HOSTS = { spotify: "Spotify", youtube: "YouTube", "zdf.de": "ZDF", "3sat.de": "3sat", "arte.tv": "ARTE", "ardmediathek.de": "ARD" };
-    // So bittet man einen Player, gleich zu spielen; die ARD kennt dafuer nichts
+    const HOSTS = { spotify: "Spotify", youtube: "YouTube", "zdf.de": "ZDF", "3sat.de": "3sat", "arte.tv": "ARTE", "ardmediathek.de": "ARD", "facebook.com": "Facebook" };
+    // So bittet man einen Player, gleich zu spielen; die ARD kennt dafuer nichts, Facebook schaltet dann nur den Ton aus
     const AUTOPLAY = { YouTube: ["autoplay", "1"], ZDF: ["autoPlay", "true"], "3sat": ["autoPlay", "true"], ARTE: ["autoplay", "true"] };
     const hostOf = (url) => {
         try {
