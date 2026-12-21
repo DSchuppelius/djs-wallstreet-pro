@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.78.2:
+
+1. Behoben: server/log-report.py brach ab, wenn ein Protokoll nur noch eine tote Verknuepfung ist - unter ISPConfig bei jeder Website ohne aktuelle Zugriffe. Solche Dateien laesst es aus, eine Datei mit zwei Namen zaehlt es einmal
+2. Tests: Verknuepfungen (tests/server-install.test.mjs)
+
 #### Version 3.78.1:
 
 1. Behoben: In der robots.txt fehlte das Verbot der Falle in der Gruppe, die WP-Optimize anhaengt. Falle und Vorbehalt kommen jetzt nach allen Plugins

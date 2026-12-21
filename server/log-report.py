@@ -50,35 +50,53 @@ def logs(local):
     return found.group(1).split() if found else []
 
 
+def files(patterns):
+    """Die Dateien zu den Mustern, jede einmal. Unter ISPConfig ist access.log eine Verknuepfung auf die
+    Datei des Tages - ohne Zugriffe zeigt sie ins Leere, und neben *access.log stuende sie doppelt."""
+    return sorted({os.path.realpath(name) for pattern in patterns for name in glob.glob(pattern) if os.path.isfile(name)})
+
+
 def networks(cache):
+    """Bereiche der Suchmaschinen, nach dem Anfang der Adresse abgelegt (djs-known-crawler nimmt keine groesseren)"""
+    found = collections.defaultdict(list)
     try:
         with open(cache, encoding="utf-8") as file:
-            return [ipaddress.ip_network(network) for group in json.load(file).values() for network in group]
+            for group in json.load(file).values():
+                for network in map(ipaddress.ip_network, group):
+                    found[area(network.network_address)].append(network)
     except (OSError, ValueError):
-        return []
+        pass
+    return found
 
 
 def area(address):
     """Das Netz statt der Adresse: IPv4 /16, IPv6 /32"""
     ip = ipaddress.ip_address(address)
-    return str(ipaddress.ip_network("%s/%d" % (address, 16 if ip.version == 4 else 32), strict=False))
+    return str(ipaddress.ip_network("%s/%d" % (ip, 16 if ip.version == 4 else 32), strict=False))
 
 
-def read(files, hours):
+def lines(names):
+    for name in names:
+        try:
+            with open(name, encoding="utf-8", errors="replace") as file:
+                yield from file
+        except OSError as error:
+            print("Uebersprungen: %s" % error, file=sys.stderr)
+
+
+def read(names, hours):
     page, rows, newest = page_pattern(), [], None
-    for name in files:
-        with open(name, encoding="utf-8", errors="replace") as file:
-            for line in file:
-                found = LINE.match(line)
-                if not found:
-                    continue
-                try:
-                    ipaddress.ip_address(found["address"])
-                    time = datetime.datetime.strptime(found["time"], "%d/%b/%Y:%H:%M:%S %z")
-                except ValueError:
-                    continue
-                newest = time if newest is None or time > newest else newest
-                rows.append((time, found["address"], bool(page.match(line)), int(found["status"]), found["request"], found["agent"] or ""))
+    for line in lines(names):
+        found = LINE.match(line)
+        if not found:
+            continue
+        try:
+            ipaddress.ip_address(found["address"])
+            time = datetime.datetime.strptime(found["time"], "%d/%b/%Y:%H:%M:%S %z")
+        except ValueError:
+            continue
+        newest = time if newest is None or time > newest else newest
+        rows.append((time, found["address"], bool(page.match(line)), int(found["status"]), found["request"], found["agent"] or ""))
     if newest is None:
         return []
     start = newest - datetime.timedelta(hours=hours)
@@ -98,11 +116,11 @@ def main():
     parser.add_argument("--local", default=LOCAL)
     parser.add_argument("--cache", default=CACHE)
     options = parser.parse_args()
-    files = sorted({name for pattern in options.files or logs(options.local) for name in glob.glob(pattern)})
-    if not files:
+    names = files(options.files or logs(options.local))
+    if not names:
         print("Keine Protokolle gefunden, bitte als Argument angeben", file=sys.stderr)
         return 1
-    rows = read(files, options.hours)
+    rows = read(names, options.hours)
     known = networks(options.cache)
 
     pages, extras, agents = collections.Counter(), collections.Counter(), collections.defaultdict(collections.Counter)
@@ -116,14 +134,14 @@ def main():
     kinds = {}
     for address in pages:
         ip = ipaddress.ip_address(address)
-        if any(ip.version == network.version and ip in network for network in known):
+        if any(ip in network for network in known.get(area(address), [])):
             kinds[address] = "known"
         elif any(ROBOT.search(agent) or len(agent) < 20 for agent in agents[address]):
             kinds[address] = "robot"
         else:
             kinds[address] = "human" if extras[address] else "hidden"
 
-    print("%d Protokolle, %g Stunden: %d Seiten von %d Adressen" % (len(files), options.hours, sum(pages.values()), len(pages)))
+    print("%d Protokolle, %g Stunden: %d Seiten von %d Adressen" % (len(names), options.hours, sum(pages.values()), len(pages)))
     print("\n  Adressen   Seiten  je Adresse  hoechstens")
     for kind, title in KINDS.items():
         numbers = [pages[address] for address in pages if kinds[address] == kind]
@@ -131,18 +149,18 @@ def main():
             print("  %8d  %7d  %10.1f  %10d  %s" % (len(numbers), sum(numbers), sum(numbers) / len(numbers), max(numbers), title))
 
     for kind in ("hidden", "robot"):
-        names, nets, paths = collections.Counter(), collections.Counter(), collections.Counter()
+        programs, nets, paths = collections.Counter(), collections.Counter(), collections.Counter()
         for _, address, page, _, request, agent in rows:
             if page and kinds[address] == kind:
-                names[agent or "(ohne Namen)"] += 1
+                programs[agent or "(ohne Namen)"] += 1
                 parts = request.split(" ")
                 paths["/" + parts[1].split("?")[0].strip("/").split("/")[0] if len(parts) > 1 else request] += 1
         for address in pages:
             if kinds[address] == kind:
                 nets[area(address)] += 1
-        if names:
+        if programs:
             print("\n== %s" % KINDS[kind])
-            table("Seiten je Programmname", names, 12)
+            table("Seiten je Programmname", programs, 12)
             table("Seiten je Bereich der Website", paths, 8)
             table("Adressen je Netz", nets, 8)
     return 0
