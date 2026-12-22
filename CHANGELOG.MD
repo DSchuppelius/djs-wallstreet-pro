@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.82.0:
+
+1. Neue Seitenschrift Space Grotesk (Customizer > Einstellungen (Typografie) > Lokale Schriftart > Schriftstil): die proportionale Schwester der Space Mono, technisch und nah am Logo in Monospace-Optik. Staerken 300 bis 700, gebaut wie die Schriften aus 3.81.0: lateinischer Teil und Rest getrennt, Ersatzschrift in ihren Massen
+2. Space Grotesk laeuft breiter als Rubik: Zeilen werden etwas laenger, das Menue passt weiterhin in eine Zeile
+3. Tests: Die Pruefungen aus 3.81.0 decken die neue Schrift ab (tests/site-fonts.test.php, tests/font-faces.test.mjs)
+
 #### Version 3.81.0:
 
 1. Sechs neue Seitenschriften (Customizer > Einstellungen (Typografie) > Lokale Schriftart > Schriftstil): Atkinson Hyperlegible Next, Fira Sans, Geist, IBM Plex Sans, Manrope und Saira. Alle mit echten Staerken von 300 bis 700 und aus dem Theme geladen, ohne Anfrage bei Google

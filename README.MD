@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.81.0
+- **Version:** 3.82.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -137,6 +137,7 @@ Wallstreet supports Custom Menu, Widgets and the following extra features:
     - Roboto (default)
     - Rubik
     - Saira
+    - Space Grotesk
     - Sulphur Point
  - Translation Ready 
  
@@ -415,7 +416,7 @@ stored value, the name in the Customizer and the font's stylesheet in `assets/cs
 served from the theme, nothing is loaded from Google. Values saved before stay valid; an unknown
 value falls back to El Messiri, as before.
 
-Atkinson Hyperlegible Next, Fira Sans, Geist, IBM Plex Sans, Manrope and Saira are built by
+Atkinson Hyperlegible Next, Fira Sans, Geist, IBM Plex Sans, Manrope, Saira and Space Grotesk are built by
 `tools/site-fonts.py` (Python with fontTools, brotli and skia-pathops; how to run it is in its
 header). It downloads the sources named in the list at a fixed commit, checks their SHA-256 and
 writes for every weight from 300 to 700:
