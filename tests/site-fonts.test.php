@@ -17,18 +17,27 @@
  *   - djs_site_font_file(): gewaehlte Schrift, unbekannte und leere Werte -> Rueckfallschrift
  *   - djs_site_font_choices(): alle Schriften, nach Namen sortiert, im Customizer genutzt
  *   - djs_site_font_parse(): ungueltige Eintraege fallen weg (Kuerzel, Name, Stylesheet ausserhalb)
+ *   - Schrift der Ueberschriften: djs_heading_font() nur fuer eine andere bekannte Schrift als die
+ *     Seitenschrift; djs_heading_font_css() bildet jedes Stylesheet vollstaendig auf "SiteHead" ab
+ *     (Staerken, Teile, Ersatzschriften, absolute Adressen), Sonderfaelle; Customizer, Vorgabe,
+ *     base.css, Einbindung und Vorschaubild nutzen sie
  */
 PHP_SAPI === "cli" || exit;
 
 $wurzel = dirname(__DIR__);
 define("ABSPATH", __DIR__ . "/");
 
-// Customizer-Wert der gewaehlten Schrift
+// Customizer-Werte der gewaehlten Schriften
 final class DJS_Wallstreet_Pro_Theme_Setup {
     public static string $font = "";
+    public static string $heading = "";
     public static function instance(): self { return new self(); }
-    public function get(string $key) { return $key === "local_font_style" ? self::$font : null; }
+    public function get(string $key) { return ["local_font_style" => self::$font, "local_heading_font" => self::$heading][$key] ?? null; }
 }
+// Pfade wie in WordPress (functions/scripts/scripts.php)
+const DJS_TEST_ASSETS = "https://example.org/wp-content/themes/djs-wallstreet-pro/assets";
+function get_template_directory(): string { return dirname(__DIR__); }
+function djs_asset_uri(string $relative_path): string { return DJS_TEST_ASSETS . "/" . ltrim($relative_path, "/"); }
 
 require $wurzel . "/functions/font/site_fonts.php";
 
@@ -176,6 +185,72 @@ check("Pruefen: nur gueltige Eintraege", array_keys($geprueft["fonts"]), ["gut"]
 check("Pruefen: Rueckfallschrift", $geprueft["fallback"], "gut");
 check("Pruefen: kaputtes JSON", djs_site_font_parse(null), ["fonts" => [], "fallback" => ""]);
 check("Pruefen: fonts kein Array", djs_site_font_parse(["fonts" => "x", "fallback" => 3]), ["fonts" => [], "fallback" => ""]);
+
+/* ---------- Schrift der Ueberschriften ---------- */
+
+check("Ueberschriften: nichts gewaehlt", djs_heading_font("", "rubik"), "");
+check("Ueberschriften: andere Schrift", djs_heading_font("geist", "rubik"), "geist");
+check("Ueberschriften: dieselbe Schrift laedt nichts zusaetzlich", djs_heading_font("rubik", "rubik"), "");
+check("Ueberschriften: El Messiri zur unbekannten Seitenschrift (= El Messiri)", djs_heading_font("el-messiri", "gibt-es-nicht"), "");
+check("Ueberschriften: unbekannt", djs_heading_font("gibt-es-nicht", "rubik"), "");
+check("Ueberschriften: Pfad als Wert", djs_heading_font("../../style", "rubik"), "");
+DJS_Wallstreet_Pro_Theme_Setup::$font    = "rubik";
+DJS_Wallstreet_Pro_Theme_Setup::$heading = "space-grotesk";
+check("Ueberschriften: aus dem Customizer", djs_heading_font(), "space-grotesk");
+$inline = djs_heading_font_inline_css();
+check("Ueberschriften: CSS mit den Dateien der Schrift", substr_count($inline, "url('" . DJS_TEST_ASSETS . "/css/fonts/space-grotesk/SpaceGrotesk-"), 20);
+DJS_Wallstreet_Pro_Theme_Setup::$heading = "rubik";
+check("Ueberschriften: wie die Seitenschrift, kein CSS", djs_heading_font_inline_css(), "");
+DJS_Wallstreet_Pro_Theme_Setup::$heading = "";
+check("Ueberschriften: Vorgabe, kein CSS", djs_heading_font_inline_css(), "");
+
+// Jede Seitenschrift ergibt als Schrift der Ueberschriften dieselben Regeln unter "SiteHead"
+$familien = static function (string $css): array {
+    preg_match_all('/@font-face\s*\{[^{}]*\}/i', (string) preg_replace('~/\*.*?\*/~s', "", $css), $regeln);
+    $je = [];
+    foreach ($regeln[0] as $regel) {
+        preg_match('/font-family\s*:\s*[\'"]?([^;\'"]+)/i', $regel, $f);
+        preg_match('/font-weight\s*:\s*([^;]+);/i', $regel, $w);
+        preg_match('/unicode-range\s*:\s*([^;]+);/i', $regel, $r);
+        preg_match_all('/url\(\s*[\'"]?([^\'")]+)/i', $regel, $u);
+        $je[trim($f[1] ?? "")][] = [trim($w[1] ?? ""), trim($r[1] ?? ""), array_map(static fn(string $url): string => basename($url), $u[1])];
+    }
+    return $je;
+};
+$basis = DJS_TEST_ASSETS . "/css/fonts/";
+foreach ($fonts as $slug => $font) {
+    $quelle = (string) file_get_contents("$ordner/{$font["stylesheet"]}");
+    $kopf   = djs_heading_font_css($quelle, $basis);
+    $vorher = $familien($quelle);
+    $nachher = $familien($kopf);
+    check("Ueberschriften $slug: SiteHead wie SiteFont", $nachher["SiteHead"] ?? null, $vorher["SiteFont"] ?? []);
+    check("Ueberschriften $slug: Ersatzschrift wie die der Seitenschrift", [$nachher["SiteHead Fallback"] ?? null, $nachher["SiteHead Fallback Roboto"] ?? null], [$vorher["SiteFont Fallback"] ?? [], $vorher["SiteFont Fallback Roboto"] ?? []]);
+    check("Ueberschriften $slug: keine anderen Familien", array_keys($nachher), ["SiteHead", "SiteHead Fallback", "SiteHead Fallback Roboto"]);
+    preg_match_all("/url\('([^']+)'\)/", $kopf, $adressen);
+    check("Ueberschriften $slug: jede Adresse absolut und vorhanden", array_values(array_filter($adressen[1], static fn(string $url): bool => !str_starts_with($url, $basis) || !is_file("$ordner/" . substr($url, strlen($basis))))), []);
+    check("Ueberschriften $slug: setzt --font-heading", str_ends_with($kopf, ':root{--font-heading:"SiteHead","SiteHead Fallback","SiteHead Fallback Roboto",var(--font-sans)}'), true);
+}
+
+$probe = "/* @font-face { font-family: \"SiteFont\"; src: url('kommentar.woff2'); } */\n"
+    . "@font-face { font-family: 'SiteFont'; font-weight: 400; src: url(./a/b.woff2) format('woff2'), url(\"https://cdn.example/x.woff2\"), url(/fest/y.woff2), url(//cdn.example/z.woff2), url(data:font/woff2;base64,AAAA); }\n"
+    . "@font-face { font-family: SiteFontBold; font-weight: 400; src: url('a/bold.woff2'); }\n"
+    . "@font-face { font-family: \"SiteFont Fallback\"; src: local(\"Arial\"); size-adjust: 101%; }";
+$kopf = djs_heading_font_css($probe, "https://example.org/f/");
+check("Sonderfall: Kommentar zaehlt nicht", str_contains($kopf, "kommentar"), false);
+check("Sonderfall: relative Adresse mit ./", str_contains($kopf, "url('https://example.org/f/a/b.woff2')"), true);
+check("Sonderfall: fremde, feste, // und data:-Adressen bleiben", [str_contains($kopf, "url('https://cdn.example/x.woff2')"), str_contains($kopf, "url('/fest/y.woff2')"), str_contains($kopf, "url('//cdn.example/z.woff2')"), str_contains($kopf, "url('data:font/woff2;base64,AAAA')")], [true, true, true, true]);
+check("Sonderfall: alte Familien fallen weg", str_contains($kopf, "bold.woff2"), false);
+check("Sonderfall: local() bleibt", str_contains($kopf, 'local("Arial")'), true);
+check("Sonderfall: Anfuehrungszeichen in der Adresse", str_contains(djs_heading_font_css("@font-face { font-family: SiteFont; src: url(\"a'b.woff2\"); }", "https://e/"), "url('https://e/a\\'b.woff2')"), true);
+check("Sonderfall: ohne SiteFont nichts", djs_heading_font_css("@font-face { font-family: \"SiteFont Fallback\"; src: local(Arial); }", "https://e/"), "");
+check("Sonderfall: nichts, was den style-Block verlaesst", djs_heading_font_css("@font-face { font-family: SiteFont; src: url(a.woff2); } </style><script>", "https://e/"), "");
+
+$lies = static fn(string $datei): string => (string) file_get_contents("$wurzel/$datei");
+check("Customizer: eigene Einstellung, Vorgabe wie der Schriftstil, dazu jede Seitenschrift", (bool) preg_match('/"local_heading_font".*?"choices" => \["" => esc_html__\("Same as the font style", "djs-wallstreet-pro"\)\] \+ djs_site_font_choices\(\)/s', $lies("functions/customizer/childs/customizer-typography.php")), true);
+check("Setup: Vorgabe leer (wie der Schriftstil)", str_contains($lies("theme_setup_data.php"), '"local_heading_font" => "",'), true);
+check("base.css: Ueberschriften und Titel ohne h-Tag nehmen --font-heading", (bool) preg_match('/h6,\s*\.entry__title,\s*\.support-box__title\s*\{\s*font-family:\s*var\(--font-heading, var\(--font-sans\)\);/', $lies("src/css/base.css")), true);
+check("Einbindung: inline am Stylesheet der Seitenschrift", str_contains($lies("functions/scripts/scripts.php"), 'wp_add_inline_style("site_font-faces", $heading);'), true);
+check("Vorschaubild: Titel in der Schrift der Ueberschriften", str_contains($lies("functions/theme/share_image.php"), '$heading !== "" ? $faces(djs_site_font_file($heading)) : $site'), true);
 
 echo $failed ? "$failed von " . ($failed + $passed) . " Pruefungen fehlgeschlagen.\n" : "Alle $passed Pruefungen bestanden.\n";
 exit($failed ? 1 : 0);

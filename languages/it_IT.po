@@ -2676,3 +2676,15 @@ msgstr "ciao.txt"
 #: functions/theme/console_greeting.php:181
 msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
 msgstr "Attenzione: non incollare qui codice che qualcuno ti ha inviato. Chi te lo chiede vuole agire con il tuo account."
+
+#: functions/customizer/childs/customizer-typography.php:188
+msgid "Heading font"
+msgstr "Font dei titoli"
+
+#: functions/customizer/childs/customizer-typography.php:189
+msgid "Headings only. A second font is loaded only if a different one is chosen here."
+msgstr "Solo titoli. Un secondo font viene caricato solo se qui ne viene scelto un altro."
+
+#: functions/customizer/childs/customizer-typography.php:192
+msgid "Same as the font style"
+msgstr "Come lo stile del font"

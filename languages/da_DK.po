@@ -2667,3 +2667,15 @@ msgstr "hej.txt"
 #: functions/theme/console_greeting.php:181
 msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
 msgstr "Pas på: Indsæt ikke kode her, som nogen har sendt dig. Den, der beder dig om det, vil handle med din konto."
+
+#: functions/customizer/childs/customizer-typography.php:188
+msgid "Heading font"
+msgstr "Skrifttype til overskrifter"
+
+#: functions/customizer/childs/customizer-typography.php:189
+msgid "Headings only. A second font is loaded only if a different one is chosen here."
+msgstr "Kun overskrifter. En ekstra skrifttype indlæses kun, hvis der vælges en anden her."
+
+#: functions/customizer/childs/customizer-typography.php:192
+msgid "Same as the font style"
+msgstr "Samme som skrifttypen"

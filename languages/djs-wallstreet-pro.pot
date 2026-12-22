@@ -4042,3 +4042,15 @@ msgstr ""
 #: functions/theme/console_greeting.php:181
 msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
 msgstr ""
+
+#: functions/customizer/childs/customizer-typography.php
+msgid "Heading font"
+msgstr ""
+
+#: functions/customizer/childs/customizer-typography.php
+msgid "Headings only. A second font is loaded only if a different one is chosen here."
+msgstr ""
+
+#: functions/customizer/childs/customizer-typography.php
+msgid "Same as the font style"
+msgstr ""

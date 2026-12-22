@@ -223,17 +223,25 @@ function djs_share_image_spec(array $context): array {
 }
 
 /**
- * Schriften des Bildes: die Seitenschrift aus dem Customizer, der Titel halbfett (600), der Rest
- * mittel (500) - aus ihrer Font-Face-Datei (djs_site_font_file()), die zu jeder Staerke die TTF nennt.
+ * Schriften des Bildes: der Titel halbfett (600) in der Schrift der Ueberschriften, sonst wie der
+ * Rest (mittel, 500) in der Seitenschrift - je aus der Font-Face-Datei der Schrift
+ * (djs_site_font_file()), die zu jeder Staerke die TTF nennt.
  *
  * @return array{title: string, text: string}
  */
 function djs_share_image_fonts(): array {
     static $fonts = null;
     if ($fonts === null) {
-        $css   = get_template_directory() . "/assets/" . djs_site_font_file();
-        $faces = DJS_Share_Image::font_faces(is_readable($css) ? (string) file_get_contents($css) : "", dirname($css));
-        $fonts = ["title" => DJS_Share_Image::font_weight($faces, 600), "text" => DJS_Share_Image::font_weight($faces, 500)];
+        $faces = static function (string $relative): array {
+            $css = get_template_directory() . "/assets/" . $relative;
+            return DJS_Share_Image::font_faces(is_readable($css) ? (string) file_get_contents($css) : "", dirname($css));
+        };
+        $site    = $faces(djs_site_font_file());
+        $heading = djs_heading_font();
+        $fonts   = [
+            "title" => DJS_Share_Image::font_weight($heading !== "" ? $faces(djs_site_font_file($heading)) : $site, 600),
+            "text"  => DJS_Share_Image::font_weight($site, 500),
+        ];
     }
     return $fonts;
 }

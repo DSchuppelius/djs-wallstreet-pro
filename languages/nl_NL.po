@@ -2673,3 +2673,15 @@ msgstr "hallo.txt"
 #: functions/theme/console_greeting.php:181
 msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
 msgstr "Let op: plak hier geen code die iemand je heeft gestuurd. Wie je daarom vraagt, wil met jouw account handelen."
+
+#: functions/customizer/childs/customizer-typography.php:188
+msgid "Heading font"
+msgstr "Lettertype voor koppen"
+
+#: functions/customizer/childs/customizer-typography.php:189
+msgid "Headings only. A second font is loaded only if a different one is chosen here."
+msgstr "Alleen koppen. Een tweede lettertype wordt alleen geladen als hier een ander wordt gekozen."
+
+#: functions/customizer/childs/customizer-typography.php:192
+msgid "Same as the font style"
+msgstr "Gelijk aan de lettertypestijl"

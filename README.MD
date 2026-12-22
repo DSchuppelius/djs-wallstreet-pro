@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.82.0
+- **Version:** 3.83.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -434,13 +434,22 @@ modified version that may not carry it. A new font: an entry with `build` in the
 script. `tests/site-fonts.test.php` checks list, files and licences, `tests/font-faces.test.mjs` the
 stylesheets against the characters of each font.
 
+Headings can have a font of their own: Customizer > Typography settings > Local font > Heading font,
+one of the same list. The default is "Same as the font style", and then nothing more is loaded,
+nor when the chosen font is the site font. Otherwise the theme adds that font's `@font-face` rules
+under the name "SiteHead" inline after the site font's stylesheet and sets `--font-heading`.
+Headings h1 to h6 and the titles without a heading tag use it, in the block editor too, and so does
+the title of the share image. Its Medium weight is preloaded for the banner title. Menu,
+breadcrumbs, buttons and body text stay in the site font. With custom typography switched on, the
+setting does nothing.
+
 ### Share images: previews for social networks
 
 Pages without a large picture of their own - tools, toolbox and databox, the home page, archives,
 posts without a featured image - showed only the 128-pixel site icon when shared, and networks drew
 a small card. The theme now gives them a 1200 x 630 picture in its own look: background, veil and
 colours of the colour scheme, the frame with its panel, the area with its symbol (tools) or the
-category (posts), the title in the site font, site icon, name and domain.
+category (posts), the title in the heading font, site icon, name and domain.
 
 It replaces only a weak picture chosen by the Open Graph plugin ("OG" by iworks, or Jetpack): none,
 the site icon, Jetpack's placeholder or narrower than 600 pixels. Featured images and video
