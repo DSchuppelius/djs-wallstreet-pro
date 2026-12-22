@@ -182,6 +182,16 @@ class plugin_theme_typography_customizer extends DJS_Theme_Customizer {
             "choices" => djs_site_font_choices(),
         ]);
 
+        // Schrift der Ueberschriften: eine der Seitenschriften, Vorgabe wie der Schriftstil
+        // (functions/font/site_fonts.php)
+        $this->option($wp_customize, "local_heading_font", [
+            "label" => esc_html__("Heading font", "djs-wallstreet-pro"),
+            "description" => esc_html__("Headings only. A second font is loaded only if a different one is chosen here.", "djs-wallstreet-pro"),
+            "section" => "wallstreet_localfont_section",
+            "type" => "select",
+            "choices" => ["" => esc_html__("Same as the font style", "djs-wallstreet-pro")] + djs_site_font_choices(),
+        ]);
+
         $this->option($wp_customize, "remove_googlefonts", [
             "label" => esc_html__("Remove GoogleFonts (Works only, if custom typography is disabled)", "djs-wallstreet-pro"),
             "section" => "wallstreet_localfont_section",

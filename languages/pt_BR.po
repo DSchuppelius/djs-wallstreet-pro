@@ -2673,3 +2673,15 @@ msgstr "ola.txt"
 #: functions/theme/console_greeting.php:181
 msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
 msgstr "Cuidado: não cole aqui nenhum código que alguém tenha enviado para você. Quem pede isso quer agir com a sua conta."
+
+#: functions/customizer/childs/customizer-typography.php:188
+msgid "Heading font"
+msgstr "Fonte dos títulos"
+
+#: functions/customizer/childs/customizer-typography.php:189
+msgid "Headings only. A second font is loaded only if a different one is chosen here."
+msgstr "Apenas títulos. Uma segunda fonte só é carregada se outra for escolhida aqui."
+
+#: functions/customizer/childs/customizer-typography.php:192
+msgid "Same as the font style"
+msgstr "Igual ao estilo de letra"

@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.83.0:
+
+1. Eigene Schrift fuer Ueberschriften, wenn gewollt (Customizer > Einstellungen (Typografie) > Lokale Schriftart > Schrift der Ueberschriften): eine der Seitenschriften fuer h1 bis h6, Banner- und Beitragstitel, auch im Block-Editor. Vorgabe ist "Wie der Schriftstil" - dann laedt nichts dazu, ebenso wenn dieselbe Schrift gewaehlt ist oder die eigene Typografie eingeschaltet ist
+2. Menue, Brotkruemel, Schalter, Fliesstext und der Schriftzug des Logos bleiben in der Seitenschrift
+3. Die gewaehlte Schrift kommt ohne weitere Anfrage fuer ein Stylesheet: Ihre Regeln stehen unter eigenem Namen direkt hinter der Seitenschrift, die Staerke des Bannertitels (500) wird vorgeladen
+4. Das Vorschaubild zum Teilen zeichnet den Titel in der Schrift der Ueberschriften; nach einem Wechsel entstehen die Bilder neu
+5. Uebersetzt in alle Sprachen des Themes
+6. Tests: tests/site-fonts.test.php (welche Schrift gilt, Umbau der Regeln fuer jede der 16 Schriften mit Adressen, Staerken und Ersatzschriften, Sonderfaelle der Adressen, Einstellung, Vorgabe und Stellen, die sie nutzen)
+
 #### Version 3.82.0:
 
 1. Neue Seitenschrift Space Grotesk (Customizer > Einstellungen (Typografie) > Lokale Schriftart > Schriftstil): die proportionale Schwester der Space Mono, technisch und nah am Logo in Monospace-Optik. Staerken 300 bis 700, gebaut wie die Schriften aus 3.81.0: lateinischer Teil und Rest getrennt, Ersatzschrift in ihren Massen

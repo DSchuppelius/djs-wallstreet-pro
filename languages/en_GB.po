@@ -2937,3 +2937,15 @@ msgstr "hello.txt"
 #: functions/theme/console_greeting.php:181
 msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
 msgstr "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
+
+#: functions/customizer/childs/customizer-typography.php:188
+msgid "Heading font"
+msgstr "Heading font"
+
+#: functions/customizer/childs/customizer-typography.php:189
+msgid "Headings only. A second font is loaded only if a different one is chosen here."
+msgstr "Headings only. A second font is loaded only if a different one is chosen here."
+
+#: functions/customizer/childs/customizer-typography.php:192
+msgid "Same as the font style"
+msgstr "Same as the font style"

@@ -220,6 +220,7 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
 
             // Typography
             "local_font_style" => "roboto",
+            "local_heading_font" => "",
 
             "enable_custom_typography" => false,
             "google_font" => "El Messiri",

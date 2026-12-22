@@ -71,13 +71,26 @@
         }
     }
 
+    /* Schrift der Ueberschriften (Customizer, --font-heading aus functions/font/site_fonts.php),
+       ohne Wahl die Seitenschrift. Dazu die Titel ohne h-Tag: der Titel im Beitrag (ein h1 steht
+       schon im Banner) und der Titel des Unterstuetzungs-Kastens. */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .entry__title,
+    .support-box__title {
+        font-family: var(--font-heading, var(--font-sans));
+    }
+
     h1,
     h2,
     h3,
     h4,
     h5,
     h6 {
-        font-family: var(--font-sans);
         font-weight: 600;
         line-height: 1.2;
         letter-spacing: normal; /* wie bisher, keine engere Laufweite */

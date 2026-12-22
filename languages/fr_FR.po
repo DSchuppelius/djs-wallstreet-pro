@@ -2676,3 +2676,15 @@ msgstr "bonjour.txt"
 #: functions/theme/console_greeting.php:181
 msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
 msgstr "Attention : ne collez ici aucun code que quelqu'un vous a envoyé. Qui vous le demande veut agir avec votre compte."
+
+#: functions/customizer/childs/customizer-typography.php:188
+msgid "Heading font"
+msgstr "Police des titres"
+
+#: functions/customizer/childs/customizer-typography.php:189
+msgid "Headings only. A second font is loaded only if a different one is chosen here."
+msgstr "Titres uniquement. Une seconde police n’est chargée que si une autre est choisie ici."
+
+#: functions/customizer/childs/customizer-typography.php:192
+msgid "Same as the font style"
+msgstr "Comme le style de police"

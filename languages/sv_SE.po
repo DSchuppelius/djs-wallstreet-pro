@@ -2665,3 +2665,15 @@ msgstr "hej.txt"
 #: functions/theme/console_greeting.php:181
 msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
 msgstr "Varning: klistra inte in kod här som någon har skickat till dig. Den som ber dig om det vill agera med ditt konto."
+
+#: functions/customizer/childs/customizer-typography.php:188
+msgid "Heading font"
+msgstr "Typsnitt för rubriker"
+
+#: functions/customizer/childs/customizer-typography.php:189
+msgid "Headings only. A second font is loaded only if a different one is chosen here."
+msgstr "Endast rubriker. Ett andra typsnitt laddas bara om ett annat väljs här."
+
+#: functions/customizer/childs/customizer-typography.php:192
+msgid "Same as the font style"
+msgstr "Samma som typsnittet"

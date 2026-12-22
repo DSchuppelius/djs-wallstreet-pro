@@ -123,6 +123,12 @@ function theme_font_scripts() {
     }
 
     djs_enqueue_style("site_font-faces", djs_site_font_file());
+
+    // Schrift der Ueberschriften: nur, wenn eine andere als die Seitenschrift gewaehlt ist
+    $heading = djs_heading_font_inline_css();
+    if ($heading !== "") {
+        wp_add_inline_style("site_font-faces", $heading);
+    }
 }
 add_action("wp_enqueue_scripts", "theme_font_scripts");
 
@@ -386,8 +392,14 @@ add_action('wp_head', function () {
     foreach ($handles as $handle) {
         $srcs[$handle] = (string) $styles->registered[$handle]->src;
     }
+    // Schrift der Ueberschriften: steht inline am Stylesheet der Seitenschrift, ihre Dateien nennt
+    // das Stylesheet ihrer Schrift (functions/font/site_fonts.php)
+    $heading = isset($srcs['site_font-faces']) ? djs_heading_font() : '';
+    if ($heading !== '') {
+        $srcs['heading'] = djs_asset_uri(djs_site_font_file($heading));
+    }
 
-    $cache_key = 'djs_ws_font_preload_v6_' . md5(implode('|', $srcs));
+    $cache_key = 'djs_ws_font_preload_v7_' . md5(implode('|', $srcs));
     $out = get_transient($cache_key);
 
     if ($out === false) {
@@ -395,8 +407,10 @@ add_action('wp_head', function () {
         // Je Familie die Datei, deren Staerke am naechsten an 400 liegt (Fliesstext) - nicht einfach
         // die erste: in mehreren Schriftdateien steht "Light" (300) vorn und wurde vorab geladen,
         // waehrend der Browser die normale Staerke erst nach dem Stylesheet fand.
+        // Ueberschriften: die Staerke des Seitentitels im Banner (.page-banner__title, 500) - er
+        // steht auf fast jeder Seite oben.
         $near = [];
-        foreach ($handles as $handle) {
+        foreach (array_keys($srcs) as $handle) {
             $src = $srcs[$handle];
             if (!$src) continue;
 
@@ -429,10 +443,10 @@ add_action('wp_head', function () {
                     }
                     $url = preg_replace('#^https?:#i', '', $url);
 
-                    $key    = strtolower($family);
+                    $key    = $handle === 'heading' ? 'sitehead' : strtolower($family);
                     $weight = preg_match('/font-weight\s*:\s*(\d{3}|normal|bold)/i', $blk[0], $w) ? (strtolower($w[1]) === 'bold' ? 700 : ((int) $w[1] ?: 400)) : 400;
                     $italic = (bool) preg_match('/font-style\s*:\s*(italic|oblique)/i', $blk[0]);
-                    $dist   = abs($weight - 400) + ($italic ? 1000 : 0);
+                    $dist   = abs($weight - ($handle === 'heading' ? 500 : 400)) + ($italic ? 1000 : 0);
                     if (!isset($out[$key]) || $dist < $near[$key]) {
                         $out[$key]  = esc_url($url);
                         $near[$key] = $dist;

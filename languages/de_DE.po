@@ -4864,3 +4864,15 @@ msgstr "hallo.txt"
 #: functions/theme/console_greeting.php:181
 msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
 msgstr "Vorsicht: Füge hier keinen Code ein, den dir jemand geschickt hat. Wer dazu auffordert, will mit deinem Konto handeln."
+
+#: functions/customizer/childs/customizer-typography.php:188
+msgid "Heading font"
+msgstr "Schrift der Überschriften"
+
+#: functions/customizer/childs/customizer-typography.php:189
+msgid "Headings only. A second font is loaded only if a different one is chosen here."
+msgstr "Nur für Überschriften. Eine zweite Schrift wird nur geladen, wenn hier eine andere gewählt ist."
+
+#: functions/customizer/childs/customizer-typography.php:192
+msgid "Same as the font style"
+msgstr "Wie der Schriftstil"

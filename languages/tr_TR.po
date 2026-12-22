@@ -2605,3 +2605,15 @@ msgstr "merhaba.txt"
 #: functions/theme/console_greeting.php:181
 msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
 msgstr "Dikkat: Birinin sana gönderdiği hiçbir kodu buraya yapıştırma. Bunu isteyen kişi senin hesabınla işlem yapmak istiyor."
+
+#: functions/customizer/childs/customizer-typography.php:188
+msgid "Heading font"
+msgstr "Başlık yazı tipi"
+
+#: functions/customizer/childs/customizer-typography.php:189
+msgid "Headings only. A second font is loaded only if a different one is chosen here."
+msgstr "Yalnızca başlıklar. İkinci bir yazı tipi yalnızca burada farklı biri seçilirse yüklenir."
+
+#: functions/customizer/childs/customizer-typography.php:192
+msgid "Same as the font style"
+msgstr "Yazı tipi biçimiyle aynı"
