@@ -81,7 +81,7 @@ nginx liest keine `.htaccess`. Dort in den `server`-Block:
 
 ```nginx
 location ~ /\.git { return 404; }
-location ~ ^/wp-content/themes/[^/]+/(node_modules|server|tests|tools|vendor)/ { return 404; }
+location ~ ^/wp-content/themes/[^/]+/(\.venv|node_modules|server|tests|tools|vendor)/ { return 404; }
 ```
 
 ## Datenschutz

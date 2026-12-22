@@ -178,17 +178,8 @@ class plugin_theme_typography_customizer extends DJS_Theme_Customizer {
             "label" => esc_html__("Font style", "djs-wallstreet-pro"),
             "section" => "wallstreet_localfont_section",
             "type" => "select",
-            "choices" => [
-                "anonymous-pro" => "Anonymous Pro",
-                "dancing-script" => "Dancing Script",
-                "el-messiri" => "El Messiri",
-                "montserrat" => "Montserrat",
-                "roboto" => "Roboto",
-                "rubik" => "Rubik",
-                "overlock" => "Overlock",
-                "opensans" => "Open Sans",
-                "sulphurpoint" => "Sulphur Point",
-            ],
+            // Die Seitenschriften stehen in functions/font/site-fonts.json
+            "choices" => djs_site_font_choices(),
         ]);
 
         $this->option($wp_customize, "remove_googlefonts", [

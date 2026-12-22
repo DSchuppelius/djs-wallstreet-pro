@@ -127,6 +127,7 @@ $djs_dateien = [
     'scripts/editor',
     'scripts/custom_style',
     'font/font',
+    'font/site_fonts',
     'content/content',
     'content/embeds',
     'excerpt/excerpt',
