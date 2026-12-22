@@ -56,15 +56,6 @@ function djs_rellax_needed(): bool {
     return false;
 }
 
-/**
- * Font-Face-Datei der im Customizer gewaehlten lokalen Seitenschrift (relativ zu assets/).
- */
-function djs_site_font_file(): string {
-    $local_fonts = ["roboto", "montserrat", "dancing-script", "rubik", "sulphurpoint", "overlock", "opensans", "anonymous-pro"];
-    $font        = DJS_Wallstreet_Pro_Theme_Setup::instance()->get("local_font_style");
-    return in_array($font, $local_fonts, true) ? "css/fonts/site_font-faces_{$font}.css" : "css/fonts/site_font-faces.css";
-}
-
 /* -------------------------------------------------------------------------
  *  Backend
  * ---------------------------------------------------------------------- */

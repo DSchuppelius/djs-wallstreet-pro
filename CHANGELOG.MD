@@ -1,5 +1,16 @@
 ### Versionhistory
 
+#### Version 3.81.0:
+
+1. Sechs neue Seitenschriften (Customizer > Einstellungen (Typografie) > Lokale Schriftart > Schriftstil): Atkinson Hyperlegible Next, Fira Sans, Geist, IBM Plex Sans, Manrope und Saira. Alle mit echten Staerken von 300 bis 700 und aus dem Theme geladen, ohne Anfrage bei Google
+2. Geladen wird nur, was eine Seite braucht: Je Staerke gibt es einen Teil mit den lateinischen Zeichen und einen mit dem Rest der Schrift (bei IBM Plex Sans die Teile von IBM), den der Browser nur holt, wenn ein Zeichen daraus auf der Seite steht. Bis die Schrift da ist, steht Arial bzw. Roboto in ihren Massen dort, der Text springt nicht
+3. Das Vorschaubild zum Teilen zeichnet auch mit den neuen Schriften
+4. IBM Plex Sans sind die unveraenderten Dateien von IBM: "Plex" ist in der Lizenz ein reservierter Name, eine zugeschnittene Fassung duerfte nicht so heissen
+5. Die Liste der Seitenschriften steht an einer Stelle (functions/font/site-fonts.json) statt an dreien. Der Customizer zeigt sie nach Namen sortiert, "Open Sans" heisst dort wie die Schrift: "Open Sans Condensed". Gespeicherte Werte bleiben gueltig
+6. tools/site-fonts.py baut die neuen Schriften aus Quellen mit festem Stand und Pruefsumme; jeder Lauf ergibt dieselben Dateien
+7. Der Ordner .venv der Python-Werkzeuge steht in .gitignore und ist von aussen gesperrt (.htaccess, nginx-Beispiel in server/README.md)
+8. Tests: tests/site-fonts.test.php (Liste gegen Dateien, fruehere Werte, Rueckfall, Lizenzen, unveraenderte Dateien von IBM), tests/font-faces.test.mjs (je Schrift alle Staerken, Bereiche genau gleich den Zeichen der Dateien, Ersatzschriften, local-families.css)
+
 #### Version 3.80.0:
 
 1. Gruss in der Entwicklerkonsole: Wer auf der Website die Entwicklertools oeffnet, liest in der Konsole Name und Untertitel der Website, einen Gruss und Links zum Quellcode des Themes, zur security.txt, zur Kontaktseite und zur llms.txt - jeden nur, wenn es sein Ziel gibt. Fuenf Stile in der Themefarbe: Terminal (Vorgabe), Glasschild, Banner, Knopf und das Logo der Website. Angemeldete lesen zusaetzlich eine Warnung, keinen Code einzufuegen, den ihnen jemand geschickt hat. Customizer > Globale Optionen > Entwicklerkonsole: an/aus, Stil, eigener Text, Warnung

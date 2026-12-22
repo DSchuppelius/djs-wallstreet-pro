@@ -1,0 +1,204 @@
+{
+    "fallback": "el-messiri",
+    "weights": {
+        "300": "Light",
+        "400": "Regular",
+        "500": "Medium",
+        "600": "SemiBold",
+        "700": "Bold"
+    },
+    "fonts": {
+        "anonymous-pro": {
+            "name": "Anonymous Pro",
+            "stylesheet": "site_font-faces_anonymous-pro.css"
+        },
+        "atkinson-hyperlegible-next": {
+            "name": "Atkinson Hyperlegible Next",
+            "stylesheet": "site_font-faces_atkinson-hyperlegible-next.css",
+            "build": {
+                "file": "AtkinsonHyperlegibleNext",
+                "variable": {
+                    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/atkinsonhyperlegiblenext/AtkinsonHyperlegibleNext%5Bwght%5D.ttf",
+                    "sha256": "5a455d1cfa099b601ab70751bb9673e8fe1854dc4500c80e1a220d0d75e31745"
+                },
+                "license": {
+                    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/atkinsonhyperlegiblenext/OFL.txt",
+                    "sha256": "aca6a428580965d2297d1b718042dd427c2a9443ece3b0d02d758e161e0c4030"
+                }
+            }
+        },
+        "dancing-script": {
+            "name": "Dancing Script",
+            "stylesheet": "site_font-faces_dancing-script.css"
+        },
+        "el-messiri": {
+            "name": "El Messiri",
+            "stylesheet": "site_font-faces.css"
+        },
+        "fira-sans": {
+            "name": "Fira Sans",
+            "stylesheet": "site_font-faces_fira-sans.css",
+            "build": {
+                "file": "FiraSans",
+                "static": {
+                    "300": {
+                        "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/firasans/FiraSans-Light.ttf",
+                        "sha256": "e2172f4a23e9be22f977c34de3897d890401bbc5e9c47df968dfa2c01fb32235"
+                    },
+                    "400": {
+                        "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/firasans/FiraSans-Regular.ttf",
+                        "sha256": "c29556a2719bf613ef3d5e070e40d903a8965d9c081beca1375dc1e6e0f93c23"
+                    },
+                    "500": {
+                        "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/firasans/FiraSans-Medium.ttf",
+                        "sha256": "cbc1842cbed8c1d1146ba7c9db97d8f28c9bedfd25f41c5b0e1259ca48622328"
+                    },
+                    "600": {
+                        "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/firasans/FiraSans-SemiBold.ttf",
+                        "sha256": "db0321f83eb3e9f527b8af384a1b3fefdc1039cf2b06fd39b3f61492bda9561c"
+                    },
+                    "700": {
+                        "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/firasans/FiraSans-Bold.ttf",
+                        "sha256": "a4d8e149ecdd4874a0726eb0af894488b3b31c423d6b0017c8f415ed1b795b45"
+                    }
+                },
+                "license": {
+                    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/firasans/OFL.txt",
+                    "sha256": "8f24842e9174beda18a556c2ae7d54f5dc444340c19a3a9ef77e23bca366adbd"
+                }
+            }
+        },
+        "geist": {
+            "name": "Geist",
+            "stylesheet": "site_font-faces_geist.css",
+            "build": {
+                "file": "Geist",
+                "variable": {
+                    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/geist/Geist%5Bwght%5D.ttf",
+                    "sha256": "73894e0448cae90a92b6c2f8732b7bb9acb7b94c418bff559dad4a18e1de9659"
+                },
+                "license": {
+                    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/geist/OFL.txt",
+                    "sha256": "1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f"
+                }
+            }
+        },
+        "ibm-plex-sans": {
+            "name": "IBM Plex Sans",
+            "stylesheet": "site_font-faces_ibm-plex-sans.css",
+            "build": {
+                "file": "IBMPlexSans",
+                "prebuilt": {
+                    "ttf": "https://raw.githubusercontent.com/IBM/plex/73100777cf169aeaf7a71a2648dbc936d1defbaf/packages/plex-sans/fonts/complete/ttf/",
+                    "woff2": "https://raw.githubusercontent.com/IBM/plex/73100777cf169aeaf7a71a2648dbc936d1defbaf/packages/plex-sans/fonts/split/woff2/",
+                    "parts": [
+                        "Latin1",
+                        "Latin2",
+                        "Latin3",
+                        "Pi",
+                        "Cyrillic",
+                        "Greek"
+                    ],
+                    "sha256": {
+                        "IBMPlexSans-Light.ttf": "5cb0d4c69615c6f790e45bfcbc7b964e4d320b1c40ad5fd004878847a8dbf4bf",
+                        "IBMPlexSans-Light-Latin1.woff2": "f65e66ec3be0410c4b18c5151832e54b0b2875d131bc6801708666b4b4991354",
+                        "IBMPlexSans-Light-Latin2.woff2": "5fbacfe701d8eb6e647e26d5a7129eeb1c363780ae294370cec0cc5814c38ca6",
+                        "IBMPlexSans-Light-Latin3.woff2": "428331e2156cd5d85898c56b1b230a50fb37abe196bb99824cc855ca25e0d527",
+                        "IBMPlexSans-Light-Pi.woff2": "a5e74f7b4d73f85635e057a2f9998ce49977e9ec63e6b1b558987ba53d91e9be",
+                        "IBMPlexSans-Light-Cyrillic.woff2": "d519cb464430a4b26ecbb526bb5f91a716a9035e15f77f8fc4799a6595fd9d5f",
+                        "IBMPlexSans-Light-Greek.woff2": "6b9293155011d80eb7f2a8d5cac89d1a40868b893f096a438e1fdbfcb323e497",
+                        "IBMPlexSans-Regular.ttf": "b47ebd72b5ce53b60f909033ff84d6fc12358cc147e2981f8c321ad3f36246b6",
+                        "IBMPlexSans-Regular-Latin1.woff2": "bdb53f2af84b15e0a742428f5e199dacc3e6fd60776f0aebd9f700e2c97c960f",
+                        "IBMPlexSans-Regular-Latin2.woff2": "2fac6fc2f7e8436eee0d86a14f753e0382f27cb303eda6e92c247b9ffde2c52d",
+                        "IBMPlexSans-Regular-Latin3.woff2": "5f1b417aaca4f058081fe7d828522becd4e6060c0ffcb2b72ce233ce60377d01",
+                        "IBMPlexSans-Regular-Pi.woff2": "3b52c2fd8715cb8526823a8d425ebc369b716c8232f5092cf38dce305b73676a",
+                        "IBMPlexSans-Regular-Cyrillic.woff2": "2804840e6fa0c80f22fb6bf105858ba86aa2bc46b7b90d924c92dfe4963417fc",
+                        "IBMPlexSans-Regular-Greek.woff2": "4bf076fec0d3d5aa2d9fdf3dbaa6db22058628faac52e841f66635a36da67c21",
+                        "IBMPlexSans-Medium.ttf": "a494d5a69fa094f7071a9ffbc98e86c85337d1a29f3fc1ff7c2e1c46161ddf27",
+                        "IBMPlexSans-Medium-Latin1.woff2": "668a0d9eabbfac0925f431988f56222b8b989ad66a0a78e91bc5889f73fe274a",
+                        "IBMPlexSans-Medium-Latin2.woff2": "c683e49d0110eeca722ec0d97e6ed96282a4b14c257ec0140af169db13652e4d",
+                        "IBMPlexSans-Medium-Latin3.woff2": "5b958ecd0b02d3909e3b218148d739bfe92a05fce42ebd16ce25c94a4d4cd795",
+                        "IBMPlexSans-Medium-Pi.woff2": "61c22214682a80c430458cda6a1b7f8c32fd46bb2bc03b405fb50fa6fdd58a2c",
+                        "IBMPlexSans-Medium-Cyrillic.woff2": "082b17a5952f5547b33f83b3bf8cca50758d7090b5ff048707d4e22075f870a0",
+                        "IBMPlexSans-Medium-Greek.woff2": "03bd731f7365faeb9003fe325c3ba2e9d38bfb4d457158f8a7e3dab92a3d3599",
+                        "IBMPlexSans-SemiBold.ttf": "c51119b25f4a296da2b66edf3201b9aa1735091ed7efc1fca0313346f3851a4d",
+                        "IBMPlexSans-SemiBold-Latin1.woff2": "8251b7fc61b580c2f52550fa69b3c49fb94fc333815ad301ca6b1f6d15420f85",
+                        "IBMPlexSans-SemiBold-Latin2.woff2": "d32864469edfe58b5f5b5b4d8a31a80779a93a26fddb545b60a0774291a98df5",
+                        "IBMPlexSans-SemiBold-Latin3.woff2": "747963ba7905ecafa3b7d232e04b089d016a99ca9f3fcfa1ab1bdf96ce6f4238",
+                        "IBMPlexSans-SemiBold-Pi.woff2": "1beaaee0bfa91cf0d77e4f0b43f9bf12a1364f7cc3af05fa14f857297f2552e6",
+                        "IBMPlexSans-SemiBold-Cyrillic.woff2": "9a2121c31fabc01d507bb521caf18d2208ea6ac2d1ebb64276163ddbd9d9589c",
+                        "IBMPlexSans-SemiBold-Greek.woff2": "6c5134b0d324480d285af343edccdc013be0662ee8e0bb43c698a87e17defa1f",
+                        "IBMPlexSans-Bold.ttf": "22f59d358e8b9b9fb38ac6ee26a7ea7263ffa1c89a9056c101acff5add91f5d6",
+                        "IBMPlexSans-Bold-Latin1.woff2": "098277f28ccff8b6128068edc357d59cb9cb3d4e3d15d77e7757c85ba1162c73",
+                        "IBMPlexSans-Bold-Latin2.woff2": "55081368b8644d4e60b1e7b1f42078c1304e230f1c5b236cf5bb6ce1969fa6c0",
+                        "IBMPlexSans-Bold-Latin3.woff2": "f1731d09cd65481998ecbc428af5c5aab9540fa7fabacbd2e0fb14488ead359c",
+                        "IBMPlexSans-Bold-Pi.woff2": "bb7bce6ef43e051b949051fd5fc1cb669fdaa78f38452c6e90c0e49182c3332e",
+                        "IBMPlexSans-Bold-Cyrillic.woff2": "52d4e2d0dbe253c88962bd34653faf8e7bc6b52b3d70e326670c3c8ed3dd9f24",
+                        "IBMPlexSans-Bold-Greek.woff2": "62c19d3100a4418cbe58144676e6eb57da68f932fb57994ee79f737f61716209"
+                    }
+                },
+                "license": {
+                    "url": "https://raw.githubusercontent.com/IBM/plex/73100777cf169aeaf7a71a2648dbc936d1defbaf/packages/plex-sans/LICENSE.txt",
+                    "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+                }
+            }
+        },
+        "manrope": {
+            "name": "Manrope",
+            "stylesheet": "site_font-faces_manrope.css",
+            "build": {
+                "file": "Manrope",
+                "variable": {
+                    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/manrope/Manrope%5Bwght%5D.ttf",
+                    "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+                },
+                "license": {
+                    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/manrope/OFL.txt",
+                    "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+                }
+            }
+        },
+        "montserrat": {
+            "name": "Montserrat",
+            "stylesheet": "site_font-faces_montserrat.css"
+        },
+        "opensans": {
+            "name": "Open Sans Condensed",
+            "stylesheet": "site_font-faces_opensans.css"
+        },
+        "overlock": {
+            "name": "Overlock",
+            "stylesheet": "site_font-faces_overlock.css"
+        },
+        "roboto": {
+            "name": "Roboto",
+            "stylesheet": "site_font-faces_roboto.css"
+        },
+        "rubik": {
+            "name": "Rubik",
+            "stylesheet": "site_font-faces_rubik.css"
+        },
+        "saira": {
+            "name": "Saira",
+            "stylesheet": "site_font-faces_saira.css",
+            "build": {
+                "file": "Saira",
+                "variable": {
+                    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/saira/Saira%5Bwdth,wght%5D.ttf",
+                    "sha256": "9d050fc5a01c85f74c4257c207d50b55d1e40c37308c642f974a2c5003231dde"
+                },
+                "axes": {
+                    "wdth": 100
+                },
+                "license": {
+                    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/saira/OFL.txt",
+                    "sha256": "f2665d4718b452b3818a877191355ac884a6b9b419d35408fe7ee487e9e8f30f"
+                }
+            }
+        },
+        "sulphurpoint": {
+            "name": "Sulphur Point",
+            "stylesheet": "site_font-faces_sulphurpoint.css"
+        }
+    }
+}

@@ -20,6 +20,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+# Python fuer die Werkzeuge der Schriften (tools/font-ranges.py, tools/site-fonts.py)
+.venv/
+__pycache__/
 
 # Betriebssystem
 .DS_Store

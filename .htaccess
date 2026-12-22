@@ -4,7 +4,7 @@
 # Ordner "tools" liegt. nginx liest diese Datei nicht: server/README.md.
 <IfModule mod_alias.c>
     RedirectMatch 404 "/\.git"
-    RedirectMatch 404 "/themes/[^/]+/(node_modules|server|tests|tools|vendor)(/|$)"
+    RedirectMatch 404 "/themes/[^/]+/(\.venv|node_modules|server|tests|tools|vendor)(/|$)"
     RedirectMatch 404 "/themes/[^/]+/(composer|package)(-lock)?\.(json|lock)$"
     RedirectMatch 404 "/themes/[^/]+/phpstan\.[^/]+$"
 </IfModule>

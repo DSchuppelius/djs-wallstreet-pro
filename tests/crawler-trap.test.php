@@ -115,7 +115,7 @@ check("Suchmaschinen: jede einmal", count(array_unique(array_column($bekannt, "n
 
 preg_match_all('/^\s*RedirectMatch 404 "([^"]+)"/m', $lies(".htaccess"), $found);
 $gesperrt = static fn(string $path): bool => (bool) array_filter($found[1], static fn(string $regex): bool => (bool) preg_match("~$regex~", $path));
-foreach ([".git/HEAD", ".git/config", ".gitignore", ".github/workflows/x.yml", "tests/a.test.php", "tools/check.mjs", "server/install.sh", "vendor/bin/phpstan", "node_modules/a.js", "composer.json", "composer.lock", "package.json", "package-lock.json", "phpstan.neon.dist"] as $path) {
+foreach ([".git/HEAD", ".git/config", ".gitignore", ".github/workflows/x.yml", "tests/a.test.php", "tools/check.mjs", "server/install.sh", "vendor/bin/phpstan", "node_modules/a.js", ".venv/bin/python", "composer.json", "composer.lock", "package.json", "package-lock.json", "phpstan.neon.dist"] as $path) {
     check(".htaccess sperrt: $path", $gesperrt("/wp-content/themes/djs-wallstreet-pro/$path"), true);
 }
 foreach (["style.css", "assets/dist/css/style.min.css", "assets/js/tools.js", "assets/images/server/a.png", "screenshot.png", "languages/de_DE.json", "assets/tests/x.png"] as $path) {

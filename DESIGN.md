@@ -78,7 +78,7 @@ Alle Rundungen kommen aus dem Customizer ("Theme corner") ueber `tokens.css`:
 
 ## Schrift
 
-- **Schriftart:** die Website-Schrift aus dem Customizer (`--font-sans`, Name "SiteFont"); fuer Code Anonymous Pro.
+- **Schriftart:** die Website-Schrift aus dem Customizer (`--font-sans`, Name "SiteFont"); fuer Code Anonymous Pro. Zur Wahl stehen die Schriften aus `functions/font/site-fonts.json`, neue baut `tools/site-fonts.py`. Eine neue Seitenschrift braucht echte Staerken von 300 bis 700 (die alten Familien SiteFontLight bis SiteFontBold zeigen auf sie), Umlaute und Eszett, Ziffern, die gleich breit stehen koennen (von Haus aus oder mit `tnum`, `tabular-nums` in Zahlenspalten und Zaehlern), und eine Lizenz, die das Mitliefern erlaubt (OFL). Die Ersatzschrift in ihren Massen rechnet das Werkzeug mit, sonst springt der Text, wenn die Schrift ankommt.
 - **Grundgroesse:** aus dem Customizer am `<html>` (Standard 16px). Alle rem-Werte wachsen mit.
 - **Ueberschriften der Seite** (`src/css/base.css`): h1 bis h3 gleitend (`clamp`), h4 1.25rem, h5 1.0625rem, h6 0.9375rem in Grossbuchstaben. Zeilen umbrechen ausgewogen (`text-wrap: balance`), Absaetze und Bildunterschriften ohne einzelnes Wort in der letzten Zeile (`text-wrap-style: pretty`).
 - **Ueberschriften im Beitrag** (`glass.css`, aus dem alten Theme): h1 2.2em, h2 Customizer "Beitragstitel" (`--post-font-size`, 1.75rem), h3 1.8em, h4 1.6em, h5 1.4em, h6 1em.

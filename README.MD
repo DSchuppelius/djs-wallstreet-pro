@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.80.0
+- **Version:** 3.81.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -123,12 +123,21 @@ Wallstreet supports Custom Menu, Widgets and the following extra features:
  - Custom footer
  - Support for GoogleFonts (not recommended in Germany)
  - Local fonts installed and available in customizer with a GoogleFont remover (check your code (plugins/css?))
-    - Anonyous Pro
-    - Danincing Script
+    - Anonymous Pro
+    - Atkinson Hyperlegible Next
+    - Dancing Script
     - El Messiri
+    - Fira Sans
+    - Geist
+    - IBM Plex Sans
+    - Manrope
     - Montserrat
-    - Rubik
+    - Open Sans Condensed
+    - Overlock
     - Roboto (default)
+    - Rubik
+    - Saira
+    - Sulphur Point
  - Translation Ready 
  
 
@@ -398,6 +407,31 @@ each needs a label in `functions/customizer/childs/customizer-profile.php`), the
 built by `DJS_Site_Profile` (`tests/site-profile.test.php`). Filters: `djs_site_profile`,
 `djs_site_profile_schema`, `djs_site_profile_schema_enabled` - switch the output off with the last
 one if an SEO plugin already describes the same company or person, otherwise it is there twice.
+
+### Site fonts: one list, new fonts built by a script
+
+Customizer > Typography settings > Local font > Font style offers the fonts in `functions/font/site-fonts.json`: the
+stored value, the name in the Customizer and the font's stylesheet in `assets/css/fonts/`. All are
+served from the theme, nothing is loaded from Google. Values saved before stay valid; an unknown
+value falls back to El Messiri, as before.
+
+Atkinson Hyperlegible Next, Fira Sans, Geist, IBM Plex Sans, Manrope and Saira are built by
+`tools/site-fonts.py` (Python with fontTools, brotli and skia-pathops; how to run it is in its
+header). It downloads the sources named in the list at a fixed commit, checks their SHA-256 and
+writes for every weight from 300 to 700:
+
+- a TTF with all characters, for the share image (GD reads only TTF)
+- two WOFF2 files: Latin, which German and English pages need, and the rest of the font. Each
+  `unicode-range` names exactly the characters of its file, so the browser loads the second one only
+  when a page uses one of them
+- the stylesheet with fallbacks in the font's measures for Arial and Roboto, so the text does not
+  jump when the font arrives, and the block for the font in `local-families.css`
+
+The same sources give the same files, byte for byte. IBM Plex Sans is IBM's own files, unchanged:
+"Plex" is a Reserved Font Name of its licence, and a subset or an instance of a variable font is a
+modified version that may not carry it. A new font: an entry with `build` in the list, run the
+script. `tests/site-fonts.test.php` checks list, files and licences, `tests/font-faces.test.mjs` the
+stylesheets against the characters of each font.
 
 ### Share images: previews for social networks
 
