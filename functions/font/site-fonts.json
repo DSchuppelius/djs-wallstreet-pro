@@ -196,6 +196,21 @@
                 }
             }
         },
+        "space-grotesk": {
+            "name": "Space Grotesk",
+            "stylesheet": "site_font-faces_space-grotesk.css",
+            "build": {
+                "file": "SpaceGrotesk",
+                "variable": {
+                    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf",
+                    "sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72"
+                },
+                "license": {
+                    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/spacegrotesk/OFL.txt",
+                    "sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72"
+                }
+            }
+        },
         "sulphurpoint": {
             "name": "Sulphur Point",
             "stylesheet": "site_font-faces_sulphurpoint.css"
