@@ -37,8 +37,8 @@ function djs_security_txt_enabled(): bool {
     return (bool) apply_filters("djs_security_txt_enabled", $on);
 }
 
-/** Kontaktseite der Website: die erste veroeffentlichte Seite mit der Vorlage "Contact Us". */
-function djs_security_txt_contact_page(): string {
+/** Kontaktseite der Website: die erste veroeffentlichte Seite mit der Vorlage "Contact Us", ohne Passwort; 0 = keine. */
+function djs_security_txt_contact_page_id(): int {
     $pages = get_posts([
         "post_type" => "page",
         "post_status" => "publish",
@@ -50,10 +50,13 @@ function djs_security_txt_contact_page(): string {
         "fields" => "ids",
         "no_found_rows" => true,
     ]);
-    if (!$pages || post_password_required((int) $pages[0])) {
-        return "";
-    }
-    return (string) get_permalink((int) $pages[0]);
+    return !$pages || post_password_required((int) $pages[0]) ? 0 : (int) $pages[0];
+}
+
+/** Adresse der Kontaktseite (djs_security_txt_contact_page_id), "" ohne. */
+function djs_security_txt_contact_page(): string {
+    $id = djs_security_txt_contact_page_id();
+    return $id > 0 ? (string) get_permalink($id) : "";
 }
 
 /**

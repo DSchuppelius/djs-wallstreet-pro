@@ -2531,3 +2531,84 @@ msgstr "Не пускать сканеры SEO-инструментов"
 #: functions/customizer/childs/customizer-global.php:176
 msgid "Tells the crawlers of Semrush and SE Ranking in robots.txt to stay away. They read the whole website for databases that competitors use as well. This has no effect on search engines. Switch it off if you work with these tools yourself."
 msgstr "Просит в robots.txt сканеры Semrush и SE Ranking не заходить на сайт. Они читают весь сайт для баз данных, которыми пользуются и конкуренты. На поисковые системы это не влияет. Отключите, если сами работаете с этими инструментами."
+
+#: functions/customizer/childs/customizer-global.php:42
+msgid "Developer console"
+msgstr "Консоль разработчика"
+
+#: functions/customizer/childs/customizer-global.php:44
+msgid "People who open the developer tools of their browser on this website read a greeting in the console: name and tagline of the website and links to the source code of the theme, security.txt, the contact page and llms.txt, each only if it exists."
+msgstr "Кто открывает на этом сайте инструменты разработчика в браузере, читает в консоли приветствие: название и краткое описание сайта и ссылки на исходный код темы, security.txt, страницу контактов и llms.txt — каждую, только если она есть."
+
+#: functions/customizer/childs/customizer-global.php:173
+msgid "Greeting in the developer console"
+msgstr "Приветствие в консоли разработчика"
+
+#: functions/customizer/childs/customizer-global.php:179
+msgid "Style"
+msgstr "Стиль"
+
+#: functions/customizer/childs/customizer-global.php:180
+msgid "In the theme color of the website. Text in the theme color only stands on areas the greeting paints itself, because the console can be light or dark."
+msgstr "В цвете темы сайта. Текст в цвете темы стоит только на поверхностях, которые приветствие рисует само, потому что консоль может быть светлой или тёмной."
+
+#: functions/customizer/childs/customizer-global.php:187
+msgid "Text of the greeting"
+msgstr "Текст приветствия"
+
+#: functions/customizer/childs/customizer-global.php:195
+msgid "Warn logged-in users"
+msgstr "Предупреждать вошедших пользователей"
+
+#: functions/customizer/childs/customizer-global.php:196
+msgid "Logged-in users also read a warning not to paste any code that someone sent them. Such code acts with their account."
+msgstr "Вошедшие пользователи также читают предупреждение не вставлять код, который им кто-то прислал. Такой код действует от имени их учётной записи."
+
+#: functions/theme/console_greeting.php:55
+msgid "Terminal (a terminal window with whoami, cat and ls)"
+msgstr "Терминал (окно терминала с whoami, cat и ls)"
+
+#: functions/theme/console_greeting.php:56
+msgid "Glass plate (dark glass with a frame in the theme color)"
+msgstr "Стеклянная табличка (тёмное стекло с рамкой в цвете темы)"
+
+#: functions/theme/console_greeting.php:57
+msgid "Banner (theme color with a curved lower edge like the slider)"
+msgstr "Баннер (цвет темы с изогнутым нижним краем, как у слайдера)"
+
+#: functions/theme/console_greeting.php:58
+msgid "Button (like the buttons of the theme, with an icon field)"
+msgstr "Кнопка (как кнопки темы, с полем для значка)"
+
+#: functions/theme/console_greeting.php:59
+msgid "Logo (the logo of the website; without a logo like the glass plate)"
+msgstr "Логотип (логотип сайта; без логотипа — как стеклянная табличка)"
+
+#: functions/theme/console_greeting.php:67
+msgid "Nice to see you looking under the hood."
+msgstr "Приятно, что вы заглядываете под капот."
+
+#: functions/theme/console_greeting.php:121
+msgid "Source code of the theme"
+msgstr "Исходный код темы"
+
+#: functions/theme/console_greeting.php:128
+msgid "Found a security problem?"
+msgstr "Нашли проблему с безопасностью?"
+
+#: functions/theme/console_greeting.php:133
+msgid "Contact"
+msgstr "Контакты"
+
+#: functions/theme/console_greeting.php:137
+msgid "For AI agents"
+msgstr "Для ИИ-агентов"
+
+#. translators: file name in the terminal style of the console greeting ("cat hello.txt")
+#: functions/theme/console_greeting.php:178
+msgid "hello.txt"
+msgstr "привет.txt"
+
+#: functions/theme/console_greeting.php:181
+msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
+msgstr "Осторожно: не вставляйте сюда код, который вам кто-то прислал. Тот, кто об этом просит, хочет действовать от имени вашей учётной записи."

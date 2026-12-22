@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.79.3
+- **Version:** 3.80.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -313,6 +313,24 @@ a website in a subfolder of a network leaves the address to the main site. A rea
 document root is served by the web server first and wins. Rules: `DJS_Security_Txt`
 (`tests/security-txt.test.php`). Filters: `djs_security_txt_enabled`, `djs_security_txt_contacts`,
 `djs_security_txt` (all fields, also `policy`, `acknowledgments`, `hiring`, `encryption`).
+
+### Developer console: a greeting
+
+Customizer > General settings > "Developer console" (default: on, style "Terminal"). People who open
+the developer tools on the website read a greeting in the console, in the theme color: name and
+tagline of the website, a text ("Nice to see you looking under the hood.", translated; an own text in
+the same section) and links to the source code of the theme (`Theme URI`), `security.txt`, the
+contact page and `/llms.txt` - each only if it exists. Logged-in users also read a warning not to
+paste any code that someone sent them (self-XSS). Five styles: a terminal window, a glass plate, a
+banner with a curved lower edge, a button with an icon field, and the logo of the website.
+
+The theme only prints the data before `theme.js` (`window.djsConsole`) - no file, no request.
+`theme.js` writes the greeting when the browser is idle, only in the top window (not in embedded
+tools) and in the Customizer preview. Whether `security.txt` has a contact and which page is the
+contact page is remembered per website for 12 hours; saving the theme settings or changing a page
+forgets it. Rules: `DJS_Console_Greeting` (`tests/console-greeting.test.php`), look: `consoleGreeting`
+in `assets/js/theme.js` (`tests/console-greeting.test.mjs`). Filters: `djs_console_greeting_enabled`,
+`djs_console_greeting_links`, `djs_console_greeting` (all data).
 
 ### AI training: refused, search and AI search welcome
 

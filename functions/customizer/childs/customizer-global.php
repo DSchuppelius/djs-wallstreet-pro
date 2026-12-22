@@ -37,6 +37,13 @@ class theme_global_customizer extends DJS_Theme_Customizer {
             "description" => "",
         ]);
 
+        // Gruss in der Konsole der Entwicklertools (functions/theme/console_greeting.php)
+        $wp_customize->add_section("console_greeting_section", [
+            "title" => esc_html__("Developer console", "djs-wallstreet-pro"),
+            "panel" => "global_theme_settings",
+            "description" => esc_html__("People who open the developer tools of their browser on this website read a greeting in the console: name and tagline of the website and links to the source code of the theme, security.txt, the contact page and llms.txt, each only if it exists.", "djs-wallstreet-pro"),
+        ]);
+
         $wp_customize->add_section("wallstreet_datetime_section", [
             "title" => esc_html__("Datetime section", "djs-wallstreet-pro"),
             "panel" => "global_theme_settings",
@@ -160,6 +167,36 @@ class theme_global_customizer extends DJS_Theme_Customizer {
             "type" => "text",
             "priority" => 100,
         ]);
+
+        // Gruss in der Konsole der Entwicklertools (functions/theme/console_greeting.php)
+        $this->option($wp_customize, "console_greeting_enabled", [
+            "label" => esc_html__("Greeting in the developer console", "djs-wallstreet-pro"),
+            "section" => "console_greeting_section",
+            "type" => "checkbox",
+        ], ["sanitize_callback" => "sanitize_boolean_field"]);
+
+        $this->option($wp_customize, "console_greeting_style", [
+            "label" => esc_html__("Style", "djs-wallstreet-pro"),
+            "description" => esc_html__("In the theme color of the website. Text in the theme color only stands on areas the greeting paints itself, because the console can be light or dark.", "djs-wallstreet-pro"),
+            "section" => "console_greeting_section",
+            "type" => "select",
+            "choices" => djs_console_greeting_style_labels(),
+        ], ["sanitize_callback" => static fn($value) => DJS_Console_Greeting::style((string) $value)]);
+
+        $this->option($wp_customize, "console_greeting_text", [
+            "label" => esc_html__("Text of the greeting", "djs-wallstreet-pro"),
+            /* translators: %s: default text of the greeting in the developer console */
+            "description" => esc_html(sprintf(__("Empty: %s", "djs-wallstreet-pro"), djs_console_greeting_default_text())),
+            "section" => "console_greeting_section",
+            "type" => "text",
+        ]);
+
+        $this->option($wp_customize, "console_greeting_warning", [
+            "label" => esc_html__("Warn logged-in users", "djs-wallstreet-pro"),
+            "description" => esc_html__("Logged-in users also read a warning not to paste any code that someone sent them. Such code acts with their account.", "djs-wallstreet-pro"),
+            "section" => "console_greeting_section",
+            "type" => "checkbox",
+        ], ["sanitize_callback" => "sanitize_boolean_field"]);
 
         // KI-Training ablehnen (functions/theme/ai_training.php), SEO-Werkzeuge (seo_crawlers.php), Falle (crawler_trap.php)
         $this->option($wp_customize, "ai_training_refused", [

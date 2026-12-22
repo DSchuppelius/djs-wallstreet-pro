@@ -2586,3 +2586,84 @@ msgstr "Hold crawlere fra SEO-værktøjer ude"
 #: functions/customizer/childs/customizer-global.php:176
 msgid "Tells the crawlers of Semrush and SE Ranking in robots.txt to stay away. They read the whole website for databases that competitors use as well. This has no effect on search engines. Switch it off if you work with these tools yourself."
 msgstr "Beder i robots.txt crawlerne fra Semrush og SE Ranking om at holde sig væk. De læser hele webstedet til databaser, som konkurrenter også bruger. Det har ingen betydning for søgemaskiner. Slå det fra, hvis du selv arbejder med disse værktøjer."
+
+#: functions/customizer/childs/customizer-global.php:42
+msgid "Developer console"
+msgstr "Udviklerkonsol"
+
+#: functions/customizer/childs/customizer-global.php:44
+msgid "People who open the developer tools of their browser on this website read a greeting in the console: name and tagline of the website and links to the source code of the theme, security.txt, the contact page and llms.txt, each only if it exists."
+msgstr "Den, der åbner browserens udviklerværktøjer på dette websted, læser en hilsen i konsollen: webstedets navn og slogan samt links til temaets kildekode, security.txt, kontaktsiden og llms.txt, hver kun hvis den findes."
+
+#: functions/customizer/childs/customizer-global.php:173
+msgid "Greeting in the developer console"
+msgstr "Hilsen i udviklerkonsollen"
+
+#: functions/customizer/childs/customizer-global.php:179
+msgid "Style"
+msgstr "Stil"
+
+#: functions/customizer/childs/customizer-global.php:180
+msgid "In the theme color of the website. Text in the theme color only stands on areas the greeting paints itself, because the console can be light or dark."
+msgstr "I webstedets temafarve. Tekst i temafarven står kun på flader, som hilsenen selv maler, fordi konsollen kan være lys eller mørk."
+
+#: functions/customizer/childs/customizer-global.php:187
+msgid "Text of the greeting"
+msgstr "Hilsenens tekst"
+
+#: functions/customizer/childs/customizer-global.php:195
+msgid "Warn logged-in users"
+msgstr "Advar indloggede brugere"
+
+#: functions/customizer/childs/customizer-global.php:196
+msgid "Logged-in users also read a warning not to paste any code that someone sent them. Such code acts with their account."
+msgstr "Indloggede brugere læser også en advarsel om ikke at indsætte kode, som nogen har sendt dem. Sådan kode handler med deres konto."
+
+#: functions/theme/console_greeting.php:55
+msgid "Terminal (a terminal window with whoami, cat and ls)"
+msgstr "Terminal (et terminalvindue med whoami, cat og ls)"
+
+#: functions/theme/console_greeting.php:56
+msgid "Glass plate (dark glass with a frame in the theme color)"
+msgstr "Glasskilt (mørkt glas med en ramme i temafarven)"
+
+#: functions/theme/console_greeting.php:57
+msgid "Banner (theme color with a curved lower edge like the slider)"
+msgstr "Banner (temafarve med en buet underkant som slideren)"
+
+#: functions/theme/console_greeting.php:58
+msgid "Button (like the buttons of the theme, with an icon field)"
+msgstr "Knap (som temaets knapper, med et ikonfelt)"
+
+#: functions/theme/console_greeting.php:59
+msgid "Logo (the logo of the website; without a logo like the glass plate)"
+msgstr "Logo (webstedets logo; uden logo som glasskiltet)"
+
+#: functions/theme/console_greeting.php:67
+msgid "Nice to see you looking under the hood."
+msgstr "Dejligt, at du kigger under motorhjelmen."
+
+#: functions/theme/console_greeting.php:121
+msgid "Source code of the theme"
+msgstr "Temaets kildekode"
+
+#: functions/theme/console_greeting.php:128
+msgid "Found a security problem?"
+msgstr "Fundet et sikkerhedsproblem?"
+
+#: functions/theme/console_greeting.php:133
+msgid "Contact"
+msgstr "Kontakt"
+
+#: functions/theme/console_greeting.php:137
+msgid "For AI agents"
+msgstr "Til AI-agenter"
+
+#. translators: file name in the terminal style of the console greeting ("cat hello.txt")
+#: functions/theme/console_greeting.php:178
+msgid "hello.txt"
+msgstr "hej.txt"
+
+#: functions/theme/console_greeting.php:181
+msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
+msgstr "Pas på: Indsæt ikke kode her, som nogen har sendt dig. Den, der beder dig om det, vil handle med din konto."

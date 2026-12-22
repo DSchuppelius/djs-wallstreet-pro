@@ -110,6 +110,11 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             // security.txt: an, Kontakt leer = E-Mail des Profils, sonst Kontaktseite
             "security_txt_enabled" => true,
             "security_txt_contact" => "",
+            // Gruss in der Konsole der Entwicklertools: an, Stil Terminal, Text leer = Vorgabe des Themes, Warnung fuer Angemeldete
+            "console_greeting_enabled" => true,
+            "console_greeting_style" => "terminal",
+            "console_greeting_text" => "",
+            "console_greeting_warning" => true,
             // KI-Training ablehnen (Suche und KI-Suche erlaubt), SEO-Werkzeuge aussperren, Falle fuer Crawler, die die robots.txt missachten
             "ai_training_refused" => true,
             "seo_crawlers_refused" => true,
