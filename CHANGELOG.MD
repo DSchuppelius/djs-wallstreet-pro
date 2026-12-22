@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.80.0:
+
+1. Gruss in der Entwicklerkonsole: Wer auf der Website die Entwicklertools oeffnet, liest in der Konsole Name und Untertitel der Website, einen Gruss und Links zum Quellcode des Themes, zur security.txt, zur Kontaktseite und zur llms.txt - jeden nur, wenn es sein Ziel gibt. Fuenf Stile in der Themefarbe: Terminal (Vorgabe), Glasschild, Banner, Knopf und das Logo der Website. Angemeldete lesen zusaetzlich eine Warnung, keinen Code einzufuegen, den ihnen jemand geschickt hat. Customizer > Globale Optionen > Entwicklerkonsole: an/aus, Stil, eigener Text, Warnung
+2. Der Gruss kostet keine Anfrage: Die Angaben stehen vor theme.js, geschrieben wird, wenn der Browser nichts zu tun hat, und nur im obersten Fenster, nicht in eingebetteten Tools. Ob security.txt einen Kontakt hat und welche Seite die Kontaktseite ist, merkt sich jede Website einen halben Tag, statt bei jedem Seitenaufruf die Datenbank zu fragen
+3. Uebersetzt in alle Sprachen des Themes
+4. Tests: tests/console-greeting.test.mjs (jeder Stil, Prozentzeichen in Texten und Adressen, Zeilenumbrueche, nur im obersten Fenster), tests/console-greeting.test.php (Links nur mit Ziel, auch mit Sprachen, Farben mit 4,5:1, Ausgabe ohne Ausbruch aus dem script-Block)
+
 #### Version 3.79.3:
 
 1. Server-Regeln: Die Apache-Regel gegen offene Git-Ordner greift nur noch, wo es den Ordner wirklich gibt. Sie beantwortete bisher jeden Abruf von /.git auf dem ganzen Server selbst und kam damit eigenen Regeln der Websites zuvor. Nach dem Einspielen install.sh noch einmal starten

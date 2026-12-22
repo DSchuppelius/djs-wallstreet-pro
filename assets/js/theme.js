@@ -17,6 +17,7 @@
  * 11. Kleinigkeiten (leere Embeds markieren)
  * 12. Verschiebbare Dialoge
  * 13. Einwilligungs-Fenster: gleich breite Button-Paare
+ * 14. Gruss in der Entwicklerkonsole (Customizer "Developer console")
  */
 (() => {
     "use strict";
@@ -1673,6 +1674,244 @@
     // Fuer tools.js (nur auf Seiten mit Tools geladen): Speicher und Katalog gibt es einmal
     window.djsTheme = { storage, loadToolCatalog, rankTool };
 
+    /* -----------------------------------------------------------------
+     * 14. Gruss in der Entwicklerkonsole (functions/theme/console_greeting.php)
+     * Wer die Entwicklertools oeffnet, liest Name, Untertitel, Gruss und Links der Website, im Stil
+     * aus dem Customizer. Die Angaben stehen in window.djsConsole. Was die Konsole kann, geprueft in
+     * den DevTools von Chrome:
+     *   - Jeder Abschnitt ist "%c" + Text und wird ein eigener Kasten. Ein Zeilenumbruch in einem
+     *     gestalteten Abschnitt teilt den Kasten - Umbrueche stehen deshalb in eigenen Abschnitten
+     *     ohne Stil (BREAK).
+     *   - Zwischen zwei Abschnitten darf die Konsole umbrechen: Was zusammenbleiben muss, ist EIN
+     *     Abschnitt, Symbole kommen als SVG-Hintergrund dazu.
+     *   - Die Texte stehen im Format selbst, jedes "%" als "%%". Chrome wertet Platzhalter auch in
+     *     eingesetzten "%s"-Texten aus, Firefox nicht; "%%" im Format verstehen beide. Adressen von
+     *     WordPress enthalten "%c3%a4" fuer "ae".
+     *   - Bilder nur als data:-Adresse (von https laedt Chrome keine), keine Schriften der Seite, kein
+     *     display:block. Adressen bleiben auch in gestaltetem Text anklickbar.
+     *   - Ob die Konsole hell oder dunkel ist, weiss die Seite nicht: Schrift in der Themefarbe steht
+     *     nur auf Flaechen, die der Gruss selbst malt.
+     * Nur im obersten Fenster (und in der Vorschau des Customizers): Eingebettete Tools schrieben ihn
+     * sonst in die Konsole der Website, die sie einbettet.
+     * calls() ist reine Rechnung: tests/console-greeting.test.mjs.
+     * ------------------------------------------------------------------ */
+    const consoleGreeting = (() => {
+        const SANS = "font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+        const MONO = "font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace";
+        // Flaechen: Glasschild (= DJS_CONSOLE_DARK_GROUND in console_greeting.php), Terminal, Titelleiste
+        const GLASS = "#1b2129";
+        const TERMINAL = "#0d1117";
+        const TITLE_BAR = "#2d333b";
+        // Helle Flaeche unter dunklen Logos (wie --glass-tile im hellen Schema)
+        const PAPER = "#fafafa";
+        // Warnung: weisse Schrift auf Rot, 6,6:1
+        const WARNING = "#b42318";
+        // Zeichen je Zeile im Terminal; laengere Texte brechen an Wortgrenzen um, Adressen nie
+        const COLUMNS = 96;
+        const BREAK = { css: "", text: "\n" };
+        const svg = (markup) => 'url("data:image/svg+xml,' + encodeURIComponent(markup) + '")';
+        const DOTS = svg('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="12"><circle cx="6" cy="6" r="5" fill="#ff5f56"/><circle cx="22" cy="6" r="5" fill="#ffbd2e"/><circle cx="38" cy="6" r="5" fill="#27c93f"/></svg>');
+
+        const rgba = (hex, alpha) => {
+            const n = parseInt(String(hex).slice(1), 16) || 0;
+            return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${alpha})`;
+        };
+        const shadow = (on) => (on === "#ffffff" ? ";text-shadow:0 1px 2px rgba(0,0,0,.35)" : "");
+
+        /** Abschnitte als Argumente fuer console.log: Format, dann je Abschnitt sein Stil */
+        const call = (parts) => [parts.map((part) => "%c" + part.text.replace(/%/g, "%%")).join(""), ...parts.map((part) => part.css)];
+
+        /** Text an Wortgrenzen in Zeilen von hoechstens width Zeichen, zu lange Woerter geteilt */
+        const wrap = (text, width) => {
+            const lines = [];
+            let line = "";
+            for (const word of text.split(" ")) {
+                if (!line) {
+                    line = word;
+                } else if (line.length + 1 + word.length <= width) {
+                    line += " " + word;
+                } else {
+                    lines.push(line);
+                    line = word;
+                }
+                while (line.length > width) {
+                    lines.push(line.slice(0, width));
+                    line = line.slice(width);
+                }
+            }
+            if (line) lines.push(line);
+            return lines;
+        };
+
+        /** Benutzer in der Titelleiste: die Domain ohne Endung und Subdomains (en.example.org -> example) */
+        const user = (host) => {
+            const labels = String(host).split(".").filter(Boolean);
+            return /^[\d.:]+$/.test(host) || !labels.length ? "web" : labels[labels.length > 1 ? labels.length - 2 : 0];
+        };
+
+        const tagline = (d) => (d.tagline ? [BREAK, { css: `${SANS};font-size:12px;font-style:italic;padding:4px 4px 0`, text: d.tagline }] : []);
+        const body = (d) => {
+            const parts = d.greeting ? [BREAK, { css: `${SANS};font-size:13px;font-weight:600;padding:8px 0 2px`, text: d.greeting }] : [];
+            d.links.forEach((link) => parts.push(BREAK, { css: `${SANS};font-size:12px`, text: "→ " + link.label + " " }, { css: "font-size:12px", text: link.url }));
+            return parts;
+        };
+
+        const styles = {
+            // Terminalfenster: Titelleiste mit drei Punkten, Befehle in der Themefarbe, alle Zeilen gleich breit
+            terminal(d) {
+                const rows = [["cmd", "$ whoami"], ["out", d.name]];
+                if (d.tagline) rows.push(["out", d.tagline]);
+                if (d.greeting) rows.push(["cmd", "$ cat " + (d.file || "hello.txt")], ["out", d.greeting]);
+                if (d.links.length) {
+                    const pad = Math.max(...d.links.map((link) => link.label.length)) + 2;
+                    rows.push(["cmd", "$ ls ~/links"]);
+                    d.links.forEach((link) => {
+                        if (pad + link.url.length <= COLUMNS) rows.push(["url", link.label.padEnd(pad) + link.url]);
+                        else rows.push(["out", link.label], ["indent", link.url]);
+                    });
+                }
+                rows.push(["cmd", "$ █"]);
+                // Adressen brechen nie um. Eingerueckt wird mit Innenabstand statt mit Leerzeichen: In
+                // einer schmalen Konsole blieben die Leerzeichen sonst allein in einer Zeile stehen.
+                const lines = rows.flatMap(([kind, text]) => (kind === "url" || kind === "indent" ? [[kind, text]] : wrap(text, COLUMNS).map((line) => [kind, line])));
+                const title = `${user(d.host)}@${d.host}: ~`;
+                const width = Math.max(title.length + 8, ...lines.map(([kind, text]) => text.length + (kind === "indent" ? 2 : 0)));
+                const box = `${MONO};font-size:12px;line-height:20px;display:inline-block;padding:0 14px`;
+                const parts = [{ css: `${box};color:#a8b1bb;padding-top:3px;padding-bottom:3px;border-radius:8px 8px 0 0;background:${DOTS} no-repeat 14px center,${TITLE_BAR}`, text: ("        " + title).padEnd(width) }];
+                lines.forEach(([kind, text], i) => {
+                    const color = kind === "cmd" ? `color:${d.colors.text};font-weight:700` : "color:#c9d1d9";
+                    // Links faerben die DevTools selbst, im hellen Theme #0b57d0 (3:1 auf dem Terminal).
+                    // Die Fuellfarbe erbt der Link und malt darueber; die Unterstreichung bleibt.
+                    const ink = kind === "url" || kind === "indent" ? ";-webkit-text-fill-color:#c9d1d9" : "";
+                    const end = i === lines.length - 1 ? ";padding-bottom:4px;border-radius:0 0 8px 8px" : "";
+                    const indent = kind === "indent" ? ";padding-left:calc(14px + 2ch)" : "";
+                    parts.push(BREAK, { css: `${box};background:${TERMINAL};${color}${ink}${indent}${end}`, text: text.padEnd(width - (indent ? 2 : 0)) });
+                });
+                return parts;
+            },
+            // Glasschild: dunkle Flaeche, Rahmen in der Themefarbe, Glanzkante oben, die Schrift leuchtet
+            glass(d) {
+                const css = `${SANS};font-size:22px;font-weight:600;color:${d.colors.text};padding:12px 22px;border:2px solid ${d.colors.accent};border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 12px),${GLASS};text-shadow:0 0 14px ${rgba(d.colors.accent, 0.55)}`;
+                return [{ css, text: d.name }, ...tagline(d), ...body(d)];
+            },
+            // Banner: Flaeche in der Themefarbe mit gewoelbter Unterkante wie Slider und Seitenbanner
+            banner(d) {
+                const css = `${SANS};font-size:24px;letter-spacing:.02em;color:${d.colors.on};padding:20px 48px 30px;border-radius:0 0 50% 50%/0 0 22px 22px;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,0) 70%),${d.colors.surface}${shadow(d.colors.on)}`;
+                return [{ css, text: d.name }, ...tagline(d), ...body(d)];
+            },
+            // Knopf wie die Theme-Knoepfe (glass.css): Symbolfeld 2,125em mit 15 % Schwarz, Glanz auf der oberen Haelfte
+            button(d) {
+                const icon = svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${d.colors.on}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>`);
+                const css = `${SANS};font-size:18px;font-weight:600;color:${d.colors.on};padding:10px 18px 10px 54px;border-radius:8px;background:${icon} no-repeat 9px center/20px,linear-gradient(90deg,rgba(0,0,0,.15) 0 38px,rgba(0,0,0,0) 38px),linear-gradient(180deg,rgba(255,255,255,.15) 0 50%,rgba(255,255,255,0) 50%),${d.colors.surface}${shadow(d.colors.on)}`;
+                return [{ css, text: d.name }, ...tagline(d), ...body(d)];
+            },
+            // Logo der Website (image: {url, width, height, ground}) auf einer eigenen Flaeche, weil die
+            // Konsole hell oder dunkel sein kann: ground aus plate(); ohne Logo das Glasschild
+            logo(d, image) {
+                if (!image) return styles.glass(d);
+                const css = `font-size:1px;line-height:1px;padding:${image.height / 2 + 10}px ${image.width / 2 + 14}px;border-radius:8px;border:1px solid ${rgba(d.colors.accent, 0.4)};background:url("${image.url}") no-repeat center/${image.width}px ${image.height}px,${image.ground || GLASS}`;
+                return [{ css, text: " " }, ...tagline(d), ...body(d)];
+            },
+        };
+
+        /**
+         * Aufrufe fuer console.log, je [Format, Stil, Stil ...]: der Gruss, fuer Angemeldete die
+         * Warnung. Unbekannter Stil: Terminal. image: Logo fuer den Stil "logo" oder null.
+         */
+        const calls = (data, image = null) => {
+            const d = {
+                ...data,
+                name: String(data.name || data.host || ""),
+                tagline: String(data.tagline || ""),
+                greeting: String(data.greeting || ""),
+                links: (Array.isArray(data.links) ? data.links : []).filter((link) => link && link.label && link.url).map((link) => ({ label: String(link.label), url: String(link.url) })),
+                colors: { accent: "#2793ff", on: "#ffffff", surface: "#1a6fd1", text: "#4da3ff", ...(data.colors || {}) },
+            };
+            const style = Object.prototype.hasOwnProperty.call(styles, d.style) ? d.style : "terminal";
+            const list = [call(styles[style](d, image))];
+            if (data.warning) {
+                list.push(call([{ css: `${SANS};font-size:13px;font-weight:700;color:#ffffff;background:${WARNING};padding:6px 12px;border-radius:6px`, text: "⚠ " + String(data.warning) }]));
+            }
+            return list;
+        };
+
+        /** Relative Leuchtdichte nach WCAG 2 */
+        const luminance = (r, g, b) =>
+            [r, g, b].reduce((sum, value, i) => {
+                const c = value / 255;
+                return sum + [0.2126, 0.7152, 0.0722][i] * (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+            }, 0);
+
+        /**
+         * Flaeche unter dem Logo aus seinen Pixeln (RGBA, wie getImageData): Ist die Ecke oben links
+         * deckend, hat das Logo eine eigene Flaeche - deren Farbe. Sonst die Flaeche, auf der die
+         * mittlere Farbe des Logos mehr Kontrast hat: dunkles Glas (helle Logos, die auf dem Rahmen
+         * stehen) oder hell. Ganz durchsichtig: Glas.
+         */
+        const plate = (pixels) => {
+            if (pixels.length >= 4 && pixels[3] === 255) {
+                return "#" + [0, 1, 2].map((i) => pixels[i].toString(16).padStart(2, "0")).join("");
+            }
+            let weight = 0;
+            const sum = [0, 0, 0];
+            for (let i = 0; i + 3 < pixels.length; i += 4) {
+                const alpha = pixels[i + 3] / 255;
+                weight += alpha;
+                for (let c = 0; c < 3; c++) sum[c] += pixels[i + c] * alpha;
+            }
+            if (!weight) return GLASS;
+            const logo = luminance(...sum.map((value) => value / weight));
+            const ratio = (ground) => {
+                const other = luminance(...[1, 3, 5].map((i) => parseInt(ground.slice(i, i + 2), 16)));
+                return (Math.max(logo, other) + 0.05) / (Math.min(logo, other) + 0.05);
+            };
+            return ratio(GLASS) >= ratio(PAPER) ? GLASS : PAPER;
+        };
+
+        /** Das Logo, das gerade zu sehen ist, verkleinert als data:-Adresse - null ohne Logo oder wenn es nicht geht */
+        const logo = () =>
+            new Promise((resolve) => {
+                const all = [...doc.querySelectorAll("img.custom-logo")];
+                const img = all.find((el) => el.getClientRects().length > 0) || all[0];
+                if (!img) return resolve(null);
+                const draw = () => {
+                    try {
+                        const w = img.naturalWidth;
+                        const h = img.naturalHeight;
+                        if (!w || !h) return resolve(null);
+                        const scale = Math.min(1, 300 / w, 80 / h);
+                        const width = Math.round(w * scale);
+                        const height = Math.round(h * scale);
+                        const canvas = doc.createElement("canvas");
+                        canvas.width = Math.min(w, width * 2);
+                        canvas.height = Math.max(1, Math.round((canvas.width * h) / w));
+                        const context = canvas.getContext("2d");
+                        context.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        const ground = plate(context.getImageData(0, 0, canvas.width, canvas.height).data);
+                        resolve({ url: canvas.toDataURL("image/webp", 0.9), width, height, ground });
+                    } catch (e) {
+                        resolve(null); // Logo von fremder Herkunft (Canvas gesperrt) oder kein Canvas
+                    }
+                };
+                if (img.complete) return draw();
+                img.addEventListener("load", draw, { once: true });
+                img.addEventListener("error", () => resolve(null), { once: true });
+                window.setTimeout(() => resolve(null), 5000); // laedt nie (verstecktes Logo mit loading="lazy")
+            });
+
+        /** Gruss schreiben, wenn der Browser nichts zu tun hat */
+        const show = () => {
+            const data = window.djsConsole;
+            if (!data || typeof data !== "object" || typeof console === "undefined" || typeof console.log !== "function") return;
+            if (window.top !== window.self && !("_wpCustomizeSettings" in window)) return;
+            const write = (image) => calls({ ...data, host: window.location.hostname }, image).forEach((args) => console.log(...args));
+            const idle = (fn) => ("requestIdleCallback" in window ? window.requestIdleCallback(fn, { timeout: 4000 }) : window.setTimeout(fn, 1));
+            idle(() => (data.style === "logo" ? logo().then(write) : write(null)));
+        };
+
+        return { calls, show, plate };
+    })();
+
     const init = () => {
         fitTagCanvas();
         initTagCanvasScheme();
@@ -1704,6 +1943,7 @@
         initPrint();
         initCommentFold();
         initActionButtons();
+        consoleGreeting.show();
     };
 
     /* Tools am Telefon: Das Kommentarformular (rund 900px) steht eingeklappt da - nur seine

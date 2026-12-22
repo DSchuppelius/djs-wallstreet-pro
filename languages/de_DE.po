@@ -4783,3 +4783,84 @@ msgstr "Crawler von SEO-Werkzeugen aussperren"
 #: functions/customizer/childs/customizer-global.php:176
 msgid "Tells the crawlers of Semrush and SE Ranking in robots.txt to stay away. They read the whole website for databases that competitors use as well. This has no effect on search engines. Switch it off if you work with these tools yourself."
 msgstr "Verbietet den Crawlern von Semrush und SE Ranking in der robots.txt den Zugriff. Sie lesen die ganze Website für Datenbanken, mit denen auch Mitbewerber arbeiten. Auf Suchmaschinen hat das keinen Einfluss. Abschalten, wenn Sie selbst mit diesen Werkzeugen arbeiten."
+
+#: functions/customizer/childs/customizer-global.php:42
+msgid "Developer console"
+msgstr "Entwicklerkonsole"
+
+#: functions/customizer/childs/customizer-global.php:44
+msgid "People who open the developer tools of their browser on this website read a greeting in the console: name and tagline of the website and links to the source code of the theme, security.txt, the contact page and llms.txt, each only if it exists."
+msgstr "Wer auf dieser Website die Entwicklertools des Browsers öffnet, liest in der Konsole einen Gruß: Name und Untertitel der Website und Links zum Quellcode des Themes, zur security.txt, zur Kontaktseite und zur llms.txt, jeweils nur, wenn es sie gibt."
+
+#: functions/customizer/childs/customizer-global.php:173
+msgid "Greeting in the developer console"
+msgstr "Gruß in der Entwicklerkonsole"
+
+#: functions/customizer/childs/customizer-global.php:179
+msgid "Style"
+msgstr "Stil"
+
+#: functions/customizer/childs/customizer-global.php:180
+msgid "In the theme color of the website. Text in the theme color only stands on areas the greeting paints itself, because the console can be light or dark."
+msgstr "In der Themefarbe der Website. Schrift in der Themefarbe steht nur auf Flächen, die der Gruß selbst malt, denn die Konsole kann hell oder dunkel sein."
+
+#: functions/customizer/childs/customizer-global.php:187
+msgid "Text of the greeting"
+msgstr "Text des Grußes"
+
+#: functions/customizer/childs/customizer-global.php:195
+msgid "Warn logged-in users"
+msgstr "Angemeldete warnen"
+
+#: functions/customizer/childs/customizer-global.php:196
+msgid "Logged-in users also read a warning not to paste any code that someone sent them. Such code acts with their account."
+msgstr "Angemeldete lesen zusätzlich eine Warnung, keinen Code einzufügen, den ihnen jemand geschickt hat. Solcher Code handelt mit ihrem Konto."
+
+#: functions/theme/console_greeting.php:55
+msgid "Terminal (a terminal window with whoami, cat and ls)"
+msgstr "Terminal (ein Terminalfenster mit whoami, cat und ls)"
+
+#: functions/theme/console_greeting.php:56
+msgid "Glass plate (dark glass with a frame in the theme color)"
+msgstr "Glasschild (dunkles Glas mit Rahmen in der Themefarbe)"
+
+#: functions/theme/console_greeting.php:57
+msgid "Banner (theme color with a curved lower edge like the slider)"
+msgstr "Banner (Themefarbe mit gewölbter Unterkante wie der Slider)"
+
+#: functions/theme/console_greeting.php:58
+msgid "Button (like the buttons of the theme, with an icon field)"
+msgstr "Knopf (wie die Knöpfe des Themes, mit Symbolfeld)"
+
+#: functions/theme/console_greeting.php:59
+msgid "Logo (the logo of the website; without a logo like the glass plate)"
+msgstr "Logo (das Logo der Website; ohne Logo wie das Glasschild)"
+
+#: functions/theme/console_greeting.php:67
+msgid "Nice to see you looking under the hood."
+msgstr "Schön, dass du unter die Haube schaust."
+
+#: functions/theme/console_greeting.php:121
+msgid "Source code of the theme"
+msgstr "Quellcode des Themes"
+
+#: functions/theme/console_greeting.php:128
+msgid "Found a security problem?"
+msgstr "Sicherheitslücke gefunden?"
+
+#: functions/theme/console_greeting.php:133
+msgid "Contact"
+msgstr "Kontakt"
+
+#: functions/theme/console_greeting.php:137
+msgid "For AI agents"
+msgstr "Für KI-Agenten"
+
+#. translators: file name in the terminal style of the console greeting ("cat hello.txt")
+#: functions/theme/console_greeting.php:178
+msgid "hello.txt"
+msgstr "hallo.txt"
+
+#: functions/theme/console_greeting.php:181
+msgid "Careful: do not paste any code here that someone sent you. Whoever asks you to do so wants to act with your account."
+msgstr "Vorsicht: Füge hier keinen Code ein, den dir jemand geschickt hat. Wer dazu auffordert, will mit deinem Konto handeln."

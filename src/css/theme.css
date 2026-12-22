@@ -55,9 +55,11 @@
  * Einwort-Utilities, die nur zufaellig in Quellen stehen (PHP-Variablen, HTML-Tags,
  * Kommentare) und gleichnamige Klassen in Core-/Plugin-Markup treffen wuerden -
  * z. B. post_class() "sticky" fuer angepinnte Beitraege oder "menu" an Widget-Menues.
+ * "surface" steht als Farbname in PHP und JS (Konsolen-Gruss, Kontrastregeln); die Flaechen
+ * des Themes sind .surface-card.
  * Im Theme stattdessen die Varianten nutzen (sm:block, max-md:hidden ...).
  */
-@source not inline("{sticky,fixed,static,block,inline,table,label,menu,border,filter,grow,visible,transition,list-item}");
+@source not inline("{sticky,fixed,static,block,inline,table,label,menu,border,filter,grow,visible,transition,list-item,surface}");
 
 /*
  * daisyUI nur mit den Bausteinen, die das Theme wirklich nutzt. Komponenten wie
