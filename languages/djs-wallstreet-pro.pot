@@ -4054,3 +4054,35 @@ msgstr ""
 #: functions/customizer/childs/customizer-typography.php
 msgid "Same as the font style"
 msgstr ""
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Loading animation"
+msgstr ""
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Covers the page while it loads: the logo on a card whose glowing frame shows the progress."
+msgstr ""
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Logo in the loading animation"
+msgstr ""
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Instead of the logo of the website, for example an animated SVG. Empty: the logo of the website."
+msgstr ""
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Width of the logo in the loading animation (px)"
+msgstr ""
+
+#: functions/customizer/childs/customizer-global.php
+msgid "0 = as wide as the logo in the header. At most 70 % of the width and half the height of the screen."
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the loading animation in the dark color scheme"
+msgstr ""
+
+#: functions/customizer/scheme-options.php
+msgid "Logo in the loading animation in the light color scheme"
+msgstr ""

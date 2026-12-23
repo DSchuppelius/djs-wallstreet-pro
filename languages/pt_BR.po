@@ -2685,3 +2685,43 @@ msgstr "Apenas títulos. Uma segunda fonte só é carregada se outra for escolhi
 #: functions/customizer/childs/customizer-typography.php:192
 msgid "Same as the font style"
 msgstr "Igual ao estilo de letra"
+
+#: functions/customizer/childs/customizer-global.php:36
+msgid "Loading animation"
+msgstr "Animação de carregamento"
+
+#: functions/customizer/childs/customizer-global.php:38
+msgid "Covers the page while it loads: the logo on a card whose glowing frame shows the progress."
+msgstr "Cobre a página enquanto ela carrega: o logo sobre um cartão cuja moldura luminosa mostra o progresso."
+
+#: functions/customizer/childs/customizer-global.php:313
+msgid "Logo in the loading animation"
+msgstr "Logo na animação de carregamento"
+
+#: functions/customizer/childs/customizer-global.php:314
+msgid "Instead of the logo of the website, for example an animated SVG. Empty: the logo of the website."
+msgstr "Em vez do logo do site, por exemplo um SVG animado. Vazio: o logo do site."
+
+#: functions/customizer/childs/customizer-global.php:325
+msgid "Width of the logo in the loading animation (px)"
+msgstr "Largura do logo na animação de carregamento (px)"
+
+#: functions/customizer/childs/customizer-global.php:326
+msgid "0 = as wide as the logo in the header. At most 70 % of the width and half the height of the screen."
+msgstr "0 = tão largo quanto o logo do cabeçalho. No máximo 70 % da largura e metade da altura da tela."
+
+#: functions/customizer/scheme-options.php:50
+msgid "Logo in the loading animation in the dark color scheme"
+msgstr "Logo na animação de carregamento no esquema de cores escuro"
+
+#: functions/customizer/scheme-options.php:57
+msgid "Logo in the loading animation in the light color scheme"
+msgstr "Logo na animação de carregamento no esquema de cores claro"
+
+#: functions/customizer/childs/customizer-global.php:301
+msgid "Enable Fader on Pageload"
+msgstr "Ativar a animação de carregamento ao trocar de página"
+
+#: template-parts/global/header/page-fader.php:43
+msgid "Loading content..."
+msgstr "Carregando conteúdo..."

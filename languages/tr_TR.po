@@ -2617,3 +2617,43 @@ msgstr "Yalnızca başlıklar. İkinci bir yazı tipi yalnızca burada farklı b
 #: functions/customizer/childs/customizer-typography.php:192
 msgid "Same as the font style"
 msgstr "Yazı tipi biçimiyle aynı"
+
+#: functions/customizer/childs/customizer-global.php:36
+msgid "Loading animation"
+msgstr "Yükleme animasyonu"
+
+#: functions/customizer/childs/customizer-global.php:38
+msgid "Covers the page while it loads: the logo on a card whose glowing frame shows the progress."
+msgstr "Sayfa yüklenirken onu örter: ışıldayan çerçevesi ilerlemeyi gösteren bir kart üzerinde logo."
+
+#: functions/customizer/childs/customizer-global.php:313
+msgid "Logo in the loading animation"
+msgstr "Yükleme animasyonundaki logo"
+
+#: functions/customizer/childs/customizer-global.php:314
+msgid "Instead of the logo of the website, for example an animated SVG. Empty: the logo of the website."
+msgstr "Web sitesinin logosu yerine, örneğin animasyonlu bir SVG. Boş: web sitesinin logosu."
+
+#: functions/customizer/childs/customizer-global.php:325
+msgid "Width of the logo in the loading animation (px)"
+msgstr "Yükleme animasyonundaki logonun genişliği (px)"
+
+#: functions/customizer/childs/customizer-global.php:326
+msgid "0 = as wide as the logo in the header. At most 70 % of the width and half the height of the screen."
+msgstr "0 = başlıktaki logo kadar geniş. En fazla ekran genişliğinin %70'i ve yüksekliğinin yarısı."
+
+#: functions/customizer/scheme-options.php:50
+msgid "Logo in the loading animation in the dark color scheme"
+msgstr "Koyu renk şemasında yükleme animasyonundaki logo"
+
+#: functions/customizer/scheme-options.php:57
+msgid "Logo in the loading animation in the light color scheme"
+msgstr "Açık renk şemasında yükleme animasyonundaki logo"
+
+#: functions/customizer/childs/customizer-global.php:301
+msgid "Enable Fader on Pageload"
+msgstr "Sayfa değişiminde yükleme animasyonunu etkinleştir"
+
+#: template-parts/global/header/page-fader.php:43
+msgid "Loading content..."
+msgstr "İçerik yükleniyor..."

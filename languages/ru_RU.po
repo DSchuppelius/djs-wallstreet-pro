@@ -2624,3 +2624,43 @@ msgstr "Только заголовки. Второй шрифт загружа�
 #: functions/customizer/childs/customizer-typography.php:192
 msgid "Same as the font style"
 msgstr "Как стиль шрифта"
+
+#: functions/customizer/childs/customizer-global.php:36
+msgid "Loading animation"
+msgstr "Анимация загрузки"
+
+#: functions/customizer/childs/customizer-global.php:38
+msgid "Covers the page while it loads: the logo on a card whose glowing frame shows the progress."
+msgstr "Закрывает страницу, пока она загружается: логотип на карточке, светящаяся рамка которой показывает ход загрузки."
+
+#: functions/customizer/childs/customizer-global.php:313
+msgid "Logo in the loading animation"
+msgstr "Логотип в анимации загрузки"
+
+#: functions/customizer/childs/customizer-global.php:314
+msgid "Instead of the logo of the website, for example an animated SVG. Empty: the logo of the website."
+msgstr "Вместо логотипа сайта, например анимированный SVG. Пусто: логотип сайта."
+
+#: functions/customizer/childs/customizer-global.php:325
+msgid "Width of the logo in the loading animation (px)"
+msgstr "Ширина логотипа в анимации загрузки (px)"
+
+#: functions/customizer/childs/customizer-global.php:326
+msgid "0 = as wide as the logo in the header. At most 70 % of the width and half the height of the screen."
+msgstr "0 = такой же ширины, как логотип в шапке. Не более 70 % ширины и половины высоты экрана."
+
+#: functions/customizer/scheme-options.php:50
+msgid "Logo in the loading animation in the dark color scheme"
+msgstr "Логотип в анимации загрузки в тёмной цветовой схеме"
+
+#: functions/customizer/scheme-options.php:57
+msgid "Logo in the loading animation in the light color scheme"
+msgstr "Логотип в анимации загрузки в светлой цветовой схеме"
+
+#: functions/customizer/childs/customizer-global.php:301
+msgid "Enable Fader on Pageload"
+msgstr "Включить анимацию загрузки при переходе между страницами"
+
+#: template-parts/global/header/page-fader.php:43
+msgid "Loading content..."
+msgstr "Загрузка содержимого..."

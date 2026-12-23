@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.85.0:
+
+1. Eigenes Logo fuer die Ladeanimation (Customizer > Globale Einstellungen > Ladeanimation): Statt des Logos der Website zeigt die Blende beim Seitenwechsel ein eigenes Bild aus der Mediathek, auch ein animiertes SVG, ohne Zuschnitt. Leer bleibt alles wie bisher (Logo oder Titel aus dem Kopf)
+2. Je Farbschema ein eigenes, wenn das gemeinsame nicht zu Hell oder Dunkel passt - wie beim Logo der Website: das des anderen Schemas laedt erst, wenn es zu sehen ist. Hat nur ein Schema ein eigenes, zeigt das andere sein Logo der Website
+3. Eigene Breite des Logos in der Ladeanimation (0 = wie das Logo im Kopf), hoechstens 70 % der Breite und die halbe Hoehe des Bildschirms, damit auch ein grosses quadratisches Logo quer auf dem Telefon samt Text passt
+4. Der Schalter "Ladeanimation beim Seitenwechsel einschalten" steht jetzt mit den neuen Feldern im eigenen Abschnitt "Ladeanimation" statt unter "Designoptionen (Global)"
+5. Gruss in der Entwicklerkonsole im Stil "Logo": nimmt nie das Logo der Ladeblende, auch nicht als Rueckfall
+6. Uebersetzt in alle Sprachen, dazu "Inhalt wird geladen..." und der Schalter der Ladeanimation in den Sprachen, die sie bisher englisch zeigten
+7. Tests: tests/scheme-variants.test.php (Logo der Ladeblende je Schema, Rueckfall, Breite), tests/console-greeting.test.mjs (Logo der Ladeblende uebergangen)
+
 #### Version 3.84.0:
 
 1. Bildhintergrund fuer die Karten der Services (z. B. "Meine Interessen" auf der Startseite): Beim Bearbeiten eines Services gibt es das Feld "Bildhintergrund" mit dem Farbwaehler von WordPress (Post-Types 1.36.0). Die Farbe fuellt das Bild der Karte dort, wo es durchsichtig ist, etwa hinter einem Logo. Ohne Farbe bleibt alles wie bisher

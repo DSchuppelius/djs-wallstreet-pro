@@ -1843,8 +1843,19 @@
         text-align: center;
     }
 
+    /* Breite aus dem Customizer (Ladeblende), sonst die des Logos im Kopf. Hoechstens 70 % der
+       Breite und 50 % der Hoehe, damit auch ein grosses quadratisches Logo quer auf dem Telefon
+       samt Text in die Blende passt. */
     .page-fader__card .site-logo img {
-        max-width: min(var(--logo-w), 70vw);
+        width: var(--fader-logo-width, var(--logo-w));
+        max-width: min(var(--fader-logo-width, var(--logo-w)), 70vw);
+        max-height: 50vh;
+        object-fit: contain;
+    }
+
+    /* Eigenes Logo der Ladeblende: Die Verschiebung gilt dem Logo im Kopf, nicht diesem */
+    .page-fader__logo .site-logo img {
+        transform: none;
     }
 
     .page-fader__text {

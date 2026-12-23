@@ -18,7 +18,7 @@
     const KEY = "djs-preview-scheme";
     const SCHEMES = ["dark", "light"];
     // Einstellungen je Schema: <name>_dark und <name>_light (functions/customizer/scheme-options.php)
-    const SETTINGS = ["custom_logo", "background_image", "background_color", "background_veil"];
+    const SETTINGS = ["custom_logo", "page_fader_logo", "background_image", "background_color", "background_veil"];
 
     const read = () => {
         try {

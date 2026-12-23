@@ -75,6 +75,7 @@ class WP_Customize_Control {
     }
 }
 class WP_Customize_Color_Control extends WP_Customize_Control {}
+class WP_Customize_Media_Control extends WP_Customize_Control {}
 class WP_Customize_Image_Control extends WP_Customize_Control {}
 class WP_Customize_Cropped_Image_Control extends WP_Customize_Image_Control {}
 

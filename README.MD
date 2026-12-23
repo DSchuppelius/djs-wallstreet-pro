@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.84.0
+- **Version:** 3.85.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -89,6 +89,8 @@ Wallstreet supports Custom Menu, Widgets and the following extra features:
 
  - Pre-installed menu and content colors
  - Custom Background
+ - Loading animation between pages (Customizer > Global options > Loading animation): its own logo, also an
+   animated SVG, one per color scheme if needed, and its own width; empty, it shows the logo of the website
  - Parallax-Features (Background and some Site-Elements)
  - Cookie Accept for external IFRAMEs (if you load plugin "DJS-Wallstreet-Pro Extensions")
  - Diffrent Post-Typs (if you load plugin "DJS-Wallstreet-Pro Post-Types")
