@@ -3352,3 +3352,43 @@ msgstr "Solo títulos. Solo se carga una segunda fuente si aquí se elige otra d
 #: functions/customizer/childs/customizer-typography.php:192
 msgid "Same as the font style"
 msgstr "Igual que el estilo de fuente"
+
+#: functions/customizer/childs/customizer-global.php:36
+msgid "Loading animation"
+msgstr "Animación de carga"
+
+#: functions/customizer/childs/customizer-global.php:38
+msgid "Covers the page while it loads: the logo on a card whose glowing frame shows the progress."
+msgstr "Cubre la página mientras se carga: el logotipo sobre una tarjeta cuyo marco luminoso muestra el progreso."
+
+#: functions/customizer/childs/customizer-global.php:313
+msgid "Logo in the loading animation"
+msgstr "Logotipo en la animación de carga"
+
+#: functions/customizer/childs/customizer-global.php:314
+msgid "Instead of the logo of the website, for example an animated SVG. Empty: the logo of the website."
+msgstr "En lugar del logotipo del sitio web, por ejemplo un SVG animado. Vacío: el logotipo del sitio web."
+
+#: functions/customizer/childs/customizer-global.php:325
+msgid "Width of the logo in the loading animation (px)"
+msgstr "Ancho del logotipo en la animación de carga (px)"
+
+#: functions/customizer/childs/customizer-global.php:326
+msgid "0 = as wide as the logo in the header. At most 70 % of the width and half the height of the screen."
+msgstr "0 = tan ancho como el logotipo de la cabecera. Como máximo el 70 % del ancho y la mitad del alto de la pantalla."
+
+#: functions/customizer/scheme-options.php:50
+msgid "Logo in the loading animation in the dark color scheme"
+msgstr "Logotipo en la animación de carga en el esquema de color oscuro"
+
+#: functions/customizer/scheme-options.php:57
+msgid "Logo in the loading animation in the light color scheme"
+msgstr "Logotipo en la animación de carga en el esquema de color claro"
+
+#: functions/customizer/childs/customizer-global.php:301
+msgid "Enable Fader on Pageload"
+msgstr "Activar la animación de carga al cambiar de página"
+
+#: template-parts/global/header/page-fader.php:43
+msgid "Loading content..."
+msgstr "Cargando contenido..."

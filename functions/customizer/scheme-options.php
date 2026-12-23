@@ -9,7 +9,8 @@
  *
  * Customizer: Einstellungen je Farbschema (functions/theme/color_schemes.php). Sie stehen neben
  * ihrem gemeinsamen Gegenstueck von WordPress - Logo unter "Website-Informationen", Bild und
- * Schleier unter "Hintergrundbild", Farbe unter "Farben". Dazu unter "Theme Style" eine Vorschau
+ * Schleier unter "Hintergrundbild", Farbe unter "Farben" - bzw. des Themes: Logo der Ladeblende
+ * unter "Globale Einstellungen > Ladeanimation". Dazu unter "Theme Style" eine Vorschau
  * in Hell oder Dunkel, auch ohne den Umschalter fuer Besucher. Vorgaben: djs_theme_mod_defaults().
  */
 defined("ABSPATH") || exit;
@@ -46,12 +47,14 @@ function djs_scheme_customizer($wp_customize): void {
     $labels   = [
         "dark"  => [
             "logo"  => __("Logo in the dark color scheme", "djs-wallstreet-pro"),
+            "fader" => __("Logo in the loading animation in the dark color scheme", "djs-wallstreet-pro"),
             "image" => __("Background image in the dark color scheme", "djs-wallstreet-pro"),
             "color" => __("Background color in the dark color scheme", "djs-wallstreet-pro"),
             "veil"  => __("Veil over the background in the dark color scheme (%)", "djs-wallstreet-pro"),
         ],
         "light" => [
             "logo"  => __("Logo in the light color scheme", "djs-wallstreet-pro"),
+            "fader" => __("Logo in the loading animation in the light color scheme", "djs-wallstreet-pro"),
             "image" => __("Background image in the light color scheme", "djs-wallstreet-pro"),
             "color" => __("Background color in the light color scheme", "djs-wallstreet-pro"),
             "veil"  => __("Veil over the background in the light color scheme (%)", "djs-wallstreet-pro"),
@@ -74,6 +77,19 @@ function djs_scheme_customizer($wp_customize): void {
             "width"       => $logo["width"] ?? null,
             "flex_height" => $logo["flex-height"] ?? false,
             "flex_width"  => $logo["flex-width"] ?? false,
+        ]));
+
+        // Logo der Ladeblende: Mediathek-ID ohne Zuschnitt wie das gemeinsame (customizer-global.php)
+        $wp_customize->add_setting("page_fader_logo_{$scheme}", [
+            "default"           => $defaults["page_fader_logo_{$scheme}"],
+            "sanitize_callback" => "absint",
+        ]);
+        $wp_customize->add_control(new WP_Customize_Media_Control($wp_customize, "page_fader_logo_{$scheme}", [
+            "label"       => $labels[$scheme]["fader"],
+            "description" => __("Only needed if the logo above does not suit this color scheme.", "djs-wallstreet-pro"),
+            "section"     => "page_fader_section",
+            "priority"    => 21 + $at,
+            "mime_type"   => "image",
         ]));
 
         // Hintergrundbild: Adresse wie bei WordPress; Lage, Groesse und Wiederholung gelten fuer alle Bilder

@@ -1871,7 +1871,8 @@
         /** Das Logo, das gerade zu sehen ist, verkleinert als data:-Adresse - null ohne Logo oder wenn es nicht geht */
         const logo = () =>
             new Promise((resolve) => {
-                const all = [...doc.querySelectorAll("img.custom-logo")];
+                // Nie das der Ladeblende (page-fader.php): Sie steht vor dem Kopf und kann ein eigenes Logo zeigen
+                const all = [...doc.querySelectorAll("img.custom-logo")].filter((el) => !el.closest("#page_fader"));
                 const img = all.find((el) => el.getClientRects().length > 0) || all[0];
                 if (!img) return resolve(null);
                 const draw = () => {

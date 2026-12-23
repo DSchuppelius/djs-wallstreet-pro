@@ -2679,3 +2679,43 @@ msgstr "Kun overskrifter. En ekstra skrifttype indlæses kun, hvis der vælges e
 #: functions/customizer/childs/customizer-typography.php:192
 msgid "Same as the font style"
 msgstr "Samme som skrifttypen"
+
+#: functions/customizer/childs/customizer-global.php:36
+msgid "Loading animation"
+msgstr "Indlæsningsanimation"
+
+#: functions/customizer/childs/customizer-global.php:38
+msgid "Covers the page while it loads: the logo on a card whose glowing frame shows the progress."
+msgstr "Dækker siden, mens den indlæses: logoet på et kort, hvis lysende ramme viser fremskridtet."
+
+#: functions/customizer/childs/customizer-global.php:313
+msgid "Logo in the loading animation"
+msgstr "Logo i indlæsningsanimationen"
+
+#: functions/customizer/childs/customizer-global.php:314
+msgid "Instead of the logo of the website, for example an animated SVG. Empty: the logo of the website."
+msgstr "I stedet for webstedets logo, for eksempel en animeret SVG. Tom: webstedets logo."
+
+#: functions/customizer/childs/customizer-global.php:325
+msgid "Width of the logo in the loading animation (px)"
+msgstr "Logoets bredde i indlæsningsanimationen (px)"
+
+#: functions/customizer/childs/customizer-global.php:326
+msgid "0 = as wide as the logo in the header. At most 70 % of the width and half the height of the screen."
+msgstr "0 = lige så bredt som logoet i headeren. Højst 70 % af skærmens bredde og halvdelen af dens højde."
+
+#: functions/customizer/scheme-options.php:50
+msgid "Logo in the loading animation in the dark color scheme"
+msgstr "Logo i indlæsningsanimationen i det mørke farveskema"
+
+#: functions/customizer/scheme-options.php:57
+msgid "Logo in the loading animation in the light color scheme"
+msgstr "Logo i indlæsningsanimationen i det lyse farveskema"
+
+#: functions/customizer/childs/customizer-global.php:301
+msgid "Enable Fader on Pageload"
+msgstr "Aktivér indlæsningsanimation ved sideskift"
+
+#: template-parts/global/header/page-fader.php:43
+msgid "Loading content..."
+msgstr "Indhold indlæses..."

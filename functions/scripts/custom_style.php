@@ -23,9 +23,9 @@ function djs_font_weight($value): string {
 }
 
 /**
- * Vorgaben der Theme-Mods fuer Logo, verkleinerten Header und den Schleier je Farbschema - einmal hier
- * fuer die Ausgabe unten, den Kopfbereich und den Customizer (customizer/single-blog-options.php,
- * customizer/scheme-options.php).
+ * Vorgaben der Theme-Mods fuer Logo, verkleinerten Header, Logo der Ladeblende und den Schleier je
+ * Farbschema - einmal hier fuer die Ausgabe unten, den Kopfbereich und den Customizer
+ * (customizer/single-blog-options.php, customizer/scheme-options.php).
  */
 function djs_theme_mod_defaults(): array {
     return [
@@ -38,6 +38,11 @@ function djs_theme_mod_defaults(): array {
         // Einstellungen je Farbschema (color_schemes.php). Leer gilt der gemeinsame Wert von WordPress.
         'custom_logo_dark'                   => 0,
         'custom_logo_light'                  => 0,
+        // Logo der Ladeblende: leer gilt das Logo der Seite, Breite 0 = wie das Logo im Kopf
+        'page_fader_logo'                    => 0,
+        'page_fader_logo_dark'               => 0,
+        'page_fader_logo_light'              => 0,
+        'page_fader_logo_width'              => 0,
         'background_image_dark'              => '',
         'background_image_light'             => '',
         'background_color_dark'              => '',
@@ -108,6 +113,11 @@ if ( ! function_exists( 'djs_wallstreet_root_css' ) ) {
 			'--fixed-logo-top'                  => intval(djs_theme_mod('wallstreet_fixed_logo_position')) . 'px',
 			'--fixed-header-height'             => max(30, absint(djs_theme_mod('wallstreet_fixed_header_height'))) . 'px',
 		];
+
+		/* Logo der Ladeblende: eigene Breite, sonst die des Logos im Kopf (layout.css) */
+		if (djs_fader_logo_width() > 0) {
+			$vars['--fader-logo-width']         = djs_fader_logo_width() . 'px';
+		}
 
 		/* Slider‑Radien, falls Post‑Type‑Plugin fehlt */
 		if ( ! defined( 'DJS_POSTTYPE_PLUGIN' ) ) {

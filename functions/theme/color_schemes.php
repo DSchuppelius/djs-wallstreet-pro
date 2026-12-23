@@ -7,7 +7,7 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Einstellungen je Farbschema: Logo, Hintergrundbild, Hintergrundfarbe und Schleier.
+ * Einstellungen je Farbschema: Logo, Logo der Ladeblende, Hintergrundbild, Hintergrundfarbe und Schleier.
  *
  * Kann die Seite hell und dunkel erscheinen (Farbmodus "Automatisch" oder Umschalter fuer Besucher),
  * passt nicht jedes Logo und nicht jeder Hintergrund zu beiden Schemata. Diese Einstellungen haben
@@ -30,12 +30,13 @@ const DJS_COLOR_SCHEMES = ["dark", "light"];
  * Einstellungen mit eigenem Wert je Schema: Name des gemeinsamen Theme-Mods => Art und gemeinsamer Wert.
  *   attachment = ID in der Mediathek, url = Adresse eines Bildes,
  *   color      = Hex-Farbe ohne "#" (so speichert WordPress die Hintergrundfarbe).
- * Der gemeinsame Wert ist der von WordPress. Die Hintergrundfarbe gilt nur, wenn sie von der
- * Vorgabe abweicht - WordPress gibt sie sonst auch nicht aus.
+ * Der gemeinsame Wert ist der von WordPress, beim Logo der Ladeblende der des Themes. Die
+ * Hintergrundfarbe gilt nur, wenn sie von der Vorgabe abweicht - WordPress gibt sie sonst auch nicht aus.
  */
 function djs_scheme_settings(): array {
     return [
         "custom_logo"      => ["type" => "attachment", "shared" => static fn() => absint(get_theme_mod("custom_logo"))],
+        "page_fader_logo"  => ["type" => "attachment", "shared" => static fn() => absint(djs_theme_mod("page_fader_logo"))],
         "background_image" => ["type" => "url", "shared" => static fn() => (string) get_background_image()],
         "background_color" => ["type" => "color", "shared" => static function (): string {
             $color = (string) get_background_color();
@@ -281,7 +282,11 @@ function djs_has_logo(): bool {
  * stuende dort weder Logo noch Titel.
  */
 function djs_logo_markup(): string {
-    $ids = djs_logo_ids();
+    return djs_logo_images(djs_logo_ids());
+}
+
+/** Bilder zu Logos je Schema (Schema => Mediathek-ID) wie bei djs_logo_markup() beschrieben. */
+function djs_logo_images(array $ids): string {
     if ($ids === []) {
         return "";
     }
@@ -306,4 +311,38 @@ function djs_logo_markup(): string {
         ] + $attrs);
     }
     return $html;
+}
+
+/* -------------------------------------------------------------------------
+ *  Logo der Ladeblende
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Logos der Ladeblende (Customizer > Globale Einstellungen > Ladeblende): Schema => Mediathek-ID.
+ * Leer, solange kein Schema ein eigenes hat - dann zeigt die Blende den Kopf der Seite wie bisher
+ * (Logo oder Titel). Sonst je Schema das eigene, ohne eigenes das Logo der Seite in diesem Schema.
+ */
+function djs_fader_logo_ids(): array {
+    $own = array_filter(djs_scheme_values("page_fader_logo"));
+    if ($own === []) {
+        return [];
+    }
+    $ids = [];
+    foreach (djs_color_schemes_shown() as $scheme) {
+        $ids[$scheme] = $own[$scheme] ?? (int) djs_scheme_value("custom_logo", $scheme);
+    }
+    return array_filter($ids);
+}
+
+/** Logo der Ladeblende als <img> (eines oder je Schema eines, wie das Logo der Seite); "" ohne eigenes. */
+function djs_fader_logo_markup(): string {
+    return djs_logo_images(djs_fader_logo_ids());
+}
+
+/** Groesste Breite des Logos in der Ladeblende (Customizer und Ausgabe). */
+const DJS_FADER_LOGO_MAX_WIDTH = 800;
+
+/** Breite des Logos in der Ladeblende in Pixeln; 0 = wie das Logo im Kopf. */
+function djs_fader_logo_width(): int {
+    return min(DJS_FADER_LOGO_MAX_WIDTH, absint(djs_theme_mod("page_fader_logo_width")));
 }

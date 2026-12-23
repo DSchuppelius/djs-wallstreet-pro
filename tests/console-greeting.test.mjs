@@ -17,6 +17,7 @@
  *     beginnt mit Leerzeichen (in einer schmalen Konsole stuenden sie allein in einer Zeile), Links
  *     in der Schrift des Terminals (die helle DevTools-Oberflaeche faerbt sie sonst dunkelblau).
  *   - Unbekannter Stil = Terminal, "logo" ohne Logo = Glasschild, Warnung als eigene Zeile.
+ *   - "logo" nimmt das Logo der Seite, nie das der Ladeblende (steht vor dem Kopf, kann ein eigenes sein).
  *   - Logo auf eigener Flaeche: Farbe der deckenden Ecke, sonst dunkel oder hell nach Kontrast.
  *   - PHP und JS kennen dieselben Stile, die Vorgabe im Setup ist der erste, Glasschild und
  *     DJS_CONSOLE_DARK_GROUND sind dieselbe Farbe.
@@ -51,7 +52,7 @@ const laden = (umgebung = {}) => {
     if (!window.top) window.top = window;
     if (!window.self) window.self = window;
     const konsole = { log: (...args) => geschrieben.push(args) };
-    const doc = { querySelectorAll: () => [] };
+    const doc = umgebung.doc || { querySelectorAll: () => [] };
     const baustein = new Function("window", "doc", "console", "return " + quelle + ";")(window, doc, konsole);
     return { baustein, geschrieben, window };
 };
@@ -234,6 +235,23 @@ for (const stil of STILE) {
     logoOhneBild.baustein.show();
     await new Promise((fertig) => setImmediate(fertig));
     pruefe(logoOhneBild.geschrieben.length === 1, "show(): Stil Logo ohne Logo auf der Seite schreibt das Glasschild");
+
+    // Beide Logos unsichtbar (Kopf eingeklappt): Rueckfall auf das erste - aber nie das der Ladeblende
+    const bild = (blende) => ({
+        getClientRects: () => [],
+        closest: (wahl) => (blende && wahl === "#page_fader" ? {} : null),
+        complete: false,
+        gewartet: false,
+        addEventListener(art) {
+            if (art === "load") this.gewartet = true;
+        },
+    });
+    const blendenBild = bild(true);
+    const kopfBild = bild(false);
+    const mitBlende = laden({ window: { djsConsole: angaben({ style: "logo" }) }, doc: { querySelectorAll: () => [blendenBild, kopfBild] } });
+    mitBlende.baustein.show();
+    await new Promise((fertig) => setImmediate(fertig));
+    pruefe(kopfBild.gewartet && !blendenBild.gewartet && mitBlende.geschrieben.length === 1, "show(): Stil Logo nimmt das Logo der Seite, nie das der Ladeblende");
 
     pruefe(/initActionButtons\(\);\n\s*consoleGreeting\.show\(\);\n\s*\};/.test(js), "init() ruft consoleGreeting.show() auf");
 }

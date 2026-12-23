@@ -2688,3 +2688,43 @@ msgstr "Solo titoli. Un secondo font viene caricato solo se qui ne viene scelto 
 #: functions/customizer/childs/customizer-typography.php:192
 msgid "Same as the font style"
 msgstr "Come lo stile del font"
+
+#: functions/customizer/childs/customizer-global.php:36
+msgid "Loading animation"
+msgstr "Animazione di caricamento"
+
+#: functions/customizer/childs/customizer-global.php:38
+msgid "Covers the page while it loads: the logo on a card whose glowing frame shows the progress."
+msgstr "Copre la pagina mentre si carica: il logo su una scheda la cui cornice luminosa mostra l’avanzamento."
+
+#: functions/customizer/childs/customizer-global.php:313
+msgid "Logo in the loading animation"
+msgstr "Logo nell’animazione di caricamento"
+
+#: functions/customizer/childs/customizer-global.php:314
+msgid "Instead of the logo of the website, for example an animated SVG. Empty: the logo of the website."
+msgstr "Al posto del logo del sito, ad esempio un SVG animato. Vuoto: il logo del sito."
+
+#: functions/customizer/childs/customizer-global.php:325
+msgid "Width of the logo in the loading animation (px)"
+msgstr "Larghezza del logo nell’animazione di caricamento (px)"
+
+#: functions/customizer/childs/customizer-global.php:326
+msgid "0 = as wide as the logo in the header. At most 70 % of the width and half the height of the screen."
+msgstr "0 = largo quanto il logo nell’intestazione. Al massimo il 70 % della larghezza e metà dell’altezza dello schermo."
+
+#: functions/customizer/scheme-options.php:50
+msgid "Logo in the loading animation in the dark color scheme"
+msgstr "Logo nell’animazione di caricamento nello schema di colori scuro"
+
+#: functions/customizer/scheme-options.php:57
+msgid "Logo in the loading animation in the light color scheme"
+msgstr "Logo nell’animazione di caricamento nello schema di colori chiaro"
+
+#: functions/customizer/childs/customizer-global.php:301
+msgid "Enable Fader on Pageload"
+msgstr "Attiva l’animazione di caricamento al cambio di pagina"
+
+#: template-parts/global/header/page-fader.php:43
+msgid "Loading content..."
+msgstr "Caricamento dei contenuti..."

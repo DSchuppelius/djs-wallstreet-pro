@@ -31,6 +31,13 @@ class theme_global_customizer extends DJS_Theme_Customizer {
             "description" => "",
         ]);
 
+        // Ladeblende beim Seitenwechsel (template-parts/global/header/page-fader.php); Logo je Farbschema in scheme-options.php
+        $wp_customize->add_section("page_fader_section", [
+            "title" => esc_html__("Loading animation", "djs-wallstreet-pro"),
+            "panel" => "global_theme_settings",
+            "description" => esc_html__("Covers the page while it loads: the logo on a card whose glowing frame shows the progress.", "djs-wallstreet-pro"),
+        ]);
+
         $wp_customize->add_section("themecorner_section_settings", [
             "title" => esc_html__("Corner options", "djs-wallstreet-pro"),
             "panel" => "global_theme_settings",
@@ -292,9 +299,35 @@ class theme_global_customizer extends DJS_Theme_Customizer {
         $this->option($wp_customize, "page_fader_enabled", [
             "type" => "checkbox",
             "label" => esc_html__("Enable Fader on Pageload", "djs-wallstreet-pro"),
-            "section" => "themeoptions_section_settings",
-            "priority" => 400,
+            "section" => "page_fader_section",
+            "priority" => 10,
         ]);
+
+        // Logo der Ladeblende: Theme-Mods wie die Logos (Vorgaben in djs_theme_mod_defaults(), color_schemes.php).
+        // Mediathek-ID ohne Zuschnitt, damit auch ein animiertes SVG geht.
+        $wp_customize->add_setting("page_fader_logo", [
+            "default" => djs_theme_mod_defaults()["page_fader_logo"],
+            "sanitize_callback" => "absint",
+        ]);
+        $wp_customize->add_control(new WP_Customize_Media_Control($wp_customize, "page_fader_logo", [
+            "label" => esc_html__("Logo in the loading animation", "djs-wallstreet-pro"),
+            "description" => esc_html__("Instead of the logo of the website, for example an animated SVG. Empty: the logo of the website.", "djs-wallstreet-pro"),
+            "section" => "page_fader_section",
+            "priority" => 20,
+            "mime_type" => "image",
+        ]));
+
+        $wp_customize->add_setting("page_fader_logo_width", [
+            "default" => djs_theme_mod_defaults()["page_fader_logo_width"],
+            "sanitize_callback" => static fn($value): int => max(0, min(DJS_FADER_LOGO_MAX_WIDTH, (int) $value)),
+        ]);
+        $wp_customize->add_control(new Wallsteet_Slider_Custom_Control($wp_customize, "page_fader_logo_width", [
+            "label" => esc_html__("Width of the logo in the loading animation (px)", "djs-wallstreet-pro"),
+            "description" => esc_html__("0 = as wide as the logo in the header. At most 70 % of the width and half the height of the screen.", "djs-wallstreet-pro"),
+            "section" => "page_fader_section",
+            "priority" => 30,
+            "input_attrs" => ["min" => 0, "max" => DJS_FADER_LOGO_MAX_WIDTH, "step" => 1],
+        ]));
 
         $this->option($wp_customize, "addframe", [
             "type" => "checkbox",

@@ -13,8 +13,12 @@
  * inert: Der Logo-Link in der Blende ist nie per Tastatur erreichbar und fuer Vorleser nicht da -
  * auch nicht, solange die Blende noch durchsichtig auf ihren Auftritt wartet (layout.css blendet
  * nur ueber die Deckkraft ein, damit das auf der Grafikkarte laeuft).
+ * Logo: das eigene der Ladeblende (Customizer > Globale Einstellungen > Ladeblende, je Farbschema
+ * moeglich), ohne eigenes der Kopf der Seite wie im Header (Logo oder Titel).
  */
 defined("ABSPATH") || exit;
+
+$fader_logo = djs_fader_logo_markup();
 
 ?>
 <?php /* War die Blende beim Verlassen der letzten Seite schon zu sehen - auch erst halb eingeblendet -
@@ -29,7 +33,13 @@ defined("ABSPATH") || exit;
             <rect class="page-fader__progress" width="100%" height="100%" rx="8" pathLength="100" />
             <rect class="page-fader__glint" width="100%" height="100%" rx="8" pathLength="100" />
         </svg>
-        <?php get_template_part("template-parts/global/header/navbar", "logo"); ?>
+        <?php if ($fader_logo !== "") { ?>
+            <div class="site-logo-area with-Logo no-Text page-fader__logo">
+                <span class="site-logo"><?php echo $fader_logo; ?></span>
+            </div>
+        <?php } else {
+            get_template_part("template-parts/global/header/navbar", "logo");
+        } ?>
         <p class="page-fader__text"><?php esc_html_e("Loading content...", "djs-wallstreet-pro"); ?></p>
     </div>
 </div>

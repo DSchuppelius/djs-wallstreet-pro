@@ -529,7 +529,7 @@ msgstr "Aktivieren/Deaktivieren der dicken Rahmen"
 
 #: functions/customizer/childs/customizer-global.php:253
 msgid "Enable Fader on Pageload"
-msgstr "Fader beim Laden aktivieren"
+msgstr "Ladeanimation beim Seitenwechsel einschalten"
 
 #: functions/customizer/childs/customizer-global.php:267
 msgid "Enable frame on pages"
@@ -4876,3 +4876,35 @@ msgstr "Nur für Überschriften. Eine zweite Schrift wird nur geladen, wenn hier
 #: functions/customizer/childs/customizer-typography.php:192
 msgid "Same as the font style"
 msgstr "Wie der Schriftstil"
+
+#: functions/customizer/childs/customizer-global.php:36
+msgid "Loading animation"
+msgstr "Ladeanimation"
+
+#: functions/customizer/childs/customizer-global.php:38
+msgid "Covers the page while it loads: the logo on a card whose glowing frame shows the progress."
+msgstr "Deckt die Seite ab, während sie lädt: das Logo auf einer Karte, deren leuchtender Rahmen den Fortschritt zeigt."
+
+#: functions/customizer/childs/customizer-global.php:313
+msgid "Logo in the loading animation"
+msgstr "Logo in der Ladeanimation"
+
+#: functions/customizer/childs/customizer-global.php:314
+msgid "Instead of the logo of the website, for example an animated SVG. Empty: the logo of the website."
+msgstr "Statt des Logos der Website, zum Beispiel ein animiertes SVG. Leer: das Logo der Website."
+
+#: functions/customizer/childs/customizer-global.php:325
+msgid "Width of the logo in the loading animation (px)"
+msgstr "Breite des Logos in der Ladeanimation (px)"
+
+#: functions/customizer/childs/customizer-global.php:326
+msgid "0 = as wide as the logo in the header. At most 70 % of the width and half the height of the screen."
+msgstr "0 = so breit wie das Logo im Kopf. Höchstens 70 % der Breite und die halbe Höhe des Bildschirms."
+
+#: functions/customizer/scheme-options.php:50
+msgid "Logo in the loading animation in the dark color scheme"
+msgstr "Logo in der Ladeanimation im dunklen Farbschema"
+
+#: functions/customizer/scheme-options.php:57
+msgid "Logo in the loading animation in the light color scheme"
+msgstr "Logo in der Ladeanimation im hellen Farbschema"

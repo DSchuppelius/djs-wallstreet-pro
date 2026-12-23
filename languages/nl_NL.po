@@ -2685,3 +2685,43 @@ msgstr "Alleen koppen. Een tweede lettertype wordt alleen geladen als hier een a
 #: functions/customizer/childs/customizer-typography.php:192
 msgid "Same as the font style"
 msgstr "Gelijk aan de lettertypestijl"
+
+#: functions/customizer/childs/customizer-global.php:36
+msgid "Loading animation"
+msgstr "Laadanimatie"
+
+#: functions/customizer/childs/customizer-global.php:38
+msgid "Covers the page while it loads: the logo on a card whose glowing frame shows the progress."
+msgstr "Bedekt de pagina terwijl die laadt: het logo op een kaart waarvan het oplichtende kader de voortgang toont."
+
+#: functions/customizer/childs/customizer-global.php:313
+msgid "Logo in the loading animation"
+msgstr "Logo in de laadanimatie"
+
+#: functions/customizer/childs/customizer-global.php:314
+msgid "Instead of the logo of the website, for example an animated SVG. Empty: the logo of the website."
+msgstr "In plaats van het logo van de website, bijvoorbeeld een geanimeerde SVG. Leeg: het logo van de website."
+
+#: functions/customizer/childs/customizer-global.php:325
+msgid "Width of the logo in the loading animation (px)"
+msgstr "Breedte van het logo in de laadanimatie (px)"
+
+#: functions/customizer/childs/customizer-global.php:326
+msgid "0 = as wide as the logo in the header. At most 70 % of the width and half the height of the screen."
+msgstr "0 = even breed als het logo in de header. Hoogstens 70 % van de breedte en de helft van de hoogte van het scherm."
+
+#: functions/customizer/scheme-options.php:50
+msgid "Logo in the loading animation in the dark color scheme"
+msgstr "Logo in de laadanimatie in het donkere kleurenschema"
+
+#: functions/customizer/scheme-options.php:57
+msgid "Logo in the loading animation in the light color scheme"
+msgstr "Logo in de laadanimatie in het lichte kleurenschema"
+
+#: functions/customizer/childs/customizer-global.php:301
+msgid "Enable Fader on Pageload"
+msgstr "Laadanimatie bij het wisselen van pagina inschakelen"
+
+#: template-parts/global/header/page-fader.php:43
+msgid "Loading content..."
+msgstr "Inhoud wordt geladen..."

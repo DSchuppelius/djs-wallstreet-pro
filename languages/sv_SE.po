@@ -2677,3 +2677,43 @@ msgstr "Endast rubriker. Ett andra typsnitt laddas bara om ett annat väljs här
 #: functions/customizer/childs/customizer-typography.php:192
 msgid "Same as the font style"
 msgstr "Samma som typsnittet"
+
+#: functions/customizer/childs/customizer-global.php:36
+msgid "Loading animation"
+msgstr "Laddningsanimation"
+
+#: functions/customizer/childs/customizer-global.php:38
+msgid "Covers the page while it loads: the logo on a card whose glowing frame shows the progress."
+msgstr "Täcker sidan medan den laddas: logotypen på ett kort vars lysande ram visar förloppet."
+
+#: functions/customizer/childs/customizer-global.php:313
+msgid "Logo in the loading animation"
+msgstr "Logotyp i laddningsanimationen"
+
+#: functions/customizer/childs/customizer-global.php:314
+msgid "Instead of the logo of the website, for example an animated SVG. Empty: the logo of the website."
+msgstr "I stället för webbplatsens logotyp, till exempel en animerad SVG. Tom: webbplatsens logotyp."
+
+#: functions/customizer/childs/customizer-global.php:325
+msgid "Width of the logo in the loading animation (px)"
+msgstr "Logotypens bredd i laddningsanimationen (px)"
+
+#: functions/customizer/childs/customizer-global.php:326
+msgid "0 = as wide as the logo in the header. At most 70 % of the width and half the height of the screen."
+msgstr "0 = lika bred som logotypen i sidhuvudet. Högst 70 % av skärmens bredd och halva dess höjd."
+
+#: functions/customizer/scheme-options.php:50
+msgid "Logo in the loading animation in the dark color scheme"
+msgstr "Logotyp i laddningsanimationen i det mörka färgschemat"
+
+#: functions/customizer/scheme-options.php:57
+msgid "Logo in the loading animation in the light color scheme"
+msgstr "Logotyp i laddningsanimationen i det ljusa färgschemat"
+
+#: functions/customizer/childs/customizer-global.php:301
+msgid "Enable Fader on Pageload"
+msgstr "Aktivera laddningsanimation vid sidbyte"
+
+#: template-parts/global/header/page-fader.php:43
+msgid "Loading content..."
+msgstr "Innehållet laddas..."

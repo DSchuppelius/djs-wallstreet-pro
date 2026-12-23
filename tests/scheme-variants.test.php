@@ -18,6 +18,8 @@
  *     geprueft; ohne Hintergrund keine Ausgabe am body.
  *   - Logo: eines, solange beide Schemata dasselbe zeigen; sonst je Schema eines mit eigener Klasse,
  *     das des eingestellten Schemas sofort geladen, das andere erst bei Bedarf.
+ *   - Logo der Ladeblende: ohne eigenes keines (die Blende zeigt den Kopf wie bisher); sonst je Schema
+ *     das eigene, ohne eigenes das Logo der Seite in diesem Schema; Breite begrenzt.
  *   - Schleier: auf 0 bis 100 begrenzt; die Vorgaben in djs_theme_mod_defaults() sind die Rueckfaelle
  *     in tokens.css, und tokens.css bildet jede Variable in jedem Schema-Block ab.
  *   - Die Bedienseite der Vorschau (controls.js) kennt alle Einstellungen je Schema.
@@ -174,6 +176,31 @@ stand(["custom_logo_light" => 7], ["scheme" => "dark", "toggle" => true]);
 check("Logo nur im hellen Schema: gilt in beiden, sonst stuende im dunklen weder Logo noch Titel", djs_has_logo() && substr_count(djs_logo_markup(), "<img") === 1 && !str_contains(djs_logo_markup(), "custom-logo--") && str_contains(djs_logo_markup(), "bild-7"), djs_logo_markup());
 stand([], ["scheme" => "dark", "toggle" => true]);
 check("kein Logo", !djs_has_logo() && djs_logo_markup() === "");
+
+// --- Logo der Ladeblende -----------------------------------------------------------------------------
+stand(["custom_logo" => 5, "custom_logo_light" => 7], ["scheme" => "dark", "toggle" => true]);
+check("Ladeblende ohne eigenes Logo: keines, die Blende zeigt den Kopf", djs_fader_logo_ids() === [] && djs_fader_logo_markup() === "");
+stand(["custom_logo" => 5, "page_fader_logo" => 9], ["scheme" => "dark", "toggle" => true]);
+check("Ladeblende: gemeinsames in beiden = ein Bild", djs_fader_logo_ids() === ["dark" => 9, "light" => 9] && substr_count(djs_fader_logo_markup(), "<img") === 1 && str_contains(djs_fader_logo_markup(), 'src="/bild-9.png" class="custom-logo"'), djs_fader_logo_markup());
+stand(["custom_logo" => 5, "custom_logo_light" => 7, "page_fader_logo_light" => "11"], ["scheme" => "dark", "toggle" => true]);
+$html = djs_fader_logo_markup();
+check("Ladeblende: eigenes nur im hellen, im dunklen das Logo der Seite", djs_fader_logo_ids() === ["dark" => 5, "light" => 11] && str_contains($html, 'src="/bild-5.png" class="custom-logo custom-logo--dark" loading="eager"') && str_contains($html, 'src="/bild-11.png" class="custom-logo custom-logo--light" loading="lazy"'), $html);
+stand(["page_fader_logo" => 9, "page_fader_logo_dark" => 12], ["auto" => true]);
+check("Ladeblende: eigenes des Schemas vor dem gemeinsamen", djs_fader_logo_ids() === ["dark" => 12, "light" => 9]);
+stand(["page_fader_logo_dark" => 12], ["scheme" => "dark"]);
+check("Ladeblende fest dunkel: nur das dunkle", djs_fader_logo_ids() === ["dark" => 12]);
+stand(["page_fader_logo_light" => 11], ["scheme" => "dark"]);
+check("Ladeblende fest dunkel, eigenes nur im hellen: Kopf wie bisher", djs_fader_logo_ids() === []);
+stand(["page_fader_logo_light" => 11], ["scheme" => "dark", "toggle" => true]);
+check("Ladeblende ohne Logo der Seite: das eigene gilt in beiden", substr_count(djs_fader_logo_markup(), "<img") === 1 && !str_contains(djs_fader_logo_markup(), "custom-logo--"), djs_fader_logo_markup());
+stand(["page_fader_logo" => "kaputt"], ["scheme" => "dark", "toggle" => true]);
+check("Ladeblende: ungueltiges Logo zaehlt nicht", djs_fader_logo_ids() === []);
+foreach ([["0", 0], ["240", 240], ["-30", 30], ["5000", DJS_FADER_LOGO_MAX_WIDTH], ["abc", 0]] as [$in, $out]) {
+    stand(["page_fader_logo_width" => $in]);
+    check("Ladeblende: Breite $in", djs_fader_logo_width() === $out, (string) djs_fader_logo_width());
+}
+stand([]);
+check("Ladeblende: Vorgaben leer", djs_fader_logo_width() === 0 && djs_theme_mod("page_fader_logo") === 0 && djs_theme_mod("page_fader_logo_dark") === 0 && djs_theme_mod("page_fader_logo_light") === 0);
 
 // --- Schleier ----------------------------------------------------------------------------------------
 foreach (["150" => 100, "-5" => 0, "abc" => 0, "33" => 33] as $in => $out) {
