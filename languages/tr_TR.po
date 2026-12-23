@@ -2657,3 +2657,79 @@ msgstr "Sayfa değişiminde yükleme animasyonunu etkinleştir"
 #: template-parts/global/header/page-fader.php:43
 msgid "Loading content..."
 msgstr "İçerik yükleniyor..."
+
+#: functions/theme/style_options.php
+msgid "Surface tone"
+msgstr "Yüzey tonu"
+
+#: functions/theme/style_options.php
+msgid "How dark the surfaces are and which tint they have. Tinted and deep follow the theme color and both color schemes."
+msgstr "Yüzeylerin ne kadar koyu olduğu ve hangi tonda olduğu. Renkli ve Derin, tema rengini ve her iki renk şemasını izler."
+
+#: functions/theme/style_options.php
+msgid "Classic (neutral gray)"
+msgstr "Klasik (nötr gri)"
+
+#: functions/theme/style_options.php
+msgid "Tinted (surfaces take on some of the theme color)"
+msgstr "Renkli (yüzeyler tema renginden biraz alır)"
+
+#: functions/theme/style_options.php
+msgid "Deep (almost black or white, with a fine edge)"
+msgstr "Derin (neredeyse siyah ya da beyaz, ince bir kenarla)"
+
+#: functions/theme/style_options.php
+msgid "Lighting"
+msgstr "Işık"
+
+#: functions/theme/style_options.php
+msgid "Light in the theme color gives the surfaces depth. With \"Reduce transparency\" only the edges stay; the light spot needs a mouse and follows it only without \"Reduce motion\"."
+msgstr "Tema rengindeki ışık yüzeylere derinlik verir. “Saydamlığı azalt” açıkken yalnızca kenarlar kalır; ışık lekesi fare gerektirir ve onu yalnızca “Hareketi azalt” kapalıyken izler."
+
+#: functions/theme/style_options.php
+msgid "Off"
+msgstr "Kapalı"
+
+#: functions/theme/style_options.php
+msgid "Glow (soft light behind the sections, a light edge on the tiles)"
+msgstr "Parıltı (bölümlerin arkasında yumuşak ışık, kutucuklarda ışıklı kenar)"
+
+#: functions/theme/style_options.php
+msgid "Rim light (fine edge around the tiles, a light spot follows the mouse)"
+msgstr "Kenar ışığı (kutucukların çevresinde ince kenar, ışık lekesi fareyi izler)"
+
+#: functions/theme/style_options.php
+msgid "Titles"
+msgstr "Başlıklar"
+
+#: functions/theme/style_options.php
+msgid "Titles of cards, banners, sections and the headings in posts."
+msgstr "Kartların, afişlerin ve bölümlerin başlıkları ile yazılardaki ara başlıklar."
+
+#: functions/theme/style_options.php
+msgid "Light (thin and large)"
+msgstr "İnce (ince ve büyük)"
+
+#: functions/theme/style_options.php
+msgid "Bold (heavier, set tighter and a little smaller)"
+msgstr "Kalın (daha kalın, daha sık dizilmiş ve biraz daha küçük)"
+
+#: functions/theme/style_options.php
+msgid "Buttons"
+msgstr "Düğmeler"
+
+#: functions/theme/style_options.php
+msgid "Surface of the theme buttons, also in forms, windows, the cookie notice and the share buttons. The icon field and its animation stay in every style."
+msgstr "Tema düğmelerinin yüzeyi; formlarda, pencerelerde, çerez bildiriminde ve paylaşım düğmelerinde de. Simge alanı ve animasyonu her stilde kalır."
+
+#: functions/theme/style_options.php
+msgid "Gloss (hard gloss edge in the middle)"
+msgstr "Parlak (ortada keskin parlak kenar)"
+
+#: functions/theme/style_options.php
+msgid "Satin (soft gradient, glow on hover)"
+msgstr "Saten (yumuşak geçiş, üzerine gelince parıltı)"
+
+#: functions/theme/style_options.php
+msgid "Glass (translucent with an edge in the theme color)"
+msgstr "Cam (yarı saydam, tema renginde kenarlı)"

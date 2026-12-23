@@ -18,6 +18,7 @@
  * 12. Verschiebbare Dialoge
  * 13. Einwilligungs-Fenster: gleich breite Button-Paare
  * 14. Gruss in der Entwicklerkonsole (Customizer "Developer console")
+ * 15. Kantenlicht: ein Lichtfleck folgt der Maus ueber die Kacheln (Customizer "Licht")
  */
 (() => {
     "use strict";
@@ -1503,6 +1504,61 @@
         cards.forEach((card) => observer.observe(card));
     }
 
+    /* Kantenlicht (Customizer: Theme-Stil > Licht, style-options.css): Ueber den Kacheln folgt ein
+       Lichtfleck der Maus. Der Fleck entsteht erst beim ersten Darueberfahren einer Kachel. Gemessen
+       wird beim Betreten und nach dem Scrollen, je Bild hoechstens einmal und vor dem Schreiben -
+       die Mausbewegung selbst rechnet nur. Nur mit Maus und ohne "Bewegung reduzieren"; bei
+       "Transparenz reduzieren" blendet das CSS den Fleck aus. */
+    function initLightSpot() {
+        if (!root.classList.contains("light-rim") || !mqHover.matches || mqReducedMotion.matches) return;
+        const tiles = ".has-frame :is(.surface-card, .with_background):not(.page-shell *)";
+        let tile = null;
+        let box = null;
+        let x = 0;
+        let y = 0;
+        let frame = 0;
+        const paint = () => {
+            frame = 0;
+            if (!tile) return;
+            if (!box) box = tile.getBoundingClientRect();
+            tile.style.setProperty("--spot-x", `${Math.round(x - box.left)}px`);
+            tile.style.setProperty("--spot-y", `${Math.round(y - box.top)}px`);
+        };
+        doc.addEventListener(
+            "pointerover",
+            (event) => {
+                const hit = event.target instanceof Element ? event.target.closest(tiles) : null;
+                if (hit === tile) return;
+                tile = hit;
+                box = null;
+                if (tile && !tile.querySelector(":scope > .light-spot")) {
+                    const spot = doc.createElement("span");
+                    spot.className = "light-spot";
+                    spot.setAttribute("aria-hidden", "true");
+                    tile.append(spot);
+                }
+            },
+            PASSIVE,
+        );
+        doc.addEventListener(
+            "pointermove",
+            (event) => {
+                if (!tile || event.pointerType !== "mouse") return;
+                x = event.clientX;
+                y = event.clientY;
+                if (!frame) frame = window.requestAnimationFrame(paint);
+            },
+            PASSIVE,
+        );
+        window.addEventListener(
+            "scroll",
+            () => {
+                box = null;
+            },
+            PASSIVE,
+        );
+    }
+
     /** Hintergrundbilder der Baender (Features, Testimonials) erst kurz vor dem Fenster: Bis dahin
      *  haelt sections.css sie ueber data-bg-lazy zurueck (functions/theme/section_background.php).
      *  1250px Vorlauf wie bei loading="lazy" in Chrome - das Bild ist da, bevor das Band ins Bild
@@ -1940,6 +1996,7 @@
         linkLegacyGalleries();
         initDraggable();
         initPostShade();
+        initLightSpot();
         initConsentButtons();
         initPrint();
         initCommentFold();

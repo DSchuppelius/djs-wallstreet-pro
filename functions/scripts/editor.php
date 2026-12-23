@@ -69,8 +69,12 @@ function djs_editor_canvas_assets(): void {
     $mode   = djs_color_mode();
     $canvas = [
         "theme"   => $mode === "auto" ? "" : "wallstreet-" . $mode,
-        // dazu die Klassen des Akzentstils (accent-...): er zeichnet Zitate und den Blockstil "Abschnittsueberschrift"
-        "classes" => array_values(array_filter(djs_option_classes(), static fn(string $class): bool => in_array($class, DJS_EDITOR_OPTION_CLASSES, true) || str_starts_with($class, "accent-"))),
+        // dazu die Klassen des Akzentstils (accent-...): er zeichnet Zitate und den Blockstil "Abschnittsueberschrift",
+        // und die der Stil-Einstellungen (Flaechenton, Titel, Knoepfe ...), die auch auf der Website am <html> stehen
+        "classes" => array_merge(
+            array_values(array_filter(djs_option_classes(), static fn(string $class): bool => in_array($class, DJS_EDITOR_OPTION_CLASSES, true) || str_starts_with($class, "accent-"))),
+            djs_style_option_classes()
+        ),
     ];
     wp_register_script("djs-wallstreet-pro-editor", false, [], null);
     wp_enqueue_script("djs-wallstreet-pro-editor");

@@ -81,6 +81,8 @@
    wie bisher (input[type="submit"]:not(...) schlug sie auch). */
 :is(.entry-content, .wpcf7, .post-password-form) input[type="submit"]:not(.btn, [class*="btn-"]) {
     --submit-field: calc(2.125 * 1.125rem);
+    /* Symbol als eigene Variable: Die Knopfstile (style-options.css) tauschen die anderen Lagen */
+    --submit-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M2.01 21 23 12 2.01 3 2 10l15 2-15 2z'/%3E%3C/svg%3E");
     --btn-edge: color-mix(in oklab, var(--primary-surface-shine) 88%, #000);
     min-width: min(15.625rem, 100%);
     min-height: 2.3125rem;
@@ -89,7 +91,7 @@
     border: 1px solid transparent;
     border-radius: var(--radius-field);
     background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M2.01 21 23 12 2.01 3 2 10l15 2-15 2z'/%3E%3C/svg%3E") no-repeat calc(0.55 * 1.125rem) 50% / 1.125rem,
+        var(--submit-icon) no-repeat calc(0.55 * 1.125rem) 50% / 1.125rem,
         linear-gradient(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.15)) no-repeat 0 0 / var(--submit-field) 100%,
         linear-gradient(90deg, color-mix(in oklab, var(--btn-edge) 60%, transparent), var(--primary-surface-shine) 55%, color-mix(in oklab, var(--btn-edge) 70%, transparent));
     background-color: var(--btn-edge);

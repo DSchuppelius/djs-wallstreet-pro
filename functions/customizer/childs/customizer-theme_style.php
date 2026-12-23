@@ -105,6 +105,17 @@ class theme_style_customizer extends DJS_Theme_Customizer {
             "choices" => djs_tile_style_labels(),
         ], ["sanitize_callback" => static fn($value) => isset(DJS_TILE_STYLES[(string) $value]) ? (string) $value : (string) array_key_first(DJS_TILE_STYLES)]);
 
+        // Stil-Einstellungen: Liste und Texte in functions/theme/style_options.php
+        foreach (djs_style_option_texts() as $key => $texts) {
+            $this->option($wp_customize, $key, [
+                "label" => $texts["label"],
+                "description" => $texts["description"],
+                "section" => "theme_style",
+                "type" => "select",
+                "choices" => $texts["choices"],
+            ], ["sanitize_callback" => static fn($value) => djs_style_option_sanitize($key, $value)]);
+        }
+
         $this->option($wp_customize, "font_size_controls_enabled", [
             "label" => esc_html__("Show font size controls in the header", "djs-wallstreet-pro"),
             "section" => "theme_style",

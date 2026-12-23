@@ -2725,3 +2725,79 @@ msgstr "Laadanimatie bij het wisselen van pagina inschakelen"
 #: template-parts/global/header/page-fader.php:43
 msgid "Loading content..."
 msgstr "Inhoud wordt geladen..."
+
+#: functions/theme/style_options.php
+msgid "Surface tone"
+msgstr "Vlaktoon"
+
+#: functions/theme/style_options.php
+msgid "How dark the surfaces are and which tint they have. Tinted and deep follow the theme color and both color schemes."
+msgstr "Hoe donker de vlakken zijn en welke tint ze hebben. Getint en Diep volgen de themakleur en beide kleurenschema’s."
+
+#: functions/theme/style_options.php
+msgid "Classic (neutral gray)"
+msgstr "Klassiek (neutraal grijs)"
+
+#: functions/theme/style_options.php
+msgid "Tinted (surfaces take on some of the theme color)"
+msgstr "Getint (vlakken nemen iets van de themakleur aan)"
+
+#: functions/theme/style_options.php
+msgid "Deep (almost black or white, with a fine edge)"
+msgstr "Diep (bijna zwart of wit, met een fijne rand)"
+
+#: functions/theme/style_options.php
+msgid "Lighting"
+msgstr "Licht"
+
+#: functions/theme/style_options.php
+msgid "Light in the theme color gives the surfaces depth. With \"Reduce transparency\" only the edges stay; the light spot needs a mouse and follows it only without \"Reduce motion\"."
+msgstr "Licht in de themakleur geeft de vlakken diepte. Met ‘Transparantie verminderen’ blijven alleen de randen; de lichtvlek heeft een muis nodig en volgt die alleen zonder ‘Beweging verminderen’."
+
+#: functions/theme/style_options.php
+msgid "Off"
+msgstr "Uit"
+
+#: functions/theme/style_options.php
+msgid "Glow (soft light behind the sections, a light edge on the tiles)"
+msgstr "Gloed (zacht licht achter de secties, een lichtrand aan de tegels)"
+
+#: functions/theme/style_options.php
+msgid "Rim light (fine edge around the tiles, a light spot follows the mouse)"
+msgstr "Randlicht (fijne rand om de tegels, een lichtvlek volgt de muis)"
+
+#: functions/theme/style_options.php
+msgid "Titles"
+msgstr "Titels"
+
+#: functions/theme/style_options.php
+msgid "Titles of cards, banners, sections and the headings in posts."
+msgstr "Titels van kaarten, banners en secties en de tussenkoppen in berichten."
+
+#: functions/theme/style_options.php
+msgid "Light (thin and large)"
+msgstr "Licht (dun en groot)"
+
+#: functions/theme/style_options.php
+msgid "Bold (heavier, set tighter and a little smaller)"
+msgstr "Krachtig (zwaarder, strakker gezet en iets kleiner)"
+
+#: functions/theme/style_options.php
+msgid "Buttons"
+msgstr "Knoppen"
+
+#: functions/theme/style_options.php
+msgid "Surface of the theme buttons, also in forms, windows, the cookie notice and the share buttons. The icon field and its animation stay in every style."
+msgstr "Oppervlak van de themaknoppen, ook in formulieren, vensters, de cookiemelding en de deelknoppen. Het pictogramveld en de animatie ervan blijven in elke stijl."
+
+#: functions/theme/style_options.php
+msgid "Gloss (hard gloss edge in the middle)"
+msgstr "Glans (harde glansrand in het midden)"
+
+#: functions/theme/style_options.php
+msgid "Satin (soft gradient, glow on hover)"
+msgstr "Satijn (zacht verloop, gloed bij aanwijzen)"
+
+#: functions/theme/style_options.php
+msgid "Glass (translucent with an edge in the theme color)"
+msgstr "Glas (doorschijnend met een rand in de themakleur)"

@@ -90,6 +90,7 @@ $djs_dateien = [
     'theme/theme_colors',
     'theme/accent_style',
     'theme/tile_style',
+    'theme/style_options',
     'theme/frame',
     'theme/image_priority',
     'theme/color_schemes',
