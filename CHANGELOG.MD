@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.84.0:
+
+1. Bildhintergrund fuer die Karten der Services (z. B. "Meine Interessen" auf der Startseite): Beim Bearbeiten eines Services gibt es das Feld "Bildhintergrund" mit dem Farbwaehler von WordPress (Post-Types 1.36.0). Die Farbe fuellt das Bild der Karte dort, wo es durchsichtig ist, etwa hinter einem Logo. Ohne Farbe bleibt alles wie bisher
+2. Gilt in allen sechs Stilen der Services: in Stil 1 im runden Bild ueber der Kachel, auch waehrend es sich beim Ueberfahren dreht, in Stil 4 statt des weissen Felds um das Bild. Mit Symbol statt Bild hat das Feld keine Wirkung
+3. Die Farbe steht als --service-image-bg an der Karte und kommt nur als Hex-Farbe dorthin, auch wenn ein anderer Aufrufer die Karte mit einem eigenen Wert baut
+4. Tests: tests/service-card.test.php (Lesen der Farbe, Ausgabe an der Karte in allen Stilen, nur mit Bild, ungepruefte Werte, Regeln im Stylesheet)
+
 #### Version 3.83.0:
 
 1. Eigene Schrift fuer Ueberschriften, wenn gewollt (Customizer > Einstellungen (Typografie) > Lokale Schriftart > Schrift der Ueberschriften): eine der Seitenschriften fuer h1 bis h6, Banner- und Beitragstitel, auch im Block-Editor. Vorgabe ist "Wie der Schriftstil" - dann laedt nichts dazu, ebenso wenn dieselbe Schrift gewaehlt ist oder die eigene Typografie eingeschaltet ist

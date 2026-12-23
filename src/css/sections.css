@@ -352,6 +352,14 @@
         border-radius: var(--radius-small);
     }
 
+    /* Bildhintergrund der Karte (Feld "Bildhintergrund" im Post-Types-Plugin, template-parts/service/card.php):
+       fuellt die durchsichtigen Stellen des Bildes, etwa hinter einem Logo. In jedem Stil liegt die Farbe am
+       Bild selbst - in Stil 1 fuellt es den Kreis ganz aus, in den anderen ist es selbst rund bzw. das Feld.
+       Ohne Farbe an der Karte bleibt das Bild durchsichtig wie bisher */
+    .service-card__visual img {
+        background-color: var(--service-image-bg, transparent);
+    }
+
     .service-card__icon {
         display: inline-grid;
         place-items: center;
@@ -623,11 +631,11 @@
         border-radius: 0;
     }
 
-    /* 4: quadratisches Bild auf weissem Feld */
+    /* 4: quadratisches Bild auf weissem Feld, mit Bildhintergrund in dessen Farbe */
     .service-card.service-card--v4 :is(.service-card__img, .service-card__visual img) {
         padding: 0.625rem;
         border-radius: var(--radius-panel);
-        background: #fff;
+        background: var(--service-image-bg, #fff);
         object-fit: contain;
     }
 

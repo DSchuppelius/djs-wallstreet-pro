@@ -169,6 +169,8 @@ function djs_service_item(?int $post_id = null): array {
         'url'     => $link !== '' ? $link : get_permalink($post_id),
         'new_tab' => (bool) get_post_meta($post_id, 'meta_service_target', true),
         'more'    => sanitize_text_field((string) get_post_meta($post_id, 'service_readmore_text', true)),
+        // Farbe hinter dem Bild (Feld "Bildhintergrund" des Post-Types-Plugins), fuer Bilder mit durchsichtigen Stellen
+        'image_bg' => djs_theme_hex_color((string) get_post_meta($post_id, 'service_image_bg', true)),
     ];
 }
 
@@ -184,6 +186,7 @@ function djs_service_demo(): array {
             'url'     => '#',
             'new_tab' => false,
             'more'    => __('Read More', 'djs-wallstreet-pro'),
+            'image_bg' => '',
         ];
     }
     return $items;
