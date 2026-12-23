@@ -45,6 +45,11 @@ function djs_html_theme_attr(): void {
         printf(' data-theme="wallstreet-%s"', esc_attr($mode));
     }
     printf(' data-color-default="%s"', esc_attr($mode));
+    // Stil-Einstellungen (style_options.php): Klassen am <html>, damit tokens.css sie am :root sieht
+    $style_classes = djs_style_option_classes();
+    if ($style_classes) {
+        printf(' class="%s"', esc_attr(implode(' ', $style_classes)));
+    }
     $domain = djs_prefs_cookie_domain();
     if ($domain !== '') {
         printf(' data-prefs-domain="%s"', esc_attr($domain));

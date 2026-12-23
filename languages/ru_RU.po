@@ -2664,3 +2664,79 @@ msgstr "Включить анимацию загрузки при переход
 #: template-parts/global/header/page-fader.php:43
 msgid "Loading content..."
 msgstr "Загрузка содержимого..."
+
+#: functions/theme/style_options.php
+msgid "Surface tone"
+msgstr "Тон поверхностей"
+
+#: functions/theme/style_options.php
+msgid "How dark the surfaces are and which tint they have. Tinted and deep follow the theme color and both color schemes."
+msgstr "Насколько тёмные поверхности и какой у них оттенок. Тонированный и Глубокий следуют цвету темы и обеим цветовым схемам."
+
+#: functions/theme/style_options.php
+msgid "Classic (neutral gray)"
+msgstr "Классический (нейтральный серый)"
+
+#: functions/theme/style_options.php
+msgid "Tinted (surfaces take on some of the theme color)"
+msgstr "Тонированный (поверхности принимают немного цвета темы)"
+
+#: functions/theme/style_options.php
+msgid "Deep (almost black or white, with a fine edge)"
+msgstr "Глубокий (почти чёрный или белый, с тонкой кромкой)"
+
+#: functions/theme/style_options.php
+msgid "Lighting"
+msgstr "Свет"
+
+#: functions/theme/style_options.php
+msgid "Light in the theme color gives the surfaces depth. With \"Reduce transparency\" only the edges stay; the light spot needs a mouse and follows it only without \"Reduce motion\"."
+msgstr "Свет в цвете темы придаёт поверхностям глубину. При «Уменьшить прозрачность» остаются только кромки; световое пятно требует мыши и следует за ней только без «Уменьшить движение»."
+
+#: functions/theme/style_options.php
+msgid "Off"
+msgstr "Выкл."
+
+#: functions/theme/style_options.php
+msgid "Glow (soft light behind the sections, a light edge on the tiles)"
+msgstr "Сияние (мягкий свет за разделами, световая кромка на плитках)"
+
+#: functions/theme/style_options.php
+msgid "Rim light (fine edge around the tiles, a light spot follows the mouse)"
+msgstr "Контурный свет (тонкая кромка вокруг плиток, световое пятно следует за мышью)"
+
+#: functions/theme/style_options.php
+msgid "Titles"
+msgstr "Заголовки"
+
+#: functions/theme/style_options.php
+msgid "Titles of cards, banners, sections and the headings in posts."
+msgstr "Заголовки карточек, баннеров и разделов, а также подзаголовки в записях."
+
+#: functions/theme/style_options.php
+msgid "Light (thin and large)"
+msgstr "Лёгкие (тонкие и крупные)"
+
+#: functions/theme/style_options.php
+msgid "Bold (heavier, set tighter and a little smaller)"
+msgstr "Жирные (плотнее, теснее набраны и чуть меньше)"
+
+#: functions/theme/style_options.php
+msgid "Buttons"
+msgstr "Кнопки"
+
+#: functions/theme/style_options.php
+msgid "Surface of the theme buttons, also in forms, windows, the cookie notice and the share buttons. The icon field and its animation stay in every style."
+msgstr "Поверхность кнопок темы, также в формах, окнах, уведомлении о cookie и кнопках «Поделиться». Поле значка и его анимация сохраняются в любом стиле."
+
+#: functions/theme/style_options.php
+msgid "Gloss (hard gloss edge in the middle)"
+msgstr "Глянец (резкая глянцевая грань посередине)"
+
+#: functions/theme/style_options.php
+msgid "Satin (soft gradient, glow on hover)"
+msgstr "Сатин (мягкий градиент, сияние при наведении)"
+
+#: functions/theme/style_options.php
+msgid "Glass (translucent with an edge in the theme color)"
+msgstr "Стекло (полупрозрачное с кромкой в цвете темы)"

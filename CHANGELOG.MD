@@ -1,5 +1,16 @@
 ### Versionhistory
 
+#### Version 3.86.0:
+
+1. Vier neue Stil-Einstellungen (Customizer > Theme-Stil). Die Vorgabe ist jeweils der bisherige Look, ohne Wahl aendert sich nichts
+2. Flaechenton: "Getoent" mischt etwas Themefarbe in Kacheln, Inhaltsflaechen, Kopfleiste und Menues, "Tief" macht sie dunkel fast schwarz und hell weiss auf einem dunkleren Rahmen, mit feiner Kante an den Inhaltsflaechen. In beiden Farbschemata, bei "Automatisch" und bei "Transparenz reduzieren"
+3. Licht: "Schein" legt weiches Licht in Themefarbe hinter die Abschnitte, eine Lichtkante oben an die Kacheln und ein Glimmen um die Abschnittstitel; "Kantenlicht" zeichnet eine feine Kante um die Kacheln, beim Darueberfahren heller mit Schein, und ein Lichtfleck folgt der Maus. Kante und Schein bleiben in der Kachel (das Karussell der Toolbox schnitt sie sonst ab), der Fokusrahmen bleibt sichtbar. Bei "Transparenz reduzieren" bleiben nur die Kanten, mit "Bewegung reduzieren" oder ohne Maus gibt es keinen Lichtfleck
+4. Titel: "Kraeftig" setzt Karten-, Banner- und Abschnittstitel und die Ueberschriften im Beitrag staerker und enger, die grossen Titel der Blog-Karten etwas kleiner
+5. Knoepfe: "Satin" (weicher Verlauf, Schein beim Darueberfahren) und "Glas" (durchscheinend mit Kante in Themefarbe, hell mit dunkler Schrift) neben dem bisherigen "Glanz". Das Icon-Feld und seine Animation bleiben. Es folgen alle Knoepfe im Glanzstil: Theme-Buttons, Reiter, Absende-, Such- und Abonnieren-Knopf, Knoepfe in Fenstern und im Cookie-Hinweis, Teilen-Knoepfe, Menue-Knopf, die Felder der Beitragsnavigation und der Kopf der Kachel "Taste"; Aktionsknoepfe behalten ihre Farbe
+6. Das Symbol der Absendefelder steht als eigene Variable (--submit-icon), damit die Knopfstile die anderen Lagen tauschen koennen
+7. Uebersetzt in alle Sprachen des Themes; DESIGN.md beschreibt die Einstellungen
+8. Tests: tests/style-options.test.mjs (Liste, Vorgaben, Texte und CSS, Ton-Bloecke je Schema, jede Regel im Glanzstil hat ihre Knopfstile, gesetzte Variablen, Lichtfleck), tests/customizer-defaults.test.php (Vorgaben der neuen Einstellungen)
+
 #### Version 3.85.0:
 
 1. Eigenes Logo fuer die Ladeanimation (Customizer > Globale Einstellungen > Ladeanimation): Statt des Logos der Website zeigt die Blende beim Seitenwechsel ein eigenes Bild aus der Mediathek, auch ein animiertes SVG, ohne Zuschnitt. Leer bleibt alles wie bisher (Logo oder Titel aus dem Kopf)

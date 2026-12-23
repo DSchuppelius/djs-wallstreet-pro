@@ -81,6 +81,11 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             "accent_style" => "classic",
             // Kachelstil: Aufbau der Karten von Toolbox und Databox, classic = wie bisher (tile_style.php, tiles.css)
             "tile_style" => "classic",
+            // Stil-Einstellungen: jeweils der erste Wert = wie bisher (functions/theme/style_options.php)
+            "surface_tone" => "classic",
+            "light_effect" => "off",
+            "title_weight" => "light",
+            "button_style" => "gloss",
             "parallaxheader_enabled" => false,
             "parallaxbackground_enabled" => false,
             "breadcrumbposition" => 0,

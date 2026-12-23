@@ -2728,3 +2728,79 @@ msgstr "Activer l’animation de chargement lors du changement de page"
 #: template-parts/global/header/page-fader.php:43
 msgid "Loading content..."
 msgstr "Chargement du contenu..."
+
+#: functions/theme/style_options.php
+msgid "Surface tone"
+msgstr "Teinte des surfaces"
+
+#: functions/theme/style_options.php
+msgid "How dark the surfaces are and which tint they have. Tinted and deep follow the theme color and both color schemes."
+msgstr "Le degré d’obscurité des surfaces et leur teinte. Teinté et Profond suivent la couleur du thème et les deux jeux de couleurs."
+
+#: functions/theme/style_options.php
+msgid "Classic (neutral gray)"
+msgstr "Classique (gris neutre)"
+
+#: functions/theme/style_options.php
+msgid "Tinted (surfaces take on some of the theme color)"
+msgstr "Teinté (les surfaces prennent un peu de la couleur du thème)"
+
+#: functions/theme/style_options.php
+msgid "Deep (almost black or white, with a fine edge)"
+msgstr "Profond (presque noir ou blanc, avec un fin liseré)"
+
+#: functions/theme/style_options.php
+msgid "Lighting"
+msgstr "Lumière"
+
+#: functions/theme/style_options.php
+msgid "Light in the theme color gives the surfaces depth. With \"Reduce transparency\" only the edges stay; the light spot needs a mouse and follows it only without \"Reduce motion\"."
+msgstr "La lumière dans la couleur du thème donne de la profondeur aux surfaces. Avec « Réduire la transparence », seuls les bords restent ; la tache de lumière nécessite une souris et ne la suit que sans « Réduire les animations »."
+
+#: functions/theme/style_options.php
+msgid "Off"
+msgstr "Désactivée"
+
+#: functions/theme/style_options.php
+msgid "Glow (soft light behind the sections, a light edge on the tiles)"
+msgstr "Halo (lumière douce derrière les sections, un liseré lumineux sur les tuiles)"
+
+#: functions/theme/style_options.php
+msgid "Rim light (fine edge around the tiles, a light spot follows the mouse)"
+msgstr "Lumière de bord (fin liseré autour des tuiles, une tache de lumière suit la souris)"
+
+#: functions/theme/style_options.php
+msgid "Titles"
+msgstr "Titres"
+
+#: functions/theme/style_options.php
+msgid "Titles of cards, banners, sections and the headings in posts."
+msgstr "Titres des cartes, bannières et sections, ainsi que les intertitres des articles."
+
+#: functions/theme/style_options.php
+msgid "Light (thin and large)"
+msgstr "Léger (fin et grand)"
+
+#: functions/theme/style_options.php
+msgid "Bold (heavier, set tighter and a little smaller)"
+msgstr "Gras (plus épais, plus serré et un peu plus petit)"
+
+#: functions/theme/style_options.php
+msgid "Buttons"
+msgstr "Boutons"
+
+#: functions/theme/style_options.php
+msgid "Surface of the theme buttons, also in forms, windows, the cookie notice and the share buttons. The icon field and its animation stay in every style."
+msgstr "Surface des boutons du thème, aussi dans les formulaires, les fenêtres, l’avis sur les cookies et les boutons de partage. Le champ d’icône et son animation restent dans tous les styles."
+
+#: functions/theme/style_options.php
+msgid "Gloss (hard gloss edge in the middle)"
+msgstr "Brillant (arête brillante nette au milieu)"
+
+#: functions/theme/style_options.php
+msgid "Satin (soft gradient, glow on hover)"
+msgstr "Satiné (dégradé doux, halo au survol)"
+
+#: functions/theme/style_options.php
+msgid "Glass (translucent with an edge in the theme color)"
+msgstr "Verre (translucide avec un liseré dans la couleur du thème)"

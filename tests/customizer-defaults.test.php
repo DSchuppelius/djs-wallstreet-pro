@@ -121,6 +121,7 @@ require $wurzel . "/theme_setup_data.php";
 require $wurzel . "/functions/scripts/custom_style.php";
 require $wurzel . "/functions/theme/accent_style.php";
 require $wurzel . "/functions/theme/tile_style.php";
+require $wurzel . "/functions/theme/style_options.php";
 require $wurzel . "/functions/theme/color_schemes.php";
 require $wurzel . "/functions/theme/console_greeting.php";
 require $wurzel . "/functions/font/site_fonts.php";

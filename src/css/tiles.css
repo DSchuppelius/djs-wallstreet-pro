@@ -459,6 +459,40 @@
         background-size: 100% 100%;
     }
 
+    /* Knopfstile (Customizer: Theme-Stil > Knoepfe, style-options.css): Die Taste folgt ihnen wie
+       jeder Theme-Button. Drei Lagen wie oben - Feld, Glanz, Verlauf; --btn-tone und die Werte der
+       Stile setzt style-options.css am Kopf. */
+    .buttons-satin .tool-tiles--key .tool-area-card__head::before {
+        background-image:
+            linear-gradient(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.18)),
+            linear-gradient(transparent, transparent),
+            var(--btn-satin);
+    }
+
+    .buttons-satin .tool-tiles--key .tool-area-card__head {
+        text-shadow: 0 1px 0 rgb(0 0 0 / 0.3);
+    }
+
+    .buttons-glass .tool-tiles--key .tool-area-card__head::before {
+        background-color: var(--btn-glass-fill);
+        background-image:
+            linear-gradient(var(--btn-tone), var(--btn-tone)),
+            linear-gradient(transparent, transparent),
+            linear-gradient(transparent, transparent);
+        box-shadow: inset 0 0 0 1px var(--btn-glass-edge);
+    }
+
+    .buttons-glass .tool-tiles--key .tool-area-card__head {
+        color: var(--btn-glass-text);
+        text-shadow: none;
+        transition: color 0.5s ease;
+    }
+
+    .buttons-glass .tool-tiles--key .tool-area-card__icon,
+    .buttons-glass .tool-tiles--key .tool-area-card--hub:is(:hover, :focus-within) .tool-area-card__head {
+        color: var(--color-primary-content);
+    }
+
     .tool-tiles--key .tool-area-card__icon {
         width: var(--key);
         height: var(--key);

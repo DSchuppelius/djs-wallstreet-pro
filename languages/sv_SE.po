@@ -2717,3 +2717,79 @@ msgstr "Aktivera laddningsanimation vid sidbyte"
 #: template-parts/global/header/page-fader.php:43
 msgid "Loading content..."
 msgstr "Innehållet laddas..."
+
+#: functions/theme/style_options.php
+msgid "Surface tone"
+msgstr "Ytton"
+
+#: functions/theme/style_options.php
+msgid "How dark the surfaces are and which tint they have. Tinted and deep follow the theme color and both color schemes."
+msgstr "Hur mörka ytorna är och vilken ton de har. Tonad och Djup följer temafärgen och båda färgscheman."
+
+#: functions/theme/style_options.php
+msgid "Classic (neutral gray)"
+msgstr "Klassisk (neutral grå)"
+
+#: functions/theme/style_options.php
+msgid "Tinted (surfaces take on some of the theme color)"
+msgstr "Tonad (ytorna får lite av temafärgen)"
+
+#: functions/theme/style_options.php
+msgid "Deep (almost black or white, with a fine edge)"
+msgstr "Djup (nästan svart eller vit, med en fin kant)"
+
+#: functions/theme/style_options.php
+msgid "Lighting"
+msgstr "Ljus"
+
+#: functions/theme/style_options.php
+msgid "Light in the theme color gives the surfaces depth. With \"Reduce transparency\" only the edges stay; the light spot needs a mouse and follows it only without \"Reduce motion\"."
+msgstr "Ljus i temafärgen ger ytorna djup. Med ”Minska genomskinlighet” blir bara kanterna kvar; ljusfläcken kräver en mus och följer den bara utan ”Minska rörelse”."
+
+#: functions/theme/style_options.php
+msgid "Off"
+msgstr "Av"
+
+#: functions/theme/style_options.php
+msgid "Glow (soft light behind the sections, a light edge on the tiles)"
+msgstr "Sken (mjukt ljus bakom sektionerna, en ljuskant på korten)"
+
+#: functions/theme/style_options.php
+msgid "Rim light (fine edge around the tiles, a light spot follows the mouse)"
+msgstr "Kantljus (fin kant runt korten, en ljusfläck följer musen)"
+
+#: functions/theme/style_options.php
+msgid "Titles"
+msgstr "Rubriker"
+
+#: functions/theme/style_options.php
+msgid "Titles of cards, banners, sections and the headings in posts."
+msgstr "Rubriker på kort, banderoller och sektioner samt mellanrubrikerna i inlägg."
+
+#: functions/theme/style_options.php
+msgid "Light (thin and large)"
+msgstr "Lätt (tunn och stor)"
+
+#: functions/theme/style_options.php
+msgid "Bold (heavier, set tighter and a little smaller)"
+msgstr "Kraftig (tyngre, tätare satt och lite mindre)"
+
+#: functions/theme/style_options.php
+msgid "Buttons"
+msgstr "Knappar"
+
+#: functions/theme/style_options.php
+msgid "Surface of the theme buttons, also in forms, windows, the cookie notice and the share buttons. The icon field and its animation stay in every style."
+msgstr "Ytan på temats knappar, även i formulär, fönster, cookiemeddelandet och delningsknapparna. Ikonfältet och dess animation finns kvar i varje stil."
+
+#: functions/theme/style_options.php
+msgid "Gloss (hard gloss edge in the middle)"
+msgstr "Glans (skarp glanskant i mitten)"
+
+#: functions/theme/style_options.php
+msgid "Satin (soft gradient, glow on hover)"
+msgstr "Satin (mjuk övergång, sken vid hovring)"
+
+#: functions/theme/style_options.php
+msgid "Glass (translucent with an edge in the theme color)"
+msgstr "Glas (genomskinlig med en kant i temafärgen)"

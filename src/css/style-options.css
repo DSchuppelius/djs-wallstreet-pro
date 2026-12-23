@@ -1,0 +1,440 @@
+/*
+ * Stil-Einstellungen (Customizer: Theme-Stil; Liste und Klassen: functions/theme/style_options.php).
+ * Die Klassen stehen am <html>, auch im Block-Editor. Die Vorgabe jeder Einstellung ist der bisherige
+ * Stil und setzt keine Klasse - ohne gewaehlte Einstellung aendert diese Datei nichts.
+ *
+ *   tone-tinted, tone-deep   Flaechenton: die Farb-Tokens stehen in tokens.css, hier nur die feine
+ *                            Kante (--tone-edge) an den Inhaltsflaechen im Ton "Tief"
+ *   light-glow               Schein: weiches Licht in Themefarbe hinter den Abschnitten, eine
+ *                            Lichtkante oben an den Kacheln, die Abschnittstitel glimmen
+ *   light-rim                Kantenlicht: feine Kante in Themefarbe um die Kacheln, beim Darueberfahren
+ *                            heller mit Schein; ein Lichtfleck folgt der Maus (.light-spot, theme.js)
+ *   titles-bold              Titel kraeftiger, enger gesetzt und etwas kleiner
+ *   buttons-satin            Knoepfe mit weichem Verlauf von oben, Schein beim Darueberfahren
+ *   buttons-glass            Knoepfe durchscheinend mit Kante in Themefarbe; das Icon-Feld deckt
+ *
+ * Jeder Selektor beginnt mit einer dieser Klassen (tests/style-options.test.mjs). Staerken je
+ * Farbschema (--glow-share, --spot-light, --btn-glass-*) stehen als Tokens in tokens.css.
+ *
+ * Knoepfe: Jede Flaeche im Glanzstil des Themes folgt - Theme-Buttons, Reiter (Block und Suche),
+ * Absendefelder, Such- und Abonnieren-Knopf, Knoepfe in Fenstern und im Cookie-Hinweis, Teilen-Knoepfe
+ * (Jetpack), Menue-Knopf,
+ * das Feld der Beitragsnavigation und der Kopf des Kachelstils "Taste" (der in tiles.css, die nur
+ * die Uebersicht laedt). Der Test findet jede Regel mit dem Glanzverlauf oder der Glanzkante und
+ * verlangt fuer ihre Selektoren eine Regel je Stil. Die Knopffarbe jeder Stelle steht als --btn-tone
+ * am Element (Aktionsknoepfe aendern --primary-surface-shine, die Farbe folgt). Die Regeln fuer die
+ * Knoepfe aus plugins.css stehen unten ausserhalb der Ebene: Die Plugin-Regeln sind ungelayert und
+ * gewaennen sonst.
+ */
+@layer utilities {
+    /* ================================================================ */
+    /*  Flaechenton "Tief": feine Kante an den Inhaltsflaechen          */
+    /* ================================================================ */
+    .tone-deep .has-frame .page-shell :is(.surface-card, .with_background),
+    .tone-deep .has-frame .page-shell .layout__sidebar > .sidebar-section {
+        box-shadow:
+            inset 0 0 0 1px var(--tone-edge),
+            inset 0 1px 0 var(--glass-shine);
+    }
+
+    /* ================================================================ */
+    /*  Licht "Schein"                                                  */
+    /* ================================================================ */
+    /* Hinter jedem Abschnitt zwei weiche Lichtflecken: oben hinter dem Titel, darunter breiter
+       hinter den Kacheln. Sie ragen seitlich ueber den Abschnitt, #wall_wrapper schneidet ab
+       (layout.css). isolation: Der Schein bleibt hinter dem Inhalt seines Abschnitts. */
+    .light-glow .section.site-wrap {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .light-glow .section.site-wrap::before {
+        content: "";
+        position: absolute;
+        inset: -2rem -12rem;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            radial-gradient(40rem 14rem at 50% 4.5rem, color-mix(in oklab, var(--color-primary) calc(30% * var(--glow-share)), transparent), transparent 70%),
+            radial-gradient(60rem 22rem at 50% 62%, color-mix(in oklab, var(--color-primary) calc(20% * var(--glow-share)), transparent), transparent 70%);
+    }
+
+    .light-glow .has-frame :is(.surface-card, .with_background):not(.page-shell *) {
+        box-shadow:
+            var(--tile-drop),
+            inset 0 1px 0 color-mix(in oklab, var(--color-primary) calc(55% * var(--glow-share)), var(--glass-shine));
+    }
+
+    .light-glow .section-heading__title {
+        text-shadow:
+            var(--text-outline),
+            0 0 2.5rem color-mix(in oklab, var(--color-primary) calc(70% * var(--glow-share)), transparent);
+    }
+
+    /* ================================================================ */
+    /*  Licht "Kantenlicht"                                             */
+    /* ================================================================ */
+    /* Kante und Schein bleiben in der Kachel: Das Karussell der Toolbox schneidet alles ab, was
+       ueber den Rand ragt. Die Kante ist deshalb ein outline nach innen (ueber dem eigenen Rand), der
+       Schein ein innerer Schatten. Hat die Kachel den Fokus in sich, gehoert outline dem Fokusring. */
+    .light-rim .has-frame :is(.surface-card, .with_background):not(.page-shell *):not(:has(:focus-visible)) {
+        outline: 1px solid color-mix(in oklab, var(--color-primary) 30%, transparent);
+        outline-offset: -1px;
+    }
+
+    .light-rim .has-frame :is(.surface-card, .with_background):not(.page-shell *):is(:hover, :focus-within) {
+        outline-color: color-mix(in oklab, var(--color-primary) 85%, #fff);
+        box-shadow:
+            var(--tile-drop),
+            inset 0 0 1.5rem -0.5rem color-mix(in oklab, var(--color-primary) 60%, transparent),
+            inset 0 1px 0 var(--glass-shine);
+    }
+
+    /* Lichtfleck: theme.js legt ihn beim ersten Darueberfahren in die Kachel und setzt --spot-x/-y */
+    .light-rim .light-spot {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        border-radius: inherit;
+        background: radial-gradient(16rem circle at var(--spot-x, 50%) var(--spot-y, 0%), var(--spot-light), transparent 70%);
+        mix-blend-mode: var(--spot-blend);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+    .light-rim :hover > .light-spot {
+        opacity: 1;
+    }
+
+    /* "Transparenz reduzieren": kein Schein und kein Lichtfleck, die Kanten bleiben */
+    @media (prefers-reduced-transparency: reduce) {
+        .light-glow .section.site-wrap::before {
+            content: none;
+        }
+
+        .light-glow .section-heading__title {
+            text-shadow: var(--text-outline);
+        }
+
+        .light-rim .light-spot {
+            display: none;
+        }
+    }
+
+    /* ================================================================ */
+    /*  Titel "Kraeftig"                                                */
+    /* ================================================================ */
+    /* Die Schriftstaerke der Service-Titel aus der eigenen Typografie (Customizer) bleibt */
+    .titles-bold :is(.post-card__title, .page-banner__title, .section-heading__title, .portfolio-card__title, .features__title, .entry__title, .entry-content :is(h1, h2, h3, h4)) {
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        line-height: 1.18;
+    }
+
+    .titles-bold .service-card__title {
+        font-weight: var(--service-font-weight, 650);
+        letter-spacing: -0.02em;
+        line-height: 1.18;
+    }
+
+    .titles-bold .page-banner__title {
+        letter-spacing: -0.03em;
+    }
+
+    /* Die grossen Titel der Blog-Karten auf der Startseite: kraeftig wirken sie kleiner genauso gross */
+    .titles-bold .home-blog-section .post-card__title {
+        font-size: min(clamp(1.25rem, 0.875rem + 0.75vw, 1.5rem), max(1.125rem, 10cqi));
+    }
+
+    /* ================================================================ */
+    /*  Knoepfe: Farbe und Flaechen je Stil                             */
+    /* ================================================================ */
+    /* Knopffarbe und Werte der Stile: am <html> aus der Themefarbe fuer alle, die sie erben (Taste in
+       tiles.css); an jeder Stelle mit eigener Farbe noch einmal, damit sie mit deren Farbe rechnen */
+    :is(.buttons-satin, .buttons-glass),
+    :is(.buttons-satin, .buttons-glass) :is(.entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]), .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item), .comment-reply-link, .widget .search-submit, .entry-content .wp-block-tab-list > [role="tab"], .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link, .search-tab, .site-header__toggle.btn, .post-nav a, :is(.entry-content, .wpcf7, .post-password-form) input[type="submit"]:not(.btn, [class*="btn-"]), .sharedaddy .sd-sharing .sd-content ul li a.sd-button, .wp-block-search.wp-block-search .wp-block-search__button, .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-submit button) {
+        --btn-tone: var(--primary-surface-shine);
+    }
+
+    :is(.buttons-satin, .buttons-glass) :is(#script_fullscreen .btn:not(.close), .cookies .btn, .cc-window .cc-btn) {
+        --btn-tone: var(--btn-main);
+    }
+
+    /* Satin: heller oben, dunkler unten, ohne harte Kante; Schatten in der Knopffarbe */
+    .buttons-satin,
+    .buttons-satin :is(.entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]), .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item), .comment-reply-link, .widget .search-submit, .entry-content .wp-block-tab-list > [role="tab"], .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link, .search-tab, .site-header__toggle.btn, .post-nav a, :is(.entry-content, .wpcf7, .post-password-form) input[type="submit"]:not(.btn, [class*="btn-"]), .sharedaddy .sd-sharing .sd-content ul li a.sd-button, .wp-block-search.wp-block-search .wp-block-search__button, .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-submit button, #script_fullscreen .btn:not(.close), .cookies .btn, .cc-window .cc-btn) {
+        --btn-satin: linear-gradient(180deg, color-mix(in oklab, var(--btn-tone) 82%, #fff), var(--btn-tone) 55%, color-mix(in oklab, var(--btn-tone) 88%, #000));
+        --btn-satin-shade: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 0.4rem 1rem -0.4rem color-mix(in oklab, var(--btn-tone) 70%, transparent);
+        --btn-satin-glow: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 0.6rem 1.6rem -0.4rem color-mix(in oklab, var(--btn-tone) 85%, transparent);
+    }
+
+    /* Glas: Fuellung, Kante und Schrift aus der Knopffarbe (Anteile je Schema in tokens.css) */
+    .buttons-glass,
+    .buttons-glass :is(.entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]), .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item), .comment-reply-link, .widget .search-submit, .entry-content .wp-block-tab-list > [role="tab"], .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link, .search-tab, .site-header__toggle.btn, .post-nav a, :is(.entry-content, .wpcf7, .post-password-form) input[type="submit"]:not(.btn, [class*="btn-"]), .sharedaddy .sd-sharing .sd-content ul li a.sd-button, .wp-block-search.wp-block-search .wp-block-search__button, .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-submit button, #script_fullscreen .btn:not(.close), .cookies .btn, .cc-window .cc-btn) {
+        --btn-glass-fill: color-mix(in oklab, var(--btn-tone) var(--btn-glass-mix), var(--btn-glass-base));
+        --btn-glass-edge: color-mix(in oklab, var(--btn-tone) 65%, transparent);
+        --btn-glass-shade: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 1.25rem -0.4rem color-mix(in oklab, var(--btn-tone) 70%, transparent);
+        --btn-glass-text: color-mix(in oklab, var(--btn-tone) var(--btn-glass-ink-share), var(--btn-glass-ink));
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Theme-Buttons und Reiter (glass.css)                            */
+    /* ---------------------------------------------------------------- */
+    .buttons-satin :is(.entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]), .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item), .comment-reply-link, .widget .search-submit, .entry-content .wp-block-tab-list > [role="tab"], .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link, .search-tab) {
+        border-color: color-mix(in oklab, var(--btn-tone) 70%, #000);
+        background-image: var(--btn-satin);
+        box-shadow: var(--btn-satin-shade);
+        font-weight: 500;
+        text-shadow: 0 1px 0 rgb(0 0 0 / 0.3);
+        transition:
+            text-shadow 0.3s ease,
+            box-shadow 0.3s ease,
+            filter 0.5s ease;
+    }
+
+    .buttons-satin :is(.entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]), .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item), .comment-reply-link, .widget .search-submit, .entry-content .wp-block-tab-list > [role="tab"], .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link, .search-tab)::before {
+        border-inline-end: 1px solid rgb(255 255 255 / 0.12);
+        background: rgb(0 0 0 / 0.18);
+    }
+
+    .buttons-satin :is(.entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]), .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item), .comment-reply-link, .widget .search-submit, .entry-content .wp-block-tab-list > [role="tab"], .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link, .search-tab):is(:hover, :focus-visible) {
+        box-shadow: var(--btn-satin-glow);
+    }
+
+    .buttons-glass :is(.entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]), .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item), .comment-reply-link, .widget .search-submit, .entry-content .wp-block-tab-list > [role="tab"], .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link, .search-tab) {
+        border-color: var(--btn-glass-edge);
+        background-color: var(--btn-glass-fill);
+        background-image: none;
+        box-shadow: var(--btn-glass-shade);
+        color: var(--btn-glass-text);
+        font-weight: 500;
+        text-shadow: none;
+        transition:
+            color 0.5s ease,
+            text-shadow 0.3s ease,
+            filter 0.5s ease;
+    }
+
+    /* Das Feld deckt in der Knopffarbe; schiebt es sich beim Darueberfahren ueber den Knopf, wird
+       die Schrift hell wie auf jedem gefuellten Knopf. Der gewaehlte Reiter ist ganz gefuellt. */
+    .buttons-glass :is(.entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]), .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item), .comment-reply-link, .widget .search-submit, .entry-content .wp-block-tab-list > [role="tab"], .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link, .search-tab)::before {
+        background: var(--btn-tone);
+        color: var(--color-primary-content);
+    }
+
+    .buttons-glass :is(.btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item), .comment-reply-link) > .material-icons {
+        color: var(--color-primary-content);
+    }
+
+    .buttons-glass :is(.entry-content .btn:not(.not, .swiper-pagination-bullet, [class*="btn-"]), .btn-primary:not(.btn-ghost, .btn-outline, .btn-soft, .btn-link, .btn-circle, .btn-square, .join-item), .comment-reply-link, .widget .search-submit, .entry-content .wp-block-tab-list > [role="tab"], .entry-content .wp-block-button:not(.is-style-outline) > .wp-block-button__link, .search-tab):is(:hover, :focus-visible),
+    .buttons-glass .entry-content .wp-block-tab-list > [role="tab"][aria-selected="true"],
+    .buttons-glass .search-tab.is-active {
+        color: var(--color-primary-content);
+        text-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+    }
+
+    .buttons-glass .entry-content .wp-block-tab-list > [role="tab"][aria-selected="true"],
+    .buttons-glass .search-tab.is-active {
+        background-color: var(--btn-tone);
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Menue-Knopf (schmal, glass.css)                                 */
+    /* ---------------------------------------------------------------- */
+    @media (width < 70rem) {
+        .buttons-satin .site-header__toggle.btn {
+            border-color: color-mix(in oklab, var(--btn-tone) 70%, #000);
+            background-image: var(--btn-satin);
+            box-shadow: var(--btn-satin-shade);
+            text-shadow: 0 1px 0 rgb(0 0 0 / 0.3);
+        }
+
+        .buttons-glass .site-header__toggle.btn {
+            border-color: var(--btn-glass-edge);
+            background-color: var(--btn-glass-fill);
+            background-image: none;
+            box-shadow: var(--btn-glass-shade);
+            color: var(--btn-glass-text);
+            text-shadow: none;
+        }
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Feld der Beitragsnavigation (components.css)                    */
+    /* ---------------------------------------------------------------- */
+    .buttons-satin .post-nav a::before {
+        background-image: var(--btn-satin);
+    }
+
+    .buttons-glass .post-nav a::before {
+        background-color: var(--btn-tone);
+        background-image: none;
+    }
+}
+
+/* ==================================================================== */
+/*  Knoepfe aus plugins.css (ungelayert)                                */
+/* ==================================================================== */
+/* Absendefelder: Symbol (--submit-icon) und Feld sind Hintergrundlagen, Groessen und das Wachsen
+   des Felds beim Darueberfahren bleiben aus plugins.css */
+.buttons-satin :is(.entry-content, .wpcf7, .post-password-form) input[type="submit"]:not(.btn, [class*="btn-"]) {
+    border-color: color-mix(in oklab, var(--btn-tone) 70%, #000);
+    background-image: var(--submit-icon), linear-gradient(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.18)), var(--btn-satin);
+    box-shadow: var(--btn-satin-shade);
+    font-weight: 500;
+    text-shadow: 0 1px 0 rgb(0 0 0 / 0.3);
+}
+
+.buttons-satin :is(.entry-content, .wpcf7, .post-password-form) input[type="submit"]:not(.btn, [class*="btn-"]):is(:hover, :focus-visible) {
+    box-shadow: var(--btn-satin-glow);
+}
+
+.buttons-glass :is(.entry-content, .wpcf7, .post-password-form) input[type="submit"]:not(.btn, [class*="btn-"]) {
+    border-color: var(--btn-glass-edge);
+    background-color: var(--btn-glass-fill);
+    background-image: var(--submit-icon), linear-gradient(var(--btn-tone), var(--btn-tone)), none;
+    box-shadow: var(--btn-glass-shade);
+    color: var(--btn-glass-text);
+    font-weight: 500;
+    text-shadow: none;
+}
+
+.buttons-glass :is(.entry-content, .wpcf7, .post-password-form) input[type="submit"]:not(.btn, [class*="btn-"]):is(:hover, :focus-visible) {
+    color: var(--color-primary-content);
+}
+
+/* Fenster, Einbettungs-Platzhalter und Cookie-Hinweis */
+.buttons-satin :is(#script_fullscreen .btn:not(.close), .cookies .btn, .cc-window .cc-btn) {
+    border-color: color-mix(in oklab, var(--btn-tone) 70%, #000);
+    background-image: var(--btn-satin);
+    box-shadow: var(--btn-satin-shade);
+    font-weight: 500;
+    text-shadow: 0 1px 0 rgb(0 0 0 / 0.3);
+}
+
+.buttons-satin :is(#script_fullscreen .btn:not(.close), .cookies .btn, .cc-window .cc-btn)::before {
+    border-inline-end: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(0 0 0 / 0.18);
+}
+
+.buttons-satin :is(#script_fullscreen .btn:not(.close), .cookies .btn, .cc-window .cc-btn):is(:hover, :focus-visible) {
+    box-shadow: var(--btn-satin-glow);
+}
+
+.buttons-glass :is(#script_fullscreen .btn:not(.close), .cookies .btn, .cc-window .cc-btn) {
+    border-color: var(--btn-glass-edge);
+    background-color: var(--btn-glass-fill);
+    background-image: none;
+    box-shadow: var(--btn-glass-shade);
+    color: var(--btn-glass-text);
+    font-weight: 500;
+    text-shadow: none;
+    transition: color 0.5s ease;
+}
+
+.buttons-glass :is(#script_fullscreen .btn:not(.close), .cookies .btn, .cc-window .cc-btn)::before {
+    background: var(--btn-tone);
+    color: var(--color-primary-content);
+}
+
+.buttons-glass :is(#script_fullscreen .btn:not(.close), .cookies .btn, .cc-window .cc-btn):is(:hover, :focus-visible) {
+    color: var(--color-primary-content);
+}
+
+/* Knoepfe an Eingabefeldern: Suche (Block, mit Beschriftung) und Abonnieren (Jetpack) */
+.buttons-satin :is(.wp-block-search.wp-block-search .wp-block-search__button:not(.has-icon), .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-submit button) {
+    border-color: color-mix(in oklab, var(--btn-tone) 70%, #000);
+    background-image: var(--btn-satin);
+    box-shadow: var(--btn-satin-shade);
+    font-weight: 500;
+    text-shadow: 0 1px 0 rgb(0 0 0 / 0.3);
+}
+
+.buttons-satin :is(.wp-block-search.wp-block-search .wp-block-search__button:not(.has-icon), .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-submit button)::before {
+    border-inline-end: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(0 0 0 / 0.18);
+}
+
+/* Glas liegt hier auf der Farbe des Eingabefelds: Der gemeinsame Rahmen von Feld und Knopf ist weiss */
+.buttons-glass :is(.wp-block-search.wp-block-search .wp-block-search__button:not(.has-icon), .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-submit button) {
+    border-color: var(--btn-glass-edge);
+    background: linear-gradient(var(--btn-glass-fill), var(--btn-glass-fill)) var(--search-field, #2a2c33);
+    box-shadow: var(--btn-glass-shade);
+    color: var(--btn-glass-text);
+    font-weight: 500;
+    text-shadow: none;
+    transition: color 0.5s ease;
+}
+
+.buttons-glass :is(.wp-block-search.wp-block-search .wp-block-search__button:not(.has-icon), .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-submit button)::before {
+    background: var(--btn-tone);
+    color: var(--color-primary-content);
+}
+
+.buttons-glass :is(.wp-block-search.wp-block-search .wp-block-search__button:not(.has-icon), .wp-block-jetpack-subscriptions.wp-block-jetpack-subscriptions #subscribe-submit button):is(:hover, :focus-visible) {
+    color: var(--color-primary-content);
+}
+
+/* Suche nur mit Symbol: beim Darueberfahren abgedunkelt wie bisher */
+.buttons-satin .wp-block-search.wp-block-search .wp-block-search__button.has-icon {
+    border-color: color-mix(in oklab, var(--btn-tone) 70%, #000);
+    background-image: var(--btn-satin);
+    box-shadow: var(--btn-satin-shade);
+}
+
+.buttons-satin .wp-block-search.wp-block-search .wp-block-search__button.has-icon:is(:hover, :focus-visible) {
+    background-image: linear-gradient(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.15)), var(--btn-satin);
+}
+
+.buttons-glass .wp-block-search.wp-block-search .wp-block-search__button.has-icon {
+    border-color: var(--btn-glass-edge);
+    background-color: var(--search-field, #2a2c33);
+    background-image: linear-gradient(var(--btn-glass-fill), var(--btn-glass-fill));
+    box-shadow: var(--btn-glass-shade);
+    color: var(--btn-glass-text);
+    transition: color 0.5s ease, background-color 0.5s ease;
+}
+
+.buttons-glass .wp-block-search.wp-block-search .wp-block-search__button.has-icon svg {
+    filter: none;
+}
+
+.buttons-glass .wp-block-search.wp-block-search .wp-block-search__button.has-icon:is(:hover, :focus-visible) {
+    background-color: var(--btn-tone);
+    background-image: none;
+    color: var(--color-primary-content);
+}
+
+/* Teilen-Knoepfe (Jetpack): dort steht alles mit !important */
+.buttons-satin .sharedaddy .sd-sharing .sd-content ul li a.sd-button {
+    border-color: color-mix(in oklab, var(--btn-tone) 70%, #000) !important;
+    background-image: var(--btn-satin) !important;
+    box-shadow: var(--btn-satin-shade) !important;
+    font-weight: 500 !important;
+    text-shadow: 0 1px 0 rgb(0 0 0 / 0.3);
+}
+
+.buttons-satin .sharedaddy .sd-sharing .sd-content ul li a.sd-button::before {
+    background: rgb(0 0 0 / 0.18) !important;
+}
+
+.buttons-glass .sharedaddy .sd-sharing .sd-content ul li a.sd-button {
+    border-color: var(--btn-glass-edge) !important;
+    background-color: var(--btn-glass-fill) !important;
+    background-image: none !important;
+    box-shadow: var(--btn-glass-shade) !important;
+    color: var(--btn-glass-text) !important;
+    font-weight: 500 !important;
+    text-shadow: none;
+    transition: color 0.5s ease;
+}
+
+.buttons-glass .sharedaddy .sd-sharing .sd-content ul li a.sd-button::before {
+    background: var(--btn-tone) !important;
+    color: var(--color-primary-content) !important;
+}
+
+.buttons-glass .sharedaddy .sd-sharing .sd-content ul li a.sd-button:is(:hover, :focus-visible) {
+    color: var(--color-primary-content) !important;
+}
