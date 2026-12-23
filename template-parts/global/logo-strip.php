@@ -25,7 +25,7 @@ if (!$items) {
 } ?>
 
 <section class="section logo-section <?php echo $type; ?>-section site-wrap">
-    <?php djs_section_heading($pt->get("home_{$type}_title"), $pt->get("home_{$type}_description")); ?>
+    <?php djs_section_heading($pt->get("home_{$type}_title"), $pt->get("home_{$type}_description"), "h2", ["kicker" => $type . "s"]); ?>
     <ul class="logo-strip logo-strip--<?php echo $type; ?>">
         <?php foreach ($items as $item) { ?>
             <li class="logo-strip__item <?php echo $type === "partner" ? "partners-logo" : "clients-logo"; ?> reveal">

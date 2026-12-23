@@ -57,7 +57,9 @@ if ($style === "carousel") {
 } ?>
 
 <section class="section tools-section tools-section--<?php echo esc_attr($style); ?> site-wrap">
-    <?php djs_section_heading($pt->get("tool_home_title"), $pt->get("tool_home_description")); ?>
+    <?php // Link zur Gesamtansicht: im Kopf oder als Knopf darunter (Stil-Einstellung "Abschnittskopf")
+    $more         = ["link" => djs_tool_archive_url(), "text" => __("Show all tools", "djs-wallstreet-pro"), "class" => "project"];
+    $more_in_head = djs_section_heading($pt->get("tool_home_title"), $pt->get("tool_home_description"), "h2", ["kicker" => "tools", "more" => $more]); ?>
 
     <?php if ($style === "areas") { ?>
         <div class="card-grid card-grid--<?php echo count($areas) % 3 === 0 || count($areas) > 4 ? 3 : min(4, max(2, count($areas))); ?> tool-area-grid">
@@ -88,5 +90,5 @@ if ($style === "carousel") {
         </div>
     <?php } ?>
 
-    <?php the_show_all(djs_tool_archive_url(), __("Show all tools", "djs-wallstreet-pro"), false, "project"); ?>
+    <?php djs_section_more($more, $more_in_head); ?>
 </section>

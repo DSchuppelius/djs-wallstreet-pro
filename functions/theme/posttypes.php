@@ -14,18 +14,32 @@ defined("ABSPATH") || exit;
 /**
  * Abschnittsueberschrift (Startseiten-Sektionen, Team, Testimonials ...).
  * Titel/Beschreibung stammen aus dem Customizer und duerfen einfaches HTML enthalten.
+ * Aufbau nach der Stil-Einstellung "Abschnittskopf" (section_head, style_options.php); $args:
+ *   kicker  Schluessel einer Rubrik (djs_section_kicker_defaults()): Der Kopf "Gross mit Kennung" zeigt
+ *           sie mit der laufenden Nummer ueber dem Titel, ohne Schluessel nur die Nummer.
+ *   more    Link zur Gesamtansicht wie bei the_show_all(): ["link", "text", "target" (neues Fenster),
+ *           "class" (Klassen des Knopfs)]. Die Koepfe "Links" und "Gross" zeigen ihn rechts im Kopf,
+ *           der mittige wie bisher als Knopf unter dem Abschnitt (djs_section_more()).
+ * Gibt zurueck, ob der Kopf den Link zeigt - dann laesst djs_section_more() den Knopf weg.
  */
-function djs_section_heading(?string $title, ?string $description = '', string $tag = 'h2'): void {
+function djs_section_heading(?string $title, ?string $description = '', string $tag = 'h2', array $args = []): bool {
     $title       = trim((string) $title);
     $description = trim((string) $description);
     if ($title === '' && $description === '') {
-        return;
+        return false;
     }
-    $tag = in_array($tag, ['h1', 'h2', 'h3'], true) ? $tag : 'h2';
-    // Laufende Nummer der Ueberschrift auf der Seite (Akzentstil "Binaerzaehler")
+    $tag   = in_array($tag, ['h1', 'h2', 'h3'], true) ? $tag : 'h2';
+    $style = djs_style_option('section_head');
+    $more  = $style === 'center' ? null : djs_section_more_link((array) ($args['more'] ?? []));
+    // Laufende Nummer der Ueberschrift auf der Seite (Akzentstil "Binaerzaehler", Kopf "Gross mit Kennung")
     static $number = 0;
     $number++; ?>
     <header class="section-heading section_heading_title">
+        <?php if ($style === 'kicker') {
+            $kicker = djs_section_kicker((string) ($args['kicker'] ?? '')); ?>
+            <p class="section-heading__kicker"><span class="section-heading__num" aria-hidden="true"><?php echo esc_html(sprintf('%02d', $number)); ?></span><?php
+                if ($kicker !== '') { ?><span class="section-heading__label"><?php echo esc_html($kicker); ?></span><?php } ?></p>
+        <?php } ?>
         <?php if ($title !== '') { ?>
             <<?php echo $tag; ?> class="section-heading__title"><?php echo wp_kses_post($title); ?></<?php echo $tag; ?>>
             <span class="section-heading__sep pagetitle-separator" aria-hidden="true"><span></span><?php echo djs_accent_heading_markup(djs_accent_style(), $title, $number); // Markup aus festen Teilen ?></span>
@@ -33,8 +47,39 @@ function djs_section_heading(?string $title, ?string $description = '', string $
         <?php if ($description !== '') { ?>
             <p class="section-heading__text"><?php echo wp_kses_post($description); ?></p>
         <?php } ?>
+        <?php if ($more !== null) { ?>
+            <a class="section-heading__more" href="<?php echo esc_url($more['link']); ?>"<?php echo $more['target'] ? ' target="_blank" rel="noopener"' : ''; ?>><span><?php echo esc_html($more['text']); ?></span><span class="material-icons" aria-hidden="true">arrow_forward</span></a>
+        <?php } ?>
     </header>
     <?php
+    return $more !== null;
+}
+
+/**
+ * Link zur Gesamtansicht eines Abschnitts, aufgeraeumt: ["link", "text", "target", "class"] - oder
+ * null, wenn Adresse oder Text fehlen (dann zeigt ihn auch the_show_all() nicht).
+ *
+ * @return array{link:string, text:string, target:bool, class:string}|null
+ */
+function djs_section_more_link(array $more): ?array {
+    $link = trim((string) ($more['link'] ?? ''));
+    $text = trim((string) ($more['text'] ?? ''));
+    if ($link === '' || $text === '') {
+        return null;
+    }
+
+    return ['link' => $link, 'text' => $text, 'target' => !empty($more['target']), 'class' => (string) ($more['class'] ?? 'more blog')];
+}
+
+/**
+ * Knopf zur Gesamtansicht unter einem Abschnitt - nur, wenn der Kopf den Link nicht schon zeigt
+ * ($in_head: Rueckgabe von djs_section_heading()).
+ */
+function djs_section_more(array $more, bool $in_head): void {
+    $more = djs_section_more_link($more);
+    if ($more !== null && !$in_head) {
+        the_show_all($more['link'], $more['text'], $more['target'], $more['class']);
+    }
 }
 
 /**

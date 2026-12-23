@@ -2740,3 +2740,56 @@ msgstr "Сатин (мягкий градиент, сияние при наве�
 #: functions/theme/style_options.php
 msgid "Glass (translucent with an edge in the theme color)"
 msgstr "Стекло (полупрозрачное с кромкой в цвете темы)"
+
+#: functions/theme/style_options.php
+msgid "Section headings"
+msgstr "Заголовки разделов"
+
+#: functions/theme/style_options.php
+msgid "Heading above the sections of the home page and of other pages. Left and large show the link to the overview (\"Show all ...\") in the heading instead of a button below the section."
+msgstr "Заголовок над разделами главной и других страниц. «Слева» и «Крупно» показывают ссылку на обзор («Показать все …») в заголовке вместо кнопки под разделом."
+
+#: functions/theme/style_options.php
+msgid "Centered (line below the title, button below the section)"
+msgstr "По центру (линия под заголовком, кнопка под разделом)"
+
+#: functions/theme/style_options.php
+msgid "Left with link (aligned with the content, link to the overview on the right)"
+msgstr "Слева со ссылкой (по краю содержимого, ссылка на обзор справа)"
+
+#: functions/theme/style_options.php
+msgid "Large with label (number and label above a large title)"
+msgstr "Крупно с меткой (номер и метка над крупным заголовком)"
+
+#. translators: %s: default label of a section, e.g. "Blog"
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Label for “%s”"
+msgstr "Метка для «%s»"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Shown with the running number above the large title. Leave a field empty to use the name shown in gray."
+msgstr "Показывается с порядковым номером над крупным заголовком. Оставьте поле пустым, чтобы использовать название, показанное серым."
+
+#: functions/theme/style_options.php
+msgid "Blog"
+msgstr "Блог"
+
+#: functions/theme/style_options.php
+msgid "Services"
+msgstr "Услуги"
+
+#: functions/theme/style_options.php
+msgid "Partners"
+msgstr "Партнёры"
+
+#: functions/theme/style_options.php
+msgid "Profile"
+msgstr "Профиль"
+
+#: template-single/single-portfolio.php
+msgid "Projects"
+msgstr "Проекты"
+
+#: template/about-us.php
+msgid "Team"
+msgstr "Команда"

@@ -93,7 +93,7 @@ $full      = has_post_thumbnail() ? wp_get_attachment_image_url(get_post_thumbna
     if ($related->have_posts()) {
         djs_use_script("carousel"); ?>
         <section class="section site-wrap related-projects">
-            <?php djs_section_heading($pt->get("related_portfolio_title"), $pt->get("related_portfolio_description")); ?>
+            <?php djs_section_heading($pt->get("related_portfolio_title"), $pt->get("related_portfolio_description"), "h2", ["kicker" => "portfolio"]); ?>
             <div class="carousel carousel--cards" data-carousel data-per-view="3" data-autoplay="0" aria-roledescription="carousel">
                 <div class="carousel__viewport">
                     <div class="carousel__track">

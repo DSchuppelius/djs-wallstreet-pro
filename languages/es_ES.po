@@ -3468,3 +3468,60 @@ msgstr "Satinado (degradado suave, resplandor al pasar el ratón)"
 #: functions/theme/style_options.php
 msgid "Glass (translucent with an edge in the theme color)"
 msgstr "Cristal (translúcido con un borde en el color del tema)"
+
+#: functions/theme/style_options.php
+msgid "Section headings"
+msgstr "Encabezados de sección"
+
+#: functions/theme/style_options.php
+msgid "Heading above the sections of the home page and of other pages. Left and large show the link to the overview (\"Show all ...\") in the heading instead of a button below the section."
+msgstr "Encabezado sobre las secciones de la página de inicio y de otras páginas. Izquierda y Grande muestran el enlace a la vista general («Mostrar todo…») en el encabezado en lugar de un botón debajo de la sección."
+
+#: functions/theme/style_options.php
+msgid "Centered (line below the title, button below the section)"
+msgstr "Centrado (línea debajo del título, botón debajo de la sección)"
+
+#: functions/theme/style_options.php
+msgid "Left with link (aligned with the content, link to the overview on the right)"
+msgstr "Izquierda con enlace (alineado con el contenido, enlace a la vista general a la derecha)"
+
+#: functions/theme/style_options.php
+msgid "Large with label (number and label above a large title)"
+msgstr "Grande con etiqueta (número y etiqueta sobre un título grande)"
+
+#. translators: %s: default label of a section, e.g. "Blog"
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Label for “%s”"
+msgstr "Etiqueta para «%s»"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Shown with the running number above the large title. Leave a field empty to use the name shown in gray."
+msgstr "Se muestra con el número correlativo sobre el título grande. Deja un campo vacío para usar el nombre que aparece en gris."
+
+#: functions/theme/style_options.php
+msgid "Blog"
+msgstr "Blog"
+
+#: functions/theme/style_options.php
+msgid "Services"
+msgstr "Servicios"
+
+#: functions/theme/style_options.php
+msgid "Partners"
+msgstr "Socios"
+
+#: functions/theme/style_options.php
+msgid "Profile"
+msgstr "Perfil"
+
+#: template-single/single-portfolio.php
+msgid "Projects"
+msgstr "Proyectos"
+
+#: template/about-us.php
+msgid "Team"
+msgstr "Equipo"
+
+#: template-single/single-portfolio.php
+msgid "Clients"
+msgstr "Clientes"

@@ -76,7 +76,7 @@ if ($tab === "" || !in_array($tab, $slugs, true)) {
 } ?>
 
 <main id="main" class="page-shell site-wrap portfolio portfoliocat">
-    <?php djs_section_heading($pt->get("two_thre_four_col_port_tem_title"), $pt->get("two_thre_four_col_port_tem_desc")); ?>
+    <?php djs_section_heading($pt->get("two_thre_four_col_port_tem_title"), $pt->get("two_thre_four_col_port_tem_desc"), "h2", ["kicker" => "portfolio"]); ?>
 
     <?php if (count($terms) > 1) { ?>
         <nav class="portfolio-tabs" aria-label="<?php esc_attr_e("Categories", "djs-wallstreet-pro"); ?>">

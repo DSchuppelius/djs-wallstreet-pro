@@ -4984,3 +4984,48 @@ msgstr "Satin (weicher Verlauf, Schein beim Darüberfahren)"
 #: functions/theme/style_options.php
 msgid "Glass (translucent with an edge in the theme color)"
 msgstr "Glas (durchscheinend mit Kante in der Themefarbe)"
+
+#: functions/theme/style_options.php
+msgid "Section headings"
+msgstr "Abschnittsköpfe"
+
+#: functions/theme/style_options.php
+msgid "Heading above the sections of the home page and of other pages. Left and large show the link to the overview (\"Show all ...\") in the heading instead of a button below the section."
+msgstr "Überschrift über den Abschnitten der Startseite und anderer Seiten. Links und Groß zeigen den Link zur Gesamtansicht („Alle … anzeigen“) im Kopf statt als Knopf unter dem Abschnitt."
+
+#: functions/theme/style_options.php
+msgid "Centered (line below the title, button below the section)"
+msgstr "Mittig (Linie unter dem Titel, Knopf unter dem Abschnitt)"
+
+#: functions/theme/style_options.php
+msgid "Left with link (aligned with the content, link to the overview on the right)"
+msgstr "Links mit Link (bündig mit dem Inhalt, Link zur Gesamtansicht rechts)"
+
+#: functions/theme/style_options.php
+msgid "Large with label (number and label above a large title)"
+msgstr "Groß mit Kennung (Nummer und Rubrik über einem großen Titel)"
+
+#. translators: %s: default label of a section, e.g. "Blog"
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Label for “%s”"
+msgstr "Rubrik für „%s“"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Shown with the running number above the large title. Leave a field empty to use the name shown in gray."
+msgstr "Steht mit der laufenden Nummer über dem großen Titel. Leere Felder zeigen den grau vorgeschlagenen Namen."
+
+#: functions/theme/style_options.php
+msgid "Blog"
+msgstr "Blog"
+
+#: functions/theme/style_options.php
+msgid "Services"
+msgstr "Leistungen"
+
+#: functions/theme/style_options.php
+msgid "Partners"
+msgstr "Partner"
+
+#: functions/theme/style_options.php
+msgid "Profile"
+msgstr "Profil"

@@ -323,7 +323,7 @@ if ($style === "hub") {
                          Ohne sie stehen die Monate eine Ebene hoeher, direkt unter dem Seitentitel. */
                 $sub_level = 2;
                 if (!djs_is_tool_overview()) {
-                    djs_section_heading(esc_html_x("New", "newest tools", "djs-wallstreet-pro"), "");
+                    djs_section_heading(esc_html_x("New", "newest tools", "djs-wallstreet-pro"), "", "h2", ["kicker" => "tools"]);
                     $sub_level = 3;
                 } ?>
                 <div class="tool-hub__groups" data-hub-cards>
@@ -367,7 +367,7 @@ if ($style === "hub") {
                          Gibt es nur diesen einen Bereich, steht er wie im Archiv ohne Ueberschrift da. */
                 $sub_level = 2; // ohne Abschnittsueberschrift stehen die Unterbereiche direkt unter dem Seitentitel
                 if (!$single && !djs_is_tool_overview() && !$only) {
-                    djs_section_heading(esc_html($area["name"]), esc_html((string) ($area["desc"] ?? "")));
+                    djs_section_heading(esc_html($area["name"]), esc_html((string) ($area["desc"] ?? "")), "h2", ["kicker" => "tools"]);
                     $sub_level = 3;
                 } elseif (($area["desc"] ?? "") !== "") { ?>
                     <p class="tool-area__desc tool-hub__desc"><?php echo esc_html($area["desc"]); ?></p>

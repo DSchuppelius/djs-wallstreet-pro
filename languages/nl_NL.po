@@ -2801,3 +2801,56 @@ msgstr "Satijn (zacht verloop, gloed bij aanwijzen)"
 #: functions/theme/style_options.php
 msgid "Glass (translucent with an edge in the theme color)"
 msgstr "Glas (doorschijnend met een rand in de themakleur)"
+
+#: functions/theme/style_options.php
+msgid "Section headings"
+msgstr "Sectiekoppen"
+
+#: functions/theme/style_options.php
+msgid "Heading above the sections of the home page and of other pages. Left and large show the link to the overview (\"Show all ...\") in the heading instead of a button below the section."
+msgstr "Kop boven de secties van de startpagina en van andere pagina’s. Links en Groot tonen de link naar het overzicht („Alles tonen …”) in de kop in plaats van een knop onder de sectie."
+
+#: functions/theme/style_options.php
+msgid "Centered (line below the title, button below the section)"
+msgstr "Gecentreerd (lijn onder de titel, knop onder de sectie)"
+
+#: functions/theme/style_options.php
+msgid "Left with link (aligned with the content, link to the overview on the right)"
+msgstr "Links met link (uitgelijnd met de inhoud, link naar het overzicht rechts)"
+
+#: functions/theme/style_options.php
+msgid "Large with label (number and label above a large title)"
+msgstr "Groot met label (nummer en label boven een grote titel)"
+
+#. translators: %s: default label of a section, e.g. "Blog"
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Label for “%s”"
+msgstr "Label voor „%s”"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Shown with the running number above the large title. Leave a field empty to use the name shown in gray."
+msgstr "Staat met het doorlopende nummer boven de grote titel. Laat een veld leeg voor de naam die grijs wordt getoond."
+
+#: functions/theme/style_options.php
+msgid "Blog"
+msgstr "Blog"
+
+#: functions/theme/style_options.php
+msgid "Services"
+msgstr "Diensten"
+
+#: functions/theme/style_options.php
+msgid "Partners"
+msgstr "Partners"
+
+#: functions/theme/style_options.php
+msgid "Profile"
+msgstr "Profiel"
+
+#: template-single/single-portfolio.php
+msgid "Projects"
+msgstr "Projecten"
+
+#: template/about-us.php
+msgid "Team"
+msgstr "Team"

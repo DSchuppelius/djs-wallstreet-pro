@@ -2804,3 +2804,56 @@ msgstr "Satiné (dégradé doux, halo au survol)"
 #: functions/theme/style_options.php
 msgid "Glass (translucent with an edge in the theme color)"
 msgstr "Verre (translucide avec un liseré dans la couleur du thème)"
+
+#: functions/theme/style_options.php
+msgid "Section headings"
+msgstr "En-têtes de section"
+
+#: functions/theme/style_options.php
+msgid "Heading above the sections of the home page and of other pages. Left and large show the link to the overview (\"Show all ...\") in the heading instead of a button below the section."
+msgstr "En-tête au-dessus des sections de la page d’accueil et des autres pages. À gauche et Grand affichent le lien vers la vue d’ensemble (« Tout afficher … ») dans l’en-tête au lieu d’un bouton sous la section."
+
+#: functions/theme/style_options.php
+msgid "Centered (line below the title, button below the section)"
+msgstr "Centré (ligne sous le titre, bouton sous la section)"
+
+#: functions/theme/style_options.php
+msgid "Left with link (aligned with the content, link to the overview on the right)"
+msgstr "À gauche avec lien (aligné sur le contenu, lien vers la vue d’ensemble à droite)"
+
+#: functions/theme/style_options.php
+msgid "Large with label (number and label above a large title)"
+msgstr "Grand avec étiquette (numéro et étiquette au-dessus d’un grand titre)"
+
+#. translators: %s: default label of a section, e.g. "Blog"
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Label for “%s”"
+msgstr "Étiquette pour « %s »"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Shown with the running number above the large title. Leave a field empty to use the name shown in gray."
+msgstr "Affichée avec le numéro courant au-dessus du grand titre. Laissez un champ vide pour utiliser le nom affiché en gris."
+
+#: functions/theme/style_options.php
+msgid "Blog"
+msgstr "Blog"
+
+#: functions/theme/style_options.php
+msgid "Services"
+msgstr "Services"
+
+#: functions/theme/style_options.php
+msgid "Partners"
+msgstr "Partenaires"
+
+#: functions/theme/style_options.php
+msgid "Profile"
+msgstr "Profil"
+
+#: template-single/single-portfolio.php
+msgid "Projects"
+msgstr "Projets"
+
+#: template/about-us.php
+msgid "Team"
+msgstr "Équipe"

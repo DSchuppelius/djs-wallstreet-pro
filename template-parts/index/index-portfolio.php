@@ -31,7 +31,11 @@ $query   = new WP_Query([
 ]); ?>
 
 <section class="section portfolio-section site-wrap">
-    <?php djs_section_heading($pt->get("portfolio_title"), $pt->get("portfolio_description")); ?>
+    <?php // Link zur Gesamtansicht: im Kopf oder als Knopf darunter (Stil-Einstellung "Abschnittskopf")
+    $more = $pt->get("view_all_projects_btn_enabled")
+        ? ["link" => $pt->get("portfolio_more_link"), "text" => $pt->get("portfolio_more_text"), "target" => $pt->get("portfolio_more_link_target"), "class" => "project"]
+        : [];
+    $more_in_head = djs_section_heading($pt->get("portfolio_title"), $pt->get("portfolio_description"), "h2", ["kicker" => "portfolio", "more" => $more]); ?>
 
     <div class="card-grid card-grid--<?php echo min(4, $columns); ?> portfolio-grid">
         <?php if ($query->have_posts()) {
@@ -57,7 +61,5 @@ $query   = new WP_Query([
         } ?>
     </div>
 
-    <?php if ($pt->get("view_all_projects_btn_enabled")) {
-        the_show_all($pt->get("portfolio_more_link"), $pt->get("portfolio_more_text"), $pt->get("portfolio_more_link_target"), "project");
-    } ?>
+    <?php djs_section_more($more, $more_in_head); ?>
 </section>

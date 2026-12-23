@@ -1,5 +1,16 @@
 ### Versionhistory
 
+#### Version 3.87.0:
+
+1. Neue Stil-Einstellung "Abschnittskoepfe" (Customizer > Theme-Stil). Die Vorgabe "Mittig" ist der bisherige Kopf, ohne Wahl aendert sich nichts
+2. "Links mit Link": Titel, Trenner und Text stehen buendig mit dem Inhalt darunter, rechts unten der Link zur Gesamtansicht ("Alle Beitraege anzeigen" ...) statt des Knopfs unter dem Abschnitt, darunter eine feine Linie. Der Trenner des Akzentstils beginnt links (klassisch Balken und Raute am Anfang, die Zeichen mit ihrem linksbuendigen Bild). Auf schmalen Bildschirmen steht der Link unter dem Text
+3. "Gross mit Kennung": ueber einem grossen Titel die laufende Nummer und eine Rubrik ("02 - Toolbox"), statt des Trenners eine Verlaufslinie aus der Themefarbe, der Link wie bei "Links"
+4. Die Rubriken (Blog, Toolbox, Projekte, Leistungen, Team, Referenzen, Kunden, Partner, Kontakt, Profil) lassen sich je Abschnitt im Customizer aendern - etwa "Interessen" statt "Leistungen"; die Felder erscheinen, sobald "Gross mit Kennung" gewaehlt ist, leer gilt der uebersetzte Name. Das Multilingual-Plugin uebersetzt ausgefuellte Felder wie die anderen Texte des Customizers
+5. Der Link im Kopf hat Masse und Uebergang der Felder zur Wahl (2.75rem hoch, Rahmen in Themefarbe beim Darueberfahren, der Pfeil rueckt nach rechts) und folgt "Bewegung reduzieren". Im Druck faellt er weg wie der Knopf
+6. Startseite: Blog, Toolbox und Projekte geben den Link der Ueberschrift mit; der Knopf darunter erscheint nur noch, wenn der Kopf ihn nicht zeigt (djs_section_more()). Ohne Ueberschrift bleibt der Knopf
+7. Uebersetzt in alle Sprachen des Themes, dazu "Projekte", "Team" und "Kunden" in den Sprachen, die sie bisher englisch zeigten; DESIGN.md beschreibt die Koepfe
+8. Tests: tests/section-heading.test.php (Ausgabe je Kopf, Link im Kopf oder darunter, Nummer und Rubriken, Vorgaben im Setup, Rubriken der Vorlagen), tests/style-options.test.mjs (neue Einstellung)
+
 #### Version 3.86.0:
 
 1. Vier neue Stil-Einstellungen (Customizer > Theme-Stil). Die Vorgabe ist jeweils der bisherige Look, ohne Wahl aendert sich nichts

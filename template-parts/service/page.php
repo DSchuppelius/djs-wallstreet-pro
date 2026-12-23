@@ -31,7 +31,7 @@ $rest  = array_slice($all, 3); ?>
     } ?>
 
     <section class="section service-section">
-        <?php djs_section_heading($pt->get("service_title"), $pt->get("service_description")); ?>
+        <?php djs_section_heading($pt->get("service_title"), $pt->get("service_description"), "h2", ["kicker" => "services"]); ?>
         <?php get_template_part("template-parts/service/grid", null, ["items" => $first, "variant" => $variant, "hover" => true]); ?>
     </section>
 </div>
@@ -40,7 +40,7 @@ $rest  = array_slice($all, 3); ?>
 
 if ($pt->get("other_service_section_enabled") && $rest) { ?>
     <section class="section service-section service-section--more site-wrap">
-        <?php djs_section_heading($pt->get("other_service_title"), $pt->get("other_service_description")); ?>
+        <?php djs_section_heading($pt->get("other_service_title"), $pt->get("other_service_description"), "h2", ["kicker" => "services"]); ?>
         <?php get_template_part("template-parts/service/grid", null, ["items" => $rest, "variant" => $variant, "hover" => true]); ?>
     </section>
 <?php } ?>

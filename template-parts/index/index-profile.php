@@ -50,7 +50,7 @@ $page_id = $page_id ? (int) apply_filters("wpml_object_id", $page_id, "page", tr
 $more    = $page_id && get_post_status($page_id) === "publish" ? (string) get_permalink($page_id) : ""; ?>
 
 <section class="section profile-section site-wrap" id="profil">
-    <?php djs_section_heading(esc_html($heading), ""); ?>
+    <?php djs_section_heading(esc_html($heading), "", "h2", ["kicker" => "profile"]); ?>
     <article class="entry entry--page surface-card profile<?php echo $image !== "" ? " profile--with-image" : ""; ?>">
         <div class="entry__body profile__body">
             <?php if ($image !== "") { ?>
