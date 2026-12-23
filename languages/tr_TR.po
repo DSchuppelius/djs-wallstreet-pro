@@ -2733,3 +2733,56 @@ msgstr "Saten (yumuşak geçiş, üzerine gelince parıltı)"
 #: functions/theme/style_options.php
 msgid "Glass (translucent with an edge in the theme color)"
 msgstr "Cam (yarı saydam, tema renginde kenarlı)"
+
+#: functions/theme/style_options.php
+msgid "Section headings"
+msgstr "Bölüm başlıkları"
+
+#: functions/theme/style_options.php
+msgid "Heading above the sections of the home page and of other pages. Left and large show the link to the overview (\"Show all ...\") in the heading instead of a button below the section."
+msgstr "Ana sayfadaki ve diğer sayfalardaki bölümlerin üstündeki başlık. Sol ve Büyük, genel bakış bağlantısını (“Tümünü göster …”) bölümün altındaki düğme yerine başlıkta gösterir."
+
+#: functions/theme/style_options.php
+msgid "Centered (line below the title, button below the section)"
+msgstr "Ortalanmış (başlığın altında çizgi, bölümün altında düğme)"
+
+#: functions/theme/style_options.php
+msgid "Left with link (aligned with the content, link to the overview on the right)"
+msgstr "Bağlantılı sol (içerikle hizalı, genel bakış bağlantısı sağda)"
+
+#: functions/theme/style_options.php
+msgid "Large with label (number and label above a large title)"
+msgstr "Etiketli büyük (büyük bir başlığın üstünde numara ve etiket)"
+
+#. translators: %s: default label of a section, e.g. "Blog"
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Label for “%s”"
+msgstr "“%s” için etiket"
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Shown with the running number above the large title. Leave a field empty to use the name shown in gray."
+msgstr "Büyük başlığın üstünde sıra numarasıyla gösterilir. Gri gösterilen adı kullanmak için alanı boş bırakın."
+
+#: functions/theme/style_options.php
+msgid "Blog"
+msgstr "Blog"
+
+#: functions/theme/style_options.php
+msgid "Services"
+msgstr "Hizmetler"
+
+#: functions/theme/style_options.php
+msgid "Partners"
+msgstr "İş ortakları"
+
+#: functions/theme/style_options.php
+msgid "Profile"
+msgstr "Profil"
+
+#: template-single/single-portfolio.php
+msgid "Projects"
+msgstr "Projeler"
+
+#: template/about-us.php
+msgid "Team"
+msgstr "Ekip"

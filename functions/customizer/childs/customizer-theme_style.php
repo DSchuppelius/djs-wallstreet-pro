@@ -114,6 +114,24 @@ class theme_style_customizer extends DJS_Theme_Customizer {
                 "type" => "select",
                 "choices" => $texts["choices"],
             ], ["sanitize_callback" => static fn($value) => djs_style_option_sanitize($key, $value)]);
+
+            // Rubriken des Kopfs "Gross mit Kennung" direkt darunter - nur sichtbar, wenn er gewaehlt ist
+            if ($key === "section_head") {
+                $head  = $this->theme_options_name . "[section_head]";
+                $first = true;
+                foreach (djs_section_kicker_defaults() as $kicker => $name) {
+                    $this->option($wp_customize, "section_kicker_" . $kicker, [
+                        /* translators: %s: default label of a section, e.g. "Blog" */
+                        "label" => sprintf(__("Label for “%s”", "djs-wallstreet-pro"), $name),
+                        "description" => $first ? __("Shown with the running number above the large title. Leave a field empty to use the name shown in gray.", "djs-wallstreet-pro") : "",
+                        "section" => "theme_style",
+                        "type" => "text",
+                        "input_attrs" => ["placeholder" => $name],
+                        "active_callback" => static fn($control): bool => djs_style_option_sanitize("section_head", $control->manager->get_setting($head)?->value()) === "kicker",
+                    ]);
+                    $first = false;
+                }
+            }
         }
 
         $this->option($wp_customize, "font_size_controls_enabled", [

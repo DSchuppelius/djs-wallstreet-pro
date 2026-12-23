@@ -12,6 +12,9 @@
  *   titles-bold              Titel kraeftiger, enger gesetzt und etwas kleiner
  *   buttons-satin            Knoepfe mit weichem Verlauf von oben, Schein beim Darueberfahren
  *   buttons-glass            Knoepfe durchscheinend mit Kante in Themefarbe; das Icon-Feld deckt
+ *   head-start               Abschnittskopf links, buendig mit dem Inhalt, Link zur Gesamtansicht rechts
+ *                            (Markup: djs_section_heading() in posttypes.php)
+ *   head-kicker              wie head-start, dazu Nummer und Rubrik ueber einem grossen Titel
  *
  * Jeder Selektor beginnt mit einer dieser Klassen (tests/style-options.test.mjs). Staerken je
  * Farbschema (--glow-share, --spot-light, --btn-glass-*) stehen als Tokens in tokens.css.
@@ -270,6 +273,198 @@
     .buttons-glass .post-nav a::before {
         background-color: var(--btn-tone);
         background-image: none;
+    }
+
+    /* ================================================================ */
+    /*  Abschnittskopf "Links mit Link" und "Gross mit Kennung"          */
+    /* ================================================================ */
+    /* Buendig mit dem Inhalt darunter (Raster und Karten beginnen an der Innenkante des Abschnitts),
+       links Titel, Trenner und Text, rechts unten der Link zur Gesamtansicht, darunter eine Haarlinie */
+    :is(.head-start, .head-kicker) .section-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 2rem;
+        align-items: end;
+        max-width: none;
+        margin-inline: 0;
+        padding-bottom: 1.1rem;
+        border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+        text-align: start;
+    }
+
+    :is(.head-start, .head-kicker) .section-heading > * {
+        grid-column: 1;
+    }
+
+    :is(.head-start, .head-kicker) .section-heading__text {
+        max-width: 46rem;
+    }
+
+    /* Link zur Gesamtansicht: Masse, Rahmen und Uebergang der Felder zur Wahl (.catalog-chip) */
+    :is(.head-start, .head-kicker) .section-heading__more {
+        display: inline-flex;
+        grid-column: 2;
+        grid-row: 1 / span 4;
+        align-self: end;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 2.75rem;
+        padding: 0.5rem 0.6rem 0.5rem 0.9rem;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+        border-radius: 0.6rem;
+        background: var(--tool-tab-idle);
+        color: inherit;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: border-color 0.3s ease;
+    }
+
+    :is(.head-start, .head-kicker) .section-heading__more .material-icons {
+        color: var(--primary-text);
+        font-size: 1.25rem;
+        transition: translate 0.3s ease;
+    }
+
+    :is(.head-start, .head-kicker) .section-heading__more:hover {
+        border-color: var(--color-primary);
+        color: inherit;
+    }
+
+    :is(.head-start, .head-kicker) .section-heading__more:hover .material-icons {
+        translate: 0.2rem 0;
+    }
+
+    :is(.head-start, .head-kicker) .section-heading__more:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    /* Schmal: der Link unter den Text */
+    @media (width < 40rem) {
+        :is(.head-start, .head-kicker) .section-heading {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        :is(.head-start, .head-kicker) .section-heading__more {
+            grid-column: 1;
+            grid-row: auto;
+            justify-self: start;
+            margin-top: 1rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :is(.head-start, .head-kicker) .section-heading__more,
+        :is(.head-start, .head-kicker) .section-heading__more .material-icons {
+            transition: none;
+        }
+    }
+
+    /* ---- Trenner am Anfang statt in der Mitte ("Links mit Link") ---- */
+    /* Abstand zum Titel wie beim gewaehlten Akzentstil, zum Text etwas enger als mittig */
+    .head-start .section-heading__sep {
+        margin-inline: 0;
+        margin-bottom: 1rem;
+    }
+
+    /* Klassisch: Linie laeuft nach rechts aus, Balken und Raute am Anfang (Raute auf der Mitte des Balkens) */
+    .head-start > body:not(.accent-new) .section-heading__sep {
+        background: linear-gradient(90deg, var(--sep-line), var(--sep-line) 70%, transparent);
+    }
+
+    .head-start > body:not(.accent-new) .section-heading__sep::before {
+        left: 0;
+        translate: 0 -50%;
+    }
+
+    .head-start > body:not(.accent-new) .section-heading__sep > span {
+        left: 3.125rem;
+    }
+
+    /* Zeichen: das linksbuendige Bild in der Breite wie unter "Bereich" */
+    .head-start > body.accent-mark .section-heading__sep {
+        --mark-w: min(18rem, 100%);
+        width: var(--mark-w);
+        background: var(--mark-start);
+        -webkit-mask: var(--mark-start-mask);
+        mask: var(--mark-start-mask);
+        clip-path: var(--mark-start-clip);
+    }
+
+    /* Fassung: Zeichen aus Teilen beginnen links */
+    .head-start > body:is(.accent-binary, .accent-signature, .accent-constellation) .section-heading__sep {
+        justify-content: flex-start;
+    }
+
+    .head-start > body.accent-monogram .section-heading__sep > .card-monogram {
+        left: 0;
+        translate: -0.1em -50%;
+    }
+
+    /* ---- "Gross mit Kennung": Nummer und Rubrik, grosser Titel, Verlaufslinie statt Trenner ---- */
+    .head-kicker .section-heading {
+        position: relative;
+        border-bottom: 0;
+    }
+
+    .head-kicker .section-heading::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: 1px;
+        background: linear-gradient(90deg, var(--color-primary), color-mix(in oklab, var(--color-primary) 30%, transparent) 30%, color-mix(in oklab, var(--color-base-content) 10%, transparent) 60%);
+        pointer-events: none;
+    }
+
+    .head-kicker .section-heading__kicker {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0 0 0.6rem;
+        color: var(--primary-text);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        line-height: 1.4;
+        text-transform: uppercase;
+    }
+
+    .head-kicker .section-heading__num {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .head-kicker .section-heading__label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    /* Strich zwischen Nummer und Rubrik: Zierde, als Flaeche (nicht als gedaempfte Schrift) */
+    .head-kicker .section-heading__label::before {
+        content: "";
+        width: 1.5rem;
+        height: 1px;
+        background: color-mix(in oklab, currentColor 60%, transparent);
+    }
+
+    /* Drei Klassen: gewinnt auch gegen "Titel kraeftig" (dort .titles-bold :is(...)) */
+    .head-kicker .section-heading .section-heading__title {
+        font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem);
+        letter-spacing: -0.025em;
+        line-height: 1.05;
+    }
+
+    .head-kicker .section-heading__sep {
+        display: none;
+    }
+
+    /* Der Trenner steht noch im Markup (verborgen): sein Abstand zum Text entfaellt, darum hier */
+    .head-kicker .section-heading__text {
+        margin-top: 0.75rem;
     }
 }
 

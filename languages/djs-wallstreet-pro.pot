@@ -4162,3 +4162,48 @@ msgstr ""
 #: functions/theme/style_options.php
 msgid "Glass (translucent with an edge in the theme color)"
 msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Section headings"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Heading above the sections of the home page and of other pages. Left and large show the link to the overview (\"Show all ...\") in the heading instead of a button below the section."
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Centered (line below the title, button below the section)"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Left with link (aligned with the content, link to the overview on the right)"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Large with label (number and label above a large title)"
+msgstr ""
+
+#. translators: %s: default label of a section, e.g. "Blog"
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Label for “%s”"
+msgstr ""
+
+#: functions/customizer/childs/customizer-theme_style.php
+msgid "Shown with the running number above the large title. Leave a field empty to use the name shown in gray."
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Blog"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Services"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Partners"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Profile"
+msgstr ""

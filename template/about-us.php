@@ -43,7 +43,7 @@ if (defined("TEAM_POST_TYPE") && $current_setup_posttypes->get("about_team_secti
         $team_text  = trim((string) $current_setup_posttypes->get("about_team_description"));
         if ($team_title !== "" || $team_text !== "") { ?>
             <div class="about-team__head">
-                <?php djs_section_heading($team_title, $team_text); ?>
+                <?php djs_section_heading($team_title, $team_text, "h2", ["kicker" => "team"]); ?>
             </div>
         <?php } ?>
         <div class="about-team__grid">

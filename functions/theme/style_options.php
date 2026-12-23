@@ -7,7 +7,7 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Stil-Einstellungen (Customizer: Theme-Stil): Flaechenton, Licht, Titel, Knoepfe ... Jede ist eine
+ * Stil-Einstellungen (Customizer: Theme-Stil): Flaechenton, Licht, Titel, Knoepfe, Abschnittskopf ... Jede ist eine
  * Auswahl aus festen Werten; der erste Wert ist die Vorgabe und der bisherige Stil, er setzt keine
  * Klasse. Jeder andere setzt am <html> die Klasse <Praefix>-<Wert> (Website: djs_html_theme_attr()
  * in frame.php, Block-Editor: scripts/editor.php). Am <html>, nicht am <body>: Der Flaechenton
@@ -27,7 +27,40 @@ const DJS_STYLE_OPTIONS = [
     'light_effect' => ['prefix' => 'light', 'values' => ['off', 'glow', 'rim']],
     'title_weight' => ['prefix' => 'titles', 'values' => ['light', 'bold']],
     'button_style' => ['prefix' => 'buttons', 'values' => ['gloss', 'satin', 'glass']],
+    'section_head' => ['prefix' => 'head', 'values' => ['center', 'start', 'kicker']],
 ];
+
+/**
+ * Rubriken fuer den Abschnittskopf "Gross mit Kennung" (section_head = kicker): Schluessel, den die
+ * Vorlage an djs_section_heading() gibt => Name, wenn die Einstellung section_kicker_<Schluessel>
+ * leer ist. Eigene Felder, weil Seiten ihre Abschnitte anders nennen ("Meine Interessen" statt
+ * Leistungen); das Multilingual-Plugin uebersetzt ausgefuellte Felder wie jedes Textfeld des Customizers.
+ */
+function djs_section_kicker_defaults(): array {
+    return [
+        'blog' => __('Blog', 'djs-wallstreet-pro'),
+        'tools' => __('Toolbox', 'djs-wallstreet-pro'),
+        'portfolio' => __('Projects', 'djs-wallstreet-pro'),
+        'services' => __('Services', 'djs-wallstreet-pro'),
+        'team' => __('Team', 'djs-wallstreet-pro'),
+        'testimonials' => __('Testimonials', 'djs-wallstreet-pro'),
+        'clients' => __('Clients', 'djs-wallstreet-pro'),
+        'partners' => __('Partners', 'djs-wallstreet-pro'),
+        'contact' => __('Contact', 'djs-wallstreet-pro'),
+        'profile' => __('Profile', 'djs-wallstreet-pro'),
+    ];
+}
+
+/** Rubrik eines Abschnitts: das Feld im Customizer oder der Name aus der Liste; '' fuer unbekannte. */
+function djs_section_kicker(string $key): string {
+    $defaults = djs_section_kicker_defaults();
+    if (!isset($defaults[$key])) {
+        return '';
+    }
+    $label = trim((string) DJS_Wallstreet_Pro_Theme_Setup::instance()->get('section_kicker_' . $key));
+
+    return $label !== '' ? $label : $defaults[$key];
+}
 
 /** Gewaehlter Wert einer Stil-Einstellung; unbekannte Werte gelten als die Vorgabe. */
 function djs_style_option(string $option): string {
@@ -106,6 +139,15 @@ function djs_style_option_texts(): array {
                 'gloss' => __('Gloss (hard gloss edge in the middle)', 'djs-wallstreet-pro'),
                 'satin' => __('Satin (soft gradient, glow on hover)', 'djs-wallstreet-pro'),
                 'glass' => __('Glass (translucent with an edge in the theme color)', 'djs-wallstreet-pro'),
+            ],
+        ],
+        'section_head' => [
+            'label' => __('Section headings', 'djs-wallstreet-pro'),
+            'description' => __('Heading above the sections of the home page and of other pages. Left and large show the link to the overview ("Show all ...") in the heading instead of a button below the section.', 'djs-wallstreet-pro'),
+            'choices' => [
+                'center' => __('Centered (line below the title, button below the section)', 'djs-wallstreet-pro'),
+                'start' => __('Left with link (aligned with the content, link to the overview on the right)', 'djs-wallstreet-pro'),
+                'kicker' => __('Large with label (number and label above a large title)', 'djs-wallstreet-pro'),
             ],
         ],
     ];

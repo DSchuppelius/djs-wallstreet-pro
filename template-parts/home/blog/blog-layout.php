@@ -44,7 +44,11 @@ $query = new WP_Query($args);
 }; ?>
 
 <section class="section home-blog-section home-blog--<?php echo $design; ?> site-wrap<?php echo in_array($design, [2, 3, 4], true) ? " site-wrap--wide" : ""; ?>">
-    <?php djs_section_heading($current_setup->get("home_blog_heading"), $current_setup->get("home_blog_description")); ?>
+    <?php // Link zur Gesamtansicht: im Kopf oder als Knopf darunter (Stil-Einstellung "Abschnittskopf")
+    $more = $current_setup->get("view_all_posts_btn_enabled")
+        ? ["link" => $current_setup->get("all_posts_link"), "text" => $current_setup->get("view_all_posts_text"), "target" => $current_setup->get("view_all_link_target")]
+        : [];
+    $more_in_head = djs_section_heading($current_setup->get("home_blog_heading"), $current_setup->get("home_blog_description"), "h2", ["kicker" => "blog", "more" => $more]); ?>
 
     <?php if ($query->have_posts()) {
         DJS_Context::push("meta_context", "home"); ?>
@@ -65,7 +69,5 @@ $query = new WP_Query($args);
         <p class="post_message empty-note"><?php esc_html_e("No posts to show", "djs-wallstreet-pro"); ?></p>
     <?php } ?>
 
-    <?php if ($current_setup->get("view_all_posts_btn_enabled")) {
-        the_show_all($current_setup->get("all_posts_link"), $current_setup->get("view_all_posts_text"), $current_setup->get("view_all_link_target"));
-    } ?>
+    <?php djs_section_more($more, $more_in_head); ?>
 </section>

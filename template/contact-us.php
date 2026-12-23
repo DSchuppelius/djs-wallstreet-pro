@@ -159,7 +159,7 @@ get_template_parts(["template-parts/index/index", "banner"], true); ?>
     <?php } ?>
 
     <section class="contact-form-section surface-card" id="myformdata">
-        <?php djs_section_heading($current_setup->get("contact_form_title"), $current_setup->get("contact_form_description")); ?>
+        <?php djs_section_heading($current_setup->get("contact_form_title"), $current_setup->get("contact_form_description"), "h2", ["kicker" => "contact"]); ?>
 
         <?php if ($sent) { ?>
             <div class="alert alert-success" role="status" id="mailsentbox">

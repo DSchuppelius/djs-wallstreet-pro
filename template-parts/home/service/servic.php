@@ -20,7 +20,7 @@ if (!$pt) {
 $variant = max(1, min(6, (int) ($args["variant"] ?? $pt->get("service_variation")))); ?>
 
 <section class="section service-section site-wrap">
-    <?php djs_section_heading($pt->get("service_title"), $pt->get("service_description")); ?>
+    <?php djs_section_heading($pt->get("service_title"), $pt->get("service_description"), "h2", ["kicker" => "services"]); ?>
     <?php get_template_part("template-parts/service/grid", null, [
         "items"   => djs_service_items((int) $pt->get("service_list") ?: -1),
         "variant" => $variant,
