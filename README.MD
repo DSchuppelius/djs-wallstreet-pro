@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.83.0
+- **Version:** 3.84.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -95,7 +95,8 @@ Wallstreet supports Custom Menu, Widgets and the following extra features:
     - Portfolio
     - Client
     - Partner
-    - Services
+    - Services (Post-Types 1.36.0 or newer: an image background per card, the colour behind images with
+      transparent parts such as a logo; `--service-image-bg` on the card, used by all six styles)
     - Slider (Homepage)
     - Team
     - Testimonial
