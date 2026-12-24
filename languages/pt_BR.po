@@ -2936,3 +2936,201 @@ msgstr "Em todo lugar (todo o texto corrido justificado)"
 #: functions/theme/style_options.php
 msgid "Nowhere (all running text flush left)"
 msgstr "Em nenhum lugar (todo o texto corrido alinhado à esquerda)"
+
+#: functions/theme/style_options.php
+msgid "Sidebar icons"
+msgstr "Ícones da barra lateral"
+
+#: functions/theme/style_options.php
+msgid "Icon in the theme color in front of the widget titles of the sidebar. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none."
+msgstr "Ícone na cor do tema antes dos títulos dos widgets da barra lateral. Ele corresponde ao tipo de widget (pesquisa, categorias, arquivo, comentários ...); widgets só com texto recebem um ícone de texto. Nas configurações de um grupo de widgets ou de um widget clássico você pode escolher outro ou nenhum."
+
+#: functions/theme/style_options.php
+msgid "Without icons (as before)"
+msgstr "Sem ícones (como antes)"
+
+#: functions/theme/style_options.php
+msgid "With icons (matching the widget, can be chosen per widget)"
+msgstr "Com ícones (de acordo com o widget, podem ser escolhidos por widget)"
+
+#: functions/widget/widget-icons.php
+msgid "Automatic (matching the widget)"
+msgstr "Automático (de acordo com o widget)"
+
+#: functions/widget/widget-icons.php
+msgid "No icon"
+msgstr "Sem ícone"
+
+#: functions/widget/widget-icons.php
+msgid "Shown in front of the title in the sidebar."
+msgstr "Aparece antes do título na barra lateral."
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Search"
+msgstr "Pesquisa"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Posts"
+msgstr "Posts"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Popular"
+msgstr "Populares"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Recent"
+msgstr "Recentes"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Comments"
+msgstr "Comentários"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Categories"
+msgstr "Categorias"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Tags"
+msgstr "Tags"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Archive"
+msgstr "Arquivo"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Calendar"
+msgstr "Calendário"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Events"
+msgstr "Eventos"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Post formats"
+msgstr "Formatos de post"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Statistics"
+msgstr "Estatísticas"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Subscribe"
+msgstr "Assinar"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Feed"
+msgstr "Feed"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Support"
+msgstr "Apoio"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Favorites"
+msgstr "Favoritos"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "About"
+msgstr "Sobre mim"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Information"
+msgstr "Informações"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Announcement"
+msgstr "Aviso"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Links"
+msgstr "Links"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Social media"
+msgstr "Redes sociais"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Menu"
+msgstr "Menu"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Pages"
+msgstr "Páginas"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Login"
+msgstr "Login"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Image"
+msgstr "Imagem"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Gallery"
+msgstr "Galeria"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Video"
+msgstr "Vídeo"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Audio"
+msgstr "Áudio"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Text"
+msgstr "Texto"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Shop"
+msgstr "Loja"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Tools"
+msgstr "Ferramentas"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Tips"
+msgstr "Dicas"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Help"
+msgstr "Ajuda"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Contents"
+msgstr "Conteúdo"

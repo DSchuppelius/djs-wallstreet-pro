@@ -755,15 +755,26 @@
         border-radius: var(--radius-box);
     }
 
+    /* Titel der Widgets - auch der des Inhaltsverzeichnisses der Leseansicht (reading-toc.php), das am Anfang
+       der Seitenspalte steht. Im Rahmen liegen sie auf einem Band (glass.css). */
     .sidebar-widget .widget-title,
     .sidebar-widget .wp-block-search__label,
-    .sidebar-widget :is(h2, h3).wp-block-heading {
+    .sidebar-widget :is(h2, h3).wp-block-heading,
+    .reading-toc__title {
         margin: 0 0 1rem;
         padding-bottom: 0.75rem;
         border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
         font-size: var(--widget-font-size, 1.125rem);
         font-weight: var(--widget-font-weight, 600);
         font-style: var(--widget-font-style, normal);
+    }
+
+    /* Symbol vorn im Titel, in Themefarbe: Inhaltsverzeichnis der Leseansicht immer, Widgets mit der Stil-Einstellung
+       "Symbole in der Seitenspalte" (functions/widget/widget-icons.php). Titel mit Symbol stehen als Zeile:
+       style-options.css, die Beschriftung des Suchblocks plugins.css (ungelayerte Regel von WordPress). */
+    .widget-icon {
+        flex: none;
+        color: var(--primary-text);
     }
 
     .widget ul {

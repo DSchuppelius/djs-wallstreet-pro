@@ -7,14 +7,16 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Stil-Einstellungen (Customizer: Theme-Stil): Flaechenton, Licht, Titel, Knoepfe, Abschnittskopf, Kopfleiste, Leseansicht, Blocksatz ... Jede
+ * Stil-Einstellungen (Customizer: Theme-Stil): Flaechenton, Licht, Titel, Knoepfe, Abschnittskopf, Kopfleiste, Leseansicht, Blocksatz,
+ * Symbole der Seitenleiste ... Jede
  * ist eine Auswahl aus festen Werten; der erste Wert ist die Vorgabe und der bisherige Stil, er setzt keine
  * Klasse. Jeder andere setzt am <html> die Klasse <Praefix>-<Wert> (Website: djs_html_theme_attr()
  * in frame.php, Block-Editor: scripts/editor.php). Am <html>, nicht am <body>: Der Flaechenton
  * tauscht Farb-Tokens, und Tokens, die tokens.css am :root aus anderen ableitet (--tool-card-face
  * aus --glass-panel), folgen nur, wenn der Tausch am selben Element geschieht.
  * Aussehen: Flaechenton in src/css/tokens.css, alles andere in src/css/style-options.css. Die
- * Leseansicht gibt dazu Markup aus (functions/theme/reading.php).
+ * Leseansicht gibt dazu Markup aus (functions/theme/reading.php), die Symbole der Seitenleiste ebenso
+ * (functions/widget/widget-icons.php).
  */
 defined("ABSPATH") || exit;
 
@@ -32,6 +34,7 @@ const DJS_STYLE_OPTIONS = [
     'header_scrolled' => ['prefix' => 'header', 'values' => ['bar', 'island']],
     'reading_view' => ['prefix' => 'reading', 'values' => ['widgets', 'contents']],
     'text_justify' => ['prefix' => 'justified', 'values' => ['auto', 'all', 'none']],
+    'sidebar_icons' => ['prefix' => 'sidebar', 'values' => ['plain', 'icons']],
 ];
 
 /**
@@ -177,6 +180,14 @@ function djs_style_option_texts(): array {
                 'auto' => __('As set (paragraphs as in the editor, cards as in the theme)', 'djs-wallstreet-pro'),
                 'all' => __('Everywhere (all running text justified)', 'djs-wallstreet-pro'),
                 'none' => __('Nowhere (all running text flush left)', 'djs-wallstreet-pro'),
+            ],
+        ],
+        'sidebar_icons' => [
+            'label' => __('Sidebar icons', 'djs-wallstreet-pro'),
+            'description' => __('Icon in the theme color in front of the widget titles of the sidebar. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none.', 'djs-wallstreet-pro'),
+            'choices' => [
+                'plain' => __('Without icons (as before)', 'djs-wallstreet-pro'),
+                'icons' => __('With icons (matching the widget, can be chosen per widget)', 'djs-wallstreet-pro'),
             ],
         ],
     ];

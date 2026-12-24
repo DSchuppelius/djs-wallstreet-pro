@@ -2868,3 +2868,201 @@ msgstr "Her yerde (tüm akan metin iki yana yaslı)"
 #: functions/theme/style_options.php
 msgid "Nowhere (all running text flush left)"
 msgstr "Hiçbir yerde (tüm akan metin sola yaslı)"
+
+#: functions/theme/style_options.php
+msgid "Sidebar icons"
+msgstr "Kenar çubuğu simgeleri"
+
+#: functions/theme/style_options.php
+msgid "Icon in the theme color in front of the widget titles of the sidebar. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none."
+msgstr "Kenar çubuğundaki bileşen başlıklarının önünde tema renginde simge. Bileşenin türüne uyar (arama, kategoriler, arşiv, yorumlar ...), yalnızca metin içeren bileşenler bir metin simgesi alır. Bir bileşen grubunun veya klasik bir bileşenin ayarlarında başka bir simge seçebilir ya da simgeyi kapatabilirsiniz."
+
+#: functions/theme/style_options.php
+msgid "Without icons (as before)"
+msgstr "Simgesiz (önceki gibi)"
+
+#: functions/theme/style_options.php
+msgid "With icons (matching the widget, can be chosen per widget)"
+msgstr "Simgeli (bileşene uygun, her bileşen için seçilebilir)"
+
+#: functions/widget/widget-icons.php
+msgid "Automatic (matching the widget)"
+msgstr "Otomatik (bileşene uygun)"
+
+#: functions/widget/widget-icons.php
+msgid "No icon"
+msgstr "Simge yok"
+
+#: functions/widget/widget-icons.php
+msgid "Shown in front of the title in the sidebar."
+msgstr "Kenar çubuğunda başlığın önünde gösterilir."
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Search"
+msgstr "Arama"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Posts"
+msgstr "Yazılar"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Popular"
+msgstr "Popüler"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Recent"
+msgstr "Yeni"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Comments"
+msgstr "Yorumlar"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Categories"
+msgstr "Kategoriler"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Tags"
+msgstr "Etiketler"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Archive"
+msgstr "Arşiv"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Calendar"
+msgstr "Takvim"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Events"
+msgstr "Etkinlikler"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Post formats"
+msgstr "Yazı biçimleri"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Statistics"
+msgstr "İstatistikler"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Subscribe"
+msgstr "Abone ol"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Feed"
+msgstr "Akış"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Support"
+msgstr "Destek"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Favorites"
+msgstr "Favoriler"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "About"
+msgstr "Hakkımda"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Information"
+msgstr "Bilgi"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Announcement"
+msgstr "Duyuru"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Links"
+msgstr "Bağlantılar"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Social media"
+msgstr "Sosyal medya"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Menu"
+msgstr "Menü"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Pages"
+msgstr "Sayfalar"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Login"
+msgstr "Giriş"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Image"
+msgstr "Görsel"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Gallery"
+msgstr "Galeri"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Video"
+msgstr "Video"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Audio"
+msgstr "Ses"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Text"
+msgstr "Metin"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Shop"
+msgstr "Mağaza"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Tools"
+msgstr "Araçlar"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Tips"
+msgstr "İpuçları"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Help"
+msgstr "Yardım"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Contents"
+msgstr "İçindekiler"
