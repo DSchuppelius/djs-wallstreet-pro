@@ -481,6 +481,22 @@
         break-after: avoid;
     }
 
+    /* Diagramme (Chart.js, Plugin djs-wallstreet-pro-angularjs): Das Skript zeichnet sie bei
+       "beforeprint" neu - noch im Bildschirm-Layout, danach laeuft bis zum Druckbild kein Skript mehr.
+       Die Zeichenflaeche behaelt also die Masse des Bildschirms (Kasten 22rem bei 16px), der Kasten im
+       Druck ist mit der kleineren Grundschrift niedriger: Die Legende lief unten aus dem Rahmen. Der
+       Kasten waechst deshalb mit der Flaeche, und die Flaeche wird nie breiter als ihr Platz - kleiner
+       im eigenen Seitenverhaeltnis statt verzerrt. */
+    .djs-chart__plot {
+        height: auto !important;
+        max-width: 100% !important;
+    }
+
+    :is(.djs-chart__plot > canvas, canvas[data-djs-chart]) {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
     /* Karten, die nur zu anderen Rechnern fuehren (Knoepfe "Weiter mit ...") */
     .djs-sb__card:has(.btn, button):not(:has(.djs-sb__row, table, svg, canvas, pre, input, select, textarea, output)) {
         display: none !important;
@@ -806,6 +822,18 @@
 
     .entry-content thead {
         display: table-header-group;
+    }
+
+    /* Der Kopf bleibt bei seinen ersten Zeilen: nie allein am Seitenende, waehrend der Koerper
+       auf der naechsten Seite beginnt (auch bei sortierbaren Tabellen, deren Kopf unten ein
+       normaler Zeilenblock wird) */
+    .entry-content thead > tr {
+        break-inside: avoid;
+        break-after: avoid;
+    }
+
+    .entry-content thead + tbody {
+        break-before: avoid;
     }
 
     .entry-content tr,
