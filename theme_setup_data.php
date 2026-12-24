@@ -87,6 +87,7 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             "title_weight" => "light",
             "button_style" => "gloss",
             "section_head" => "center",
+            "header_scrolled" => "bar",
             // Rubriken des Kopfs "Gross mit Kennung": leer = Name aus djs_section_kicker_defaults()
             "section_kicker_blog" => "",
             "section_kicker_tools" => "",

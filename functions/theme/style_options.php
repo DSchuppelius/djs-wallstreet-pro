@@ -7,7 +7,7 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Stil-Einstellungen (Customizer: Theme-Stil): Flaechenton, Licht, Titel, Knoepfe, Abschnittskopf ... Jede ist eine
+ * Stil-Einstellungen (Customizer: Theme-Stil): Flaechenton, Licht, Titel, Knoepfe, Abschnittskopf, Kopfleiste ... Jede ist eine
  * Auswahl aus festen Werten; der erste Wert ist die Vorgabe und der bisherige Stil, er setzt keine
  * Klasse. Jeder andere setzt am <html> die Klasse <Praefix>-<Wert> (Website: djs_html_theme_attr()
  * in frame.php, Block-Editor: scripts/editor.php). Am <html>, nicht am <body>: Der Flaechenton
@@ -28,6 +28,7 @@ const DJS_STYLE_OPTIONS = [
     'title_weight' => ['prefix' => 'titles', 'values' => ['light', 'bold']],
     'button_style' => ['prefix' => 'buttons', 'values' => ['gloss', 'satin', 'glass']],
     'section_head' => ['prefix' => 'head', 'values' => ['center', 'start', 'kicker']],
+    'header_scrolled' => ['prefix' => 'header', 'values' => ['bar', 'island']],
 ];
 
 /**
@@ -148,6 +149,14 @@ function djs_style_option_texts(): array {
                 'center' => __('Centered (line below the title, button below the section)', 'djs-wallstreet-pro'),
                 'start' => __('Left with link (aligned with the content, link to the overview on the right)', 'djs-wallstreet-pro'),
                 'kicker' => __('Large with label (number and label above a large title)', 'djs-wallstreet-pro'),
+            ],
+        ],
+        'header_scrolled' => [
+            'label' => __('Header when scrolling', 'djs-wallstreet-pro'),
+            'description' => __('How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header.', 'djs-wallstreet-pro'),
+            'choices' => [
+                'bar' => __('Bar (full width, line in the theme color)', 'djs-wallstreet-pro'),
+                'island' => __('Island (floating with rounded ends and a glow in the theme color)', 'djs-wallstreet-pro'),
             ],
         ],
     ];

@@ -405,8 +405,10 @@
             min-height: 6.25rem;
         }
 
-        /* Stil 5: Logofeld in Themefarbe mit schraeger Kante, daneben ein dunkler Streifen */
-        .site-header--slant .site-header__brand {
+        /* Stil 5: Logofeld in Themefarbe mit schraeger Kante, daneben ein dunkler Streifen - so hoch
+           wie die Leiste (.site-header--slant doppelt: muss das senkrechte Zentrieren der Reiter-Leiste
+           oben ueberstimmen, sonst ist das Feld nur so hoch wie das Logo) */
+        .site-header--slant.site-header--slant .site-header__brand {
             position: relative;
             z-index: 0;
             align-self: stretch;

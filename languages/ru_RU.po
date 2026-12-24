@@ -2793,3 +2793,19 @@ msgstr "Проекты"
 #: template/about-us.php
 msgid "Team"
 msgstr "Команда"
+
+#: functions/theme/style_options.php
+msgid "Header when scrolling"
+msgstr "Шапка при прокрутке"
+
+#: functions/theme/style_options.php
+msgid "How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header."
+msgstr "Как выглядит закреплённая шапка, когда страница прокручивается. Остров парит с небольшим отступом от краёв и имеет скруглённые концы; кнопки cookie и специальных возможностей становятся круглыми и располагаются на его концах. Только с закреплённой шапкой."
+
+#: functions/theme/style_options.php
+msgid "Bar (full width, line in the theme color)"
+msgstr "Полоса (во всю ширину, линия в цвете темы)"
+
+#: functions/theme/style_options.php
+msgid "Island (floating with rounded ends and a glow in the theme color)"
+msgstr "Остров (парящий, со скруглёнными концами и свечением в цвете темы)"

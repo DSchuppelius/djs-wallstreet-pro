@@ -2857,3 +2857,19 @@ msgstr "Progetti"
 #: template/about-us.php
 msgid "Team"
 msgstr "Team"
+
+#: functions/theme/style_options.php
+msgid "Header when scrolling"
+msgstr "Intestazione durante lo scorrimento"
+
+#: functions/theme/style_options.php
+msgid "How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header."
+msgstr "Come appare l’intestazione fissa quando la pagina scorre. L’isola fluttua con un po’ di spazio dai bordi e ha estremità arrotondate; i pulsanti dei cookie e dell’accessibilità diventano rotondi e si trovano alle sue estremità. Solo con l’intestazione fissa."
+
+#: functions/theme/style_options.php
+msgid "Bar (full width, line in the theme color)"
+msgstr "Barra (larghezza piena, linea nel colore del tema)"
+
+#: functions/theme/style_options.php
+msgid "Island (floating with rounded ends and a glow in the theme color)"
+msgstr "Isola (fluttuante con estremità arrotondate e un bagliore nel colore del tema)"

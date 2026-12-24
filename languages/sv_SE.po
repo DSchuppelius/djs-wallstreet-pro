@@ -2846,3 +2846,19 @@ msgstr "Projekt"
 #: template/about-us.php
 msgid "Team"
 msgstr "Team"
+
+#: functions/theme/style_options.php
+msgid "Header when scrolling"
+msgstr "Sidhuvud vid rullning"
+
+#: functions/theme/style_options.php
+msgid "How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header."
+msgstr "Hur det fasta sidhuvudet ser ut när sidan rullar. Ön svävar med lite avstånd till kanterna och har rundade ändar; cookie- och tillgänglighetsknappen blir runda och sitter i dess ändar. Endast med fast sidhuvud."
+
+#: functions/theme/style_options.php
+msgid "Bar (full width, line in the theme color)"
+msgstr "List (full bredd, linje i temafärgen)"
+
+#: functions/theme/style_options.php
+msgid "Island (floating with rounded ends and a glow in the theme color)"
+msgstr "Ö (svävande med rundade ändar och ett sken i temafärgen)"

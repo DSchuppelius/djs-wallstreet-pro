@@ -4207,3 +4207,19 @@ msgstr ""
 #: functions/theme/style_options.php
 msgid "Profile"
 msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Header when scrolling"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header."
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Bar (full width, line in the theme color)"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Island (floating with rounded ends and a glow in the theme color)"
+msgstr ""

@@ -246,14 +246,14 @@
     /*  Menue-Knopf (schmal, glass.css)                                 */
     /* ---------------------------------------------------------------- */
     @media (width < 70rem) {
-        .buttons-satin .site-header__toggle.btn {
+        html.buttons-satin .site-header__toggle.btn {
             border-color: color-mix(in oklab, var(--btn-tone) 70%, #000);
             background-image: var(--btn-satin);
             box-shadow: var(--btn-satin-shade);
             text-shadow: 0 1px 0 rgb(0 0 0 / 0.3);
         }
 
-        .buttons-glass .site-header__toggle.btn {
+        html.buttons-glass .site-header__toggle.btn {
             border-color: var(--btn-glass-edge);
             background-color: var(--btn-glass-fill);
             background-image: none;
@@ -466,6 +466,141 @@
     .head-kicker .section-heading__text {
         margin-top: 0.75rem;
     }
+
+    /* ================================================================ */
+    /*  Kopfleiste beim Scrollen "Insel"                                 */
+    /* ================================================================ */
+    /* Der Header bleibt so breit wie bisher - Menue, Logo und das Einklappen des Menues (header-fit.js
+       misst bei jeder neuen Breite) sehen dieselbe Zeile wie oben. Die Insel ist eine eigene Flaeche
+       dahinter (::before), der Header selbst wird durchsichtig und rueckt um --island-gap vom oberen
+       Rand ab. Abstand der Insel zum Fensterrand: so weit, dass zwischen Inselende und Inhalt die
+       Kaestchen fuer Cookie und Schrift Platz haben (5px + 46px + Luecke, wie --header-side in
+       plugins.css), mindestens --island-gap. 100% ist die Breite des Headers: Insel und Kaestchen
+       sind beide darin positioniert. */
+    .header-island .site-header {
+        --island-gap: 0.5rem;
+        --island-inset: max(var(--island-gap), max(var(--frame-gutter), (100% - var(--container-site)) / 2) - (5px + 46px + 0.75rem));
+    }
+
+    .header-island .site-header:not(.site-header--float)::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        /* Gestapelte Header: die Logozeile ist weggescrollt (--header-hide), die Insel traegt nur die Menueleiste */
+        inset: var(--header-hide, 0px) var(--island-inset) 0;
+        border: 1px solid color-mix(in oklab, var(--color-primary) 35%, var(--glass-shine));
+        border-radius: 99rem;
+        background: var(--glass-header-scrolled);
+        -webkit-backdrop-filter: var(--glass-filter);
+        backdrop-filter: var(--glass-filter);
+        box-shadow:
+            0 14px 30px -16px rgb(0 0 0 / 0.75),
+            0 0 2rem -0.75rem color-mix(in oklab, var(--color-primary) 60%, transparent);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            opacity 0.3s ease,
+            visibility 0s 0.3s;
+    }
+
+    /* Verkleinert: Leiste, Linie und Glas des Headers weichen der Insel. Was neben der Insel liegt,
+       bleibt anklickbar (pointer-events: Header und seine Leisten durchlaessig, ihr Inhalt und die
+       Insel nicht). */
+    .header-island .site-header.is-sticky.is-scrolled:not(.site-header--float) {
+        top: calc(var(--adminbar-h) - var(--header-hide, 0px) + var(--island-gap));
+        background: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: none;
+        pointer-events: none;
+    }
+
+    .header-island .site-header.is-scrolled:not(.site-header--float)::before {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.3s ease;
+    }
+
+    .header-island .site-header.is-scrolled:not(.site-header--float) :is(.site-header__bar, .site-header__menubar) > * {
+        pointer-events: auto;
+    }
+
+    .header-island .site-header.is-scrolled:not(.site-header--float) .site-header__menubar {
+        background: none;
+    }
+
+    /* Schwebender Header (eigene Flaeche): nur die Enden rund */
+    .header-island .site-header--float.is-scrolled {
+        border-radius: 99rem;
+    }
+
+    @media (width >= 70rem) {
+        /* Reiter: als Pille in der Insel statt als Fahne bis an die Leistenkante. Der Rand oben und
+           unten bleibt Teil des Reiters (Hover, Aufklappen), nur die Farbe endet davor. */
+        html.header-island .site-header--tab.is-scrolled .site-menu > li {
+            padding-block: 0.5rem;
+            border-radius: 99rem;
+            background-clip: content-box;
+            box-shadow: none;
+        }
+
+        html.header-island .site-header--tab.is-scrolled .site-menu > li::after {
+            display: none;
+        }
+
+        /* Schraeges Logofeld (Header-Stil 5): Es reicht bis an den Fensterrand; in der Insel schneidet
+           der Umriss des Logos es an ihrem runden Ende ab - innerhalb des Rahmens und mit demselben
+           Radius (halbe Hoehe, das Logo ist so hoch wie die Leiste). Gerechnet ab dem Logo mit absoluten
+           Massen aus der Seitenbreite --page-w (theme.js), denn 100% waere im clip-path die Breite des
+           Logos: Rand der Zeile (--island-margin, wie --header-margin in plugins.css), Einzug des Logos
+           (--island-pad, wie .site-header__inner in glass.css, mit Cookie-Knopf wie in plugins.css) und
+           Beginn der Insel (wie --island-inset). Rechts bleibt Platz fuer den Streifen daneben. */
+        html.header-island .site-header--slant {
+            --island-margin: max(var(--frame-gutter), (var(--page-w, 100vw) - var(--container-site)) / 2);
+            --island-pad: 0.9375rem;
+        }
+
+        html.header-island body:has(> .cookie-control) .site-header--slant,
+        html.header-island .site-header--slant:has(.site-header__bar > .cookie-control) {
+            --island-pad: max(0.9375rem, var(--island-gap) + 5px + 46px + 0.75rem - var(--island-margin));
+        }
+
+        html.header-island .site-header--slant.is-scrolled:not(.site-header--float) .site-header__brand {
+            clip-path: inset(1px -6rem 1px calc(max(var(--island-gap), var(--island-margin) - (5px + 46px + 0.75rem)) + 1px - var(--island-margin) - var(--island-pad)) round 99rem 0 0 99rem);
+        }
+    }
+
+    /* Schmal: Logo und Knoepfe stehen nah am Rand - Ecken wie die Kaesten statt runder Enden */
+    @media (width < 70rem) {
+        html.header-island .site-header:not(.site-header--float)::before {
+            border-radius: var(--radius-box);
+        }
+
+        html.header-island .site-header--float.is-scrolled {
+            border-radius: var(--radius-box);
+        }
+
+        /* Der Menue-Knopf reicht sonst bis an die Kante der Zeile - in der Insel nicht naeher als 0.5rem */
+        html.header-island .site-header.is-scrolled:not(.site-header--float) .site-header__inner {
+            padding-inline-end: max(0px, var(--island-inset) + 0.5rem - var(--frame-gutter));
+        }
+
+        /* Aufgeklapptes Menue: unter der Insel, so breit wie sie und mit ihren Ecken */
+        html.header-island .site-header--inline.is-scrolled:not(.site-header--float) .site-nav {
+            top: calc(100% + 0.375rem);
+            left: var(--island-inset);
+            right: var(--island-inset);
+            border: 1px solid color-mix(in oklab, var(--color-primary) 35%, var(--glass-shine));
+            border-radius: var(--radius-box);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .header-island .site-header::before {
+            transition: none;
+        }
+    }
 }
 
 /* ==================================================================== */
@@ -632,4 +767,33 @@
 
 .buttons-glass .sharedaddy .sd-sharing .sd-content ul li a.sd-button:is(:hover, :focus-visible) {
     color: var(--color-primary-content) !important;
+}
+
+/* ==================================================================== */
+/*  Insel: Cookie- und Schrift-Kaestchen (plugins.css, ungelayert)      */
+/* ==================================================================== */
+/* In der Insel werden die Kaestchen rund und ruecken an ihre Enden (oben am Rand und in der Leiste
+   bleiben sie, wie sie sind). Das Schrift-Kaestchen faehrt beim Darueberfahren weiter aus - als Kapsel. */
+.header-island .site-header.is-scrolled :is(.cookie-control, .font-size-controls) {
+    border-radius: 99rem;
+}
+
+.header-island .site-header.is-scrolled :is(#cookie-settings, .font-size-controls button) {
+    border-radius: 50%;
+}
+
+@media (width >= 70rem) {
+    /* Platz der Kaestchen samt Abstand der Insel zum Rand - in beiden Zustaenden gleich, damit die
+       Zeile beim Scrollen nicht schmaler wird (das Menue klappte sonst womoeglich ein) */
+    html.header-island .site-header__bar {
+        --header-side: calc(var(--island-gap) + 5px + 46px + 0.75rem);
+    }
+
+    html.header-island .site-header.is-scrolled:not(.site-header--float) .site-header__bar > .cookie-control {
+        left: calc(var(--island-inset) + 5px);
+    }
+
+    html.header-island .site-header.is-scrolled:not(.site-header--float) .site-a11y {
+        right: calc(var(--island-inset) + 5px);
+    }
 }

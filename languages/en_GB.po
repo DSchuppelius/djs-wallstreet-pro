@@ -3118,3 +3118,19 @@ msgstr "Team"
 #: template-single/single-portfolio.php
 msgid "Clients"
 msgstr "Clients"
+
+#: functions/theme/style_options.php
+msgid "Header when scrolling"
+msgstr "Header when scrolling"
+
+#: functions/theme/style_options.php
+msgid "How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header."
+msgstr "How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header."
+
+#: functions/theme/style_options.php
+msgid "Bar (full width, line in the theme color)"
+msgstr "Bar (full width, line in the theme colour)"
+
+#: functions/theme/style_options.php
+msgid "Island (floating with rounded ends and a glow in the theme color)"
+msgstr "Island (floating with rounded ends and a glow in the theme colour)"
