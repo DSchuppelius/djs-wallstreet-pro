@@ -2939,11 +2939,12 @@
             opacity: 1;
         }
 
-        /* Info-Symbol wie bisher: gross und grau rechts ueber der Kante, blendet beim Aufklappen aus */
+        /* Info-Symbol wie bisher: gross und grau rechts ueber der Kante, blendet beim Aufklappen aus.
+           Steht mittig ueber "Nach oben" (layout.css: dieselben Variablen fuer Abstand und Breite) */
         .site-footer--fixed .site-footer__peek {
-            right: 25px;
+            right: var(--scrollup-right);
             bottom: calc(var(--footer-peek) + 25px);
-            width: auto;
+            width: var(--scrollup-width);
             height: auto;
             padding: 0;
             border: 0;
@@ -2958,9 +2959,13 @@
                 color 0.2s ease;
         }
 
+        /* Font Awesome 7 gibt jedem Symbol 1.25em Breite (80px bei 4rem) - breiter als der Knopf. Mit der
+           Breite des Kreises steht er in der Mitte des Knopfs, also mittig ueber "Nach oben" */
         .site-footer--fixed .site-footer__peek i {
             --fa-display: block;
+            --fa-width: auto;
             display: block;
+            margin-inline: auto;
         }
 
         .site-footer--fixed .site-footer__peek:is(:hover, :focus-visible) {

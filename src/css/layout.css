@@ -1713,10 +1713,12 @@
             transform: none;
         }
 
+        /* Ueber "Nach oben", auf derselben Achse */
         .site-footer--fixed .site-footer__peek {
             display: block;
             position: fixed;
-            right: 1.5625rem;
+            right: var(--scrollup-right);
+            width: var(--scrollup-width);
             bottom: 3rem;
             z-index: 46;
         }
@@ -1725,15 +1727,21 @@
     /* ---------------------------------------------------------------- */
     /*  Nach oben                                                       */
     /* ---------------------------------------------------------------- */
-    /* Wie bisher: Reiter am unteren Rand rechts, liegt auch ueber der Kante des festen Footers */
+    /* Wie bisher: Reiter am unteren Rand rechts, liegt auch ueber der Kante des festen Footers.
+       Abstand und Breite als Variablen: Das Info-Symbol des festen Footers steht auf derselben Achse */
+    :root {
+        --scrollup-right: 1.25rem;
+        --scrollup-width: 4.375rem;
+    }
+
     .page_scrollup {
         position: fixed;
-        right: 1.25rem;
+        right: var(--scrollup-right);
         bottom: 0;
         z-index: 47;
         display: grid;
         place-items: center;
-        width: 4.375rem;
+        width: var(--scrollup-width);
         height: 2.5rem;
         border-radius: 0.25rem 0.25rem 0 0;
         background-color: var(--primary-surface-glass);

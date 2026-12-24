@@ -2423,10 +2423,10 @@ p.demo_store {
         border-width: min(var(--bigborder), 6px);
     }
 
-    /* "Nach oben" verdeckt sonst Knoepfe und Einheiten am rechten Rand */
-    .page_scrollup {
-        right: 0.5rem;
-        width: 2.75rem;
+    /* "Nach oben" verdeckt sonst Knoepfe und Einheiten am rechten Rand (Variablen: layout.css) */
+    :root {
+        --scrollup-right: 0.5rem;
+        --scrollup-width: 2.75rem;
     }
 
     .page_scrollup.is-visible {
