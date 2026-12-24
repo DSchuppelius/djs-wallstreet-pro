@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.92.4:
+
+1. Fuellflaechen am Spaltenende: Mit "Fuellelemente hinzufuegen" nimmt jetzt in beiden Spalten die Fuellflaeche den Rest, die beiden sind verschieden hoch. Bisher streckte "Vorhandene Elemente fuellen" in der Hauptspalte ihr letztes Element - bei "Ueber mich" den Text, in Beitraegen den Kommentarkasten - und beide Fuellflaechen waren 20px hoch. Der Schalter streckt nur noch in Spalten ohne Fuellflaeche. Das Inhaltsverzeichnis der Leseansicht reicht allein in der Spalte weiter bis zum Ende
+2. Vereinfacht: Statt Ausnahmen fuer die Seitenspalte (3.92.3) gilt die Streck-Regel nur fuer Spalten ohne Fuellflaeche - keine Regel ueberstimmt mehr eine andere
+3. Tests: tests/column-filler.test.mjs prueft, dass ausser beim Inhaltsverzeichnis keine Regel die Fuellflaeche schmal haelt; DESIGN.md angepasst
+
 #### Version 3.92.3:
 
 1. Seitenspalte: Mit "Fuellelemente hinzufuegen" endet die Widget-Flaeche nach dem letzten Widget, die Fuellflaeche darunter nimmt den Rest der Spalte - auch mit "Vorhandene Elemente fuellen". Bisher wurde die Widget-Flaeche leer bis zum Spaltenende gestreckt und beide Fuellflaechen waren nur 20px hoch. In der Hauptspalte waechst mit dem Schalter weiter ihr letztes Element; das Inhaltsverzeichnis der Leseansicht reicht allein in der Spalte weiter bis zum Ende
