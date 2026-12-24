@@ -10,6 +10,8 @@
  *     (is-within: die Ueberschriften ueber dem aktuellen Unterabschnitt). Am Ende des Texts ist alles erledigt.
  *     Der aktuelle Verweis traegt aria-current="location". Passt die Liste nicht in die Hoehe, rollt sie so,
  *     dass er sichtbar bleibt.
+ *   - Folgen dem Verzeichnis Widgets, laufen sie beim Lesen unter seinem Kasten durch: Solange sie darunter
+ *     liegen, traegt der Kasten is-over und wirft einen Schatten auf sie (style-options.css).
  * Gelesen wird pro Bild einmal (requestAnimationFrame), geschrieben nur, was sich geaendert hat.
  */
 (() => {
@@ -47,12 +49,17 @@
             while (end < depths.length && depths[end] > depth) end++;
             return end;
         });
+        // Kasten des Verzeichnisses und was ihm in der Spalte folgt (wie in style-options.css: keine Fuellflaeche)
+        const side = toc?.closest(".reading-side");
+        let below = side?.nextElementSibling;
+        while (below && below.matches(".columnfiller, script, style, template")) below = below.nextElementSibling;
         const share = toc?.querySelector("[data-reading-progress]");
         const percent = new Intl.NumberFormat(doc.lang || undefined, { style: "percent", maximumFractionDigits: 0 });
         header?.classList.add("is-reading");
 
         let lastShare = -1;
         let lastCurrent = -2;
+        let lastOver = false;
         let queued = false;
 
         const offset = () => parseFloat(getComputedStyle(doc).getPropertyValue("--sticky-offset")) || 0;
@@ -78,9 +85,16 @@
                 if (target && target.getBoundingClientRect().top <= line) current = i;
             });
             if (progress >= 1) current = targets.length;
+            // Einspaltig ist der Kasten ausgeblendet (Hoehe 0): dann liegt nichts darunter
+            const sideBox = side?.getBoundingClientRect();
+            const over = !!below && !!sideBox && sideBox.height > 0 && below.getBoundingClientRect().top < sideBox.bottom - 1;
 
             // Schreiben
             header?.style.setProperty("--read-progress", progress.toFixed(4));
+            if (over !== lastOver) {
+                lastOver = over;
+                side.classList.toggle("is-over", over);
+            }
             const value = Math.round(progress * 100);
             if (share && value !== lastShare) {
                 lastShare = value;

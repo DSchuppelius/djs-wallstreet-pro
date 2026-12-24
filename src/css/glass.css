@@ -1036,7 +1036,8 @@
         margin-bottom: 2.875rem;
     }
 
-    .has-frame .page-shell .sidebar-widget:has(> :is(.sidebar-widget-title, .widget-title, h2, h3))::before {
+    /* Das Band liegt auch hinter der Beschriftung des Suchblocks (sie ist sein Titel, plugins.css) */
+    .has-frame .page-shell .sidebar-widget:has(> :is(.sidebar-widget-title, .widget-title, h2, h3), > .wp-block-search > .wp-block-search__label:not(.screen-reader-text))::before {
         content: "";
         position: absolute;
         top: -0.5rem;
@@ -1048,7 +1049,27 @@
         pointer-events: none;
     }
 
-    .has-frame .page-shell .sidebar-widget :is(.widget-title, .wp-block-search__label, :is(h2, h3).wp-block-heading) {
+    /* Dasselbe Band hinter dem Titel des Inhaltsverzeichnisses der Leseansicht, am Titel selbst: Seine Flaeche
+       steht beim Lesen fest ueber den Widgets, das Band zieht mit ihr. Vom Titel aus dieselben Abstaende, unter
+       seiner Schrift (z-index -1 im Titel). Eigene Regel: die obere verwirft ein Browser ohne :has. */
+    .has-frame .page-shell .reading-toc__title {
+        z-index: 0;
+    }
+
+    .has-frame .page-shell .reading-toc__title::before {
+        content: "";
+        position: absolute;
+        top: -0.5rem;
+        left: calc(-1 * clamp(1rem, 2vw, 1.25rem));
+        right: calc(-1 * clamp(1rem, 2vw, 1.25rem));
+        z-index: -1;
+        height: 2.875rem;
+        background: linear-gradient(90deg, rgb(0 0 0 / 0.1) 0%, rgb(0 0 0 / 0.2) 50%, rgb(0 0 0 / 0.1) 100%);
+        pointer-events: none;
+    }
+
+    .has-frame .page-shell .sidebar-widget :is(.widget-title, .wp-block-search__label, :is(h2, h3).wp-block-heading),
+    .has-frame .page-shell .reading-toc__title {
         position: relative;
         margin: 0 0 1.5625rem;
         padding: 0;

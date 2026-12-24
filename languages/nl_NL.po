@@ -2936,3 +2936,201 @@ msgstr "Overal (alle lopende tekst uitgevuld)"
 #: functions/theme/style_options.php
 msgid "Nowhere (all running text flush left)"
 msgstr "Nergens (alle lopende tekst links uitgelijnd)"
+
+#: functions/theme/style_options.php
+msgid "Sidebar icons"
+msgstr "Pictogrammen in de zijbalk"
+
+#: functions/theme/style_options.php
+msgid "Icon in the theme color in front of the widget titles of the sidebar. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none."
+msgstr "Pictogram in de themakleur voor de widgettitels van de zijbalk. Het past bij het soort widget (zoeken, categorieën, archief, reacties ...), widgets met alleen tekst krijgen een tekstpictogram. In de instellingen van een widgetgroep of een klassieke widget kun je een ander of geen kiezen."
+
+#: functions/theme/style_options.php
+msgid "Without icons (as before)"
+msgstr "Zonder pictogrammen (zoals voorheen)"
+
+#: functions/theme/style_options.php
+msgid "With icons (matching the widget, can be chosen per widget)"
+msgstr "Met pictogrammen (passend bij de widget, per widget te kiezen)"
+
+#: functions/widget/widget-icons.php
+msgid "Automatic (matching the widget)"
+msgstr "Automatisch (passend bij de widget)"
+
+#: functions/widget/widget-icons.php
+msgid "No icon"
+msgstr "Geen pictogram"
+
+#: functions/widget/widget-icons.php
+msgid "Shown in front of the title in the sidebar."
+msgstr "Staat in de zijbalk voor de titel."
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Search"
+msgstr "Zoeken"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Posts"
+msgstr "Berichten"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Popular"
+msgstr "Populair"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Recent"
+msgstr "Recent"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Comments"
+msgstr "Reacties"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Categories"
+msgstr "Categorieën"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Tags"
+msgstr "Tags"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Archive"
+msgstr "Archief"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Calendar"
+msgstr "Kalender"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Events"
+msgstr "Evenementen"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Post formats"
+msgstr "Berichtformaten"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Statistics"
+msgstr "Statistieken"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Subscribe"
+msgstr "Abonneren"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Feed"
+msgstr "Feed"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Support"
+msgstr "Steun"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Favorites"
+msgstr "Favorieten"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "About"
+msgstr "Over mij"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Information"
+msgstr "Informatie"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Announcement"
+msgstr "Mededeling"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Links"
+msgstr "Links"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Social media"
+msgstr "Sociale media"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Menu"
+msgstr "Menu"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Pages"
+msgstr "Pagina’s"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Login"
+msgstr "Inloggen"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Image"
+msgstr "Afbeelding"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Gallery"
+msgstr "Galerij"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Video"
+msgstr "Video"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Audio"
+msgstr "Audio"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Text"
+msgstr "Tekst"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Shop"
+msgstr "Winkel"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Tools"
+msgstr "Gereedschap"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Tips"
+msgstr "Tips"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Help"
+msgstr "Help"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Contents"
+msgstr "Inhoud"

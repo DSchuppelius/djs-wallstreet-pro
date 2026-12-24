@@ -1,5 +1,16 @@
 ### Versionhistory
 
+#### Version 3.92.0:
+
+1. Leseansicht: Der Titel "Inhalt" sieht aus wie die Titel der Widgets darunter - im Rahmen auf demselben dunklen Band ueber die ganze Breite der Seitenspalte, ohne Rahmen mit derselben Linie, in Schriftgroesse und -staerke aus dem Customizer (Typografie > Widget-Titel)
+2. Leseansicht: Laufen Widgets unter dem stehenden Verzeichnis durch, wirft es einen Schatten auf sie - derselbe wie die verkleinerte Kopfleiste. Steht es frei, bleibt es ohne Schatten
+3. Neue Stil-Einstellung "Symbole in der Seitenspalte" (Customizer > Theme-Stil). Die Vorgabe "Ohne Symbole" ist der bisherige Stand, ohne Wahl aendert sich nichts
+4. "Mit Symbolen": Vor jedem Widget-Titel der Seitenleiste steht ein Symbol in Themefarbe, passend zur Art des Widgets - Suche, Beitraege, Top-Beitraege, Kommentare, Kategorien, Schlagwoerter, Archiv, Kalender, Statistik, Abonnieren, Galerie und weitere aus WordPress, Jetpack, WooCommerce und dem Theme. Widgets nur mit Text bekommen ein Text-Symbol. Steht eine Ueberschrift als eigenes Widget ueber einem anderen, bekommt sie das Symbol des Widgets darunter
+5. Das Symbol laesst sich je Widget waehlen oder abschalten: in den Einstellungen einer Widget-Gruppe (Block-Editor der Widgets und Customizer, mit Vorschau) und im Formular klassischer Widgets - 34 Symbole mit Namen zur Wahl
+6. Fehler behoben: Die Beschriftung des Suchblocks ("Suchen") hatte im Rahmen kein Band wie die anderen Widget-Titel, und ohne Rahmen reichte ihre Linie nur unter das Wort. Sie ist jetzt ein Titel wie die anderen, mit deren Abstand zum Feld
+7. Uebersetzt in alle Sprachen des Themes; DESIGN.md beschreibt Symbole, Titel und Schatten
+8. Tests: tests/widget-icons.test.php (neu: Zuordnung, jedes Symbol in der Icon-Schrift, Wahl, Einsetzen je Widget-Art, nur in den Seitenleisten und mit der Einstellung, Speichern), tests/widget-icons.test.mjs (neu: Titel und Band des Verzeichnisses, Suchblock, Schatten, Editor-Auswahl, kein Pseudo-Element in :is() und Co. in allen Stylesheets)
+
 #### Version 3.91.0:
 
 1. Leseansicht: Das Inhaltsverzeichnis laeuft beim Lesen ueber die ganze Laenge des Beitrags mit. Bisher klebte es nur in seiner eigenen Flaeche, und die reichte nur so weit, wie die Widgets darunter Platz liessen - bei kurzen Beitraegen lief es gar nicht mit. Folgen Widgets, laufen sie jetzt unter dem Verzeichnis durch; sein Kasten ist dafuer deckend wie die verkleinerte Kopfleiste und hoechstens 60 % des Fensters hoch, darunter bleibt Platz fuer die Widgets

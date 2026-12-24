@@ -2103,6 +2103,20 @@ p.demo_store {
     margin: 0 0 0.625rem;
 }
 
+/* In der Seitenleiste ist die Beschriftung der Titel des Widgets: so breit wie die anderen Titel (ohne Rahmen
+   mit ihrer Linie, im Rahmen auf ihrem Band, glass.css), mit ihrem Abstand darunter und Platz fuer das Symbol
+   (components.css) */
+.sidebar-widget .wp-block-search.wp-block-search .wp-block-search__label:not(.screen-reader-text) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.has-frame .page-shell .sidebar-widget .wp-block-search.wp-block-search .wp-block-search__label:not(.screen-reader-text) {
+    margin-bottom: 1.5625rem;
+}
+
 .wp-block-search.wp-block-search__button-inside .wp-block-search__inside-wrapper {
     gap: 2px;
     padding: 2px;

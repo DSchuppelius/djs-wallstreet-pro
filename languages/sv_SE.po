@@ -2928,3 +2928,201 @@ msgstr "Överallt (all brödtext marginaljusterad)"
 #: functions/theme/style_options.php
 msgid "Nowhere (all running text flush left)"
 msgstr "Ingenstans (all brödtext vänsterjusterad)"
+
+#: functions/theme/style_options.php
+msgid "Sidebar icons"
+msgstr "Ikoner i sidofältet"
+
+#: functions/theme/style_options.php
+msgid "Icon in the theme color in front of the widget titles of the sidebar. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none."
+msgstr "Ikon i temafärgen framför widgetrubrikerna i sidofältet. Den passar till widgetens typ (sök, kategorier, arkiv, kommentarer ...), widgetar med bara text får en textikon. I inställningarna för en widgetgrupp eller en klassisk widget kan du välja en annan eller ingen."
+
+#: functions/theme/style_options.php
+msgid "Without icons (as before)"
+msgstr "Utan ikoner (som tidigare)"
+
+#: functions/theme/style_options.php
+msgid "With icons (matching the widget, can be chosen per widget)"
+msgstr "Med ikoner (efter widgeten, kan väljas per widget)"
+
+#: functions/widget/widget-icons.php
+msgid "Automatic (matching the widget)"
+msgstr "Automatisk (efter widgeten)"
+
+#: functions/widget/widget-icons.php
+msgid "No icon"
+msgstr "Ingen ikon"
+
+#: functions/widget/widget-icons.php
+msgid "Shown in front of the title in the sidebar."
+msgstr "Visas framför rubriken i sidofältet."
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Search"
+msgstr "Sök"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Posts"
+msgstr "Inlägg"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Popular"
+msgstr "Populärt"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Recent"
+msgstr "Senaste"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Comments"
+msgstr "Kommentarer"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Categories"
+msgstr "Kategorier"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Tags"
+msgstr "Etiketter"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Archive"
+msgstr "Arkiv"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Calendar"
+msgstr "Kalender"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Events"
+msgstr "Evenemang"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Post formats"
+msgstr "Inläggsformat"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Statistics"
+msgstr "Statistik"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Subscribe"
+msgstr "Prenumerera"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Feed"
+msgstr "Flöde"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Support"
+msgstr "Stöd"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Favorites"
+msgstr "Favoriter"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "About"
+msgstr "Om mig"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Information"
+msgstr "Information"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Announcement"
+msgstr "Meddelande"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Links"
+msgstr "Länkar"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Social media"
+msgstr "Sociala medier"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Menu"
+msgstr "Meny"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Pages"
+msgstr "Sidor"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Login"
+msgstr "Logga in"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Image"
+msgstr "Bild"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Gallery"
+msgstr "Galleri"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Video"
+msgstr "Video"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Audio"
+msgstr "Ljud"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Text"
+msgstr "Text"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Shop"
+msgstr "Butik"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Tools"
+msgstr "Verktyg"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Tips"
+msgstr "Tips"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Help"
+msgstr "Hjälp"
+
+#: functions/widget/widget-icons.php
+msgctxt "sidebar icon"
+msgid "Contents"
+msgstr "Innehåll"

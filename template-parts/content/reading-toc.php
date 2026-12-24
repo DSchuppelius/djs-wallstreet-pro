@@ -27,7 +27,7 @@ $number = 0;
 $before = 0; ?>
 <div class="sidebar-section reading-side">
     <nav class="reading-toc" aria-labelledby="reading-toc-title" data-reading-toc>
-        <h2 class="reading-toc__title" id="reading-toc-title"><span class="material-icons" aria-hidden="true">toc</span><?php esc_html_e("Contents", "djs-wallstreet-pro"); ?></h2>
+        <h2 class="reading-toc__title" id="reading-toc-title"><span class="material-icons widget-icon" aria-hidden="true">toc</span><?php esc_html_e("Contents", "djs-wallstreet-pro"); ?></h2>
         <ol class="reading-toc__list">
             <?php foreach (array_values($toc) as $n => $entry) {
                 $depth = $depths[$n];

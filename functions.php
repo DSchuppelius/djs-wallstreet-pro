@@ -144,6 +144,7 @@ $djs_dateien = [
     'basic/generator',
     'basic/htmlclasses',
     'widget/custom-sidebar',
+    'widget/widget-icons',
     'widget/wallstreet-latest-widget',
     'widget/wallstreet-post-format-widget',
     'shortcodes/shortcodes',

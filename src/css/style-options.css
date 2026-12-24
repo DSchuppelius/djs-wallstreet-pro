@@ -612,26 +612,18 @@
     /*  Leseansicht: Inhaltsverzeichnis, Lesezeit, Lesefortschritt       */
     /* ---------------------------------------------------------------- */
     /* Markup: template-parts/content/reading-toc.php, Verhalten: assets/js/reading.js. Die Flaeche ist eine
-       Sidebar-Flaeche wie die der Widgets (.sidebar-section), Zeilen mit Hoehe, Rundung und Uebergang der
-       Felder zur Wahl (.catalog-chip: 2.75rem, 0.6rem, 0.3s). */
+       Sidebar-Flaeche wie die der Widgets (.sidebar-section), der Titel einer wie ihre (components.css, im
+       Rahmen auf dem Band: glass.css), Zeilen mit Hoehe, Rundung und Uebergang der Felder zur Wahl
+       (.catalog-chip: 2.75rem, 0.6rem, 0.3s). */
     .reading-contents .reading-toc {
         display: grid;
-        gap: 1rem;
     }
 
+    /* Symbol und Titel in einer Zeile, senkrecht mittig */
     .reading-contents .reading-toc__title {
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        margin: 0;
-        font-size: 1.125rem;
-        font-weight: 600;
-        line-height: 1.3;
-    }
-
-    .reading-contents .reading-toc__title .material-icons {
-        color: var(--primary-text);
-        font-size: 1.375rem;
     }
 
     .reading-contents .reading-toc__list {
@@ -759,7 +751,7 @@
         flex-wrap: wrap;
         justify-content: space-between;
         gap: 0.25rem 1rem;
-        margin: 0;
+        margin: 1rem 0 0;
         padding-top: 1rem;
         border-top: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
         font-size: 0.875rem;
@@ -773,7 +765,8 @@
          - Mit Widgets darunter: Der ganze Kasten bleibt stehen und die Widgets laufen unter ihm durch. Sein Glas
            ist dafuer deckend wie die verkleinerte Kopfleiste: der Verlauf der Seitenspalte auf ihrer tiefen
            Flaeche, dahinter so unscharf wie die Glaskarten - durchscheinender Text stuende sonst in seinem.
-           Er nimmt hoechstens 60 % des Fensters ein, darunter bleibt Platz fuer die Widgets.
+           Er nimmt hoechstens 60 % des Fensters ein, darunter bleibt Platz fuer die Widgets. Laufen sie unter
+           ihm (is-over aus reading.js), wirft er den Schatten der verkleinerten Kopfleiste (glass.css) auf sie.
            Klebte nur das Verzeichnis in seiner Flaeche, liefe es nur so weit mit, wie die Widgets Platz liessen -
            bei kurzen Beitraegen gar nicht. */
     @media (width >= 62rem) {
@@ -819,6 +812,24 @@
             backdrop-filter: blur(var(--surface-blur)) saturate(125%);
         }
 
+        /* Der Schatten als eigene Ebene, die nur ein- und ausblendet: Der Kasten behaelt seine Kanten (Rahmen,
+           Flaechenton "Tief") */
+        .reading-contents .layout__sidebar > .reading-side:has(~ :not(.columnfiller, script, style, template))::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border-radius: inherit;
+            box-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.75);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .reading-contents .layout__sidebar > .reading-side.is-over:has(~ :not(.columnfiller, script, style, template))::after {
+            opacity: 1;
+        }
+
         .reading-contents .layout__sidebar > .reading-side:has(~ :not(.columnfiller, script, style, template)) > .reading-toc {
             position: static;
             max-height: none;
@@ -858,9 +869,23 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .reading-contents :is(.reading-toc__link, .reading-toc__mark) {
+        .reading-contents :is(.reading-toc__link, .reading-toc__mark),
+        .reading-contents .reading-side::after {
             transition: none;
         }
+    }
+
+    /* ==================================================================== */
+    /*  Symbole in der Seitenspalte                                         */
+    /* ==================================================================== */
+    /* Markup: functions/widget/widget-icons.php setzt das Symbol (.widget-icon, components.css) vorn in den
+       Widget-Titel. Titel mit Symbol stehen als Zeile wie der des Inhaltsverzeichnisses: Symbol senkrecht
+       mittig, ein langer Titel bricht neben ihm um. Die Beschriftung des Suchblocks steht immer so
+       (plugins.css). */
+    .sidebar-icons :is(.sidebar-widget .widget-title, .sidebar-widget :is(h2, h3).wp-block-heading):has(> .widget-icon) {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
     }
 
     /* ==================================================================== */
