@@ -77,14 +77,14 @@
         }
 
         /*
-         * Fuellen am Spaltenende (wie bisher, zwei Customizer-Schalter):
+         * Fuellen am Spaltenende (zwei Customizer-Schalter):
          *   "Fuellelemente hinzufuegen" (addflexelements): am Ende jeder Spalte eine Fuellflaeche
-         *     (.columnfiller), die den Rest bis zum Ende der laengeren Spalte einnimmt.
-         *   "Vorhandene Elemente fuellen" (flexelements, .layout--stretch): das letzte Element der
-         *     Hauptspalte waechst selbst bis zum Ende; eine Fuellflaeche bleibt dann 20px schmal.
-         *     Die Seitenspalte fuellt mit Fuellflaeche immer diese: Die Widget-Flaeche endet nach dem
-         *     letzten Widget (Wunsch des Nutzers 2026-12-24; das alte Theme streckte auch sie).
-         *     Ohne Fuellflaeche waechst auch dort das letzte Element.
+         *     (.columnfiller), die den Rest bis zum Ende der laengeren Spalte einnimmt - in beiden
+         *     Spalten, die Fuellflaechen sind also verschieden hoch.
+         *   "Vorhandene Elemente fuellen" (flexelements, .layout--stretch): Ohne Fuellflaeche waechst das
+         *     letzte Element der Spalte selbst bis zum Ende. Mit Fuellflaeche fuellt sie (Wunsch des
+         *     Nutzers 2026-12-24: Die Widget-Flaeche endet nach dem letzten Widget, Seiten wie "Ueber
+         *     mich" strecken ihren Text nicht - wie dort im alten Theme).
          * Beides aus: Inhalt in natuerlicher Hoehe, darunter der Rahmen.
          */
         .layout {
@@ -99,17 +99,9 @@
             align-self: stretch;
         }
 
-        .layout--stretch > * > :not(.columnfiller):not(:has(~ :not(.columnfiller, script, style, template))) {
-            flex-grow: 1;
-        }
-
-        /* Seitenspalte mit Fuellflaeche: nur sie waechst. Das Inhaltsverzeichnis der Leseansicht ordnet
-           seine Flaeche selbst (style-options.css: allein in der Spalte reicht es bis zum Ende) */
-        .layout--stretch > .layout__sidebar:has(> .columnfiller) > :not(.columnfiller, .reading-side) {
-            flex-grow: 0;
-        }
-
-        .layout--stretch > .layout__sidebar > .columnfiller {
+        /* Das Inhaltsverzeichnis der Leseansicht ordnet seine Flaeche selbst (style-options.css: allein
+           in der Spalte reicht es bis zum Ende, die Fuellflaeche bleibt dann schmal) */
+        .layout--stretch > :not(:has(> .columnfiller)) > :not(.columnfiller):not(:has(~ :not(.columnfiller, script, style, template))) {
             flex-grow: 1;
         }
     }
@@ -118,10 +110,6 @@
         flex: 1 1 1.25rem;
         min-height: 1.25rem;
         padding: 0;
-    }
-
-    .layout--stretch .columnfiller {
-        flex-grow: 0;
     }
 
     /* Einspaltig (Sidebar unter dem Inhalt) gibt es nichts aufzufuellen - wie bisher keine Flaeche */
