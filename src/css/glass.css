@@ -1427,70 +1427,108 @@
         }
     }
 
-    /* Format-LED (Farben wie in den bisherigen Versionen) wie bisher oben rechts im Textbereich -
-       bei Beitraegen mit Bild also unter dem Bild, sonst in der Kartenecke */
+    /* Format-LED wie bisher oben rechts im Textbereich - bei Beitraegen mit Bild also unter dem Bild,
+       sonst in der Kartenecke. Eine Leuchtdiode, weich in die Oberflaeche eingelassen, in drei Lagen
+       ohne harte Kante: das Element traegt den Schein als Verlauf, der ins Nichts auslaeuft (im hellen
+       Farbschema schwaecher: --glow-share aus tokens.css), ::before ist die Mulde - oben tiefer, unten
+       vom Licht der LED getoent, ihr Rand verlaeuft in die Oberflaeche -, ::after die Linse mit
+       Glanzlicht und Kontaktschatten. Die Farbe je Format steht als --led; --led-on (1 = an) dimmt
+       Linse und Schein zusammen. Nur die Linse nimmt die Maus an (Titel mit dem Format): Das Element
+       ist fuer den Schein groesser und laege sonst ueber dem Kartentitel. */
     :is(.post-card__body, .entry__body) {
         position: relative;
     }
 
     .content-led {
+        --led: #3d8bff;
         position: absolute;
-        top: 1.125rem;
-        right: 1.125rem;
+        top: calc(1.125rem - 16px);
+        right: calc(1.125rem - 16px);
         z-index: 2;
-        width: 12px;
-        height: 12px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
-        background-color: #337ab7;
+        background: radial-gradient(
+            closest-side circle,
+            color-mix(in oklab, var(--led) calc(var(--glow-share, 1) * var(--led-on) * 45%), transparent) 20%,
+            color-mix(in oklab, var(--led) calc(var(--glow-share, 1) * var(--led-on) * 18%), transparent) 50%,
+            transparent 100%
+        );
+        pointer-events: none;
+    }
+
+    .content-led::before,
+    .content-led::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+    }
+
+    .content-led::before {
+        inset: 11px;
+        background: linear-gradient(rgb(0 0 0 / 0.58), rgb(0 0 0 / 0.3) 55%, color-mix(in oklab, var(--led) calc(var(--led-on) * 25%), rgb(0 0 0 / 0.1)));
+        -webkit-mask: radial-gradient(closest-side circle, #000 54%, rgb(0 0 0 / 0.55) 74%, transparent 100%);
+        mask: radial-gradient(closest-side circle, #000 54%, rgb(0 0 0 / 0.55) 74%, transparent 100%);
+    }
+
+    .content-led::after {
+        inset: 16px;
+        background:
+            radial-gradient(circle at 34% 30%, rgb(255 255 255 / 0.9) 0 12%, rgb(255 255 255 / 0) 45%),
+            radial-gradient(circle at 50% 58%, color-mix(in oklab, var(--led) 55%, #fff) 0, var(--led) 50%, color-mix(in oklab, var(--led) 60%, #000) 100%);
         box-shadow:
-            #000 0 -1px 7px 1px,
-            inset #006 0 -1px 9px,
-            #06f 0 2px 14px;
-        transition: all 0.2s ease;
+            0 -0.5px 1.5px rgb(0 0 0 / 0.4),
+            0 1px 1.5px rgb(0 0 0 / 0.45),
+            inset 0 -1px 1.5px color-mix(in oklab, var(--led) 45%, #000),
+            0 0 3px color-mix(in oklab, var(--led) calc(var(--glow-share, 1) * var(--led-on) * 70%), transparent);
+        filter: brightness(calc(0.35 + var(--led-on) * 0.65)) saturate(calc(0.6 + var(--led-on) * 0.4));
+        pointer-events: auto;
     }
 
     .content-led.link {
-        background-color: #940;
-        box-shadow: #000 0 -1px 7px 1px, inset #600 0 -1px 9px, #f00 0 2px 12px;
+        --led: #ff4b3e;
     }
 
     .content-led.chat {
-        background-color: #a90;
-        box-shadow: #000 0 -1px 7px 1px, inset #660 0 -1px 9px, #dd0 0 2px 12px;
+        --led: #ffab1f;
     }
 
     .content-led.quote {
-        background-color: #d8fb19;
-        box-shadow: #000 0 -1px 7px 1px, inset #660 0 -1px 9px, #dd0 0 2px 12px;
+        --led: #dcf52a;
     }
 
     .content-led.aside {
-        background-color: #690;
-        box-shadow: #000 0 -1px 7px 1px, inset #460 0 -1px 9px, #7d0 0 2px 12px;
+        --led: #7ed321;
     }
 
     .content-led.status {
-        background-color: #337ab7;
-        box-shadow: #000 0 -1px 7px 1px, inset #460 0 -1px 9px, #7d0 0 2px 12px;
+        --led: #2fdca0;
     }
 
     .content-led.audio {
-        background-color: #4ab;
+        --led: #29c6e6;
     }
 
     .content-led.gallery {
-        background-color: #818bcf;
+        --led: #8f9bff;
     }
 
     .content-led.image {
-        background-color: #a019ca;
+        --led: #c25bff;
     }
 
     .content-led.video {
-        background-color: #004e9f;
+        --led: #3d6bff;
     }
 
-    /* Beim Ueberfahren geht die LED wie bisher gestuft aus und wieder an */
+    /* Beim Ueberfahren geht die LED wie bisher gestuft aus und wieder an. --led-on ist registriert und
+       laesst sich darum stufenweise aendern; ohne @property schaltet sie hart - blinkt also auch. */
+    @property --led-on {
+        syntax: "<number>";
+        inherits: true;
+        initial-value: 1;
+    }
+
     :is(.post-card, .entry):hover .content-led {
         animation: led-blink 1s steps(10, start) infinite;
     }
@@ -1504,8 +1542,7 @@
     @keyframes led-blink {
         25%,
         75% {
-            background-color: #101010;
-            box-shadow: #000 0 -1px 7px 1px, inset #9a9 0 -1px 9px, #969 0 2px 14px;
+            --led-on: 0;
         }
     }
 
@@ -3002,7 +3039,7 @@
     }
 
     .home-blog-section .post-card__content {
-        text-align: justify;
+        text-align: var(--prose-justify, justify);
         hyphens: auto;
     }
 
@@ -4000,7 +4037,7 @@
     .feature-item__text {
         font-weight: 300;
         line-height: 25px;
-        text-align: justify;
+        text-align: var(--prose-justify, justify);
         color: #fff;
     }
 

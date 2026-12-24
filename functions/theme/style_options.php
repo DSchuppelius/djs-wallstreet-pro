@@ -7,7 +7,7 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Stil-Einstellungen (Customizer: Theme-Stil): Flaechenton, Licht, Titel, Knoepfe, Abschnittskopf, Kopfleiste, Leseansicht ... Jede
+ * Stil-Einstellungen (Customizer: Theme-Stil): Flaechenton, Licht, Titel, Knoepfe, Abschnittskopf, Kopfleiste, Leseansicht, Blocksatz ... Jede
  * ist eine Auswahl aus festen Werten; der erste Wert ist die Vorgabe und der bisherige Stil, er setzt keine
  * Klasse. Jeder andere setzt am <html> die Klasse <Praefix>-<Wert> (Website: djs_html_theme_attr()
  * in frame.php, Block-Editor: scripts/editor.php). Am <html>, nicht am <body>: Der Flaechenton
@@ -31,6 +31,7 @@ const DJS_STYLE_OPTIONS = [
     'section_head' => ['prefix' => 'head', 'values' => ['center', 'start', 'kicker']],
     'header_scrolled' => ['prefix' => 'header', 'values' => ['bar', 'island']],
     'reading_view' => ['prefix' => 'reading', 'values' => ['widgets', 'contents']],
+    'text_justify' => ['prefix' => 'justified', 'values' => ['auto', 'all', 'none']],
 ];
 
 /**
@@ -167,6 +168,15 @@ function djs_style_option_texts(): array {
             'choices' => [
                 'widgets' => __('Widgets (as before)', 'djs-wallstreet-pro'),
                 'contents' => __('Contents (table of contents, reading time and progress)', 'djs-wallstreet-pro'),
+            ],
+        ],
+        'text_justify' => [
+            'label' => __('Justified text', 'djs-wallstreet-pro'),
+            'description' => __('Alignment of running text: posts, pages, excerpts, comments, text widgets and the short texts of the cards. Everywhere sets it justified with hyphenation, nowhere flush left - also paragraphs set to justify in the editor. Headings, quotes and centered text stay as they are.', 'djs-wallstreet-pro'),
+            'choices' => [
+                'auto' => __('As set (paragraphs as in the editor, cards as in the theme)', 'djs-wallstreet-pro'),
+                'all' => __('Everywhere (all running text justified)', 'djs-wallstreet-pro'),
+                'none' => __('Nowhere (all running text flush left)', 'djs-wallstreet-pro'),
             ],
         ],
     ];

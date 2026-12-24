@@ -557,9 +557,9 @@
         align-self: center;
     }
 
-    /* Text im Blocksatz wie bei allen Stilen bisher */
+    /* Text im Blocksatz wie bei allen Stilen bisher - ausser mit "Blocksatz: nirgends" (style-options.css) */
     .service-card--v1 .service-card__text {
-        text-align: justify;
+        text-align: var(--prose-justify, justify);
         hyphens: auto;
     }
 
@@ -616,7 +616,7 @@
     }
 
     .service-card:is(.service-card--v2, .service-card--v4, .service-card--v6) .service-card__text {
-        text-align: justify;
+        text-align: var(--prose-justify, justify);
         hyphens: auto;
     }
 

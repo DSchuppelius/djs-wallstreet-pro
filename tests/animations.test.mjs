@@ -32,7 +32,7 @@ const AUSNAHMEN = {
     "page-fader-release": [["visibility"], "Freigabe der Ladeblende nach 8 s ohne Skript, ein Schritt"],
     "page-fader-run": [["stroke-dashoffset"], "Glanz um die Karte der Ladeblende (SVG-Strich), nur solange sie steht"],
     "shade-shift": [["background-position-x"], "wandernder Schatten der Beitragskacheln, nur mit genug Leistung (theme.js), zweimal"],
-    "led-blink": [["background-color", "box-shadow"], "Format-LED beim Darueberfahren"],
+    "led-blink": [["--led-on"], "Format-LED beim Darueberfahren: dimmt Schein (Verlauf) und Linse gestuft, nur solange der Zeiger auf der Karte ist"],
     "title-blink": [["color"], "Beitragstitel beim Darueberfahren"],
     "team-shine": [["left"], "Glanz ueber dem Teamfoto beim Darueberfahren, einmal"],
     "crt-text-shadow": [["text-shadow"], "Roehrenbild-Anzeige in Werkzeugen (.crt), gewollter Effekt"],

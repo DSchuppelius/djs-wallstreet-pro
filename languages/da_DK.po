@@ -2910,3 +2910,23 @@ msgstr[1] "%s min."
 #: template-parts/content/reading-toc.php
 msgid "%s read"
 msgstr "%s læst"
+
+#: functions/theme/style_options.php
+msgid "Justified text"
+msgstr "Lige margin"
+
+#: functions/theme/style_options.php
+msgid "Alignment of running text: posts, pages, excerpts, comments, text widgets and the short texts of the cards. Everywhere sets it justified with hyphenation, nowhere flush left - also paragraphs set to justify in the editor. Headings, quotes and centered text stay as they are."
+msgstr "Justering af brødtekst: indlæg, sider, uddrag, kommentarer, tekst-widgets og kortenes korte tekster. Overalt sætter den med lige margin og orddeling, ingen steder venstrestillet – også afsnit, der i editoren står på lige margin. Overskrifter, citater og centreret tekst forbliver, som de er."
+
+#: functions/theme/style_options.php
+msgid "As set (paragraphs as in the editor, cards as in the theme)"
+msgstr "Som angivet (afsnit som i editoren, kort som i temaet)"
+
+#: functions/theme/style_options.php
+msgid "Everywhere (all running text justified)"
+msgstr "Overalt (al brødtekst med lige margin)"
+
+#: functions/theme/style_options.php
+msgid "Nowhere (all running text flush left)"
+msgstr "Ingen steder (al brødtekst venstrestillet)"

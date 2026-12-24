@@ -2858,3 +2858,23 @@ msgstr[2] "%s мин"
 #: template-parts/content/reading-toc.php
 msgid "%s read"
 msgstr "%s прочитано"
+
+#: functions/theme/style_options.php
+msgid "Justified text"
+msgstr "Выравнивание по ширине"
+
+#: functions/theme/style_options.php
+msgid "Alignment of running text: posts, pages, excerpts, comments, text widgets and the short texts of the cards. Everywhere sets it justified with hyphenation, nowhere flush left - also paragraphs set to justify in the editor. Headings, quotes and centered text stay as they are."
+msgstr "Выравнивание основного текста: записи, страницы, анонсы, комментарии, текстовые виджеты и короткие тексты карточек. «Везде» выравнивает его по ширине с переносами, «нигде» — по левому краю, в том числе абзацы, выровненные по ширине в редакторе. Заголовки, цитаты и текст по центру остаются как есть."
+
+#: functions/theme/style_options.php
+msgid "As set (paragraphs as in the editor, cards as in the theme)"
+msgstr "Как задано (абзацы как в редакторе, карточки как в теме)"
+
+#: functions/theme/style_options.php
+msgid "Everywhere (all running text justified)"
+msgstr "Везде (весь основной текст по ширине)"
+
+#: functions/theme/style_options.php
+msgid "Nowhere (all running text flush left)"
+msgstr "Нигде (весь основной текст по левому краю)"

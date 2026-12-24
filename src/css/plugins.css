@@ -709,7 +709,7 @@ rs-module-wrap a:not([class*="btn"]) {
     padding: 1.25rem 1.25rem 0;
     font-size: 1rem;
     line-height: 1.45;
-    text-align: justify;
+    text-align: var(--prose-justify, justify);
     hyphens: auto;
 }
 
