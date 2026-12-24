@@ -81,7 +81,10 @@
          *   "Fuellelemente hinzufuegen" (addflexelements): am Ende jeder Spalte eine Fuellflaeche
          *     (.columnfiller), die den Rest bis zum Ende der laengeren Spalte einnimmt.
          *   "Vorhandene Elemente fuellen" (flexelements, .layout--stretch): das letzte Element der
-         *     Spalte waechst selbst bis zum Ende; eine Fuellflaeche bleibt dann 20px schmal.
+         *     Hauptspalte waechst selbst bis zum Ende; eine Fuellflaeche bleibt dann 20px schmal.
+         *     Die Seitenspalte fuellt mit Fuellflaeche immer diese: Die Widget-Flaeche endet nach dem
+         *     letzten Widget (Wunsch des Nutzers 2026-12-24; das alte Theme streckte auch sie).
+         *     Ohne Fuellflaeche waechst auch dort das letzte Element.
          * Beides aus: Inhalt in natuerlicher Hoehe, darunter der Rahmen.
          */
         .layout {
@@ -97,6 +100,16 @@
         }
 
         .layout--stretch > * > :not(.columnfiller):not(:has(~ :not(.columnfiller, script, style, template))) {
+            flex-grow: 1;
+        }
+
+        /* Seitenspalte mit Fuellflaeche: nur sie waechst. Das Inhaltsverzeichnis der Leseansicht ordnet
+           seine Flaeche selbst (style-options.css: allein in der Spalte reicht es bis zum Ende) */
+        .layout--stretch > .layout__sidebar:has(> .columnfiller) > :not(.columnfiller, .reading-side) {
+            flex-grow: 0;
+        }
+
+        .layout--stretch > .layout__sidebar > .columnfiller {
             flex-grow: 1;
         }
     }

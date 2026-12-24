@@ -16,8 +16,8 @@ $badge     = djs_show_post_date();
 // Wie bisher: ohne Beitragsbild wird der Titel bei Formaten (Video, Audio, Kurzmitteilung ...)
 // im Beitrag nicht wiederholt - er steht nur im Banner, der Inhalt beginnt neben der Plakette.
 $show_title = $has_thumb || !has_post_format();
-// Leseansicht (Stil-Einstellung): Lesezeit und Woerter unter dem Titel
-$reading = djs_reading_active() ? djs_reading_info(get_post()) : null; ?>
+// Leseansicht (Stil-Einstellung): Lesezeit und Woerter unter dem Titel, nur wenn es Text gibt
+$reading = djs_reading_active() ? djs_reading_meta(get_post()) : null; ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class("entry entry--single surface-card"); ?>>
     <?php if ($has_thumb) { ?>

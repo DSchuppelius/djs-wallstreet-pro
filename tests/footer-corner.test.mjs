@@ -7,11 +7,8 @@
  *     Breite und steht in der Mitte des Knopfs.
  *   - Schmale Telefone verkleinern "Nach oben" ueber die Variablen, nicht am Knopf.
  */
-import { readFileSync, readdirSync } from "node:fs";
-
-const lies = (pfad) => readFileSync(new URL("../" + pfad, import.meta.url), "utf8").replace(/\r\n/g, "\n");
-const ohneKommentare = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
-const eng = (text) => text.replace(/\s+/g, " ").trim();
+import { readdirSync } from "node:fs";
+import { cssRegeln, teileVon } from "./css-regeln.mjs";
 let fehler = 0;
 const pruefe = (name, ok, detail = "") => {
     if (!ok) {
@@ -20,40 +17,9 @@ const pruefe = (name, ok, detail = "") => {
     }
 };
 
-// Regeln samt Zusammenhang (@layer/@media) aus dem CSS
-function regelnAus(text, kontext = []) {
-    const regeln = [];
-    let i = 0;
-    while (i < text.length) {
-        const auf = text.indexOf("{", i);
-        if (auf < 0) break;
-        const kopf = eng(text.slice(i, auf).split(/[;}]/).pop());
-        let tiefe = 1;
-        let j = auf + 1;
-        while (j < text.length && tiefe > 0) {
-            if (text[j] === "{") tiefe++;
-            if (text[j] === "}") tiefe--;
-            j++;
-        }
-        const rumpf = text.slice(auf + 1, j - 1);
-        if (kopf.startsWith("@") && rumpf.includes("{")) {
-            regeln.push(...regelnAus(rumpf, [...kontext, kopf]));
-        } else {
-            const werte = new Map();
-            for (const teil of rumpf.split(";")) {
-                const d = teil.indexOf(":");
-                if (d > 0) werte.set(teil.slice(0, d).trim(), eng(teil.slice(d + 1)));
-            }
-            regeln.push({ kontext: kontext.join(" | "), kopf, werte });
-        }
-        i = j;
-    }
-    return regeln;
-}
-const css = (datei) => regelnAus(ohneKommentare(lies("src/css/" + datei))).map((r) => ({ ...r, datei }));
 const alle = readdirSync(new URL("../src/css/", import.meta.url))
     .filter((d) => d.endsWith(".css"))
-    .flatMap(css);
+    .flatMap(cssRegeln);
 const layout = alle.filter((r) => r.datei === "layout.css");
 const glass = alle.filter((r) => r.datei === "glass.css");
 const plugins = alle.filter((r) => r.datei === "plugins.css");
@@ -73,20 +39,6 @@ for (const r of peek) {
     pruefe(`Info-Symbol (${r.datei}): Abstand und Breite wie "Nach oben"`, r.werte.get("right") === "var(--scrollup-right)" && r.werte.get("width") === "var(--scrollup-width)");
 }
 // Trifft ein Selektor den Knopf selbst (nicht etwas darin, nicht nur in :not/:has)?
-const teileVon = (kopf) => {
-    const teile = [];
-    let tiefe = 0;
-    let start = 0;
-    [...kopf].forEach((z, i) => {
-        if (z === "(") tiefe++;
-        else if (z === ")") tiefe--;
-        else if (z === "," && tiefe === 0) {
-            teile.push(kopf.slice(start, i).trim());
-            start = i + 1;
-        }
-    });
-    return [...teile, kopf.slice(start).trim()];
-};
 const ohneKlammern = (sel) => {
     let vorher;
     do {
