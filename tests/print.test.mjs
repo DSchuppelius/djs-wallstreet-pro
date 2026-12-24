@@ -17,6 +17,11 @@
  *     ganzen Block davor zog das unteilbare Diagramm das Ende einer Tabelle auf die naechste Seite.
  *   - Engere Ueberschriften nur direkt im Fliesstext: Die Schritte der Ratgeber setzen ihren Titel
  *     buendig neben den Kreis mit der Nummer.
+ *   - Diagramme (Chart.js) zeichnet ihr Skript bei "beforeprint" noch in den Massen des Bildschirms:
+ *     Ihr Kasten darf im Druck keine feste Hoehe behalten (die Legende lief aus dem Rahmen), die
+ *     Zeichenflaeche wird nur im eigenen Seitenverhaeltnis kleiner.
+ *   - Der Tabellenkopf bleibt bei seinen ersten Zeilen: Weil die ersten drei Zeilen beisammen
+ *     bleiben, rutschte der Koerper sonst ganz auf die naechste Seite und der Kopf blieb allein.
  */
 import { readFileSync } from "node:fs";
 
@@ -91,6 +96,7 @@ pruefe("Tabellenzellen eng", regel(".entry-content table:not(.input, .output) :i
 
 // --- Tabellen: nie eine Zeile allein --------------------------------------------------------------
 pruefe("Erste drei Zeilen beisammen", wert(".entry-content tbody > tr:nth-child(-n + 2)", "break-after") === "avoid");
+pruefe("Tabellenkopf nie allein am Seitenende", wert(".entry-content thead > tr", "break-after") === "avoid" && wert(".entry-content thead > tr", "break-inside") === "avoid" && wert(".entry-content thead + tbody", "break-before") === "avoid");
 pruefe("Letzte drei Zeilen beisammen", wert(".entry-content tbody > tr:nth-last-child(-n + 2)", "break-before") === "avoid");
 
 // --- "Nicht trennen" vor Zeichnungen nur fuer Ueberschriften --------------------------------------
@@ -99,6 +105,11 @@ for (const r of druck) {
     pruefe("Kein :has(+ ...) ohne Element davor", !/(?:^|[\s>+~,(]):has\(\+/.test(r.kopf), r.kopf);
 }
 pruefe("Ueberschrift vor Zeichnung oder Diagramm bleibt bei ihr", druck.some((r) => r.kopf.includes(":has(+ :is(.djs-draw, .djs-chart))") && r.werte.get("break-after") === "avoid"));
+
+// --- Diagramme: Kasten waechst mit der Zeichenflaeche ---------------------------------------------
+pruefe("Diagrammkasten ohne feste Hoehe", wert(".djs-chart__plot", "height") === "auto !important" && wert(".djs-chart__plot", "max-width") === "100% !important");
+const flaeche = regel(":is(.djs-chart__plot > canvas, canvas[data-djs-chart])");
+pruefe("Zeichenflaeche nur im eigenen Seitenverhaeltnis kleiner", flaeche?.werte.get("max-width") === "100% !important" && flaeche?.werte.get("height") === "auto !important");
 
 // --- Engere Ueberschriften nur direkt im Fliesstext -----------------------------------------------
 for (const r of frei) {

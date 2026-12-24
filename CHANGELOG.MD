@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.90.1:
+
+1. Fehler behoben (Druck, seit 3.90.0): Bei Diagrammen lief die Legende unten aus dem Rahmen. Das Diagramm-Plugin zeichnet sie beim Drucken noch in den Massen des Bildschirms, der kompakte Druck machte den Kasten aber niedriger. Der Kasten waechst jetzt mit dem Diagramm, und ein Diagramm wird nie breiter als sein Platz - kleiner im eigenen Seitenverhaeltnis statt verzerrt
+2. Fehler behoben (Druck): Der Kopf einer Tabelle blieb allein am Seitenende stehen, wenn darunter nur Platz fuer zwei Zeilen war - jetzt wandert er mit den ersten Zeilen auf die naechste Seite
+3. Tests: tests/print.test.mjs prueft Diagrammkasten und Tabellenkopf; DESIGN.md beschreibt beides
+
 #### Version 3.90.0:
 
 1. Neue Stil-Einstellung "Blocksatz" (Customizer > Theme-Stil). Die Vorgabe "Wie gesetzt" ist der bisherige Satz, ohne Wahl aendert sich nichts
