@@ -5045,3 +5045,49 @@ msgstr "Balken (volle Breite, Linie in der Themefarbe)"
 #: functions/theme/style_options.php
 msgid "Island (floating with rounded ends and a glow in the theme color)"
 msgstr "Insel (schwebend mit runden Enden und Schein in der Themefarbe)"
+
+#: functions/theme/style_options.php
+msgid "Reading view"
+msgstr "Leseansicht"
+
+#: functions/theme/style_options.php
+msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar."
+msgstr "Seitenspalte von Beiträgen. „Inhalt“ beginnt sie mit einem Inhaltsverzeichnis der Zwischenüberschriften, das beim Lesen mitläuft: Erledigte Abschnitte werden abgehakt, der aktuelle ist hervorgehoben. Lesezeit und Wörter stehen unter dem Titel, die Linie der festen Kopfleiste füllt sich mit dem Lesefortschritt. Die Widgets folgen am Ende der Spalte."
+
+#: functions/theme/style_options.php
+msgid "Widgets (as before)"
+msgstr "Widgets (wie bisher)"
+
+#: functions/theme/style_options.php
+msgid "Contents (table of contents, reading time and progress)"
+msgstr "Inhalt (Inhaltsverzeichnis, Lesezeit und Fortschritt)"
+
+#. translators: %s: reading time in minutes
+#: template-parts/content/content-single.php
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] "%s Min. Lesezeit"
+msgstr[1] "%s Min. Lesezeit"
+
+#. translators: %s: number of words
+#: template-parts/content/content-single.php
+msgid "%s word"
+msgid_plural "%s words"
+msgstr[0] "%s Wort"
+msgstr[1] "%s Wörter"
+
+#: template-parts/content/reading-toc.php
+msgid "Contents"
+msgstr "Inhalt"
+
+#. translators: %s: reading time in minutes
+#: template-parts/content/reading-toc.php
+msgid "%s min"
+msgid_plural "%s min"
+msgstr[0] "%s Min."
+msgstr[1] "%s Min."
+
+#. translators: %s: share of the post already read, e.g. "53 %"
+#: template-parts/content/reading-toc.php
+msgid "%s read"
+msgstr "%s gelesen"

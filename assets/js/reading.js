@@ -1,0 +1,102 @@
+/*
+ * Leseansicht (Stil-Einstellung "Leseansicht" = Inhalt, functions/theme/reading.php): zeigt beim Lesen eines
+ * Beitrags, wo man steht. Geladen wird das Modul nur auf solchen Beitraegen.
+ *   - Lesefortschritt: 0, sobald der Text oben unter der Kopfleiste ankommt, 1, wenn sein Ende unten im Fenster
+ *     steht. Als --read-progress (0 bis 1) an der Kopfleiste - deren Linie fuellt sich (style-options.css) -
+ *     und als Anteil unter dem Inhaltsverzeichnis ("53 % gelesen").
+ *   - Inhaltsverzeichnis: Aktuell ist der letzte Abschnitt, dessen Ueberschrift die Lesezeile (ein Drittel des
+ *     sichtbaren Fensters unter der Kopfleiste) erreicht hat, alle davor sind erledigt; am Ende des Texts alle.
+ *     Der aktuelle Verweis traegt aria-current="location". Passt die Liste nicht in die Hoehe, rollt sie so,
+ *     dass er sichtbar bleibt.
+ * Gelesen wird pro Bild einmal (requestAnimationFrame), geschrieben nur, was sich geaendert hat.
+ */
+(() => {
+    "use strict";
+
+    const PASSIVE = { passive: true };
+
+    const init = () => {
+        const doc = document.documentElement;
+        const content = document.querySelector(".entry--single .entry-content");
+        if (!content) return;
+        const header = document.getElementById("site-header");
+        const toc = document.querySelector("[data-reading-toc]");
+        const list = toc?.querySelector(".reading-toc__list");
+        const links = toc ? [...toc.querySelectorAll(".reading-toc__link")] : [];
+        const targets = links.map((link) => {
+            const id = link.hash.slice(1);
+            let decoded = id;
+            try {
+                decoded = decodeURIComponent(id);
+            } catch {
+                // Kein gueltiges Prozent-Format: dann ist die id genau so geschrieben
+            }
+            return document.getElementById(decoded) || document.getElementById(id);
+        });
+        const share = toc?.querySelector("[data-reading-progress]");
+        const percent = new Intl.NumberFormat(doc.lang || undefined, { style: "percent", maximumFractionDigits: 0 });
+        header?.classList.add("is-reading");
+
+        let lastShare = -1;
+        let lastCurrent = -2;
+        let queued = false;
+
+        const offset = () => parseFloat(getComputedStyle(doc).getPropertyValue("--sticky-offset")) || 0;
+
+        const keepVisible = (link) => {
+            if (!list || !link || list.scrollHeight <= list.clientHeight) return;
+            const top = link.offsetTop - list.offsetTop;
+            if (top < list.scrollTop) list.scrollTop = top;
+            else if (top + link.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top + link.offsetHeight - list.clientHeight;
+        };
+
+        const update = () => {
+            queued = false;
+            // Lesen
+            const top = offset();
+            const height = window.innerHeight;
+            const box = content.getBoundingClientRect();
+            const range = box.height - (height - top);
+            const progress = range > 0 ? Math.min(1, Math.max(0, (top - box.top) / range)) : (box.bottom <= height ? 1 : 0);
+            const line = top + (height - top) / 3;
+            let current = -1;
+            targets.forEach((target, i) => {
+                if (target && target.getBoundingClientRect().top <= line) current = i;
+            });
+            if (progress >= 1) current = targets.length;
+
+            // Schreiben
+            header?.style.setProperty("--read-progress", progress.toFixed(4));
+            const value = Math.round(progress * 100);
+            if (share && value !== lastShare) {
+                lastShare = value;
+                share.textContent = (share.dataset.text || "%s").replace("%s", percent.format(value / 100));
+            }
+            if (current !== lastCurrent) {
+                lastCurrent = current;
+                links.forEach((link, i) => {
+                    link.classList.toggle("is-done", i < current);
+                    link.classList.toggle("is-current", i === current);
+                    if (i === current) link.setAttribute("aria-current", "location");
+                    else link.removeAttribute("aria-current");
+                });
+                keepVisible(links[Math.min(current, links.length - 1)]);
+            }
+        };
+
+        const schedule = () => {
+            if (queued) return;
+            queued = true;
+            window.requestAnimationFrame(update);
+        };
+
+        window.addEventListener("scroll", schedule, PASSIVE);
+        window.addEventListener("resize", schedule, PASSIVE);
+        // Bilder und eingebettete Inhalte laden nach und verschieben die Ueberschriften
+        if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(content);
+        schedule();
+    };
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+    else init();
+})();

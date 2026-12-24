@@ -601,6 +601,186 @@
             transition: none;
         }
     }
+
+    /* ---------------------------------------------------------------- */
+    /*  Leseansicht: Inhaltsverzeichnis, Lesezeit, Lesefortschritt       */
+    /* ---------------------------------------------------------------- */
+    /* Markup: template-parts/content/reading-toc.php, Verhalten: assets/js/reading.js. Die Flaeche ist eine
+       Sidebar-Flaeche wie die der Widgets (.sidebar-section), Zeilen mit Hoehe, Rundung und Uebergang der
+       Felder zur Wahl (.catalog-chip: 2.75rem, 0.6rem, 0.3s). */
+    .reading-contents .reading-toc {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .reading-contents .reading-toc__title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .reading-contents .reading-toc__title .material-icons {
+        color: var(--primary-text);
+        font-size: 1.375rem;
+    }
+
+    .reading-contents .reading-toc__list {
+        display: grid;
+        gap: 0.25rem;
+        margin: 0 -0.625rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    .reading-contents .reading-toc__link {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        min-height: 2.75rem;
+        padding: 0.5625rem 0.625rem;
+        border-radius: 0.6rem;
+        color: inherit;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+        text-decoration: none;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .reading-contents .reading-toc__link:hover {
+        background-color: color-mix(in oklab, var(--color-base-content) 8%, transparent);
+    }
+
+    .reading-contents .reading-toc__link:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: -2px;
+    }
+
+    .reading-contents .reading-toc__link.is-current {
+        background-color: color-mix(in oklab, var(--color-primary) 22%, transparent);
+    }
+
+    .reading-contents .reading-toc__link.is-done:not(:hover) {
+        color: color-mix(in oklab, currentColor var(--text-muted-share), transparent);
+    }
+
+    /* Nummer im Kreis; erledigt ein Haken auf Themefarbe, aktuell die volle Themefarbe */
+    .reading-contents .reading-toc__mark {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 1.625rem;
+        height: 1.625rem;
+        margin-top: -0.0625rem;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 34%, transparent);
+        border-radius: 50%;
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1;
+        transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .reading-contents .reading-toc__mark > * {
+        grid-area: 1 / 1;
+    }
+
+    .reading-contents .reading-toc__check {
+        font-size: 1rem;
+        visibility: hidden;
+    }
+
+    .reading-contents .reading-toc__link.is-done .reading-toc__mark {
+        border-color: transparent;
+        background-color: color-mix(in oklab, var(--color-primary) 28%, transparent);
+        color: var(--primary-text);
+    }
+
+    .reading-contents .reading-toc__link.is-done .reading-toc__num {
+        visibility: hidden;
+    }
+
+    .reading-contents .reading-toc__link.is-done .reading-toc__check {
+        visibility: visible;
+    }
+
+    .reading-contents .reading-toc__link.is-current .reading-toc__mark {
+        border-color: var(--primary-surface);
+        background-color: var(--primary-surface);
+        color: var(--color-primary-content);
+    }
+
+    .reading-contents .reading-toc__foot {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+        margin: 0;
+        padding-top: 1rem;
+        border-top: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
+        font-size: 0.875rem;
+    }
+
+    /* Neben dem Beitrag: Die Flaeche reicht bis zu den Widgets am Spaltenende, das Verzeichnis laeuft darin
+       mit (Abstand oben wie die Kaesten der Ratgeber). Passt es nicht in die Hoehe, rollt die Liste. */
+    @media (width >= 62rem) {
+        .reading-contents .layout:has(> .layout__sidebar > .reading-side) > .layout__sidebar {
+            align-self: stretch;
+        }
+
+        .reading-contents .layout__sidebar > .reading-side {
+            flex: 1 0 auto;
+        }
+
+        .reading-contents .layout__sidebar:has(> .reading-side) > :not(.reading-side) {
+            flex-grow: 0;
+        }
+
+        .reading-contents .reading-toc {
+            position: sticky;
+            top: calc(var(--sticky-offset, 0px) + 1.25rem);
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            max-height: calc(100vh - var(--sticky-offset, 0px) - 2.5rem);
+        }
+
+        .reading-contents .reading-toc__list {
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+        }
+    }
+
+    /* Einspaltig stuende das Verzeichnis erst unter dem Beitrag: Dort bleiben Lesezeit und Fortschritt */
+    @media (width < 62rem) {
+        .reading-contents .layout__sidebar > .reading-side {
+            display: none;
+        }
+    }
+
+    /* Lesefortschritt (--read-progress aus reading.js) in der Linie der verkleinerten Kopfleiste: Statt der
+       Linie als Schatten zwei Hintergrundlagen - die Spur in gedaempfter Themefarbe, darauf der gelesene Teil.
+       In der Insel laeuft er an ihrer Unterkante und folgt dort ihren runden Enden. */
+    .reading-contents .site-header.is-reading.is-scrolled {
+        background:
+            linear-gradient(var(--color-primary), var(--color-primary)) 0 100% / calc(var(--read-progress, 0) * 100%) 4px no-repeat,
+            linear-gradient(color-mix(in oklab, var(--color-primary) 32%, transparent), color-mix(in oklab, var(--color-primary) 32%, transparent)) 0 100% / 100% 4px no-repeat,
+            var(--glass-header-scrolled);
+        box-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.75);
+    }
+
+    .reading-contents.header-island .site-header.is-reading.is-scrolled:not(.site-header--float)::before {
+        background:
+            linear-gradient(var(--color-primary), var(--color-primary)) 0 100% / calc(var(--read-progress, 0) * 100%) 3px no-repeat padding-box,
+            var(--glass-header-scrolled);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .reading-contents :is(.reading-toc__link, .reading-toc__mark) {
+            transition: none;
+        }
+    }
 }
 
 /* ==================================================================== */

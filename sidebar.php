@@ -9,13 +9,21 @@
  */
 defined("ABSPATH") || exit;
 
-if (!is_active_sidebar("sidebar_primary")) {
+// Leseansicht (Stil-Einstellung): zuerst das Inhaltsverzeichnis des Beitrags, die Widgets am Ende der Spalte
+$toc     = djs_reading_toc_shown();
+$widgets = is_active_sidebar("sidebar_primary");
+if (!$widgets && !$toc) {
     return;
 } ?>
 <aside class="layout__sidebar" aria-label="<?php esc_attr_e("Sidebar", "djs-wallstreet-pro"); ?>">
-    <?php /* Wie bisher: Widgets in einer eigenen Flaeche, die Fuellflaeche getrennt darunter */ ?>
-    <div class="sidebar-section <?php with_filler(); ?>">
-        <?php dynamic_sidebar("sidebar_primary"); ?>
-    </div>
-    <?php get_template_part("template-parts/content/filler"); ?>
+    <?php if ($toc) {
+        get_template_part("template-parts/content/reading-toc", null, ["toc" => $toc, "post" => get_queried_object()]);
+    }
+    /* Wie bisher: Widgets in einer eigenen Flaeche, die Fuellflaeche getrennt darunter */
+    if ($widgets) { ?>
+        <div class="sidebar-section <?php with_filler(); ?>">
+            <?php dynamic_sidebar("sidebar_primary"); ?>
+        </div>
+    <?php }
+    get_template_part("template-parts/content/filler"); ?>
 </aside>

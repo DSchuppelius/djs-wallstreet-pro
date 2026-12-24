@@ -2870,3 +2870,49 @@ msgstr "Balk (volle breedte, lijn in de themakleur)"
 #: functions/theme/style_options.php
 msgid "Island (floating with rounded ends and a glow in the theme color)"
 msgstr "Eiland (zwevend met ronde uiteinden en een gloed in de themakleur)"
+
+#: functions/theme/style_options.php
+msgid "Reading view"
+msgstr "Leesweergave"
+
+#: functions/theme/style_options.php
+msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar."
+msgstr "Zijbalk van berichten. Inhoud begint hem met een inhoudsopgave van de tussenkoppen die meeloopt tijdens het lezen: afgeronde secties worden afgevinkt, de huidige wordt gemarkeerd. Leestijd en woorden staan onder de titel, de lijn van de vaste header vult zich met de leesvoortgang. De widgets volgen aan het einde van de zijbalk."
+
+#: functions/theme/style_options.php
+msgid "Widgets (as before)"
+msgstr "Widgets (zoals voorheen)"
+
+#: functions/theme/style_options.php
+msgid "Contents (table of contents, reading time and progress)"
+msgstr "Inhoud (inhoudsopgave, leestijd en voortgang)"
+
+#. translators: %s: reading time in minutes
+#: template-parts/content/content-single.php
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] "%s min lezen"
+msgstr[1] "%s min lezen"
+
+#. translators: %s: number of words
+#: template-parts/content/content-single.php
+msgid "%s word"
+msgid_plural "%s words"
+msgstr[0] "%s woord"
+msgstr[1] "%s woorden"
+
+#: template-parts/content/reading-toc.php
+msgid "Contents"
+msgstr "Inhoud"
+
+#. translators: %s: reading time in minutes
+#: template-parts/content/reading-toc.php
+msgid "%s min"
+msgid_plural "%s min"
+msgstr[0] "%s min"
+msgstr[1] "%s min"
+
+#. translators: %s: share of the post already read, e.g. "53 %"
+#: template-parts/content/reading-toc.php
+msgid "%s read"
+msgstr "%s gelezen"

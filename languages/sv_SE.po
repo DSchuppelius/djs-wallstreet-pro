@@ -2862,3 +2862,49 @@ msgstr "List (full bredd, linje i temafärgen)"
 #: functions/theme/style_options.php
 msgid "Island (floating with rounded ends and a glow in the theme color)"
 msgstr "Ö (svävande med rundade ändar och ett sken i temafärgen)"
+
+#: functions/theme/style_options.php
+msgid "Reading view"
+msgstr "Läsvy"
+
+#: functions/theme/style_options.php
+msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar."
+msgstr "Sidofältet i inlägg. Innehåll inleder det med en innehållsförteckning över mellanrubrikerna som följer med under läsningen: Avklarade avsnitt bockas av, det aktuella markeras. Lästid och ord står under rubriken, linjen i det fasta sidhuvudet fylls med läsframstegen. Widgetarna följer i slutet av sidofältet."
+
+#: functions/theme/style_options.php
+msgid "Widgets (as before)"
+msgstr "Widgetar (som tidigare)"
+
+#: functions/theme/style_options.php
+msgid "Contents (table of contents, reading time and progress)"
+msgstr "Innehåll (innehållsförteckning, lästid och framsteg)"
+
+#. translators: %s: reading time in minutes
+#: template-parts/content/content-single.php
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] "%s min läsning"
+msgstr[1] "%s min läsning"
+
+#. translators: %s: number of words
+#: template-parts/content/content-single.php
+msgid "%s word"
+msgid_plural "%s words"
+msgstr[0] "%s ord"
+msgstr[1] "%s ord"
+
+#: template-parts/content/reading-toc.php
+msgid "Contents"
+msgstr "Innehåll"
+
+#. translators: %s: reading time in minutes
+#: template-parts/content/reading-toc.php
+msgid "%s min"
+msgid_plural "%s min"
+msgstr[0] "%s min"
+msgstr[1] "%s min"
+
+#. translators: %s: share of the post already read, e.g. "53 %"
+#: template-parts/content/reading-toc.php
+msgid "%s read"
+msgstr "%s läst"
