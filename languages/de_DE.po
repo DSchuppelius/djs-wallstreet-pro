@@ -5091,3 +5091,23 @@ msgstr[1] "%s Min."
 #: template-parts/content/reading-toc.php
 msgid "%s read"
 msgstr "%s gelesen"
+
+#: functions/theme/style_options.php
+msgid "Justified text"
+msgstr "Blocksatz"
+
+#: functions/theme/style_options.php
+msgid "Alignment of running text: posts, pages, excerpts, comments, text widgets and the short texts of the cards. Everywhere sets it justified with hyphenation, nowhere flush left - also paragraphs set to justify in the editor. Headings, quotes and centered text stay as they are."
+msgstr "Ausrichtung des Fließtexts: Beiträge, Seiten, Auszüge, Kommentare, Text-Widgets und die Kurztexte der Karten. „Überall“ setzt ihn im Blocksatz mit Silbentrennung, „nirgends“ linksbündig – auch Absätze, die im Editor auf Blocksatz stehen. Überschriften, Zitate und zentrierter Text bleiben, wie sie sind."
+
+#: functions/theme/style_options.php
+msgid "As set (paragraphs as in the editor, cards as in the theme)"
+msgstr "Wie gesetzt (Absätze wie im Editor, Karten wie im Theme)"
+
+#: functions/theme/style_options.php
+msgid "Everywhere (all running text justified)"
+msgstr "Überall (aller Fließtext im Blocksatz)"
+
+#: functions/theme/style_options.php
+msgid "Nowhere (all running text flush left)"
+msgstr "Nirgends (aller Fließtext linksbündig)"

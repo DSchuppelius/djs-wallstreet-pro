@@ -2912,3 +2912,23 @@ msgstr[1] "%s min"
 #: template-parts/content/reading-toc.php
 msgid "%s read"
 msgstr "%s lido"
+
+#: functions/theme/style_options.php
+msgid "Justified text"
+msgstr "Texto justificado"
+
+#: functions/theme/style_options.php
+msgid "Alignment of running text: posts, pages, excerpts, comments, text widgets and the short texts of the cards. Everywhere sets it justified with hyphenation, nowhere flush left - also paragraphs set to justify in the editor. Headings, quotes and centered text stay as they are."
+msgstr "Alinhamento do texto corrido: artigos, páginas, excertos, comentários, widgets de texto e os textos curtos dos cartões. Em todo o lado justifica-o com hifenização, em lado nenhum alinha-o à esquerda, incluindo parágrafos justificados no editor. Títulos, citações e texto centrado ficam como estão."
+
+#: functions/theme/style_options.php
+msgid "As set (paragraphs as in the editor, cards as in the theme)"
+msgstr "Como definido (parágrafos como no editor, cartões como no tema)"
+
+#: functions/theme/style_options.php
+msgid "Everywhere (all running text justified)"
+msgstr "Em todo o lado (todo o texto corrido justificado)"
+
+#: functions/theme/style_options.php
+msgid "Nowhere (all running text flush left)"
+msgstr "Em lado nenhum (todo o texto corrido alinhado à esquerda)"

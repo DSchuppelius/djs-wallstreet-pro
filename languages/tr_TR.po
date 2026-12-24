@@ -2848,3 +2848,23 @@ msgstr[1] "%s dk"
 #: template-parts/content/reading-toc.php
 msgid "%s read"
 msgstr "%s okundu"
+
+#: functions/theme/style_options.php
+msgid "Justified text"
+msgstr "İki yana yaslı metin"
+
+#: functions/theme/style_options.php
+msgid "Alignment of running text: posts, pages, excerpts, comments, text widgets and the short texts of the cards. Everywhere sets it justified with hyphenation, nowhere flush left - also paragraphs set to justify in the editor. Headings, quotes and centered text stay as they are."
+msgstr "Akan metnin hizalaması: yazılar, sayfalar, özetler, yorumlar, metin bileşenleri ve kartların kısa metinleri. Her yerde seçeneği onu heceleme ile iki yana yaslar, hiçbir yerde seçeneği sola yaslar; düzenleyicide iki yana yaslı paragraflar da dahil. Başlıklar, alıntılar ve ortalanmış metin olduğu gibi kalır."
+
+#: functions/theme/style_options.php
+msgid "As set (paragraphs as in the editor, cards as in the theme)"
+msgstr "Ayarlandığı gibi (paragraflar düzenleyicideki gibi, kartlar temadaki gibi)"
+
+#: functions/theme/style_options.php
+msgid "Everywhere (all running text justified)"
+msgstr "Her yerde (tüm akan metin iki yana yaslı)"
+
+#: functions/theme/style_options.php
+msgid "Nowhere (all running text flush left)"
+msgstr "Hiçbir yerde (tüm akan metin sola yaslı)"

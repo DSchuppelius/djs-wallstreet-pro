@@ -47,6 +47,35 @@
         height: auto;
     }
 
+    /* Kompakter Satz: Papier liest man aus der Naehe - 10pt statt der 12pt des Bildschirms, dazu
+       engere Zeilen und Abstaende. Text, Abstaende und die Rechner der Toolbox rechnen in rem und
+       schrumpfen mit der Grundschrift. Hat der Besucher die Schrift am Bildschirm vergroessert
+       (Schriftknoepfe; frame.php und theme.js legen dafuer --reader-font-size an), waechst der
+       Druck im selben Verhaeltnis. Ohne Ebene schlagen diese Regeln die Ebenen des Themes auch ohne
+       !important - nur die Grundschrift braucht es gegen die Angabe der Schriftknoepfe am <html>. */
+    html {
+        font-size: calc(var(--reader-font-size, var(--general-font-size, 16px)) * 5 / 6) !important;
+    }
+
+    body {
+        line-height: 1.4;
+    }
+
+    .entry-content {
+        --flow: 0.6rem;
+        line-height: 1.45;
+    }
+
+    /* Nur Ueberschriften direkt im Fliesstext: Bausteine mit eigenen Ueberschriften (Schritte der
+       Ratgeber, deren Titel buendig neben dem Kreis mit der Nummer steht) behalten ihre Abstaende */
+    .entry-content > :is(h1, h2, h3, h4, h5, h6):not(:first-child) {
+        margin-top: 1.1rem;
+    }
+
+    .entry-content > :is(h1, h2, h3, h4, h5, h6) + * {
+        margin-top: 0.35rem;
+    }
+
     /* Nicht drucken: Navigation, Kontaktzeile, Sidebar, Fuellflaechen, Meta-Angaben, Bedienelemente
        und alles, was nur zu anderen Seiten fuehrt (weitere Tools, verwandte Projekte, Blaettern) */
     .site-header,
@@ -366,7 +395,64 @@
     }
 
     .djs-sb__out > * {
-        margin-bottom: 0.75rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    /* Rechner eng gesetzt: Am Bildschirm sind Felder und Zeilen fuer Finger bemessen (2,75rem hoch,
+       grosszuegige Innenabstaende) - auf Papier tragen sie nur ihren Wert. !important gegen das
+       ungelayerte CSS des Plugins und die Feldregeln von base.css. */
+    .djs-sb__form {
+        gap: 0.45rem 0.9rem !important;
+        padding: 0 !important;
+        border: 0 !important;
+    }
+
+    .djs-sb__group {
+        gap: 0.35rem 0.75rem !important;
+        padding: 0.15rem 0.6rem 0.5rem !important;
+        border-color: #bbb !important;
+    }
+
+    .djs-sb__form:has(> .djs-sb__group) > .djs-sb__field {
+        padding-bottom: 0 !important;
+    }
+
+    .djs-sb__field label {
+        margin-bottom: 0.1rem !important;
+    }
+
+    .djs-sb__out {
+        margin-top: 0.75rem !important;
+    }
+
+    .djs-sb__card {
+        padding: 0.45rem 0.7rem !important;
+    }
+
+    .djs-sb :is(.djs-sb__head, .djs-sb__title, .djs-sb__big) {
+        margin-bottom: 0.3rem !important;
+    }
+
+    .djs-sb__head .djs-sb__title {
+        margin-bottom: 0 !important;
+    }
+
+    /* Ergebniszeilen: Beschriftung links, Wert rechts - eine Haarlinie fuehrt das Auge ueber die
+       Luecke (am Bildschirm tut das die Flaeche der Zeile) */
+    .djs-sb__row {
+        margin-top: 0 !important;
+        padding: 0.12rem 0.2rem !important;
+        border-bottom: 1px solid #ddd;
+        border-radius: 0 !important;
+    }
+
+    .djs-sb__row--sum {
+        margin-top: 0.25rem !important;
+        padding-inline: 0.4rem !important;
+    }
+
+    .djs-sb__note {
+        margin-top: 0.35rem !important;
     }
 
     .djs-sb__card,
@@ -385,11 +471,13 @@
         break-inside: avoid;
     }
 
+    /* Vor einer Zeichnung oder einem Diagramm nur eine Ueberschrift - nicht der ganze Ergebnisblock,
+       der davor steht: Das unteilbare Diagramm zog sonst das Ende einer Tabelle mit auf die naechste
+       Seite, obwohl sie auf die erste passte (Zinsrechner) */
     .djs-sb__title,
     .djs-sb__head,
     .djs-sb legend,
-    .djs-sb :has(+ .djs-draw),
-    .djs-sb :has(+ .djs-chart) {
+    .djs-sb :is(h2, h3, h4, h5, h6, p, strong):has(+ :is(.djs-draw, .djs-chart)) {
         break-after: avoid;
     }
 
@@ -667,6 +755,14 @@
         print-color-adjust: exact;
     }
 
+    /* Eingabefelder nur so hoch wie ihr Wert (am Bildschirm 2,75rem fuer Finger) */
+    .entry-content :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"]), select) {
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 0.12rem 0.45rem !important;
+        line-height: 1.3 !important;
+    }
+
     /* Mehrzeilige Eingabe nur so hoch wie ihr Inhalt, ohne Anfasser */
     textarea {
         field-sizing: content;
@@ -702,6 +798,12 @@
         border-radius: 0 !important;
     }
 
+    /* Zellen eng: Tabellen sind der laengste Teil vieler Tools (Drehmomente, Gewinde, Verteilungen) */
+    .entry-content table:not(.input, .output) :is(th, td) {
+        padding: 0.15rem 0.4rem !important;
+        line-height: 1.3 !important;
+    }
+
     .entry-content thead {
         display: table-header-group;
     }
@@ -710,6 +812,17 @@
     .entry-content form table,
     .entry-content table:is(.input, .output) {
         break-inside: avoid;
+    }
+
+    /* Keine einzelne Zeile allein am Seitenende oder auf der naechsten Seite: Die ersten und die
+       letzten drei Zeilen bleiben beisammen (orphans und widows gelten nur fuer Textzeilen, nicht fuer
+       Tabellenzeilen). Kurze Tabellen bis sechs Zeilen werden damit gar nicht geteilt. */
+    .entry-content tbody > tr:nth-child(-n + 2) {
+        break-after: avoid;
+    }
+
+    .entry-content tbody > tr:nth-last-child(-n + 2) {
+        break-before: avoid;
     }
 
     /* Nichts abschneiden: was am Bildschirm in sich scrollt, steht auf Papier ganz da */

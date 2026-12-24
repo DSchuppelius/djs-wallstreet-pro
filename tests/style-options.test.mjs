@@ -222,6 +222,29 @@ for (const datei of cssDateien.filter((d) => d !== "style-options.css")) {
 }
 pruefe("Glanzstellen gefunden", glanzStellen >= 15, String(glanzStellen));
 
+// --- Blocksatz: das Theme setzt ihn nur ueber das Token, "ueberall" trifft keine Ueberschrift -------
+// Literaler Blocksatz erreichte "nirgends" nicht. Ausnahme: Zier-Lineale (text-align-last: justify
+// verteilt Ziffern einer Skala, kein Fliesstext).
+let blocksatzStellen = 0;
+for (const datei of cssDateien.filter((d) => d !== "style-options.css")) {
+    for (const regel of regelnJeDatei.get(datei)) {
+        const werte = werteAus(regel.rumpf);
+        const ausrichtung = werte.get("text-align") ?? "";
+        if (!/justify/.test(ausrichtung)) continue;
+        blocksatzStellen++;
+        const zier = werte.get("text-align-last") === "justify";
+        pruefe(`${datei}: Blocksatz ueber var(--prose-justify, justify)`, zier || ausrichtung === "var(--prose-justify, justify)", `${regel.kopf} { text-align: ${ausrichtung} }`);
+    }
+}
+pruefe("Blocksatz-Stellen des Themes gefunden", blocksatzStellen >= 4, String(blocksatzStellen));
+pruefe("justified-none setzt das Token", /html\.justified-none\s*\{\s*--prose-justify:\s*start;/.test(css));
+const ueberall = regeln.filter((r) => r.selektoren.some((s) => s.startsWith("html.justified-all")));
+pruefe("justified-all hat eine Regel", ueberall.length > 0);
+for (const regel of ueberall) {
+    pruefe("justified-all trifft keine Ueberschrift", !/(?<![\w-])h[1-6](?![\w-])|heading|__title/.test(regel.kopf), regel.kopf);
+    pruefe("justified-all mit Silbentrennung", werteAus(regel.rumpf).get("hyphens") === "auto");
+}
+
 // --- Variablen ohne Ersatzwert sind gesetzt ------------------------------------------------------
 const alleCss = readdirSync(new URL("../src/css/", import.meta.url))
     .filter((d) => d.endsWith(".css"))

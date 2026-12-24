@@ -2916,3 +2916,23 @@ msgstr[1] "%s min"
 #: template-parts/content/reading-toc.php
 msgid "%s read"
 msgstr "%s gelezen"
+
+#: functions/theme/style_options.php
+msgid "Justified text"
+msgstr "Uitgevulde tekst"
+
+#: functions/theme/style_options.php
+msgid "Alignment of running text: posts, pages, excerpts, comments, text widgets and the short texts of the cards. Everywhere sets it justified with hyphenation, nowhere flush left - also paragraphs set to justify in the editor. Headings, quotes and centered text stay as they are."
+msgstr "Uitlijning van lopende tekst: berichten, pagina’s, samenvattingen, reacties, tekstwidgets en de korte teksten van de kaarten. Overal zet hem uitgevuld met woordafbreking, nergens links uitgelijnd – ook alinea’s die in de editor op uitvullen staan. Koppen, citaten en gecentreerde tekst blijven zoals ze zijn."
+
+#: functions/theme/style_options.php
+msgid "As set (paragraphs as in the editor, cards as in the theme)"
+msgstr "Zoals ingesteld (alinea’s zoals in de editor, kaarten zoals in het thema)"
+
+#: functions/theme/style_options.php
+msgid "Everywhere (all running text justified)"
+msgstr "Overal (alle lopende tekst uitgevuld)"
+
+#: functions/theme/style_options.php
+msgid "Nowhere (all running text flush left)"
+msgstr "Nergens (alle lopende tekst links uitgelijnd)"

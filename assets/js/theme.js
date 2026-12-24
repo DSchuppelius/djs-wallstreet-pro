@@ -889,12 +889,15 @@
                 const step = parseInt(button.dataset.fontSize, 10);
                 if (step === 0) {
                     root.style.removeProperty("font-size");
+                    root.style.removeProperty("--reader-font-size");
                     prefs.remove(FONT_KEY);
                     return;
                 }
                 const current = parseFloat(getComputedStyle(root).fontSize) || baseSize;
                 const next = Math.min(maxSize, Math.max(minSize, current + step));
                 root.style.fontSize = `${next}px`;
+                // Der Druck (print.css) setzt 10pt statt der Bildschirmschrift - im selben Verhaeltnis
+                root.style.setProperty("--reader-font-size", `${next}px`);
                 prefs.set(FONT_KEY, String(next));
             });
         });

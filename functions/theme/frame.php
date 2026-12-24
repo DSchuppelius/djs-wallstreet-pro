@@ -86,7 +86,8 @@ function djs_head_prefs_script(): void {
     };
     try {
         var f = parseFloat(p("djs-font-size", "fontSize"));
-        if (f >= 10 && f <= 30) d.style.fontSize = f + "px";
+        // --reader-font-size: der Druck (print.css) skaliert seine 10pt im selben Verhaeltnis
+        if (f >= 10 && f <= 30) { d.style.fontSize = f + "px"; d.style.setProperty("--reader-font-size", f + "px"); }
         <?php if ($color_toggle) { ?>
         var m = p("djs-color-mode", "djs-color-mode");
         if (m === "light" || m === "dark") d.setAttribute("data-theme", "wallstreet-" + m);

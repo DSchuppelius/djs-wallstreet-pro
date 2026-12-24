@@ -15,6 +15,12 @@
  *   head-start               Abschnittskopf links, buendig mit dem Inhalt, Link zur Gesamtansicht rechts
  *                            (Markup: djs_section_heading() in posttypes.php)
  *   head-kicker              wie head-start, dazu Nummer und Rubrik ueber einem grossen Titel
+ *   header-island            Kopfleiste beim Scrollen als schwebende Insel mit runden Enden
+ *   reading-contents         Leseansicht: Inhaltsverzeichnis in der Seitenspalte, Lesefortschritt
+ *                            (Markup: functions/theme/reading.php)
+ *   justified-all            Fliesstext ueberall im Blocksatz mit Silbentrennung
+ *   justified-none           Fliesstext nirgends im Blocksatz: Token --prose-justify fuer die Stellen
+ *                            des Themes, unten ungelayert die Ausrichtung aus dem Editor
  *
  * Jeder Selektor beginnt mit einer dieser Klassen (tests/style-options.test.mjs). Staerken je
  * Farbschema (--glow-share, --spot-light, --btn-glass-*) stehen als Tokens in tokens.css.
@@ -781,6 +787,48 @@
             transition: none;
         }
     }
+
+    /* ==================================================================== */
+    /*  Blocksatz                                                           */
+    /* ==================================================================== */
+    /* Ueberall: der Fliesstext im Blocksatz mit Silbentrennung - Absaetze und Listen im Inhalt (auch in
+       Gruppen, Spalten, Akkordeons, Reitern und den Schritten der Ratgeber), die Felder der Loesungen
+       (ohne die Meldung in Festbreitenschrift und das Hilfe-Feld mit Knopf), Auszuege, Autorenbox,
+       Kommentare, Mediathek, Text-Widgets der Seitenspalte und die Kurztexte der Tool- und
+       Trefferkarten. Ueberschriften nie. Nur Fliesstext: Ein direkt angesprochenes Element erbt keine
+       Ausrichtung mehr - Bausteine mit zentriertem Text (hervorgehobenes Zitat, Titelbild, Team)
+       bleiben deshalb aussen vor, ebenso Gruppen, die im Editor zentriert sind. Zitate auch: Sie geben
+       fremden Text wieder (Meldungen, Code, Verse), lange untrennbare Zeichenketten rissen Luecken.
+       :where haelt die Regel schwach: Zentrierende Stile des Themes gewinnen und die Ausrichtung eines
+       Absatzes aus dem Editor (has-text-align-*, ungelayert) sowieso. Service- und Feature-Texte setzt
+       das Theme schon im Blocksatz, wo sie linksbuendig stehen; ihre zentrierten Varianten bleiben. */
+    html.justified-all :where(
+        .entry-content > p,
+        .entry-content > :is(ul:not([class]), ol:not([class]), .wp-block-list) li,
+        .entry-content :is(.wp-block-group, .wp-block-group__inner-container, .wp-block-column, .wp-block-media-text__content, .wp-block-details, .wp-block-accordion-panel, .wp-block-tab-panel, .guide-flow):not(.has-text-align-center, .has-text-align-right, .has-text-align-left) > p,
+        .entry-content :is(.wp-block-group, .wp-block-group__inner-container, .wp-block-column, .wp-block-media-text__content, .wp-block-details, .wp-block-accordion-panel, .wp-block-tab-panel, .guide-flow):not(.has-text-align-center, .has-text-align-right, .has-text-align-left) > :is(ul:not([class]), ol:not([class]), .wp-block-list) li,
+        .solution-panel:not(.solution-panel--message, .solution-panel--help) > .solution-panel__body > p,
+        .solution-panel:not(.solution-panel--message, .solution-panel--help) > .solution-panel__body > :is(ul:not([class]), ol:not([class]), .wp-block-list) li,
+        .post-card__content > p,
+        .author-box__bio,
+        .comment-content > p,
+        .comment-content > :is(ul, ol) li,
+        .media-body__text,
+        .sidebar-widget :is(.textwidget, .wp-widget-group__inner-blocks) > p,
+        .wp-block-latest-comments__comment-excerpt > p,
+        .tool-card__text,
+        .catalog-hit__text,
+        .tool-notice__text
+    ) {
+        text-align: justify;
+        hyphens: auto;
+    }
+
+    /* Nirgends: Die Stellen, die das Theme im Blocksatz setzt (Auszuege der Startseite, Service- und
+       Feature-Texte, Hinweis im Vollbild), lesen das Token. Die Ausrichtung aus dem Editor: unten. */
+    html.justified-none {
+        --prose-justify: start;
+    }
 }
 
 /* ==================================================================== */
@@ -976,4 +1024,18 @@
     html.header-island .site-header.is-scrolled:not(.site-header--float) .site-a11y {
         right: calc(var(--island-inset) + 5px);
     }
+}
+
+/* ==================================================================== */
+/*  Blocksatz "nirgends": Ausrichtung aus dem Editor (ungelayert)       */
+/* ==================================================================== */
+/* Absaetze, die im Editor auf Blocksatz stehen, linksbuendig: Klasse von WordPress, Blockstil und Klasse
+   des Erweiterungs-Plugins (beide ungelayert) und die style-Angabe aelterer Beitraege, die nur
+   !important schlaegt. */
+.justified-none :is(.has-text-align-justify, .is-style-justify, .justify) {
+    text-align: start;
+}
+
+.justified-none :is([style*="text-align: justify"], [style*="text-align:justify"]) {
+    text-align: start !important;
 }

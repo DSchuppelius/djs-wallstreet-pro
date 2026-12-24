@@ -2908,3 +2908,23 @@ msgstr[1] "%s min"
 #: template-parts/content/reading-toc.php
 msgid "%s read"
 msgstr "%s läst"
+
+#: functions/theme/style_options.php
+msgid "Justified text"
+msgstr "Marginaljusterad text"
+
+#: functions/theme/style_options.php
+msgid "Alignment of running text: posts, pages, excerpts, comments, text widgets and the short texts of the cards. Everywhere sets it justified with hyphenation, nowhere flush left - also paragraphs set to justify in the editor. Headings, quotes and centered text stay as they are."
+msgstr "Justering av brödtext: inlägg, sidor, utdrag, kommentarer, textwidgetar och kortens korta texter. Överallt sätter den marginaljusterad med avstavning, ingenstans vänsterjusterad – även stycken som är marginaljusterade i redigeraren. Rubriker, citat och centrerad text förblir som de är."
+
+#: functions/theme/style_options.php
+msgid "As set (paragraphs as in the editor, cards as in the theme)"
+msgstr "Som angivet (stycken som i redigeraren, kort som i temat)"
+
+#: functions/theme/style_options.php
+msgid "Everywhere (all running text justified)"
+msgstr "Överallt (all brödtext marginaljusterad)"
+
+#: functions/theme/style_options.php
+msgid "Nowhere (all running text flush left)"
+msgstr "Ingenstans (all brödtext vänsterjusterad)"

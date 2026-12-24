@@ -1,5 +1,17 @@
 ### Versionhistory
 
+#### Version 3.90.0:
+
+1. Neue Stil-Einstellung "Blocksatz" (Customizer > Theme-Stil). Die Vorgabe "Wie gesetzt" ist der bisherige Satz, ohne Wahl aendert sich nichts
+2. "Ueberall" setzt den Fliesstext im Blocksatz mit Silbentrennung: Beitraege und Seiten, Ratgeber-Schritte, die Felder der Fehler & Loesungen, Mediathek, Auszuege, Autorenbox, Kommentare, Text-Widgets und die Kurztexte der Tool- und Trefferkarten. Ueberschriften, Zitate, zentrierter Text und Bedienelemente bleiben, wie sie sind
+3. "Nirgends" setzt allen Fliesstext linksbuendig - auch Absaetze, die im Editor auf Blocksatz stehen, und die Stellen, die das Theme bisher im Blocksatz setzt (Auszuege der Startseite, Service- und Feature-Texte)
+4. Druck kompakter, besonders bei den Tools: Grundschrift 10pt statt 12pt, engere Zeilen und Abstaende, Eingabefelder der Rechner nur so hoch wie ihr Wert, Ergebniszeilen und Tabellenzellen eng. Im Vergleich: Chili-Rechner 2 statt 4 Seiten, Drehmoment-Tabelle 1 statt 2, Zinsrechner und Ratgeber 2 statt 3, ein langer Beitrag 6 statt 8. Wer die Schrift am Bildschirm vergroessert hat, bekommt sie auch auf Papier entsprechend groesser
+5. Tabellen im Druck: nie eine einzelne Zeile allein am Seitenende oder auf der naechsten Seite - die ersten und letzten drei Zeilen bleiben beisammen, kurze Tabellen werden nicht geteilt
+6. Fehler behoben (Druck): Vor einem Diagramm zog eine Regel den ganzen Ergebnisblock mit auf die naechste Seite - beim Zinsrechner riss die Tabelle auseinander, obwohl sie auf die erste Seite passte. Die Schrittueberschriften der Ratgeber stehen wieder buendig neben ihrer Nummer
+7. Format-LEDs an Beitraegen ueberarbeitet: weich in die Oberflaeche eingelassen, ohne harte Kanten - Linse mit Glanzlicht und klaren Farben statt trueber Scheiben mit schwarzem Hof, Schein in der eigenen Farbe, der weich auslaeuft (im hellen Farbschema schwaecher). "Status" hatte einen blauen Koerper mit gruenem Schein, jetzt eine eigene Farbe. Beim Ueberfahren geht die LED wie bisher gestuft aus und an
+8. Uebersetzt in alle Sprachen des Themes; DESIGN.md beschreibt Blocksatz, Druck und LED
+9. Tests: tests/print.test.mjs (Grundschrift, Felder, Tabellen, Diagramme, Ueberschriften), tests/content-led.test.mjs (eine Farbe je Format, Linse nur aus dem Token), tests/style-options.test.mjs (neue Einstellung, Blocksatz nur ueber das Token, keine Ueberschrift im Blocksatz)
+
 #### Version 3.89.0:
 
 1. Neue Stil-Einstellung "Leseansicht" (Customizer > Theme-Stil) fuer Beitraege. Die Vorgabe "Widgets" ist der bisherige Beitrag, ohne Wahl aendert sich nichts
