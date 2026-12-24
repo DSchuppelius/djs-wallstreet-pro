@@ -2857,3 +2857,19 @@ msgstr "Projets"
 #: template/about-us.php
 msgid "Team"
 msgstr "Équipe"
+
+#: functions/theme/style_options.php
+msgid "Header when scrolling"
+msgstr "En-tête au défilement"
+
+#: functions/theme/style_options.php
+msgid "How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header."
+msgstr "L’apparence de l’en-tête fixe dès que la page défile. L’île flotte avec un peu d’espace jusqu’aux bords et a des extrémités arrondies ; les boutons des cookies et de l’accessibilité deviennent ronds et se placent à ses extrémités. Uniquement avec l’en-tête fixe."
+
+#: functions/theme/style_options.php
+msgid "Bar (full width, line in the theme color)"
+msgstr "Barre (pleine largeur, ligne dans la couleur du thème)"
+
+#: functions/theme/style_options.php
+msgid "Island (floating with rounded ends and a glow in the theme color)"
+msgstr "Île (flottante avec des extrémités arrondies et une lueur dans la couleur du thème)"

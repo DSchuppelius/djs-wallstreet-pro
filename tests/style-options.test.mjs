@@ -20,6 +20,10 @@
  *     Stelle (tiles.css). Eine neue Stelle ohne Knopfstile faellt hier auf.
  *   - Jede Variable ohne Ersatzwert in style-options.css ist irgendwo im CSS gesetzt.
  *   - Der Lichtfleck aus theme.js heisst wie im CSS.
+ *   - Regeln am Umbruchpunkt des Menues (70rem) beginnen mit html.<Klasse>: tools/nav-compact.mjs stellt
+ *     sie unter html:not(.nav-compact) bzw. html.nav-compact - vor einer Klasse ohne html, die selbst am
+ *     <html> steht, traefe der Selektor nie (eingeklapptes Menue am Desktop). Geprueft im gebauten
+ *     theme.css: keine Bedingung an <html> vor einer Stil-Klasse.
  */
 import { readFileSync, readdirSync } from "node:fs";
 
@@ -128,7 +132,7 @@ pruefe("style-options.css enthaelt Regeln", regeln.length > 20, String(regeln.le
 const imCss = new Set();
 for (const regel of regeln) {
     for (const selektor of regel.selektoren) {
-        const vorn = selektor.match(/^(?::is\(([^)]*)\)|(\.[a-z]+-[a-z]+))(?![a-z-])/);
+        const vorn = selektor.match(/^(?:html)?(?::is\(([^)]*)\)|(\.[a-z]+-[a-z]+))(?![a-z-])/);
         const genannt = vorn ? (vorn[1] ? vorn[1].split(",").map((k) => k.trim()) : [vorn[2]]) : [];
         const gueltig = genannt.length > 0 && genannt.every((k) => k.startsWith(".") && klassen.has(k.slice(1)));
         pruefe("Selektor beginnt mit der Klasse eines gewaehlten Werts", gueltig, selektor);
@@ -201,7 +205,7 @@ const knopfSelektoren = [...regelnJeDatei.values()]
     .flat()
     .filter((r) => [...werteAus(r.rumpf).keys()].some((name) => !name.startsWith("--")))
     .flatMap((r) => r.selektoren);
-const hatStil = (stil, selektor) => knopfSelektoren.some((s) => s.startsWith(`.buttons-${stil} `) && s.includes(selektor));
+const hatStil = (stil, selektor) => knopfSelektoren.some((s) => /^(?:html)?\./.test(s) && s.replace(/^html/, "").startsWith(`.buttons-${stil} `) && s.includes(selektor));
 let glanzStellen = 0;
 for (const datei of cssDateien.filter((d) => d !== "style-options.css")) {
     for (const regel of regelnJeDatei.get(datei)) {
@@ -227,6 +231,18 @@ const gesetzt = new Set([...alleCss.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((t) => 
 for (const [, name] of css.matchAll(/var\((--[a-z0-9-]+)\)/g)) {
     pruefe(`Variable ${name} ist im CSS gesetzt`, gesetzt.has(name) || /^--color-/.test(name));
 }
+
+// --- Umbruchpunkt des Menues: Stil-Klassen am <html> selbst ----------------------------------------
+for (const regel of regeln) {
+    if (!/\(width (?:>=|<) 70rem\)/.test(regel.kontext)) continue;
+    for (const selektor of regel.selektoren) {
+        pruefe("Regel am Umbruchpunkt des Menues beginnt mit html.<Klasse>", /^html[.:]/.test(selektor), selektor);
+    }
+}
+const gebaut = lies("assets/dist/theme.css");
+const klassenMuster = [...klassen].join("|");
+const falsch = [...gebaut.matchAll(new RegExp(`:where\\(html[^ ]*\\) \\.(?:${klassenMuster})(?![\\w-])[^{,]*`, "g"))].map((t) => t[0]);
+pruefe("theme.css: keine Bedingung an <html> vor einer Stil-Klasse (nav-compact)", falsch.length === 0, falsch.slice(0, 5).join("\n  "));
 
 // --- Lichtfleck -----------------------------------------------------------------------------------
 const js = lies("assets/js/theme.js");

@@ -2850,3 +2850,19 @@ msgstr "Projetos"
 #: template/about-us.php
 msgid "Team"
 msgstr "Equipa"
+
+#: functions/theme/style_options.php
+msgid "Header when scrolling"
+msgstr "Cabeçalho ao deslocar"
+
+#: functions/theme/style_options.php
+msgid "How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header."
+msgstr "Como o cabeçalho fixo fica quando a página se desloca. A ilha flutua com algum espaço até às margens e tem extremidades arredondadas; os botões de cookies e de acessibilidade ficam redondos e posicionam-se nas extremidades. Apenas com o cabeçalho fixo."
+
+#: functions/theme/style_options.php
+msgid "Bar (full width, line in the theme color)"
+msgstr "Barra (largura total, linha na cor do tema)"
+
+#: functions/theme/style_options.php
+msgid "Island (floating with rounded ends and a glow in the theme color)"
+msgstr "Ilha (flutuante com extremidades arredondadas e um brilho na cor do tema)"

@@ -1,5 +1,16 @@
 ### Versionhistory
 
+#### Version 3.88.0:
+
+1. Neue Stil-Einstellung "Kopfleiste beim Scrollen" (Customizer > Theme-Stil), nur mit festem Header. Die Vorgabe "Balken" ist die bisherige Leiste, ohne Wahl aendert sich nichts
+2. "Insel": Sobald die Seite scrollt, schwebt die Kopfleiste mit etwas Abstand zu den Raendern als Glasleiste mit runden Enden, Rahmen und Schein in der Themefarbe; sie blendet weich ein und folgt "Bewegung reduzieren". Neben ihr bleibt die Seite klickbar. Mit Admin-Leiste sitzt sie darunter, bei gestapelten Headern wird die Menueleiste zur Insel, auf schmalen Bildschirmen hat sie die Rundung der Kaesten und das offene Menue haengt mit gleichem Einzug darunter
+3. Cookie- und Barrierefreiheits-Knopf werden in der Insel rund und sitzen in ihren Enden, das Logo und die Werkzeuge ruecken entsprechend ein. Die aufgeklappte Schriftgroesse waechst als Kapsel
+4. Reiter-Header: der aktive und der ueberfahrene Menuepunkt werden in der Insel Pillen statt durchgehender Reiter. Das schraege Logofeld (Stil 5) endet am runden Inselende, mit Cookie-Knopf sitzt dieser darauf
+5. Fehler behoben: Das schraege Logofeld von Stil 5 war nur so hoch wie das Logo statt wie die Leiste (eine Regel der Reiter-Leiste ueberstimmte es seit 3.0.0); jetzt wieder ueber die volle Hoehe wie im alten Theme
+6. Fehler behoben (3.86.0): Wo das Menue auf dem Desktop hinter den Menue-Knopf klappt, behielt dieser bei den Knopfstilen "Satin" und "Glas" seinen Glanz - die Regeln am Umbruch erreichten das <html> nicht
+7. Uebersetzt in alle Sprachen des Themes; DESIGN.md beschreibt die Insel und wie Regeln am Umbruch des Menues fuer Klassen am <html> geschrieben werden
+8. Tests: tests/style-options.test.mjs (neue Einstellung, Regeln ab und unter 70rem beginnen mit html., im Bau steht keine Stil-Klasse hinter :where(html...))
+
 #### Version 3.87.0:
 
 1. Neue Stil-Einstellung "Abschnittskoepfe" (Customizer > Theme-Stil). Die Vorgabe "Mittig" ist der bisherige Kopf, ohne Wahl aendert sich nichts

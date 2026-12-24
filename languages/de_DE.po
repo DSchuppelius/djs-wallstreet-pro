@@ -5029,3 +5029,19 @@ msgstr "Partner"
 #: functions/theme/style_options.php
 msgid "Profile"
 msgstr "Profil"
+
+#: functions/theme/style_options.php
+msgid "Header when scrolling"
+msgstr "Kopfleiste beim Scrollen"
+
+#: functions/theme/style_options.php
+msgid "How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header."
+msgstr "Wie die feste Kopfleiste aussieht, sobald die Seite scrollt. Die Insel schwebt mit etwas Abstand zu den Rändern und hat runde Enden; der Cookie- und der Barrierefreiheits-Knopf werden rund und sitzen an ihren Enden. Nur mit fester Kopfleiste."
+
+#: functions/theme/style_options.php
+msgid "Bar (full width, line in the theme color)"
+msgstr "Balken (volle Breite, Linie in der Themefarbe)"
+
+#: functions/theme/style_options.php
+msgid "Island (floating with rounded ends and a glow in the theme color)"
+msgstr "Insel (schwebend mit runden Enden und Schein in der Themefarbe)"

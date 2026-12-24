@@ -2854,3 +2854,19 @@ msgstr "Projecten"
 #: template/about-us.php
 msgid "Team"
 msgstr "Team"
+
+#: functions/theme/style_options.php
+msgid "Header when scrolling"
+msgstr "Header bij scrollen"
+
+#: functions/theme/style_options.php
+msgid "How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header."
+msgstr "Hoe de vaste header eruitziet zodra de pagina scrolt. Het eiland zweeft met wat ruimte tot de randen en heeft ronde uiteinden; de cookie- en de toegankelijkheidsknop worden rond en zitten aan de uiteinden. Alleen met een vaste header."
+
+#: functions/theme/style_options.php
+msgid "Bar (full width, line in the theme color)"
+msgstr "Balk (volle breedte, lijn in de themakleur)"
+
+#: functions/theme/style_options.php
+msgid "Island (floating with rounded ends and a glow in the theme color)"
+msgstr "Eiland (zwevend met ronde uiteinden en een gloed in de themakleur)"

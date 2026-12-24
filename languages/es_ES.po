@@ -3525,3 +3525,19 @@ msgstr "Equipo"
 #: template-single/single-portfolio.php
 msgid "Clients"
 msgstr "Clientes"
+
+#: functions/theme/style_options.php
+msgid "Header when scrolling"
+msgstr "Cabecera al desplazar"
+
+#: functions/theme/style_options.php
+msgid "How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header."
+msgstr "Cómo se ve la cabecera fija en cuanto la página se desplaza. La isla flota con algo de espacio hasta los bordes y tiene extremos redondeados; los botones de cookies y de accesibilidad se vuelven redondos y se sitúan en sus extremos. Solo con la cabecera fija."
+
+#: functions/theme/style_options.php
+msgid "Bar (full width, line in the theme color)"
+msgstr "Barra (ancho completo, línea en el color del tema)"
+
+#: functions/theme/style_options.php
+msgid "Island (floating with rounded ends and a glow in the theme color)"
+msgstr "Isla (flotante con extremos redondeados y un brillo en el color del tema)"

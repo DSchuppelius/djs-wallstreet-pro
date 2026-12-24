@@ -2786,3 +2786,19 @@ msgstr "Projeler"
 #: template/about-us.php
 msgid "Team"
 msgstr "Ekip"
+
+#: functions/theme/style_options.php
+msgid "Header when scrolling"
+msgstr "Kaydırırken üst bilgi"
+
+#: functions/theme/style_options.php
+msgid "How the fixed header looks once the page scrolls. The island floats with some space to the edges and has rounded ends; the cookie and accessibility buttons turn round and sit at its ends. Only with the fixed header."
+msgstr "Sayfa kaydırıldığında sabit üst bilginin nasıl göründüğü. Ada kenarlara biraz mesafeyle süzülür ve uçları yuvarlaktır; çerez ve erişilebilirlik düğmeleri yuvarlaklaşır ve uçlarına yerleşir. Yalnızca sabit üst bilgiyle."
+
+#: functions/theme/style_options.php
+msgid "Bar (full width, line in the theme color)"
+msgstr "Şerit (tam genişlik, tema renginde çizgi)"
+
+#: functions/theme/style_options.php
+msgid "Island (floating with rounded ends and a glow in the theme color)"
+msgstr "Ada (yuvarlak uçlu, süzülen ve tema renginde parıltılı)"
