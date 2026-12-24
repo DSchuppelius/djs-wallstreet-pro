@@ -9,7 +9,8 @@
  *
  * Leseansicht: Inhaltsverzeichnis eines Beitrags am Anfang der Seitenspalte (functions/theme/reading.php).
  * Es laeuft beim Lesen mit; folgen Widgets, laufen sie unter ihm durch (style-options.css). Unterueberschriften
- * stehen eingerueckt in einer Liste unter ihrer Ueberschrift, nur die oberste Ebene ist nummeriert.
+ * stehen eingerueckt in einer Liste unter ihrer Ueberschrift, nur die oberste Ebene ist nummeriert. Das Symbol vor
+ * dem Titel folgt der Stil-Einstellung "Symbole in der Seitenspalte" wie die der Widgets (widget-icons.php).
  * assets/js/reading.js hakt erledigte Abschnitte ab, hebt den aktuellen hervor (aria-current) und zeigt, wie
  * viel gelesen ist; ohne Skript bleiben die Verweise und die Lesezeit.
  * $args: toc (['id' => ..., 'text' => ..., 'level' => 2..6]), post.
@@ -27,7 +28,7 @@ $number = 0;
 $before = 0; ?>
 <div class="sidebar-section reading-side">
     <nav class="reading-toc" aria-labelledby="reading-toc-title" data-reading-toc>
-        <h2 class="reading-toc__title" id="reading-toc-title"><span class="material-icons widget-icon" aria-hidden="true">toc</span><?php esc_html_e("Contents", "djs-wallstreet-pro"); ?></h2>
+        <h2 class="reading-toc__title" id="reading-toc-title"><?php if (djs_widget_icons_enabled()) { ?><span class="material-icons widget-icon" aria-hidden="true">toc</span><?php } ?><?php esc_html_e("Contents", "djs-wallstreet-pro"); ?></h2>
         <ol class="reading-toc__list">
             <?php foreach (array_values($toc) as $n => $entry) {
                 $depth = $depths[$n];

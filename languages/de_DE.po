@@ -5117,8 +5117,8 @@ msgid "Sidebar icons"
 msgstr "Symbole in der Seitenspalte"
 
 #: functions/theme/style_options.php
-msgid "Icon in the theme color in front of the widget titles of the sidebar. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none."
-msgstr "Symbol in Themefarbe vor den Widget-Titeln der Seitenspalte. Es passt zur Art des Widgets (Suche, Kategorien, Archiv, Kommentare ...), Widgets nur mit Text bekommen ein Text-Symbol. In den Einstellungen einer Widget-Gruppe oder eines klassischen Widgets lässt sich ein anderes oder keins wählen."
+msgid "Icon in the theme color in front of the titles of the sidebar: the widgets and the table of contents of the reading view. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none."
+msgstr "Symbol in Themefarbe vor den Titeln der Seitenspalte: den Widgets und dem Inhaltsverzeichnis der Leseansicht. Es passt zur Art des Widgets (Suche, Kategorien, Archiv, Kommentare ...), Widgets nur mit Text bekommen ein Text-Symbol. In den Einstellungen einer Widget-Gruppe oder eines klassischen Widgets lässt sich ein anderes oder keins wählen."
 
 #: functions/theme/style_options.php
 msgid "Without icons (as before)"

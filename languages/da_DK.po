@@ -2936,8 +2936,8 @@ msgid "Sidebar icons"
 msgstr "Sidebjælkeikoner"
 
 #: functions/theme/style_options.php
-msgid "Icon in the theme color in front of the widget titles of the sidebar. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none."
-msgstr "Ikon i temafarven foran widgettitlerne i sidebjælken. Det passer til widgettypen (søgning, kategorier, arkiv, kommentarer ...), widgets med kun tekst får et tekstikon. I indstillingerne for en widgetgruppe eller en klassisk widget kan du vælge et andet eller intet."
+msgid "Icon in the theme color in front of the titles of the sidebar: the widgets and the table of contents of the reading view. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none."
+msgstr "Ikon i temafarven foran titlerne i sidebjælken: widgets og indholdsfortegnelsen i læsevisningen. Det passer til widgettypen (søgning, kategorier, arkiv, kommentarer ...), widgets med kun tekst får et tekstikon. I indstillingerne for en widgetgruppe eller en klassisk widget kan du vælge et andet eller intet."
 
 #: functions/theme/style_options.php
 msgid "Without icons (as before)"

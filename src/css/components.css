@@ -769,8 +769,8 @@
         font-style: var(--widget-font-style, normal);
     }
 
-    /* Symbol vorn im Titel, in Themefarbe: Inhaltsverzeichnis der Leseansicht immer, Widgets mit der Stil-Einstellung
-       "Symbole in der Seitenspalte" (functions/widget/widget-icons.php). Titel mit Symbol stehen als Zeile:
+    /* Symbol vorn im Titel, in Themefarbe: Widgets und Inhaltsverzeichnis der Leseansicht mit der Stil-Einstellung
+       "Symbole in der Seitenspalte" (functions/widget/widget-icons.php, reading-toc.php). Titel mit Symbol stehen als Zeile:
        style-options.css, die Beschriftung des Suchblocks plugins.css (ungelayerte Regel von WordPress). */
     .widget-icon {
         flex: none;

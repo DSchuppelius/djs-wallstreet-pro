@@ -1036,8 +1036,10 @@
         margin-bottom: 2.875rem;
     }
 
-    /* Das Band liegt auch hinter der Beschriftung des Suchblocks (sie ist sein Titel, plugins.css) */
-    .has-frame .page-shell .sidebar-widget:has(> :is(.sidebar-widget-title, .widget-title, h2, h3), > .wp-block-search > .wp-block-search__label:not(.screen-reader-text))::before {
+    /* Das Band liegt auch hinter der Beschriftung des Suchblocks (sie ist sein Titel, plugins.css). Die Bedingung
+       steht in :where() und zaehlt nicht zur Spezifitaet: Die Regel fuer Folge-Widgets weiter unten muss das Band
+       verschieben koennen, sonst steht es 8px ueber ihrem Titel. */
+    .has-frame .page-shell .sidebar-widget:where(:has(> :is(.sidebar-widget-title, .widget-title, h2, h3), > .wp-block-search > .wp-block-search__label:not(.screen-reader-text)))::before {
         content: "";
         position: absolute;
         top: -0.5rem;

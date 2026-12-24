@@ -184,7 +184,7 @@ function djs_style_option_texts(): array {
         ],
         'sidebar_icons' => [
             'label' => __('Sidebar icons', 'djs-wallstreet-pro'),
-            'description' => __('Icon in the theme color in front of the widget titles of the sidebar. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none.', 'djs-wallstreet-pro'),
+            'description' => __('Icon in the theme color in front of the titles of the sidebar: the widgets and the table of contents of the reading view. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none.', 'djs-wallstreet-pro'),
             'choices' => [
                 'plain' => __('Without icons (as before)', 'djs-wallstreet-pro'),
                 'icons' => __('With icons (matching the widget, can be chosen per widget)', 'djs-wallstreet-pro'),
