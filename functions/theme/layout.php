@@ -35,7 +35,8 @@ function djs_layout_start(array $args = []): void {
         'wide'    => false,
     ]);
 
-    if ($args['sidebar'] !== 'none' && !is_active_sidebar($args['area'])) {
+    // Ohne Widgets keine Seitenspalte - es sei denn, die Leseansicht braucht sie fuer das Inhaltsverzeichnis
+    if ($args['sidebar'] !== 'none' && !is_active_sidebar($args['area']) && !djs_reading_side($args['area'])) {
         $args['sidebar'] = 'none';
     }
 

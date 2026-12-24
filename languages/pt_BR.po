@@ -2870,3 +2870,49 @@ msgstr "Barra (largura total, linha na cor do tema)"
 #: functions/theme/style_options.php
 msgid "Island (floating with rounded ends and a glow in the theme color)"
 msgstr "Ilha (flutuante com pontas arredondadas e um brilho na cor do tema)"
+
+#: functions/theme/style_options.php
+msgid "Reading view"
+msgstr "Modo de leitura"
+
+#: functions/theme/style_options.php
+msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar."
+msgstr "Barra lateral dos posts. Conteúdo a inicia com um sumário dos subtítulos que acompanha a leitura: as seções concluídas são marcadas e a atual é destacada. O tempo de leitura e as palavras aparecem abaixo do título, e a linha do cabeçalho fixo se preenche com o progresso da leitura. Os widgets vêm no final da barra lateral."
+
+#: functions/theme/style_options.php
+msgid "Widgets (as before)"
+msgstr "Widgets (como antes)"
+
+#: functions/theme/style_options.php
+msgid "Contents (table of contents, reading time and progress)"
+msgstr "Conteúdo (sumário, tempo de leitura e progresso)"
+
+#. translators: %s: reading time in minutes
+#: template-parts/content/content-single.php
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] "%s min de leitura"
+msgstr[1] "%s min de leitura"
+
+#. translators: %s: number of words
+#: template-parts/content/content-single.php
+msgid "%s word"
+msgid_plural "%s words"
+msgstr[0] "%s palavra"
+msgstr[1] "%s palavras"
+
+#: template-parts/content/reading-toc.php
+msgid "Contents"
+msgstr "Conteúdo"
+
+#. translators: %s: reading time in minutes
+#: template-parts/content/reading-toc.php
+msgid "%s min"
+msgid_plural "%s min"
+msgstr[0] "%s min"
+msgstr[1] "%s min"
+
+#. translators: %s: share of the post already read, e.g. "53 %"
+#: template-parts/content/reading-toc.php
+msgid "%s read"
+msgstr "%s lido"

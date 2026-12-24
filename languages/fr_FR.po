@@ -2873,3 +2873,49 @@ msgstr "Barre (pleine largeur, ligne dans la couleur du thème)"
 #: functions/theme/style_options.php
 msgid "Island (floating with rounded ends and a glow in the theme color)"
 msgstr "Île (flottante avec des extrémités arrondies et une lueur dans la couleur du thème)"
+
+#: functions/theme/style_options.php
+msgid "Reading view"
+msgstr "Vue de lecture"
+
+#: functions/theme/style_options.php
+msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar."
+msgstr "Barre latérale des articles. Contenu la commence par une table des matières des intertitres qui suit la lecture : les sections terminées sont cochées, la section en cours est mise en évidence. Le temps de lecture et le nombre de mots s’affichent sous le titre, la ligne de l’en-tête fixe se remplit avec la progression de la lecture. Les widgets suivent à la fin de la barre latérale."
+
+#: functions/theme/style_options.php
+msgid "Widgets (as before)"
+msgstr "Widgets (comme avant)"
+
+#: functions/theme/style_options.php
+msgid "Contents (table of contents, reading time and progress)"
+msgstr "Contenu (table des matières, temps de lecture et progression)"
+
+#. translators: %s: reading time in minutes
+#: template-parts/content/content-single.php
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] "%s min de lecture"
+msgstr[1] "%s min de lecture"
+
+#. translators: %s: number of words
+#: template-parts/content/content-single.php
+msgid "%s word"
+msgid_plural "%s words"
+msgstr[0] "%s mot"
+msgstr[1] "%s mots"
+
+#: template-parts/content/reading-toc.php
+msgid "Contents"
+msgstr "Sommaire"
+
+#. translators: %s: reading time in minutes
+#: template-parts/content/reading-toc.php
+msgid "%s min"
+msgid_plural "%s min"
+msgstr[0] "%s min"
+msgstr[1] "%s min"
+
+#. translators: %s: share of the post already read, e.g. "53 %"
+#: template-parts/content/reading-toc.php
+msgid "%s read"
+msgstr "%s lu"

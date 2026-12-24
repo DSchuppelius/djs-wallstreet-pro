@@ -2864,3 +2864,49 @@ msgstr "Bjælke (fuld bredde, linje i temafarven)"
 #: functions/theme/style_options.php
 msgid "Island (floating with rounded ends and a glow in the theme color)"
 msgstr "Ø (svævende med runde ender og et skær i temafarven)"
+
+#: functions/theme/style_options.php
+msgid "Reading view"
+msgstr "Læsevisning"
+
+#: functions/theme/style_options.php
+msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar."
+msgstr "Sidebjælken i indlæg. Indhold starter den med en indholdsfortegnelse over mellemoverskrifterne, der følger med under læsningen: Færdige afsnit krydses af, det aktuelle fremhæves. Læsetid og ord står under titlen, linjen i den faste header fyldes med læsefremskridtet. Widgets følger i slutningen af sidebjælken."
+
+#: functions/theme/style_options.php
+msgid "Widgets (as before)"
+msgstr "Widgets (som hidtil)"
+
+#: functions/theme/style_options.php
+msgid "Contents (table of contents, reading time and progress)"
+msgstr "Indhold (indholdsfortegnelse, læsetid og fremskridt)"
+
+#. translators: %s: reading time in minutes
+#: template-parts/content/content-single.php
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] "%s min. læsning"
+msgstr[1] "%s min. læsning"
+
+#. translators: %s: number of words
+#: template-parts/content/content-single.php
+msgid "%s word"
+msgid_plural "%s words"
+msgstr[0] "%s ord"
+msgstr[1] "%s ord"
+
+#: template-parts/content/reading-toc.php
+msgid "Contents"
+msgstr "Indhold"
+
+#. translators: %s: reading time in minutes
+#: template-parts/content/reading-toc.php
+msgid "%s min"
+msgid_plural "%s min"
+msgstr[0] "%s min."
+msgstr[1] "%s min."
+
+#. translators: %s: share of the post already read, e.g. "53 %"
+#: template-parts/content/reading-toc.php
+msgid "%s read"
+msgstr "%s læst"

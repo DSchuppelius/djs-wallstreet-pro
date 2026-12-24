@@ -7,13 +7,14 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Stil-Einstellungen (Customizer: Theme-Stil): Flaechenton, Licht, Titel, Knoepfe, Abschnittskopf, Kopfleiste ... Jede ist eine
- * Auswahl aus festen Werten; der erste Wert ist die Vorgabe und der bisherige Stil, er setzt keine
+ * Stil-Einstellungen (Customizer: Theme-Stil): Flaechenton, Licht, Titel, Knoepfe, Abschnittskopf, Kopfleiste, Leseansicht ... Jede
+ * ist eine Auswahl aus festen Werten; der erste Wert ist die Vorgabe und der bisherige Stil, er setzt keine
  * Klasse. Jeder andere setzt am <html> die Klasse <Praefix>-<Wert> (Website: djs_html_theme_attr()
  * in frame.php, Block-Editor: scripts/editor.php). Am <html>, nicht am <body>: Der Flaechenton
  * tauscht Farb-Tokens, und Tokens, die tokens.css am :root aus anderen ableitet (--tool-card-face
  * aus --glass-panel), folgen nur, wenn der Tausch am selben Element geschieht.
- * Aussehen: Flaechenton in src/css/tokens.css, alles andere in src/css/style-options.css.
+ * Aussehen: Flaechenton in src/css/tokens.css, alles andere in src/css/style-options.css. Die
+ * Leseansicht gibt dazu Markup aus (functions/theme/reading.php).
  */
 defined("ABSPATH") || exit;
 
@@ -29,6 +30,7 @@ const DJS_STYLE_OPTIONS = [
     'button_style' => ['prefix' => 'buttons', 'values' => ['gloss', 'satin', 'glass']],
     'section_head' => ['prefix' => 'head', 'values' => ['center', 'start', 'kicker']],
     'header_scrolled' => ['prefix' => 'header', 'values' => ['bar', 'island']],
+    'reading_view' => ['prefix' => 'reading', 'values' => ['widgets', 'contents']],
 ];
 
 /**
@@ -157,6 +159,14 @@ function djs_style_option_texts(): array {
             'choices' => [
                 'bar' => __('Bar (full width, line in the theme color)', 'djs-wallstreet-pro'),
                 'island' => __('Island (floating with rounded ends and a glow in the theme color)', 'djs-wallstreet-pro'),
+            ],
+        ],
+        'reading_view' => [
+            'label' => __('Reading view', 'djs-wallstreet-pro'),
+            'description' => __('Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar.', 'djs-wallstreet-pro'),
+            'choices' => [
+                'widgets' => __('Widgets (as before)', 'djs-wallstreet-pro'),
+                'contents' => __('Contents (table of contents, reading time and progress)', 'djs-wallstreet-pro'),
             ],
         ],
     ];

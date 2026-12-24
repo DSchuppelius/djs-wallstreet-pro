@@ -95,6 +95,7 @@ $djs_dateien = [
     'theme/image_priority',
     'theme/color_schemes',
     'theme/layout',
+    'theme/reading',
     'theme/section_background',
     'theme/link_names',
     'theme/form_names',

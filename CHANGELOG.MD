@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.89.0:
+
+1. Neue Stil-Einstellung "Leseansicht" (Customizer > Theme-Stil) fuer Beitraege. Die Vorgabe "Widgets" ist der bisherige Beitrag, ohne Wahl aendert sich nichts
+2. "Inhalt": Die Seitenspalte beginnt mit einem Inhaltsverzeichnis aus den Zwischenueberschriften, das beim Lesen mitlaeuft - erledigte Abschnitte mit Haken, der aktuelle hervorgehoben, darunter Lesezeit und wie viel gelesen ist. Die Flaeche reicht bis zu den Widgets, die am Ende der Spalte folgen; ein langes Verzeichnis rollt fuer sich. Es erscheint ab zwei Zwischenueberschriften, auch wenn die Seitenspalte keine Widgets hat
+3. Unter dem Titel stehen Lesezeit und Woerter, die Linie der festen Kopfleiste fuellt sich mit dem Lesefortschritt (in der Insel an ihrer Unterkante). Auf schmalen Bildschirmen bleiben diese beiden, das Verzeichnis entfaellt dort
+4. Die Zwischenueberschriften bekommen Sprungmarken aus ihrem Text (vorhandene bleiben), die Verweise funktionieren auch ohne Skript; der aktuelle Abschnitt ist fuer Screenreader markiert (aria-current). Das Skript laedt nur auf Beitraegen mit Leseansicht
+5. Uebersetzt in alle Sprachen des Themes, mit Pluralformen; DESIGN.md beschreibt die Leseansicht
+6. Tests: tests/reading.test.php (Woerter, Lesezeit, Sprungmarken, Vorlagen, Skript und CSS passen zusammen), tests/style-options.test.mjs (neue Einstellung)
+
 #### Version 3.88.0:
 
 1. Neue Stil-Einstellung "Kopfleiste beim Scrollen" (Customizer > Theme-Stil), nur mit festem Header. Die Vorgabe "Balken" ist die bisherige Leiste, ohne Wahl aendert sich nichts
