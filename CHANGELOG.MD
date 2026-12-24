@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.92.2:
+
+1. Fester Footer: Das Info-Symbol steht mittig ueber "Nach oben", auf derselben senkrechten Achse - bisher sass der Kreis 10px links davon (25px Abstand und 80px Breite gegen 20px und 70px). Beide nehmen Abstand zum Rand und Breite jetzt aus denselben Variablen (--scrollup-right, --scrollup-width); auf Telefonen verkleinert plugins.css "Nach oben" ebenfalls ueber sie
+2. Tests: tests/footer-corner.test.mjs (neu: gemeinsame Variablen, keine Regel mit eigenen Werten fuer Abstand oder Breite der beiden, Kreis mittig im Knopf); DESIGN.md beschreibt die Ecke
+
 #### Version 3.92.1:
 
 1. Fehler behoben (seit 3.92.0): Im Rahmen standen die Titel der Widgets nicht mehr mittig in ihrem Band - ab dem zweiten Widget lag das Band 8px zu hoch, nur "Inhalt" und das erste Widget sassen richtig. Die Regel des Bands war mit der Beschriftung des Suchblocks gewichtiger geworden als die, die es bei folgenden Widgets mitrueckt; ihre Bedingung zaehlt jetzt nicht mehr zur Gewichtung (:where)
