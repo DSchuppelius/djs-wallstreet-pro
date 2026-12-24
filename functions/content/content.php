@@ -234,6 +234,16 @@ add_filter("the_content", static function ($content) {
     return is_string($result) ? $result : $content;
 }, 20);
 
+// Tabellenkoepfe bleiben beim Scrollen stehen (assets/js/table-head.js, plugins.css): Das Skript wird nur
+// geladen, wenn der Inhalt eine Tabelle hat. Die Rechner der Toolbox laden es selbst
+// (template-parts/tool/single.php) - ihre Ergebnistabellen entstehen erst im Browser.
+add_filter("the_content", static function ($content) {
+    if (is_string($content) && stripos($content, "<table") !== false) {
+        djs_use_script("table-head");
+    }
+    return $content;
+}, 20);
+
 // Block "Reiter" (WordPress): Jedes Feld traegt den Namen seines Reiters als data-label. Auf Papier
 // entfaellt die Reiterleiste, und print.css setzt den Namen als Ueberschrift ueber das Feld - sonst
 // stuenden die Felder ohne Zuordnung untereinander.

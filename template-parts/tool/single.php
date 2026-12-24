@@ -28,6 +28,8 @@ $layout = djs_tool_style("single", (string) ($args["layout"] ?? ""));
 
 // Merken, zuletzt benutzt, Tabellen suchen und sortieren
 djs_use_script("tools");
+// Stehende Tabellenkoepfe - die Ergebnistabellen der Rechner entstehen erst im Browser
+djs_use_script("table-head");
 
 get_template_part("template-parts/index/index", "banner");
 

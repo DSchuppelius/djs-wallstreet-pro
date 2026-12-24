@@ -2879,8 +2879,8 @@ msgid "Reading view"
 msgstr "Vue de lecture"
 
 #: functions/theme/style_options.php
-msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar."
-msgstr "Barre latérale des articles. Contenu la commence par une table des matières des intertitres qui suit la lecture : les sections terminées sont cochées, la section en cours est mise en évidence. Le temps de lecture et le nombre de mots s’affichent sous le titre, la ligne de l’en-tête fixe se remplit avec la progression de la lecture. Les widgets suivent à la fin de la barre latérale."
+msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings, lower levels indented, that stays in view while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow below and scroll underneath it."
+msgstr "Barre latérale des articles. Contenu la commence par une table des matières des intertitres, niveaux inférieurs en retrait, qui reste visible pendant la lecture : les sections terminées sont cochées, la section en cours est mise en évidence. Le temps de lecture et le nombre de mots s’affichent sous le titre, la ligne de l’en-tête fixe se remplit avec la progression de la lecture. Les widgets suivent en dessous et défilent sous la table des matières."
 
 #: functions/theme/style_options.php
 msgid "Widgets (as before)"

@@ -718,6 +718,42 @@
         color: var(--color-primary-content);
     }
 
+    /* Man liest in einem Unterabschnitt: Die Ueberschriften darueber bekommen den Kreis in Themefarbe */
+    .reading-contents .reading-toc__link.is-within .reading-toc__mark {
+        border-color: var(--primary-surface);
+        color: var(--primary-text);
+    }
+
+    /* Unterueberschriften: eingerueckt, so dass ihr Kreis unter dem Text der Ueberschrift darueber steht
+       (Kreis + Abstand), etwas kleiner und ohne Nummer - der Kreis zeigt nur den Stand */
+    .reading-contents .reading-toc__sub {
+        display: grid;
+        gap: 0.125rem;
+        margin: 0.125rem 0 0;
+        padding: 0 0 0 2.375rem;
+        list-style: none;
+    }
+
+    .reading-contents .reading-toc__sub .reading-toc__sub {
+        padding-left: 1.875rem;
+    }
+
+    .reading-contents .reading-toc__sub .reading-toc__link {
+        min-height: 2.25rem;
+        padding-block: 0.4375rem;
+        font-size: 0.875rem;
+    }
+
+    .reading-contents .reading-toc__sub .reading-toc__mark {
+        width: 1.125rem;
+        height: 1.125rem;
+        margin-top: 0.0625rem;
+    }
+
+    .reading-contents .reading-toc__sub .reading-toc__check {
+        font-size: 0.75rem;
+    }
+
     .reading-contents .reading-toc__foot {
         display: flex;
         flex-wrap: wrap;
@@ -729,32 +765,71 @@
         font-size: 0.875rem;
     }
 
-    /* Neben dem Beitrag: Die Flaeche reicht bis zu den Widgets am Spaltenende, das Verzeichnis laeuft darin
-       mit (Abstand oben wie die Kaesten der Ratgeber). Passt es nicht in die Hoehe, rollt die Liste. */
+    /* Neben dem Beitrag laeuft das Verzeichnis beim Lesen ueber die ganze Laenge der Spalte mit (Abstand oben
+       wie die Kaesten der Ratgeber). Die Spalte ist dafuer so hoch wie der Beitrag. Passt es nicht in die Hoehe,
+       rollt die Liste - Kasten und Verzeichnis sind Spalten aus Flex-Elementen, die schrumpfen duerfen.
+         - Allein in der Spalte (hoechstens eine Fuellflaeche danach): Die Flaeche reicht bis zum Spaltenende,
+           das Verzeichnis laeuft darin mit.
+         - Mit Widgets darunter: Der ganze Kasten bleibt stehen und die Widgets laufen unter ihm durch. Sein Glas
+           ist dafuer deckend wie die verkleinerte Kopfleiste: der Verlauf der Seitenspalte auf ihrer tiefen
+           Flaeche, dahinter so unscharf wie die Glaskarten - durchscheinender Text stuende sonst in seinem.
+           Er nimmt hoechstens 60 % des Fensters ein, darunter bleibt Platz fuer die Widgets.
+           Klebte nur das Verzeichnis in seiner Flaeche, liefe es nur so weit mit, wie die Widgets Platz liessen -
+           bei kurzen Beitraegen gar nicht. */
     @media (width >= 62rem) {
         .reading-contents .layout:has(> .layout__sidebar > .reading-side) > .layout__sidebar {
             align-self: stretch;
         }
 
         .reading-contents .layout__sidebar > .reading-side {
+            display: flex;
             flex: 1 0 auto;
+            flex-direction: column;
         }
 
-        .reading-contents .layout__sidebar:has(> .reading-side) > :not(.reading-side) {
+        .reading-contents .layout__sidebar > .reading-side:not(:has(~ :not(.columnfiller, script, style, template))) ~ * {
             flex-grow: 0;
         }
 
         .reading-contents .reading-toc {
             position: sticky;
             top: calc(var(--sticky-offset, 0px) + 1.25rem);
-            grid-template-rows: auto minmax(0, 1fr) auto;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
             max-height: calc(100vh - var(--sticky-offset, 0px) - 2.5rem);
         }
 
         .reading-contents .reading-toc__list {
+            flex: 0 1 auto;
+            min-height: 0;
             overflow-y: auto;
             overscroll-behavior: contain;
             scrollbar-width: thin;
+        }
+
+        .reading-contents .layout__sidebar > .reading-side:has(~ :not(.columnfiller, script, style, template)) {
+            position: sticky;
+            top: calc(var(--sticky-offset, 0px) + 1.25rem);
+            z-index: 3;
+            flex: none;
+            max-height: min(calc(100vh - var(--sticky-offset, 0px) - 2.5rem), 60vh);
+            background-color: var(--glass-panel-deep);
+            -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(125%);
+            backdrop-filter: blur(var(--surface-blur)) saturate(125%);
+        }
+
+        .reading-contents .layout__sidebar > .reading-side:has(~ :not(.columnfiller, script, style, template)) > .reading-toc {
+            position: static;
+            max-height: none;
+        }
+
+        /* Ohne Rahmen liegen die Widgets direkt auf dem Hintergrund: Der stehende Kasten bekommt dann Polster,
+           Rundung und Kante der Seitenspalte im Rahmen */
+        .reading-contents body:not(.has-frame) .layout__sidebar > .reading-side:has(~ :not(.columnfiller, script, style, template)) {
+            padding: clamp(1.25rem, 2.5vw, 1.875rem) clamp(1rem, 2vw, 1.25rem);
+            border-radius: var(--radius-panel);
+            box-shadow: inset 0 1px 0 var(--glass-shine);
         }
     }
 

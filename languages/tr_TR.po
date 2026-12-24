@@ -2808,8 +2808,8 @@ msgid "Reading view"
 msgstr "Okuma görünümü"
 
 #: functions/theme/style_options.php
-msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar."
-msgstr "Yazıların kenar çubuğu. İçindekiler seçeneği onu, okurken eşlik eden ara başlıklardan oluşan bir içindekiler tablosuyla başlatır: Biten bölümler işaretlenir, geçerli bölüm vurgulanır. Okuma süresi ve kelime sayısı başlığın altında yer alır, sabit üst bilginin çizgisi okuma ilerlemesiyle dolar. Bileşenler kenar çubuğunun sonunda gelir."
+msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings, lower levels indented, that stays in view while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow below and scroll underneath it."
+msgstr "Yazıların kenar çubuğu. İçindekiler seçeneği onu, alt düzeyleri girintili ara başlıklardan oluşan ve okurken görünür kalan bir içindekiler tablosuyla başlatır: Biten bölümler işaretlenir, geçerli bölüm vurgulanır. Okuma süresi ve kelime sayısı başlığın altında yer alır, sabit üst bilginin çizgisi okuma ilerlemesiyle dolar. Bileşenler altında gelir ve tablonun altından kayar."
 
 #: functions/theme/style_options.php
 msgid "Widgets (as before)"

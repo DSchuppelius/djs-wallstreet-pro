@@ -854,9 +854,21 @@
     }
 
     /* Nichts abschneiden: was am Bildschirm in sich scrollt, steht auf Papier ganz da */
-    .entry-content :is(pre, code, .table-wrap, .wp-block-table, .wp-block-code) {
+    .entry-content :is(pre, code, .table-wrap, .wp-block-table, .wp-block-code, .table-box, .table-flat) {
         max-height: none !important;
         overflow: visible !important;
+    }
+
+    /* Der Kopf steht am Bildschirm (table-head.js), auf Papier wiederholt er sich je Seite */
+    .entry-content table th {
+        position: static !important;
+        box-shadow: none !important;
+    }
+
+    .entry-content .djs-pt[data-head-stuck] th {
+        background: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
     }
 
     .entry-content pre {

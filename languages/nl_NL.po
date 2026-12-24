@@ -2876,8 +2876,8 @@ msgid "Reading view"
 msgstr "Leesweergave"
 
 #: functions/theme/style_options.php
-msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar."
-msgstr "Zijbalk van berichten. Inhoud begint hem met een inhoudsopgave van de tussenkoppen die meeloopt tijdens het lezen: afgeronde secties worden afgevinkt, de huidige wordt gemarkeerd. Leestijd en woorden staan onder de titel, de lijn van de vaste header vult zich met de leesvoortgang. De widgets volgen aan het einde van de zijbalk."
+msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings, lower levels indented, that stays in view while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow below and scroll underneath it."
+msgstr "Zijbalk van berichten. Inhoud begint hem met een inhoudsopgave van de tussenkoppen, diepere niveaus ingesprongen, die tijdens het lezen in beeld blijft: afgeronde secties worden afgevinkt, de huidige wordt gemarkeerd. Leestijd en woorden staan onder de titel, de lijn van de vaste header vult zich met de leesvoortgang. De widgets volgen eronder en schuiven onder de inhoudsopgave door."
 
 #: functions/theme/style_options.php
 msgid "Widgets (as before)"

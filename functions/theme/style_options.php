@@ -164,7 +164,7 @@ function djs_style_option_texts(): array {
         ],
         'reading_view' => [
             'label' => __('Reading view', 'djs-wallstreet-pro'),
-            'description' => __('Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar.', 'djs-wallstreet-pro'),
+            'description' => __('Sidebar of posts. Contents starts it with a table of contents of the subheadings, lower levels indented, that stays in view while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow below and scroll underneath it.', 'djs-wallstreet-pro'),
             'choices' => [
                 'widgets' => __('Widgets (as before)', 'djs-wallstreet-pro'),
                 'contents' => __('Contents (table of contents, reading time and progress)', 'djs-wallstreet-pro'),

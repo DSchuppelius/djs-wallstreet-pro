@@ -5,7 +5,9 @@
  *     steht. Als --read-progress (0 bis 1) an der Kopfleiste - deren Linie fuellt sich (style-options.css) -
  *     und als Anteil unter dem Inhaltsverzeichnis ("53 % gelesen").
  *   - Inhaltsverzeichnis: Aktuell ist der letzte Abschnitt, dessen Ueberschrift die Lesezeile (ein Drittel des
- *     sichtbaren Fensters unter der Kopfleiste) erreicht hat, alle davor sind erledigt; am Ende des Texts alle.
+ *     sichtbaren Fensters unter der Kopfleiste) erreicht hat. Ein Abschnitt davor ist erledigt, wenn auch sein
+ *     Ende erreicht ist - die naechste Ueberschrift gleicher oder hoeherer Ebene; sonst liest man gerade darin
+ *     (is-within: die Ueberschriften ueber dem aktuellen Unterabschnitt). Am Ende des Texts ist alles erledigt.
  *     Der aktuelle Verweis traegt aria-current="location". Passt die Liste nicht in die Hoehe, rollt sie so,
  *     dass er sichtbar bleibt.
  * Gelesen wird pro Bild einmal (requestAnimationFrame), geschrieben nur, was sich geaendert hat.
@@ -33,6 +35,18 @@
             }
             return document.getElementById(decoded) || document.getElementById(id);
         });
+        // Ebene je Verweis (verschachtelte Listen) und wo sein Abschnitt endet: beim naechsten Verweis, der
+        // nicht tiefer steht
+        const depths = links.map((link) => {
+            let depth = 0;
+            for (let el = link.parentElement; el && el !== list; el = el.parentElement) if (el.matches(".reading-toc__sub")) depth++;
+            return depth;
+        });
+        const ends = depths.map((depth, i) => {
+            let end = i + 1;
+            while (end < depths.length && depths[end] > depth) end++;
+            return end;
+        });
         const share = toc?.querySelector("[data-reading-progress]");
         const percent = new Intl.NumberFormat(doc.lang || undefined, { style: "percent", maximumFractionDigits: 0 });
         header?.classList.add("is-reading");
@@ -45,7 +59,7 @@
 
         const keepVisible = (link) => {
             if (!list || !link || list.scrollHeight <= list.clientHeight) return;
-            const top = link.offsetTop - list.offsetTop;
+            const top = link.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
             if (top < list.scrollTop) list.scrollTop = top;
             else if (top + link.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top + link.offsetHeight - list.clientHeight;
         };
@@ -75,7 +89,8 @@
             if (current !== lastCurrent) {
                 lastCurrent = current;
                 links.forEach((link, i) => {
-                    link.classList.toggle("is-done", i < current);
+                    link.classList.toggle("is-done", i < current && ends[i] <= current);
+                    link.classList.toggle("is-within", i < current && ends[i] > current);
                     link.classList.toggle("is-current", i === current);
                     if (i === current) link.setAttribute("aria-current", "location");
                     else link.removeAttribute("aria-current");
