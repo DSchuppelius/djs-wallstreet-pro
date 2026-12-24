@@ -2868,8 +2868,8 @@ msgid "Reading view"
 msgstr "Läsvy"
 
 #: functions/theme/style_options.php
-msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar."
-msgstr "Sidofältet i inlägg. Innehåll inleder det med en innehållsförteckning över mellanrubrikerna som följer med under läsningen: Avklarade avsnitt bockas av, det aktuella markeras. Lästid och ord står under rubriken, linjen i det fasta sidhuvudet fylls med läsframstegen. Widgetarna följer i slutet av sidofältet."
+msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings, lower levels indented, that stays in view while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow below and scroll underneath it."
+msgstr "Sidofältet i inlägg. Innehåll inleder det med en innehållsförteckning över mellanrubrikerna, djupare nivåer indragna, som stannar i bild under läsningen: Avklarade avsnitt bockas av, det aktuella markeras. Lästid och ord står under rubriken, linjen i det fasta sidhuvudet fylls med läsframstegen. Widgetarna följer nedanför och rullar in under förteckningen."
 
 #: functions/theme/style_options.php
 msgid "Widgets (as before)"

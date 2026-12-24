@@ -2815,8 +2815,8 @@ msgid "Reading view"
 msgstr "Режим чтения"
 
 #: functions/theme/style_options.php
-msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar."
-msgstr "Боковая колонка записей. «Содержание» начинает её с оглавления по подзаголовкам, которое следует за чтением: прочитанные разделы отмечаются галочкой, текущий выделяется. Время чтения и число слов стоят под заголовком, линия закреплённой шапки заполняется по мере чтения. Виджеты следуют в конце колонки."
+msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings, lower levels indented, that stays in view while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow below and scroll underneath it."
+msgstr "Боковая колонка записей. «Содержание» начинает её с оглавления по подзаголовкам, нижние уровни с отступом, которое остаётся на виду во время чтения: прочитанные разделы отмечаются галочкой, текущий выделяется. Время чтения и число слов стоят под заголовком, линия закреплённой шапки заполняется по мере чтения. Виджеты следуют ниже и прокручиваются под оглавлением."
 
 #: functions/theme/style_options.php
 msgid "Widgets (as before)"

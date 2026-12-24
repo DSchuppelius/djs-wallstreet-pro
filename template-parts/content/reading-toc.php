@@ -8,10 +8,11 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Leseansicht: Inhaltsverzeichnis eines Beitrags am Anfang der Seitenspalte (functions/theme/reading.php).
- * Die Flaeche reicht bis zu den Widgets, das Verzeichnis darin laeuft beim Lesen mit. assets/js/reading.js
- * hakt erledigte Abschnitte ab, hebt den aktuellen hervor (aria-current) und zeigt, wie viel gelesen ist;
- * ohne Skript bleiben die Verweise und die Lesezeit.
- * $args: toc (['id' => ..., 'text' => ...]), post.
+ * Es laeuft beim Lesen mit; folgen Widgets, laufen sie unter ihm durch (style-options.css). Unterueberschriften
+ * stehen eingerueckt in einer Liste unter ihrer Ueberschrift, nur die oberste Ebene ist nummeriert.
+ * assets/js/reading.js hakt erledigte Abschnitte ab, hebt den aktuellen hervor (aria-current) und zeigt, wie
+ * viel gelesen ist; ohne Skript bleiben die Verweise und die Lesezeit.
+ * $args: toc (['id' => ..., 'text' => ..., 'level' => 2..6]), post.
  */
 defined("ABSPATH") || exit;
 
@@ -20,14 +21,24 @@ $post = $args["post"] ?? null;
 if (!$toc || !$post instanceof WP_Post) {
     return;
 }
-$info = djs_reading_info($post); ?>
+$info   = djs_reading_info($post);
+$depths = djs_reading_depths($toc);
+$number = 0;
+$before = 0; ?>
 <div class="sidebar-section reading-side">
     <nav class="reading-toc" aria-labelledby="reading-toc-title" data-reading-toc>
         <h2 class="reading-toc__title" id="reading-toc-title"><span class="material-icons" aria-hidden="true">toc</span><?php esc_html_e("Contents", "djs-wallstreet-pro"); ?></h2>
         <ol class="reading-toc__list">
-            <?php foreach ($toc as $n => $entry) { ?>
-                <li><a class="reading-toc__link" href="<?php echo esc_attr("#" . $entry["id"]); ?>"><span class="reading-toc__mark" aria-hidden="true"><span class="reading-toc__num"><?php echo esc_html(number_format_i18n($n + 1)); ?></span><span class="material-icons reading-toc__check">check</span></span><span class="reading-toc__text"><?php echo esc_html($entry["text"]); ?></span></a></li>
-            <?php } ?>
+            <?php foreach (array_values($toc) as $n => $entry) {
+                $depth = $depths[$n];
+                // Tiefer: Liste im offenen Eintrag. Gleich oder hoeher: Eintrag schliessen, dazu je Stufe Liste und Eintrag darueber.
+                if ($n > 0) {
+                    echo $depth > $before ? '<ol class="reading-toc__sub">' : "</li>" . str_repeat("</ol></li>", $before - $depth);
+                }
+                $before = $depth; ?>
+                <li><a class="reading-toc__link" href="<?php echo esc_attr("#" . $entry["id"]); ?>"><span class="reading-toc__mark" aria-hidden="true"><?php if ($depth === 0) { ?><span class="reading-toc__num"><?php echo esc_html(number_format_i18n(++$number)); ?></span><?php } ?><span class="material-icons reading-toc__check">check</span></span><span class="reading-toc__text"><?php echo esc_html($entry["text"]); ?></span></a>
+            <?php }
+            echo "</li>" . str_repeat("</ol></li>", $before); ?>
         </ol>
         <p class="reading-toc__foot">
             <span><?php

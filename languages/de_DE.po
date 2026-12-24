@@ -5051,8 +5051,8 @@ msgid "Reading view"
 msgstr "Leseansicht"
 
 #: functions/theme/style_options.php
-msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings that follows along while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow at the end of the sidebar."
-msgstr "Seitenspalte von Beiträgen. „Inhalt“ beginnt sie mit einem Inhaltsverzeichnis der Zwischenüberschriften, das beim Lesen mitläuft: Erledigte Abschnitte werden abgehakt, der aktuelle ist hervorgehoben. Lesezeit und Wörter stehen unter dem Titel, die Linie der festen Kopfleiste füllt sich mit dem Lesefortschritt. Die Widgets folgen am Ende der Spalte."
+msgid "Sidebar of posts. Contents starts it with a table of contents of the subheadings, lower levels indented, that stays in view while reading: finished sections are ticked off, the current one is highlighted. Reading time and words appear below the title, the line of the fixed header fills with the reading progress. The widgets follow below and scroll underneath it."
+msgstr "Seitenspalte von Beiträgen. „Inhalt“ beginnt sie mit einem Inhaltsverzeichnis der Zwischenüberschriften, tiefere Ebenen eingerückt, das beim Lesen im Blick bleibt: Erledigte Abschnitte werden abgehakt, der aktuelle ist hervorgehoben. Lesezeit und Wörter stehen unter dem Titel, die Linie der festen Kopfleiste füllt sich mit dem Lesefortschritt. Die Widgets folgen darunter und laufen unter ihm durch."
 
 #: functions/theme/style_options.php
 msgid "Widgets (as before)"

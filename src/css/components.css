@@ -457,9 +457,11 @@
     /* ---------------------------------------------------------------- */
     /*  Einzelbeitrag / Seite                                           */
     /* ---------------------------------------------------------------- */
+    /* clip statt hidden: schneidet an den runden Ecken ab wie bisher, ist aber kein Scroll-Container -
+       sonst blieben stehende Kaesten im Beitrag (Tabellenkoepfe) an ihm haengen */
     .entry {
         padding: 0;
-        overflow: hidden;
+        overflow: clip;
     }
 
     .entry__media {

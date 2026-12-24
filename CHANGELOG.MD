@@ -1,5 +1,15 @@
 ### Versionhistory
 
+#### Version 3.91.0:
+
+1. Leseansicht: Das Inhaltsverzeichnis laeuft beim Lesen ueber die ganze Laenge des Beitrags mit. Bisher klebte es nur in seiner eigenen Flaeche, und die reichte nur so weit, wie die Widgets darunter Platz liessen - bei kurzen Beitraegen lief es gar nicht mit. Folgen Widgets, laufen sie jetzt unter dem Verzeichnis durch; sein Kasten ist dafuer deckend wie die verkleinerte Kopfleiste und hoechstens 60 % des Fensters hoch, darunter bleibt Platz fuer die Widgets
+2. Leseansicht: Unterueberschriften (h3 bis h6) stehen eingerueckt unter ihrer Ueberschrift, mit kleinerem Kreis ohne Nummer. Ein Abschnitt gilt erst als erledigt, wenn auch seine Unterabschnitte gelesen sind; liest man in einem Unterabschnitt, tragen die Ueberschriften darueber den Kreis in Themefarbe
+3. Ueberschriften ausserhalb der Gliederung kommen nicht ins Verzeichnis: die Platzhalter vor der Einwilligung ("Externer Inhalt", "Externe Skripte"), Jetpacks "Teilen mit:" und "Gefaellt mir:", Ueberschriften in Zitaten, Abbildungen, aufklappbaren Bereichen und Tabellenzellen. Das Verzeichnis liest dafuer vor Jetpacks Teilen-Leiste
+4. Neu: Der Kopf von Tabellen bleibt beim Scrollen unter der Kopfleiste stehen - in Beitraegen, Seiten, den Tabellen der Databox und den Ergebnistabellen der Rechner, auch wenn diese bei jeder Eingabe neu entstehen. Stehend bekommt er einen Schatten, der Kopf der Rechner-Tabellen dunkles Glas. Rollt eine breite Tabelle seitlich (Handy), steht der Kopf oben in ihrem Kasten; ist sie dazu hoeher als das Fenster, wird der Kasten so hoch wie der sichtbare Platz - die seitliche Leiste bleibt erreichbar. Feste erste Spalten (z-Tabelle) laufen unter dem Kopf durch, das Eckfeld bleibt stehen. Das Skript laedt nur, wo Tabellen sind
+5. Fehler behoben: Der Beitrag war ein Scroll-Container (overflow: hidden fuer die runden Ecken) und haette jeden mitlaufenden Kasten darin festgehalten; jetzt overflow: clip - schneidet gleich ab, rollt nicht
+6. Beschreibung der Leseansicht im Customizer angepasst und in alle Sprachen des Themes uebersetzt; DESIGN.md beschreibt Verzeichnis und Tabellenkoepfe
+7. Tests: tests/reading.test.php (Ebenen, Gliederung, Einruecktiefe, verschachtelte Vorlage, Prioritaet vor Jetpack), tests/table-head.test.mjs (neu: dieselbe Auswahl in Skript und CSS, Ebenen ueber festen Spalten, :has-Regeln allein, Kaesten, Druck, Laden)
+
 #### Version 3.90.1:
 
 1. Fehler behoben (Druck, seit 3.90.0): Bei Diagrammen lief die Legende unten aus dem Rahmen. Das Diagramm-Plugin zeichnet sie beim Drucken noch in den Massen des Bildschirms, der kompakte Druck machte den Kasten aber niedriger. Der Kasten waechst jetzt mit dem Diagramm, und ein Diagramm wird nie breiter als sein Platz - kleiner im eigenen Seitenverhaeltnis statt verzerrt
