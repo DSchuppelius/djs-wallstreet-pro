@@ -79,6 +79,16 @@ function djs_reading_info(WP_Post $post): array {
     return ["words" => $words, "minutes" => djs_reading_minutes($words)];
 }
 
+/**
+ * Lesezeit und Woerter fuer die Zeile unter dem Titel - ohne Text keine: Ein Beitrag nur aus Bild, Galerie
+ * oder Video hat nichts zu lesen, dort stuende "1 Min. Lesezeit, 0 Woerter".
+ */
+function djs_reading_meta(WP_Post $post): ?array {
+    $info = djs_reading_info($post);
+
+    return $info["words"] > 0 ? $info : null;
+}
+
 /** Sprungmarke aus dem Text einer Ueberschrift: klein, ohne Akzente, Woerter mit Bindestrich verbunden. */
 function djs_reading_slug(string $text): string {
     $slug = preg_replace("/[^\\p{L}\\p{N}]+/u", "-", mb_strtolower(remove_accents($text), "UTF-8")) ?? "";

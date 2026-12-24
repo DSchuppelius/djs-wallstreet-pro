@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.92.3:
+
+1. Seitenspalte: Mit "Fuellelemente hinzufuegen" endet die Widget-Flaeche nach dem letzten Widget, die Fuellflaeche darunter nimmt den Rest der Spalte - auch mit "Vorhandene Elemente fuellen". Bisher wurde die Widget-Flaeche leer bis zum Spaltenende gestreckt und beide Fuellflaechen waren nur 20px hoch. In der Hauptspalte waechst mit dem Schalter weiter ihr letztes Element; das Inhaltsverzeichnis der Leseansicht reicht allein in der Spalte weiter bis zum Ende
+2. Bilder im Inhalt stehen wieder mittig, wenn sie keine eigene Ausrichtung haben - wie im alten Theme. Schmale Bilder standen links und ihre Unterschrift mittig darunter, am deutlichsten im Beitragsformat "Bild". Galerien, Bildkarten und links oder rechts schwebende Bilder bleiben, wie sie sind
+3. Leseansicht: Beitraege ohne Text (nur Bild, Galerie oder Video) zeigen keine Zeile "1 Min. Lesezeit, 0 Woerter" mehr
+4. Tests: tests/column-filler.test.mjs (neu, rechnet nach, welche Regel gewinnt), tests/content-images.test.mjs (neu), tests/reading.test.php (Zeile ohne Text); gemeinsame Hilfen der CSS-Tests in tests/css-regeln.mjs (Regeln lesen, Selektorlisten teilen, Spezifitaet), widget-icons.test.mjs und footer-corner.test.mjs nutzen sie; DESIGN.md beschreibt Fuellflaechen und Bilder
+
 #### Version 3.92.2:
 
 1. Fester Footer: Das Info-Symbol steht mittig ueber "Nach oben", auf derselben senkrechten Achse - bisher sass der Kreis 10px links davon (25px Abstand und 80px Breite gegen 20px und 70px). Beide nehmen Abstand zum Rand und Breite jetzt aus denselben Variablen (--scrollup-right, --scrollup-width); auf Telefonen verkleinert plugins.css "Nach oben" ebenfalls ueber sie

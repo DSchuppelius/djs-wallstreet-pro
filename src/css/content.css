@@ -172,6 +172,14 @@
         display: block;
     }
 
+    /* Bilder ohne eigene Ausrichtung stehen mittig, auf einer Achse mit ihrer Unterschrift - wie im alten
+       Theme (Bilder in Abbildungen mittig). Sonst stehen schmale Bilder links, am meisten faellt es im
+       Beitragsformat "Bild" auf. Links und rechts schwebende Abbildungen sind so breit wie ihr Bild, daran
+       aendert das nichts; Galerien ordnen ihre Bilder selbst. */
+    .entry-content .wp-block-image:not(.wp-block-gallery > *) :where(img) {
+        margin-inline: auto;
+    }
+
     .entry-content .wp-block-image.is-style-rounded img {
         border-radius: 9999px;
     }
@@ -191,10 +199,6 @@
     .entry-content :where(.aligncenter) {
         margin-inline: auto;
         text-align: center;
-    }
-
-    .entry-content .wp-block-image.aligncenter > img {
-        margin-inline: auto;
     }
 
     .entry-content::after {

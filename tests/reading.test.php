@@ -10,7 +10,7 @@
  * Tests fuer die Leseansicht (functions/theme/reading.php, Stil-Einstellung reading_view), ohne WordPress:
  * php tests/reading.test.php
  *   - Woerter: ohne Tags, Skripte und Entitaeten; Apostroph und Bindestrich verbinden, Zahlen zaehlen.
- *   - Lesezeit: gerundete Minuten bei 200 Woertern je Minute, mindestens eine.
+ *   - Lesezeit: gerundete Minuten bei 200 Woertern je Minute, mindestens eine; ohne Text (nur Bild) keine Zeile.
  *   - Sprungmarken: jede Ueberschrift h2 bis h6 mit Text bekommt eine id aus ihrem Text, eindeutig im
  *     Dokument; vorhandene ids bleiben und stehen so im Verzeichnis, Attribute bleiben, leere zaehlen nicht.
  *     Ueberschriften ausserhalb der Gliederung bleiben unberuehrt: in Zitat, Abbildung, aufklappbarem Bereich,
@@ -135,7 +135,7 @@ $css      = $read("src/css/style-options.css");
 check("Seitenspalte fragt das Verzeichnis ab", str_contains($sidebar, "djs_reading_toc_shown()") && str_contains($sidebar, "template-parts/content/reading-toc"));
 check("Seitenspalte auch ohne Widgets, wenn es ein Verzeichnis gibt", str_contains($sidebar, '!$widgets && !$toc'));
 check("Layout haelt die Spalte fuer das Verzeichnis", str_contains($read("functions/theme/layout.php"), "djs_reading_side("));
-check("Beitrag zeigt Lesezeit und Woerter", str_contains($single, "djs_reading_active()") && str_contains($single, "djs_reading_info("));
+check("Beitrag zeigt Lesezeit und Woerter, nur mit Text", str_contains($single, "djs_reading_active()") && str_contains($single, "djs_reading_meta("));
 check("functions.php laedt reading.php", str_contains($read("functions.php"), "'theme/reading'"));
 check("Build erzeugt reading.min.js", str_contains($read("package.json"), "assets/js/reading.js -c -m -o assets/dist/reading.min.js"));
 foreach (["data-reading-toc", "data-reading-progress", "reading-toc__link", "reading-toc__list"] as $hook) {
@@ -170,6 +170,10 @@ $render = static function (bool $icons) use ($root, $args): string {
     return (string) preg_replace('/\s+</', '<', (string) ob_get_clean());
 };
 $list = $render(true);
+same("Meta-Zeile mit Text", djs_reading_meta(new WP_Post()), ["words" => 3, "minutes" => 1]);
+$bild               = new WP_Post();
+$bild->post_content = '<figure class="wp-block-image size-full"><img src="a.png" alt="" /></figure>';
+same("Meta-Zeile ohne Text (nur ein Bild): keine", djs_reading_meta($bild), null);
 check("Vorlage: Symbol vor dem Titel mit \"Symbole in der Seitenspalte\"", str_contains($list, 'id="reading-toc-title"><span class="material-icons widget-icon" aria-hidden="true">toc</span>Contents</h2>'), $list);
 check("Vorlage: ohne Symbole auch der Titel ohne", str_contains($render(false), 'id="reading-toc-title">Contents</h2>'));
 check("Vorlage: Listen ausgeglichen", substr_count($list, "<ol") === substr_count($list, "</ol>") && substr_count($list, "<li>") === substr_count($list, "</li>"), $list);
