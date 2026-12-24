@@ -2945,8 +2945,8 @@ msgid "Sidebar icons"
 msgstr "Icônes de la barre latérale"
 
 #: functions/theme/style_options.php
-msgid "Icon in the theme color in front of the widget titles of the sidebar. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none."
-msgstr "Icône dans la couleur du thème devant les titres des widgets de la barre latérale. Elle correspond au type de widget (recherche, catégories, archives, commentaires ...), les widgets ne contenant que du texte reçoivent une icône de texte. Dans les réglages d’un groupe de widgets ou d’un widget classique, vous pouvez en choisir une autre ou aucune."
+msgid "Icon in the theme color in front of the titles of the sidebar: the widgets and the table of contents of the reading view. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none."
+msgstr "Icône dans la couleur du thème devant les titres de la barre latérale : les widgets et la table des matières de la vue de lecture. Elle correspond au type de widget (recherche, catégories, archives, commentaires ...), les widgets ne contenant que du texte reçoivent une icône de texte. Dans les réglages d’un groupe de widgets ou d’un widget classique, vous pouvez en choisir une autre ou aucune."
 
 #: functions/theme/style_options.php
 msgid "Without icons (as before)"

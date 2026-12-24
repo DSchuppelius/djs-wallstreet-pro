@@ -80,10 +80,59 @@ pruefe("Verzeichnis-Titel in der Regel der Widget-Titel", titel && teileVon(tite
 pruefe("Verzeichnis-Titel: Schrift aus dem Customizer", titel?.werte.get("font-size") === "var(--widget-font-size, 1.125rem)" && titel?.werte.get("font-weight") === "var(--widget-font-weight, 600)");
 const imRahmen = mit(glass, ".has-frame .page-shell .reading-toc__title").find((r) => r.werte.has("line-height"));
 pruefe("Im Rahmen: Verzeichnis-Titel in der Regel der Widget-Titel", imRahmen && teileVon(imRahmen.kopf).some((t) => t.includes(".sidebar-widget :is(.widget-title")), imRahmen?.kopf);
-const band = glass.find((r) => r.kopf.startsWith(".has-frame .page-shell .sidebar-widget:has(") && r.kopf.endsWith("::before"));
+const band = glass.find((r) => r.kopf.startsWith(".has-frame .page-shell .sidebar-widget:where(:has(") && r.kopf.endsWith("::before"));
 const bandToc = glass.find((r) => r.kopf === ".has-frame .page-shell .reading-toc__title::before");
 pruefe("Band der Widgets gefunden", !!band);
 pruefe("Band auch hinter der Beschriftung des Suchblocks", band?.kopf.includes("> .wp-block-search > .wp-block-search__label:not(.screen-reader-text)"), band?.kopf);
+// Folge-Widgets beginnen 8px tiefer, ihr Band rueckt mit (top 0 statt -0.5rem): Die Regel dafuer muss die des
+// Bands ueberstimmen - mit dem Suchblock in seinem :has stand das Band bei allen Folge-Widgets 8px zu hoch (3.92.0)
+const spezifitaet = (sel) => {
+    const s = [0, 0, 0];
+    const groesser = (x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+    const wort = (i) => {
+        while (i < sel.length && /[\w-]/.test(sel[i])) i++;
+        return i;
+    };
+    let i = 0;
+    while (i < sel.length) {
+        const z = sel[i];
+        if (z === "#") (s[0]++, (i = wort(i + 1)));
+        else if (z === ".") (s[1]++, (i = wort(i + 1)));
+        else if (z === "[") (s[1]++, (i = sel.indexOf("]", i) + 1));
+        else if (z === ":" && sel[i + 1] === ":") (s[2]++, (i = wort(i + 2)));
+        else if (z === ":") {
+            const ende = wort(i + 1);
+            const name = sel.slice(i + 1, ende);
+            i = ende;
+            if (sel[i] === "(") {
+                let tiefe = 1;
+                let j = i + 1;
+                while (j < sel.length && tiefe) {
+                    if (sel[j] === "(") tiefe++;
+                    if (sel[j] === ")") tiefe--;
+                    j++;
+                }
+                const innen = sel.slice(i + 1, j - 1);
+                i = j;
+                if (["is", "not", "has"].includes(name)) {
+                    const best = teileVon(innen).map((t) => spezifitaet(t.replace(/^[>+~\s]+/, ""))).reduce((m, t) => (groesser(t, m) > 0 ? t : m), [0, 0, 0]);
+                    best.forEach((v, k) => (s[k] += v));
+                } else if (name !== "where") s[1]++;
+            } else if (["before", "after", "first-line", "first-letter"].includes(name)) s[2]++;
+            else s[1]++;
+        } else if (/[a-z*]/i.test(z)) {
+            if (z !== "*") s[2]++;
+            i = z === "*" ? i + 1 : wort(i);
+        } else i++;
+    }
+    return s;
+};
+const vergleich = (x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+pruefe("Spezifitaet: :where zaehlt nicht", spezifitaet(".a:where(.b, #c) p::before").join() === "0,1,2");
+pruefe("Spezifitaet: :has zaehlt sein staerkstes Argument", spezifitaet(".a:has(> .b, > .c > .d:not(.e))").join() === "0,4,0");
+const folge = glass.find((r) => r.kopf === ".has-frame .page-shell .sidebar-widget + .sidebar-widget::before");
+pruefe("Folge-Widgets: Band rueckt mit", folge?.werte.get("top") === "0" && band?.werte.get("top") === "-0.5rem");
+pruefe("Folge-Widgets: ihre Regel ueberstimmt die des Bands", folge && band && vergleich(spezifitaet(folge.kopf), spezifitaet(band.kopf)) > 0, `${spezifitaet(folge?.kopf ?? "")} gegen ${spezifitaet(band?.kopf ?? "")}`);
 pruefe("Band des Verzeichnisses: eigene Regel", !!bandToc && teileVon(bandToc.kopf).length === 1);
 for (const name of ["content", "position", "top", "left", "right", "height", "background", "pointer-events"]) {
     pruefe(`Band des Verzeichnisses wie das der Widgets: ${name}`, band && bandToc && band.werte.get(name) === bandToc.werte.get(name), `${band?.werte.get(name)} / ${bandToc?.werte.get(name)}`);
@@ -104,7 +153,7 @@ pruefe("Widget-Titel mit Symbol als Zeile, nur mit der Einstellung", zeile?.kopf
 pruefe("Regel mit :has steht allein", zeile && teileVon(zeile.kopf).length === 1);
 const tocZeile = optionen.find((r) => r.kopf === ".reading-contents .reading-toc__title");
 pruefe("Verzeichnis-Titel als Zeile wie die Widget-Titel", tocZeile?.werte.get("display") === "flex" && tocZeile?.werte.get("gap") === zeile?.werte.get("gap"));
-pruefe("Verzeichnis-Symbol mit derselben Klasse", lies("template-parts/content/reading-toc.php").includes('<span class="material-icons widget-icon" aria-hidden="true">toc</span>'));
+pruefe("Verzeichnis-Symbol mit derselben Klasse, nur mit der Einstellung", lies("template-parts/content/reading-toc.php").includes('<?php if (djs_widget_icons_enabled()) { ?><span class="material-icons widget-icon" aria-hidden="true">toc</span><?php } ?>'));
 
 // --- Schatten ueber den Widgets --------------------------------------------------------------------------------
 const reading = lies("assets/js/reading.js");

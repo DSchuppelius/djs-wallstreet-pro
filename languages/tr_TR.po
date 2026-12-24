@@ -2874,8 +2874,8 @@ msgid "Sidebar icons"
 msgstr "Kenar çubuğu simgeleri"
 
 #: functions/theme/style_options.php
-msgid "Icon in the theme color in front of the widget titles of the sidebar. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none."
-msgstr "Kenar çubuğundaki bileşen başlıklarının önünde tema renginde simge. Bileşenin türüne uyar (arama, kategoriler, arşiv, yorumlar ...), yalnızca metin içeren bileşenler bir metin simgesi alır. Bir bileşen grubunun veya klasik bir bileşenin ayarlarında başka bir simge seçebilir ya da simgeyi kapatabilirsiniz."
+msgid "Icon in the theme color in front of the titles of the sidebar: the widgets and the table of contents of the reading view. It matches the kind of widget (search, categories, archive, comments ...), widgets with only text get a text icon. In the settings of a widget group or of a classic widget you can choose another one or none."
+msgstr "Kenar çubuğundaki başlıkların önünde tema renginde simge: bileşenler ve okuma görünümünün içindekiler tablosu. Bileşenin türüne uyar (arama, kategoriler, arşiv, yorumlar ...), yalnızca metin içeren bileşenler bir metin simgesi alır. Bir bileşen grubunun veya klasik bir bileşenin ayarlarında başka bir simge seçebilir ya da simgeyi kapatabilirsiniz."
 
 #: functions/theme/style_options.php
 msgid "Without icons (as before)"

@@ -161,10 +161,17 @@ function _n($single, $plural, $number, $domain = "") { return $number === 1 ? $s
 function number_format_i18n($number) { return (string) $number; }
 function strip_shortcodes($text) { return $text; }
 class WP_Post { public $post_content = "<p>Ein kurzer Text</p>"; }
+function djs_widget_icons_enabled(): bool { return $GLOBALS["icons_on"]; }
 $args = ["post" => new WP_Post(), "toc" => array_map(fn($l, $i) => ["id" => "m$i", "text" => "Punkt $i", "level" => $l], [2, 3, 4, 3, 2, 2], range(1, 6))];
-ob_start();
-include $root . "/template-parts/content/reading-toc.php";
-$list = (string) preg_replace('/\s+</', '<', (string) ob_get_clean());
+$render = static function (bool $icons) use ($root, $args): string {
+    $GLOBALS["icons_on"] = $icons;
+    ob_start();
+    include $root . "/template-parts/content/reading-toc.php";
+    return (string) preg_replace('/\s+</', '<', (string) ob_get_clean());
+};
+$list = $render(true);
+check("Vorlage: Symbol vor dem Titel mit \"Symbole in der Seitenspalte\"", str_contains($list, 'id="reading-toc-title"><span class="material-icons widget-icon" aria-hidden="true">toc</span>Contents</h2>'), $list);
+check("Vorlage: ohne Symbole auch der Titel ohne", str_contains($render(false), 'id="reading-toc-title">Contents</h2>'));
 check("Vorlage: Listen ausgeglichen", substr_count($list, "<ol") === substr_count($list, "</ol>") && substr_count($list, "<li>") === substr_count($list, "</li>"), $list);
 check("Vorlage: zwei Unterlisten, eine davon in der anderen", substr_count($list, '<ol class="reading-toc__sub">') === 2 && str_contains($list, 'Punkt 2</span></a><ol class="reading-toc__sub"><li><a class="reading-toc__link" href="#m3">'), $list);
 check("Vorlage: zurueck auf die oberste Ebene", str_contains($list, "Punkt 4</span></a></li></ol></li><li><a class=\"reading-toc__link\" href=\"#m5\">"), $list);

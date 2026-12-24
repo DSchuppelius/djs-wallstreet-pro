@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.92.1:
+
+1. Fehler behoben (seit 3.92.0): Im Rahmen standen die Titel der Widgets nicht mehr mittig in ihrem Band - ab dem zweiten Widget lag das Band 8px zu hoch, nur "Inhalt" und das erste Widget sassen richtig. Die Regel des Bands war mit der Beschriftung des Suchblocks gewichtiger geworden als die, die es bei folgenden Widgets mitrueckt; ihre Bedingung zaehlt jetzt nicht mehr zur Gewichtung (:where)
+2. "Ohne Symbole" gilt auch fuer den Titel "Inhalt" der Leseansicht: Er hat sein Symbol nur noch, wenn die Widgets ihres haben
+3. Beschreibung der Einstellung "Symbole in der Seitenspalte" nennt das Inhaltsverzeichnis mit, in alle Sprachen des Themes uebersetzt; DESIGN.md ergaenzt
+4. Tests: tests/widget-icons.test.mjs prueft, dass die Regel fuer Folge-Widgets die des Bands ueberstimmt (mit kleiner Spezifitaets-Rechnung) und das Symbol im Verzeichnis an der Einstellung haengt; tests/reading.test.php gibt das Verzeichnis mit und ohne Symbole aus
+
 #### Version 3.92.0:
 
 1. Leseansicht: Der Titel "Inhalt" sieht aus wie die Titel der Widgets darunter - im Rahmen auf demselben dunklen Band ueber die ganze Breite der Seitenspalte, ohne Rahmen mit derselben Linie, in Schriftgroesse und -staerke aus dem Customizer (Typografie > Widget-Titel)
