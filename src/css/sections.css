@@ -360,6 +360,20 @@
         background-color: var(--service-image-bg, transparent);
     }
 
+    /* Runde Bilder mit weissem Rand (--ring: seine Breite, sonst 2px). Ein weisser border endet am selben Kreis wie
+       das Bild, der Browser glaettet beide Kanten - dazwischen schien der Grund als feine, gestrichelte Linie durch.
+       Der border haelt deshalb nur den Platz frei, das Weiss ist ein Verlauf, der ein Stueck unter dem Bild weiterlaeuft.
+       Durchsichtige Bilder bleiben durchsichtig, ein Bildhintergrund bleibt innerhalb des Rands (zweiter Wert von
+       background-clip: die Farbe folgt der letzten Ebene). */
+    .service-card--v1.has-image .service-card__visual,
+    .service-card:is(.service-card--v2, .service-card--v3, .service-card--v6) :is(.service-card__img, .service-card__visual img),
+    .team-card--3 .team-card__media {
+        border: var(--ring, 2px) solid transparent;
+        background-image: radial-gradient(closest-side, transparent calc(100% - var(--ring, 2px) - 1.25px), #fff calc(100% - var(--ring, 2px) - 0.75px)), none;
+        background-origin: border-box;
+        background-clip: border-box, padding-box;
+    }
+
     .service-card__icon {
         display: inline-grid;
         place-items: center;
@@ -587,7 +601,6 @@
         height: 5rem;
         aspect-ratio: 1;
         object-fit: cover;
-        border: 2px solid #fff;
         border-radius: 50%;
     }
 
@@ -607,12 +620,11 @@
 
     .service-card--v2 :is(.service-card__img, .service-card__visual img),
     .service-card--v6 :is(.service-card__img, .service-card__visual img) {
-        border-width: 4px;
         box-shadow: 0 0 0 1px var(--color-primary);
     }
 
-    .service-card--v6 :is(.service-card__img, .service-card__visual img) {
-        border-width: 2px;
+    .service-card.service-card--v2 :is(.service-card__img, .service-card__visual img) {
+        --ring: 4px;
     }
 
     .service-card:is(.service-card--v2, .service-card--v4, .service-card--v6) .service-card__text {
@@ -634,6 +646,7 @@
     /* 4: quadratisches Bild auf weissem Feld, mit Bildhintergrund in dessen Farbe */
     .service-card.service-card--v4 :is(.service-card__img, .service-card__visual img) {
         padding: 0.625rem;
+        border: 2px solid #fff;
         border-radius: var(--radius-panel);
         background: var(--service-image-bg, #fff);
         object-fit: contain;
@@ -653,6 +666,10 @@
 
     .service-card.service-card--v5 .service-card__visual {
         margin: 0.75rem 0 0;
+    }
+
+    .service-card.service-card--v5 :is(.service-card__img, .service-card__visual img) {
+        border: 2px solid #fff;
     }
 
     .service-card.service-card--v5 :is(.service-card__img, .service-card__visual img),
@@ -1056,7 +1073,7 @@
         aspect-ratio: 1;
         margin-inline: auto;
         overflow: hidden;
-        border: 3px solid #fff;
+        --ring: 3px;
         border-radius: 50%;
     }
 

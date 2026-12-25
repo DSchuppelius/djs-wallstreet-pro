@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.92.5:
+
+1. Fehler behoben (seit 3.86.0, #289): Mit dem Licht "Kantenlicht" lief die obere Kante der Service-Kacheln (Stil 1) als feine Linie quer durch das runde Bild bzw. Symbol, beim Darueberfahren endete dort auch der Lichtfleck mit einer sichtbaren Kante. Der Kreis ragt ueber die Kachel und liegt jetzt ueber beidem
+2. Fehler behoben: Zwischen dem weissen Rand runder Bilder und dem Bild schien der dunkle Grund als feine, gestrichelte Ringlinie durch - bei den Services in den Stilen 1, 2, 3 und 6 und im Team-Stil 3. Der Rand laeuft jetzt ein Stueck unter dem Bild weiter; Masse, Bildhintergrund und durchsichtige Bilder bleiben, wie sie sind
+3. Services Stil 2: Der weisse Rand der Bilder ist wieder 4px breit wie im alten Theme. Die Angabe stand schon im CSS, eine gewichtigere Regel machte 2px daraus
+4. Tests: tests/service-circle.test.mjs (neu: Ebene des Kreises ueber Kante und Lichtfleck, kein weisser border mehr an runden Bildern); DESIGN.md beschreibt beides
+
 #### Version 3.92.4:
 
 1. Fuellflaechen am Spaltenende: Mit "Fuellelemente hinzufuegen" nimmt jetzt in beiden Spalten die Fuellflaeche den Rest, die beiden sind verschieden hoch. Bisher streckte "Vorhandene Elemente fuellen" in der Hauptspalte ihr letztes Element - bei "Ueber mich" den Text, in Beitraegen den Kommentarkasten - und beide Fuellflaechen waren 20px hoch. Der Schalter streckt nur noch in Spalten ohne Fuellflaeche. Das Inhaltsverzeichnis der Leseansicht reicht allein in der Spalte weiter bis zum Ende
