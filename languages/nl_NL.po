@@ -3148,8 +3148,8 @@ msgid "Spines (plain colored spines, as before)"
 msgstr "Ruggen (eenvoudige gekleurde ruggen, zoals voorheen)"
 
 #: functions/theme/style_options.php
-msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
-msgstr "Videobanden (zwarte behuizing, etiket in de kleur van de zender, speelduur als bandlengte)"
+msgid "Video tapes (black shell, paper label with stripes in the color of the broadcaster, running time as tape length)"
+msgstr "Videobanden (zwarte behuizing, papieren etiket met strepen in de kleur van de zender, speelduur als bandlengte)"
 
 #: functions/theme/style_options.php
 msgid "Books (rounded spine with embossed lines and a cloth texture)"

@@ -3080,8 +3080,8 @@ msgid "Spines (plain colored spines, as before)"
 msgstr "Sırtlar (sade renkli sırtlar, eskisi gibi)"
 
 #: functions/theme/style_options.php
-msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
-msgstr "Video kasetleri (siyah gövde, kanalın renginde etiket, bant uzunluğu olarak süre)"
+msgid "Video tapes (black shell, paper label with stripes in the color of the broadcaster, running time as tape length)"
+msgstr "Video kasetleri (siyah gövde, kanalın renginde şeritli kâğıt etiket, bant uzunluğu olarak süre)"
 
 #: functions/theme/style_options.php
 msgid "Books (rounded spine with embossed lines and a cloth texture)"

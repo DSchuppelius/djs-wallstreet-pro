@@ -3148,8 +3148,8 @@ msgid "Spines (plain colored spines, as before)"
 msgstr "Lombadas (lombadas coloridas simples, como antes)"
 
 #: functions/theme/style_options.php
-msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
-msgstr "Fitas de vídeo (caixa preta, etiqueta na cor da emissora, duração como comprimento da fita)"
+msgid "Video tapes (black shell, paper label with stripes in the color of the broadcaster, running time as tape length)"
+msgstr "Fitas de vídeo (caixa preta, etiqueta de papel com faixas na cor da emissora, duração como comprimento da fita)"
 
 #: functions/theme/style_options.php
 msgid "Books (rounded spine with embossed lines and a cloth texture)"

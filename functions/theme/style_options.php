@@ -198,7 +198,7 @@ function djs_style_option_texts(): array {
             'description' => __('What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style.', 'djs-wallstreet-pro'),
             'choices' => [
                 'spines' => __('Spines (plain colored spines, as before)', 'djs-wallstreet-pro'),
-                'tapes' => __('Video tapes (black shell, label in the color of the broadcaster, running time as tape length)', 'djs-wallstreet-pro'),
+                'tapes' => __('Video tapes (black shell, paper label with stripes in the color of the broadcaster, running time as tape length)', 'djs-wallstreet-pro'),
                 'books' => __('Books (rounded spine with embossed lines and a cloth texture)', 'djs-wallstreet-pro'),
             ],
         ],
