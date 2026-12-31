@@ -7,7 +7,8 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Musik: je Thema ein Regal mit Kisten (Unterthemen), darin die Platten als Ruecken. Der Name einer Kiste fuehrt zu
+ * Musik: je Thema ein Regal mit Kisten (Unterthemen), darin die Platten als Ruecken, jede in ihrer eigenen Farbe aus
+ * der Farbrichtung der Kiste (djs_media_tone). Der Name einer Kiste fuehrt zu
  * ihrer eigenen Seite (collection.php).
  * $args: shelves (djs_media_crates), records (djs_media_records), deck (Schluessel der aufgelegten Platte), topic.
  */
@@ -37,7 +38,7 @@ foreach ($shelves as $s => $shelf) {
                     <ul class="media-crate__row">
                         <?php foreach ($crate["entries"] as $entry) {
                             $record = $records[djs_media_key($entry)]; ?>
-                            <li><a class="media-record" href="<?php echo esc_url($record["url"]); ?>" style="--l:<?php echo (int) $record["light"]; ?>%;--j:<?php echo (int) $record["lift"]; ?>px" title="<?php echo esc_attr($record["title"]); ?>"<?php echo $record["key"] === $deck ? ' aria-current="true"' : ""; ?> <?php echo djs_media_record_data($record); // maskiert ?>><span><?php echo esc_html($record["spine"]); ?></span></a></li>
+                            <li><a class="media-record" href="<?php echo esc_url($record["url"]); ?>" style="--hue:<?php echo (int) $record["hue"]; ?>;--s:<?php echo (int) $record["sat"]; ?>%;--l:<?php echo (int) $record["light"]; ?>%;--j:<?php echo (int) $record["lift"]; ?>px" title="<?php echo esc_attr($record["title"]); ?>"<?php echo $record["key"] === $deck ? ' aria-current="true"' : ""; ?> <?php echo djs_media_record_data($record); // maskiert ?>><span><?php echo esc_html($record["spine"]); ?></span></a></li>
                         <?php } ?>
                     </ul>
                     <div class="media-crate__foot"><span><?php echo esc_html($crate["years"]); ?></span><span><?php echo esc_html($crate["service"]); ?></span></div>

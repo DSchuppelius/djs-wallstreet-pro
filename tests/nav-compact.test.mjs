@@ -135,7 +135,8 @@ pruefe(/overflows\(row, "\.site-menu > li"\)/.test(fit), "header-fit.js: Menuepu
 pruefe(/doc\.fonts\?\.ready\.then\(remeasure\)/.test(theme) && /bind\("partial-content-rendered", remeasure\)/.test(theme), "theme.js: nach Schriften und Customizer frisch messen");
 pruefe(/window\.djsFitHeader\(fresh\)/.test(theme), "theme.js: djsFitHeader(fresh)");
 pruefe(/!root\.classList\.contains\("nav-compact"\)|classList\.contains\("nav-compact"\)/.test(theme), "theme.js: mqNav beachtet nav-compact");
-pruefe(/if \(!scrolled\) measure\(\);/.test(theme), "theme.js: --header-h nach dem Zurueckscrollen neu messen");
+// Gemessen wird, sobald der Header nach dem Wechsel steht (settled) - das Verhalten prueft tests/header-scroll.test.mjs
+pruefe(/const settled = \(\) => \{[^}]*if \(!header\.classList\.contains\("is-scrolled"\)\) \{\s*keepFlow\(measure\(\)\);/.test(theme), "theme.js: --header-h nach dem Zurueckscrollen neu messen");
 
 // 7. Reiterabstand nach der Zeile, nicht nach dem Fenster (glass.css): Waechst die Zeile nicht mehr,
 //    waechst auch das Menue nicht - sonst klappte ein knappes Menue bei 1440px ein, bei 1366px nicht

@@ -32,6 +32,14 @@ const DJS_MEDIA_ALL_VAR  = "all";
 const DJS_MEDIA_GONE_VAR = "gone";
 /** So viele Bretter stehen gleich da, die uebrigen auf Wunsch. */
 const DJS_MEDIA_BOARDS = 4;
+/**
+ * Spielraum einer Platte um den Farbton ihrer Kiste (djs_media_tone): Grad nach beiden Seiten, Saettigung und
+ * Helligkeit in Prozent von-bis, und der Kontrast, den weisse Schrift auf dem Ruecken mindestens hat.
+ */
+const DJS_MEDIA_TONE_HUE      = 18;
+const DJS_MEDIA_TONE_SAT      = [40, 68];
+const DJS_MEDIA_TONE_LIGHT    = [17, 31];
+const DJS_MEDIA_TONE_CONTRAST = 5.0;
 /** Zahl der Farben (--media-ink-0 bis -8 in media.css); die ersten sieben sind dunkel (Plakate, Platten). */
 const DJS_MEDIA_INKS = 9;
 const DJS_MEDIA_DARK_INKS = 7;
@@ -946,8 +954,43 @@ function djs_media_sleeve_stem(string $text): string {
 }
 
 /**
- * Eine Platte fuer Ruecken, Huelle und Plattenteller: Kurzname, Zeile darunter, Player oder Datei. $n: Platz in der
- * Kiste (ab 1).
+ * Farbe einer Platte: gewuerfelt in der Farbrichtung ihrer Kiste - Farbton hoechstens DJS_MEDIA_TONE_HUE Grad daneben,
+ * Saettigung und Helligkeit im Spielraum. Gewuerfelt wird aus $seed (Schluessel der Platte): Dieselbe Platte hat
+ * ueberall und bei jedem Aufruf dieselbe Farbe, auch wenn in ihrer Kiste eine dazukommt. Helle Farbtoene (Gelb, Gruen)
+ * werden so weit abgedunkelt, dass weisse Schrift den Kontrast DJS_MEDIA_TONE_CONTRAST haelt.
+ *
+ * @return array{hue: int, sat: int, light: int} Farbton in Grad, Saettigung und Helligkeit in Prozent
+ */
+function djs_media_tone(int $hue, string $seed): array {
+    $dice           = crc32("tone:" . $seed);
+    [$sat, $sat_to] = DJS_MEDIA_TONE_SAT;
+    [$dark, $light] = DJS_MEDIA_TONE_LIGHT;
+    // Drei Wuerfe aus einer Zahl: Die Teiler sind Primzahlen, die Reste haengen nicht aneinander
+    $hue   = (($hue + $dice % (2 * DJS_MEDIA_TONE_HUE + 1) - DJS_MEDIA_TONE_HUE) % 360 + 360) % 360;
+    $sat  += intdiv($dice, 97) % ($sat_to - $sat + 1);
+    $light = $dark + intdiv($dice, 9973) % ($light - $dark + 1);
+    while ($light > $dark && djs_media_white_contrast($hue, $sat, $light) < DJS_MEDIA_TONE_CONTRAST) {
+        $light--;
+    }
+    return ["hue" => $hue, "sat" => $sat, "light" => $light];
+}
+
+/** Kontrast weisser Schrift auf einer Farbe in HSL (Grad, Prozent, Prozent) nach WCAG. */
+function djs_media_white_contrast(int $hue, int $sat, int $light): float {
+    $l      = $light / 100;
+    $chroma = (1 - abs(2 * $l - 1)) * $sat / 100;
+    $second = $chroma * (1 - abs(fmod($hue / 60, 2) - 1));
+    $rgb    = [[$chroma, $second, 0], [$second, $chroma, 0], [0, $chroma, $second], [0, $second, $chroma], [$second, 0, $chroma], [$chroma, 0, $second]][intdiv($hue % 360, 60)];
+    $linear = array_map(static function (float $part) use ($l, $chroma): float {
+        $part += $l - $chroma / 2;
+        return $part <= 0.04045 ? $part / 12.92 : (($part + 0.055) / 1.055) ** 2.4;
+    }, $rgb);
+    return 1.05 / (0.2126 * $linear[0] + 0.7152 * $linear[1] + 0.0722 * $linear[2] + 0.05);
+}
+
+/**
+ * Eine Platte fuer Ruecken, Huelle und Plattenteller: Kurzname, Zeile darunter, Player oder Datei, Farbe
+ * (djs_media_tone um den Farbton der Kiste). $n: Platz in der Kiste (ab 1).
  */
 function djs_media_record(array $entry, array $crate, int $n): array {
     [$name, $number, $spine] = djs_media_sleeve_name((string) $entry["title"], (string) $crate["name"], array_column($crate["entries"], "title"));
@@ -979,16 +1022,14 @@ function djs_media_record(array $entry, array $crate, int $n): array {
         "file"  => ($entry["kind"] ?? "") === "sound" ? (string) $entry["file"] : "",
         "list"  => ($entry["kind"] ?? "") === "stream",
         "from"  => djs_media_borrowed_from($entry),
-        // Dunkel genug fuer weisse Schrift in jedem Farbton; die Ruecken ungleich hoch wie in einer echten Kiste.
-        // Die Faktoren sind teilerfremd zu 12 und 14: Nachbarn unterscheiden sich, alle Stufen kommen vor.
-        "light" => 18 + ($n * 5) % 12,
+        // Die Ruecken ungleich hoch wie in einer echten Kiste. Der Faktor ist teilerfremd zu 14: Nachbarn
+        // unterscheiden sich, alle Stufen kommen vor.
         "lift"  => ($n * 9) % 14,
-    ];
+    ] + djs_media_tone((int) ($crate["hue"] ?? 0), djs_media_key($entry));
 }
 
 /**
- * Die Platten der Regale, wie sie in ihren Kisten stehen: Schluessel => djs_media_record() mit "hue", dem Farbton der
- * Kiste. $keys: nur diese Eintraege.
+ * Die Platten der Regale, wie sie in ihren Kisten stehen: Schluessel => djs_media_record(). $keys: nur diese Eintraege.
  *
  * @param array<int, string>|null $keys
  */
@@ -999,7 +1040,7 @@ function djs_media_records(array $shelves, ?array $keys = null): array {
             foreach ($crate["entries"] as $n => $entry) {
                 $key = djs_media_key($entry);
                 if ($keys === null || in_array($key, $keys, true)) {
-                    $records[$key] = djs_media_record($entry, $crate, $n + 1) + ["hue" => $crate["hue"]];
+                    $records[$key] = djs_media_record($entry, $crate, $n + 1);
                 }
             }
         }
@@ -1009,7 +1050,7 @@ function djs_media_records(array $shelves, ?array $keys = null): array {
 
 /** Angaben einer Platte, mit denen media.js sie auflegt, als Attribute (maskiert). $record: djs_media_records(). */
 function djs_media_record_data(array $record): string {
-    $data = ["media" => $record["key"], "list" => $record["list"] ? "1" : "0", "hue" => (int) $record["hue"], "light" => (int) $record["light"]]
+    $data = ["media" => $record["key"], "list" => $record["list"] ? "1" : "0", "hue" => (int) $record["hue"], "sat" => (int) $record["sat"], "light" => (int) $record["light"]]
         + array_intersect_key($record, array_flip(["title", "crate", "name", "big", "line", "play", "file", "from"]));
     $out  = "data-media-record";
     foreach ($data as $name => $value) {
