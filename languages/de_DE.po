@@ -5323,8 +5323,8 @@ msgid "Spines (plain colored spines, as before)"
 msgstr "Rücken (schlichte farbige Rücken, wie bisher)"
 
 #: functions/theme/style_options.php
-msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
-msgstr "Videokassetten (schwarzes Gehäuse, Etikett in der Farbe des Senders, Laufzeit als Bandlänge)"
+msgid "Video tapes (black shell, paper label with stripes in the color of the broadcaster, running time as tape length)"
+msgstr "Videokassetten (schwarzes Gehäuse, Papieretikett mit Streifen in der Farbe des Senders, Laufzeit als Bandlänge)"
 
 #: functions/theme/style_options.php
 msgid "Books (rounded spine with embossed lines and a cloth texture)"

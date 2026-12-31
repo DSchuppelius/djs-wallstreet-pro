@@ -3090,8 +3090,8 @@ msgid "Spines (plain colored spines, as before)"
 msgstr "Корешки (простые цветные корешки, как раньше)"
 
 #: functions/theme/style_options.php
-msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
-msgstr "Видеокассеты (чёрный корпус, этикетка в цвете канала, длительность как длина ленты)"
+msgid "Video tapes (black shell, paper label with stripes in the color of the broadcaster, running time as tape length)"
+msgstr "Видеокассеты (чёрный корпус, бумажная этикетка с полосами в цвете канала, длительность как длина ленты)"
 
 #: functions/theme/style_options.php
 msgid "Books (rounded spine with embossed lines and a cloth texture)"

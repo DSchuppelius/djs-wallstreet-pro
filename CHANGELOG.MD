@@ -1,5 +1,10 @@
 ### Versionhistory
 
+#### Version 3.93.1:
+
+1. Mediathek, Regal "Videokassetten": Die Kassette traegt jetzt ein Papieretikett wie eine beschriftete Videokassette - oben ein Block und drei Streifen in der Farbe des Senders, der Titel in dunkler Schrift, am Ende eine Doppellinie. Bisher war das ganze Etikett in der Farbe des Senders, das sah nach Ordner aus. Am Gehaeuse laeuft die Naht der beiden Schalen, der Fuss hat zwei Riffelbaender, dazwischen ist die Laufzeit eingepraegt statt in einem Kaestchen. Der Haken "Gesehen" steht am Ende des Etiketts, der Titel endet davor
+2. Text der Auswahl im Customizer angepasst, in allen zwoelf Sprachen
+
 #### Version 3.93.0:
 
 1. Mediathek: Was im Regal der Sendungen und in den Kisten der Musik steht, ist waehlbar (Customizer: Theme-Stil > "Mediathek: Regal" und "Mediathek: Musikkisten"). Vorgabe bleibt in beiden der bisherige Ruecken - ohne Wahl aendert sich nichts

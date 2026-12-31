@@ -3151,8 +3151,8 @@ msgid "Spines (plain colored spines, as before)"
 msgstr "Dorsi (dorsi colorati semplici, come finora)"
 
 #: functions/theme/style_options.php
-msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
-msgstr "Videocassette (guscio nero, etichetta nel colore dell’emittente, durata come lunghezza del nastro)"
+msgid "Video tapes (black shell, paper label with stripes in the color of the broadcaster, running time as tape length)"
+msgstr "Videocassette (guscio nero, etichetta di carta con strisce nel colore dell’emittente, durata come lunghezza del nastro)"
 
 #: functions/theme/style_options.php
 msgid "Books (rounded spine with embossed lines and a cloth texture)"

@@ -3823,8 +3823,8 @@ msgid "Spines (plain colored spines, as before)"
 msgstr "Lomos (lomos lisos de color, como hasta ahora)"
 
 #: functions/theme/style_options.php
-msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
-msgstr "Cintas de vídeo (carcasa negra, etiqueta del color de la cadena, duración como longitud de la cinta)"
+msgid "Video tapes (black shell, paper label with stripes in the color of the broadcaster, running time as tape length)"
+msgstr "Cintas de vídeo (carcasa negra, etiqueta de papel con franjas del color de la cadena, duración como longitud de la cinta)"
 
 #: functions/theme/style_options.php
 msgid "Books (rounded spine with embossed lines and a cloth texture)"
