@@ -2332,7 +2332,7 @@
         padding: 1.25rem;
         overflow: hidden;
         border-radius: 0.375rem;
-        background: radial-gradient(circle at 72% 64%, rgb(0 0 0 / 0.45) 0 16%, transparent 16.5%), radial-gradient(130% 90% at 0% 0%, rgb(255 255 255 / 0.22), transparent 55%), hsl(var(--hue, 210) 55% var(--l, 24%));
+        background: radial-gradient(circle at 72% 64%, rgb(0 0 0 / 0.45) 0 16%, transparent 16.5%), radial-gradient(130% 90% at 0% 0%, rgb(255 255 255 / 0.22), transparent 55%), hsl(var(--hue, 210) var(--s, 55%) var(--l, 24%));
         box-shadow: 0 24px 40px -18px #000, inset 0 0 0 1px rgb(255 255 255 / 0.12);
         color: #fff;
     }
@@ -2619,7 +2619,7 @@
         /* unten der Teil, den die Front der Kiste verdeckt */
         padding: 0.5rem 0 1.125rem;
         border-radius: 3px 3px 0 0;
-        background: linear-gradient(90deg, rgb(255 255 255 / 0.2), transparent 40%, rgb(0 0 0 / 0.3)), hsl(var(--hue, 210) 55% var(--l, 24%));
+        background: linear-gradient(90deg, rgb(255 255 255 / 0.2), transparent 40%, rgb(0 0 0 / 0.3)), hsl(var(--hue, 210) var(--s, 55%) var(--l, 24%));
         box-shadow: -3px 0 6px rgb(0 0 0 / 0.35);
         color: #fff;
         text-decoration: none;

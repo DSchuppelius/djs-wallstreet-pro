@@ -541,6 +541,9 @@
         // dynamischer Umbruch", live rund 200 ms). Beim Start stehen die Werte schon vom Parsen da,
         // gleiche Werte kosten nichts. Die Variablen aendern die Hoehe des Headers nicht.
         // Gibt die Hoehe des Headers zurueck (keepFlow beim Start braucht sie).
+        let settling = false;
+        let baseStale = false;
+        const growing = () => settling && !baseStale && !header.classList.contains("is-scrolled");
         const measure = () => {
             const m = window.djsHeaderMetrics?.();
             if (!m) return header.offsetHeight;
@@ -549,7 +552,9 @@
             setVar(root, "--page-w", `${m.width}px`);
             // Glas-Header: Banner und Slider liegen darunter (CSS: --header-h). Gemessen wird nur
             // im Ausgangszustand, der verkleinerte Header soll den Seitenkopf nicht verschieben.
-            if (!scrolledNow) setVar(root, "--header-h", `${m.top}px`);
+            // Auch nicht, waehrend er zurueckwaechst: Jede Zwischenhoehe waere eine Stilberechnung der
+            // ganzen Seite und schoebe den Seitenkopf mit - settled() misst, wenn er steht.
+            if (!scrolledNow && !growing()) setVar(root, "--header-h", `${m.top}px`);
             // Gestapelte Header: die Logo-Zeile scrollt weg, die Menueleiste bleibt stehen.
             if (sticky) setVar(header, "--header-hide", `${m.hide}px`);
             window.clearTimeout(stickyTimer);
@@ -565,10 +570,15 @@
         // Fester Platz im Seitenfluss: Der Header ist sticky (liegt im Fluss). Verkleinert er sich,
         // wuerde der ganze Inhalt nachruecken und ruckeln. Die Differenz zur Ausgangshoehe wird
         // deshalb als Aussenabstand unten ausgeglichen - der Inhalt bleibt stehen wie beim bisherigen
-        // fixierten Header. Laeuft auch waehrend der Uebergaenge (ResizeObserver, vor dem Zeichnen).
+        // fixierten Header. Laeuft auch waehrend der Uebergaenge (ResizeObserver, vor dem Zeichnen),
+        // in beide Richtungen: Auch waehrend der Header zurueckwaechst (growing), gilt die gemerkte
+        // Ausgangshoehe weiter. Bis 3.92.5 fiel der Ausgleich dann sofort weg - der Inhalt sprang um
+        // den Unterschied nach oben und rutschte mit dem Uebergang wieder herunter.
+        // Wurde das Fenster inzwischen anders breit (baseStale), stimmt die gemerkte Hoehe nicht mehr:
+        // Dann zaehlt wie beim Start die Hoehe, die der Header gerade hat, bis er wieder steht (settled).
         let baseHeight = 0;
         const keepFlow = (height = header.offsetHeight) => {
-            if (!header.classList.contains("is-scrolled")) {
+            if (!header.classList.contains("is-scrolled") && !growing()) {
                 header.style.marginBottom = "";
                 baseHeight = height;
                 return;
@@ -577,25 +587,83 @@
             header.style.marginBottom = diff !== 0 ? `${diff}px` : "";
         };
 
-        // Hysterese: Der verkleinerte Header verschiebt den Inhalt, und das Scroll-Anchoring des
-        // Browsers zieht scrollY um genau diese Differenz zurueck. Mit nur einer Schwelle kippt der
-        // Zustand dabei hin und her (Flackern). Verkleinert wird deshalb erst, wenn scrollY auch nach
-        // dem Schrumpfen noch ueber der Schwelle liegt (Differenz <= aktuelle Header-Hoehe);
-        // vergroessert wird erst, wenn die Schwelle wieder unterschritten ist.
+        // Solange der Header nach einem Wechsel seine Hoehe aendert (settling), ist das
+        // Scroll-Anchoring aus: keepFlow gleicht jede neue Hoehe aus, aber erst nach dem Layout
+        // (ResizeObserver). Dazwischen sieht der Browser den Inhalt nachruecken und zieht scrollY
+        // hinterher - bei einem Header, der animiert schrumpft, in jedem Bild. Gezeichnet wurde davon
+        // nichts, scrollY aber sprang (gemessen in Chromium: von 66 auf 30 und zurueck; Safari 27
+        // und Firefox ankern ebenfalls) und liess den Zustand kippen. Ohne Anker bleibt scrollY, wo
+        // es ist. Gesetzt an <html> und <body>: Chromium und Firefox genuegt <html>, Safari 27 hoert
+        // nur auf <body>. overflow-anchor vererbt sich nicht - der Wechsel kostet keine
+        // Stilberechnung der Seite.
+        // Safari laesst einen Anker, den es schon gewaehlt hat, erst mit dem naechsten Layout fallen:
+        // Erst beim Wechsel abgeschaltet, zog es scrollY trotzdem nach (gemessen: von 65 auf 56).
+        // Das Anchoring ist deshalb auch aus, solange die Seite nahe der Schwelle steht (near, eine
+        // Fensterhoehe darueber hinaus) - dort oben liegt ohnehin kaum etwas ueber dem Fenster, das
+        // nachruecken koennte. Weiter unten gilt es (nachladende Inhalte).
+        // Der Wechsel ist vorbei, wenn im Header kein Uebergang mehr laeuft - gefragt wird der
+        // Browser, keine Zeitspanne: Das Logo schrumpft laenger als die Leiste, und die Hoehe
+        // aendert sich zwischendurch eine Weile gar nicht. Dann wird oben neu gemessen.
+        let settleRun = 0;
+        let near = true;
+        let anchored = true;
+        const syncAnchoring = () => {
+            const on = !near && !settling;
+            if (on === anchored) return;
+            anchored = on;
+            root.style.overflowAnchor = doc.body.style.overflowAnchor = on ? "" : "none";
+        };
+        const transitions = () => header.getAnimations({ subtree: true }).filter((a) => a instanceof CSSTransition && (a.pending || a.playState === "running"));
+        const settled = () => {
+            settling = false;
+            syncAnchoring();
+            if (!header.classList.contains("is-scrolled")) {
+                keepFlow(measure());
+                baseStale = false;
+            }
+        };
+        const awaitSettled = (run) => {
+            if (run !== settleRun) return;
+            const open = typeof header.getAnimations === "function" ? transitions() : [];
+            if (open.length) {
+                // allSettled: Ein abgebrochener Uebergang (Wechsel zurueck) lehnt sein Versprechen ab
+                Promise.allSettled(open.map((a) => a.finished)).then(() => awaitSettled(run));
+                return;
+            }
+            // Das Ende eines Uebergangs meldet der Browser vor dem Layout seines letzten Bildes:
+            // erst im uebernaechsten Bild hat keepFlow auch die letzte Hoehe ausgeglichen
+            window.requestAnimationFrame(() => window.requestAnimationFrame(() => run === settleRun && settled()));
+        };
+        const settle = () => {
+            settling = true;
+            syncAnchoring();
+            const run = ++settleRun;
+            // Uebergaenge beginnen mit der naechsten Stilberechnung: im naechsten Bild gibt es sie
+            window.requestAnimationFrame(() => awaitSettled(run));
+        };
+
+        // Eine Schwelle fuer beide Richtungen: Der Zustand haengt nur von der Stelle ab, an der die Seite
+        // steht, nicht vom Weg dorthin. Bis 3.92.5 lag das Verkleinern eine Header-Hoehe tiefer als
+        // das Vergroessern - nach einem Schritt mit dem Mausrad war der Header gross, nach zwei
+        // Schritten hinunter und einem zurueck an derselben Stelle klein. Der Abstand verhinderte ein
+        // Flackern: Zog der Wechsel scrollY zurueck, kippte der Zustand gleich wieder. Jetzt aendert
+        // der Wechsel scrollY nicht mehr (keepFlow und syncAnchoring, tests/header-scroll.test.mjs).
         let scrolled = false;
         const update = rafThrottle(() => {
             const threshold = (topbar ? topbar.offsetHeight : 0) + 16;
             const y = window.scrollY;
-            const next = scrolled ? y > threshold : y > threshold + header.offsetHeight;
+            const next = y > threshold;
+            near = y <= threshold + window.innerHeight;
+            syncAnchoring();
             if (next === scrolled) return;
             scrolled = next;
+            settle();
             header.classList.toggle("is-scrolled", scrolled);
             doc.body.classList.toggle("body-fixed-top", scrolled);
             keepFlow();
-            // Zurueck im Ausgangszustand: --header-h neu messen. Wurde das Fenster gescrollt schmaler
-            // (Menue eingeklappt, schmaler Bildschirm), ist der Header oben oft genauso hoch wie
-            // verkleinert - dann meldet der ResizeObserver nichts, und der alte Wert bliebe stehen.
-            if (!scrolled) measure();
+            // Zurueck im Ausgangszustand misst settled() --header-h neu, sobald der Header steht - auch
+            // wenn der ResizeObserver nichts meldet: Wurde das Fenster gescrollt schmaler (Menue
+            // eingeklappt, schmaler Bildschirm), ist der Header oben oft genauso hoch wie verkleinert.
         });
 
         keepFlow(measure());
@@ -605,8 +673,16 @@
         }
         if ("ResizeObserver" in window) {
             const throttledMeasure = rafThrottle(measure);
+            // Breite des Headers beim letzten Aufruf: Aendert sie sich verkleinert oder waehrend eines
+            // Wechsels, gilt die gemerkte Ausgangshoehe nicht mehr (anderer Umbruch von Logo und Menue).
+            let flowWidth = -1;
             new ResizeObserver(() => {
-                if (sticky) keepFlow();
+                if (sticky) {
+                    const width = header.offsetWidth;
+                    if (flowWidth !== -1 && width !== flowWidth && (scrolled || settling)) baseStale = true;
+                    flowWidth = width;
+                    keepFlow();
+                }
                 throttledMeasure();
             }).observe(header);
         } else {

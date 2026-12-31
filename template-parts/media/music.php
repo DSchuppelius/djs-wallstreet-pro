@@ -28,7 +28,7 @@ $alone   = $topic !== "" && count($shelves) === 1 && count($shelves[0]["crates"]
 <article class="entry entry--page surface-card">
     <div class="entry__body media-wall-box media-music" data-media-music>
         <div class="media-deck" data-media-deck>
-            <span class="media-sleeve" data-media-sleeve style="--hue:<?php echo (int) $deck["hue"]; ?>;--l:<?php echo (int) $deck["light"]; ?>%">
+            <span class="media-sleeve" data-media-sleeve style="--hue:<?php echo (int) $deck["hue"]; ?>;--s:<?php echo (int) $deck["sat"]; ?>%;--l:<?php echo (int) $deck["light"]; ?>%">
                 <span class="media-sleeve__series" data-fill="crate"><?php echo esc_html($deck["crate"]); ?></span>
                 <span class="media-sleeve__big" data-fill="big"><?php echo esc_html($deck["big"]); ?></span>
                 <span class="media-sleeve__name" data-fill="sleeve"><?php echo esc_html($deck["big"] === "" ? $deck["name"] : ""); ?></span>

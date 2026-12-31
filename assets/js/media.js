@@ -1676,6 +1676,7 @@
             deck.querySelector('a[data-fill="url"]').href = record.href;
             setMarks(deck.querySelector("[data-media-marks]"), data.media);
             sleeve.style.setProperty("--hue", data.hue);
+            sleeve.style.setProperty("--s", data.sat + "%");
             sleeve.style.setProperty("--l", data.light + "%");
             screen.querySelectorAll("audio, video").forEach((media) => media.pause());
             const player = makePlayer(data.play, data.title, data.media, data.list === "1");

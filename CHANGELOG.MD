@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.92.6:
+
+1. Fehler behoben: Der feste Header war an derselben Stelle der Seite je nach Weg gross oder klein - nach einem Schritt mit dem Mausrad (100px) gross, nach zwei Schritten hinunter und einem zurueck klein. Verkleinert wurde erst eine Header-Hoehe tiefer, als wieder vergroessert wurde. Jetzt gilt eine Schwelle fuer beide Richtungen (Topbar + 16px)
+2. Ursache des alten Abstands behoben: Waehrend der Header seine Hoehe aendert, zog das Scroll-Anchoring des Browsers die Seite hinterher (gemessen in Chromium: von 66px auf 30px und zurueck) - mit einer Schwelle kippte ein animierter Header dabei bis zu 18-mal. Solange im Header ein Uebergang laeuft und solange die Seite oben nahe der Schwelle steht, ist das Anchoring jetzt aus (`overflow-anchor` an `<html>` und `<body>`), weiter unten gilt es wie bisher. In Safari 27, das ebenfalls ankert, sprang die Seite beim Zurueckscrollen bisher um die 39px, die der Header waechst
+3. Fehler behoben: Wuchs der Header zurueck, fiel der Ausgleich seiner Hoehe sofort weg - der Inhalt sprang um den Unterschied nach oben und rutschte mit dem Uebergang wieder herunter, und `--header-h` wurde in jedem Bild mit einer Zwischenhoehe neu geschrieben (jedes Mal eine Stilberechnung der ganzen Seite). Der Ausgleich laeuft jetzt in beide Richtungen mit, gemessen wird einmal, wenn der Header steht
+4. Mediathek, Musik: Jede Platte hat ihre eigene Farbe aus der Farbrichtung ihrer Kiste - Farbton bis 18 Grad daneben, Saettigung und Helligkeit gewuerfelt (`djs_media_tone()`), statt weniger Helligkeitsstufen, die sich in der Reihe wiederholten. Gewuerfelt wird aus dem Schluessel der Platte: Sie hat ueberall dieselbe Farbe (Kiste, Huelle, Plattenteller, "Passt dazu") und behaelt sie, wenn eine dazukommt. Helle Farbtoene werden abgedunkelt, bis weisse Schrift den Kontrast 5:1 haelt
+5. Tests: tests/header-scroll.test.mjs (neu: initStickyHeader im nachgebauten Browser - eine Schwelle, derselbe Zustand hinunter wie hinauf, Platz des Headers in jedem Bild des Uebergangs gleich, Anchoring nur waehrend des Wechsels aus, neue Fensterbreite), tests/media.test.php (Farbrichtung, Spielraum, Kontrast in jedem Farbton, Vielfalt, gleiche Platte gleiche Farbe); DESIGN.md beschreibt beides
+
 #### Version 3.92.5:
 
 1. Fehler behoben (seit 3.86.0, #289): Mit dem Licht "Kantenlicht" lief die obere Kante der Service-Kacheln (Stil 1) als feine Linie quer durch das runde Bild bzw. Symbol, beim Darueberfahren endete dort auch der Lichtfleck mit einer sichtbaren Kante. Der Kreis ragt ueber die Kachel und liegt jetzt ueber beidem

@@ -396,7 +396,31 @@ $mix  = djs_media_record($mixe["entries"][0], $mixe, 1);
 check("Platte: ein eigener Mix spielt die Datei", [$mix["line"], $mix["name"], $mix["list"], $mix["file"]], ["Own mix · Series “Mixe” · 1 of 1 · 44\u{00A0}min", "Mix 1", false, "https://eigene.example/mix-1.mp3"]);
 check("Platte: aus dem Netzwerk mit Herkunft", djs_media_record($record(9, "Mit dem Rad", "Touren", "Vol. 9", 2020, ["blog_id" => 2, "url" => "https://my-velo.example/mediathek/vol-9/"]), $touren, 4)["from"], "my-velo.example");
 $looks = array_map(static fn(int $n): array => djs_media_record($touren["entries"][0], $touren, $n), range(1, 60));
-check("Platte: dunkel genug fuer weisse Schrift, Ruecken ungleich hoch", [min(array_column($looks, "light")) >= 18, max(array_column($looks, "light")) <= 29, min(array_column($looks, "lift")) >= 0, max(array_column($looks, "lift")) < 14, count(array_unique(array_column($looks, "lift"))) === 14, count(array_unique(array_column($looks, "light"))) === 12], [true, true, true, true, true, true]);
+check("Platte: Ruecken ungleich hoch", [min(array_column($looks, "lift")) >= 0, max(array_column($looks, "lift")) < 14, count(array_unique(array_column($looks, "lift")))], [true, true, 14]);
+// Farbe: gewuerfelt um den Farbton der Kiste, fuer dieselbe Platte immer dieselbe
+$tones   = [];
+$outside = [];
+$pale    = [];
+foreach (range(0, 359, 3) as $hue) {
+    foreach (range(1, 60) as $id) {
+        $tone  = djs_media_tone($hue, "1:" . $id);
+        $away  = abs(($tone["hue"] - $hue + 540) % 360 - 180);
+        $ok    = $away <= DJS_MEDIA_TONE_HUE && $tone["sat"] >= DJS_MEDIA_TONE_SAT[0] && $tone["sat"] <= DJS_MEDIA_TONE_SAT[1] && $tone["light"] >= DJS_MEDIA_TONE_LIGHT[0] && $tone["light"] <= DJS_MEDIA_TONE_LIGHT[1];
+        $ok || $outside[] = [$hue, $id, $tone];
+        djs_media_white_contrast($tone["hue"], $tone["sat"], $tone["light"]) >= DJS_MEDIA_TONE_CONTRAST || $pale[] = [$hue, $id, $tone];
+        $hue === 120 && $tones[] = $tone;
+    }
+}
+check("Plattenfarbe: bleibt in der Farbrichtung der Kiste und im Spielraum", $outside, []);
+check("Plattenfarbe: weisse Schrift haelt in jedem Farbton den Kontrast", $pale, []);
+check("Plattenfarbe: Weiss auf Schwarz 21, auf Weiss 1, auf reinem Rot 4", [round(djs_media_white_contrast(0, 0, 0), 2), round(djs_media_white_contrast(0, 0, 100), 2), round(djs_media_white_contrast(0, 100, 50), 2)], [21.0, 1.0, 4.0]);
+// 60 Platten einer Kiste: viele verschiedene Farben statt weniger Stufen, die sich wiederholen
+$count = static fn(string $part): int => count(array_unique(array_column($tones, $part)));
+check("Plattenfarbe: viele Farbtoene, Saettigungen und Helligkeiten in einer Kiste", [$count("hue") >= 20, $count("sat") >= 15, $count("light") >= 6, count(array_unique(array_map("serialize", $tones))) >= 55], [true, true, true, true]);
+check("Plattenfarbe: dieselbe Platte hat immer dieselbe Farbe, die naechste eine andere", [djs_media_tone(200, "1:7") === djs_media_tone(200, "1:7"), djs_media_tone(200, "1:7") === djs_media_tone(200, "1:8")], [true, false]);
+check("Plattenfarbe: am Rand des Farbkreises bleibt der Farbton zwischen 0 und 359", array_filter(array_map(static fn(int $id): int => djs_media_tone(2, "1:" . $id)["hue"], range(1, 200)), static fn(int $hue): bool => $hue < 0 || $hue > 359), []);
+$own = djs_media_record($touren["entries"][0], $touren, 1);
+check("Platte: traegt ihre Farbe, an jedem Platz dieselbe", [array_intersect_key($own, ["hue" => 0, "sat" => 0, "light" => 0]) === djs_media_tone($touren["hue"], djs_media_key($touren["entries"][0])), count(array_unique(array_map(static fn(array $look): string => $look["hue"] . " " . $look["sat"] . " " . $look["light"], $looks)))], [true, 1]);
 
 /* ---------- Arten mit dem Plugin ---------- */
 
@@ -456,7 +480,7 @@ foreach (DJS_MEDIA_WALL_COLUMNS as $cols) {
 }
 check("Sammlung: jede Reihe voll, die Karte nie breiter als die Wand", $gaps, []);
 $data = djs_media_record_data(["title" => 'Vol. "1" <b>', "from" => ""] + current(djs_media_records($only)));
-check("Sammlung: alle Angaben einer Platte als Attribute, maskiert", [str_starts_with($data, "data-media-record "), str_contains($data, 'data-title="Vol. &quot;1&quot; &lt;b&gt;"'), str_contains($data, 'data-media="1:1"'), str_contains($data, 'data-list="1"'), preg_match_all('~ data-[a-z]+="[^"<>]*"~', $data)], [true, true, true, true, 12]);
+check("Sammlung: alle Angaben einer Platte als Attribute, maskiert", [str_starts_with($data, "data-media-record "), str_contains($data, 'data-title="Vol. &quot;1&quot; &lt;b&gt;"'), str_contains($data, 'data-media="1:1"'), str_contains($data, 'data-list="1"'), preg_match_all('~ data-[a-z]+="[^"<>]*"~', $data)], [true, true, true, true, 13]);
 // Was media.js beim Auflegen liest, steht darin
 $js = str_replace("\r\n", "\n", (string) file_get_contents(dirname(__DIR__) . "/assets/js/media.js"));
 $put = preg_match('~const put = \(record, play\) => \{(.*?)\n        \};~s', $js, $m) ? $m[1] : "";
@@ -526,7 +550,7 @@ $groups = djs_media_film_groups([$film(1, "Krimi"), $film(2, "Doku"), $film(3, "
 check("Passt dazu: ein Plakat traegt Gruppe und Farbe der Wand", [djs_media_film_group($groups, $film(1, "Krimi"))["name"], djs_media_film_group($groups, $film(1, "Krimi"))["ink"], djs_media_film_group($groups, $film(9, "Krimi"))["ink"]], ["Krimi", 1, 0]);
 $touren_key = djs_media_key($touren["entries"][1]);
 $disc = djs_media_records($shelves, [$touren_key]);
-check("Passt dazu: eine Platte sieht aus wie in ihrer Kiste", [array_keys($disc), $disc[$touren_key]["big"], $disc[$touren_key]["hue"], count(djs_media_records($shelves))], [[$touren_key], "2", $touren["hue"], 5]);
+check("Passt dazu: eine Platte sieht aus wie in ihrer Kiste", [array_keys($disc), $disc[$touren_key]["big"], $disc[$touren_key] === djs_media_records($shelves)[$touren_key], count(djs_media_records($shelves))], [[$touren_key], "2", true, 5]);
 
 // Spalten der Wand: je Zahl eine Regel im Stylesheet
 $css = (string) file_get_contents(dirname(__DIR__) . "/src/css/media.css");
