@@ -221,7 +221,28 @@
             return { all: base.length, counts, rows: state.film === null ? base : base.filter((row) => row.source === state.film) };
         };
 
-        return { parse, isEmpty, toggle, random, daySeed, plan, replacement, clips, minutes, clock, evening, upcoming, heard, session, plain, words, inBin, filter, ORDER, kept, wallSpans, quotes };
+        /* Huellen und Kassetten (Customizer: Theme-Stil) stehen aufgefaechert in der Kiste, eine Vorderseite je
+         * Reihe steht offen, die folgenden derselben Reihe ruecken zur Seite. rows: je Platz die Reihe (ihre
+         * Unterkante), null fuer einen verborgenen; hot: Platz unter Maus oder Tastatur, current: Platz der
+         * aufgelegten (-1: keiner). Die aufgelegte steht offen, solange in ihrer Reihe keine andere gewaehlt ist -
+         * fuer zwei reicht der Platz nicht. Zurueck kommt je Platz "", "open" oder "aside". */
+        const fan = (rows, hot, current) => {
+            const state = rows.map(() => "");
+            const there = (at) => Number.isInteger(at) && at >= 0 && at < rows.length && rows[at] !== null;
+            const open = there(hot) ? [hot] : [];
+            if (there(current) && current !== hot && (!open.length || rows[current] !== rows[hot])) open.push(current);
+            open.forEach((at) => {
+                state[at] = "open";
+                for (let i = at + 1; i < rows.length; i++) {
+                    if (rows[i] === null) continue;
+                    if (rows[i] !== rows[at]) break;
+                    state[i] = "aside";
+                }
+            });
+            return state;
+        };
+
+        return { parse, isEmpty, toggle, random, daySeed, plan, replacement, clips, minutes, clock, evening, upcoming, heard, session, plain, words, inBin, filter, ORDER, kept, wallSpans, quotes, fan };
     })();
 
     /* ------------------------------------------------------------------
@@ -1656,12 +1677,65 @@
     /* ------------------------------------------------------------------
      * 11. Musik
      * ---------------------------------------------------------------- */
+    function initFan(box) {
+        if (!root.classList.contains("crates-sleeves") && !root.classList.contains("crates-cassettes")) return () => {};
+        const crates = [...box.querySelectorAll(".media-crate__row")];
+        const rowOf = (record) => (record ? record.closest(".media-crate__row") : null);
+        let hot = null;
+        // Erst alle Reihen messen, dann schreiben: Verschoben wird mit transform, am Umbruch aendert sich nichts
+        const fan = (list) => {
+            const plans = list.map((crate) => {
+                const places = [...crate.children];
+                const own = places.map((place) => place.firstElementChild);
+                return mediaTools.fan(places.map((place) => (place.hidden ? null : place.offsetTop + place.offsetHeight)), own.indexOf(hot), own.findIndex((record) => record.hasAttribute("aria-current")));
+            });
+            list.forEach((crate, n) => [...crate.children].forEach((place, i) => {
+                place.classList.toggle("is-open", plans[n][i] === "open");
+                place.classList.toggle("is-aside", plans[n][i] === "aside");
+            }));
+        };
+        const heat = (record) => {
+            if (record === hot) return;
+            const touched = [...new Set([rowOf(hot), rowOf(record)])].filter(Boolean);
+            hot = record;
+            fan(touched);
+        };
+        // Alles neu: nach dem Auflegen, nach "Nur Gemerktes" und wenn die Reihen anders umbrechen
+        let queued = 0;
+        const all = () => {
+            queued ||= requestAnimationFrame(() => {
+                queued = 0;
+                fan(crates);
+                // Erst ab dem naechsten Bild gleiten sie: Beim Laden stehen sie gleich richtig
+                requestAnimationFrame(() => crates.forEach((crate) => crate.classList.add("is-live")));
+            });
+        };
+        // Die Maus waehlt, solange sie in der Reihe ist: Zwischen zwei Platten faellt nichts zurueck
+        box.addEventListener("pointerover", (event) => {
+            const record = event.pointerType === "touch" ? null : event.target.closest("[data-media-record]");
+            if (record) heat(record);
+        });
+        box.addEventListener("pointerout", (event) => {
+            if (hot && !hot.matches(":focus-visible") && !rowOf(hot).contains(event.relatedTarget)) heat(null);
+        });
+        box.addEventListener("focusin", (event) => {
+            const record = event.target.closest("[data-media-record]");
+            if (record && record.matches(":focus-visible")) heat(record);
+        });
+        box.addEventListener("focusout", (event) => {
+            if (event.target === hot) heat(null);
+        });
+        new ResizeObserver(all).observe(box);
+        return all;
+    }
+
     function initMusic(box) {
         const deck = box.querySelector("[data-media-deck]");
         const sleeve = deck.querySelector("[data-media-sleeve]");
         const screen = deck.querySelector("[data-media-screen]");
         const fromText = (doc.querySelector("template[data-media-from-text]")?.content.textContent || "%s").trim();
         const records = [...box.querySelectorAll("[data-media-record]")];
+        const refan = initFan(box);
         const fill = (name, value) => deck.querySelectorAll(`[data-fill="${name}"]`).forEach((node) => (node.textContent = value));
         const put = (record, play) => {
             const data = record.dataset;
@@ -1692,6 +1766,7 @@
                 screen.replaceChildren();
             }
             records.forEach((item) => (item === record ? item.setAttribute("aria-current", "true") : item.removeAttribute("aria-current")));
+            refan();
             deck.querySelector(".media-deck__title").focus({ preventScroll: true });
             deck.scrollIntoView({ block: "nearest", behavior: glide() });
             offerPlayer(player, play);
@@ -1718,6 +1793,7 @@
                 paintPart(crate.querySelector("[data-of]"), on ? n : null);
             });
             shelf.hidden = crates.every((crate) => crate.hidden);
+            refan();
         }));
         const back = resume && records.find((record) => record.dataset.media === resume);
         if (back) put(back, true);

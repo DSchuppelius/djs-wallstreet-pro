@@ -3066,3 +3066,43 @@ msgstr "Yardım"
 msgctxt "sidebar icon"
 msgid "Contents"
 msgstr "İçindekiler"
+
+#: functions/theme/style_options.php
+msgid "Media library: shelf"
+msgstr "Medya kitaplığı: raf"
+
+#: functions/theme/style_options.php
+msgid "What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style."
+msgstr "Medya kitaplığındaki yayınların rafında ne durduğu. Genişlik (süre), yükseklik ve kanalın rengi her stilde aynı kalır."
+
+#: functions/theme/style_options.php
+msgid "Spines (plain colored spines, as before)"
+msgstr "Sırtlar (sade renkli sırtlar, eskisi gibi)"
+
+#: functions/theme/style_options.php
+msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
+msgstr "Video kasetleri (siyah gövde, kanalın renginde etiket, bant uzunluğu olarak süre)"
+
+#: functions/theme/style_options.php
+msgid "Books (rounded spine with embossed lines and a cloth texture)"
+msgstr "Kitaplar (kabartma çizgili ve bez dokulu yuvarlak sırt)"
+
+#: functions/theme/style_options.php
+msgid "Media library: music crates"
+msgstr "Medya kitaplığı: müzik kasaları"
+
+#: functions/theme/style_options.php
+msgid "What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside."
+msgstr "Müzik kasalarında ne durduğu. Kapaklar ve kasetler arka arkaya durur ve ön yüzlerini gösterir. İmlecin altındaki, odaklanılan ve pikaptaki açık durur, sıradaki diğerleri kenara çekilir."
+
+#: functions/theme/style_options.php
+msgid "Spines (narrow spines, as before)"
+msgstr "Sırtlar (dar sırtlar, eskisi gibi)"
+
+#: functions/theme/style_options.php
+msgid "Record sleeves (square cover with a title strip, the record peeks out at the side)"
+msgstr "Plak kapakları (başlık şeritli kare kapak, plak yandan görünür)"
+
+#: functions/theme/style_options.php
+msgid "Music cassettes (upright, with the title line, the window and the reels)"
+msgstr "Müzik kasetleri (dik, başlık satırı, pencere ve makaralarla)"

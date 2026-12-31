@@ -3398,3 +3398,43 @@ msgstr "Help"
 msgctxt "sidebar icon"
 msgid "Contents"
 msgstr "Contents"
+
+#: functions/theme/style_options.php
+msgid "Media library: shelf"
+msgstr "Media library: shelf"
+
+#: functions/theme/style_options.php
+msgid "What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style."
+msgstr "What stands on the shelf of the programmes in the media library. Width (running time), height and the colour of the broadcaster stay the same in every style."
+
+#: functions/theme/style_options.php
+msgid "Spines (plain colored spines, as before)"
+msgstr "Spines (plain coloured spines, as before)"
+
+#: functions/theme/style_options.php
+msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
+msgstr "Video tapes (black shell, label in the colour of the broadcaster, running time as tape length)"
+
+#: functions/theme/style_options.php
+msgid "Books (rounded spine with embossed lines and a cloth texture)"
+msgstr "Books (rounded spine with embossed lines and a cloth texture)"
+
+#: functions/theme/style_options.php
+msgid "Media library: music crates"
+msgstr "Media library: music crates"
+
+#: functions/theme/style_options.php
+msgid "What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside."
+msgstr "What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside."
+
+#: functions/theme/style_options.php
+msgid "Spines (narrow spines, as before)"
+msgstr "Spines (narrow spines, as before)"
+
+#: functions/theme/style_options.php
+msgid "Record sleeves (square cover with a title strip, the record peeks out at the side)"
+msgstr "Record sleeves (square cover with a title strip, the record peeks out at the side)"
+
+#: functions/theme/style_options.php
+msgid "Music cassettes (upright, with the title line, the window and the reels)"
+msgstr "Music cassettes (upright, with the title line, the window and the reels)"

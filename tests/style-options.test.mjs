@@ -11,7 +11,8 @@
  * npm run check).
  *   - Liste in PHP, Vorgaben im Setup (= erster Wert), Texte fuer den Customizer je Einstellung und Wert.
  *   - Jeder Selektor in style-options.css beginnt mit der Klasse eines gewaehlten Werts: ohne Wahl
- *     aendert die Datei nichts. Jede Klasse hat ihr CSS, keine Klasse ist unbekannt.
+ *     aendert die Datei nichts. Jede Klasse hat ihr CSS, keine Klasse ist unbekannt. Regal und Kisten der
+ *     Mediathek haben ihres in src/css/media.css: nur am Bildschirm, jede Regel mit der Klasse vorn.
  *   - Flaechenton: je Ton dieselben Tokens im dunklen, hellen und automatisch-dunklen Block, der
  *     automatisch-dunkle mit den Werten des dunklen; ebenso bei "Transparenz reduzieren". Nur Tokens,
  *     die es im klassischen Ton gibt (tokens.css oder die daisyUI-Farben aus theme.css, dazu --tone-edge).
@@ -34,6 +35,8 @@ const php = lies("functions/theme/style_options.php");
 const setup = lies("theme_setup_data.php");
 const css = ohneKommentare(lies("src/css/style-options.css"));
 const tokens = ohneKommentare(lies("src/css/tokens.css"));
+// Regal und Kisten der Mediathek: ihr CSS steht im eigenen Stylesheet, das nur dort geladen wird
+const mediathek = ohneKommentare(lies("src/css/media.css"));
 
 let fehler = 0;
 const pruefe = (name, ok, detail = "") => {
@@ -141,8 +144,23 @@ for (const regel of regeln) {
 }
 for (const klasse of klassen) {
     const inTokens = new RegExp(`\\.${klasse}(?![a-z-])`).test(tokens);
-    pruefe(`Klasse .${klasse} hat ihr CSS`, imCss.has(klasse) || inTokens);
+    const inMediathek = new RegExp(`\\.${klasse}(?![a-z-])`).test(mediathek);
+    pruefe(`Klasse .${klasse} hat ihr CSS`, imCss.has(klasse) || inTokens || inMediathek);
 }
+// Die Stile der Mediathek gelten nur am Bildschirm (der Druck hat eigene Regeln in derselben Ebene), und ohne Wahl
+// aendert sich nichts: Jede Regel mit einer ihrer Klassen beginnt damit
+const mediaKlassen = [...klassen].filter((klasse) => /^(shelf|crates)-/.test(klasse));
+pruefe("Mediathek: Stile fuer Regal und Kisten in der Liste", mediaKlassen.length >= 4, mediaKlassen.join(", "));
+for (const regel of regelnAus(mediathek)) {
+    for (const selektor of regel.selektoren) {
+        if (!mediaKlassen.some((klasse) => new RegExp(`\\.${klasse}(?![a-z-])`).test(selektor))) continue;
+        pruefe("Mediathek: Stil-Regel nur am Bildschirm", /@media[^|]*\bscreen\b/.test(regel.kontext), selektor);
+        pruefe("Mediathek: Selektor beginnt mit der Stil-Klasse", /^(:is\()?\.(shelf|crates)-/.test(selektor), selektor);
+    }
+}
+// Die Vorderseite der Platten gibt es nur in den Stilen: sonst und im Druck ist sie nicht da
+pruefe("Mediathek: Vorderseite ohne Stil verborgen", regelnAus(mediathek).some((regel) => regel.kopf === ".media-record__face" && !/@media/.test(regel.kontext) && werteAus(regel.rumpf).get("display") === "none"));
+pruefe("Mediathek: Vorderseite steht in der Vorlage der Kisten", /class="media-record__face" aria-hidden="true"/.test(lies("template-parts/media/crates.php")));
 
 // --- Flaechenton in tokens.css --------------------------------------------------------------------
 const tokenRegeln = regelnAus(tokens);

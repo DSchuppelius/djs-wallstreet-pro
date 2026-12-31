@@ -8,7 +8,7 @@
  *
  * Test fuer das Rechnen der Mediathek (Block mediaTools in assets/js/media.js): Gemerktes und Gesehenes, das
  * Abendprogramm mit Uhrzeiten, Meldungen des Players und gemerktem Stand, Suche, Filter und Reihenfolge im Katalog,
- * Zitate, volle Reihen der Wand - und dass ein beschaedigter Eintrag im Speicher des Browsers nichts kaputt macht. Dazu: Was jemand merkt, bleibt im Browser.
+ * Zitate, volle Reihen der Wand, offene und beiseite gerueckte Huellen - und dass ein beschaedigter Eintrag im Speicher des Browsers nichts kaputt macht. Dazu: Was jemand merkt, bleibt im Browser.
  * Aufruf: node tests/media-tools.test.mjs (laeuft auch in npm run check).
  */
 import { readFileSync } from "node:fs";
@@ -134,6 +134,29 @@ pruefe("Zitate: ohne Angabe ist eine eigene Wahl", suche({ film: "" })[0], [["1:
 pruefe("Zitate: Woerter in Text und Film, die Zahlen folgen der Suche", suche({ words: m.words("job alien") }), [["1:4"], 1, [["Alien", 1]]]);
 pruefe("Zitate: Ein Apostroph stoert die Suche nicht", [suche({ words: m.words("komm wieder") })[0], suche({ words: m.words("komm’") })[0]], [["1:2"], ["1:2"]]);
 pruefe("Zitate: nur Gemerkte", suche({ kept: true, film: "Alien" }, { "1:3": 1, "1:1": 1 })[0], ["1:3"]);
+
+// Huellen und Kassetten: eine offene je Reihe, die folgenden derselben Reihe ruecken zur Seite
+const reihen = [1, 1, 1, 1, 2, 2, 2];
+pruefe("Faecher: nichts gewaehlt, nichts aufgelegt", m.fan(reihen, -1, -1), ["", "", "", "", "", "", ""]);
+pruefe("Faecher: die gewaehlte steht offen, nur ihre Reihe rueckt", m.fan(reihen, 1, -1), ["", "open", "aside", "aside", "", "", ""]);
+pruefe("Faecher: die letzte einer Reihe schiebt nichts", m.fan(reihen, 3, -1), ["", "", "", "open", "", "", ""]);
+pruefe("Faecher: die aufgelegte steht ohne Maus offen", m.fan(reihen, -1, 5), ["", "", "", "", "", "open", "aside"]);
+pruefe("Faecher: gewaehlt und aufgelegt in zwei Reihen", m.fan(reihen, 0, 4), ["open", "aside", "aside", "aside", "open", "aside", "aside"]);
+pruefe("Faecher: in derselben Reihe gewinnt die gewaehlte (davor)", m.fan(reihen, 0, 2), ["open", "aside", "aside", "aside", "", "", ""]);
+pruefe("Faecher: in derselben Reihe gewinnt die gewaehlte (dahinter)", m.fan(reihen, 3, 1), ["", "", "", "open", "", "", ""]);
+pruefe("Faecher: gewaehlt ist die aufgelegte", m.fan(reihen, 5, 5), ["", "", "", "", "", "open", "aside"]);
+pruefe("Faecher: verborgene Plaetze bleiben unberuehrt und trennen keine Reihe", m.fan([1, null, 1, null, 2], 0, -1), ["open", "", "aside", "", ""]);
+pruefe("Faecher: eine verborgene steht nicht offen", m.fan([1, null, 1], 1, 1), ["", "", ""]);
+pruefe("Faecher: Plaetze, die es nicht gibt", [m.fan(reihen, 99, -5), m.fan([], 0, 0)], [["", "", "", "", "", "", ""], []]);
+// Je Reihe hoechstens eine offene - sonst reichte der freigehaltene Platz am Ende der Reihe nicht
+const zuViele = [];
+for (let hot = -1; hot < reihen.length; hot++) {
+    for (let current = -1; current < reihen.length; current++) {
+        const stand = m.fan(reihen, hot, current);
+        for (const reihe of [1, 2]) if (stand.filter((wert, i) => reihen[i] === reihe && wert === "open").length > 1) zuViele.push([hot, current]);
+    }
+}
+pruefe("Faecher: nie zwei offene in einer Reihe", zuViele, []);
 
 // Was jemand merkt, verlaesst den Browser nicht: geladen wird nur, gesendet nichts
 const senden = quelle.match(/\b(sendBeacon|XMLHttpRequest|document\.cookie|doc\.cookie|method\s*:)/g) || [];

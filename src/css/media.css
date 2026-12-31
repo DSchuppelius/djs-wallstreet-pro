@@ -2646,6 +2646,11 @@
         writing-mode: vertical-rl;
     }
 
+    /* Vorderseite fuer die Stile Huellen und Kassetten (unten), sonst und im Druck nicht da */
+    .media-record__face {
+        display: none;
+    }
+
     .media-record:hover {
         color: #fff;
         transform: translateY(-6px);
@@ -3276,6 +3281,333 @@
         .media-front,
         .media-slot__card {
             border: 1px solid;
+        }
+    }
+
+    /* ---------------------------------------------------------------- */
+    /*  Stile fuer Regal und Kisten (Customizer: Theme-Stil)            */
+    /* ---------------------------------------------------------------- */
+    /* Klassen am <html> aus functions/theme/style_options.php (media_shelf, media_crates); ohne Klasse gilt der
+       Aufbau darueber. Nur am Bildschirm: Gedruckt bleiben Regal und Kisten Listen.
+       ::before und ::after der Ruecken sind vergeben (Band "Gemerkt", Haken "Gesehen"): Gehaeuse, Linien und Platte
+       sind Hintergrundlagen, das Etikett der Videokassette ist die Flaeche des Titels. Breite (Laufzeit), Hoehe und
+       Farbe (Sender, Kiste) kommen in jedem Stil aus denselben Variablen. */
+    @media screen {
+        /* Videokassetten: schwarzes Gehaeuse mit geriffeltem Fuss, Etikett in der Farbe des Senders, Laufzeit als
+           Bandlaenge im Feld darunter */
+        .shelf-tapes .media-spine {
+            border-radius: 4px 4px 2px 2px;
+            background:
+                linear-gradient(90deg, rgb(255 255 255 / 0.16), transparent 4px calc(100% - 6px), rgb(0 0 0 / 0.45)),
+                repeating-linear-gradient(0deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 4px) bottom / 100% 2.75rem no-repeat,
+                linear-gradient(#24262c, #121317);
+            box-shadow: 2px 0 5px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 -1px 0 rgb(0 0 0 / 0.6);
+        }
+
+        /* Der Rand haelt das Etikett vom Gehaeuse ab; 15px je Zeile, damit --n Zeilen auch darin Platz haben */
+        .shelf-tapes .media-spine__title {
+            padding-inline: 0.5rem 0.375rem;
+            border: 4px solid transparent;
+            border-inline-start-width: 7px;
+            border-radius: 7px;
+            background: linear-gradient(0deg, rgb(0 0 0 / 0.14), transparent 30%, rgb(255 255 255 / 0.1)) padding-box, var(--media-c) padding-box;
+            box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25);
+            font-size: 0.875rem;
+            line-height: 15px;
+        }
+
+        .shelf-tapes .media-spine__min {
+            inset: auto 5px 7px;
+            height: 1.5rem;
+            border: 1px solid rgb(255 255 255 / 0.3);
+            border-radius: 3px;
+            background: #0b0c0f;
+            color: #eceef2;
+            font-size: 0.8125rem;
+            letter-spacing: 0.02em;
+        }
+
+        .shelf-tapes .media-spine.is-seen::after {
+            bottom: 2.25rem;
+            color: #eceef2;
+        }
+
+        .shelf-tapes .media-spine:focus-visible {
+            outline-color: #eceef2;
+        }
+
+        /* Buecher: runder Ruecken (Licht links der Mitte, Schatten an den Kanten), gepraegte Linien oben und um den
+           Fuss, Leinenstruktur, die Laufzeit wie eine Bandnummer */
+        .shelf-books .media-spine {
+            --gilt: color-mix(in srgb, var(--media-t) 22%, #d0a94e);
+            border-radius: 6px 6px 1px 1px / 4px 4px 1px 1px;
+            background:
+                linear-gradient(90deg, rgb(0 0 0 / 0.42), rgb(255 255 255 / 0.2) 16%, rgb(255 255 255 / 0.04) 42%, rgb(0 0 0 / 0.1) 78%, rgb(0 0 0 / 0.46)),
+                linear-gradient(var(--gilt), var(--gilt)) 0 12px / 100% 2px no-repeat,
+                linear-gradient(var(--gilt), var(--gilt)) 0 17px / 100% 1px no-repeat,
+                linear-gradient(var(--gilt), var(--gilt)) 0 calc(100% - 2.875rem) / 100% 1px no-repeat,
+                linear-gradient(var(--gilt), var(--gilt)) 0 calc(100% - 2.5rem) / 100% 2px no-repeat,
+                linear-gradient(var(--gilt), var(--gilt)) 0 calc(100% - 7px) / 100% 2px no-repeat,
+                repeating-linear-gradient(0deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px),
+                var(--media-c);
+            box-shadow: 1px 0 3px rgb(0 0 0 / 0.3);
+        }
+
+        /* Der Titel steht zwischen den Linien */
+        .shelf-books .media-spine__title {
+            top: 22px;
+            width: calc(var(--h) - 2.875rem - 22px);
+            padding: 0 0.5rem;
+        }
+
+        .shelf-books .media-spine__min {
+            bottom: 9px;
+            height: 1.625rem;
+            border-top: 0;
+            font-size: 0.875rem;
+        }
+
+        .shelf-books .media-spine.is-seen::after {
+            bottom: 3rem;
+        }
+
+        /* Huellen und Kassetten stehen hintereinander und zeigen ihre Vorderseite (.media-record__face): Jeder Platz
+           ist so breit wie ein Ruecken (--step), die Vorderseite (--face) liegt unter den folgenden - zu sehen ist
+           ihr linker Streifen mit der Aufschrift, von der letzten einer Reihe alles. Wie im Regal rueckt man die
+           uebrigen zur Seite: Unter der Maus, mit der Tastatur und fuer die aufgelegte steht eine Vorderseite offen
+           (li.is-open), die folgenden ihrer Reihe ruecken um --aside nach rechts (li.is-aside, beides setzt
+           media.js - Reihen kennt CSS nicht). Den Platz dafuer haelt jede Reihe am Ende frei. Verschoben wird der
+           Link, nicht sein Platz: Das Brett darunter bleibt liegen, und keine Reihe bricht anders um. */
+        :is(.crates-sleeves, .crates-cassettes) .media-crate {
+            --step: calc(1.875rem - 4px);
+            --aside: calc(var(--face) - var(--step) + 6px);
+            flex-basis: max(20rem, calc((var(--n, 1) - 1) * var(--step) + var(--face) + var(--aside) + 2rem));
+        }
+
+        :is(.crates-sleeves, .crates-cassettes) .media-crate__row {
+            padding-inline-end: calc(1rem + var(--face) - var(--step) + var(--aside));
+        }
+
+        /* Auch der Platz der aufgelegten ueberlappt: Offen steht sie durch das Wegruecken, nicht durch mehr Platz */
+        :is(.crates-sleeves, .crates-cassettes) .media-crate__row > li,
+        :is(.crates-sleeves, .crates-cassettes) .media-crate__row > li:has(> [aria-current]) {
+            width: 1.875rem;
+            margin-inline-end: -4px;
+        }
+
+        :is(.crates-sleeves, .crates-cassettes) .media-crate__row > li::after {
+            right: calc(-1rem - var(--face) - var(--aside));
+        }
+
+        /* Der Link ist so breit wie die Vorderseite; zu treffen ist, was die folgenden nicht verdecken */
+        :is(.crates-sleeves, .crates-cassettes) .media-record,
+        :is(.crates-sleeves, .crates-cassettes) .media-record[aria-current] {
+            --band-x: calc(var(--face) - var(--strip-x) - var(--strip) / 2 - 5px);
+            z-index: 1;
+            justify-content: flex-start;
+            width: var(--face);
+            height: var(--tall);
+            padding-inline-start: var(--strip-x);
+            border-radius: 0;
+            background: none;
+            box-shadow: none;
+        }
+
+        :is(.crates-sleeves, .crates-cassettes) .media-record:hover {
+            transform: none;
+        }
+
+        :is(.crates-sleeves, .crates-cassettes) .is-aside > .media-record {
+            transform: translateX(var(--aside));
+        }
+
+        /* Bis media.js die Reihen kennt, ruecken sie ohne Bewegung an ihren Platz */
+        :is(.crates-sleeves, .crates-cassettes) .media-crate__row:not(.is-live) > li > .media-record {
+            transition: none;
+        }
+
+        :is(.crates-sleeves, .crates-cassettes) .media-record__face {
+            position: absolute;
+            inset-block: 0;
+            inset-inline-start: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            color: #fff;
+            font-style: normal;
+        }
+
+        /* Aufschrift und Band "Gemerkt" liegen auf dem Streifen, der immer zu sehen ist */
+        :is(.crates-sleeves, .crates-cassettes) .media-record > span:not(.screen-reader-text) {
+            position: relative;
+            z-index: 2;
+            flex: none;
+            width: var(--strip);
+            line-height: var(--strip);
+        }
+
+        :is(.crates-sleeves, .crates-cassettes) .media-record.is-kept::before {
+            z-index: 2;
+        }
+
+        :is(.crates-sleeves, .crates-cassettes) .media-record:focus-visible {
+            outline-offset: 1px;
+        }
+
+        /* Plattenhuellen: ein quadratisches Cover in der Farbe der Platte mit den Rillen, die durchscheinen (wie die
+           Huellen unter "Passt dazu"), links ein dunklerer Streifen mit der Aufschrift, darauf die Reihe und gross
+           ihre Nummer. Rechts schaut die Platte heraus (::after, liegt hinter dem Cover); steht die Huelle offen,
+           kommt sie weiter hervor. */
+        .crates-sleeves .media-crate {
+            --cover: 6rem;
+            --peek: 1rem;
+            --face: calc(var(--cover) + var(--peek));
+            --tall: calc(var(--cover) + 0.625rem);
+            --strip: 1.5rem;
+            --strip-x: 1px;
+        }
+
+        .crates-sleeves .media-record__face {
+            /* endet hinter dem Brett: Verschoben schaute die helle Kante in Firefox als Linie darunter hervor */
+            inset-block-end: 2px;
+            width: var(--cover);
+            padding: 0.4375rem 0.4375rem 1.125rem calc(var(--strip) + 0.4375rem);
+            border-radius: 2px;
+            background:
+                linear-gradient(90deg, hsl(var(--hue, 210) var(--s, 55%) calc(var(--l, 24%) - 7%)) 0 var(--strip), rgb(255 255 255 / 0.3) var(--strip) calc(var(--strip) + 1px), transparent 0),
+                radial-gradient(circle at 62% 56%, rgb(0 0 0 / 0.45) 0 10%, transparent 10.5%),
+                repeating-radial-gradient(circle at 62% 56%, rgb(255 255 255 / 0.11) 0 1px, transparent 1px 6px),
+                radial-gradient(130% 90% at 0% 0%, rgb(255 255 255 / 0.24), transparent 55%),
+                hsl(var(--hue, 210) var(--s, 55%) var(--l, 24%));
+            box-shadow: -3px 0 6px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.16);
+        }
+
+        .media-record__series {
+            display: -webkit-box;
+            overflow: hidden;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            overflow-wrap: anywhere;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+        }
+
+        .crates-sleeves .media-record__big {
+            margin-top: auto;
+            font-size: 2.125rem;
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -0.03em;
+            text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+        }
+
+        /* Schmal: kleinere Cover, sonst staenden nur vier in einer Reihe */
+        @media (max-width: 599.98px) {
+            .crates-sleeves .media-crate {
+                --cover: 4.75rem;
+                --peek: 0.75rem;
+            }
+
+            .crates-sleeves .media-record__big {
+                font-size: 1.625rem;
+            }
+        }
+
+        .crates-sleeves .media-record::after {
+            --disc: calc(var(--cover) - 0.625rem);
+            content: "";
+            position: absolute;
+            top: 0.3125rem;
+            inset-inline-start: calc(var(--cover) + 0.375rem - var(--disc));
+            width: var(--disc);
+            height: var(--disc);
+            border-radius: 50%;
+            background: conic-gradient(from 25deg, transparent 0 5%, rgb(255 255 255 / 0.22) 11%, transparent 17% 55%, rgb(255 255 255 / 0.16) 61%, transparent 67%), radial-gradient(circle, #0c0c0e 0 3%, hsl(var(--hue, 210) 55% 45%) 3.5% 16%, transparent 16.5%), repeating-radial-gradient(circle, #1b1b1f 0 2px, #34343b 2px 4px);
+            box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .crates-sleeves .is-open > .media-record::after {
+            transform: translateX(calc(var(--peek) - 0.375rem));
+        }
+
+        /* Die aufgelegte Platte liegt auf dem Teller: Ihre Huelle ist leer und traegt den Rand */
+        .crates-sleeves .media-record[aria-current]::after {
+            display: none;
+        }
+
+        .crates-sleeves .media-record[aria-current] > .media-record__face {
+            box-shadow: -3px 0 6px rgb(0 0 0 / 0.4), inset 0 0 0 2px var(--color-primary);
+        }
+
+        /* Musikkassetten, hochkant wie in der Kiste: Die Titelzeile des Etiketts ist der Streifen links mit der
+           Aufschrift, daneben auf hellem Papier das Fenster mit den beiden Spulen in einem Feld derselben Farbe,
+           rechts der Kopf mit den Loechern. Gehaeuse, Papier und Fenster sind eine Zeichnung, die Titelzeile und
+           Feld ausspart - darunter liegt die Farbe der Aufnahme. Die Kassette steht auf
+           dem Brett, die offene ein Stueck herausgezogen. */
+        .crates-cassettes .media-crate {
+            --face: 4.75rem;
+            --tall: 8.125rem;
+            --strip: 1.25rem;
+            --strip-x: 0.375rem;
+        }
+
+        .crates-cassettes .media-record {
+            padding-block: 0.6875rem 1.3125rem;
+        }
+
+        .crates-cassettes .media-record.is-kept {
+            padding-block-start: 1.75rem;
+        }
+
+        .crates-cassettes .media-record__face {
+            inset-block-end: 0.625rem;
+            width: var(--face);
+            border-radius: 0.3125rem;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 120' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.22'/%3E%3Cstop offset='.3' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='1' stop-opacity='.24'/%3E%3C/linearGradient%3E%3CclipPath id='w'%3E%3Crect x='32.5' y='29.5' width='18' height='61' rx='4'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath fill='%23f2eee4' fill-rule='evenodd' d='M26.5 7H53a3 3 0 0 1 3 3v100a3 3 0 0 1-3 3H26.5zM33 24.5a3.5 3.5 0 0 0-3.5 3.5v64a3.5 3.5 0 0 0 3.5 3.5h17a3.5 3.5 0 0 0 3.5-3.5V28a3.5 3.5 0 0 0-3.5-3.5z'/%3E%3Cpath fill='%2350525c' fill-rule='evenodd' d='M5 0h66a5 5 0 0 1 5 5v110a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM9 7a3 3 0 0 0-3 3v100a3 3 0 0 0 3 3h44a3 3 0 0 0 3-3V10a3 3 0 0 0-3-3z'/%3E%3Cpath fill='%232c2d33' stroke='%23fff' stroke-opacity='.2' d='M76.5 23 60.5 28v64l16 5z'/%3E%3Cg fill='%2308080a'%3E%3Ccircle cx='68' cy='41' r='3'/%3E%3Ccircle cx='68' cy='79' r='3'/%3E%3Crect x='65.5' y='53' width='5' height='14' rx='1'/%3E%3C/g%3E%3Cg fill='%232c2d33'%3E%3Ccircle cx='66' cy='9' r='1.7'/%3E%3Ccircle cx='66' cy='111' r='1.7'/%3E%3C/g%3E%3Crect x='32.5' y='29.5' width='18' height='61' rx='4' fill='%230b0c0f'/%3E%3Cg clip-path='url(%23w)'%3E%3Ccircle cx='41.5' cy='45' r='11' fill='%235a4032'/%3E%3Ccircle cx='41.5' cy='75' r='7.5' fill='%235a4032'/%3E%3C/g%3E%3Crect x='32.5' y='29.5' width='18' height='61' rx='4' fill='none' stroke='%23fff' stroke-opacity='.5'/%3E%3Cg fill='%23f0f1f4'%3E%3Ccircle cx='41.5' cy='45' r='5'/%3E%3Ccircle cx='41.5' cy='75' r='5'/%3E%3C/g%3E%3Cg fill='%230b0c0f'%3E%3Ccircle cx='41.5' cy='45' r='3.2'/%3E%3Ccircle cx='41.5' cy='75' r='3.2'/%3E%3C/g%3E%3Cpath stroke='%23f0f1f4' stroke-width='1.2' d='M38.3 45h6.4M39.9 42.23l3.2 5.54M39.9 47.77l3.2-5.54M38.3 75h6.4M39.9 72.23l3.2 5.54M39.9 77.77l3.2-5.54'/%3E%3Cg fill='%230b0c0f'%3E%3Ccircle cx='41.5' cy='45' r='1'/%3E%3Ccircle cx='41.5' cy='75' r='1'/%3E%3C/g%3E%3Crect width='76' height='120' rx='5' fill='url(%23g)'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat, hsl(var(--hue, 210) var(--s, 55%) var(--l, 24%));
+            box-shadow: -3px 0 6px rgb(0 0 0 / 0.45);
+        }
+
+        .crates-cassettes .media-record__series {
+            display: none;
+        }
+
+        .crates-cassettes .media-record__big {
+            position: absolute;
+            top: 0.4375rem;
+            inset-inline-start: 1.6875rem;
+            width: 1.8125rem;
+            overflow: hidden;
+            color: #1d1e22;
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1.0625rem;
+            letter-spacing: -0.02em;
+            text-align: center;
+        }
+
+        .crates-cassettes .is-open > .media-record {
+            transform: translateY(-5px);
+        }
+
+        .crates-cassettes .is-open.is-aside > .media-record {
+            transform: translate(var(--aside), -5px);
+        }
+
+        .crates-cassettes .media-record[aria-current] > .media-record__face {
+            box-shadow: -3px 0 6px rgb(0 0 0 / 0.45), 0 0 0 2px var(--color-primary);
+        }
+    }
+
+    @media screen and (prefers-reduced-motion: reduce) {
+        :is(.crates-sleeves, .crates-cassettes) .media-record,
+        .crates-sleeves .media-record::after {
+            transition: none;
         }
     }
 

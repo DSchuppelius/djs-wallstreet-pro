@@ -1,5 +1,14 @@
 ### Versionhistory
 
+#### Version 3.93.0:
+
+1. Mediathek: Was im Regal der Sendungen und in den Kisten der Musik steht, ist waehlbar (Customizer: Theme-Stil > "Mediathek: Regal" und "Mediathek: Musikkisten"). Vorgabe bleibt in beiden der bisherige Ruecken - ohne Wahl aendert sich nichts
+2. Regal "Videokassetten": schwarzes Gehaeuse, Etikett in der Farbe des Senders, die Laufzeit als Bandlaenge im Kaestchen. Regal "Buecher": runder Ruecken mit gepraegten Linien und Leinenstruktur. Breite (Laufzeit), Hoehe, Farbe des Senders, Haken "Gesehen" und Band "Gemerkt" bleiben in jedem Stil
+3. Kisten "Plattenhuellen": Die Platten stehen hintereinander und zeigen ihr quadratisches Cover in der eigenen Farbe - links ein Titelstreifen, darauf Reihe und Nummer, die Rillen scheinen durch wie bei den Huellen unter "Passt dazu", rechts schaut die Platte heraus. Kisten "Musikkassetten": die Kassette hochkant, Titelzeile in der Farbe der Aufnahme, helles Etikett mit Fenster und zwei Spulen, rechts der Kopf
+4. Beide Kisten-Stile wie im Regal: Unter der Maus, mit der Tastatur und fuer die aufgelegte steht eine Vorderseite offen, die folgenden derselben Reihe ruecken zur Seite (0.3s, mit "Bewegung reduzieren" sofort). Den Platz haelt jede Reihe am Ende frei, verschoben wird mit `transform` - kein Umbruch aendert sich, nichts scrollt seitlich. Die Maus waehlt, solange sie in der Reihe ist. Je Reihe steht hoechstens eine offen; die aufgelegte Huelle ist leer (ihre Platte liegt auf dem Teller) und traegt den Rand. Ohne JavaScript stehen alle aufgefaechert, jede bleibt erreichbar
+5. Die Vorderseite ist eigenes Markup in `template-parts/media/crates.php` (`.media-record__face`, fuer Vorleser verborgen), ohne Stil und im Druck nicht da. Das CSS der vier Stile steht in `src/css/media.css` und wird nur in der Mediathek geladen
+6. Tests: tests/media-tools.test.mjs (offene und beiseite gerueckte Plaetze je Reihe, nie zwei offene in einer Reihe, verborgene Plaetze), tests/style-options.test.mjs (Klassen der Mediathek haben ihr CSS in media.css, nur am Bildschirm, Klasse vorn; Vorderseite ohne Stil verborgen); Texte in allen zwoelf Sprachen; DESIGN.md beschreibt die Stile
+
 #### Version 3.92.6:
 
 1. Fehler behoben: Der feste Header war an derselben Stelle der Seite je nach Weg gross oder klein - nach einem Schritt mit dem Mausrad (100px) gross, nach zwei Schritten hinunter und einem zurueck klein. Verkleinert wurde erst eine Header-Hoehe tiefer, als wieder vergroessert wurde. Jetzt gilt eine Schwelle fuer beide Richtungen (Topbar + 16px)

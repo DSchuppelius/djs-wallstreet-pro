@@ -3137,3 +3137,43 @@ msgstr "Aide"
 msgctxt "sidebar icon"
 msgid "Contents"
 msgstr "Sommaire"
+
+#: functions/theme/style_options.php
+msgid "Media library: shelf"
+msgstr "Médiathèque : étagère"
+
+#: functions/theme/style_options.php
+msgid "What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style."
+msgstr "Ce qui se trouve sur l’étagère des émissions de la médiathèque. La largeur (durée), la hauteur et la couleur de la chaîne restent les mêmes dans chaque style."
+
+#: functions/theme/style_options.php
+msgid "Spines (plain colored spines, as before)"
+msgstr "Dos (dos unis de couleur, comme jusqu’ici)"
+
+#: functions/theme/style_options.php
+msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
+msgstr "Cassettes vidéo (boîtier noir, étiquette de la couleur de la chaîne, durée en longueur de bande)"
+
+#: functions/theme/style_options.php
+msgid "Books (rounded spine with embossed lines and a cloth texture)"
+msgstr "Livres (dos arrondi avec filets en relief et texture de toile)"
+
+#: functions/theme/style_options.php
+msgid "Media library: music crates"
+msgstr "Médiathèque : caisses de musique"
+
+#: functions/theme/style_options.php
+msgid "What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside."
+msgstr "Ce qui se trouve dans les caisses de la musique. Les pochettes et les cassettes sont rangées l’une derrière l’autre et montrent leur face avant. Celle sous le pointeur, celle qui a le focus et celle posée sur la platine restent ouvertes, les autres de leur rangée s’écartent."
+
+#: functions/theme/style_options.php
+msgid "Spines (narrow spines, as before)"
+msgstr "Dos (dos étroits, comme jusqu’ici)"
+
+#: functions/theme/style_options.php
+msgid "Record sleeves (square cover with a title strip, the record peeks out at the side)"
+msgstr "Pochettes de disque (pochette carrée avec bande de titre, le disque dépasse sur le côté)"
+
+#: functions/theme/style_options.php
+msgid "Music cassettes (upright, with the title line, the window and the reels)"
+msgstr "Cassettes audio (debout, avec la ligne de titre, la fenêtre et les bobines)"

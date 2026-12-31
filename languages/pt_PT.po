@@ -3130,3 +3130,43 @@ msgstr "Ajuda"
 msgctxt "sidebar icon"
 msgid "Contents"
 msgstr "Conteúdo"
+
+#: functions/theme/style_options.php
+msgid "Media library: shelf"
+msgstr "Mediateca: prateleira"
+
+#: functions/theme/style_options.php
+msgid "What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style."
+msgstr "O que está na prateleira dos programas da mediateca. A largura (duração), a altura e a cor do canal mantêm-se em todos os estilos."
+
+#: functions/theme/style_options.php
+msgid "Spines (plain colored spines, as before)"
+msgstr "Lombadas (lombadas coloridas simples, como até agora)"
+
+#: functions/theme/style_options.php
+msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
+msgstr "Cassetes de vídeo (caixa preta, etiqueta na cor do canal, duração como comprimento da fita)"
+
+#: functions/theme/style_options.php
+msgid "Books (rounded spine with embossed lines and a cloth texture)"
+msgstr "Livros (lombada arredondada com linhas em relevo e textura de tecido)"
+
+#: functions/theme/style_options.php
+msgid "Media library: music crates"
+msgstr "Mediateca: caixas de música"
+
+#: functions/theme/style_options.php
+msgid "What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside."
+msgstr "O que está nas caixas da música. As capas e as cassetes ficam umas atrás das outras e mostram a frente. A que está sob o ponteiro, a que tem o foco e a que está no prato ficam abertas; as restantes da fila afastam-se para o lado."
+
+#: functions/theme/style_options.php
+msgid "Spines (narrow spines, as before)"
+msgstr "Lombadas (lombadas estreitas, como até agora)"
+
+#: functions/theme/style_options.php
+msgid "Record sleeves (square cover with a title strip, the record peeks out at the side)"
+msgstr "Capas de disco (capa quadrada com faixa de título, o disco espreita de lado)"
+
+#: functions/theme/style_options.php
+msgid "Music cassettes (upright, with the title line, the window and the reels)"
+msgstr "Cassetes de música (ao alto, com a linha de título, a janela e as bobinas)"

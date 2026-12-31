@@ -3134,3 +3134,43 @@ msgstr "Help"
 msgctxt "sidebar icon"
 msgid "Contents"
 msgstr "Inhoud"
+
+#: functions/theme/style_options.php
+msgid "Media library: shelf"
+msgstr "Mediatheek: plank"
+
+#: functions/theme/style_options.php
+msgid "What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style."
+msgstr "Wat er op de plank met uitzendingen in de mediatheek staat. Breedte (speelduur), hoogte en de kleur van de zender blijven in elke stijl gelijk."
+
+#: functions/theme/style_options.php
+msgid "Spines (plain colored spines, as before)"
+msgstr "Ruggen (eenvoudige gekleurde ruggen, zoals voorheen)"
+
+#: functions/theme/style_options.php
+msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
+msgstr "Videobanden (zwarte behuizing, etiket in de kleur van de zender, speelduur als bandlengte)"
+
+#: functions/theme/style_options.php
+msgid "Books (rounded spine with embossed lines and a cloth texture)"
+msgstr "Boeken (ronde rug met ingeperste lijnen en linnenstructuur)"
+
+#: functions/theme/style_options.php
+msgid "Media library: music crates"
+msgstr "Mediatheek: muziekkratten"
+
+#: functions/theme/style_options.php
+msgid "What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside."
+msgstr "Wat er in de kratten met muziek staat. Hoezen en cassettes staan achter elkaar en tonen hun voorkant. Die onder de aanwijzer, die met de focus en die op de draaitafel staan open, de andere in hun rij schuiven opzij."
+
+#: functions/theme/style_options.php
+msgid "Spines (narrow spines, as before)"
+msgstr "Ruggen (smalle ruggen, zoals voorheen)"
+
+#: functions/theme/style_options.php
+msgid "Record sleeves (square cover with a title strip, the record peeks out at the side)"
+msgstr "Platenhoezen (vierkante hoes met titelstrook, de plaat steekt aan de zijkant uit)"
+
+#: functions/theme/style_options.php
+msgid "Music cassettes (upright, with the title line, the window and the reels)"
+msgstr "Muziekcassettes (rechtop, met de titelregel, het venster en de spoelen)"
