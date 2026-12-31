@@ -3809,3 +3809,43 @@ msgstr "Ayuda"
 msgctxt "sidebar icon"
 msgid "Contents"
 msgstr "Contenido"
+
+#: functions/theme/style_options.php
+msgid "Media library: shelf"
+msgstr "Mediateca: estante"
+
+#: functions/theme/style_options.php
+msgid "What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style."
+msgstr "Qué hay en el estante de los programas de la mediateca. El ancho (duración), la altura y el color de la cadena se mantienen en todos los estilos."
+
+#: functions/theme/style_options.php
+msgid "Spines (plain colored spines, as before)"
+msgstr "Lomos (lomos lisos de color, como hasta ahora)"
+
+#: functions/theme/style_options.php
+msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
+msgstr "Cintas de vídeo (carcasa negra, etiqueta del color de la cadena, duración como longitud de la cinta)"
+
+#: functions/theme/style_options.php
+msgid "Books (rounded spine with embossed lines and a cloth texture)"
+msgstr "Libros (lomo redondeado con líneas en relieve y textura de tela)"
+
+#: functions/theme/style_options.php
+msgid "Media library: music crates"
+msgstr "Mediateca: cajas de música"
+
+#: functions/theme/style_options.php
+msgid "What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside."
+msgstr "Qué hay en las cajas de la música. Las fundas y los casetes están uno detrás de otro y muestran su cara frontal. El que está bajo el puntero, el que tiene el foco y el que está en el plato quedan abiertos; los demás de su fila se apartan."
+
+#: functions/theme/style_options.php
+msgid "Spines (narrow spines, as before)"
+msgstr "Lomos (lomos estrechos, como hasta ahora)"
+
+#: functions/theme/style_options.php
+msgid "Record sleeves (square cover with a title strip, the record peeks out at the side)"
+msgstr "Fundas de disco (portada cuadrada con franja de título, el disco asoma por un lado)"
+
+#: functions/theme/style_options.php
+msgid "Music cassettes (upright, with the title line, the window and the reels)"
+msgstr "Casetes (de pie, con la línea de título, la ventana y las bobinas)"

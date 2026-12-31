@@ -4487,3 +4487,43 @@ msgstr ""
 msgctxt "sidebar icon"
 msgid "Contents"
 msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Media library: shelf"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style."
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Spines (plain colored spines, as before)"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Books (rounded spine with embossed lines and a cloth texture)"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Media library: music crates"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside."
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Spines (narrow spines, as before)"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Record sleeves (square cover with a title strip, the record peeks out at the side)"
+msgstr ""
+
+#: functions/theme/style_options.php
+msgid "Music cassettes (upright, with the title line, the window and the reels)"
+msgstr ""

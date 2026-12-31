@@ -3137,3 +3137,43 @@ msgstr "Aiuto"
 msgctxt "sidebar icon"
 msgid "Contents"
 msgstr "Indice"
+
+#: functions/theme/style_options.php
+msgid "Media library: shelf"
+msgstr "Mediateca: scaffale"
+
+#: functions/theme/style_options.php
+msgid "What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style."
+msgstr "Che cosa si trova sullo scaffale delle trasmissioni nella mediateca. Larghezza (durata), altezza e colore dell’emittente restano uguali in ogni stile."
+
+#: functions/theme/style_options.php
+msgid "Spines (plain colored spines, as before)"
+msgstr "Dorsi (dorsi colorati semplici, come finora)"
+
+#: functions/theme/style_options.php
+msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
+msgstr "Videocassette (guscio nero, etichetta nel colore dell’emittente, durata come lunghezza del nastro)"
+
+#: functions/theme/style_options.php
+msgid "Books (rounded spine with embossed lines and a cloth texture)"
+msgstr "Libri (dorso arrotondato con linee in rilievo e trama di tela)"
+
+#: functions/theme/style_options.php
+msgid "Media library: music crates"
+msgstr "Mediateca: casse della musica"
+
+#: functions/theme/style_options.php
+msgid "What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside."
+msgstr "Che cosa si trova nelle casse della musica. Copertine e cassette stanno una dietro l’altra e mostrano il fronte. Quella sotto il puntatore, quella con il focus e quella sul piatto restano aperte, le altre della fila si spostano di lato."
+
+#: functions/theme/style_options.php
+msgid "Spines (narrow spines, as before)"
+msgstr "Dorsi (dorsi stretti, come finora)"
+
+#: functions/theme/style_options.php
+msgid "Record sleeves (square cover with a title strip, the record peeks out at the side)"
+msgstr "Copertine dei dischi (copertina quadrata con striscia del titolo, il disco sporge di lato)"
+
+#: functions/theme/style_options.php
+msgid "Music cassettes (upright, with the title line, the window and the reels)"
+msgstr "Musicassette (in verticale, con la riga del titolo, la finestra e le bobine)"

@@ -3076,3 +3076,43 @@ msgstr "Помощь"
 msgctxt "sidebar icon"
 msgid "Contents"
 msgstr "Содержание"
+
+#: functions/theme/style_options.php
+msgid "Media library: shelf"
+msgstr "Медиатека: полка"
+
+#: functions/theme/style_options.php
+msgid "What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style."
+msgstr "Что стоит на полке с передачами в медиатеке. Ширина (длительность), высота и цвет канала одинаковы в каждом стиле."
+
+#: functions/theme/style_options.php
+msgid "Spines (plain colored spines, as before)"
+msgstr "Корешки (простые цветные корешки, как раньше)"
+
+#: functions/theme/style_options.php
+msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
+msgstr "Видеокассеты (чёрный корпус, этикетка в цвете канала, длительность как длина ленты)"
+
+#: functions/theme/style_options.php
+msgid "Books (rounded spine with embossed lines and a cloth texture)"
+msgstr "Книги (скруглённый корешок с тиснёными линиями и фактурой ткани)"
+
+#: functions/theme/style_options.php
+msgid "Media library: music crates"
+msgstr "Медиатека: ящики с музыкой"
+
+#: functions/theme/style_options.php
+msgid "What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside."
+msgstr "Что стоит в ящиках с музыкой. Конверты и кассеты стоят друг за другом и показывают лицевую сторону. Та, что под указателем, та, что в фокусе, и та, что на проигрывателе, стоят открытыми, остальные в их ряду отодвигаются в сторону."
+
+#: functions/theme/style_options.php
+msgid "Spines (narrow spines, as before)"
+msgstr "Корешки (узкие корешки, как раньше)"
+
+#: functions/theme/style_options.php
+msgid "Record sleeves (square cover with a title strip, the record peeks out at the side)"
+msgstr "Конверты пластинок (квадратная обложка с полосой названия, пластинка выглядывает сбоку)"
+
+#: functions/theme/style_options.php
+msgid "Music cassettes (upright, with the title line, the window and the reels)"
+msgstr "Аудиокассеты (вертикально, со строкой названия, окошком и катушками)"

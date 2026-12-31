@@ -8,13 +8,14 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Stil-Einstellungen (Customizer: Theme-Stil): Flaechenton, Licht, Titel, Knoepfe, Abschnittskopf, Kopfleiste, Leseansicht, Blocksatz,
- * Symbole der Seitenleiste ... Jede
+ * Symbole der Seitenleiste, Regal und Kisten der Mediathek ... Jede
  * ist eine Auswahl aus festen Werten; der erste Wert ist die Vorgabe und der bisherige Stil, er setzt keine
  * Klasse. Jeder andere setzt am <html> die Klasse <Praefix>-<Wert> (Website: djs_html_theme_attr()
  * in frame.php, Block-Editor: scripts/editor.php). Am <html>, nicht am <body>: Der Flaechenton
  * tauscht Farb-Tokens, und Tokens, die tokens.css am :root aus anderen ableitet (--tool-card-face
  * aus --glass-panel), folgen nur, wenn der Tausch am selben Element geschieht.
- * Aussehen: Flaechenton in src/css/tokens.css, alles andere in src/css/style-options.css. Die
+ * Aussehen: Flaechenton in src/css/tokens.css, Regal und Kisten der Mediathek in src/css/media.css (nur dort
+ * geladen), alles andere in src/css/style-options.css. Die
  * Leseansicht gibt dazu Markup aus (functions/theme/reading.php), die Symbole der Seitenleiste ebenso
  * (functions/widget/widget-icons.php).
  */
@@ -35,6 +36,8 @@ const DJS_STYLE_OPTIONS = [
     'reading_view' => ['prefix' => 'reading', 'values' => ['widgets', 'contents']],
     'text_justify' => ['prefix' => 'justified', 'values' => ['auto', 'all', 'none']],
     'sidebar_icons' => ['prefix' => 'sidebar', 'values' => ['plain', 'icons']],
+    'media_shelf' => ['prefix' => 'shelf', 'values' => ['spines', 'tapes', 'books']],
+    'media_crates' => ['prefix' => 'crates', 'values' => ['spines', 'sleeves', 'cassettes']],
 ];
 
 /**
@@ -188,6 +191,24 @@ function djs_style_option_texts(): array {
             'choices' => [
                 'plain' => __('Without icons (as before)', 'djs-wallstreet-pro'),
                 'icons' => __('With icons (matching the widget, can be chosen per widget)', 'djs-wallstreet-pro'),
+            ],
+        ],
+        'media_shelf' => [
+            'label' => __('Media library: shelf', 'djs-wallstreet-pro'),
+            'description' => __('What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style.', 'djs-wallstreet-pro'),
+            'choices' => [
+                'spines' => __('Spines (plain colored spines, as before)', 'djs-wallstreet-pro'),
+                'tapes' => __('Video tapes (black shell, label in the color of the broadcaster, running time as tape length)', 'djs-wallstreet-pro'),
+                'books' => __('Books (rounded spine with embossed lines and a cloth texture)', 'djs-wallstreet-pro'),
+            ],
+        ],
+        'media_crates' => [
+            'label' => __('Media library: music crates', 'djs-wallstreet-pro'),
+            'description' => __('What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside.', 'djs-wallstreet-pro'),
+            'choices' => [
+                'spines' => __('Spines (narrow spines, as before)', 'djs-wallstreet-pro'),
+                'sleeves' => __('Record sleeves (square cover with a title strip, the record peeks out at the side)', 'djs-wallstreet-pro'),
+                'cassettes' => __('Music cassettes (upright, with the title line, the window and the reels)', 'djs-wallstreet-pro'),
             ],
         ],
     ];

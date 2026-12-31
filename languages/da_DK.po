@@ -3128,3 +3128,43 @@ msgstr "Hjælp"
 msgctxt "sidebar icon"
 msgid "Contents"
 msgstr "Indhold"
+
+#: functions/theme/style_options.php
+msgid "Media library: shelf"
+msgstr "Mediebibliotek: hylde"
+
+#: functions/theme/style_options.php
+msgid "What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style."
+msgstr "Hvad der står på hylden med udsendelser i mediebiblioteket. Bredde (spilletid), højde og kanalens farve er de samme i alle stilarter."
+
+#: functions/theme/style_options.php
+msgid "Spines (plain colored spines, as before)"
+msgstr "Rygge (enkle farvede rygge, som hidtil)"
+
+#: functions/theme/style_options.php
+msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
+msgstr "Videobånd (sort kassette, etiket i kanalens farve, spilletid som båndlængde)"
+
+#: functions/theme/style_options.php
+msgid "Books (rounded spine with embossed lines and a cloth texture)"
+msgstr "Bøger (rundet ryg med prægede linjer og lærredsstruktur)"
+
+#: functions/theme/style_options.php
+msgid "Media library: music crates"
+msgstr "Mediebibliotek: musikkasser"
+
+#: functions/theme/style_options.php
+msgid "What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside."
+msgstr "Hvad der står i musikkens kasser. Covere og kassetter står bag hinanden og viser forsiden. Den under markøren, den med fokus og den, der ligger på pladespilleren, står åbne, de øvrige i rækken rykker til side."
+
+#: functions/theme/style_options.php
+msgid "Spines (narrow spines, as before)"
+msgstr "Rygge (smalle rygge, som hidtil)"
+
+#: functions/theme/style_options.php
+msgid "Record sleeves (square cover with a title strip, the record peeks out at the side)"
+msgstr "Pladecovere (kvadratisk cover med titelstribe, pladen stikker ud i siden)"
+
+#: functions/theme/style_options.php
+msgid "Music cassettes (upright, with the title line, the window and the reels)"
+msgstr "Kassettebånd (på højkant, med titellinje, vindue og spoler)"

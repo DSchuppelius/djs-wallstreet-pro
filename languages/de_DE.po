@@ -5309,3 +5309,43 @@ msgstr "Hilfe"
 msgctxt "sidebar icon"
 msgid "Contents"
 msgstr "Inhalt"
+
+#: functions/theme/style_options.php
+msgid "Media library: shelf"
+msgstr "Mediathek: Regal"
+
+#: functions/theme/style_options.php
+msgid "What stands on the shelf of the programmes in the media library. Width (running time), height and the color of the broadcaster stay the same in every style."
+msgstr "Was im Regal der Sendungen in der Mediathek steht. Breite (Laufzeit), Höhe und die Farbe des Senders bleiben in jedem Stil gleich."
+
+#: functions/theme/style_options.php
+msgid "Spines (plain colored spines, as before)"
+msgstr "Rücken (schlichte farbige Rücken, wie bisher)"
+
+#: functions/theme/style_options.php
+msgid "Video tapes (black shell, label in the color of the broadcaster, running time as tape length)"
+msgstr "Videokassetten (schwarzes Gehäuse, Etikett in der Farbe des Senders, Laufzeit als Bandlänge)"
+
+#: functions/theme/style_options.php
+msgid "Books (rounded spine with embossed lines and a cloth texture)"
+msgstr "Bücher (runder Rücken mit geprägten Linien und Leinenstruktur)"
+
+#: functions/theme/style_options.php
+msgid "Media library: music crates"
+msgstr "Mediathek: Musikkisten"
+
+#: functions/theme/style_options.php
+msgid "What stands in the crates of the music. Sleeves and cassettes stand one behind the other and show their front. The one under the pointer, the focused one and the one on the deck stand open, the others in their row move aside."
+msgstr "Was in den Kisten der Musik steht. Hüllen und Kassetten stehen hintereinander und zeigen ihre Vorderseite. Die unter dem Mauszeiger, die mit der Tastatur gewählte und die aufgelegte stehen offen, die übrigen ihrer Reihe rücken zur Seite."
+
+#: functions/theme/style_options.php
+msgid "Spines (narrow spines, as before)"
+msgstr "Rücken (schmale Rücken, wie bisher)"
+
+#: functions/theme/style_options.php
+msgid "Record sleeves (square cover with a title strip, the record peeks out at the side)"
+msgstr "Plattenhüllen (quadratisches Cover mit Titelstreifen, die Platte schaut seitlich heraus)"
+
+#: functions/theme/style_options.php
+msgid "Music cassettes (upright, with the title line, the window and the reels)"
+msgstr "Musikkassetten (hochkant, mit Titelzeile, Fenster und Spulen)"
