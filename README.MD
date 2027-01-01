@@ -6,7 +6,7 @@
 ## Developing
 
 - **Contributors:** DSchuppelius
-- **Version:** 3.93.1
+- **Version:** 3.94.0
 - **Requires at least:** 6.3
 - **Tested up to:** 7.2
 - **Requires PHP:** 8.0
@@ -47,7 +47,7 @@ composer stan    # phpstan.neon.dist (also runs in CI)
 - `src/css/catalog.css` – what "Errors & Solutions", "Guides" and the media library have in common (filter buttons, hits, boxes, code blocks), imported by all three
 - `src/css/solutions.css` – overview and entries of "Errors & Solutions", built to its own file (`assets/dist/solutions.css`), which only these pages and search results with an entry link
 - `theme.json` – what the block editor offers: the theme palette ("Theme: Primary" follows the Customizer link color, `functions/theme/theme_colors.php`), font sizes and spacing on the theme's scale, the shadows Glass and Tile, the outline style of the Button block and the flat buttons of other blocks (e.g. file download). WordPress's own presets are switched off; their classes are still printed for stored content. `tests/theme-json.test.mjs` checks it
-- `assets/js/theme.js` – navigation, sticky header, search, display settings, page fader, parallax, tabs
+- `assets/js/theme.js` – navigation, sticky header, search, display settings, page fader, soft page transition, parallax, tabs
 - `assets/js/header-fit.js` – collapses what does not fit into its row: the header menu behind the menu button when it does not fit next to the logo (at 60 % of its width) and the tools, and the symbols of external services in the top bar behind one button (a pop-over with their names) when they do not fit next to the contact details; printed inline right after the header, before the first paint. `tools/nav-compact.mjs` (part of `build:css`) puts every rule of `@media (width >= 70rem)` under `html:not(.nav-compact)` and repeats the rules of `@media (width < 70rem)` for `html.nav-compact`, so the collapsed header uses the narrow-screen rules without a second copy in the sources
 - `assets/js/tools.js` (toolbox: filter, favourites, hub, table tools), `assets/js/solutions.js` (errors and solutions: search field, event log), `assets/js/guides.js` (guides: ticks, values, views, tools within a step), `assets/js/media.js` (media library: cover, programme, filters, recordings, marks), `assets/js/copy-code.js` (button "Copy" on command blocks), `assets/js/carousel.js`, `assets/js/lightbox.js` – loaded only where needed
 - `src/css/print.css` – print view, built to its own file (`assets/dist/print.css`) and linked with `media="print"`

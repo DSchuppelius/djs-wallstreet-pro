@@ -17,6 +17,10 @@
  * Der Test laesst den Baustein initPageFader aus theme.js gegen einen nachgebauten Browser laufen,
  * der die Animationen aus layout.css und die per Skript nachbildet (Zeit in Schritten von 16 ms),
  * und prueft die Keyframes im gebauten Stylesheet.
+ * Seit 3.94.0 erscheint die Blende nur beim Ankommen von aussen und beim Wechsel zwischen den
+ * Websites des Netzwerks (assets/js/arrival.js setzt die Klassen am <html>, tests/page-arrival.test.mjs):
+ * Innen bleibt sie aus, ein Klick zur Schwesterseite blendet sie sofort ein, dort steht sie von
+ * Anfang an. Die Uebernahme ueber den Speicher des Browsers gibt es nicht mehr.
  * Aufruf: node tests/page-fader.test.mjs (laeuft auch in npm run check).
  */
 import { readFileSync } from "node:fs";
@@ -42,7 +46,7 @@ const keyframes = (name) => {
     return null;
 };
 const eigenschaften = (block) => [...new Set([...block.matchAll(/[{;]\s*([a-z-]+)\s*:/g)].map((m) => m[1]))].sort();
-for (const name of ["page-fader-in", "page-fader-resume"]) {
+for (const name of ["page-fader-in"]) {
     const block = keyframes(name);
     pruefe(block, `theme.css: @keyframes ${name} fehlt`);
     if (block) pruefe(eigenschaften(block).join() === "opacity", `theme.css: @keyframes ${name} darf nur die Deckkraft animieren, animiert ${eigenschaften(block).join(", ")}`);
@@ -57,10 +61,16 @@ const start = js.indexOf("    function initPageFader() {");
 const ende = js.indexOf("\n    }\n", start);
 pruefe(start !== -1 && ende !== -1, "theme.js: Baustein initPageFader fehlt");
 const quelle = start !== -1 && ende !== -1 ? js.slice(start, ende + "\n    }".length) : "function initPageFader() {}";
+// Wohin ein Klick fuehrt (leaveKind mit seinen Hilfen), steht davor
+const zielStart = js.indexOf("    let networkHostList = null;");
+const zielEnde = js.indexOf("\n    }\n", js.indexOf("    function leaveKind(event) {"));
+pruefe(zielStart !== -1 && zielEnde > zielStart, "theme.js: Baustein leaveKind fehlt");
+const zielQuelle = zielStart !== -1 && zielEnde > zielStart ? js.slice(zielStart, zielEnde + "\n    }".length) : "function leaveKind() { return \"\"; }";
+pruefe(!/sessionStorage|djsFader/.test(quelle), "theme.js: Die Blende merkt sich nichts mehr im Speicher des Browsers");
 
 // Nachgebauter Browser mit eigener Uhr. Animationen werden linear gerechnet - fuer Spruenge und
 // Richtungswechsel genuegt das, jede Beschleunigungskurve (ease) steigt bzw. faellt ebenso.
-const browser = ({ fortsetzen = null, geladen = false } = {}) => {
+const browser = ({ ankunft = "entry", geladen = false } = {}) => {
     let jetzt = 0;
     const timer = new Map();
     let naechsteId = 1;
@@ -77,7 +87,8 @@ const browser = ({ fortsetzen = null, geladen = false } = {}) => {
         const menge = new Set(anfang);
         return { add: (...k) => k.forEach((x) => menge.add(x)), remove: (...k) => k.forEach((x) => menge.delete(x)), contains: (k) => menge.has(k) };
     };
-    const root = { classList: klassen(["js", ...(fortsetzen !== null ? ["fader-continue"] : [])]), style: { werte: new Map(fortsetzen !== null ? [["--fader-from", String(fortsetzen)]] : []), setProperty(k, v) { this.werte.set(k, v); }, removeProperty(k) { this.werte.delete(k); } } };
+    // Klassen wie von arrival.js: innen fader-off, von der Schwesterseite fader-continue
+    const root = { classList: klassen(["js", "arrive-" + ankunft, ...(ankunft === "switch" ? ["fader-continue"] : ankunft === "inside" ? ["fader-off"] : [])]), style: { werte: new Map(), setProperty(k, v) { this.werte.set(k, v); }, removeProperty(k) { this.werte.delete(k); } } };
 
     const linear = (von, bis, anteil) => von + (bis - von) * Math.min(1, Math.max(0, anteil));
     let animationen = []; // Reihenfolge = Rang: CSS zuerst (in der Reihenfolge der Eigenschaft), dann Skript
@@ -122,9 +133,10 @@ const browser = ({ fortsetzen = null, geladen = false } = {}) => {
         return a;
     };
     const cssStarten = () => {
-        const von = root.classList.contains("fader-continue") ? parseFloat(root.style.werte.get("--fader-from") ?? "1") : 0;
-        if (root.classList.contains("fader-continue")) animation({ animationName: "page-fader-resume", von, bis: 1, delay: 0, duration: 250, fuellen: "both" });
-        else animation({ animationName: "page-fader-in", von: 0, bis: 1, delay: 300, duration: 350, fuellen: "both" });
+        // layout.css: innen display: none (nichts laeuft), von der Schwesterseite nur die Freigabe
+        // (die Blende steht mit voller Deckkraft), von aussen 0,3 s warten und einblenden
+        if (root.classList.contains("fader-off")) return;
+        if (!root.classList.contains("fader-continue")) animation({ animationName: "page-fader-in", von: 0, bis: 1, delay: 300, duration: 350, fuellen: "both" });
         animation({ animationName: "page-fader-release", delay: 8000, duration: 10, fuellen: "forwards" });
     };
     const fader = {
@@ -156,7 +168,7 @@ const browser = ({ fortsetzen = null, geladen = false } = {}) => {
     cssStarten();
 
     const deckkraft = () => {
-        if (faderKlassen.contains("is-hidden")) return 0;
+        if (faderKlassen.contains("is-hidden") || root.classList.contains("fader-off")) return 0;
         let wert = 1;
         for (const a of animationen) {
             const w = a.deckkraft();
@@ -168,8 +180,6 @@ const browser = ({ fortsetzen = null, geladen = false } = {}) => {
     // Browser im Hauptthread fest
     const laufendeDeckkraft = () => animationen.filter((a) => a.von !== undefined && a.zustand === "running").length;
 
-    const speicher = new Map();
-    const sessionStorage = { setItem: (k, v) => speicher.set(k, v), getItem: (k) => speicher.get(k) ?? null, removeItem: (k) => speicher.delete(k) };
     const klickHoerer = [];
     const doc = {
         readyState: geladen ? "complete" : "interactive",
@@ -177,11 +187,12 @@ const browser = ({ fortsetzen = null, geladen = false } = {}) => {
         fonts: { ready: Promise.resolve() },
         getElementById: (id) => (id === "page_fader" ? fader : null),
         addEventListener: (typ, fn) => typ === "click" && klickHoerer.push(fn),
+        querySelector: (s) => (s === "script[data-arrival]" ? { dataset: { hosts: "schwester.example,andere.example" } } : null),
     };
     const getComputedStyle = (el) => ({ opacity: String(el === fader ? deckkraft() : 1) });
     const mqReducedMotion = { matches: false };
 
-    const init = new Function("doc", "root", "window", "mqReducedMotion", "getComputedStyle", "sessionStorage", `${quelle}\nreturn initPageFader;`)(doc, root, window, mqReducedMotion, getComputedStyle, sessionStorage);
+    const init = new Function("doc", "root", "window", "mqReducedMotion", "getComputedStyle", `${zielQuelle}\n${quelle}\nreturn initPageFader;`)(doc, root, window, mqReducedMotion, getComputedStyle);
 
     const verlauf = [];
     // Uhr vorstellen, je Bild (16 ms) Zeitgeber, Animationsende und Versprechen abarbeiten
@@ -206,7 +217,7 @@ const browser = ({ fortsetzen = null, geladen = false } = {}) => {
         const ereignis = { defaultPrevented: false, button: 0, target: { closest: () => link } };
         klickHoerer.forEach((fn) => fn(ereignis));
     };
-    return { init, warte, feuere, klick, fader, root, verlauf, speicher, istWeg: () => faderKlassen.contains("is-hidden"), deckkraft, laufendeDeckkraft, zeit: () => jetzt };
+    return { init, warte, feuere, klick, fader, root, verlauf, istWeg: () => faderKlassen.contains("is-hidden"), deckkraft, laufendeDeckkraft, zeit: () => jetzt };
 };
 
 // Verlauf ab einem Zeitpunkt: steigt die Deckkraft irgendwo wieder (Rueckspringen, Flackern)?
@@ -255,20 +266,24 @@ const mehrereAnimationen = (verlauf, ab) => verlauf.some((p) => p.zeit >= ab && 
     pruefe(b.istWeg() && b.fader.getAnimations().length === 0, "b) nach dem Ausblenden bleiben Animationen oder die Blende stehen");
 }
 
-// c) Uebernahme vom Seitenwechsel (fader-continue), load waehrend sie zu Ende einblendet
+// c) Ankunft von einer Schwesterseite (fader-continue): Die Blende steht sofort ganz, ohne Wartezeit,
+//    und geht mit dem load-Ereignis wie jede ganz sichtbare
 {
-    const b = browser({ fortsetzen: 0.4 });
+    const b = browser({ ankunft: "switch" });
     b.init();
-    await b.warte(96);
+    await b.warte(16);
+    pruefe(!b.istWeg() && b.deckkraft() === 1, `c) von der Schwesterseite: die Blende steht nicht sofort (Deckkraft ${b.deckkraft().toFixed(2)})`);
+    await b.warte(80);
     const ab = b.zeit();
     b.feuere("load");
     await b.warte(800);
-    pruefe(!steigtWieder(b.verlauf, ab), "c) Uebernahme: die Deckkraft steigt nach dem load-Ereignis wieder an");
-    pruefe(!mehrereAnimationen(b.verlauf, ab), "c) Uebernahme: beim Ausblenden laeuft die Einblendung weiter");
-    pruefe(b.istWeg() && !b.root.classList.contains("fader-continue") && !b.root.style.werte.has("--fader-from"), "c) nach dem Ausblenden bleiben fader-continue oder --fader-from stehen");
+    pruefe(!steigtWieder(b.verlauf, ab), "c) von der Schwesterseite: die Deckkraft steigt nach dem load-Ereignis wieder an");
+    pruefe(!mehrereAnimationen(b.verlauf, ab), "c) von der Schwesterseite: beim Ausblenden laufen zwei Animationen der Deckkraft");
+    pruefe(b.fader.skriptAnimationen.length === 1 && b.fader.skriptAnimationen[0].delay === 200, "c) von der Schwesterseite: ganz sichtbar heisst 200 ms Halt, dann ausblenden");
+    pruefe(b.istWeg() && !b.root.classList.contains("fader-continue"), "c) nach dem Ausblenden bleibt fader-continue stehen");
 }
 
-// d) Klick auf einen Link, waehrend die Blende ausblendet: sie kehrt ohne Sprung um und bleibt
+// d) Klick zu einer Schwesterseite, waehrend die Blende ausblendet: sie kehrt ohne Sprung um und bleibt
 {
     const b = browser();
     b.init();
@@ -278,36 +293,54 @@ const mehrereAnimationen = (verlauf, ab) => verlauf.some((p) => p.zeit >= ab && 
     const mitte = b.deckkraft();
     pruefe(mitte > 0.2 && mitte < 0.9, `d) Aufbau: die Blende sollte gerade ausblenden (Deckkraft ${mitte.toFixed(2)})`);
     const ab = b.zeit();
-    b.klick("https://example.org/weiter/");
+    b.klick("https://www.schwester.example/weiter/");
     await b.warte(600);
     pruefe(groessterSprung(b.verlauf, ab) < 0.15, `d) Klick beim Ausblenden: die Blende springt (${groessterSprung(b.verlauf, ab).toFixed(2)} in einem Bild)`);
     pruefe(!b.istWeg() && b.deckkraft() === 1, "d) Klick beim Ausblenden: die Blende ist nicht wieder ganz da oder verschwindet trotzdem");
     pruefe(!mehrereAnimationen(b.verlauf, ab + 32), "d) nach dem Klick laufen zwei Animationen der Deckkraft");
-    b.feuere("pagehide");
-    pruefe(/^\d+:1\.00$/.test(b.speicher.get("djsFader") || ""), "d) die naechste Seite uebernimmt die wieder sichtbare Blende nicht");
 }
 
-// e) Verlassen der Seite, waehrend die Blende ausblendet (ohne Klick, z. B. Adresszeile): nicht mitnehmen
+// e) Klick auf einen Link der eigenen Website oder einer fremden: keine Blende
 {
-    const b = browser();
+    const b = browser({ geladen: true });
     b.init();
-    await b.warte(2490);
-    b.feuere("load");
-    await b.warte(330);
-    b.feuere("pagehide");
-    pruefe(!b.speicher.has("djsFader"), "e) eine ausblendende Blende geht auf die naechste Seite mit");
+    for (const ziel of ["https://example.org/weiter/", "https://fremd.example/", "https://example.org/jetzt/#abschnitt", "https://schwester.example/bild.jpg"]) {
+        b.klick(ziel);
+        await b.warte(700);
+        pruefe(b.istWeg() && b.deckkraft() === 0 && b.fader.skriptAnimationen.length === 0, "e) die Blende erscheint beim Klick auf " + ziel);
+    }
 }
 
-// f) Klick, waehrend die Blende weg ist: neu von vorn (0,3 s warten, einblenden); fertig geladene Seite
+// f) Klick zu einer Schwesterseite, waehrend die Blende weg ist: sofort einblenden, ohne die 0,3 s
+//    des Ankommens, ohne Sprung; folgt kein Seitenwechsel, gibt sie nach 8 s wieder frei
 {
     const b = browser({ geladen: true });
     b.init();
     pruefe(b.istWeg(), "f) eine schon geladene Seite zeigt die Blende");
-    b.klick("https://example.org/weiter/");
-    await b.warte(32);
-    pruefe(!b.istWeg() && b.deckkraft() === 0, "f) nach dem Klick muss die Blende erst warten (CSS: 0,3 s)");
-    await b.warte(700);
-    pruefe(b.deckkraft() === 1, "f) nach dem Klick blendet die Blende nicht ein");
+    const ab = b.zeit();
+    b.klick("https://andere.example/");
+    await b.warte(120);
+    const frueh = b.deckkraft();
+    pruefe(!b.istWeg() && frueh > 0.1 && frueh < 1, `f) nach dem Klick blendet die Blende nicht sofort ein (Deckkraft ${frueh.toFixed(2)} nach 120 ms)`);
+    await b.warte(300);
+    pruefe(b.deckkraft() === 1, "f) nach dem Klick steht die Blende nach 0,4 s nicht ganz");
+    pruefe(groessterSprung(b.verlauf, ab) < 0.15 && !mehrereAnimationen(b.verlauf, ab + 32), "f) die Blende springt beim Einblenden oder es laufen zwei Animationen");
+    await b.warte(8600);
+    pruefe(b.istWeg(), "f) ohne Seitenwechsel gibt die Blende nach 8 s nicht wieder frei");
+}
+
+// g) Innerhalb der Website angekommen (fader-off): keine Blende, auch nicht mit dem load-Ereignis;
+//    ein Klick zur Schwesterseite zeigt sie trotzdem
+{
+    const b = browser({ ankunft: "inside" });
+    b.init();
+    await b.warte(900);
+    b.feuere("load");
+    await b.warte(2600);
+    pruefe(b.istWeg() && b.verlauf.every((p) => p.deckkraft === 0) && b.fader.skriptAnimationen.length === 0, "g) innen angekommen: die Blende erscheint");
+    b.klick("https://schwester.example/");
+    await b.warte(500);
+    pruefe(!b.istWeg() && !b.root.classList.contains("fader-off") && b.deckkraft() === 1, "g) innen angekommen: der Klick zur Schwesterseite zeigt die Blende nicht");
 }
 
 if (fehler.length) {

@@ -3177,3 +3177,15 @@ msgstr "Copertine dei dischi (copertina quadrata con striscia del titolo, il dis
 #: functions/theme/style_options.php
 msgid "Music cassettes (upright, with the title line, the window and the reels)"
 msgstr "Musicassette (in verticale, con la riga del titolo, la finestra e le bobine)"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Appears when someone arrives from outside or changes between the websites of the network - not between the pages of this website."
+msgstr "Appare quando qualcuno arriva dall’esterno o passa da un sito della rete all’altro, non tra le pagine di questo sito."
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Soft transition between the pages of this website"
+msgstr "Transizione morbida tra le pagine di questo sito"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "The content fades softly from one page to the next, header and footer stay. Works without the loading animation, too."
+msgstr "Il contenuto sfuma dolcemente da una pagina all’altra, intestazione e piè di pagina restano fermi. Funziona anche senza l’animazione di caricamento."

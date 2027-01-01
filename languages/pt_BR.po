@@ -3174,3 +3174,15 @@ msgstr "Capas de disco (capa quadrada com faixa de título, o disco aparece na l
 #: functions/theme/style_options.php
 msgid "Music cassettes (upright, with the title line, the window and the reels)"
 msgstr "Fitas cassete (em pé, com a linha de título, a janela e as bobinas)"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Appears when someone arrives from outside or changes between the websites of the network - not between the pages of this website."
+msgstr "Aparece quando alguém chega de fora ou muda entre os sites da rede – não entre as páginas deste site."
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Soft transition between the pages of this website"
+msgstr "Transição suave entre as páginas deste site"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "The content fades softly from one page to the next, header and footer stay. Works without the loading animation, too."
+msgstr "O conteúdo faz uma transição suave de uma página para a próxima; cabeçalho e rodapé permanecem. Também funciona sem a animação de carregamento."

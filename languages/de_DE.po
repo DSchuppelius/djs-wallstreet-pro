@@ -529,7 +529,7 @@ msgstr "Aktivieren/Deaktivieren der dicken Rahmen"
 
 #: functions/customizer/childs/customizer-global.php:253
 msgid "Enable Fader on Pageload"
-msgstr "Ladeanimation beim Seitenwechsel einschalten"
+msgstr "Ladeanimation einschalten"
 
 #: functions/customizer/childs/customizer-global.php:267
 msgid "Enable frame on pages"
@@ -5349,3 +5349,15 @@ msgstr "Plattenhüllen (quadratisches Cover mit Titelstreifen, die Platte schaut
 #: functions/theme/style_options.php
 msgid "Music cassettes (upright, with the title line, the window and the reels)"
 msgstr "Musikkassetten (hochkant, mit Titelzeile, Fenster und Spulen)"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Appears when someone arrives from outside or changes between the websites of the network - not between the pages of this website."
+msgstr "Erscheint, wenn jemand von außen kommt oder zwischen den Websites des Netzwerks wechselt – nicht zwischen den Seiten dieser Website."
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Soft transition between the pages of this website"
+msgstr "Weicher Übergang zwischen den Seiten dieser Website"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "The content fades softly from one page to the next, header and footer stay. Works without the loading animation, too."
+msgstr "Der Inhalt blendet weich von einer Seite zur nächsten über, Kopf und Fuß bleiben stehen. Funktioniert auch ohne die Ladeanimation."

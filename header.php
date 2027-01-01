@@ -34,6 +34,8 @@ $sticky        = (bool) $current_setup->get("fixedheader_enabled"); ?>
     <?php wp_body_open(); ?>
     <a class="skip-link screen-reader-text" href="#site-content"><?php esc_html_e("Skip to content", "djs-wallstreet-pro"); ?></a>
 
+    <?php // Woher der Besucher kommt (Klassen am <html>), vor der Blende und vor dem ersten Zeichnen
+    djs_page_arrival_script(); ?>
     <?php if ($current_setup->get("page_fader_enabled")) {
         get_template_part("template-parts/global/header/page", "fader");
     } ?>

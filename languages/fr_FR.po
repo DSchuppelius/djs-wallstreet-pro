@@ -3177,3 +3177,15 @@ msgstr "Pochettes de disque (pochette carrée avec bande de titre, le disque dé
 #: functions/theme/style_options.php
 msgid "Music cassettes (upright, with the title line, the window and the reels)"
 msgstr "Cassettes audio (debout, avec la ligne de titre, la fenêtre et les bobines)"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Appears when someone arrives from outside or changes between the websites of the network - not between the pages of this website."
+msgstr "Apparaît lorsque quelqu’un arrive de l’extérieur ou passe d’un site du réseau à un autre – pas entre les pages de ce site."
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Soft transition between the pages of this website"
+msgstr "Transition douce entre les pages de ce site"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "The content fades softly from one page to the next, header and footer stay. Works without the loading animation, too."
+msgstr "Le contenu passe en fondu d’une page à la suivante, l’en-tête et le pied de page restent en place. Fonctionne aussi sans l’animation de chargement."

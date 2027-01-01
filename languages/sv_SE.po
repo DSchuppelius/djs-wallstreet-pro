@@ -3166,3 +3166,15 @@ msgstr "Skivfodral (kvadratiskt omslag med titelremsa, skivan sticker ut på sid
 #: functions/theme/style_options.php
 msgid "Music cassettes (upright, with the title line, the window and the reels)"
 msgstr "Kassettband (stående, med titelrad, fönster och spolar)"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Appears when someone arrives from outside or changes between the websites of the network - not between the pages of this website."
+msgstr "Visas när någon kommer utifrån eller växlar mellan nätverkets webbplatser – inte mellan sidorna på den här webbplatsen."
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Soft transition between the pages of this website"
+msgstr "Mjuk övergång mellan sidorna på den här webbplatsen"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "The content fades softly from one page to the next, header and footer stay. Works without the loading animation, too."
+msgstr "Innehållet tonar mjukt från en sida till nästa, sidhuvud och sidfot står kvar. Fungerar även utan laddningsanimationen."

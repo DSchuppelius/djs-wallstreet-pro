@@ -3168,3 +3168,15 @@ msgstr "Pladecovere (kvadratisk cover med titelstribe, pladen stikker ud i siden
 #: functions/theme/style_options.php
 msgid "Music cassettes (upright, with the title line, the window and the reels)"
 msgstr "Kassettebånd (på højkant, med titellinje, vindue og spoler)"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Appears when someone arrives from outside or changes between the websites of the network - not between the pages of this website."
+msgstr "Vises, når nogen kommer udefra eller skifter mellem netværkets websteder – ikke mellem siderne på dette websted."
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Soft transition between the pages of this website"
+msgstr "Blød overgang mellem siderne på dette websted"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "The content fades softly from one page to the next, header and footer stay. Works without the loading animation, too."
+msgstr "Indholdet toner blødt fra den ene side til den næste, sidehoved og sidefod bliver stående. Virker også uden indlæsningsanimationen."
