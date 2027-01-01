@@ -1092,7 +1092,7 @@
      * jemand kommt, steht als Klasse am <html> (assets/js/arrival.js, inline). Sie zeigt den echten
      * Fortschritt (Seite, Schriften, noch ladende Bilder) als Lichtlinie im Glasrahmen und geht
      * mit dem load-Ereignis. Sie faengt keine Klicks ab (CSS pointer-events: none).
-     * Innerhalb der Website blendet auf Wunsch der Inhalt der neuen Seite ein - nur CSS (layout.css).
+     * Innerhalb der Website blendet auf Wunsch der Browser die Seiten ueber (page_arrival.php, layout.css).
      * ---------------------------------------------------------------- */
     // Domains der anderen Websites des Netzwerks, ohne "www." (functions/theme/page_arrival.php)
     let networkHostList = null;

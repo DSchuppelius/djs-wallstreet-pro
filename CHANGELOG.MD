@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.95.1:
+
+1. Weicher Uebergang zwischen den Seiten: Flackern behoben. Der Browser blendet die alte Seite jetzt selbst in 0.25s in die neue ueber (`@view-transition`, Chromium und Safari) und haelt die alte, bis die neue gezeichnet werden kann. Bisher erschien die neue Seite in Zwischenbildern - erst nur der Hintergrund, dann der Kopf, dann der Inhalt von fast durchsichtig an. Firefox kann die Ueberblendung nicht und blendet wie bisher den Inhalt der neuen Seite ein
+2. Jede Seite wird erst gezeichnet, wenn ihr Kopf im Dokument steht (`rel="expect"`, auch ohne den Schalter): Das erste Bild zeigte sonst manchmal nur den Hintergrund
+3. Preis der Ueberblendung: Solange sie laeuft, nimmt der Browser keine Eingaben an. Deshalb war sie bis 3.95.0 ausgeschlossen; sie gilt nur mit dem Schalter, nur innerhalb der Website und nicht mit "Bewegung reduzieren"
+4. Tests: tests/page-arrival.test.php (Ausgabe im Kopf), tests/page-arrival.test.mjs (page-crossfade, Einblenden nur ohne Ueberblendung); DESIGN.md beschreibt es
+
 #### Version 3.95.0:
 
 1. Druck der Tools: schmalerer Rand - 10 mm oben, 12 mm seitlich und unten statt 1,5 cm. `@page` kennt keine Klassen, darum eine benannte Seite `werkzeug`, die nur Tool-Seiten tragen (`body.single-wallstreet_tool`). Beitraege und Seiten behalten 1,5 cm, Browser ohne benannte Seiten drucken wie bisher
