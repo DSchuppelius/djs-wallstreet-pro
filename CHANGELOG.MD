@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.94.2:
+
+1. Weicher Uebergang zwischen den Seiten: Beim Klick wird nichts mehr abgedunkelt. Bisher zog sich ein Schleier ueber den Inhalt, waehrend Kopf und Fuss klar blieben - die Seite wirkte fehlerhaft. Jetzt bleibt die verlassene Seite, wie sie ist, und auf der neuen blendet der Inhalt in 0.35s ein; Kopf und Fuss stehen sofort
+2. Der Uebergang ist nur noch CSS: `initSoftPages` in theme.js und die Uebergabe in sessionStorage (`djsSoft`) entfallen, arrival.js setzt nur noch die Klassen
+3. Tests: tests/page-arrival.test.mjs auf das neue Verhalten umgestellt; DESIGN.md beschreibt es
+
 #### Version 3.94.1:
 
 1. Fehler behoben: Mit der Schrift Overlock sassen die Zahlen in den runden Zaehlern der Toolbox (Aufrufe bei "Beliebt", Zaehler der Bereiche) rund 2,5 px zu hoch, in den Knoten der Ratgeber rund 5 px; der Titel in den Kaesten der Loesungen stand 8 px zu hoch neben seinem Symbol. Die Dateien von Overlock melden dem Browser eine falsche Versalhoehe (0.154 statt 0.666 der Schriftgroesse), auf die sich `text-box: trim-both cap` stuetzt. Die anderen 15 Seitenschriften waren nicht betroffen

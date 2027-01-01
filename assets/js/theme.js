@@ -1092,7 +1092,7 @@
      * jemand kommt, steht als Klasse am <html> (assets/js/arrival.js, inline). Sie zeigt den echten
      * Fortschritt (Seite, Schriften, noch ladende Bilder) als Lichtlinie im Glasrahmen und geht
      * mit dem load-Ereignis. Sie faengt keine Klicks ab (CSS pointer-events: none).
-     * Innerhalb der Website blendet auf Wunsch der Inhalt weich ueber (initSoftPages).
+     * Innerhalb der Website blendet auf Wunsch der Inhalt der neuen Seite ein - nur CSS (layout.css).
      * ---------------------------------------------------------------- */
     // Domains der anderen Websites des Netzwerks, ohne "www." (functions/theme/page_arrival.php)
     let networkHostList = null;
@@ -1238,43 +1238,6 @@
         // Zurueck-Button (bfcache): Blende sofort entfernen
         window.addEventListener("pageshow", (event) => {
             if (event.persisted) hide(true);
-        });
-    }
-
-    /* Weicher Uebergang zwischen den Seiten der Website (Customizer, Klasse soft-pages): Mit dem
-     * Klick auf einen Link der Website zieht sich der Schleier ueber dem Inhalt zu (layout.css,
-     * is-leaving), die naechste Seite loest ihn auf (arrive-inside). Der Browser navigiert sofort;
-     * folgt kein Seitenwechsel (Download, 204, abgefangener Klick), geht der Schleier wieder auf.
-     * Wie dicht er beim Verlassen war, erfaehrt die naechste Seite aus dem Speicher des Tabs
-     * (arrival.js): Sie loest ihn von dort aus auf, ohne Sprung. */
-    function initSoftPages() {
-        if (!root.classList.contains("soft-pages")) return;
-        const content = doc.getElementById("site-content");
-        if (!content) return;
-        let timer = 0;
-        const stay = () => {
-            window.clearTimeout(timer);
-            root.classList.remove("is-leaving");
-        };
-        doc.addEventListener("click", (event) => {
-            if (leaveKind(event) !== "inside") return;
-            window.setTimeout(() => {
-                if (event.defaultPrevented) return;
-                root.classList.add("is-leaving");
-                window.clearTimeout(timer);
-                timer = window.setTimeout(stay, 4000);
-            }, 0);
-        });
-        window.addEventListener("pagehide", () => {
-            if (!root.classList.contains("is-leaving")) return;
-            const opacity = parseFloat(getComputedStyle(content, "::after").opacity) || 0;
-            try {
-                sessionStorage.setItem("djsSoft", Date.now() + ":" + opacity.toFixed(2));
-            } catch (e) {}
-        });
-        // Zurueck-Button (bfcache): Die Seite kommt so zurueck, wie sie verlassen wurde
-        window.addEventListener("pageshow", (event) => {
-            if (event.persisted) stay();
         });
     }
 
@@ -2101,7 +2064,6 @@
         initCookieControl();
         initScrollTop();
         initPageFader();
-        initSoftPages();
         initParallax();
         initTabs();
         initImageMenu();
