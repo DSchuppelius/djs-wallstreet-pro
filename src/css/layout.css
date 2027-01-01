@@ -1928,16 +1928,17 @@
     /* ---------------------------------------------------------------- */
     /*  Weicher Uebergang zwischen den Seiten der Website               */
     /* ---------------------------------------------------------------- */
-    /* Customizer "Weicher Uebergang" (soft-pages). Auf einer Seite, die von einer anderen Seite der
-       Website aus geoeffnet wird (arrive-inside, arrival.js), blendet der Inhalt kurz ein; Kopf und
-       Fuss stehen sofort. Die Seite davor bleibt beim Klick, wie sie ist - bis 3.94.1 zog sich dort
-       ein Schleier in der Grundfarbe ueber den Inhalt, neben dem klaren Kopf sah das nach einer
-       gesperrten Seite aus. Kein Skript, nichts wird zwischen den Seiten uebergeben.
+    /* Customizer "Weicher Uebergang" (soft-pages). Der Browser blendet die alte Seite in die neue
+       ueber (@view-transition im <head>, functions/theme/page_arrival.php; arrival.js setzt dann
+       page-crossfade) - hier steht dafuer nichts. Kann er das nicht (Firefox), blendet auf der
+       neuen Seite (arrive-inside) der Inhalt kurz ein; Kopf und Fuss stehen sofort. Die verlassene
+       Seite bleibt beim Klick, wie sie ist - bis 3.94.1 zog sich dort ein Schleier ueber den
+       Inhalt, neben dem klaren Kopf sah das nach einer gesperrten Seite aus.
        Die Deckkraft liegt nur waehrend der 0.35s am Inhalt (fill backwards, kein forwards): Solange
        bildet er eine eigene Ebene, Glasflaechen darin zeichnen den Hintergrund der Seite so lange
        nicht weich. Danach ist alles wie ohne den Schalter. Sie beginnt ueber null, damit das
        groesste Element der Seite vom ersten Bild an als gezeichnet zaehlt. */
-    .soft-pages.arrive-inside .site-content {
+    .soft-pages.arrive-inside:not(.page-crossfade) .site-content {
         animation: soft-page-in 0.35s ease-out backwards;
     }
 
@@ -1952,20 +1953,20 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .soft-pages.arrive-inside .site-content {
+        .soft-pages.arrive-inside:not(.page-crossfade) .site-content {
             animation: none;
         }
     }
 
     @media print {
-        .soft-pages.arrive-inside .site-content {
+        .soft-pages.arrive-inside:not(.page-crossfade) .site-content {
             animation: none;
         }
     }
 }
 
-/* Bewusst KEINE seitenuebergreifende Ueberblendung (@view-transition { navigation: auto }):
-   Der Browser nimmt waehrend einer solchen Ueberblendung keine Eingaben an - und sie dauert,
-   bis die neue Seite darstellbar ist. Der alte Seitenstand samt Menue bleibt so lange
-   eingefroren sichtbar, Klicks liefen ins Leere (pointer-events auf ::view-transition hilft
-   nicht). Innerhalb der Website blendet der Schleier oben, die Ladeblende kommt nur von aussen. */
+/* Die Ueberblendung zwischen Seiten (@view-transition { navigation: auto }) steht nicht hier,
+   sondern im <head> und nur mit dem Schalter "Weicher Uebergang" (functions/theme/page_arrival.php).
+   Der Preis: Solange sie laeuft (0.25s), nimmt der Browser keine Eingaben an. Bis 3.94.2 war sie
+   deshalb ausgeschlossen; ohne sie zeigte jeder Seitenwechsel aber Zwischenbilder (erst nur der
+   Hintergrund, dann der Kopf, dann der Inhalt). Die Ladeblende kommt nur von aussen. */

@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.94.3:
+
+1. Weicher Uebergang zwischen den Seiten: Flackern behoben. Der Browser blendet die alte Seite jetzt selbst in 0.25s in die neue ueber (`@view-transition`, Chromium und Safari) und haelt die alte, bis die neue gezeichnet werden kann. Bisher erschien die neue Seite in Zwischenbildern - erst nur der Hintergrund, dann der Kopf, dann der Inhalt von fast durchsichtig an. Firefox kann die Ueberblendung nicht und blendet wie bisher den Inhalt der neuen Seite ein
+2. Jede Seite wird erst gezeichnet, wenn ihr Kopf im Dokument steht (`rel="expect"`, auch ohne den Schalter): Das erste Bild zeigte sonst manchmal nur den Hintergrund
+3. Preis der Ueberblendung: Solange sie laeuft, nimmt der Browser keine Eingaben an. Deshalb war sie bis 3.94.2 ausgeschlossen; sie gilt nur mit dem Schalter, nur innerhalb der Website und nicht mit "Bewegung reduzieren"
+4. Tests: tests/page-arrival.test.php (Ausgabe im Kopf), tests/page-arrival.test.mjs (page-crossfade, Einblenden nur ohne Ueberblendung); DESIGN.md beschreibt es
+
 #### Version 3.94.2:
 
 1. Weicher Uebergang zwischen den Seiten: Beim Klick wird nichts mehr abgedunkelt. Bisher zog sich ein Schleier ueber den Inhalt, waehrend Kopf und Fuss klar blieben - die Seite wirkte fehlerhaft. Jetzt bleibt die verlassene Seite, wie sie ist, und auf der neuen blendet der Inhalt in 0.35s ein; Kopf und Fuss stehen sofort

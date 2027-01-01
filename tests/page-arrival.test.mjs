@@ -15,7 +15,8 @@
  *   - theme.js: kein Baustein mehr fuer den Uebergang (bis 3.94.1 zog sich beim Klick ein Schleier zu).
  *   - theme.css: Innen bleibt die Blende aus; der Inhalt der neuen Seite blendet nur ueber die Deckkraft ein,
  *     beginnt ueber null, haelt danach nichts fest, und faellt mit "Bewegung reduzieren" und im Druck weg;
- *     die verlassene Seite aendert sich nicht; keine Ueberblendung des Browsers.
+ *     die verlassene Seite aendert sich nicht; die Ueberblendung des Browsers steht nur im <head>
+ *     (tests/page-arrival.test.php), mit ihr entfaellt das Einblenden (page-crossfade).
  * Die Blende selbst prueft tests/page-fader.test.mjs. Aufruf: node tests/page-arrival.test.mjs (laeuft auch in
  * npm run check).
  */
@@ -50,10 +51,19 @@ const ankunft = ({ herkunft = "", art = "navigate", fader = "1", soft = "0", hos
             removeItem: (k) => lager.delete(k),
         },
     };
+    const hoerer = {};
+    kontext.addEventListener = (typ, fn) => (hoerer[typ] ||= []).push(fn);
     kontext.window = kontext;
     if (!ohneMessung) kontext.performance = { getEntriesByType: (typ) => (typ === "navigation" ? [{ type: art }] : []) };
     vm.runInNewContext(skript, kontext);
-    return { klassen: klassen.join(" "), ab: stil.get("--soft-page-reached") ?? null, rest: lager.has("djsSoft") };
+    const zuerst = klassen.join(" ");
+    // pagereveal: mit und ohne Ueberblendung des Browsers
+    const zeige = (viewTransition) => {
+        const vorher = klassen.length;
+        (hoerer.pagereveal || []).forEach((fn) => fn({ viewTransition }));
+        return klassen.slice(vorher).join(" ");
+    };
+    return { klassen: zuerst, ab: stil.get("--soft-page-reached") ?? null, rest: lager.has("djsSoft"), ohne: zeige(null), mit: zeige({}), ereignisse: Object.keys(hoerer).join() };
 };
 pruefe("Adresszeile, Lesezeichen: von aussen", ankunft().klassen, "js arrive-entry has-page-fader");
 pruefe("Suchmaschine: von aussen", ankunft({ herkunft: "https://www.google.com/" }).klassen, "js arrive-entry has-page-fader");
@@ -70,7 +80,9 @@ pruefe("Ohne Ladeblende keine ihrer Klassen", [ankunft({ fader: "0", soft: "1" }
 pruefe("Beides an, innen", ankunft({ soft: "1", herkunft: "https://www.eigene.example/" }).klassen, "js arrive-inside has-page-fader fader-off soft-pages");
 // Nichts wird zwischen den Seiten uebergeben (bis 3.94.1: Stand des Schleiers in sessionStorage)
 const innen = { soft: "1", herkunft: "https://www.eigene.example/" };
-pruefe("Uebergang: kein Wert am <html>, der Speicher des Tabs bleibt unberuehrt", ankunft({ ...innen, speicher: JETZT - 300 + ":0.42" }), { klassen: "js arrive-inside has-page-fader fader-off soft-pages", ab: null, rest: true });
+pruefe("Uebergang: kein Wert am <html>, der Speicher des Tabs bleibt unberuehrt", (({ klassen, ab, rest }) => ({ klassen, ab, rest }))(ankunft({ ...innen, speicher: JETZT - 300 + ":0.42" })), { klassen: "js arrive-inside has-page-fader fader-off soft-pages", ab: null, rest: true });
+pruefe("Uebergang: blendet der Browser selbst ueber, kommt page-crossfade dazu - sonst nicht", [ankunft(innen).ohne, ankunft(innen).mit, ankunft(innen).ereignisse], ["", "page-crossfade", "pagereveal"]);
+pruefe("Uebergang: ohne den Schalter hoert das Skript auf nichts", [ankunft({ herkunft: "https://www.eigene.example/" }).ereignisse, ankunft({ herkunft: "https://www.eigene.example/" }).mit], ["", ""]);
 pruefe("Uebergang: gesperrter Speicher stoert nicht", ankunft({ ...innen, speicherKaputt: true }).klassen, "js arrive-inside has-page-fader fader-off soft-pages");
 pruefe("arrival.js: fasst den Speicher nicht an", /sessionStorage|localStorage/.test(skript), false);
 
@@ -121,13 +133,13 @@ const eigenschaften = (block) => [...new Set([...block.matchAll(/[{;]\s*([a-z-]+
 pruefe("CSS: innen bleibt die Blende aus", regel(".js.fader-off .page-fader"), "display:none");
 pruefe("CSS: von der Schwesterseite nur die Freigabe, keine Einblendung", /^animation:[^;]*page-fader-release[^;,]*$/.test(regel(".js.fader-continue .page-fader")), true);
 pruefe("CSS: Einblenden aendert nur die Deckkraft und nennt nur den Anfang", [eigenschaften(keyframes("soft-page-in")), /\bto\b|100%/.test(keyframes("soft-page-in"))], ["opacity", false]);
-const einblenden = regel(".soft-pages.arrive-inside .site-content");
-pruefe("CSS: nur auf der neuen Seite, 0.35s, haelt danach nichts fest (kein forwards/both)", [/^animation:[^;]*soft-page-in/.test(einblenden), /\.35s/.test(einblenden), /backwards/.test(einblenden), /forwards|both/.test(einblenden)], [true, true, true, false]);
+const einblenden = regel(".soft-pages.arrive-inside:not(.page-crossfade) .site-content");
+pruefe("CSS: nur auf der neuen Seite und nur ohne Ueberblendung des Browsers, 0.35s, haelt danach nichts fest (kein forwards/both)", [/^animation:[^;]*soft-page-in/.test(einblenden), /\.35s/.test(einblenden), /backwards/.test(einblenden), /forwards|both/.test(einblenden)], [true, true, true, false]);
 const anfang = parseFloat((regel(".soft-pages").match(/--soft-page-from:([\d.]+)/) || [])[1]);
 pruefe("CSS: beginnt ueber null (das groesste Element zaehlt vom ersten Bild an) und deutlich unter eins", anfang > 0 && anfang <= 0.3, true);
 pruefe("CSS: die verlassene Seite aendert sich nicht, kein Schleier mehr", [/is-leaving/.test(css), /soft-page-out/.test(css), /\.soft-pages[^{}]*:after/.test(css), regel(".soft-pages .site-content")], [false, false, false, ""]);
-pruefe("CSS: mit \"Bewegung reduzieren\" und im Druck kein Einblenden", [/@media \(prefers-reduced-motion:reduce\)\{[^@]*\.soft-pages\.arrive-inside \.site-content\{animation:none\}/.test(css), /@media print\{[^@]*\.soft-pages\.arrive-inside \.site-content\{animation:none\}/.test(css)], [true, true]);
-pruefe("CSS: keine Ueberblendung des Browsers zwischen Seiten (dabei gingen Klicks verloren)", /@view-transition/.test(css.replace(/\/\*[\s\S]*?\*\//g, "")), false);
+pruefe("CSS: mit \"Bewegung reduzieren\" und im Druck kein Einblenden", [/@media \(prefers-reduced-motion:reduce\)\{[^@]*\.soft-pages\.arrive-inside:not\(\.page-crossfade\) \.site-content\{animation:none\}/.test(css), /@media print\{[^@]*\.soft-pages\.arrive-inside:not\(\.page-crossfade\) \.site-content\{animation:none\}/.test(css)], [true, true]);
+pruefe("CSS: die Ueberblendung des Browsers steht nicht im Stylesheet (nur im <head>, mit dem Schalter: page_arrival.php)", /@view-transition/.test(css.replace(/\/\*[\s\S]*?\*\//g, "")), false);
 
 if (fehler.length) {
     console.error("Ankommen und Seitenwechsel:\n- " + fehler.join("\n- "));

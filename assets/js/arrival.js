@@ -14,7 +14,9 @@
  * Danach richten sich Ladeblende und weicher Seitenuebergang (layout.css, theme.js):
  *   data-fader="1"  has-page-fader; innen bleibt die Blende aus (fader-off), beim Wechsel der Website steht sie
  *                   sofort (fader-continue) - sie hat auf der Seite davor schon mit dem Klick begonnen
- *   data-soft="1"   soft-pages: innen blendet der Inhalt der neuen Seite kurz ein (nur CSS, layout.css)
+ *   data-soft="1"   soft-pages: Innen blendet der Browser die alte Seite in die neue ueber (@view-transition,
+ *                   functions/theme/page_arrival.php) - dann kommt page-crossfade dazu. Kann er das nicht,
+ *                   blendet der Inhalt der neuen Seite kurz ein (layout.css)
  * Die Herkunft nennt der Browser (document.referrer); wer sie nicht sendet, kommt "von aussen". Kein Cookie,
  * nichts verlaesst den Browser.
  */
@@ -42,6 +44,11 @@
     }
     if (data("soft") === "1") {
         classes.push("soft-pages");
+        // Blendet der Browser die Seiten selbst ueber, entfaellt das Einblenden des Inhalts (layout.css).
+        // pagereveal kommt vor dem ersten Bild der Seite.
+        window.addEventListener("pagereveal", function (event) {
+            if (event.viewTransition) root.classList.add("page-crossfade");
+        });
     }
     root.classList.add.apply(root.classList, classes);
 })(document.documentElement);

@@ -25,6 +25,7 @@ function apply_filters($hook, $value) { return $hook === "djs_network_hosts" && 
 function home_url($path = "") { return "https://www.Eigene.example" . $path; }
 function wp_parse_url($url, $part = -1) { return parse_url($url, $part); }
 function esc_attr($text) { return htmlspecialchars((string) $text, ENT_QUOTES); }
+function add_action($hook, $callback, $priority = 10) { $GLOBALS["actions"][] = [$hook, $callback, $priority]; }
 function djs_inline_script(string $name): string { return $GLOBALS["build"] ?? "/*" . $name . "*/"; }
 final class DJS_Wallstreet_Pro_Theme_Setup {
     public static array $values = [];
@@ -69,6 +70,29 @@ check("Skript: beides an", $out(["page_fader_enabled" => "1", "page_soft_transit
 check("Abfrage der Websites: nur lebende, begrenzt", [$GLOBALS["sites_args"]["number"] ?? 0, $GLOBALS["sites_args"]["deleted"] ?? null, $GLOBALS["sites_args"]["archived"] ?? null, $GLOBALS["sites_args"]["spam"] ?? null], [DJS_NETWORK_HOSTS_MAX + 1, 0, 0, 0]);
 $GLOBALS["build"] = "";
 check("Skript: ohne Build nichts (kein leeres Skript, die Blende bleibt ohne .js unsichtbar)", $out(["page_fader_enabled" => true]), "");
+
+// Im <head>: erst zeichnen, wenn der Kopf steht; Ueberblendung des Browsers nur mit dem Schalter
+$head = static function (array $values): string {
+    DJS_Wallstreet_Pro_Theme_Setup::$values = $values;
+    ob_start();
+    djs_page_arrival_head();
+    return (string) ob_get_clean();
+};
+$expect = '<link rel="expect" href="#site-content" blocking="render">' . "\n";
+check("Kopf: ohne weichen Uebergang nur das Warten auf den Kopf", [$head([]), $head(["page_fader_enabled" => true])], [$expect, $expect]);
+$mit = $head(["page_soft_transition" => "1"]);
+check("Kopf: mit weichem Uebergang dazu die Ueberblendung", [str_starts_with($mit, $expect), substr_count($mit, "@view-transition{navigation:auto}")], [true, 1]);
+check("Kopf: Ueberblendung nicht mit \"Bewegung reduzieren\"", (bool) preg_match('/@media \(prefers-reduced-motion:no-preference\)\{@view-transition\{navigation:auto\}\}/', $mit), true);
+check("Kopf: Ueberblendung dauert 0.25s", (bool) preg_match('/::view-transition-old\(root\),::view-transition-new\(root\)\{animation-duration:\.25s\}/', $mit), true);
+check("Kopf: nichts, was den style-Block verlaesst", substr_count($mit, "<") , 3);
+check("Kopf: haengt frueh im wp_head", in_array(["wp_head", "djs_page_arrival_head", 2], $GLOBALS["actions"] ?? [], true), true);
+$ziel = 0;
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(dirname(__DIR__), FilesystemIterator::SKIP_DOTS)) as $datei) {
+    $pfad = str_replace("\\", "/", (string) $datei);
+    if (substr($pfad, -4) !== ".php" || preg_match('~/(node_modules|vendor|tests|\.git)/~', $pfad)) continue;
+    $ziel += substr_count((string) file_get_contents($pfad), 'id="site-content"');
+}
+check("Das Ziel #site-content gibt es im Theme (sonst wartete der Browser bis zum Ende des Dokuments)", $ziel > 0, true);
 
 $quelle = (string) file_get_contents(dirname(__DIR__) . "/functions/theme/page_arrival.php");
 check("Ohne Multisite keine Abfrage", (bool) preg_match('/if \(is_multisite\(\)\) \{\s+foreach \(get_sites\(/', $quelle), true);

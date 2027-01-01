@@ -79,3 +79,22 @@ function djs_page_arrival_script(): void {
     }
     echo '<script data-arrival data-fader="' . ($fader ? "1" : "0") . '" data-soft="' . ($soft ? "1" : "0") . '" data-hosts="' . esc_attr(implode(",", $fader ? djs_network_hosts() : [])) . '">' . $code . "</script>\n";
 }
+
+/**
+ * Im <head>, fuer jeden Seitenwechsel:
+ *   - Der Browser zeichnet die Seite erst, wenn der Kopf im Dokument steht (rel="expect" auf den
+ *     Anfang des Inhalts). Das HTML kommt in Stuecken an; sonst zeigte das erste Bild nur den
+ *     Hintergrund, der Kopf blitzte weg und kam wieder. Browser ohne rel="expect" uebergehen es.
+ *   - Mit dem weichen Uebergang: Der Browser blendet die alte Seite in die neue ueber
+ *     (@view-transition). Er haelt dafuer die alte Seite, bis die neue gezeichnet werden kann -
+ *     kein leeres Zwischenbild, der Kopf bleibt stehen. Nur innerhalb der Website (gleiche
+ *     Herkunft), nicht beim Neuladen, nicht mit "Bewegung reduzieren". Browser ohne diese
+ *     Ueberblendung (Firefox) blenden den Inhalt ein (layout.css, arrival.js: page-crossfade).
+ */
+function djs_page_arrival_head(): void {
+    echo '<link rel="expect" href="#site-content" blocking="render">' . "\n";
+    if (djs_soft_pages_enabled()) {
+        echo '<style id="djs-page-crossfade">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}</style>' . "\n";
+    }
+}
+add_action("wp_head", "djs_page_arrival_head", 2);
