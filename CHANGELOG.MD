@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.95.0:
+
+1. Druck der Tools: schmalerer Rand - 10 mm oben, 12 mm seitlich und unten statt 1,5 cm. `@page` kennt keine Klassen, darum eine benannte Seite `werkzeug`, die nur Tool-Seiten tragen (`body.single-wallstreet_tool`). Beitraege und Seiten behalten 1,5 cm, Browser ohne benannte Seiten drucken wie bisher
+2. Druck der Rechner: Kleine Ergebniskarten stehen paarweise nebeneinander statt ueber die ganze Breite untereinander (Beschriftung links, Wert ganz rechts), Diagramm oder Tabelle darunter rutschen nicht mehr so oft auf die naechste Seite. Klein heisst: ohne Tabelle ab drei Spalten, ohne Code, Zeichnung oder Diagramm und hoechstens acht Teile. Jede Karte waechst - steht neben einer kleinen keine zweite, fuellt sie die Zeile wie bisher. Zur flexiblen Reihe werden nur Ergebnisse mit zwei Karten hintereinander
+3. Gemessen an 81 Rechnern aller sieben Websites (Chromium, A4, anonym, mit "beforeprint" wie beim Drucken): 25 statt 28 Rechner laufen ueber einen Seitenwechsel, 174 statt 177 Seiten, keine Seite mehr als vorher. Eine lange Liste von Befunden in halber Breite hatte docker-compose pruefen von 4 auf 5 Seiten gebracht - deshalb die Grenze von acht Teilen
+4. Tests: tests/print.test.mjs (benannte Seite und Rand, Kartenpaare, neu: kein `:has()` in `:has()` - der Browser verwirft eine solche Regel ganz, ohne Meldung); DESIGN.md beschreibt beides
+
 #### Version 3.94.2:
 
 1. Weicher Uebergang zwischen den Seiten: Beim Klick wird nichts mehr abgedunkelt. Bisher zog sich ein Schleier ueber den Inhalt, waehrend Kopf und Fuss klar blieben - die Seite wirkte fehlerhaft. Jetzt bleibt die verlassene Seite, wie sie ist, und auf der neuen blendet der Inhalt in 0.35s ein; Kopf und Fuss stehen sofort

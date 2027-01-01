@@ -42,6 +42,17 @@
         margin: 1.5cm;
     }
 
+    /* Tools (Rechner, Tabellen der Toolbox): schmalerer Rand, damit ein Rechner mit seinem
+       Ergebnis oefter auf ein Blatt passt - 10 mm oben, 12 mm seitlich und unten. Benannte Seite:
+       @page selbst kennt keine Klassen. Browser ohne benannte Seiten bleiben bei 1,5 cm. */
+    @page werkzeug {
+        margin: 10mm 12mm 12mm;
+    }
+
+    body.single-wallstreet_tool {
+        page: werkzeug;
+    }
+
     html,
     body {
         height: auto;
@@ -396,6 +407,32 @@
 
     .djs-sb__out > * {
         margin-bottom: 0.5rem !important;
+    }
+
+    /* Kleine Ergebniskarten paarweise nebeneinander: Untereinander liefen sie ueber die ganze
+       Breite, die Beschriftung links, der Wert ganz rechts - und schoben Diagramm oder Tabelle
+       darunter auf die naechste Seite. Klein heisst: ohne Tabelle ab drei Spalten, ohne Code,
+       Zeichnung oder Diagramm und hoechstens acht Teile (Titel und sieben Zeilen) - eine lange
+       Liste von Befunden wurde in halber Breite doppelt so lang und zog die Karte daneben mit
+       (docker-compose pruefen: 5 statt 4 Seiten). Jede Karte waechst (flex-grow): Steht neben
+       einer kleinen keine zweite, fuellt sie die Zeile wie bisher. Zur flexiblen Reihe werden
+       nur Ergebnisse mit zwei Karten hintereinander, alle anderen bleiben Block. :has() laesst
+       sich nicht schachteln, deshalb fragt die Reihe nur nach zwei Karten, nicht nach zwei
+       kleinen. */
+    .djs-sb__out:has(> .djs-sb__card + .djs-sb__card) {
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.9rem;
+    }
+
+    .djs-sb__out:has(> .djs-sb__card + .djs-sb__card) > * {
+        flex: 1 1 100%;
+        min-width: 0;
+        margin: 0 !important;
+    }
+
+    .djs-sb__out:has(> .djs-sb__card + .djs-sb__card) > .djs-sb__card:not(:has(table tr > :nth-child(3), pre, textarea, svg, canvas, > :nth-child(9))) {
+        flex-basis: calc(50% - 0.45rem);
     }
 
     /* Rechner eng gesetzt: Am Bildschirm sind Felder und Zeilen fuer Finger bemessen (2,75rem hoch,
