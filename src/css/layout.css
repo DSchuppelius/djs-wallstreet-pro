@@ -1967,6 +1967,6 @@
 
 /* Die Ueberblendung zwischen Seiten (@view-transition { navigation: auto }) steht nicht hier,
    sondern im <head> und nur mit dem Schalter "Weicher Uebergang" (functions/theme/page_arrival.php).
-   Der Preis: Solange sie laeuft (0.25s), nimmt der Browser keine Eingaben an. Bis 3.94.2 war sie
+   Der Preis: Solange sie laeuft (0.25s), nimmt der Browser keine Eingaben an. Bis 3.95.0 war sie
    deshalb ausgeschlossen; ohne sie zeigte jeder Seitenwechsel aber Zwischenbilder (erst nur der
    Hintergrund, dann der Kopf, dann der Inhalt). Die Ladeblende kommt nur von aussen. */
