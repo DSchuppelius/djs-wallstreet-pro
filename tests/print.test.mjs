@@ -22,6 +22,9 @@
  *     Zeichenflaeche wird nur im eigenen Seitenverhaeltnis kleiner.
  *   - Der Tabellenkopf bleibt bei seinen ersten Zeilen: Weil die ersten drei Zeilen beisammen
  *     bleiben, rutschte der Koerper sonst ganz auf die naechste Seite und der Kopf blieb allein.
+ *   - Tools: schmalerer Rand ueber eine benannte Seite (@page kennt keine Klassen), kleine
+ *     Ergebniskarten paarweise nebeneinander, jede waechst in eine freie Zeile.
+ *   - Kein :has() in :has(): Der Browser verwirft sonst die ganze Regel, ohne Meldung.
  */
 import { readFileSync } from "node:fs";
 
@@ -110,6 +113,39 @@ pruefe("Ueberschrift vor Zeichnung oder Diagramm bleibt bei ihr", druck.some((r)
 pruefe("Diagrammkasten ohne feste Hoehe", wert(".djs-chart__plot", "height") === "auto !important" && wert(".djs-chart__plot", "max-width") === "100% !important");
 const flaeche = regel(":is(.djs-chart__plot > canvas, canvas[data-djs-chart])");
 pruefe("Zeichenflaeche nur im eigenen Seitenverhaeltnis kleiner", flaeche?.werte.get("max-width") === "100% !important" && flaeche?.werte.get("height") === "auto !important");
+
+// --- Tools: schmaler Rand, kleine Karten paarweise -----------------------------------------------
+const seite = druck.find((r) => r.kopf === "@page werkzeug");
+pruefe("Tools: benannte Seite mit schmalem Rand", seite?.werte.get("margin") === "10mm 12mm 12mm", seite ? seite.werte.get("margin") : "keine Regel");
+pruefe("Tools: Seite der Tools ist die benannte", wert("body.single-wallstreet_tool", "page") === "werkzeug", wert("body.single-wallstreet_tool", "page"));
+const reihe = ".djs-sb__out:has(> .djs-sb__card + .djs-sb__card)";
+pruefe("Ergebnis mit zwei Karten hintereinander wird flexible Reihe", wert(reihe, "display") === "flex !important" && wert(reihe, "flex-wrap") === "wrap", wert(reihe, "display"));
+pruefe("In der Reihe nimmt jedes Kind die ganze Breite und waechst", wert(reihe + " > *", "flex") === "1 1 100%" && wert(reihe + " > *", "min-width") === "0", wert(reihe + " > *", "flex"));
+const klein = frei.find((r) => r.kopf.startsWith(reihe + " > .djs-sb__card:not(:has("));
+pruefe("Kleine Karte: halbe Breite abzueglich halber Luecke", klein?.werte.get("flex-basis") === "calc(50% - 0.45rem)", klein ? klein.werte.get("flex-basis") : "keine Regel");
+for (const teil of ["table tr > :nth-child(3)", "pre", "textarea", "svg", "canvas", "> :nth-child(9)"]) {
+    pruefe("Kleine Karte: ohne " + teil, klein?.kopf.includes(teil), klein?.kopf ?? "");
+}
+const spalt = /gap: *0\.5rem 0\.9rem/.test(regel(reihe) ? "gap: " + wert(reihe, "gap") : "");
+pruefe("Luecke der Reihe passt zur halben Breite (0.9rem)", spalt, wert(reihe, "gap"));
+
+// --- Kein :has() in :has() ------------------------------------------------------------------------
+const geschachtelt = (kopf) => {
+    const stapel = [];
+    for (let i = 0; i < kopf.length; i++) {
+        if (kopf.startsWith(":has(", i)) {
+            if (stapel.includes(true)) return true;
+            stapel.push(true);
+            i += 4;
+        } else if (kopf[i] === "(") stapel.push(false);
+        else if (kopf[i] === ")") stapel.pop();
+    }
+    return false;
+};
+pruefe("Pruefung erkennt :has() in :has()", geschachtelt(".a:has(> .b:not(:has(c)))") && !geschachtelt(".a:has(> .b) > .c:not(:has(d))"));
+for (const r of druck) {
+    pruefe("Kein :has() in :has()", !geschachtelt(r.kopf), r.kopf);
+}
 
 // --- Engere Ueberschriften nur direkt im Fliesstext -----------------------------------------------
 for (const r of frei) {
