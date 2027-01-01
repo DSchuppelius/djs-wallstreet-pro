@@ -228,7 +228,8 @@ foreach ($fonts as $slug => $font) {
     check("Ueberschriften $slug: keine anderen Familien", array_keys($nachher), ["SiteHead", "SiteHead Fallback", "SiteHead Fallback Roboto"]);
     preg_match_all("/url\('([^']+)'\)/", $kopf, $adressen);
     check("Ueberschriften $slug: jede Adresse absolut und vorhanden", array_values(array_filter($adressen[1], static fn(string $url): bool => !str_starts_with($url, $basis) || !is_file("$ordner/" . substr($url, strlen($basis))))), []);
-    check("Ueberschriften $slug: setzt --font-heading", str_ends_with($kopf, ':root{--font-heading:"SiteHead","SiteHead Fallback","SiteHead Fallback Roboto",var(--font-sans)}'), true);
+    check("Ueberschriften $slug: setzt --font-heading", str_ends_with($kopf, ':root{--font-heading:"SiteHead","SiteHead Fallback","SiteHead Fallback Roboto",var(--font-sans);--cap-head:' . djs_site_font_cap($quelle) . '}'), true);
+    check("Ueberschriften $slug: Versalhoehe nur bei Overlock eigens", djs_site_font_cap($quelle), $slug === "overlock" ? "0.666em" : "1cap");
 }
 
 $probe = "/* @font-face { font-family: \"SiteFont\"; src: url('kommentar.woff2'); } */\n"

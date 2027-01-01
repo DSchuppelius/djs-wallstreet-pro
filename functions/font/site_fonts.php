@@ -117,10 +117,19 @@ function djs_heading_font(?string $slug = null, ?string $site = null): string {
 }
 
 /**
+ * Versalhoehe einer Seitenschrift fuer CSS: der Wert von --cap-site aus ihrem Stylesheet (nur bei
+ * Schriften, deren Datei eine falsche meldet, z. B. "0.666em"), sonst "1cap" - die des Browsers.
+ */
+function djs_site_font_cap(string $css): string {
+    $css = (string) preg_replace('~/\*.*?\*/~s', "", $css);
+    return preg_match('/--cap-site\s*:\s*(0?\.\d{1,4}em)\s*[;}]/', $css, $cap) ? $cap[1] : "1cap";
+}
+
+/**
  * @font-face der Schrift der Ueberschriften aus dem Stylesheet einer Seitenschrift: die Regeln von
  * "SiteFont" und ihren Ersatzschriften unter den Namen aus DJS_HEADING_FAMILIES (die alten Familien
  * SiteFontLight usw. nicht), relative Adressen auf $base (Adresse des Ordners mit "/" am Ende)
- * bezogen, dazu --font-heading fuer base.css. Leer ohne Regel fuer "SiteFont" und bei Inhalt, der
+ * bezogen, dazu --font-heading fuer base.css und --cap-head (Versalhoehe, djs_site_font_cap()). Leer ohne Regel fuer "SiteFont" und bei Inhalt, der
  * den style-Block verlassen koennte.
  */
 function djs_heading_font_css(string $css, string $base): string {
@@ -149,7 +158,7 @@ function djs_heading_font_css(string $css, string $base): string {
     if (!$main) {
         return "";
     }
-    return implode("\n", $rules) . "\n:root{--font-heading:\"SiteHead\",\"SiteHead Fallback\",\"SiteHead Fallback Roboto\",var(--font-sans)}";
+    return implode("\n", $rules) . "\n:root{--font-heading:\"SiteHead\",\"SiteHead Fallback\",\"SiteHead Fallback Roboto\",var(--font-sans);--cap-head:" . djs_site_font_cap($css) . "}";
 }
 
 /**

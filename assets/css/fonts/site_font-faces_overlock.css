@@ -86,3 +86,13 @@
     descent-override: 27.91%;
     line-gap-override: 0.0%;
 }
+
+/*
+ * Versalhoehe der Schrift (Hoehe des H durch die Schriftgroesse). Nur noetig, weil die Dateien
+ * von Overlock dem Browser eine falsche melden (OS/2 sCapHeight 154 statt 666) - damit stimmten
+ * die CSS-Einheit cap und text-box: trim-both cap nicht. Die Schrift selbst bleibt unveraendert
+ * (Reserved Font Name). Gelesen in src/css ueber --cap-site, siehe DESIGN.md.
+ */
+:root {
+    --cap-site: 0.666em;
+}

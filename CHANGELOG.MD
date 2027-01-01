@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.94.1:
+
+1. Fehler behoben: Mit der Schrift Overlock sassen die Zahlen in den runden Zaehlern der Toolbox (Aufrufe bei "Beliebt", Zaehler der Bereiche) rund 2,5 px zu hoch, in den Knoten der Ratgeber rund 5 px; der Titel in den Kaesten der Loesungen stand 8 px zu hoch neben seinem Symbol. Die Dateien von Overlock melden dem Browser eine falsche Versalhoehe (0.154 statt 0.666 der Schriftgroesse), auf die sich `text-box: trim-both cap` stuetzt. Die anderen 15 Seitenschriften waren nicht betroffen
+2. Das Stylesheet von Overlock nennt die wahre Versalhoehe als `--cap-site`; Zaehler, Knoten, Nummern und Titel rechnen damit und gleichen den Unterschied aus. Die Schriftdatei bleibt unveraendert. Als Schrift der Ueberschriften gewaehlt, gilt dasselbe ueber `--cap-head`
+3. Tests: tests/font-cap.test.mjs (neu: je Schriftdatei die Hoehe des H gegen die gemeldete Versalhoehe, je Stelle im CSS der Ausgleich), tests/site-fonts.test.php; DESIGN.md beschreibt es
+
 #### Version 3.94.0:
 
 1. Ladeanimation: Sie erscheint nur noch, wenn jemand von aussen auf die Website kommt oder zwischen den Websites des Netzwerks wechselt - nicht mehr bei jedem Klick innerhalb der Website. Beim Wechsel zu einer Schwester-Website blendet sie beim Klick ein und steht auf der Zielseite sofort, bis diese geladen ist
