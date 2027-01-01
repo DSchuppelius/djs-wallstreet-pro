@@ -231,6 +231,17 @@
         text-box: trim-both cap alphabetic;
     }
 
+    /* Meldet die Schrift eine falsche Versalhoehe, gleicht der Abstand oben sie aus (--cap-site, base.css) */
+    @supports (text-box: trim-both cap alphabetic) {
+        .guide-step__knot > span {
+            padding-top: calc(var(--cap-site, 1cap) - 1cap);
+        }
+
+        .guide-step__knot > .material-icons {
+            padding-top: 0;
+        }
+    }
+
     .guide-step__knot > .material-icons {
         font-size: 1.625rem;
         text-box: normal;

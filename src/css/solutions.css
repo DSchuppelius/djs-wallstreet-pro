@@ -422,6 +422,18 @@
         text-box: trim-both cap alphabetic;
     }
 
+    /* Meldet die Schrift eine falsche Versalhoehe, gleicht der Abstand oben sie aus (base.css) */
+    @supports (text-box: trim-both cap alphabetic) {
+        .solution-panel__title,
+        .entry-content .solution-panel__title {
+            padding-top: calc(var(--cap-head, var(--cap-site, 1cap)) - 1cap);
+        }
+
+        .solution__body > ol > li::before {
+            padding-top: calc(var(--cap-site, 1cap) - 1cap);
+        }
+    }
+
     .solution-panel__body {
         flex: 1 1 auto;
         padding: 1rem 1.125rem;

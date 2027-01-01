@@ -71,6 +71,13 @@
         }
     }
 
+    /* Versalhoehe der Schrift: --cap-site (Seitenschrift) und --cap-head (Schrift der Ueberschriften)
+       sind nur gesetzt, wenn die Schriftdatei dem Browser eine falsche meldet (Overlock: 0.154 statt
+       0.666 der Schriftgroesse) - im Stylesheet der Schrift bzw. aus djs_heading_font_css(). Wer mit
+       text-box: trim-both cap stutzt oder mit 1cap rechnet, nimmt var(--cap-site, 1cap) als wahre
+       Hoehe und gleicht den Unterschied zu 1cap oben aus (Zaehler in sections.css, Knoten in
+       guides.css, Titel und Nummern in solutions.css). tests/font-cap.test.mjs prueft jede Schrift. */
+
     /* Schrift der Ueberschriften (Customizer, --font-heading aus functions/font/site_fonts.php),
        ohne Wahl die Seitenschrift. Dazu die Titel ohne h-Tag: der Titel im Beitrag (ein h1 steht
        schon im Banner) und der Titel des Unterstuetzungs-Kastens. */
