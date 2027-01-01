@@ -1,5 +1,11 @@
 ### Versionhistory
 
+#### Version 3.96.1:
+
+1. Block "Details" (Aufklapper): Unten stiess der Text an die Kante. Der untere Abstand stand als Aussenrand am letzten Block, und den setzt WordPress mit einer gewichtigeren Regel (`:root :where(.is-layout-flow) > :last-child`) auf 0. Der offene Block hat jetzt selbst 1rem Innenabstand unten
+2. Seitlich traegt der Block den Innenabstand (1.125rem), die Titelzeile reicht mit negativem Rand bis an die Kante. Bisher rueckten die Bloecke ueber ihren Aussenrand ein und verloren dabei ihren eigenen: Ein Bildpaar (`.djs-bilder--paar`) stand links statt mittig, ein umflossenes Bild (`--rechts`, `--links`) hatte zum Text nur den Einzug statt 1.4rem
+3. Tests: tests/details-inset.test.mjs (neu: Innenabstand am Block, Titelzeile gleich weit negativ, kein seitlicher Aussenrand an den Bloecken, nichts unten am letzten Block); DESIGN.md beschreibt es
+
 #### Version 3.96.0:
 
 1. Sprachumschalter: Am Symbol steht das Kuerzel der aktuellen Sprache (DE, EN) als kleine Marke in Themefarbe unten rechts an der Weltkugel - wie im workDiary. Ohne aktuelle Sprache bleibt die Marke weg

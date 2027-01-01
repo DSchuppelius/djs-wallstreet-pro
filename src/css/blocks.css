@@ -211,17 +211,33 @@
     margin-block-start: 0;
 }
 
-/* Details hat keinen eigenen Inhaltsbereich: die Bloecke nach der Titelzeile ruecken ein */
-.entry-content :where(.wp-block-details) > :not(summary) {
-    margin-inline: 1.125rem;
+/* Details hat keinen eigenen Inhaltsbereich: Der Block selbst bekommt den Innenabstand, die
+   Titelzeile reicht mit negativem Rand bis an die Kante. Bis 3.95.1 rueckten die Bloecke ueber
+   ihren seitlichen Aussenrand ein. Das schlug den eigenen Rand der Bloecke (ein Bildpaar stand
+   links statt mittig, ein umflossenes Bild verlor den Abstand zum Text), und der untere Abstand
+   am letzten Block verlor gegen WordPress: ":root :where(.is-layout-flow) > :last-child" setzt
+   ihn auf 0 und wiegt mehr - der Text stiess an die Unterkante. */
+.entry-content .wp-block-details {
+    padding-inline: 1.125rem;
+}
+
+.entry-content .wp-block-details[open] {
+    padding-block-end: 1rem;
+}
+
+.entry-content .wp-block-details > summary {
+    width: auto;
+    margin-inline: -1.125rem;
 }
 
 .entry-content :where(.wp-block-details > summary + *) {
     margin-block-start: 1rem;
 }
 
+/* Den Abstand unten gibt der Innenabstand: Der letzte Block (auch ein umflossenes Bild) bringt keinen
+   eigenen mit */
 .entry-content :where(.wp-block-details > :last-child:not(summary)) {
-    margin-block-end: 1rem;
+    margin-block-end: 0;
 }
 
 /* ------------------------------------------------------------------ */
