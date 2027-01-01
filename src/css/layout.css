@@ -740,6 +740,24 @@
                 opacity: 1;
                 transform: none;
             }
+
+            /* Der Pfeil zeigt, ob das Untermenue zu sehen ist: Mit der Maus geht es beim Zeigen auf,
+               also dreht er sich dabei - nicht erst bei einem Klick, der nichts mehr aendert */
+            .site-menu>li:hover>:is(.site-menu__row, .site-menu__parent) .site-menu__chevron {
+                rotate: 180deg;
+            }
+
+            /* Mit der Maus gibt es am Pfeil und am Eintrag ohne Ziel nichts zu klicken: kein Handzeiger,
+               keine Flaeche unter dem Pfeil. In einer Liste (.is-inline) klappt der Klick auf - dort
+               bleibt beides. Fuer die Tastatur bleiben es Knoepfe */
+            .site-menu li:not(.sub-menu.is-inline li)>.site-menu__parent,
+            .site-menu li:not(.sub-menu.is-inline li)>.site-menu__row>.site-menu__toggle {
+                cursor: default;
+            }
+
+            .site-menu li:not(.sub-menu.is-inline li)>.site-menu__row>.site-menu__toggle:hover {
+                background-color: transparent;
+            }
         }
 
         /* Solange ein Untermenue offen ist, liegt der Header ueber den fest stehenden Elementen der
@@ -890,6 +908,17 @@
         }
 
         .site-menu .sub-menu li.flip>:is(.site-menu__row, .site-menu__parent) .site-menu__chevron {
+            rotate: 90deg;
+        }
+
+        /* Daneben aufklappende Untermenues: Der Pfeil zeigt weiter zur Seite, auch wenn der Eintrag
+           per Klick oder Tastatur offen ist (.is-open) - nach oben zeigte er auf nichts. Listen
+           (.is-inline, oben) drehen ihn weiter nach unten und oben */
+        .site-menu .sub-menu li.is-open>:is(.site-menu__row, .site-menu__parent) .site-menu__chevron {
+            rotate: -90deg;
+        }
+
+        .site-menu .sub-menu li.flip.is-open>:is(.site-menu__row, .site-menu__parent) .site-menu__chevron {
             rotate: 90deg;
         }
 

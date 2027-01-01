@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.96.2:
+
+1. Hauptmenue mit der Maus: An Eintraegen mit Untermenue gibt es nichts zu klicken - das Untermenue geht schon beim Zeigen auf. Das ist jetzt zu sehen: kein Handzeiger und keine Flaeche mehr am Pfeil und am Eintrag ohne Ziel. Bisher drehte ein Klick den Pfeil, ohne dass sich sonst etwas aenderte
+2. Der Pfeil zeigt, ob das Untermenue zu sehen ist: In der obersten Ebene dreht er sich beim Zeigen mit dem Aufklappen, bei daneben aufklappenden Untermenues zeigt er weiter zur Seite (bisher nach einem Klick nach oben)
+3. Unveraendert, weil dort der Klick aufklappt: Untermenues in einer Liste (`.is-inline`), das Menue schmaler Bildschirme und Geraete ohne Maus. Fuer die Tastatur bleiben Pfeil und Eintrag Knoepfe
+4. Tests: tests/submenu-side.test.mjs (Pfeil und Zeiger je Fall); DESIGN.md beschreibt es
+
 #### Version 3.96.1:
 
 1. Block "Details" (Aufklapper): Unten stiess der Text an die Kante. Der untere Abstand stand als Aussenrand am letzten Block, und den setzt WordPress mit einer gewichtigeren Regel (`:root :where(.is-layout-flow) > :last-child`) auf 0. Der offene Block hat jetzt selbst 1rem Innenabstand unten
