@@ -1773,9 +1773,11 @@
     /* ---------------------------------------------------------------- */
     /*  Ladeblende                                                      */
     /* ---------------------------------------------------------------- */
-    /* Erscheint erst nach 0,3 s - schnelle Seiten zeigen sie nie - und gibt die Seite spaetestens
-       nach 8 s auch ohne Skript wieder frei. theme.js setzt den Fortschritt --p (0-100) und blendet
-       sie mit dem load-Ereignis aus (.is-hidden); beim Seitenwechsel startet sie neu. */
+    /* Nur beim Ankommen von aussen und beim Wechsel zwischen den Websites des Netzwerks - woher
+       jemand kommt, setzt assets/js/arrival.js vor dem ersten Zeichnen als Klasse am <html>.
+       Von aussen erscheint sie erst nach 0,3 s - schnelle Seiten zeigen sie nie - und gibt die
+       Seite spaetestens nach 8 s auch ohne Skript wieder frei. theme.js setzt den Fortschritt
+       --p (0-100) und blendet sie mit dem load-Ereignis aus (.is-hidden). */
     /* Faengt keine Klicks ab: sonst liefen Klicks ins Leere, solange die Blende noch (auch beim
        Ausblenden, halb durchsichtig) ueber der schon sichtbaren Seite liegt */
     .page-fader {
@@ -1796,23 +1798,17 @@
             page-fader-release 0.01s linear 8s forwards;
     }
 
-    /* Uebernahme vom Seitenwechsel: die Blende war auf der letzten Seite schon zu sehen und steht
-       deshalb sofort, ohne Wartezeit. War sie dort erst halb eingeblendet (--fader-from, setzt
-       das Inline-Skript in page-fader.php), blendet sie von dieser Deckkraft aus zu Ende ein. */
-    .js.fader-continue .page-fader {
-        animation:
-            page-fader-resume 0.25s ease both,
-            page-fader-release 0.01s linear 8s forwards;
+    /* Innerhalb der Website (arrive-inside) bleibt sie aus; dort blendet auf Wunsch der Inhalt
+       weich ueber (unten). theme.js nimmt die Klasse weg, wenn ein Klick zu einer Schwesterseite
+       fuehrt. */
+    .js.fader-off .page-fader {
+        display: none;
     }
 
-    @keyframes page-fader-resume {
-        from {
-            opacity: var(--fader-from, 1);
-        }
-
-        to {
-            opacity: 1;
-        }
+    /* Wechsel von einer Schwesterseite (arrive-switch): Dort hat die Blende mit dem Klick begonnen
+       (theme.js), hier steht sie deshalb sofort, ohne Wartezeit - nur die Freigabe laeuft. */
+    .js.fader-continue .page-fader {
+        animation: page-fader-release 0.01s linear 8s forwards;
     }
 
     .js .page-fader.is-hidden {
@@ -1928,10 +1924,87 @@
             display: none;
         }
     }
+
+    /* ---------------------------------------------------------------- */
+    /*  Weicher Uebergang zwischen den Seiten der Website               */
+    /* ---------------------------------------------------------------- */
+    /* Customizer "Weicher Uebergang" (soft-pages). Ueber dem Inhalt liegt ein Schleier in der
+       Grundfarbe: Mit dem Klick auf einen Link der Website zieht er sich zu (is-leaving, theme.js),
+       auf der naechsten Seite (arrive-inside) steht er genauso dicht und loest sich auf. Kopf und
+       Fuss bleiben stehen. Ein Schleier statt Deckkraft am Inhalt: Der Inhalt wird sofort ganz
+       gezeichnet (groesstes Element zaehlt wie immer), bildet keine eigene Ebene (Glasflaechen
+       behalten ihren Hintergrund, Fenster und Menues ihre Reihenfolge) und bleibt bedienbar.
+       z-index unter dem Kopf (40), dessen Menues ueber dem Schleier aufgehen. */
+    .soft-pages .site-content {
+        position: relative;
+    }
+
+    .soft-pages.arrive-inside .site-content::after,
+    .soft-pages.is-leaving .site-content::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 39;
+        background-color: var(--color-base-200);
+        pointer-events: none;
+    }
+
+    /* Aufloesen und Wegnehmen getrennt, wie bei der Ladeblende (deren Freigabe nimmt auch den
+       Schleier weg): Nur die Deckkraft laeuft auf der Grafikkarte */
+    .soft-pages.arrive-inside .site-content::after {
+        animation:
+            soft-page-in 0.35s ease both,
+            page-fader-release 0.01s linear 0.35s forwards;
+    }
+
+    .soft-pages.is-leaving .site-content::after {
+        animation: soft-page-out 0.2s ease both;
+    }
+
+    /* Von dort, wo der Schleier der Seite davor beim Wechsel stand (--soft-page-reached, setzt
+       arrival.js): Kam die neue Seite schnell, war er erst halb zu, und Safari haelt die alte Seite
+       beim Seitenwechsel ganz an - dann vom Mindestwert, damit die neue trotzdem weich erscheint. */
+    @keyframes soft-page-in {
+        from {
+            opacity: clamp(var(--soft-page-floor), var(--soft-page-reached, 0), var(--soft-page-veil));
+        }
+
+        to {
+            opacity: 0;
+        }
+    }
+
+    @keyframes soft-page-out {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: var(--soft-page-veil);
+        }
+    }
+
+    .soft-pages {
+        --soft-page-veil: 0.6;
+        --soft-page-floor: 0.35;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .soft-pages.arrive-inside .site-content::after,
+        .soft-pages.is-leaving .site-content::after {
+            content: none;
+        }
+    }
+
+    @media print {
+        .soft-pages .site-content::after {
+            content: none;
+        }
+    }
 }
 
 /* Bewusst KEINE seitenuebergreifende Ueberblendung (@view-transition { navigation: auto }):
    Der Browser nimmt waehrend einer solchen Ueberblendung keine Eingaben an - und sie dauert,
    bis die neue Seite darstellbar ist. Der alte Seitenstand samt Menue bleibt so lange
    eingefroren sichtbar, Klicks liefen ins Leere (pointer-events auf ::view-transition hilft
-   nicht). Langsame Seitenwechsel ueberbrueckt die Ladeblende. */
+   nicht). Innerhalb der Website blendet der Schleier oben, die Ladeblende kommt nur von aussen. */

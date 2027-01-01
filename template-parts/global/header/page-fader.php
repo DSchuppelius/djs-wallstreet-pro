@@ -7,7 +7,9 @@
  * License      : GNU General Public License v3 or later
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
- * Ladeblende (Customizer "Fader beim Seitenwechsel"). Ohne JavaScript bleibt sie
+ * Ladeblende (Customizer "Ladeanimation"). Sie erscheint nur, wenn jemand von aussen kommt oder
+ * zwischen den Websites des Netzwerks wechselt - das entscheidet das Inline-Skript davor
+ * (functions/theme/page_arrival.php, assets/js/arrival.js). Ohne JavaScript bleibt sie
  * unsichtbar (Klasse .js wird erst per Skript gesetzt), statt die Seite zu verdecken.
  * Der leuchtende Rahmen (SVG) zeigt den Ladefortschritt, theme.js setzt --p.
  * inert: Der Logo-Link in der Blende ist nie per Tastatur erreichbar und fuer Vorleser nicht da -
@@ -21,11 +23,6 @@ defined("ABSPATH") || exit;
 $fader_logo = djs_fader_logo_markup();
 
 ?>
-<?php /* War die Blende beim Verlassen der letzten Seite schon zu sehen - auch erst halb eingeblendet -
-         (theme.js merkt sich Zeit und Deckkraft als "Zeit:Deckkraft"), steht sie hier sofort und
-         blendet von dieser Deckkraft aus weiter ein. Sonst blitzte die neue Seite auf und die
-         Blende erschiene ein zweites Mal. */ ?>
-<script>(function (r) { var c = r.classList; c.add("js", "has-page-fader"); try { var v = String(sessionStorage.getItem("djsFader") || "").split(":"), t = +v[0], o = parseFloat(v[1]); sessionStorage.removeItem("djsFader"); if (t && Date.now() - t < 10000) { c.add("fader-continue"); if (o > 0 && o < 1) r.style.setProperty("--fader-from", String(o)); } } catch (e) {} })(document.documentElement);</script>
 <div id="page_fader" class="page-fader" aria-hidden="true" inert>
     <div class="page-fader__card <?php row_frame_border(""); ?>">
         <svg class="page-fader__frame" focusable="false">

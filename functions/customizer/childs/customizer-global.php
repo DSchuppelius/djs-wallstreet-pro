@@ -299,8 +299,17 @@ class theme_global_customizer extends DJS_Theme_Customizer {
         $this->option($wp_customize, "page_fader_enabled", [
             "type" => "checkbox",
             "label" => esc_html__("Enable Fader on Pageload", "djs-wallstreet-pro"),
+            "description" => esc_html__("Appears when someone arrives from outside or changes between the websites of the network - not between the pages of this website.", "djs-wallstreet-pro"),
             "section" => "page_fader_section",
             "priority" => 10,
+        ]);
+
+        $this->option($wp_customize, "page_soft_transition", [
+            "type" => "checkbox",
+            "label" => esc_html__("Soft transition between the pages of this website", "djs-wallstreet-pro"),
+            "description" => esc_html__("The content fades softly from one page to the next, header and footer stay. Works without the loading animation, too.", "djs-wallstreet-pro"),
+            "section" => "page_fader_section",
+            "priority" => 15,
         ]);
 
         // Logo der Ladeblende: Theme-Mods wie die Logos (Vorgaben in djs_theme_mod_defaults(), color_schemes.php).

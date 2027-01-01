@@ -3174,3 +3174,15 @@ msgstr "Platenhoezen (vierkante hoes met titelstrook, de plaat steekt aan de zij
 #: functions/theme/style_options.php
 msgid "Music cassettes (upright, with the title line, the window and the reels)"
 msgstr "Muziekcassettes (rechtop, met de titelregel, het venster en de spoelen)"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Appears when someone arrives from outside or changes between the websites of the network - not between the pages of this website."
+msgstr "Verschijnt wanneer iemand van buiten komt of tussen de websites van het netwerk wisselt – niet tussen de pagina’s van deze website."
+
+#: functions/customizer/childs/customizer-global.php
+msgid "Soft transition between the pages of this website"
+msgstr "Zachte overgang tussen de pagina’s van deze website"
+
+#: functions/customizer/childs/customizer-global.php
+msgid "The content fades softly from one page to the next, header and footer stay. Works without the loading animation, too."
+msgstr "De inhoud vloeit zacht over van de ene pagina naar de volgende, kop en voet blijven staan. Werkt ook zonder de laadanimatie."

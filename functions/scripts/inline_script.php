@@ -20,6 +20,7 @@ defined("ABSPATH") || exit;
  */
 const DJS_INLINE_SCRIPTS = [
     "header-fit",            // template-parts/global/header/header.php
+    "arrival",               // functions/theme/page_arrival.php (header.php)
     "tool-embed",            // template-parts/tool/embed.php
     "load-on-ready",         // functions/scripts/load_on_ready.php
     "cookie-notice-instant", // dort, DJS_LOAD_ON_READY_EXTRAS

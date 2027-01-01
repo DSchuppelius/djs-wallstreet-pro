@@ -74,6 +74,7 @@ class DJS_Wallstreet_Pro_Theme_Setup extends DJS_Setup {
             "addflexelements" => false,
             "flexelements" => false,
             "page_fader_enabled" => false,
+            "page_soft_transition" => false,
             "fixedheader_enabled" => false,
             "fixedfooter_enabled" => false,
             "bigborder" => false,

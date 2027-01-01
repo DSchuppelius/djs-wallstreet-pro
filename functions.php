@@ -118,6 +118,7 @@ $djs_dateien = [
     'theme/crawler_trap',
     'theme/comment_guard',
     'theme/not_found',
+    'theme/page_arrival',
     'theme/search',
     'theme/svg',
     'theme/block_styles',

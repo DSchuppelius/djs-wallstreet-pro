@@ -1,5 +1,13 @@
 ### Versionhistory
 
+#### Version 3.94.0:
+
+1. Ladeanimation: Sie erscheint nur noch, wenn jemand von aussen auf die Website kommt oder zwischen den Websites des Netzwerks wechselt - nicht mehr bei jedem Klick innerhalb der Website. Beim Wechsel zu einer Schwester-Website blendet sie beim Klick ein und steht auf der Zielseite sofort, bis diese geladen ist
+2. Neu: weicher Uebergang zwischen den Seiten der Website (Customizer: Globale Einstellungen > "Weicher Uebergang zwischen den Seiten dieser Website", Vorgabe aus). Der Inhalt blendet in die Farbe des Grundes und auf der naechsten Seite wieder auf, Kopf und Fuss bleiben stehen. Geht auch ohne Ladeanimation. Klicks gehen dabei nie verloren, mit "Bewegung reduzieren" entfaellt der Uebergang
+3. Woher jemand kommt, stellt ein kleines Skript im Kopf fest (`assets/js/arrival.js`, inline): gleiche Herkunft, Neuladen und Vor/Zurueck gelten als "innerhalb", die Websites des Netzwerks (`djs_network_hosts()`, im Multisite automatisch, Filter `djs_network_hosts`) als "Wechsel", alles andere als "von aussen". Das bisherige Inline-Skript der Ladeblende entfaellt
+4. Safari haelt das Zeichnen an, sobald ein Seitenwechsel ansteht: Die alte Seite gibt deshalb weiter, wie weit ihr Schleier kam, die neue beginnt dort, mindestens aber bei 0.35 - der Uebergang ist in jedem Browser weich und springt nicht
+5. Tests: tests/page-arrival.test.mjs und tests/page-arrival.test.php (neu: Herkunft, Schwester-Websites, Uebergabe des Schleiers, Klickziele, CSS), tests/page-fader.test.mjs (neues Verhalten); Texte in allen zwoelf Sprachen; DESIGN.md beschreibt beides
+
 #### Version 3.93.1:
 
 1. Mediathek, Regal "Videokassetten": Die Kassette traegt jetzt ein Papieretikett wie eine beschriftete Videokassette - oben ein Block und drei Streifen in der Farbe des Senders, der Titel in dunkler Schrift, am Ende eine Doppellinie. Bisher war das ganze Etikett in der Farbe des Senders, das sah nach Ordner aus. Am Gehaeuse laeuft die Naht der beiden Schalen, der Fuss hat zwei Riffelbaender, dazwischen ist die Laufzeit eingepraegt statt in einem Kaestchen. Der Haken "Gesehen" steht am Ende des Etiketts, der Titel endet davor

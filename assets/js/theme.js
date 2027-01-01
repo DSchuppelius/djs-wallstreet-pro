@@ -1086,12 +1086,39 @@
     }
 
     /* ------------------------------------------------------------------
-     * 8. Ladeblende
-     * Sie erscheint nur, wenn das Laden dauert (CSS: 0,3 s Verzoegerung), zeigt den echten
+     * 8. Ladeblende und weicher Seitenuebergang
+     * Die Blende erscheint nur beim Ankommen von aussen (wenn das Laden dauert, CSS: 0,3 s
+     * Verzoegerung) und beim Wechsel zu einer Schwesterseite des Netzwerks (mit dem Klick). Woher
+     * jemand kommt, steht als Klasse am <html> (assets/js/arrival.js, inline). Sie zeigt den echten
      * Fortschritt (Seite, Schriften, noch ladende Bilder) als Lichtlinie im Glasrahmen und geht
-     * mit dem load-Ereignis. Seitenwechsel laufen ohne kuenstliche Wartezeit. Die Blende faengt
-     * keine Klicks ab (CSS pointer-events: none), auch nicht beim Ausblenden.
+     * mit dem load-Ereignis. Sie faengt keine Klicks ab (CSS pointer-events: none).
+     * Innerhalb der Website blendet auf Wunsch der Inhalt weich ueber (initSoftPages).
      * ---------------------------------------------------------------- */
+    // Domains der anderen Websites des Netzwerks, ohne "www." (functions/theme/page_arrival.php)
+    let networkHostList = null;
+    const networkHosts = () => (networkHostList ||= ((doc.querySelector("script[data-arrival]") || {}).dataset?.hosts || "").split(",").filter(Boolean));
+    const leaveSkipFile = /\.(jpe?g|png|gif|webp|avif|svg|pdf|zip|mp3|mp4|m4a|webm)$/i;
+
+    /* Wohin ein Klick fuehrt: "inside" (andere Seite dieser Website), "switch" (Schwesterseite im
+     * Netzwerk) oder "" - er bleibt auf der Seite, oeffnet ein Fenster, laedt eine Datei, fuehrt
+     * zu einer fremden Website oder gehoert einem Baustein (Lightbox, Karussell). */
+    function leaveKind(event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return "";
+        const link = event.target.closest ? event.target.closest("a[href]") : null;
+        if (!link || link.hasAttribute("download")) return "";
+        if (link.target && link.target !== "_self") return "";
+        if (link.hasAttribute("data-carousel-extra") || link.hasAttribute("data-vc-accordion") || link.hasAttribute("data-no-fader") || link.hasAttribute("data-lightbox")) return "";
+        let url;
+        try {
+            url = new URL(link.href, window.location.href);
+        } catch (e) {
+            return "";
+        }
+        if (!/^https?:$/.test(url.protocol) || leaveSkipFile.test(url.pathname) || url.pathname.includes("/wp-admin")) return "";
+        if (url.origin === window.location.origin) return url.pathname === window.location.pathname && url.search === window.location.search ? "" : "inside";
+        return networkHosts().includes(url.hostname.toLowerCase().replace(/^www\./, "")) ? "switch" : "";
+    }
+
     function initPageFader() {
         const fader = doc.getElementById("page_fader");
         if (!fader) return;
@@ -1150,38 +1177,26 @@
                 .catch(() => {});
         };
 
-        // Seitenwechsel: Ist die Blende weg, startet sie neu (CSS: 0,3 s warten, dann einblenden).
-        // Blendet sie gerade aus, kehrt sie von dort aus um, statt erst zu verschwinden oder auf
-        // volle Deckkraft zu springen. Steht sie noch vom Laden dieser Seite, bleibt sie stehen.
+        // Wechsel zu einer Schwesterseite: Die Blende kommt sofort, ohne die 0,3 s des Ankommens -
+        // dort steht sie dann von Anfang an (arrival.js: fader-continue). Ist sie weg, blendet sie
+        // von null ein; blendet sie gerade aus, kehrt sie von dort aus um, statt erst zu
+        // verschwinden oder auf volle Deckkraft zu springen. Steht sie noch vom Laden dieser
+        // Seite, bleibt sie stehen.
         const show = () => {
             window.clearTimeout(leaveTimer);
             setProgress(0);
-            if (fader.classList.contains("is-hidden")) {
-                fader.classList.remove("is-hidden");
-            } else if (hiding) {
-                const opacity = opacityNow();
+            // innerhalb der Website angekommen: Bis hierher hielt das CSS sie verborgen
+            root.classList.remove("fader-off");
+            const gone = fader.classList.contains("is-hidden");
+            if (gone) fader.classList.remove("is-hidden");
+            if (gone || hiding) {
+                const opacity = gone ? 0 : opacityNow();
                 hiding = null;
-                takeOver([{ opacity }, { opacity: 1 }], { duration: Math.max(120, Math.round(250 * (1 - opacity))) });
+                if (typeof fader.animate === "function") takeOver([{ opacity }, { opacity: 1 }], { duration: mqReducedMotion.matches ? 1 : Math.max(120, Math.round(250 * (1 - opacity))) });
             }
             // Kein Seitenwechsel gefolgt (Download, 204 ...): wieder freigeben
             leaveTimer = window.setTimeout(() => hide(), 8000);
         };
-
-        // Seitenwechsel mit schon sichtbarer Blende: die naechste Seite uebernimmt sie nahtlos
-        // (Inline-Skript in page-fader.php), statt sie nach 0,3 s ein zweites Mal einzublenden.
-        // Das gilt, sobald sie ueberhaupt zu sehen ist: Kommt die naechste Seite schnell (aus dem
-        // Cache), ist die Blende beim Wechsel erst halb eingeblendet - frueher zaehlte das nicht,
-        // sie verschwand und erschien auf der neuen Seite ein zweites Mal. Die Deckkraft geht mit,
-        // damit sie dort von derselben Stelle aus weiter einblendet.
-        // Beim Ausblenden geht sie nicht mit: Sie war auf dem Weg nach draussen, nicht beim Laden.
-        window.addEventListener("pagehide", () => {
-            if (fader.classList.contains("is-hidden") || hiding) return;
-            const opacity = opacityNow();
-            if (opacity < 0.03) return;
-            try {
-                sessionStorage.setItem("djsFader", Date.now() + ":" + opacity.toFixed(2));
-            } catch (e) {}
-        });
 
         // Fortschritt: die Seite selbst (das Skript laeuft deferred), die Schriften und alle Bilder,
         // die gerade noch laden (spaet nachladende loading="lazy"-Bilder zaehlen nicht).
@@ -1200,7 +1215,10 @@
         if (doc.fonts) doc.fonts.ready.then(step);
         else step();
 
-        if (doc.readyState === "complete") {
+        if (root.classList.contains("fader-off")) {
+            // Innerhalb der Website angekommen: keine Blende (das CSS haelt sie schon verborgen)
+            fader.classList.add("is-hidden");
+        } else if (doc.readyState === "complete") {
             hide(true);
         } else {
             window.addEventListener("load", () => hide(), { once: true });
@@ -1208,29 +1226,10 @@
             window.setTimeout(() => hide(), 2500);
         }
 
-        const skipFile = /\.(jpe?g|png|gif|webp|avif|svg|pdf|zip|mp3|mp4|m4a|webm)$/i;
-
         doc.addEventListener("click", (event) => {
-            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-            const link = event.target.closest("a[href]");
-            if (!link || link.hasAttribute("download")) return;
-            if (link.target && link.target !== "_self") return;
-            if (link.hasAttribute("data-carousel-extra") || link.hasAttribute("data-vc-accordion") || link.hasAttribute("data-no-fader") || link.hasAttribute("data-lightbox")) return;
-
-            let url;
-            try {
-                url = new URL(link.href, window.location.href);
-            } catch (e) {
-                return;
-            }
-            if (url.origin !== window.location.origin) return;
-            if (url.pathname === window.location.pathname && url.search === window.location.search) return;
-            if (skipFile.test(url.pathname) || url.pathname.includes("/wp-admin")) return;
-
-            // Keine kuenstliche Wartezeit: der Browser navigiert sofort, die Blende erscheint (CSS)
-            // erst, wenn die naechste Seite auf sich warten laesst. Faengt ein spaeteres Skript den
-            // Klick doch noch ab, bleibt sie aus.
+            if (leaveKind(event) !== "switch") return;
+            // Keine kuenstliche Wartezeit: der Browser navigiert sofort. Faengt ein spaeteres Skript
+            // den Klick doch noch ab, bleibt die Blende aus.
             window.setTimeout(() => {
                 if (!event.defaultPrevented) show();
             }, 0);
@@ -1239,6 +1238,43 @@
         // Zurueck-Button (bfcache): Blende sofort entfernen
         window.addEventListener("pageshow", (event) => {
             if (event.persisted) hide(true);
+        });
+    }
+
+    /* Weicher Uebergang zwischen den Seiten der Website (Customizer, Klasse soft-pages): Mit dem
+     * Klick auf einen Link der Website zieht sich der Schleier ueber dem Inhalt zu (layout.css,
+     * is-leaving), die naechste Seite loest ihn auf (arrive-inside). Der Browser navigiert sofort;
+     * folgt kein Seitenwechsel (Download, 204, abgefangener Klick), geht der Schleier wieder auf.
+     * Wie dicht er beim Verlassen war, erfaehrt die naechste Seite aus dem Speicher des Tabs
+     * (arrival.js): Sie loest ihn von dort aus auf, ohne Sprung. */
+    function initSoftPages() {
+        if (!root.classList.contains("soft-pages")) return;
+        const content = doc.getElementById("site-content");
+        if (!content) return;
+        let timer = 0;
+        const stay = () => {
+            window.clearTimeout(timer);
+            root.classList.remove("is-leaving");
+        };
+        doc.addEventListener("click", (event) => {
+            if (leaveKind(event) !== "inside") return;
+            window.setTimeout(() => {
+                if (event.defaultPrevented) return;
+                root.classList.add("is-leaving");
+                window.clearTimeout(timer);
+                timer = window.setTimeout(stay, 4000);
+            }, 0);
+        });
+        window.addEventListener("pagehide", () => {
+            if (!root.classList.contains("is-leaving")) return;
+            const opacity = parseFloat(getComputedStyle(content, "::after").opacity) || 0;
+            try {
+                sessionStorage.setItem("djsSoft", Date.now() + ":" + opacity.toFixed(2));
+            } catch (e) {}
+        });
+        // Zurueck-Button (bfcache): Die Seite kommt so zurueck, wie sie verlassen wurde
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) stay();
         });
     }
 
@@ -2065,6 +2101,7 @@
         initCookieControl();
         initScrollTop();
         initPageFader();
+        initSoftPages();
         initParallax();
         initTabs();
         initImageMenu();
