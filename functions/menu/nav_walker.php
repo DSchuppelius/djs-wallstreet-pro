@@ -11,6 +11,8 @@
  *  - Eltern mit Ziel-URL: Link + eigener Aufklapp-Button
  *  - Eltern ohne Ziel (leer oder "#"): der Eintrag selbst ist der Aufklapp-Button
  *  - aria-expanded/aria-controls fuer Screenreader, aria-current fuer die aktive Seite
+ *  - jeder Eintrag traegt einen Tooltip (title): das Titel-Attribut aus der Menueverwaltung,
+ *    sonst die Beschriftung; der Aufklapp-Button nennt sein Untermenue
  * Das Verhalten (Hover/Fokus am Desktop, Akkordeon mobil) steckt in assets/js/theme.js.
  */
 defined("ABSPATH") || exit;
@@ -79,11 +81,17 @@ class DJS_Walker_Nav_Menu extends Walker_Nav_Menu {
 
         $item_output = $args->before ?? '';
 
+        // Tooltip: das Titel-Attribut des Eintrags, sonst seine Beschriftung ohne Auszeichnung
+        $tooltip = !empty($item->attr_title) ? (string) $item->attr_title : trim(wp_strip_all_tags((string) $title));
+        /* translators: %s: menu item title */
+        $toggle_label = sprintf(__('Submenu: %s', 'djs-wallstreet-pro'), wp_strip_all_tags($title));
+
         if ($has_children && $is_placeholder) {
             // Reiner Gruppen-Eintrag ("Toolsbox") - kein Ziel, also ein echter Button.
             $item_output .= sprintf(
-                '<button type="button" class="site-menu__link site-menu__parent" aria-expanded="false" aria-controls="%s">%s%s%s%s</button>',
+                '<button type="button" class="site-menu__link site-menu__parent" aria-expanded="false" aria-controls="%s" title="%s">%s%s%s%s</button>',
                 esc_attr($submenu_id),
+                esc_attr($tooltip),
                 $args->link_before ?? '',
                 $title,
                 $args->link_after ?? '',
@@ -91,7 +99,7 @@ class DJS_Walker_Nav_Menu extends Walker_Nav_Menu {
             );
         } else {
             $atts = [
-                'title'        => !empty($item->attr_title) ? $item->attr_title : '',
+                'title'        => $tooltip,
                 'target'       => !empty($item->target) ? $item->target : '',
                 'rel'          => !empty($item->xfn) ? $item->xfn : '',
                 'href'         => $is_placeholder ? '' : $url,
@@ -115,11 +123,11 @@ class DJS_Walker_Nav_Menu extends Walker_Nav_Menu {
 
             if ($has_children) {
                 $item_output .= sprintf(
-                    '<span class="site-menu__row">%s<button type="button" class="site-menu__toggle" aria-expanded="false" aria-controls="%s" aria-label="%s">%s</button></span>',
+                    '<span class="site-menu__row">%s<button type="button" class="site-menu__toggle" aria-expanded="false" aria-controls="%s" aria-label="%s" title="%s">%s</button></span>',
                     $link,
                     esc_attr($submenu_id),
-                    /* translators: %s: menu item title */
-                    esc_attr(sprintf(__('Submenu: %s', 'djs-wallstreet-pro'), wp_strip_all_tags($title))),
+                    esc_attr($toggle_label),
+                    esc_attr($toggle_label),
                     djs_menu_chevron()
                 );
             } else {
@@ -174,19 +182,23 @@ class DJS_Walker_Page extends Walker_Page {
 
         $css_class = implode(' ', apply_filters('page_css_class', $css_class, $page, $depth, $args, $current_object_id));
         $title     = apply_filters('the_title', $page->post_title, $page->ID);
+        $plain     = trim(wp_strip_all_tags($title));
+        $toggle    = sprintf(__('Submenu: %s', 'djs-wallstreet-pro'), $plain);
         $link      = sprintf(
-            '<a class="site-menu__link" href="%s"%s>%s</a>',
+            '<a class="site-menu__link" href="%s"%s title="%s">%s</a>',
             esc_url(get_permalink($page->ID)),
             $current ? ' aria-current="page"' : '',
-            esc_html(wp_strip_all_tags($title))
+            esc_attr($plain),
+            esc_html($plain)
         );
 
         $output .= '<li class="' . esc_attr($css_class) . '">';
         if ($has_children) {
             $output .= sprintf(
-                '<span class="site-menu__row">%s<button type="button" class="site-menu__toggle" aria-expanded="false"><span class="screen-reader-text">%s</span>%s</button></span>',
+                '<span class="site-menu__row">%s<button type="button" class="site-menu__toggle" aria-expanded="false" title="%s"><span class="screen-reader-text">%s</span>%s</button></span>',
                 $link,
-                esc_html(sprintf(__('Submenu: %s', 'djs-wallstreet-pro'), wp_strip_all_tags($title))),
+                esc_attr($toggle),
+                esc_html($toggle),
                 djs_menu_chevron()
             );
         } else {
@@ -214,10 +226,11 @@ function theme_fallback_page_menu($args = []) {
     // Startseite als erster Eintrag
     $home_current = is_front_page() && !is_paged();
     $items .= sprintf(
-        '<li class="menu-item%s"><a class="site-menu__link" href="%s"%s>%s</a></li>',
+        '<li class="menu-item%s"><a class="site-menu__link" href="%s"%s title="%s">%s</a></li>',
         $home_current ? ' active' : '',
         esc_url(home_url('/')),
         $home_current ? ' aria-current="page"' : '',
+        esc_attr__('Home', 'djs-wallstreet-pro'),
         esc_html__('Home', 'djs-wallstreet-pro')
     );
 

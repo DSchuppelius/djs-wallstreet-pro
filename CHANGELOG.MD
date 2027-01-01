@@ -1,5 +1,12 @@
 ### Versionhistory
 
+#### Version 3.96.0:
+
+1. Sprachumschalter: Am Symbol steht das Kuerzel der aktuellen Sprache (DE, EN) als kleine Marke in Themefarbe unten rechts an der Weltkugel - wie im workDiary. Ohne aktuelle Sprache bleibt die Marke weg
+2. Tooltips in der Kopfleiste: Jeder Menuepunkt traegt einen Tooltip - das Titel-Attribut aus der Menueverwaltung, sonst seine Beschriftung; die Aufklapp-Knoepfe nennen ihr Untermenue. Ebenso die Symbole: Suche, Warenkorb (Zahl der Artikel), Sprache, Menue-Knopf und jede Sprache in der Auswahl. Die Knoepfe der Barrierefreiheit und die Symbole der Topbar hatten ihn schon. Gilt auch fuer die Seitenliste ohne zugewiesenes Menue und fuer nachgeladene Tools
+3. Keine neuen Texte: Die Tooltips nutzen vorhandene Uebersetzungen
+4. Tests: tests/header-tooltips.test.php (neu: Ausgabe des Menues, der Werkzeugleiste und des Sprachumschalters); DESIGN.md beschreibt es
+
 #### Version 3.95.1:
 
 1. Weicher Uebergang zwischen den Seiten: Flackern behoben. Der Browser blendet die alte Seite jetzt selbst in 0.25s in die neue ueber (`@view-transition`, Chromium und Safari) und haelt die alte, bis die neue gezeichnet werden kann. Bisher erschien die neue Seite in Zwischenbildern - erst nur der Hintergrund, dann der Kopf, dann der Inhalt von fast durchsichtig an. Firefox kann die Ueberblendung nicht und blendet wie bisher den Inhalt der neuen Seite ein

@@ -427,7 +427,7 @@
                         link.className = "site-menu__link";
                         link.href = url;
                         link.textContent = label;
-                        if (title) link.title = title;
+                        link.title = title || label;
                         if (link.origin + link.pathname === here) {
                             item.classList.add("current-menu-item", "active");
                             link.setAttribute("aria-current", "page");
