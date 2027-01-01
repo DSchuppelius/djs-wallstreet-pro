@@ -1928,77 +1928,38 @@
     /* ---------------------------------------------------------------- */
     /*  Weicher Uebergang zwischen den Seiten der Website               */
     /* ---------------------------------------------------------------- */
-    /* Customizer "Weicher Uebergang" (soft-pages). Ueber dem Inhalt liegt ein Schleier in der
-       Grundfarbe: Mit dem Klick auf einen Link der Website zieht er sich zu (is-leaving, theme.js),
-       auf der naechsten Seite (arrive-inside) steht er genauso dicht und loest sich auf. Kopf und
-       Fuss bleiben stehen. Ein Schleier statt Deckkraft am Inhalt: Der Inhalt wird sofort ganz
-       gezeichnet (groesstes Element zaehlt wie immer), bildet keine eigene Ebene (Glasflaechen
-       behalten ihren Hintergrund, Fenster und Menues ihre Reihenfolge) und bleibt bedienbar.
-       z-index unter dem Kopf (40), dessen Menues ueber dem Schleier aufgehen. */
-    .soft-pages .site-content {
-        position: relative;
+    /* Customizer "Weicher Uebergang" (soft-pages). Auf einer Seite, die von einer anderen Seite der
+       Website aus geoeffnet wird (arrive-inside, arrival.js), blendet der Inhalt kurz ein; Kopf und
+       Fuss stehen sofort. Die Seite davor bleibt beim Klick, wie sie ist - bis 3.94.1 zog sich dort
+       ein Schleier in der Grundfarbe ueber den Inhalt, neben dem klaren Kopf sah das nach einer
+       gesperrten Seite aus. Kein Skript, nichts wird zwischen den Seiten uebergeben.
+       Die Deckkraft liegt nur waehrend der 0.35s am Inhalt (fill backwards, kein forwards): Solange
+       bildet er eine eigene Ebene, Glasflaechen darin zeichnen den Hintergrund der Seite so lange
+       nicht weich. Danach ist alles wie ohne den Schalter. Sie beginnt ueber null, damit das
+       groesste Element der Seite vom ersten Bild an als gezeichnet zaehlt. */
+    .soft-pages.arrive-inside .site-content {
+        animation: soft-page-in 0.35s ease-out backwards;
     }
 
-    .soft-pages.arrive-inside .site-content::after,
-    .soft-pages.is-leaving .site-content::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 39;
-        background-color: var(--color-base-200);
-        pointer-events: none;
-    }
-
-    /* Aufloesen und Wegnehmen getrennt, wie bei der Ladeblende (deren Freigabe nimmt auch den
-       Schleier weg): Nur die Deckkraft laeuft auf der Grafikkarte */
-    .soft-pages.arrive-inside .site-content::after {
-        animation:
-            soft-page-in 0.35s ease both,
-            page-fader-release 0.01s linear 0.35s forwards;
-    }
-
-    .soft-pages.is-leaving .site-content::after {
-        animation: soft-page-out 0.2s ease both;
-    }
-
-    /* Von dort, wo der Schleier der Seite davor beim Wechsel stand (--soft-page-reached, setzt
-       arrival.js): Kam die neue Seite schnell, war er erst halb zu, und Safari haelt die alte Seite
-       beim Seitenwechsel ganz an - dann vom Mindestwert, damit die neue trotzdem weich erscheint. */
     @keyframes soft-page-in {
         from {
-            opacity: clamp(var(--soft-page-floor), var(--soft-page-reached, 0), var(--soft-page-veil));
-        }
-
-        to {
-            opacity: 0;
-        }
-    }
-
-    @keyframes soft-page-out {
-        from {
-            opacity: 0;
-        }
-
-        to {
-            opacity: var(--soft-page-veil);
+            opacity: var(--soft-page-from);
         }
     }
 
     .soft-pages {
-        --soft-page-veil: 0.6;
-        --soft-page-floor: 0.35;
+        --soft-page-from: 0.1;
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .soft-pages.arrive-inside .site-content::after,
-        .soft-pages.is-leaving .site-content::after {
-            content: none;
+        .soft-pages.arrive-inside .site-content {
+            animation: none;
         }
     }
 
     @media print {
-        .soft-pages .site-content::after {
-            content: none;
+        .soft-pages.arrive-inside .site-content {
+            animation: none;
         }
     }
 }

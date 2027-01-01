@@ -7,14 +7,15 @@
  * License Uri  : http://www.gnu.org/licenses/gpl.html
  *
  * Test fuer Ankommen und Seitenwechsel: Die Ladeblende erscheint nur von aussen und beim Wechsel zwischen den
- * Websites des Netzwerks, innerhalb der Website blendet der Inhalt weich ueber.
+ * Websites des Netzwerks, innerhalb der Website blendet der Inhalt der neuen Seite ein.
  *   - assets/dist/arrival.min.js (so, wie es inline auf der Seite steht) im nachgebauten Browser: Klassen am
  *     <html> je Herkunft (von aussen, Schwesterseite mit und ohne "www.", eigene Website, Neuladen, Vor/Zurueck),
- *     Einstellungen (Blende, weicher Uebergang), Uebergabe des Schleiers aus dem Speicher des Tabs.
+ *     Einstellungen (Blende, weicher Uebergang); nichts wird gespeichert oder gelesen.
  *   - theme.js leaveKind: wohin ein Klick fuehrt.
- *   - theme.js initSoftPages: Schleier mit dem Klick, Stand fuer die naechste Seite, Rueckkehr ohne Seitenwechsel.
- *   - theme.css: Innen bleibt die Blende aus, der Schleier animiert nur die Deckkraft, faengt keine Klicks,
- *     liegt unter dem Kopf und faellt mit "Bewegung reduzieren" weg; keine Ueberblendung des Browsers.
+ *   - theme.js: kein Baustein mehr fuer den Uebergang (bis 3.94.1 zog sich beim Klick ein Schleier zu).
+ *   - theme.css: Innen bleibt die Blende aus; der Inhalt der neuen Seite blendet nur ueber die Deckkraft ein,
+ *     beginnt ueber null, haelt danach nichts fest, und faellt mit "Bewegung reduzieren" und im Druck weg;
+ *     die verlassene Seite aendert sich nicht; keine Ueberblendung des Browsers.
  * Die Blende selbst prueft tests/page-fader.test.mjs. Aufruf: node tests/page-arrival.test.mjs (laeuft auch in
  * npm run check).
  */
@@ -67,15 +68,11 @@ pruefe("Browser ohne Messung der Navigation", ankunft({ ohneMessung: true, herku
 pruefe("Ohne Schwesterseiten gibt es keinen Wechsel", ankunft({ hosts: "", herkunft: "https://my-velo.net/" }).klassen, "js arrive-entry has-page-fader");
 pruefe("Ohne Ladeblende keine ihrer Klassen", [ankunft({ fader: "0", soft: "1" }).klassen, ankunft({ fader: "0", soft: "1", herkunft: "https://www.eigene.example/" }).klassen], ["js arrive-entry soft-pages", "js arrive-inside soft-pages"]);
 pruefe("Beides an, innen", ankunft({ soft: "1", herkunft: "https://www.eigene.example/" }).klassen, "js arrive-inside has-page-fader fader-off soft-pages");
-// Uebergabe des Schleiers
+// Nichts wird zwischen den Seiten uebergeben (bis 3.94.1: Stand des Schleiers in sessionStorage)
 const innen = { soft: "1", herkunft: "https://www.eigene.example/" };
-pruefe("Schleier: frischer Stand wird uebernommen und geloescht", ankunft({ ...innen, speicher: JETZT - 300 + ":0.42" }), { klassen: "js arrive-inside has-page-fader fader-off soft-pages", ab: "0.42", rest: false });
-pruefe("Schleier: Safari hielt die Seite an", ankunft({ ...innen, speicher: JETZT - 300 + ":0.00" }).ab, "0");
-pruefe("Schleier: alter Stand zaehlt nicht", ankunft({ ...innen, speicher: JETZT - 20000 + ":0.60" }), { klassen: "js arrive-inside has-page-fader fader-off soft-pages", ab: "0", rest: false });
-pruefe("Schleier: ohne Stand, Unsinn, zu grosse Werte", [ankunft(innen).ab, ankunft({ ...innen, speicher: "abc" }).ab, ankunft({ ...innen, speicher: JETZT + ":x" }).ab, ankunft({ ...innen, speicher: JETZT + ":7" }).ab, ankunft({ ...innen, speicher: JETZT + ":-3" }).ab], ["0", "0", "0", "1", "0"]);
-pruefe("Schleier: gesperrter Speicher stoert nicht", ankunft({ ...innen, speicherKaputt: true }), { klassen: "js arrive-inside has-page-fader fader-off soft-pages", ab: "0", rest: false });
-pruefe("Schleier: von aussen kein Stand, der Speicher bleibt unberuehrt", ankunft({ soft: "1", speicher: JETZT + ":0.60" }), { klassen: "js arrive-entry has-page-fader soft-pages", ab: null, rest: true });
-pruefe("Schleier: ohne weichen Uebergang kein Stand", ankunft({ herkunft: "https://www.eigene.example/", speicher: JETZT + ":0.60" }).ab, null);
+pruefe("Uebergang: kein Wert am <html>, der Speicher des Tabs bleibt unberuehrt", ankunft({ ...innen, speicher: JETZT - 300 + ":0.42" }), { klassen: "js arrive-inside has-page-fader fader-off soft-pages", ab: null, rest: true });
+pruefe("Uebergang: gesperrter Speicher stoert nicht", ankunft({ ...innen, speicherKaputt: true }).klassen, "js arrive-inside has-page-fader fader-off soft-pages");
+pruefe("arrival.js: fasst den Speicher nicht an", /sessionStorage|localStorage/.test(skript), false);
 
 // --- 2. theme.js: leaveKind -----------------------------------------------------------------------
 const js = lies("assets/js/theme.js");
@@ -101,65 +98,8 @@ pruefe("Klick: andere Protokolle", [klick("mailto:a@example.org"), klick("tel:+4
 pruefe("Klick: neues Fenster, Download, Bausteine", [klick("/blog/", { target: "_blank" }), klick("/blog/", { target: "_self" }), klick("/blog/", { attribute: ["download"] }), klick("/blog/", { attribute: ["data-lightbox"] }), klick("/blog/", { attribute: ["data-no-fader"] }), klick("/blog/", { attribute: ["data-carousel-extra"] })], ["", "inside", "", "", "", ""]);
 pruefe("Klick: mit Taste, andere Maustaste, schon abgefangen, kein Link", [klick("/blog/", { ctrlKey: true }), klick("/blog/", { metaKey: true }), klick("/blog/", { shiftKey: true }), klick("/blog/", { altKey: true }), klick("/blog/", { button: 1 }), klick("/blog/", { defaultPrevented: true }), klick(null)], ["", "", "", "", "", "", ""]);
 
-// --- 3. theme.js: initSoftPages -------------------------------------------------------------------
-const softQuelle = stueck("    function initSoftPages() {");
-pruefe("theme.js: Baustein initSoftPages gefunden und aufgerufen", [softQuelle !== "", /\n        initSoftPages\(\);/.test(js)], [true, true]);
-const seite = ({ soft = true, deckkraft = "0.37" } = {}) => {
-    const klassen = new Set(soft ? ["soft-pages"] : []);
-    const root = { classList: { add: (k) => klassen.add(k), remove: (k) => klassen.delete(k), contains: (k) => klassen.has(k) } };
-    const timer = new Map();
-    let id = 1;
-    let jetzt = 0;
-    const hoerer = {};
-    const window = { setTimeout: (fn, ms = 0) => (timer.set(id, { fn, zeit: jetzt + ms }), id++), clearTimeout: (n) => timer.delete(n), addEventListener: (typ, fn) => (hoerer[typ] ||= []).push(fn), location: fenster().location };
-    const inhalt = {};
-    const doc = { getElementById: (name) => (name === "site-content" ? inhalt : null), addEventListener: (typ, fn) => (hoerer[typ] ||= []).push(fn), querySelector: () => null };
-    const lager = new Map();
-    const sessionStorage = { setItem: (k, v) => lager.set(k, v) };
-    const gefragt = [];
-    const getComputedStyle = (el, pseudo) => (gefragt.push([el === inhalt, pseudo]), { opacity: deckkraft });
-    new Function("doc", "root", "window", "getComputedStyle", "sessionStorage", "Date", `${zielQuelle}\n${softQuelle}\ninitSoftPages();`)(doc, root, window, getComputedStyle, sessionStorage, { now: () => JETZT });
-    const warte = (ms) => {
-        jetzt += ms;
-        for (const [n, t] of [...timer]) if (t.zeit <= jetzt && timer.delete(n)) t.fn();
-    };
-    const klicke = (href, spaeterAbgefangen = false) => {
-        const ereignis = { defaultPrevented: false, button: 0, target: { closest: () => ({ href, target: "", hasAttribute: () => false }) } };
-        (hoerer.click || []).forEach((fn) => fn(ereignis));
-        if (spaeterAbgefangen) ereignis.defaultPrevented = true;
-        warte(0);
-    };
-    return { klicke, warte, feuere: (typ, e = {}) => (hoerer[typ] || []).forEach((fn) => fn(e)), geht: () => klassen.has("is-leaving"), lager, gefragt, hoerer };
-};
-{
-    const s = seite();
-    s.klicke("https://my-velo.net/");
-    s.klicke("https://example.org/");
-    s.klicke("#unten");
-    pruefe("Schleier: nicht bei Schwesterseite, fremder Website, Sprungmarke", s.geht(), false);
-    s.feuere("pagehide");
-    pruefe("Schleier: ohne Klick kein Stand fuer die naechste Seite", s.lager.size, 0);
-    s.klicke("/blog/", true);
-    pruefe("Schleier: nicht, wenn ein spaeteres Skript den Klick abfaengt", s.geht(), false);
-    s.klicke("/blog/");
-    pruefe("Schleier: mit dem Klick auf einen Link der Website", s.geht(), true);
-    s.feuere("pagehide");
-    pruefe("Schleier: Stand fuer die naechste Seite (Zeit:Deckkraft am ::after des Inhalts)", [s.lager.get("djsSoft"), s.gefragt], [JETZT + ":0.37", [[true, "::after"]]]);
-    s.feuere("pageshow", { persisted: false });
-    pruefe("Schleier: bleibt beim gewoehnlichen pageshow", s.geht(), true);
-    s.feuere("pageshow", { persisted: true });
-    pruefe("Schleier: weg nach Zurueck aus dem Zwischenspeicher des Browsers", s.geht(), false);
-    s.klicke("/blog/");
-    s.warte(3900);
-    const noch = s.geht();
-    s.warte(200);
-    pruefe("Schleier: ohne Seitenwechsel (Download, 204) nach 4 s wieder auf", [noch, s.geht()], [true, false]);
-}
-{
-    const s = seite({ soft: false });
-    s.klicke("/blog/");
-    pruefe("Ohne die Einstellung: kein Schleier, keine Ereignisse", [s.geht(), Object.keys(s.hoerer).length], [false, 0]);
-}
+// --- 3. theme.js: kein Skript fuer den Uebergang ---------------------------------------------------
+pruefe("theme.js: kein Baustein fuer den Uebergang, keine Klasse beim Verlassen, nichts im Speicher", [/initSoftPages/.test(js), /is-leaving/.test(js), /djsSoft/.test(js)], [false, false, false]);
 
 // --- 4. Stylesheet --------------------------------------------------------------------------------
 const css = lies("assets/dist/theme.css");
@@ -180,14 +120,13 @@ const keyframes = (name) => {
 const eigenschaften = (block) => [...new Set([...block.matchAll(/[{;]\s*([a-z-]+)\s*:/g)].map((m) => m[1]))].sort().join();
 pruefe("CSS: innen bleibt die Blende aus", regel(".js.fader-off .page-fader"), "display:none");
 pruefe("CSS: von der Schwesterseite nur die Freigabe, keine Einblendung", /^animation:[^;]*page-fader-release[^;,]*$/.test(regel(".js.fader-continue .page-fader")), true);
-pruefe("CSS: Schleier animiert nur die Deckkraft", [eigenschaften(keyframes("soft-page-in")), eigenschaften(keyframes("soft-page-out"))], ["opacity", "opacity"]);
-pruefe("CSS: Schleier loest sich vom uebergebenen Stand aus auf, zwischen Mindestwert und Dichte", /opacity:clamp\(var\(--soft-page-floor\), ?var\(--soft-page-reached, ?0\), ?var\(--soft-page-veil\)\)/.test(keyframes("soft-page-in")), true);
-const schleier = regel(".soft-pages.arrive-inside .site-content:after,.soft-pages.is-leaving .site-content:after");
-pruefe("CSS: Schleier faengt keine Klicks und liegt am Inhalt", [/pointer-events:none/.test(schleier), /position:absolute/.test(schleier), /inset:0/.test(schleier), regel(".soft-pages .site-content")], [true, true, true, "position:relative"]);
-const ebene = +(schleier.match(/z-index:(\d+)/) || [])[1];
-const kopf = +((css.match(/\.site-header\{[^}]*z-index:(\d+)/) || [])[1] || 0);
-pruefe("CSS: Schleier unter dem Kopf (dessen Menues gehen darueber auf)", ebene > 0 && kopf > ebene, true);
-pruefe("CSS: mit \"Bewegung reduzieren\" kein Schleier", /@media \(prefers-reduced-motion:reduce\)\{[^@]*\.soft-pages\.arrive-inside \.site-content:after,\.soft-pages\.is-leaving \.site-content:after\{content:none\}/.test(css), true);
+pruefe("CSS: Einblenden aendert nur die Deckkraft und nennt nur den Anfang", [eigenschaften(keyframes("soft-page-in")), /\bto\b|100%/.test(keyframes("soft-page-in"))], ["opacity", false]);
+const einblenden = regel(".soft-pages.arrive-inside .site-content");
+pruefe("CSS: nur auf der neuen Seite, 0.35s, haelt danach nichts fest (kein forwards/both)", [/^animation:[^;]*soft-page-in/.test(einblenden), /\.35s/.test(einblenden), /backwards/.test(einblenden), /forwards|both/.test(einblenden)], [true, true, true, false]);
+const anfang = parseFloat((regel(".soft-pages").match(/--soft-page-from:([\d.]+)/) || [])[1]);
+pruefe("CSS: beginnt ueber null (das groesste Element zaehlt vom ersten Bild an) und deutlich unter eins", anfang > 0 && anfang <= 0.3, true);
+pruefe("CSS: die verlassene Seite aendert sich nicht, kein Schleier mehr", [/is-leaving/.test(css), /soft-page-out/.test(css), /\.soft-pages[^{}]*:after/.test(css), regel(".soft-pages .site-content")], [false, false, false, ""]);
+pruefe("CSS: mit \"Bewegung reduzieren\" und im Druck kein Einblenden", [/@media \(prefers-reduced-motion:reduce\)\{[^@]*\.soft-pages\.arrive-inside \.site-content\{animation:none\}/.test(css), /@media print\{[^@]*\.soft-pages\.arrive-inside \.site-content\{animation:none\}/.test(css)], [true, true]);
 pruefe("CSS: keine Ueberblendung des Browsers zwischen Seiten (dabei gingen Klicks verloren)", /@view-transition/.test(css.replace(/\/\*[\s\S]*?\*\//g, "")), false);
 
 if (fehler.length) {

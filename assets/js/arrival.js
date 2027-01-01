@@ -14,10 +14,7 @@
  * Danach richten sich Ladeblende und weicher Seitenuebergang (layout.css, theme.js):
  *   data-fader="1"  has-page-fader; innen bleibt die Blende aus (fader-off), beim Wechsel der Website steht sie
  *                   sofort (fader-continue) - sie hat auf der Seite davor schon mit dem Klick begonnen
- *   data-soft="1"   soft-pages: innen blendet der Inhalt weich ein. Wie dicht der Schleier auf der Seite davor
- *                   beim Verlassen schon war, hat theme.js im Speicher des Tabs hinterlegt ("Zeit:Deckkraft",
- *                   sessionStorage djsSoft) - von dort loest er sich auf (--soft-page-reached, die Grenzen setzt
- *                   layout.css). Safari haelt die alte Seite beim Seitenwechsel an: Dort kam er nicht weit.
+ *   data-soft="1"   soft-pages: innen blendet der Inhalt der neuen Seite kurz ein (nur CSS, layout.css)
  * Die Herkunft nennt der Browser (document.referrer); wer sie nicht sendet, kommt "von aussen". Kein Cookie,
  * nichts verlaesst den Browser.
  */
@@ -45,15 +42,6 @@
     }
     if (data("soft") === "1") {
         classes.push("soft-pages");
-        if (kind === "inside") {
-            var reached = 0;
-            try {
-                var left = String(sessionStorage.getItem("djsSoft") || "").split(":");
-                sessionStorage.removeItem("djsSoft");
-                if (+left[0] && Date.now() - left[0] < 10000) reached = Math.min(1, Math.max(0, parseFloat(left[1]) || 0));
-            } catch (e) {}
-            root.style.setProperty("--soft-page-reached", String(reached));
-        }
     }
     root.classList.add.apply(root.classList, classes);
 })(document.documentElement);
